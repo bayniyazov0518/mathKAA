@@ -1,0 +1,109 @@
+/* ============================================================
+   MathKAA Design Tokens — Light & Dark Theme Foundations
+   Brand Colors: Primary Blue #2563EB, Teal #0D9488, Amber #F59E0B
+   ============================================================ */
+:root {
+  /* Core Brand Palette */
+  --mk-blue: #2563eb;
+  --mk-blue-dark: #1d4ed8;
+  --mk-blue-soft: rgba(37, 99, 235, 0.12);
+  --mk-teal: #0d9488;
+  --mk-teal-soft: rgba(13, 148, 136, 0.12);
+  --mk-amber: #f59e0b;
+  --mk-amber-ink: #d97706;
+  --mk-amber-soft: rgba(245, 158, 11, 0.14);
+  --mk-navy: #0f172a;
+  --mk-success: #16a34a;
+  --mk-error: #dc2626;
+
+  /* Surfaces & Text (Light Mode) */
+  --bg-page: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f9;
+  --bg-ice: #e0f0ff;
+  --bg-mint: #ecfdf5;
+  --text-main: #0f172a;
+  --text-heading: #10213e;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #dce6f3;
+  --border-strong: #c5d4e8;
+
+  /* Compatibility mappings for existing components */
+  --blue-900: #10213e;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-100: #dbeafe;
+  --emerald-700: #047857;
+  --emerald-600: #0d9488;
+  --emerald-500: #14b8a6;
+  --emerald-100: #ccfbf1;
+  --indigo-700: #4338ca;
+  --indigo-600: #4f46e5;
+  --indigo-100: #e0e7ff;
+  --teal-600: #0d9488;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --amber: #f59e0b;
+  --amber-bg: #fffbeb;
+
+  /* Typography */
+  --font-sans: "Inter", "Manrope", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Layout Dimensions & Spacing */
+  --sidebar-w: 244px;
+  --sidebar-collapsed-w: 72px;
+  --header-h: 66px;
+  --space-xs: 0.35rem;
+  --space-sm: 0.65rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  /* Radii & Elevations */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 26px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 22px 46px -12px rgba(15, 23, 42, 0.16);
+
+  /* Animation Timing */
+  --dur-fast: 180ms;
+  --dur-mid: 240ms;
+  --dur-click: 320ms;
+
+  /* Icon Sizes */
+  --ico-nav: 21px;
+  --ico-tile: 30px;
+  --ico-badge: 52px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1220;
+  --bg-surface: #131e33;
+  --bg-subtle: #1b2842;
+  --bg-ice: #162a48;
+  --bg-mint: #0d2e28;
+  --text-main: #edf4ff;
+  --text-heading: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #263653;
+  --border-strong: #374b70;
+
+  --blue-900: #e2e8f0;
+  --blue-700: #60a5fa;
+  --blue-600: #3b82f6;
+  --blue-100: #172d52;
+  --emerald-700: #2dd4bf;
+  --emerald-600: #14b8a6;
+  --emerald-500: #2dd4bf;
+  --emerald-100: #0f3b36;
+  --indigo-700: #a5b4fc;
+  --indigo-600: #818cf8;
+  --indigo-100: #1e1b4b;
+  --danger: #f87171;
+  --danger-bg: #3b1219;
+  --amber-bg: #332509;
+}

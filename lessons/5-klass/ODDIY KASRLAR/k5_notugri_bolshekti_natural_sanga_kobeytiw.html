@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5-klass Matematika | k5_notugri_bolshekti_natural_sanga_kobeytiw.html</title>
+<style>
+  :root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #dbeafe;
+    --emerald: #059669;
+    --emerald-light: #d1fae5;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --rose: #e11d48;
+    --rose-light: #ffe4e6;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --cyan: #0891b2;
+    --cyan-light: #cffafe;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .topbar {
+    height: 68px;
+    background: #ffffff;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .lesson-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .grade-pill {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .lesson-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary-dark);
+  }
+
+  .icon-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .icon-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  .lang-group {
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .lang-btn.active { background: var(--primary); color: #ffffff; }
+
+  .stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-width: 1360px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid #e2e8f0;
+    padding: 22px 30px;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: slideEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+
+  .slide.active { display: flex; }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes popScale {
+    0% { transform: scale(0.92); opacity: 0.35; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .char-anim {
+    animation: floatSoft 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .pop-in {
+    animation: popScale 0.24s ease-out;
+  }
+
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .slide-heading {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.05;
+    margin: 0 3px;
+    font-size: 0.84em;
+    font-weight: 800;
+  }
+
+  .frac .num {
+    padding: 0 5px 2px 5px;
+    border-bottom: 2.2px solid currentColor;
+  }
+
+  .frac .den {
+    padding: 2px 5px 0 5px;
+  }
+
+  .mixed-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    vertical-align: middle;
+    font-weight: 800;
+  }
+
+  .bar-model-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .bar-caption {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  #drawCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  #drawCanvas.drawing-active {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  .draw-toolbar {
+    position: absolute;
+    top: 80px;
+    right: 36px;
+    z-index: 35;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .draw-toolbar.visible { display: flex; }
+
+  .color-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #94a3b8;
+    cursor: pointer;
+  }
+
+  .color-dot.selected {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2.5px #0f172a;
+  }
+
+  .bottombar {
+    height: 66px;
+    background: #ffffff;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 30;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 34px;
+    height: 12px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .dot.active { width: 54px; background: var(--primary); }
+
+  .nav-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn:hover { background: var(--primary-dark); }
+  .nav-btn.secondary { background: #e2e8f0; color: var(--text-main); }
+  .nav-btn.secondary:hover { background: #cbd5e1; }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .info-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .char-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 14px 18px;
+  }
+
+  .speech-bubble {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+
+  .question-banner {
+    background: var(--amber-light);
+    border-left: 6px solid var(--amber);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill-choice {
+    padding: 9px 15px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill-choice.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .action-btn {
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .action-btn:hover { background: #047857; }
+
+  .step-box {
+    background: #ecfdf5;
+    border: 2px solid #6ee7b7;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #065f46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .ex-item {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 800;
+    gap: 10px;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+  }
+
+  .quiz-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .quiz-q { font-size: 18px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .quiz-opt:hover { background: #eff6ff; }
+  .quiz-opt.correct { background: var(--emerald-light); border-color: var(--emerald); color: #065f46; }
+  .quiz-opt.wrong   { background: var(--rose-light); border-color: var(--rose); color: #9f1239; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="lesson-badge">
+      <span class="grade-pill" data-i18n="grade">5-klass</span>
+      <span class="lesson-title" data-i18n="lessonTitle">Ápiwayı bólshekler: Nadurıs bólshekti natural sanǵa kóbeytiw</span>
+    </div>
+
+    <div class="top-controls">
+      <div class="timer-box">
+        <span>⏱</span>
+        <span id="timerText">45:00</span>
+        <button class="icon-btn" id="timerToggle" style="padding:4px 10px;font-size:13px;" data-i18n="start">Baslaw</button>
+      </div>
+
+      <button class="icon-btn" id="penToggleBtn">✏️ <span data-i18n="pen">Qálem</span></button>
+      <button class="icon-btn" id="soundToggleBtn">🔊</button>
+
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="kaa">KAA</button>
+        <button class="lang-btn" data-lang="uz">O‘Z</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="draw-toolbar" id="drawToolbar">
+    <span class="color-dot selected" data-color="#e11d48" style="background:#e11d48;"></span>
+    <span class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;"></span>
+    <span class="color-dot" data-color="#059669" style="background:#059669;"></span>
+    <span class="color-dot" data-color="#0f172a" style="background:#0f172a;"></span>
+    <button class="icon-btn" id="clearCanvasBtn" style="padding:5px 10px;font-size:14px;" data-i18n="clear">Tazalaw</button>
+  </div>
+
+  <main class="stage" id="stageArea">
+    <canvas id="drawCanvas"></canvas>
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-slide="0">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s1_h"></h2>
+        <button class="action-btn" onclick="toggleAnsBox('ansS1')"><span data-i18n="showAns">Juwaptı kórsetiw</span></button>
+      </div>
+      <div class="grid-2">
+        <div class="info-card">
+          <div class="question-banner" style="margin-bottom:10px;" data-i18n="s1_q"></div>
+          <div class="bar-model-wrap">
+            <div class="bar-caption"><span data-i18n="barLabel">Bar Model (ustunli modellashtırıw):</span></div>
+            <svg viewBox="0 0 530 92" width="100%" height="92"><rect x="15.0" y="22" width="250.0" height="48" fill="#34d399" stroke="#1e3a8a" stroke-width="2"/><text x="140.0" y="53" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">3/2</text><rect x="265.0" y="22" width="250.0" height="48" fill="#34d399" stroke="#1e3a8a" stroke-width="2"/><text x="390.0" y="53" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">3/2</text></svg>
+          </div>
+          <div class="step-box" id="ansS1" style="display:none;margin-top:10px;" data-i18n="s1_ans"></div>
+        </div>
+        <div class="char-box">
+          <svg class='char-anim' viewBox='0 0 70 70' width='60' height='60'><circle cx='35' cy='26' r='16' fill='#fed7aa' stroke='#ea580c' stroke-width='2'/><circle cx='30' cy='25' r='2.5' fill='#0f172a'/><circle cx='40' cy='25' r='2.5' fill='#0f172a'/><path d='M29 33 Q35 38 41 33' stroke='#9a3412' stroke-width='2' fill='none'/><path d='M16 62 Q35 42 54 62 Z' fill='#059669'/></svg>
+          <div class="speech-bubble" data-i18n="s1_sp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="1">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s2_h"></h2>
+        <div style="display:flex;gap:8px;">
+          <button class="action-btn" id="stepBtn2" onclick="advanceStep2()"><span data-i18n="nextStep">Keyingi qádem</span></button>
+          <button class="pill-choice" onclick="resetStep2()"><span data-i18n="reset">Qaytadan</span></button>
+        </div>
+      </div>
+      <div id="s2Box" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="char-box">
+        <svg class='char-anim' viewBox='0 0 70 70' width='60' height='60'><circle cx='35' cy='26' r='16' fill='#fed7aa' stroke='#ea580c' stroke-width='2'/><circle cx='30' cy='25' r='2.5' fill='#0f172a'/><circle cx='40' cy='25' r='2.5' fill='#0f172a'/><path d='M29 33 Q35 38 41 33' stroke='#9a3412' stroke-width='2' fill='none'/><path d='M16 62 Q35 42 54 62 Z' fill='#1d4ed8'/></svg>
+        <div class="speech-bubble" data-i18n="s2_sp"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s3_h"></h2>
+        <button class="action-btn" onclick="toggleList3()"><span data-i18n="showExamples">Mısallardı ashıw</span></button>
+      </div>
+      <div id="s3List" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="question-banner" data-i18n="ruleBanner"></div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s4_h"></h2>
+        <button class="action-btn" id="tog4Btn" onclick="toggleGrid4()"><span data-i18n="hideAnswers">Juwaplardı jasırıw</span></button>
+      </div>
+      <div class="ex-grid" id="g4"></div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s5_h"></h2>
+        <button class="action-btn" id="tog5Btn" onclick="toggleGrid5()"><span data-i18n="hideAnswers">Juwaplardı jasırıw</span></button>
+      </div>
+      <div class="ex-grid" id="g5"></div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s6_h"></h2>
+        <button class="action-btn" onclick="toggleAnsBox('ansS6')"><span data-i18n="showAns">Juwaptı kórsetiw</span></button>
+      </div>
+      <div class="grid-2">
+        <div class="info-card">
+          <div class="question-banner" style="margin-bottom:14px;" data-i18n="s6_q"></div>
+          <div class="step-box" id="ansS6" style="display:none;" data-i18n="s6_ans"></div>
+        </div>
+        <div class="char-box">
+          <svg class='char-anim' viewBox='0 0 70 70' width='60' height='60'><circle cx='35' cy='26' r='16' fill='#fed7aa' stroke='#ea580c' stroke-width='2'/><circle cx='30' cy='25' r='2.5' fill='#0f172a'/><circle cx='40' cy='25' r='2.5' fill='#0f172a'/><path d='M29 33 Q35 38 41 33' stroke='#9a3412' stroke-width='2' fill='none'/><path d='M16 62 Q35 42 54 62 Z' fill='#d97706'/></svg>
+          <div class="speech-bubble" data-i18n="s6_sp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s7Title">7. Ózińizdi tekseriń</h2>
+        <div style="font-size:20px;font-weight:800;color:var(--emerald);" id="quizScoreText">Ball: 0 / 3</div>
+      </div>
+      <div class="quiz-grid" id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <button class="nav-btn secondary" id="prevSlideBtn">← <span data-i18n="prev">Aldınǵı</span></button>
+    <div class="progress-dots" id="progressDots"></div>
+    <button class="nav-btn" id="nextSlideBtn"><span data-i18n="next">Keyingi</span> →</button>
+  </footer>
+</div>
+
+<script>
+let currentLang = 'kaa', currentSlide = 0, soundEnabled = true;
+const totalSlides = 7;
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, duration = 0.12, type = 'sine') {
+  if (!soundEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + duration);
+}
+function playSuccess() { playTone(523.25, 0.12, 'triangle'); setTimeout(() => playTone(659.25, 0.16, 'triangle'), 90); }
+function playError()   { playTone(220, 0.2, 'sawtooth'); }
+
+function renderDots() {
+  const w = document.getElementById('progressDots'); w.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentSlide ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    w.appendChild(d);
+  }
+}
+
+function goToSlide(idx) {
+  if (idx < 0 || idx >= totalSlides) return;
+  currentSlide = idx;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+  document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides - 1;
+  renderDots(); clearCanvas(); playTone(440, 0.07);
+}
+document.getElementById('prevSlideBtn').onclick = () => goToSlide(currentSlide - 1);
+document.getElementById('nextSlideBtn').onclick = () => goToSlide(currentSlide + 1);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+  if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+});
+
+let secondsLeft = 45 * 60, timerRunning = false, timerInterval = null;
+function updateTimerDisplay() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+}
+document.getElementById('timerToggle').onclick = () => {
+  timerRunning = !timerRunning;
+  document.getElementById('timerToggle').textContent = timerRunning ? i18n[currentLang].pause : i18n[currentLang].start;
+  if (timerRunning) {
+    timerInterval = setInterval(() => { if (secondsLeft > 0) { secondsLeft--; updateTimerDisplay(); } else { clearInterval(timerInterval); playSuccess(); } }, 1000);
+  } else clearInterval(timerInterval);
+};
+document.getElementById('soundToggleBtn').onclick = (e) => { soundEnabled = !soundEnabled; e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇'; };
+
+const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d');
+let penActive = false, isDrawing = false, penColor = '#e11d48';
+function resizeCanvas() { const r = document.getElementById('stageArea').getBoundingClientRect(); canvas.width = r.width; canvas.height = r.height; }
+window.addEventListener('resize', resizeCanvas); resizeCanvas();
+function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+document.getElementById('penToggleBtn').onclick = () => {
+  penActive = !penActive;
+  document.getElementById('penToggleBtn').classList.toggle('active', penActive);
+  document.getElementById('drawToolbar').classList.toggle('visible', penActive);
+  canvas.classList.toggle('drawing-active', penActive);
+  playTone(520, 0.08);
+};
+document.getElementById('clearCanvasBtn').onclick = () => { clearCanvas(); playTone(320, 0.08); };
+document.querySelectorAll('.color-dot').forEach(dot => {
+  dot.onclick = () => { document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected')); dot.classList.add('selected'); penColor = dot.dataset.color; };
+});
+function getPos(e) { const r = canvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: cx - r.left, y: cy - r.top }; }
+canvas.addEventListener('mousedown', (e) => { if (!penActive) return; isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', (e) => { if (!isDrawing || !penActive) return; const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+window.addEventListener('mouseup', () => { isDrawing = false; });
+canvas.addEventListener('touchstart', (e) => { if (!penActive) return; e.preventDefault(); isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener('touchmove', (e) => { if (!isDrawing || !penActive) return; e.preventDefault(); const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+window.addEventListener('touchend', () => { isDrawing = false; });
+
+
+const i18n = {
+  kaa: {
+    grade: "5-klass",
+    lessonTitle: "Ápiwayı bólshekler: Nadurıs bólshekti natural sanǵa kóbeytiw",
+    start: "Baslaw", pause: "Toqtatıw", pen: "Qálem", clear: "Tazalaw",
+    prev: "Aldınǵı", next: "Keyingi", nextStep: "Keyingi qádem", reset: "Qaytadan",
+    showAns: "Juwaptı kórsetiw", showExamples: "Mısallardı ashıw",
+    showAnswers: "Juwaplardı ashıw", hideAnswers: "Juwaplardı jasırıw",
+    barLabel: "Bar Model (ustunli modellashtırıw):",
+    ruleBanner: "CPA tártibi: Moddiy/sızılma → Bar Model → bólshek ámeli.",
+    s1_h: "<span>1. Nadurıs bólshekti kóbeytiw:</span> <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>× 2</span>",
+    s1_q: "<span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> bólshekti 2-ǵa kóbeytkende bólimi 2 menen qısqarıp, 3 sanı shıǵadı!</span>",
+    s1_ans: "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>× 2 = 3</span>",
+    s1_sp: "<strong>Ájiniyaz:</strong> «Alımdı natural sanǵa kóbeytip, bólimge bólemiz yamasa aldın qısqartamız!»",
+    s2_h: "<span>2. Aralas sanǵa aylandırıp jazıw: 4 ×</span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span>",
+    s2_sp: "<strong>Ájiniyaz:</strong> «Hár qádemdi qátelersiz orınlap, juwaptı tekseremiz!»",
+    s3_h: "<span>3. Sabaqlıqtaǵı mısallar (a, b)</span>",
+    s4_h: "<span>4. Topar bolıp islew: Qısqartıw arqalı esaplaw</span>",
+    s5_h: "<span>5. Ámeliy shınıǵıwlar</span>",
+    s6_h: "<span>6. Jup bolıp islew: Nátiyjeni salıstırıw</span>",
+    s6_q: "<span>Qaysı kóbeyme úlken:</span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 pe yamasa 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>be?</span>",
+    s6_ans: "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 = 10 &gt; 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span></span>",
+    s6_sp: "<strong>Sardar:</strong> «Jupıńız benen birgelikte talqılań hám tekseriń!»",
+    s7Title: "7. Ózińizdi tekseriń", scoreLabel: "Ball"
+  },
+  uz: {
+    grade: "5-sinf",
+    lessonTitle: "Oddiy kasrlar: Nadurıs kasrni natural songa ko‘paytirish",
+    start: "Boshlash", pause: "To‘xtatish", pen: "Qalam", clear: "Tozalash",
+    prev: "Oldingi", next: "Keyingi", nextStep: "Keyingi qadam", reset: "Qayta",
+    showAns: "Javobni ko‘rsatish", showExamples: "Misollarni ochish",
+    showAnswers: "Javoblarni ochish", hideAnswers: "Javoblarni yashirish",
+    barLabel: "Bar Model (ustunli modellashtirish):",
+    ruleBanner: "CPA bosqichi: Moddiy/tasviriy → Bar Model → kasr ifodasi.",
+    s1_h: "<span>1. Nadurıs kasrni ko‘paytirish:</span> <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>× 2</span>",
+    s1_q: "<span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> kasrni 2 ga ko‘paytirganda maxraji 2 bilan qisqarib, 3 soni chiqadi!</span>",
+    s1_ans: "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>× 2 = 3</span>",
+    s1_sp: "<strong>Ajiniyaz:</strong> «Suratni natural songa ko‘paytirib, maxrajga bo‘lamiz yoki avval qisqartiramiz!»",
+    s2_h: "<span>2. Aralash songa aylantirib yozish: 4 ×</span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span>",
+    s2_sp: "<strong>Ajiniyaz:</strong> «Har bir qadamni xatosiz bajarib, javobni tekshiramiz!»",
+    s3_h: "<span>3. Darslikdagi misollar (a, b)</span>",
+    s4_h: "<span>4. Guruhda ishlash: Qisqartirish orqali hisoblash</span>",
+    s5_h: "<span>5. Amaliy mashqlar</span>",
+    s6_h: "<span>6. Juftlikda ishlash: Natijani taqqoslash</span>",
+    s6_q: "<span>Qaysi ko‘paytma katta:</span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 mi yoki 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>mi?</span>",
+    s6_ans: "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 = 10 &gt; 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span></span>",
+    s6_sp: "<strong>Sardor:</strong> «Juftingiz bilan birgalikda muhokama qiling va tekshiring!»",
+    s7Title: "7. O‘zingizni tekshiring", scoreLabel: "Ball"
+  },
+  ru: {
+    grade: "5 класс",
+    lessonTitle: "Обыкновенные дроби: Умножение неправильной дроби на натуральное число",
+    start: "Старт", pause: "Пауза", pen: "Перо", clear: "Очистить",
+    prev: "Назад", next: "Далее", nextStep: "Следующий шаг", reset: "Сброс",
+    showAns: "Показать ответ", showExamples: "Открыть примеры",
+    showAnswers: "Показать ответы", hideAnswers: "Скрыть ответы",
+    barLabel: "Bar Model (моделирование полосками):",
+    ruleBanner: "Подход CPA: наглядная модель → полоски (Bar Model) → дробь.",
+    s1_h: "<span>1. Умножение неправильной дроби:</span> <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>× 2</span>",
+    s1_q: "<span>При умножении</span> <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>на 2 знаменатель 2 сокращается и получается 3!</span>",
+    s1_ans: "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span>× 2 = 3</span>",
+    s1_sp: "<strong>Ажинияз:</strong> «Умножаем числитель на число и делим на знаменатель либо сокращаем заранее!»",
+    s2_h: "<span>2. Запись в виде смешанного числа: 4 ×</span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span>",
+    s2_sp: "<strong>Ажинияз:</strong> «Выполняем каждый шаг без ошибок и проверяем ответ!»",
+    s3_h: "<span>3. Примеры из учебника (a, b)</span>",
+    s4_h: "<span>4. Работа в группе: Вычисление с сокращением</span>",
+    s5_h: "<span>5. Практические упражнения</span>",
+    s6_h: "<span>6. Работа в парах: Сравнение результатов</span>",
+    s6_q: "<span>Какое произведение больше:</span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 или 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span><span>?</span>",
+    s6_ans: "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 = 10 &gt; 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span></span>",
+    s6_sp: "<strong>Сардор:</strong> «Обсудите решение в паре и проверьте результат!»",
+    s7Title: "7. Проверьте себя", scoreLabel: "Баллы"
+  }
+};
+
+function toggleAnsBox(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === "none" ? "flex" : "none";
+  playSuccess();
+}
+
+const step2Data = { kaa: ["<span>1) Kóbeytemiz: 4 ×</span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">28</span><span class=\"den\">3</span></span>", "<span>2) Bólemiz: 28 ÷ 3 = 9 (qaldıq 1)</span>", "<span>3) Nátiyje:</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>"], uz: ["<span>1) Ko‘paytiramiz: 4 ×</span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">28</span><span class=\"den\">3</span></span>", "<span>2) Bo‘lamiz: 28 ÷ 3 = 9 (qoldiq 1)</span>", "<span>3) Natija:</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>"], ru: ["<span>1) Умножаем: 4 ×</span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">28</span><span class=\"den\">3</span></span>", "<span>2) Делим: 28 ÷ 3 = 9 (остаток 1)</span>", "<span>3) Ответ:</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>"] };
+let step2Idx = 0;
+function renderStep2() {
+  const box = document.getElementById("s2Box");
+  const arr = step2Data[currentLang];
+  box.innerHTML = "";
+  for (let i = 0; i < step2Idx; i++) {
+    const d = document.createElement("div");
+    d.className = "step-box pop-in";
+    d.innerHTML = arr[i];
+    box.appendChild(d);
+  }
+}
+function advanceStep2() {
+  const max = step2Data[currentLang].length;
+  step2Idx = step2Idx < max ? step2Idx + 1 : 0;
+  renderStep2();
+  playSuccess();
+}
+function resetStep2() {
+  step2Idx = 0;
+  renderStep2();
+}
+
+const list3Data = { kaa: ["<span>a)</span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 = 10</span>", "<span>b) 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">48</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> <span>× 8 =</span> <span class=\"frac\"><span class=\"num\">56</span><span class=\"den\">3</span></span> <span>=</span> <span class=\"mixed-num\"><span>18</span><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span></span>"], uz: ["<span>a)</span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 = 10</span>", "<span>b) 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">48</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> <span>× 8 =</span> <span class=\"frac\"><span class=\"num\">56</span><span class=\"den\">3</span></span> <span>=</span> <span class=\"mixed-num\"><span>18</span><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span></span>"], ru: ["<span>a)</span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> <span>× 4 = 10</span>", "<span>b) 8 ×</span> <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">48</span><span class=\"den\">5</span></span> <span>=</span> <span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> <span>× 8 =</span> <span class=\"frac\"><span class=\"num\">56</span><span class=\"den\">3</span></span> <span>=</span> <span class=\"mixed-num\"><span>18</span><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span></span>"] };
+let list3Open = false;
+function renderList3() {
+  const box = document.getElementById("s3List");
+  const arr = list3Data[currentLang];
+  box.innerHTML = list3Open ? arr.map(x => `<div class="step-box pop-in">${x}</div>`).join("") : "";
+}
+function toggleList3() {
+  list3Open = !list3Open;
+  renderList3();
+  playSuccess();
+}
+
+const g4Data = { kaa: [["1) <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> × 10", "12"], ["2) 15 × <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>", "12"], ["3) <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">4</span></span> × 8", "18"], ["4) <span class=\"frac\"><span class=\"num\">11</span><span class=\"den\">6</span></span> × 12", "22"]], uz: [["1) <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> × 10", "12"], ["2) 15 × <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>", "12"], ["3) <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">4</span></span> × 8", "18"], ["4) <span class=\"frac\"><span class=\"num\">11</span><span class=\"den\">6</span></span> × 12", "22"]], ru: [["1) <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">5</span></span> × 10", "12"], ["2) 15 × <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>", "12"], ["3) <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">4</span></span> × 8", "18"], ["4) <span class=\"frac\"><span class=\"num\">11</span><span class=\"den\">6</span></span> × 12", "22"]] };
+let g4Open = true;
+function renderG4() {
+  const g = document.getElementById("g4");
+  const pairs = g4Data[currentLang];
+  g.innerHTML = pairs.map(([k, v]) => `
+    <div class="ex-item">
+      <span>${k}</span>
+      <span style="color:var(--emerald);display:inline-flex;align-items:center;gap:4px;">${g4Open ? v : "?"}</span>
+    </div>
+  `).join("");
+  document.getElementById("tog4Btn").querySelector("span").textContent = g4Open ? i18n[currentLang].hideAnswers : i18n[currentLang].showAnswers;
+}
+function toggleGrid4() { g4Open = !g4Open; renderG4(); playSuccess(); }
+
+const g5Data = { kaa: [["a) <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">2</span></span> × 6", "21"], ["b) 5 × <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">3</span></span>", "<span class=\"frac\"><span class=\"num\">40</span><span class=\"den\">3</span></span> = <span class=\"mixed-num\"><span>13</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>"], ["c) <span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">4</span></span> × 2", "<span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">2</span></span> = <span class=\"mixed-num\"><span>6</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"], ["d) 9 × <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>", "<span class=\"frac\"><span class=\"num\">45</span><span class=\"den\">6</span></span> = <span class=\"mixed-num\"><span>7</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"]], uz: [["a) <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">2</span></span> × 6", "21"], ["b) 5 × <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">3</span></span>", "<span class=\"frac\"><span class=\"num\">40</span><span class=\"den\">3</span></span> = <span class=\"mixed-num\"><span>13</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>"], ["c) <span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">4</span></span> × 2", "<span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">2</span></span> = <span class=\"mixed-num\"><span>6</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"], ["d) 9 × <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>", "<span class=\"frac\"><span class=\"num\">45</span><span class=\"den\">6</span></span> = <span class=\"mixed-num\"><span>7</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"]], ru: [["a) <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">2</span></span> × 6", "21"], ["b) 5 × <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">3</span></span>", "<span class=\"frac\"><span class=\"num\">40</span><span class=\"den\">3</span></span> = <span class=\"mixed-num\"><span>13</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>"], ["c) <span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">4</span></span> × 2", "<span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">2</span></span> = <span class=\"mixed-num\"><span>6</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"], ["d) 9 × <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>", "<span class=\"frac\"><span class=\"num\">45</span><span class=\"den\">6</span></span> = <span class=\"mixed-num\"><span>7</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"]] };
+let g5Open = true;
+function renderG5() {
+  const g = document.getElementById("g5");
+  const pairs = g5Data[currentLang];
+  g.innerHTML = pairs.map(([k, v]) => `
+    <div class="ex-item">
+      <span>${k}</span>
+      <span style="color:var(--emerald);display:inline-flex;align-items:center;gap:4px;">${g5Open ? v : "?"}</span>
+    </div>
+  `).join("");
+  document.getElementById("tog5Btn").querySelector("span").textContent = g5Open ? i18n[currentLang].hideAnswers : i18n[currentLang].showAnswers;
+}
+function toggleGrid5() { g5Open = !g5Open; renderG5(); playSuccess(); }
+
+const quizData = [{ q: { kaa: "1. <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> × 2 kóbeymesi neshege teń?", uz: "1. <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> × 2 ko‘paytmasi nechaga teng?", ru: "1. Чему равно произведение <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> × 2?" }, opts: ["3", "6", "<span class=\"mixed-num\"><span>1</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>"], ans: 0 }, { q: { kaa: "2. 4 × <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> kóbeymesi neshege teń?", uz: "2. 4 × <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span> ko‘paytmasi nechaga teng?", ru: "2. Чему равно произведение 4 × <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">3</span></span>?" }, opts: ["<span class=\"mixed-num\"><span>7</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>", "<span class=\"mixed-num\"><span>9</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>", "<span class=\"mixed-num\"><span>10</span><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span></span>"], ans: 1 }, { q: { kaa: "3. <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> × 4 kóbeymesin tabıń:", uz: "3. <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> × 4 ko‘paytmasini toping:", ru: "3. Найдите произведение <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> × 4:" }, opts: ["8", "20", "10"], ans: 2 }];
+let quizSolved = [false, false, false], quizScore = 0;
+function renderQuiz() {
+  const wrap = document.getElementById("quizContainer"); wrap.innerHTML = "";
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement("div"); card.className = "quiz-card";
+    let optsHtml = "";
+    item.opts.forEach((o, oIdx) => {
+      optsHtml += `<button class="quiz-opt" onclick="answerQuiz(${qIdx}, ${oIdx}, this)">${o}</button>`;
+    });
+    card.innerHTML = `<div class="quiz-q">${item.q[currentLang]}</div><div>${optsHtml}</div>`;
+    wrap.appendChild(card);
+  });
+  document.getElementById("quizScoreText").textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+}
+function answerQuiz(qIdx, oIdx, btn) {
+  if (quizSolved[qIdx]) return;
+  if (oIdx === quizData[qIdx].ans) {
+    btn.classList.add("correct"); quizSolved[qIdx] = true; quizScore++;
+    document.getElementById("quizScoreText").textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+    playSuccess();
+  } else { btn.classList.add("wrong"); playError(); }
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (i18n[lang][k]) el.innerHTML = i18n[lang][k];
+  });
+  renderStep2();
+  renderList3();
+  renderG4();
+  renderG5();
+  renderQuiz();
+}
+document.querySelectorAll(".lang-btn").forEach(btn => { btn.onclick = () => { applyLanguage(btn.dataset.lang); playTone(550, 0.08); }; });
+
+renderDots();
+(function () {
+  const qLang = new URLSearchParams(window.location.search).get("lang");
+  applyLanguage(qLang && i18n[qLang] ? qLang : "kaa");
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.type === "setLang" && i18n[e.data.lang]) {
+      applyLanguage(e.data.lang);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* ============================================================
+   MathKAA Interactive SVG Animations
+   Hover (180-250ms), Click (250-400ms), Reduced Motion Support
+   ============================================================ */
+.mk-tile-card {
+  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 210ms ease,
+              border-color 210ms ease;
+}
+
+.mk-tile-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--mk-blue);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.14);
+}
+
+.mk-tile-card:active,
+.mk-nav-item:active {
+  transform: scale(0.97);
+}
+
+.mk-svg {
+  overflow: visible;
+}
+
+.mk-svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 220ms ease, opacity 220ms ease, stroke-dashoffset 280ms ease;
+}
+
+/* Individual per-module SVG micro-animations on hover */
+.mk-nav-item:hover .mk-svg-home .anim-lift,
+.mk-tile-card:hover .mk-svg-home .anim-lift {
+  transform: translateY(-2.5px);
+}
+
+.mk-nav-item:hover .mk-svg-lessons .anim-page,
+.mk-tile-card:hover .mk-svg-lessons .anim-page {
+  transform: skewY(-5deg) scaleX(1.06);
+}
+
+.mk-nav-item:hover .mk-svg-visuals .anim-liquid,
+.mk-tile-card:hover .mk-svg-visuals .anim-liquid {
+  transform: translateY(-1.5px) rotate(-4deg);
+}
+
+.mk-nav-item:hover .mk-svg-eboard .anim-line,
+.mk-tile-card:hover .mk-svg-eboard .anim-line {
+  transform: translate(1.5px, -1.5px) scale(1.06);
+}
+
+.mk-nav-item:hover .mk-svg-diagnostics .anim-bar1,
+.mk-tile-card:hover .mk-svg-diagnostics .anim-bar1 {
+  transform: scaleY(1.22);
+  transform-origin: bottom;
+}
+
+.mk-nav-item:hover .mk-svg-diagnostics .anim-bar2,
+.mk-tile-card:hover .mk-svg-diagnostics .anim-bar2 {
+  transform: scaleY(1.15);
+  transform-origin: bottom;
+}
+
+.mk-nav-item:hover .mk-svg-constructor .anim-check,
+.mk-tile-card:hover .mk-svg-constructor .anim-check {
+  transform: scale(1.15);
+}
+
+.mk-nav-item:hover .mk-svg-task .anim-shift,
+.mk-tile-card:hover .mk-svg-task .anim-shift {
+  transform: translateY(-2px);
+}
+
+.mk-nav-item:hover .mk-svg-play .anim-btn,
+.mk-tile-card:hover .mk-svg-play .anim-btn {
+  transform: scale(1.25);
+}
+
+.mk-nav-item:hover .mk-svg-tools .anim-open,
+.mk-tile-card:hover .mk-svg-tools .anim-open {
+  transform: rotate(12deg);
+}
+
+.mk-nav-item:hover .mk-svg-studio .anim-block,
+.mk-tile-card:hover .mk-svg-studio .anim-block {
+  transform: rotate(90deg);
+}
+
+.mk-nav-item:hover .mk-svg-motion .anim-play,
+.mk-tile-card:hover .mk-svg-motion .anim-play {
+  transform: translateX(2px) scale(1.12);
+}
+
+.mk-nav-item:hover .mk-svg-life .anim-spin,
+.mk-tile-card:hover .mk-svg-life .anim-spin {
+  transform: rotate(22deg);
+}
+
+.mk-nav-item:hover .mk-svg-live .anim-dot,
+.mk-tile-card:hover .mk-svg-live .anim-dot {
+  transform: scale(1.16);
+}
+
+.mk-nav-item:hover .mk-svg-library .anim-stack,
+.mk-tile-card:hover .mk-svg-library .anim-stack {
+  transform: translateY(-2px);
+}
+
+.mk-nav-item:hover .mk-svg-ai .anim-spark,
+.mk-tile-card:hover .mk-svg-ai .anim-spark {
+  transform: scale(1.25) rotate(18deg);
+}
+
+.mk-nav-item:hover .mk-svg-analytics .anim-trend,
+.mk-tile-card:hover .mk-svg-analytics .anim-trend {
+  transform: translate(1.5px, -1.5px);
+}
+
+.mk-nav-item:hover .mk-svg-community .anim-node,
+.mk-tile-card:hover .mk-svg-community .anim-node {
+  transform: scale(1.18);
+}
+
+/* Click feedback animation (320ms) */
+.is-clicking .mk-svg {
+  animation: mkIconPulse var(--dur-click) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mkIconPulse {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.84) rotate(-6deg); }
+  75%  { transform: scale(1.14) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

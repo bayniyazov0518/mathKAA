@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Úshmúyeshlik Maydanı Merganı | Ámeliy Sınaw</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 60%, #1e3a8a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .game-shell {
+      width: min(880px, 100%);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(52, 211, 153, 0.3);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .title-wrap h1 { font-size: 1.45rem; font-weight: 800; color: #34d399; }
+    .title-wrap p { font-size: 0.9rem; color: #cbd5e1; margin-top: 4px; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(30,41,59,0.8); color: #e2e8f0; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: #059669; border-color: #34d399; color: #fff; }
+    .board {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: center;
+    }
+    @media (max-width: 720px) { .board { grid-template-columns: 1fr; } }
+    .svg-box {
+      background: #f8fafc; border-radius: 16px; padding: 14px; text-align: center;
+    }
+    .info-box {
+      background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 16px; padding: 18px;
+    }
+    .score-pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
+      padding: 5px 12px; border-radius: 99px; font-weight: 800; margin-bottom: 10px;
+    }
+    .q-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; color: #fde68a; }
+    .opts { display: grid; gap: 10px; margin-bottom: 14px; }
+    .opt-btn {
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.9); color: #f8fafc; font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; text-align: left;
+    }
+    .opt-btn:hover { border-color: #38bdf8; }
+    .opt-btn.correct { background: #059669; border-color: #34d399; }
+    .opt-btn.wrong { background: #dc2626; border-color: #f87171; }
+    .fb { min-height: 24px; font-weight: 700; margin-bottom: 10px; }
+    .ctrl-btn {
+      padding: 9px 16px; border-radius: 10px; border: none; font-weight: 800;
+      background: #38bdf8; color: #0f172a; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <div class="top-bar">
+      <div class="title-wrap">
+        <h1 id="gTitle">📐 Úshmúyeshlik Maydanı Merganı</h1>
+        <p id="gSub">Ultan (a) hám biyiklik (h) arqalı maydandı tabıń!</p>
+      </div>
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+        <button type="button" class="lang-btn" data-lang="uz">O‘Z</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="svg-box">
+        <svg id="triSvg" viewBox="0 0 320 220" width="100%" height="220"></svg>
+      </div>
+      <div class="info-box">
+        <div class="score-pill" id="scorePill">Upay: 0 | 1 / 6</div>
+        <div class="q-title" id="qTitle">S = ½ × a × h = ?</div>
+        <div class="opts" id="optsWrap"></div>
+        <div class="fb" id="fb"></div>
+        <button type="button" class="ctrl-btn" id="nextBtn">Keyingi figuralı esap →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      kaa: {
+        title: "📐 Úshmúyeshlik Maydanı Merganı",
+        sub: "Ultan (a) hám biyiklik (h) arqalı maydandı tabıń!",
+        score: "Upay", next: "Keyingi figuralı esap →", restart: "🔄 Qayta baslaw",
+        ok: "✅ Ájayıp! Durıs esapladıńız!", bad: "❌ Qáte! S = ½ × a × h = ",
+        unit: "sm²", qPrefix: "Maydandı tabıń: a = {a} sm, h = {h} sm"
+      },
+      uz: {
+        title: "📐 Uchburchak Yuzi Mergani",
+        sub: "Asos (a) va balandlik (h) orqali yuzani toping!",
+        score: "Ball", next: "Keyingi chizma →", restart: "🔄 Qayta boshlash",
+        ok: "✅ Ajoyib! To‘g‘ri topdingiz!", bad: "❌ Xato! S = ½ × a × h = ",
+        unit: "sm²", qPrefix: "Yuzini toping: a = {a} sm, h = {h} sm"
+      },
+      ru: {
+        title: "📐 Охотник за Площадью",
+        sub: "Найдите площадь треугольника по основанию (a) и высоте (h)!",
+        score: "Очки", next: "Следующий треугольник →", restart: "🔄 Начать заново",
+        ok: "✅ Отлично! Верно!", bad: "❌ Ошибка! S = ½ × a × h = ",
+        unit: "см²", qPrefix: "Найдите площадь: a = {a} см, h = {h} см"
+      }
+    };
+
+    const CASES = [
+      { a: 10, h: 6, topX: 165, opts: [30, 60, 16, 20] },
+      { a: 12, h: 5, topX: 60, opts: [30, 60, 34, 24] },
+      { a: 8, h: 9, topX: 280, opts: [36, 72, 17, 40] },
+      { a: 14, h: 4, topX: 140, opts: [28, 56, 18, 42] },
+      { a: 9, h: 8, topX: 190, opts: [36, 72, 27, 45] },
+      { a: 16, h: 5, topX: 90, opts: [40, 80, 21, 50] }
+    ];
+
+    let lang = "kaa", idx = 0, score = 0, locked = false;
+
+    function applyLanguage(nextLang) {
+      if (!I18N[nextLang]) return;
+      lang = nextLang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const t = I18N[lang];
+      document.getElementById("gTitle").textContent = t.title;
+      document.getElementById("gSub").textContent = t.sub;
+      renderCase();
+    }
+
+    function renderCase() {
+      locked = false;
+      const c = CASES[idx];
+      const t = I18N[lang];
+      const ans = (c.a * c.h) / 2;
+      document.getElementById("scorePill").textContent = `${t.score}: ${score} | ${idx + 1} / ${CASES.length}`;
+      document.getElementById("qTitle").textContent = t.qPrefix.replace("{a}", c.a).replace("{h}", c.h);
+      document.getElementById("fb").textContent = "";
+      document.getElementById("nextBtn").textContent = idx < CASES.length - 1 ? t.next : t.restart;
+
+      const svg = document.getElementById("triSvg");
+      const x1 = 50, x2 = 240, yBase = 175, yTop = 42;
+      const extLine = c.topX > x2 ? `<line x1="${x2}" y1="${yBase}" x2="${c.topX}" y2="${yBase}" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4"/>` : "";
+      svg.innerHTML = `
+        ${extLine}
+        <polygon points="${x1},${yBase} ${x2},${yBase} ${c.topX},${yTop}" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="3"/>
+        <line x1="${c.topX}" y1="${yTop}" x2="${c.topX}" y2="${yBase}" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5,4"/>
+        <text x="${(x1 + x2) / 2}" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">a = ${c.a}</text>
+        <text x="${c.topX + 8}" y="112" font-size="14" font-weight="800" fill="#e11d48">h = ${c.h}</text>
+      `;
+
+      const wrap = document.getElementById("optsWrap");
+      wrap.innerHTML = "";
+      c.opts.forEach(val => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.textContent = `${val} ${t.unit}`;
+        b.onclick = () => {
+          if (locked) return;
+          locked = true;
+          if (val === ans) {
+            b.classList.add("correct");
+            score += 10;
+            document.getElementById("fb").textContent = t.ok;
+          } else {
+            b.classList.add("wrong");
+            document.getElementById("fb").textContent = `${t.bad}${ans} ${t.unit}`;
+          }
+          document.getElementById("scorePill").textContent = `${t.score}: ${score} | ${idx + 1} / ${CASES.length}`;
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    document.getElementById("nextBtn").onclick = () => {
+      if (idx < CASES.length - 1) idx++;
+      else { idx = 0; score = 0; }
+      renderCase();
+    };
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => applyLanguage(btn.dataset.lang);
+    });
+
+    const qLang = new URLSearchParams(window.location.search).get("lang");
+    applyLanguage(qLang && I18N[qLang] ? qLang : "kaa");
+    window.addEventListener("message", function (e) {
+      if (e.data && e.data.type === "setLang" && I18N[e.data.lang]) {
+        applyLanguage(e.data.lang);
+      }
+    });
+  </script>
+</body>
+</html>

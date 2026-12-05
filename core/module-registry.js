@@ -1,0 +1,347 @@
+/**
+ * MathKAA Central Module Registry
+ * Single source of truth for Sidebar, Dashboard Cards, Global Search & Future Modules.
+ */
+(function () {
+  "use strict";
+
+  const MODULES = [
+    // ---------- Core Active Modules ----------
+    {
+      id: "home",
+      brandSuffix: "Oray",
+      brandName: "KAAOray",
+      group: "core",
+      status: "active",
+      route: "home",
+      icon: "home",
+      color: "#2563EB",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-home",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Bas bet", desc: "Interaktiv dashboard, real statistika hám tez kiriw" },
+        uz: { label: "Bosh sahifa", desc: "Interaktiv dashboard, real statistika va tezkor kirish" },
+        ru: { label: "Главная", desc: "Интерактивный дашборд, статистика и быстрый доступ" }
+      }
+    },
+    {
+      id: "lessons",
+      brandSuffix: "Sabaq",
+      brandName: "KAASabaq",
+      group: "core",
+      status: "active",
+      route: "lessons",
+      icon: "lessons",
+      color: "#F59E0B",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-lessons",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Interaktiv sabaqlar", desc: "5–11-klass sabaqları, slaydlar hám 45 minutlıq scenariyler" },
+        uz: { label: "Interaktiv darslar", desc: "5–11-sinf darslari, slaydlar va 45 daqiqalik ssenariylar" },
+        ru: { label: "Интерактивные уроки", desc: "Уроки 5–11 классов, слайды и сценарии 45 минут" }
+      }
+    },
+    {
+      id: "visuals",
+      brandSuffix: "Lab",
+      brandName: "KAALab",
+      group: "core",
+      status: "active",
+      route: "visuals",
+      icon: "visuals",
+      color: "#0D9488",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-visuals",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Virtual laboratoriyalar", desc: "GeoGebra, Scratch, Blockly hám Desmos interaktiv modelleri" },
+        uz: { label: "Virtual laboratoriyalar", desc: "GeoGebra, Scratch, Blockly va Desmos interaktiv modellari" },
+        ru: { label: "Виртуальные лаборатории", desc: "Интерактивные модели GeoGebra, Scratch, Blockly и Desmos" }
+      }
+    },
+    {
+      id: "eboard",
+      brandSuffix: "Doska",
+      brandName: "KAADoska",
+      group: "core",
+      status: "active",
+      route: "eboard",
+      icon: "eboard",
+      color: "#16A34A",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-eboard",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Elektron doska", desc: "Tolıq ekranlı sızıw, geometriya, grafik hám transportir" },
+        uz: { label: "Elektron doska", desc: "To‘liq ekranli chizish, geometriya, grafik va transportir" },
+        ru: { label: "Электронная доска", desc: "Полноэкранная доска: черчение, графики и транспортир" }
+      }
+    },
+    {
+      id: "diagnostics",
+      brandSuffix: "Baha",
+      brandName: "KAABaha",
+      group: "core",
+      status: "active",
+      route: "diagnostics",
+      icon: "diagnostics",
+      color: "#4F46E5",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-diagnostics",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Diagnostika hám bahalaw", desc: "Vizual testler, Blum dárejeleri hám nátiyjeler tariyxı" },
+        uz: { label: "Diagnostika va baholash", desc: "Vizual testlar, Blum darajalari va natijalar tarixi" },
+        ru: { label: "Диагностика и оценивание", desc: "Визуальные тесты, уровни Блума и история оценок" }
+      }
+    },
+    {
+      id: "constructor",
+      brandSuffix: "Sınaw",
+      brandName: "KAASınaw",
+      group: "core",
+      status: "active",
+      route: "constructor",
+      icon: "constructor",
+      color: "#EA580C",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-constructor",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Ámeliy sınawlar", desc: "Interaktiv .html oyınlar hám ámeliy ekspediciya tapsırmaları" },
+        uz: { label: "Amaliy sinovlar", desc: "Interaktiv .html o‘yinlar va amaliy ekspeditsiya topshiriqlari" },
+        ru: { label: "Практические задания", desc: "Интерактивные .html игры и практические квесты" }
+      }
+    },
+
+    // ---------- Future Expansion Modules ----------
+    {
+      id: "task",
+      brandSuffix: "Tapsırma",
+      brandName: "KAATapsırma",
+      group: "future",
+      status: "soon",
+      route: "soon:task",
+      icon: "task",
+      color: "#6366F1",
+      permissions: ["teacher", "admin"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Tapsırmalar konstruktorı", desc: "Sabaqlar ushın óz betinshe tapsırmalar dúziw" },
+        uz: { label: "Topshiriqlar konstruktori", desc: "Darslar uchun mustaqil topshiriqlar tuzish" },
+        ru: { label: "Конструктор заданий", desc: "Создание индивидуальных заданий для уроков" }
+      }
+    },
+    {
+      id: "play",
+      brandSuffix: "Oyın",
+      brandName: "KAAOyın",
+      group: "future",
+      status: "soon",
+      route: "soon:play",
+      icon: "play",
+      color: "#8B5CF6",
+      permissions: ["student", "teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Matematikalıq oyınlar", desc: "Turnirler hám klasslar aralıq oyın modulları" },
+        uz: { label: "Matematik o‘yinlar", desc: "Turnirlar va sinflararo o‘yin modullari" },
+        ru: { label: "Математические игры", desc: "Турнирные и межклассные игровые модули" }
+      }
+    },
+    {
+      id: "tools",
+      brandSuffix: "Qural",
+      brandName: "KAAQural",
+      group: "future",
+      status: "soon",
+      route: "soon:tools",
+      icon: "tools",
+      color: "#0284C7",
+      permissions: ["teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Muǵallim quralları", desc: "Taymer, toparǵa bóliw hám tez shınıǵıw quralları" },
+        uz: { label: "O‘qituvchi vositalari", desc: "Taymer, guruhga bo‘lish va tezkor mashq vositalari" },
+        ru: { label: "Инструменты учителя", desc: "Таймер, деление на группы и экспресс-инструменты" }
+      }
+    },
+    {
+      id: "studio",
+      brandSuffix: "Jarat",
+      brandName: "KAAJarat",
+      group: "future",
+      status: "soon",
+      route: "soon:studio",
+      icon: "studio",
+      color: "#2563EB",
+      permissions: ["teacher", "admin"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Sabaq konstruktorı", desc: "Modullıq bloklardan jańa sabaq jıynaw studiyası" },
+        uz: { label: "Dars konstruktori", desc: "Modulli bloklardan yangi dars yig‘ish studiyasi" },
+        ru: { label: "Конструктор уроков", desc: "Студия сборки уроков из модульных блоков" }
+      }
+    },
+    {
+      id: "motion",
+      brandSuffix: "Háreket",
+      brandName: "KAAHáreket",
+      group: "future",
+      status: "soon",
+      route: "soon:motion",
+      icon: "motion",
+      color: "#9333EA",
+      permissions: ["student", "teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Matematikalıq animaciyalar", desc: "Teoremalardıń basqıshpa-basqısh video-animaciyası" },
+        uz: { label: "Matematik animatsiyalar", desc: "Teoremalarning bosqichma-bosqich animatsiyasi" },
+        ru: { label: "Математические анимации", desc: "Пошаговые визуальные анимации теорем" }
+      }
+    },
+    {
+      id: "life",
+      brandSuffix: "Turmıs",
+      brandName: "KAATurmıs",
+      group: "future",
+      status: "soon",
+      route: "soon:life",
+      icon: "life",
+      color: "#059669",
+      permissions: ["student", "teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Turmıslıq matematika", desc: "PISA tiykarındaǵı kúndelikli ámeliy keyslar" },
+        uz: { label: "Hayotiy matematika", desc: "PISA asosidagi kundalik amaliy keyslar" },
+        ru: { label: "Математика в жизни", desc: "Практические жизненные кейсы формата PISA" }
+      }
+    },
+    {
+      id: "live",
+      brandSuffix: "Klass",
+      brandName: "KAAKlass",
+      group: "future",
+      status: "soon",
+      route: "soon:live",
+      icon: "live",
+      color: "#0891B2",
+      permissions: ["teacher", "student"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Interaktiv klass", desc: "Real waqıtta klass penen birge islesiw" },
+        uz: { label: "Interaktiv sinf", desc: "Real vaqtda sinf bilan birgalikda ishlash" },
+        ru: { label: "Интерактивный класс", desc: "Совместная работа с классом в реальном времени" }
+      }
+    },
+    {
+      id: "library",
+      brandSuffix: "Kitap",
+      brandName: "KAAKitap",
+      group: "future",
+      status: "soon",
+      route: "soon:library",
+      icon: "library",
+      color: "#D97706",
+      permissions: ["student", "teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Elektron kitapxana", desc: "Sabaqlıqlar, formulalar hám metodikalıq qollanbalar" },
+        uz: { label: "Elektron kutubxona", desc: "Darsliklar, formulalar va metodik qo‘llanmalar" },
+        ru: { label: "Электронная библиотека", desc: "Учебники, справочники формул и пособия" }
+      }
+    },
+    {
+      id: "ai",
+      brandSuffix: "Aqıl",
+      brandName: "KAAAqıl",
+      group: "future",
+      status: "soon",
+      route: "soon:ai",
+      icon: "ai",
+      color: "#2563EB",
+      permissions: ["student", "teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Aqıllı járdemshi", desc: "Oqıwshılar ushın qádemlik másláhát beriwshi" },
+        uz: { label: "Aqlli yordamchi", desc: "O‘quvchilar uchun bosqichma-bosqich maslahatchi" },
+        ru: { label: "ИИ-помощник", desc: "Пошаговый интеллектуальный помощник по задачам" }
+      }
+    },
+    {
+      id: "analytics",
+      brandSuffix: "Tallaw",
+      brandName: "KAATallaw",
+      group: "future",
+      status: "soon",
+      route: "soon:analytics",
+      icon: "analytics",
+      color: "#0284C7",
+      permissions: ["teacher", "admin"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Nátiyjeler analitikası", desc: "Klass hám oqıwshı jetiskenlikleriniń dinamikası" },
+        uz: { label: "Natijalar tahlili", desc: "Sinf va o‘quvchi yutuqlari dinamikasi" },
+        ru: { label: "Аналитика результатов", desc: "Динамика успеваемости классов и учеников" }
+      }
+    },
+    {
+      id: "community",
+      brandSuffix: "Jámaat",
+      brandName: "KAAJámaat",
+      group: "future",
+      status: "soon",
+      route: "soon:community",
+      icon: "community",
+      color: "#64748B",
+      permissions: ["teacher"],
+      componentReference: null,
+      version: "planned",
+      translations: {
+        kaa: { label: "Muǵallimler jámááti", desc: "Metodikalıq tájiriybe hám avtorlıq sabaqlar almasıwı" },
+        uz: { label: "O‘qituvchilar hamjamiyati", desc: "Metodik tajriba va mualliflik darslar almashinuvi" },
+        ru: { label: "Сообщество учителей", desc: "Обмен методическим опытом и разработками" }
+      }
+    }
+  ];
+
+  function formatBrandHtml(mod) {
+    return `<span class="kaa-k">K</span><span class="kaa-a1">A</span><span class="kaa-a2">A</span>${mod.brandSuffix}`;
+  }
+
+  function registerModule(modDef) {
+    if (!modDef || !modDef.id) return false;
+    const idx = MODULES.findIndex((m) => m.id === modDef.id);
+    if (idx >= 0) MODULES[idx] = modDef;
+    else MODULES.push(modDef);
+    return true;
+  }
+
+  function getAll() {
+    return MODULES;
+  }
+
+  function getById(id) {
+    return MODULES.find((m) => m.id === id) || null;
+  }
+
+  window.ModuleRegistry = {
+    MODULES,
+    getAll,
+    getById,
+    registerModule,
+    formatBrandHtml
+  };
+})();

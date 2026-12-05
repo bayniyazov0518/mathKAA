@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5-klass Matematika | 2-tema: 10 millionǵa shekemgi sanlar</title>
+<style>
+  :root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #dbeafe;
+    --emerald: #059669;
+    --emerald-light: #d1fae5;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --rose: #e11d48;
+    --rose-light: #ffe4e6;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .topbar {
+    height: 68px;
+    background: #ffffff;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .lesson-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .grade-pill {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .lesson-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary-dark);
+  }
+
+  .icon-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .icon-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  .lang-group {
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .lang-btn.active { background: var(--primary); color: #ffffff; }
+
+  .stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-width: 1360px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid #e2e8f0;
+    padding: 24px 32px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .slide.active { display: flex; }
+
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .slide-heading { font-size: 25px; font-weight: 800; color: var(--primary-dark); }
+  .slide-sub { font-size: 16px; color: var(--text-muted); font-weight: 500; }
+
+  #drawCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+  }
+  #drawCanvas.drawing-active { pointer-events: auto; cursor: crosshair; }
+
+  .draw-toolbar {
+    position: absolute;
+    top: 80px;
+    right: 36px;
+    z-index: 35;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+  .draw-toolbar.visible { display: flex; }
+
+  .color-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #94a3b8;
+    cursor: pointer;
+  }
+  .color-dot.selected { transform: scale(1.18); box-shadow: 0 0 0 2.5px #0f172a; }
+
+  .bottombar {
+    height: 66px;
+    background: #ffffff;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 30;
+  }
+
+  .progress-dots { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 34px; height: 12px; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: all 0.2s; }
+  .dot.active { width: 54px; background: var(--primary); }
+
+  .nav-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-btn:hover { background: var(--primary-dark); }
+  .nav-btn.secondary { background: #e2e8f0; color: var(--text-main); }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .info-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .question-banner {
+    background: var(--amber-light);
+    border-left: 6px solid var(--amber);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  .disc-controls-7 {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .disc-col {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .disc-label { font-size: 13px; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+  .disc-circle {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: #ffffff;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18), 0 4px 10px rgba(0,0,0,0.12);
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .c-1m   { background: #0f172a; }
+  .c-100k { background: #7c3aed; }
+  .c-10k  { background: #e11d48; }
+  .c-1k   { background: #d97706; }
+  .c-100  { background: #059669; }
+  .c-10   { background: #0891b2; }
+  .c-1    { background: #2563eb; }
+
+  .disc-count-row { display: flex; align-items: center; gap: 6px; }
+  .mini-step-btn { width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid #94a3b8; background: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .digit-display { font-size: 24px; font-weight: 900; min-width: 22px; text-align: center; color: var(--primary-dark); }
+
+  .number-readout {
+    background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+    border: 2px solid #93c5fd;
+    border-radius: 16px;
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .big-number { font-size: 36px; font-weight: 900; letter-spacing: 2px; color: var(--primary-dark); }
+  .expanded-sum { font-size: 19px; font-weight: 700; color: var(--emerald); }
+
+  .pill-choice {
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-choice.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .action-btn {
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+  }
+  .num-card {
+    width: 82px;
+    height: 104px;
+    border-radius: 16px;
+    border: 3px solid var(--primary);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    box-shadow: 0 8px 16px rgba(29, 78, 216, 0.12);
+  }
+
+  .place-table { width: 100%; border-collapse: collapse; font-size: 20px; text-align: center; }
+  .place-table th { background: var(--primary); color: #fff; padding: 10px; border: 2px solid #bfdbfe; font-size: 15px; }
+  .place-table td { padding: 12px; border: 2px solid #cbd5e1; font-weight: 800; font-size: 24px; background: #fff; }
+  .hl-same { background: #dbeafe !important; color: #1e40af; }
+  .hl-diff { background: #fef3c7 !important; color: #92400e; }
+  .hl-max  { background: #d1fae5 !important; color: #065f46; }
+
+  .chart-bars { display: flex; flex-direction: column; gap: 10px; }
+  .chart-row { display: grid; grid-template-columns: 160px 1fr 130px; align-items: center; gap: 12px; }
+  .chart-track { background: #e2e8f0; height: 28px; border-radius: 8px; overflow: hidden; }
+  .chart-fill { height: 100%; border-radius: 8px; transition: width 0.25s ease; }
+
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; }
+  .quiz-card { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .quiz-q { font-size: 18px; font-weight: 700; }
+  .quiz-opt { width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+  .quiz-opt.correct { background: var(--emerald-light); border-color: var(--emerald); color: #065f46; }
+  .quiz-opt.wrong { background: var(--rose-light); border-color: var(--rose); color: #9f1239; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="lesson-badge">
+      <span class="grade-pill" data-i18n="grade">5-klass</span>
+      <span class="lesson-title" data-i18n="lessonTitle">1. Natural sanlar: 10 millionǵa shekemgi sanlar</span>
+    </div>
+    <div class="top-controls">
+      <div class="timer-box">
+        <span>⏱</span>
+        <span id="timerText">45:00</span>
+        <button class="icon-btn" id="timerToggle" style="padding:4px 10px;font-size:13px;" data-i18n="start">Baslaw</button>
+      </div>
+      <button class="icon-btn" id="penToggleBtn">✏️ <span data-i18n="pen">Qálem</span></button>
+      <button class="icon-btn" id="soundToggleBtn">🔊</button>
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="kaa">KAA</button>
+        <button class="lang-btn" data-lang="uz">O‘Z</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="draw-toolbar" id="drawToolbar">
+    <span class="color-dot selected" data-color="#e11d48" style="background:#e11d48;"></span>
+    <span class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;"></span>
+    <span class="color-dot" data-color="#059669" style="background:#059669;"></span>
+    <span class="color-dot" data-color="#0f172a" style="background:#0f172a;"></span>
+    <button class="icon-btn" id="clearCanvasBtn" style="padding:5px 10px;font-size:14px;" data-i18n="clear">Tazalaw</button>
+  </div>
+
+  <main class="stage" id="stageArea">
+    <canvas id="drawCanvas"></canvas>
+
+    <!-- SLIDE 1: +1 000 000 TRACK -->
+    <section class="slide active" data-slide="0">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s1Title">1. 1 000 000 talap sanaw: 10 million</h2>
+        <span class="slide-sub" data-i18n="s1Sub">10 dana million = 10 000 000 (on million)</span>
+      </div>
+      <div class="info-card" style="text-align:center;">
+        <svg id="track10MSvg" viewBox="0 0 860 190" width="100%" height="190"></svg>
+        <div style="margin-top:12px;display:flex;justify-content:center;gap:12px;align-items:center;">
+          <button class="action-btn" id="stepMillionBtn" data-i18n="addMillionBtn">+ 1 000 000 qosıw</button>
+          <button class="pill-choice" id="resetMillionBtn" data-i18n="reset">Nóllew</button>
+        </div>
+      </div>
+      <div class="question-banner" data-i18n="s1Q">
+        10 × 1 000 000 = 10 000 000. Ózbekstan xalqı 36 millionnan aslam — bunı 7 hám 8 xanalı sanlar menen jazamız!
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 7-PLACE DISCS BUILDER -->
+    <section class="slide" data-slide="1">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s2Title">2. 7 xanalı sanlıq túymeler menen san dúziw</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-choice" onclick="setPreset7(3594627)">3 594 627</button>
+          <button class="pill-choice" onclick="setPreset7(4205136)">4 205 136</button>
+          <button class="pill-choice" onclick="setPreset7(7291406)">7 291 406</button>
+          <button class="pill-choice" onclick="setPreset7(0)" data-i18n="reset">Nóllew</button>
+        </div>
+      </div>
+      <div class="disc-controls-7" id="discControls7"></div>
+      <div class="number-readout">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-muted);" data-i18n="builtNum">Dúzilgen san:</div>
+          <div class="big-number" id="built7Text">3 594 627</div>
+        </div>
+        <div style="flex:1;min-width:260px;">
+          <div style="font-size:14px;font-weight:700;color:var(--text-muted);" data-i18n="classSplitLabel">3 klassqa bóliw:</div>
+          <div class="expanded-sum" id="classSplitText">3 000 000 + 594 000 + 627</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DIGIT CARDS 0-9 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s3Title">3. 0–9 Kartochkaları: Eń úlken hám eń kishi san</h2>
+        <button class="action-btn" id="shuffleCardsBtn" data-i18n="shuffleBtn">Kartochkalardı aralastırıw</button>
+      </div>
+      <div class="cards-row" id="digitCardsRow"></div>
+      <div class="number-readout">
+        <div>
+          <div style="font-size:15px;font-weight:700;color:var(--text-muted);" data-i18n="curCardNum">Házirgi 7 xanalı san:</div>
+          <div class="big-number" id="cardCurrentVal">7 291 406</div>
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:var(--emerald);" data-i18n="maxNumLabel">Eń úlken (Max):</div>
+          <div style="font-size:26px;font-weight:900;color:var(--emerald);" id="cardMaxVal">9 764 210</div>
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:var(--amber);" data-i18n="minNumLabel">Eń kishi (Min, 0 basında emes):</div>
+          <div style="font-size:26px;font-weight:900;color:var(--amber);" id="cardMinVal">1 024 679</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: COMPARE 7-DIGIT NUMBERS -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s4Title">4. 7 xanalı sanlardı salıstırıw</h2>
+        <button class="action-btn" id="cmp7StepBtn" data-i18n="nextStep">Keyingi qádemdi kórset</button>
+      </div>
+      <table class="place-table" id="cmp7Table">
+        <thead>
+          <tr>
+            <th>Mln</th><th>JM</th><th>OM</th><th>M</th><th>J</th><th>O</th><th>B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="c7A"><td>3</td><td>5</td><td>9</td><td>4</td><td>6</td><td>2</td><td>7</td></tr>
+          <tr id="c7B"><td>3</td><td>5</td><td>9</td><td>8</td><td>4</td><td>1</td><td>0</td></tr>
+          <tr id="c7C"><td>4</td><td>2</td><td>0</td><td>5</td><td>1</td><td>3</td><td>6</td></tr>
+        </tbody>
+      </table>
+      <div class="question-banner" id="cmp7Explain" data-i18n="s4Step0">
+        1-qádem: Eń sheptegi Millionlar xanasınan baslap salıstıramız.
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PAGE 12 EUROPE COUNTRIES -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s5Title">5. O‘ylab ko‘ring (12-b.): Evropa mámleketleri xalqı</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="threshBtns">
+          <button class="pill-choice" data-th="1000000">1 000 000</button>
+          <button class="pill-choice active" data-th="5000000">5 000 000</button>
+          <button class="pill-choice" data-th="7000000">7 000 000</button>
+          <button class="action-btn" id="sortCountriesBtn" data-i18n="sortBtn">Tártiplew</button>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="chart-bars" id="countriesChart"></div>
+      </div>
+      <div class="question-banner" id="countriesSummary"></div>
+    </section>
+
+    <!-- SLIDE 6: PAIR WORK 3-CLASS SPLIT -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s6Title">6. Jup bolıp shınıǵıw: 3 klassqa ajıratıń</h2>
+        <button class="action-btn" id="newPair7Btn" data-i18n="newTask">Jańa san beriw</button>
+      </div>
+      <div class="number-readout" style="justify-content:center;">
+        <span style="font-size:22px;font-weight:700;" data-i18n="targetNumber">Berilgen san:</span>
+        <span class="big-number" id="pair7Target">4 205 136</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="pair7Inputs"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="action-btn" id="checkPair7Btn" data-i18n="checkBtn">Juwaptı tekseriw</button>
+        <div style="font-size:20px;font-weight:800;" id="pair7Feedback"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: QUIZ -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s7Title">7. Bilimińizdi tekseriń</h2>
+        <div style="font-size:20px;font-weight:800;color:var(--emerald);" id="quizScoreText">Ball: 0 / 3</div>
+      </div>
+      <div class="quiz-grid" id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <button class="nav-btn secondary" id="prevSlideBtn">← <span data-i18n="prev">Aldınǵı</span></button>
+    <div class="progress-dots" id="progressDots"></div>
+    <button class="nav-btn" id="nextSlideBtn"><span data-i18n="next">Keyingi</span> →</button>
+  </footer>
+</div>
+
+<script>
+const i18n = {
+  kaa: {
+    grade: "5-klass",
+    lessonTitle: "1. Natural sanlar: 10 millionǵa shekemgi sanlar",
+    start: "Baslaw", pause: "Toqtatıw", pen: "Qálem", clear: "Tazalaw", prev: "Aldınǵı", next: "Keyingi", reset: "Nóllew",
+    s1Title: "1. 1 000 000 talap sanaw: 10 million", s1Sub: "10 dana million = 10 000 000 (on million)",
+    addMillionBtn: "+ 1 000 000 qosıw",
+    s1Q: "10 × 1 000 000 = 10 000 000. Úlken sanlardı millionlar, mıńlıqlar hám birlikler klassına ajıratıp oqıymız!",
+    s2Title: "2. 7 xanalı sanlıq túymeler menen san dúziw", builtNum: "Dúzilgen san:", classSplitLabel: "3 klassqa bóliw:",
+    p1m: "Million", p100k: "Júz mıń", p10k: "On mıń", p1k: "Mıń", p100: "Júzlik", p10: "Onlıq", p1: "Birlik",
+    s3Title: "3. 0–9 Kartochkaları: Eń úlken hám eń kishi san", shuffleBtn: "Kartochkalardı aralastırıw",
+    curCardNum: "Házirgi 7 xanalı san:", maxNumLabel: "Eń úlken (Max):", minNumLabel: "Eń kishi (Min, 0 basında emes):",
+    s4Title: "4. 7 xanalı sanlardı salıstırıw", nextStep: "Keyingi qádemdi kórset",
+    s4Step0: "1-qádem: Eń sheptegi Millionlar xanasınan baslap salıstıramız.",
+    s4Step1: "2-qádem: Millionlar xanasında 4 > 3, demek 4 205 136 — eń úlken san!",
+    s4Step2: "3-qádem: 3 594 627 hám 3 598 410 da Mıńlıqlar xanasında 4 < 8 → 3 594 627 < 3 598 410 < 4 205 136.",
+    s5Title: "5. O‘ylab ko‘ring (12-b.): Evropa mámleketleri xalqı", sortBtn: "Tártiplew",
+    s6Title: "6. Jup bolıp shınıǵıw: 3 klassqa ajıratıń", newTask: "Jańa san beriw", targetNumber: "Berilgen san:",
+    cMil: "Millionlar (× 1 000 000)", cTho: "Mıńlıqlar (× 1 000)", cUni: "Birlikler",
+    checkBtn: "Juwaptı tekseriw", correctMsg: "Ájayıp! Barlıq klasslar durıs tabıldı!", wrongMsg: "Qáte bar, qızıl katakshalardı tekseriń.",
+    s7Title: "7. Bilimińizdi tekseriń", scoreLabel: "Ball"
+  },
+  uz: {
+    grade: "5-sinf",
+    lessonTitle: "1. Natural sonlar: 10 milliongacha bo‘lgan sonlar",
+    start: "Boshlash", pause: "To‘xtatish", pen: "Qalam", clear: "Tozalash", prev: "Oldingi", next: "Keyingi", reset: "Nollash",
+    s1Title: "1. 1 000 000 talab sanash: 10 million", s1Sub: "10 ta million = 10 000 000 (o‘n million)",
+    addMillionBtn: "+ 1 000 000 qo‘shish",
+    s1Q: "10 × 1 000 000 = 10 000 000. Katta sonlarni millionlar, minglar va birliklar sinfiga ajratib o‘qiymiz!",
+    s2Title: "2. 7 xonali sonli tugmalar bilan son tuzish", builtNum: "Tuzilgan son:", classSplitLabel: "3 sinfga bo‘lish:",
+    p1m: "Million", p100k: "Yuz ming", p10k: "O‘n ming", p1k: "Ming", p100: "Yuzlik", p10: "O‘nlik", p1: "Birlik",
+    s3Title: "3. 0–9 Kartochkalari: Eng katta va eng kichik son", shuffleBtn: "Kartochkalarni aralashtirish",
+    curCardNum: "Hozirgi 7 xonali son:", maxNumLabel: "Eng katta (Max):", minNumLabel: "Eng kichik (Min, 0 boshida emas):",
+    s4Title: "4. 7 xonali sonlarni taqqoslash", nextStep: "Keyingi qadamni ko‘rsatish",
+    s4Step0: "1-qadam: Eng chapdagi Millionlar xonasidan boshlab taqqoslaymiz.",
+    s4Step1: "2-qadam: Millionlar xonasida 4 > 3, demak 4 205 136 — eng katta son!",
+    s4Step2: "3-qadam: 3 594 627 va 3 598 410 da Minglar xonasida 4 < 8 → 3 594 627 < 3 598 410 < 4 205 136.",
+    s5Title: "5. O‘ylab ko‘ring (12-b.): Yevropa davlatlari aholisi", sortBtn: "Saralash",
+    s6Title: "6. Juftlikda mashq: 3 sinfga ajrating", newTask: "Yangi son berish", targetNumber: "Berilgan son:",
+    cMil: "Millionlar (× 1 000 000)", cTho: "Minglar (× 1 000)", cUni: "Birliklar",
+    checkBtn: "Javobni tekshirish", correctMsg: "Ajoyib! Barcha sinflar to‘g‘ri topildi!", wrongMsg: "Xatolik bor, qizil katakchalarni tekshiring.",
+    s7Title: "7. Bilimingizni tekshiring", scoreLabel: "Ball"
+  },
+  ru: {
+    grade: "5 класс",
+    lessonTitle: "1. Натуральные числа: Числа до 10 миллионов",
+    start: "Старт", pause: "Пауза", pen: "Карандаш", clear: "Очистить", prev: "Назад", next: "Далее", reset: "Сброс",
+    s1Title: "1. Счёт по 1 000 000: 10 миллионов", s1Sub: "10 миллионов = 10 000 000",
+    addMillionBtn: "+ 1 000 000",
+    s1Q: "10 × 1 000 000 = 10 000 000. Большие числа читаем по классам: миллионы, тысячи и единицы!",
+    s2Title: "2. Сборка 7-значных чисел кнопками", builtNum: "Собранное число:", classSplitLabel: "Разделение на 3 класса:",
+    p1m: "Миллион", p100k: "Сот. тыс.", p10k: "Дес. тыс.", p1k: "Тысяча", p100: "Сотня", p10: "Десяток", p1: "Единица",
+    s3Title: "3. Карточки 0–9: Наибольшее и наименьшее число", shuffleBtn: "Перемешать карточки",
+    curCardNum: "Текущее 7-значное число:", maxNumLabel: "Наибольшее (Max):", minNumLabel: "Наименьшее (Min, ≠0 в начале):",
+    s4Title: "4. Сравнение 7-значных чисел", nextStep: "Следующий шаг",
+    s4Step0: "Шаг 1: Сравниваем слева направо начиная с разряда миллионов.",
+    s4Step1: "Шаг 2: В разряде миллионов 4 > 3, значит 4 205 136 — наибольшее!",
+    s4Step2: "Шаг 3: В числах 3 594 627 и 3 598 410 в разряде тысяч 4 < 8 → 3 594 627 < 3 598 410 < 4 205 136.",
+    s5Title: "5. Подумайте (с. 12): Население стран Европы", sortBtn: "Сортировать",
+    s6Title: "6. Работа в парах: Разбейте на 3 класса", newTask: "Новое число", targetNumber: "Заданное число:",
+    cMil: "Миллионы (× 1 000 000)", cTho: "Тысячи (× 1 000)", cUni: "Единицы",
+    checkBtn: "Проверить", correctMsg: "Отлично! Все классы определены верно!", wrongMsg: "Есть ошибка, проверьте красные поля.",
+    s7Title: "7. Проверьте знания", scoreLabel: "Баллы"
+  }
+};
+
+let currentLang = 'kaa';
+let currentSlide = 0;
+const totalSlides = 7;
+let soundEnabled = true;
+const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+let audioCtx = null;
+function playTone(freq = 520, dur = 0.08) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (_) {}
+}
+const playSuccess = () => { playTone(587, 0.09); setTimeout(() => playTone(880, 0.14), 90); };
+const playError = () => playTone(210, 0.16);
+
+/* SLIDE NAV */
+function renderDots() {
+  const wrap = document.getElementById('progressDots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentSlide ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    wrap.appendChild(d);
+  }
+}
+function goToSlide(idx) {
+  if (idx < 0 || idx >= totalSlides) return;
+  currentSlide = idx;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+  document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides - 1;
+  renderDots();
+  clearCanvas();
+  playTone(440, 0.06);
+}
+document.getElementById('prevSlideBtn').onclick = () => goToSlide(currentSlide - 1);
+document.getElementById('nextSlideBtn').onclick = () => goToSlide(currentSlide + 1);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+  if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+});
+
+/* TIMER */
+let secondsLeft = 45 * 60;
+let timerRunning = false;
+let timerInterval = null;
+function updateTimerDisplay() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+}
+document.getElementById('timerToggle').onclick = () => {
+  timerRunning = !timerRunning;
+  document.getElementById('timerToggle').textContent = timerRunning ? i18n[currentLang].pause : i18n[currentLang].start;
+  if (timerRunning) {
+    timerInterval = setInterval(() => {
+      if (secondsLeft > 0) { secondsLeft--; updateTimerDisplay(); }
+      else { clearInterval(timerInterval); playSuccess(); }
+    }, 1000);
+  } else clearInterval(timerInterval);
+};
+document.getElementById('soundToggleBtn').onclick = (e) => {
+  soundEnabled = !soundEnabled;
+  e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇';
+};
+
+/* PEN OVERLAY */
+const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
+let penActive = false, isDrawing = false, penColor = '#e11d48';
+function resizeCanvas() {
+  const rect = document.getElementById('stageArea').getBoundingClientRect();
+  canvas.width = rect.width; canvas.height = rect.height;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+document.getElementById('penToggleBtn').onclick = () => {
+  penActive = !penActive;
+  document.getElementById('penToggleBtn').classList.toggle('active', penActive);
+  document.getElementById('drawToolbar').classList.toggle('visible', penActive);
+  canvas.classList.toggle('drawing-active', penActive);
+};
+document.getElementById('clearCanvasBtn').onclick = clearCanvas;
+document.querySelectorAll('.color-dot').forEach(dot => {
+  dot.onclick = () => {
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+    dot.classList.add('selected');
+    penColor = dot.dataset.color;
+  };
+});
+function getPos(e) {
+  const r = canvas.getBoundingClientRect();
+  const cx = e.touches ? e.touches[0].clientX : e.clientX;
+  const cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: cx - r.left, y: cy - r.top };
+}
+canvas.addEventListener('mousedown', (e) => { if (!penActive) return; isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', (e) => { if (!isDrawing || !penActive) return; const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+window.addEventListener('mouseup', () => { isDrawing = false; });
+
+/* SLIDE 1: +1 000 000 TRACK */
+let milSteps = 4;
+function render10MTrack() {
+  const svg = document.getElementById('track10MSvg');
+  let html = `<line x1="50" y1="115" x2="810" y2="115" stroke="#94a3b8" stroke-width="4"/>`;
+  for (let i = 0; i <= 10; i++) {
+    const x = 50 + i * 76;
+    const reached = i <= milSteps;
+    if (i > 0 && reached) {
+      html += `<path d="M ${x - 76} 115 A 38 38 0 0 1 ${x} 115" fill="none" stroke="#1d4ed8" stroke-width="3"/>`;
+    }
+    html += `<circle cx="${x}" cy="115" r="${reached ? 8 : 5}" fill="${reached ? '#059669' : '#cbd5e1'}"/>`;
+    if (i === 0 || i === milSteps || i === 10 || i % 2 === 0) {
+      html += `<text x="${x}" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="${i === milSteps ? '#1e3a8a' : '#475569'}">${i === 0 ? '0' : i + 'M'}</text>`;
+    }
+  }
+  html += `<text x="430" y="45" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">${milSteps} × 1 000 000 = ${fmt(milSteps * 1000000)}</text>`;
+  svg.innerHTML = html;
+}
+document.getElementById('stepMillionBtn').onclick = () => {
+  milSteps = milSteps < 10 ? milSteps + 1 : 1;
+  playSuccess();
+  render10MTrack();
+};
+document.getElementById('resetMillionBtn').onclick = () => { milSteps = 1; playTone(380, 0.08); render10MTrack(); };
+
+/* SLIDE 2: 7-PLACE BUILDER */
+const place7 = [
+  { key: 'p1m', val: 1000000, cls: 'c-1m', count: 3, lbl: '1M' },
+  { key: 'p100k', val: 100000, cls: 'c-100k', count: 5, lbl: '100k' },
+  { key: 'p10k', val: 10000, cls: 'c-10k', count: 9, lbl: '10k' },
+  { key: 'p1k', val: 1000, cls: 'c-1k', count: 4, lbl: '1k' },
+  { key: 'p100', val: 100, cls: 'c-100', count: 6, lbl: '100' },
+  { key: 'p10', val: 10, cls: 'c-10', count: 2, lbl: '10' },
+  { key: 'p1', val: 1, cls: 'c-1', count: 7, lbl: '1' }
+];
+function renderDiscs7() {
+  const wrap = document.getElementById('discControls7');
+  wrap.innerHTML = '';
+  place7.forEach((p, idx) => {
+    const col = document.createElement('div');
+    col.className = 'disc-col';
+    col.innerHTML = `
+      <div class="disc-label">${i18n[currentLang][p.key]}</div>
+      <div class="disc-circle ${p.cls}" onclick="changeDisc7(${idx}, 1)">${p.lbl}</div>
+      <div class="disc-count-row">
+        <button class="mini-step-btn" onclick="changeDisc7(${idx}, -1)">−</button>
+        <div class="digit-display">${p.count}</div>
+        <button class="mini-step-btn" onclick="changeDisc7(${idx}, 1)">+</button>
+      </div>`;
+    wrap.appendChild(col);
+  });
+  const total = place7.reduce((s, p) => s + p.count * p.val, 0);
+  const m = Math.floor(total / 1000000) * 1000000;
+  const t = Math.floor((total % 1000000) / 1000) * 1000;
+  const u = total % 1000;
+  document.getElementById('built7Text').textContent = fmt(total);
+  document.getElementById('classSplitText').textContent = `${fmt(m)} + ${fmt(t)} + ${u}`;
+}
+function changeDisc7(idx, d) {
+  place7[idx].count = (place7[idx].count + d + 10) % 10;
+  playTone(360 + idx * 50, 0.08);
+  renderDiscs7();
+}
+function setPreset7(num) {
+  const s = String(num).padStart(7, '0');
+  for (let i = 0; i < 7; i++) place7[i].count = parseInt(s[i], 10);
+  playSuccess();
+  renderDiscs7();
+}
+
+/* SLIDE 3: 0-9 CARDS */
+let cardDigits = [7, 2, 9, 1, 4, 0, 6];
+function renderCards() {
+  document.getElementById('digitCardsRow').innerHTML = cardDigits.map(d => `<div class="num-card">${d}</div>`).join('');
+  document.getElementById('cardCurrentVal').textContent = fmt(parseInt(cardDigits.join(''), 10));
+  const maxArr = [...cardDigits].sort((a, b) => b - a);
+  const minArr = [...cardDigits].sort((a, b) => a - b);
+  if (minArr[0] === 0) {
+    const nz = minArr.findIndex(x => x > 0);
+    if (nz > 0) [minArr[0], minArr[nz]] = [minArr[nz], minArr[0]];
+  }
+  document.getElementById('cardMaxVal').textContent = fmt(parseInt(maxArr.join(''), 10));
+  document.getElementById('cardMinVal').textContent = fmt(parseInt(minArr.join(''), 10));
+}
+document.getElementById('shuffleCardsBtn').onclick = () => {
+  const pool = [0,1,2,3,4,5,6,7,8,9];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  cardDigits = pool.slice(0, 7);
+  if (cardDigits[0] === 0) [cardDigits[0], cardDigits[1]] = [cardDigits[1], cardDigits[0]];
+  playSuccess();
+  renderCards();
+};
+
+/* SLIDE 4: COMPARE */
+let cmp7Step = 0;
+document.getElementById('cmp7StepBtn').onclick = () => {
+  cmp7Step = (cmp7Step + 1) % 3;
+  const rows = ['c7A', 'c7B', 'c7C'].map(id => document.getElementById(id).children);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) rows[r][c].className = '';
+  if (cmp7Step === 1) {
+    rows[0][0].classList.add('hl-same'); rows[1][0].classList.add('hl-same'); rows[2][0].classList.add('hl-max');
+    document.getElementById('cmp7Explain').textContent = i18n[currentLang].s4Step1;
+  } else if (cmp7Step === 2) {
+    rows[2][0].classList.add('hl-max'); rows[0][3].classList.add('hl-diff'); rows[1][3].classList.add('hl-diff');
+    document.getElementById('cmp7Explain').textContent = i18n[currentLang].s4Step2;
+    playSuccess();
+  } else {
+    document.getElementById('cmp7Explain').textContent = i18n[currentLang].s4Step0;
+  }
+};
+
+/* SLIDE 5: PAGE 12 EUROPE CHART */
+const countriesData = [
+  { name: { kaa: "Belarus", uz: "Belarus", ru: "Беларусь" }, pop: 9000000 },
+  { name: { kaa: "Lyuksemburg", uz: "Lyuksemburg", ru: "Люксембург" }, pop: 650000 },
+  { name: { kaa: "Avstriya", uz: "Avstriya", ru: "Австрия" }, pop: 8960000 },
+  { name: { kaa: "Norvegiya", uz: "Norvegiya", ru: "Норвегия" }, pop: 5470000 },
+  { name: { kaa: "Islandiya", uz: "Islandiya", ru: "Исландия" }, pop: 380000 },
+  { name: { kaa: "Shveytsariya", uz: "Shveytsariya", ru: "Швейцария" }, pop: 8800000 }
+];
+let curThresh = 5000000, sortedCountries = false;
+function renderCountries() {
+  const list = sortedCountries ? [...countriesData].sort((a, b) => b.pop - a.pop) : countriesData;
+  document.getElementById('countriesChart').innerHTML = list.map(c => {
+    const pct = Math.max(4, Math.round((c.pop / 10000000) * 100));
+    const clr = c.pop > curThresh ? '#1d4ed8' : '#059669';
+    return `<div class="chart-row">
+      <strong style="font-size:16px;">${c.name[currentLang]}</strong>
+      <div class="chart-track"><div class="chart-fill" style="width:${pct}%;background:${clr};"></div></div>
+      <span style="font-weight:800;font-size:15px;">${fmt(c.pop)}</span>
+    </div>`;
+  }).join('');
+  const above = list.filter(c => c.pop > curThresh).length;
+  const sumTxt = {
+    kaa: `${fmt(curThresh)} nan joqarı: ${above} mámleket  |  Tómen: ${list.length - above} mámleket`,
+    uz: `${fmt(curThresh)} dan yuqori: ${above} davlat  |  Past: ${list.length - above} davlat`,
+    ru: `Выше ${fmt(curThresh)}: ${above} стран  |  Ниже: ${list.length - above} стран`
+  };
+  document.getElementById('countriesSummary').textContent = sumTxt[currentLang];
+}
+document.querySelectorAll('[data-th]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-th]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curThresh = parseInt(btn.dataset.th, 10);
+    renderCountries();
+  };
+});
+document.getElementById('sortCountriesBtn').onclick = () => { sortedCountries = !sortedCountries; renderCountries(); };
+
+/* SLIDE 6: PAIR WORK 3 CLASSES */
+let pair7Num = 4205136;
+function renderPair7() {
+  document.getElementById('pair7Target').textContent = fmt(pair7Num);
+  document.getElementById('pair7Feedback').textContent = '';
+  const labels = [i18n[currentLang].cMil, i18n[currentLang].cTho, i18n[currentLang].cUni];
+  document.getElementById('pair7Inputs').innerHTML = labels.map((lbl, idx) => `
+    <div class="info-card" style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <strong style="font-size:17px;text-align:center;">${lbl}</strong>
+      <input type="number" data-p7-idx="${idx}" style="width:140px;height:48px;font-size:24px;font-weight:800;text-align:center;border-radius:10px;border:2px solid #94a3b8;" />
+    </div>`).join('');
+}
+document.getElementById('newPair7Btn').onclick = () => {
+  pair7Num = Math.floor(1000000 + Math.random() * 8999999);
+  renderPair7();
+};
+document.getElementById('checkPair7Btn').onclick = () => {
+  const exp = [Math.floor(pair7Num / 1000000), Math.floor((pair7Num % 1000000) / 1000), pair7Num % 1000];
+  let ok = true;
+  document.querySelectorAll('[data-p7-idx]').forEach(inp => {
+    const idx = parseInt(inp.dataset.p7Idx, 10);
+    if (parseInt(inp.value, 10) === exp[idx]) {
+      inp.style.borderColor = '#059669'; inp.style.background = '#d1fae5';
+    } else {
+      inp.style.borderColor = '#e11d48'; inp.style.background = '#ffe4e6'; ok = false;
+    }
+  });
+  const fb = document.getElementById('pair7Feedback');
+  fb.style.color = ok ? '#059669' : '#e11d48';
+  fb.textContent = ok ? i18n[currentLang].correctMsg : i18n[currentLang].wrongMsg;
+  if (ok) playSuccess(); else playError();
+};
+
+/* SLIDE 7: QUIZ */
+const quizData = [
+  {
+    q: { kaa: "1. 10 millionda neshe million bar?", uz: "1. 10 millionda nechta million bor?", ru: "1. Сколько миллионов в числе 10 000 000?" },
+    opts: [
+      { kaa: "100 dana", uz: "100 ta", ru: "100" },
+      { kaa: "10 dana", uz: "10 ta", ru: "10" },
+      { kaa: "1 000 dana", uz: "1 000 ta", ru: "1 000" }
+    ],
+    ans: 1
+  },
+  {
+    q: { kaa: "2. 4 205 136 sanında mıńlıqlar klassı neshege teń?", uz: "2. 4 205 136 sonida minglar sinfi nechaga teng?", ru: "2. Чему равен класс тысяч в числе 4 205 136?" },
+    opts: [
+      { kaa: "4", uz: "4", ru: "4" },
+      { kaa: "205", uz: "205", ru: "205" },
+      { kaa: "136", uz: "136", ru: "136" }
+    ],
+    ans: 1
+  },
+  {
+    q: { kaa: "3. Evropa kestesinde xalqı 5 millionnan az mámleketler:", uz: "3. Yevropa jadvalida aholisi 5 milliondan kam davlatlar:", ru: "3. В таблице Европы стран с населением меньше 5 млн:" },
+    opts: [
+      { kaa: "Belarus hám Avstriya", uz: "Belarus va Avstriya", ru: "Беларусь и Австрия" },
+      { kaa: "Lyuksemburg hám Islandiya", uz: "Lyuksemburg va Islandiya", ru: "Люксембург и Исландия" },
+      { kaa: "Shveytsariya hám Norvegiya", uz: "Shveytsariya va Norvegiya", ru: "Швейцария и Норвегия" }
+    ],
+    ans: 1
+  }
+];
+let quizSolved = [false, false, false], quizScore = 0;
+function renderQuiz() {
+  const wrap = document.getElementById('quizContainer');
+  wrap.innerHTML = '';
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    const optsHtml = item.opts.map((o, oIdx) => `<button class="quiz-opt" onclick="answerQuiz(${qIdx}, ${oIdx}, this)">${o[currentLang]}</button>`).join('');
+    card.innerHTML = `<div class="quiz-q">${item.q[currentLang]}</div><div>${optsHtml}</div>`;
+    wrap.appendChild(card);
+  });
+  document.getElementById('quizScoreText').textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+}
+function answerQuiz(qIdx, oIdx, btn) {
+  if (quizSolved[qIdx]) return;
+  if (oIdx === quizData[qIdx].ans) {
+    btn.classList.add('correct'); quizSolved[qIdx] = true; quizScore++;
+    document.getElementById('quizScoreText').textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+    playSuccess();
+  } else {
+    btn.classList.add('wrong'); playError();
+  }
+}
+
+/* LANGUAGE */
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (i18n[lang][key]) el.textContent = i18n[lang][key];
+  });
+  render10MTrack();
+  renderDiscs7();
+  renderCards();
+  renderCountries();
+  renderPair7();
+  renderQuiz();
+}
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.onclick = () => { applyLanguage(btn.dataset.lang); playTone(550, 0.08); };
+});
+
+/* INIT */
+renderDots();
+(function () {
+  const qLang = new URLSearchParams(window.location.search).get('lang');
+  applyLanguage(qLang && i18n[qLang] ? qLang : 'kaa');
+})();
+</script>
+</body>
+</html>

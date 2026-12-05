@@ -1,0 +1,22 @@
+# MathKAA Product Roadmap
+
+## Phase A — Core Platform (Completed v3.0)
+- `KAAOray`, `KAASabaq`, `KAALab`, `KAADoska`, `KAABaha`, `KAASınaw`
+- Three-language engine (`KAA` / `UZ` / `RU`), Light & Dark Mode, Admin CRUD, Module & Lab Registries
+
+## Phase B — Authoring & Classroom Expansion
+- `KAATapsırma` — Interactive task builder with GeoGebra/KaTeX auto-validation
+- `KAAJarat` — Visual modular 45-minute lesson studio
+- `KAAQural` — Classroom timer, random picker & quick team generator
+
+## Phase C — Engagement, Analytics & Library
+- `KAAOyın` — Cross-grade math tournaments & leaderboards
+- `KAAHáreket` — Step-by-step animated theorem library
+- `KAATurmıs` — PISA & real-life math scenario collection
+- `KAAKitap` — Digital textbooks, formula sheets & study guides
+- `KAATallaw` — Student mastery analytics & topic heatmaps
+
+## Phase D — Live Classroom, AI & Community
+- `KAAKlass` — Real-time classroom synchronization
+- `KAAAqıl` — Step-by-step guided math problem helper
+- `KAAJámaat` — Teacher sharing community & curriculum marketplace

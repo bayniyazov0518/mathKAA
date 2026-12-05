@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathKAA — Kór. Analizle. Anıqla.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+  <div class="mk-app">
+    <div class="mk-drawer-backdrop" id="mkDrawerBackdrop"></div>
+
+    <!-- Collapsible Left Sidebar (Module Registry Driven) -->
+    <aside class="mk-sidebar" id="mkSidebar" aria-label="Primary Sidebar">
+      <a href="#home" class="mk-brand-link" data-nav="home">
+        <img src="assets/logos/MathKAA-logo.svg" alt="MathKAA Logo" class="mk-brand-logo-img" />
+        <span class="mk-brand-wordmark">Math<span class="kaa-k">K</span><span class="kaa-a1">A</span><span class="kaa-a2">A</span></span>
+      </a>
+      <p class="mk-brand-slogan" data-i18n="app.brandSubtitle">Kór. Analizle. Anıqla.</p>
+      <nav id="mkSidebarNav" aria-label="Module Navigation"></nav>
+    </aside>
+
+    <!-- Main Right Shell -->
+    <div class="mk-main-area">
+      <!-- Sticky Global Header -->
+      <header class="mk-header" id="mkHeader">
+        <button type="button" class="mk-icon-btn" id="btnSidebarCollapse" aria-label="Toggle Sidebar">☰</button>
+        <button type="button" class="mk-icon-btn mk-mobile-menu-btn" id="btnMobileMenu" aria-label="Open Navigation">☰</button>
+        <div class="mk-header-crumb" id="headerModuleCrumb">
+          <span class="kaa-k">K</span><span class="kaa-a1">A</span><span class="kaa-a2">A</span>Oray
+        </div>
+
+        <div class="mk-search-wrap">
+          <svg class="mk-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="globalSearchInput" class="mk-search-input" autocomplete="off" data-i18n-placeholder="app.searchPlaceholder" placeholder="Sabaq, laboratoriya yamasa modul izlew..." />
+          <span class="mk-search-kbd">Ctrl+K</span>
+          <div class="mk-search-dropdown" id="globalSearchDropdown" role="listbox"></div>
+        </div>
+
+        <div class="mk-header-actions">
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+            <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          </div>
+          <button type="button" class="theme-toggle-btn" id="btnToggleTheme" aria-label="Toggle Theme" data-tooltip="Light / Dark">🌙</button>
+          <button type="button" class="btn btn-sm admin-toggle-btn" id="btnToggleAdmin" data-i18n="admin.topBtn">⚙️ Admin</button>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- SECTION 1: KAAOray — Interactive MathKAA Dashboard -->
+        <section id="section-home" class="view-section active">
+          <div class="mk-hero">
+            <div>
+              <div class="mk-hero-eyebrow" data-i18n="home.heroBadge">MATHKAA • KÓR. ANALIZLE. ANÍQLA.</div>
+              <h1 class="mk-hero-title" data-i18n="home.heroTitle">Matematikanı vizual úyreniw hám modellestiriw platforması</h1>
+              <p class="mk-hero-desc" data-i18n="home.heroDesc">
+                5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.
+              </p>
+              <div class="mk-hero-cta">
+                <button type="button" class="btn btn-primary" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
+                <button type="button" class="btn mk-btn-teal" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
+                <button type="button" class="btn mk-btn-amber" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+              </div>
+            </div>
+
+            <!-- Interactive Linear Graph Showcase: y = kx + b -->
+            <div class="mk-showcase" id="mkShowcaseCard">
+              <div class="mk-showcase-head">
+                <strong class="mk-showcase-eq" id="mkShowcaseEq">y = x</strong>
+                <span class="mk-hero-eyebrow" data-i18n="home.showcaseEyebrow">INTERAKTIV MODEL</span>
+              </div>
+              <svg id="mkShowcaseSvg" class="mk-showcase-svg" viewBox="0 0 360 205" role="img" aria-label="y = kx + b"></svg>
+              <div class="mk-showcase-sliders">
+                <label>
+                  <span>k = <b id="mkShowcaseKv">1</b></span>
+                  <input type="range" id="mkShowcaseK" min="-2" max="2" step="0.25" value="1" />
+                </label>
+                <label>
+                  <span>b = <b id="mkShowcaseBv">0</b></span>
+                  <input type="range" id="mkShowcaseB" min="-3" max="3" step="0.5" value="0" />
+                </label>
+              </div>
+              <div class="mk-showcase-meta">
+                <span class="mk-showcase-coords" id="mkShowcaseCoords">OY: (0; 0) • OX: (0; 0)</span>
+                <div class="mk-showcase-actions">
+                  <button type="button" class="btn btn-sm btn-outline" id="mkShowcaseAnimBtn" data-i18n="home.showcasePlay">▶ Animaciya</button>
+                  <button type="button" class="btn btn-sm btn-outline" id="mkShowcaseResetBtn" data-i18n="home.showcaseReset">↻ Qayta baslaw</button>
+                  <button type="button" class="btn btn-sm btn-outline" id="mkShowcaseFsBtn" data-i18n="home.showcaseFullscreen">⛶ Tolıq ekran</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Dynamic Platform Statistics -->
+          <div class="mk-stats-grid" id="homeStatsGrid"></div>
+
+          <!-- Unified Registry Modules Grid -->
+          <div class="mk-section-bar">
+            <h2 data-i18n="home.modulesHeading">Platforma modulları</h2>
+            <span class="section-desc" id="dashboardModulesCount" style="margin:0;"></span>
+          </div>
+          <div class="mk-tiles-grid" id="dashboardModuleTiles"></div>
+
+          <!-- Bottom Row: Real Recent Activity & Quick Actions -->
+          <div class="mk-bottom-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="home.recentTitle">Sońǵı iskerlik</h2>
+                  <p class="panel-subtitle" data-i18n="home.recentSubtitle">Sońǵı ashılǵan sabaqlar, laboratoriyalar hám oyınlar</p>
+                </div>
+              </div>
+              <div class="mk-recent-list" id="recentActivityList"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="home.quickTitle">Tez kiriw</h2>
+                  <p class="panel-subtitle" data-i18n="home.quickSubtitle">Sabaq barısında tiykarǵı qurallardı tez ashıw</p>
+                </div>
+              </div>
+              <div class="mk-quick-grid">
+                <button type="button" class="btn btn-sm btn-outline" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
+                <button type="button" class="btn btn-sm btn-outline" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
+                <button type="button" class="btn btn-sm btn-outline" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+                <button type="button" class="btn btn-sm btn-outline" data-goto="constructor" data-i18n="home.ctaConstructor">KAASınaw →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Planned / Coming Soon Module View -->
+        <section id="section-soon" class="view-section">
+          <div class="mk-soon-card">
+            <div class="mk-soon-icon" id="soonModuleIcon"></div>
+            <div class="mk-hero-eyebrow" id="soonModuleBadge" data-i18n="home.statusSoon">Tez arada</div>
+            <h1 id="soonModuleTitle" style="margin-top:0.75rem;">KAAModule</h1>
+            <p class="section-desc" id="soonModuleDesc" style="margin:0.65rem auto 1.25rem; max-width:480px;"></p>
+            <button type="button" class="btn btn-primary" data-goto="home" data-i18n="home.backHome">← KAAOrayǵa qaytıw</button>
+          </div>
+        </section>
+
+      <!-- SECTION 2: Mavzular va dars ssenariylari -->
+      <section id="section-lessons" class="view-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-logo-badge logo-lessons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+            </div>
+            <div>
+              <h1 data-i18n="lessons.title">Mavzular va dars ssenariylari</h1>
+              <p class="section-desc" data-i18n="lessons.subtitle">
+                Tayyor metodik ishlanmalar katalogi va konstruktor orqali qo‘shilgan mualliflik dars kartochkalari
+              </p>
+            </div>
+          </div>
+          <button class="btn btn-emerald" data-goto="constructor" data-i18n="lessons.addNewBtn">
+            + Konstruktorda dars yaratish
+          </button>
+        </div>
+
+        <!-- Admin Control Bar (visible only in Admin Mode) -->
+        <div class="admin-bar" id="adminControlBar" style="display:none;">
+          <div class="admin-bar-info">
+            <span class="badge badge-amber">⚙️ ADMIN</span>
+            <div>
+              <strong data-i18n="admin.bannerTitle">Admin basqarıw rejimi aktiv</strong>
+              <p class="admin-bar-desc" data-i18n="admin.bannerDesc">Klass, Bólim, Bap hám Sabaq/Slayd faylların qosıw, óshiriw hám saqlaw múmkin.</p>
+            </div>
+          </div>
+          <div class="admin-bar-actions">
+            <button type="button" class="btn btn-sm btn-primary" id="btnAdminAddGameGlobal" data-i18n="admin.addGameBtn">+ Ámeliy Sınawǵa oyın qosıw</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btnAdminChangePin" data-i18n="admin.changePinBtn">🔑 PIN-kodtı ózgertiw</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnAdminExportJson" data-i18n="admin.exportJsonBtn">📥 JSON Júklep alıw (Export)</button>
+            <label class="btn btn-sm btn-emerald" style="margin:0; cursor:pointer;">
+              <span data-i18n="admin.importJsonBtn">📤 JSON Kiritiw (Import)</span>
+              <input type="file" id="adminImportJsonInput" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-sm btn-danger-ghost" id="btnAdminResetCurriculum" data-i18n="admin.resetBtn">🔄 Dáslepki kóriniwge qaytarıw (Reset)</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btnAdminExit" data-i18n="admin.exitBtn">🔒 Adminnen shıǵıw</button>
+          </div>
+        </div>
+
+        <!-- Catalog View Mode Switch -->
+        <div class="catalog-mode-bar" id="catalogModeTabs">
+          <button type="button" class="catalog-mode-btn active" data-cview="hierarchy" data-i18n="lessons.hierarchyMode">Iyerarxiyalıq katalog</button>
+          <button type="button" class="catalog-mode-btn" data-cview="all" data-i18n="lessons.allListMode">Barlıq temalar &amp; izlew</button>
+        </div>
+
+        <!-- Hierarchical Navigation Container (Klass -> Bólim -> Bap -> Sabaq/Slayd) -->
+        <div id="hierarchyCatalogView">
+          <div class="hierarchy-breadcrumb" id="catalogBreadcrumb"></div>
+          <div id="hierarchyContent"></div>
+        </div>
+
+        <!-- Classic Filter & Search View -->
+        <div id="allCatalogView" style="display:none;">
+          <!-- Grade Quick Tabs (5–9) -->
+          <div class="grade-tabs-bar" id="lessonGradeTabs">
+            <button type="button" class="grade-tab active" data-grade="all" data-i18n="lessons.filterAll">Barchasi</button>
+            <button type="button" class="grade-tab" data-grade="5">5-sinf</button>
+            <button type="button" class="grade-tab" data-grade="6">6-sinf</button>
+            <button type="button" class="grade-tab" data-grade="7">7-sinf</button>
+            <button type="button" class="grade-tab" data-grade="8">8-sinf</button>
+            <button type="button" class="grade-tab" data-grade="9">9-sinf</button>
+          </div>
+
+          <!-- Filters Toolbar -->
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="filterGrade" data-i18n="lessons.filterGradeLabel">Sinf</label>
+              <select id="filterGrade" class="form-control">
+                <option value="all" data-i18n="lessons.filterAll">Barchasi</option>
+                <option value="5">5-sinf</option>
+                <option value="6">6-sinf</option>
+                <option value="7">7-sinf</option>
+                <option value="8">8-sinf</option>
+                <option value="9">9-sinf</option>
+                <option value="10">10-sinf</option>
+                <option value="11">11-sinf</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filterBranch" data-i18n="lessons.filterBranchLabel">Yo‘nalish</label>
+              <select id="filterBranch" class="form-control">
+                <option value="all" data-i18n="lessons.filterAll">Barchasi</option>
+                <option value="algebra" data-i18n="common.algebra">Algebra</option>
+                <option value="geometry" data-i18n="common.geometry">Geometriya</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filterSource" data-i18n="lessons.filterSourceLabel">Manba</label>
+              <select id="filterSource" class="form-control">
+                <option value="all" data-i18n="lessons.filterAll">Barchasi</option>
+                <option value="builtin" data-i18n="lessons.sourceBuiltin">Asosiy katalog</option>
+                <option value="custom" data-i18n="lessons.sourceCustom">Mualliflik (Konstruktor)</option>
+              </select>
+            </div>
+            <div class="filter-group filter-search">
+              <label for="filterSearch" data-i18n="lessons.searchLabel">Qidiruv</label>
+              <input type="text" id="filterSearch" class="form-control" data-i18n-placeholder="lessons.searchPlaceholder" placeholder="Mavzu, formula yoki kalit so‘z..." />
+            </div>
+          </div>
+
+          <div class="lessons-count-bar" id="lessonsCountBar"></div>
+          <div class="lessons-grid" id="lessonsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Vizual muhitlar kutubxonasi -->
+      <section id="section-visuals" class="view-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-logo-badge logo-visuals" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3"/><path d="M7.5 14h9"/></svg>
+            </div>
+            <div>
+              <h1 data-i18n="visuals.title">Visual ortalıqlar laboratoriyası</h1>
+              <p class="section-desc" data-i18n="visuals.subtitle">
+                GeoGebra, Scratch, Blockly hám Desmos ortalıqlarında mánislerdi ózgertip izertlew ótkeriwshi 5 interaktiv laboratoriya
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform Filter Bar -->
+        <div class="lab-filter-bar" id="labFilterBar">
+          <span class="lab-filter-label" data-i18n="visuals.labs.filterLabel">Ortalıq boyınsha filtr:</span>
+          <div class="env-tabs" id="labPlatformFilter" style="margin-bottom:0;">
+            <button type="button" class="env-tab active" data-platform="all" data-i18n="visuals.labs.filterAll">Barlıǵı (5)</button>
+            <button type="button" class="env-tab" data-platform="geogebra">GeoGebra</button>
+            <button type="button" class="env-tab" data-platform="scratch">Scratch</button>
+            <button type="button" class="env-tab" data-platform="blockly">Blockly</button>
+            <button type="button" class="env-tab" data-platform="desmos">Desmos</button>
+          </div>
+        </div>
+
+        <!-- 5 Core Laboratories Selector Grid -->
+        <div class="lab-cards-grid" id="labCardsGrid"></div>
+
+        <!-- Interactive Lab Workspace (Fullscreen-capable) -->
+        <div class="visual-lab-shell" id="visualLabShell">
+          <div class="visual-workspace">
+            <div class="canvas-panel">
+              <div class="canvas-toolbar">
+                <div class="lab-toolbar-left">
+                  <span class="badge badge-indigo" id="labPlatformBadge">Scratch / Blockly</span>
+                  <div class="live-equation-badge" id="liveEquationBadge">N = 325 146</div>
+                </div>
+                <div class="canvas-toolbar-actions">
+                  <button type="button" class="btn btn-sm btn-outline" id="btnVisualToggleAns" data-i18n="visuals.toggleHide">🙈 Jasırıw</button>
+                  <button type="button" class="btn btn-sm btn-emerald" id="btnSendVisualToEboard" data-i18n="visuals.sendToEboard">🖥️ E-taxtaǵa jiberiw</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="btnLabFullscreen" data-i18n="visuals.labFullscreenBtn">⛶ Tolıq ekran</button>
+                  <button type="button" class="btn btn-sm btn-outline" id="btnResetVisual" data-i18n="visuals.resetBtn">🔄 Qaytarıw (Reset)</button>
+                </div>
+              </div>
+
+              <div class="canvas-wrapper" id="labCanvasWrap">
+                <canvas id="mathCanvas" width="760" height="440"></canvas>
+              </div>
+              <div class="lab-embed-frame-wrap" id="labEmbedWrap" style="display:none;">
+                <iframe id="labExternalIframe" title="External Visual Environment" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+              </div>
+
+              <div class="canvas-legend" id="canvasLegend"></div>
+
+              <!-- GeoGebra / Scratch / Blockly / Desmos Embed & Launcher Panel -->
+              <div class="lab-embed-bar" id="labEmbedBar"></div>
+            </div>
+
+            <div class="controls-panel" id="visualControlsPanel">
+              <!-- Dynamically rendered numeric/slider controls, live analytics & block/formula output -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3B: E-taxta (Elektron mektep doskası) -->
+      <section id="section-eboard" class="view-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-logo-badge logo-eboard" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 11l3-3 3 2 4-4"/></svg>
+            </div>
+            <div>
+              <h1 data-i18n="eboard.title">E-taxta — Elektron mektep doskası</h1>
+              <p class="section-desc" data-i18n="eboard.subtitle">Tolıq ekranlı sızıw, geometriya, funkciya grafigi, transportir hám formulalar maydanı</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="eboard-shell" id="eboardShell">
+          <div class="eboard-header">
+            <div class="eboard-header-left">
+              <button type="button" class="btn btn-sm btn-outline" id="eboardUndoBtn" data-i18n="eboard.undoBtn">↶ Artqa</button>
+              <button type="button" class="btn btn-sm btn-outline" id="eboardRedoBtn" data-i18n="eboard.redoBtn">↷ Aldıǵa</button>
+              <button type="button" class="btn btn-sm btn-danger-ghost" id="eboardClearBtn" data-i18n="eboard.clearBtn">🗑 Tazalaw</button>
+            </div>
+            <div class="eboard-header-right">
+              <div id="eboardProtAngleWrap" style="display:none; align-items:center; gap:0.35rem; font-size:0.78rem; font-weight:700;">
+                <span data-i18n="eboard.protAngleLabel">Burıw (°):</span>
+                <input type="range" id="eboardProtAngle" min="-180" max="180" value="0" style="width:95px;" />
+              </div>
+              <button type="button" class="btn btn-sm btn-emerald" id="eboardPngBtn" data-i18n="eboard.exportPngBtn">📷 PNG Júklew</button>
+              <button type="button" class="btn btn-sm btn-primary" id="eboardFullscreenBtn" data-i18n="eboard.fullscreenBtn">⛶ Tolıq ekran</button>
+            </div>
+          </div>
+
+          <div class="eboard-stage" id="eboardStage">
+            <canvas id="eboardMainCanvas"></canvas>
+            <canvas id="eboardPreviewCanvas"></canvas>
+            <canvas id="eboardProtractorCanvas"></canvas>
+
+            <!-- Collapsible Floating Toolbar -->
+            <aside class="eboard-floating-toolbar" id="eboardToolbar" aria-label="E-taxta Toolbar">
+              <div class="eb-toolbar-head">
+                <span class="eb-toolbar-title" data-i18n="eboard.toolbarTitle">Ásbaplar paneli</span>
+                <button type="button" class="btn btn-sm btn-outline" id="eboardCollapseToolbarBtn" style="padding:0.18rem 0.45rem; font-size:0.72rem;" data-i18n="eboard.collapseBtn">Jıynaw</button>
+              </div>
+              <div class="eb-toolbar-body">
+                <div class="eb-group-label" data-i18n="eboard.grpDraw">Sızıw</div>
+                <div class="eb-tools-grid">
+                  <button type="button" class="eb-tool-btn active" data-eb-tool="pen">✏️<span class="eb-lbl" data-i18n="eboard.toolPen">Qálem</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="marker">🖍️<span class="eb-lbl" data-i18n="eboard.toolMarker">Marker</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="eraser">🧽<span class="eb-lbl" data-i18n="eboard.toolEraser">Óshirgish</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="text">T$<span class="eb-lbl" data-i18n="eboard.toolText">Tekst/$</span></button>
+                </div>
+
+                <div class="eb-group-label" data-i18n="eboard.grpGeo">Geometriya</div>
+                <div class="eb-tools-grid">
+                  <button type="button" class="eb-tool-btn" data-eb-tool="line">╱<span class="eb-lbl" data-i18n="eboard.toolLine">Sızıq</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="vector">↗<span class="eb-lbl" data-i18n="eboard.toolVector">Vektor</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="circle">◯<span class="eb-lbl" data-i18n="eboard.toolCircle">Sheńber</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="rect">▭<span class="eb-lbl" data-i18n="eboard.toolRect">Tórtmúyesh</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="triangle">△<span class="eb-lbl" data-i18n="eboard.toolTriangle">Úshmúyesh</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="polygon">⬠<span class="eb-lbl" data-i18n="eboard.toolPolygon">Kópmúyesh</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="graph">📈<span class="eb-lbl" data-i18n="eboard.toolGraph">f(x) Grafik</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="protractor">📐<span class="eb-lbl" data-i18n="eboard.toolProtractor">Transportir</span></button>
+                </div>
+
+                <div class="eb-group-label" data-i18n="eboard.strokeLabel">Qalıńlıq:</div>
+                <input type="range" id="eboardStrokeSize" min="2" max="14" value="4" style="width:100%; margin-bottom:0.35rem;" />
+                <div class="eb-color-row" id="eboardColorSwatches"></div>
+
+                <div class="eb-group-label" data-i18n="eboard.grpBg">Doska fonı</div>
+                <div class="eb-bg-chips">
+                  <button type="button" class="eb-bg-chip" data-eb-bg="white" data-i18n="eboard.bgWhite">Aq</button>
+                  <button type="button" class="eb-bg-chip active" data-eb-bg="grid" data-i18n="eboard.bgGrid">Tor</button>
+                  <button type="button" class="eb-bg-chip" data-eb-bg="axes" data-i18n="eboard.bgAxes">Koordinata</button>
+                  <button type="button" class="eb-bg-chip" data-eb-bg="dark" data-i18n="eboard.bgDark">Qarańǵı</button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Function Plotter Popover -->
+            <form class="eb-popover" id="eboardGraphPopover">
+              <strong data-i18n="eboard.graphTitle">Funkciya grafigin qurıw</strong>
+              <input type="text" id="eboardGraphExpr" class="form-control" value="2*x + 1" placeholder="2*x + 1, x^2 - 3, sin(x)" required />
+              <small style="color:var(--text-muted);" data-i18n="eboard.graphHint">Mısalı: 2*x + 1, x^2 - 3, sin(x)</small>
+              <div style="display:flex; justify-content:flex-end; gap:0.4rem;">
+                <button type="button" class="btn btn-sm btn-outline" id="eboardGraphCancelBtn" data-i18n="eboard.cancelBtn">Biykar</button>
+                <button type="submit" class="btn btn-sm btn-primary" data-i18n="eboard.graphAddBtn">Doskaǵa qosıw</button>
+              </div>
+            </form>
+
+            <!-- Text / Formula Popover -->
+            <form class="eb-popover" id="eboardTextPopover">
+              <strong data-i18n="eboard.textTitle">Mátin yamasa formula qosıw</strong>
+              <input type="text" id="eboardTextInput" class="form-control" placeholder="S = ½ a·h" required />
+              <small style="color:var(--text-muted);" data-i18n="eboard.textHint">Mısalı: S = ½ a·h yamasa Pifagor: a² + b² = c²</small>
+              <div style="display:flex; justify-content:flex-end; gap:0.4rem;">
+                <button type="button" class="btn btn-sm btn-outline" id="eboardTextCancelBtn" data-i18n="eboard.cancelBtn">Biykar</button>
+                <button type="submit" class="btn btn-sm btn-emerald" data-i18n="eboard.textAddBtn">Jaylastırıw</button>
+              </div>
+            </form>
+
+            <div class="eb-status-pill" id="eboardStatusPill">Tayar</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Diagnostika va baholash -->
+      <section id="section-diagnostics" class="view-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-logo-badge logo-diag" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/></svg>
+            </div>
+            <div>
+              <h1 data-i18n="diagnostics.title">Diagnostika va baholash</h1>
+              <p class="section-desc" data-i18n="diagnostics.subtitle">
+                O‘quvchilarning vizual-grafik tushunish darajasini tezkor tekshirish va metodik tahlil olish
+              </p>
+            </div>
+          </div>
+          <div class="diag-topic-select">
+            <label for="quizTopicSelect" data-i18n="diagnostics.selectTopicLabel">Test mavzusi</label>
+            <select id="quizTopicSelect" class="form-control">
+              <option value="all" data-i18n="diagnostics.topicAll">Barcha mavzular (Aralash)</option>
+              <option value="linear" data-i18n="diagnostics.topicLinear">7-sinf: Chiziqli funksiya y = kx + b</option>
+              <option value="functions" data-i18n="diagnostics.topicGeneral">Algebra va geometriya vizual asoslari</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="diag-layout">
+          <div class="panel-card quiz-card" id="quizContainer">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="panel-card diag-sidebar" id="diagSidebar">
+            <!-- Rendered by JS: Progress, Bloom breakdown, Recent history -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Ámeliy Sınaw (Interaktiv Oyınlar & Metodik Konstruktor) -->
+      <section id="section-constructor" class="view-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-logo-badge section-logo-practice" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="18" cy="13" r="1.1" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h1 data-i18n="constructor.title">Ámeliy Sınaw</h1>
+              <p class="section-desc" data-i18n="constructor.subtitle">
+                Interaktiv matematikalıq oyınlar (.html fayllar), 45 minutlıq sabaq generatorı hám sabaq konstruktorı maydanı
+              </p>
+            </div>
+          </div>
+          <div class="constructor-header-actions">
+            <button class="btn btn-primary btn-sm" id="btnAdminAddGameSection" style="display:none;" data-i18n="constructor.games.addGameBtn">
+              + Jańa oyın (.html) qosıw
+            </button>
+          </div>
+        </div>
+
+        <!-- External HTML Interactive Games -->
+        <div id="constructorGamesPanel" class="constructor-mode-panel active">
+          <div class="games-grid" id="practiceGamesGrid"></div>
+        </div>
+      </section>
+      </main>
+
+      <footer class="mk-footer">
+        <span data-i18n="app.footerNote">MathKAA · Kór. Analizle. Anıqla. · Interaktiv matematika platforması</span>
+        <span>v3.0</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Lesson Scenario Detail Modal -->
+    <div class="modal-backdrop" id="lessonModalBackdrop" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalLessonTitle">
+        <div class="modal-header">
+          <div>
+            <div class="modal-badges" id="modalLessonBadges"></div>
+            <h2 id="modalLessonTitle"></h2>
+          </div>
+          <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" id="modalLessonBody"></div>
+        <div class="modal-footer" id="modalLessonFooter"></div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Classroom Mode ("Sabaq rejimi") -->
+    <div class="board-overlay" id="lessonBoardOverlay" aria-hidden="true">
+      <div class="board-topbar">
+        <div class="board-title-group">
+          <span class="badge badge-emerald" id="boardToolBadge">GeoGebra</span>
+          <h2 id="boardLessonTitle"></h2>
+        </div>
+
+        <div class="board-stage-tabs" id="boardStageTabs"></div>
+
+        <div class="board-timer-group">
+          <div class="board-timer-display" id="boardTimerDisplay">45:00</div>
+          <button type="button" class="btn btn-sm btn-emerald" id="boardTimerToggleBtn" data-i18n="board.timerStart">Baslaw</button>
+          <button type="button" class="btn btn-sm btn-outline" id="boardTimerResetBtn" data-i18n="board.timerReset">45:00 tiklew</button>
+          <button type="button" class="btn btn-sm btn-outline" id="boardExportWordBtn" data-i18n="common.wordBtn">Word (.doc)</button>
+          <button type="button" class="btn btn-sm btn-outline" id="boardFullscreenBtn" data-i18n="board.fullscreenBtn">Tolıq ekran</button>
+          <button type="button" class="btn btn-sm btn-danger-ghost" id="boardCloseBtn" data-i18n="board.exitBtn">Shıǵıw</button>
+        </div>
+      </div>
+
+      <div class="board-workspace">
+        <!-- Center Visual Model Area -->
+        <div class="board-visual-col">
+          <div class="board-visual-header">
+            <span class="board-section-label" data-i18n="board.visualModelTitle">Interaktiv visual maydan</span>
+            <div class="live-equation-badge" id="boardLiveEqBadge">y = kx + b</div>
+          </div>
+          <div class="canvas-wrapper board-canvas-wrap">
+            <canvas id="boardCanvas" width="760" height="460"></canvas>
+          </div>
+          <div class="board-controls-strip" id="boardControlsPanel"></div>
+        </div>
+
+        <!-- Right Big-Font Student Prompt & Guiding Questions Area -->
+        <div class="board-prompt-col">
+          <div class="board-prompt-card">
+            <div class="board-prompt-tag" id="boardStageHeading"></div>
+            <div class="stage-5e4k-row" id="boardStageTags"></div>
+            <div class="board-prompt-main" id="boardStagePrompt"></div>
+            <div class="board-visual-hint" id="boardVisualActionBox"></div>
+          </div>
+
+          <div class="board-questions-card">
+            <div class="board-questions-head">
+              <span class="board-section-label" data-i18n="board.studentQuestionsTitle">Oqıwshılar ushın muammoli / baǵdarlawshı sorawlar</span>
+              <div class="board-q-nav">
+                <button type="button" class="btn btn-sm btn-outline" id="boardPrevQBtn" data-i18n="board.prevQuestion">← Aldınǵı</button>
+                <span id="boardQCounter" class="badge badge-blue">1 / 3</span>
+                <button type="button" class="btn btn-sm btn-outline" id="boardNextQBtn" data-i18n="board.nextQuestion">Keyingi →</button>
+              </div>
+            </div>
+            <div class="board-question-big" id="boardQuestionDisplay"></div>
+          </div>
+
+          <div class="board-homework-card" id="boardHomeworkCard" style="display:none;">
+            <div class="board-section-label" data-i18n="board.homeworkTitle">Úyge tapsırma</div>
+            <div id="boardHomeworkList" class="board-homework-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div class="modal-backdrop" id="adminPinModalBackdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px;">
+        <div class="modal-header">
+          <h2 data-i18n="admin.pinModalTitle">Admin rejimine kiriw</h2>
+          <button type="button" class="modal-close" id="adminPinCloseBtn" aria-label="Close">&times;</button>
+        </div>
+        <form id="adminPinForm" class="modal-body admin-form-grid">
+          <p class="section-desc" data-i18n="admin.pinPrompt">Basqarıw panelin ashıw ushın PIN-kodtı kirgiziń:</p>
+          <input type="password" id="adminPinInput" class="form-control" autocomplete="off" data-i18n-placeholder="admin.pinPlaceholder" placeholder="PIN-kod..." required />
+          <div class="admin-form-error" id="adminPinError" style="display:none;"></div>
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+            <button type="button" class="btn btn-sm btn-outline" id="adminPinCancelBtn" data-i18n="admin.pinCancel">Biykar etiw</button>
+            <button type="submit" class="btn btn-sm btn-primary" data-i18n="admin.pinSubmit">Ashıw</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Create Node / Lesson Modal -->
+    <div class="modal-backdrop" id="adminFormModalBackdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" style="max-width:560px;">
+        <div class="modal-header">
+          <h2 id="adminFormModalTitle">Jańa element qosıw</h2>
+          <button type="button" class="modal-close" id="adminFormCloseBtn" aria-label="Close">&times;</button>
+        </div>
+        <form id="adminNodeForm" class="modal-body admin-form-grid">
+          <div id="adminNumGroup" class="form-group">
+            <label for="adminNumInput" data-i18n="admin.formNum">Nomeri / Sanı</label>
+            <input type="text" id="adminNumInput" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="adminTitleKaa" data-i18n="admin.formTitleKaa">Ataması KAA *</label>
+            <input type="text" id="adminTitleKaa" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="adminTitleUz" data-i18n="admin.formTitleUz">Ataması O‘Z *</label>
+            <input type="text" id="adminTitleUz" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="adminTitleRu" data-i18n="admin.formTitleRu">Ataması RU *</label>
+            <input type="text" id="adminTitleRu" class="form-control" required />
+          </div>
+          <div id="adminDescGroup" class="form-group">
+            <label for="adminDescInput" data-i18n="admin.formDesc">Qısqasha túsindirme</label>
+            <input type="text" id="adminDescInput" class="form-control" />
+          </div>
+          <div id="adminFileGroup" class="form-group" style="display:none;">
+            <label for="adminFilePathInput" data-i18n="admin.formFilePath">HTML fayl jolı (filePath)</label>
+            <input type="text" id="adminFilePathInput" class="form-control" data-i18n-placeholder="admin.formFilePathPlaceholder" placeholder="./lessons/5-klass/ODDIY KASRLAR/k7_....html" />
+            <div style="margin-top:0.55rem;">
+              <label for="adminHtmlFilePicker" style="display:block; margin-bottom:0.25rem;" data-i18n="admin.formFilePicker">Kompyuterden HTML fayl tańlaw (.html)</label>
+              <input type="file" id="adminHtmlFilePicker" accept=".html,.htm" class="form-control" />
+              <div id="adminHtmlFileHint" class="form-hint" style="margin-top:0.25rem;"></div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.35rem;">
+            <button type="button" class="btn btn-sm btn-outline" id="adminFormCancelBtn" data-i18n="admin.pinCancel">Biykar etiw</button>
+            <button type="submit" class="btn btn-sm btn-emerald" data-i18n="admin.formSave">Saqlaw</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Fullscreen Interactive HTML Lesson Viewer (100vw x 100vh) -->
+    <div class="iframe-lesson-overlay" id="iframeLessonOverlay" aria-hidden="true">
+      <div class="iframe-lesson-topbar">
+        <div class="iframe-lesson-meta">
+          <button type="button" class="btn btn-sm btn-emerald" id="btnCloseIframeLesson" data-i18n="lessons.returnToPlatform">← Platformaǵa qaytıw</button>
+          <span class="iframe-lesson-title" id="iframeLessonTitle"></span>
+        </div>
+        <span class="badge badge-blue" id="iframeLessonLangBadge">KAA</span>
+      </div>
+      <iframe id="lessonIframe" class="iframe-lesson-frame" title="Interactive Lesson" allowfullscreen></iframe>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <script defer src="translations.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="math.js"></script>
+  <script defer src="generator.js"></script>
+  <script defer src="exporter.js"></script>
+  <script defer src="eboard.js"></script>
+  <script defer src="visual_labs.js"></script>
+  <script defer src="core/icons.js"></script>
+  <script defer src="core/module-registry.js"></script>
+  <script defer src="core/lab-registry.js"></script>
+  <script defer src="core/dashboard.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

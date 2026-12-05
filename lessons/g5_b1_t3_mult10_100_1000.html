@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5-klass Matematika | 3-tema: Sandı 10, 100 hám 1000-ǵa kóbeytiw</title>
+<style>
+  :root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #dbeafe;
+    --emerald: #059669;
+    --emerald-light: #d1fae5;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --rose: #e11d48;
+    --rose-light: #ffe4e6;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --cyan: #0891b2;
+    --cyan-light: #cffafe;
+    --indigo: #4f46e5;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  /* Top Bar */
+  .topbar {
+    height: 68px;
+    background: #ffffff;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .lesson-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .grade-pill {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .lesson-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary-dark);
+  }
+
+  .icon-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .icon-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  .lang-group {
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .lang-btn.active { background: var(--primary); color: #ffffff; }
+
+  /* Stage */
+  .stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-width: 1360px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid #e2e8f0;
+    padding: 24px 32px;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: slideEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+
+  .slide.active { display: flex; }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes popScale {
+    0% { transform: scale(0.88); opacity: 0.4; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .char-anim {
+    animation: floatSoft 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .pop-in {
+    animation: popScale 0.25s ease-out;
+  }
+
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .slide-heading {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .slide-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Drawing Canvas Overlay */
+  #drawCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  #drawCanvas.drawing-active {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  .draw-toolbar {
+    position: absolute;
+    top: 80px;
+    right: 36px;
+    z-index: 35;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .draw-toolbar.visible { display: flex; }
+
+  .color-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #94a3b8;
+    cursor: pointer;
+  }
+
+  .color-dot.selected {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2.5px #0f172a;
+  }
+
+  /* Bottom Navigation */
+  .bottombar {
+    height: 66px;
+    background: #ffffff;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 30;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 34px;
+    height: 12px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .dot.active { width: 54px; background: var(--primary); }
+
+  .nav-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn:hover { background: var(--primary-dark); }
+  .nav-btn.secondary { background: #e2e8f0; color: var(--text-main); }
+  .nav-btn.secondary:hover { background: #cbd5e1; }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Reusable Blocks */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .info-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .char-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 14px 18px;
+  }
+
+  .speech-bubble {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+
+  .question-banner {
+    background: var(--amber-light);
+    border-left: 6px solid var(--amber);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  .pill-choice {
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pill-choice.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .action-btn {
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .action-btn:hover { background: #047857; }
+
+  /* Place Value Shift Table */
+  .shift-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  .shift-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 6px;
+    border: 2px solid #bfdbfe;
+    font-size: 15px;
+  }
+
+  .shift-table td {
+    padding: 14px 6px;
+    border: 2px solid #cbd5e1;
+    font-size: 28px;
+    font-weight: 900;
+    background: #fff;
+    min-width: 72px;
+  }
+
+  .shift-table td.zero-added {
+    background: var(--emerald-light);
+    color: var(--emerald);
+  }
+
+  .shift-table td.digit-shifted {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .number-readout {
+    background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+    border: 2px solid #93c5fd;
+    border-radius: 16px;
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .big-number {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--primary-dark);
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+  }
+
+  .quiz-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .quiz-q { font-size: 18px; font-weight: 700; }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .quiz-opt:hover { background: #eff6ff; }
+  .quiz-opt.correct { background: var(--emerald-light); border-color: var(--emerald); color: #065f46; }
+  .quiz-opt.wrong   { background: var(--rose-light); border-color: var(--rose); color: #9f1239; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="lesson-badge">
+      <span class="grade-pill" data-i18n="grade">5-klass</span>
+      <span class="lesson-title" data-i18n="lessonTitle">1. Natural sanlar: Sandı 10, 100 hám 1000-ǵa kóbeytiw</span>
+    </div>
+
+    <div class="top-controls">
+      <div class="timer-box">
+        <span>⏱</span>
+        <span id="timerText">45:00</span>
+        <button class="icon-btn" id="timerToggle" style="padding:4px 10px;font-size:13px;" data-i18n="start">Baslaw</button>
+      </div>
+
+      <button class="icon-btn" id="penToggleBtn">✏️ <span data-i18n="pen">Qálem</span></button>
+      <button class="icon-btn" id="soundToggleBtn">🔊</button>
+
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="kaa">KAA</button>
+        <button class="lang-btn" data-lang="uz">O‘Z</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PEN TOOLBAR -->
+  <div class="draw-toolbar" id="drawToolbar">
+    <span class="color-dot selected" data-color="#e11d48" style="background:#e11d48;"></span>
+    <span class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;"></span>
+    <span class="color-dot" data-color="#059669" style="background:#059669;"></span>
+    <span class="color-dot" data-color="#0f172a" style="background:#0f172a;"></span>
+    <button class="icon-btn" id="clearCanvasBtn" style="padding:5px 10px;font-size:14px;" data-i18n="clear">Tazalaw</button>
+  </div>
+
+  <!-- STAGE -->
+  <main class="stage" id="stageArea">
+    <canvas id="drawCanvas"></canvas>
+
+    <!-- SLIDE 1: SANLIQ TÚYMELERDIŃ ×10 ÓZGERISI -->
+    <section class="slide active" data-slide="0">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s1Title">1. Sanlıq túymelerdi 10-ǵa kóbeytsek ne boladı?</h2>
+        <span class="slide-sub" data-i18n="s1Sub">Personajlar menen birge túymelerdiń ózgeriwin baqlań</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card" style="text-align:center;">
+          <!-- Interactive SVG Disc Multiplier -->
+          <svg id="discMultSvg" viewBox="0 0 580 250" width="100%" height="240"></svg>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:8px;">
+            <button class="pill-choice active" onclick="setDiscBase(2)">2 × 10</button>
+            <button class="pill-choice" onclick="setDiscBase(10)">10 × 10</button>
+            <button class="pill-choice" onclick="setDiscBase(32)">32 × 10</button>
+            <button class="pill-choice" onclick="setDiscBase(124)">124 × 10</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="char-box">
+            <svg class="char-anim" viewBox="0 0 70 70" width="64" height="64">
+              <circle cx="35" cy="26" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+              <path d="M18 22 Q35 6 52 22" fill="#7c2d12"/>
+              <circle cx="30" cy="25" r="2.5" fill="#0f172a"/>
+              <circle cx="40" cy="25" r="2.5" fill="#0f172a"/>
+              <path d="M30 33 Q35 38 40 33" stroke="#9a3412" stroke-width="2" fill="none"/>
+              <path d="M16 62 Q35 42 54 62 Z" fill="#0891b2"/>
+            </svg>
+            <div class="speech-bubble" data-i18n="s1Speech">
+              <strong>Madina:</strong> «Hár bir 1 túymesi 10-ǵa aylanadı, al 10 túymesi 100-ge aylanadı!»
+            </div>
+          </div>
+
+          <div class="question-banner" data-i18n="s1Q">
+            Sandı 10-ǵa kóbeytkende onıń oń tárepine neshe nol qosıladı?
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: XANALAR BOYINSHA JILJIW LABORATORIYASI -->
+    <section class="slide" data-slide="1">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s2Title">2. Xanaliq kestede 10, 100 hám 1000-ǵa kóbeytiw</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-choice active" onclick="selectBaseNum(24)">24</button>
+          <button class="pill-choice" onclick="selectBaseNum(32)">32</button>
+          <button class="pill-choice" onclick="selectBaseNum(413)">413</button>
+          <button class="pill-choice" onclick="selectBaseNum(3084)">3 084</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;">
+        <button class="action-btn" onclick="selectMult(1)">× 1</button>
+        <button class="action-btn" style="background:#0891b2;" onclick="selectMult(10)">× 10</button>
+        <button class="action-btn" style="background:#7c3aed;" onclick="selectMult(100)">× 100</button>
+        <button class="action-btn" style="background:#e11d48;" onclick="selectMult(1000)">× 1000</button>
+      </div>
+
+      <table class="shift-table" id="shiftTable">
+        <thead>
+          <tr>
+            <th data-i18n="c1m">Millionlar</th>
+            <th data-i18n="c100k">Júz mıńlıq</th>
+            <th data-i18n="c10k">On mıńlıq</th>
+            <th data-i18n="c1k">Mıńlıq</th>
+            <th data-i18n="c100">Júzlik</th>
+            <th data-i18n="c10">Onlıq</th>
+            <th data-i18n="c1">Birlik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="shiftRow"></tr>
+        </tbody>
+      </table>
+
+      <div class="number-readout">
+        <div class="big-number" id="shiftFormulaText">24 × 10 = 240</div>
+        <div style="font-size:19px;font-weight:700;color:var(--emerald);" id="shiftRuleText"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 100 = 10 × 10 HÁM 1000 = 10 × 10 × 10 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s3Title">3. Qádembe-qádem kóbeytiw nızamlılıǵı</h2>
+        <button class="action-btn" id="stepChainBtn" data-i18n="nextStep">Keyingi qádem</button>
+      </div>
+
+      <div class="char-box">
+        <svg class="char-anim" viewBox="0 0 70 70" width="60" height="60">
+          <circle cx="35" cy="26" r="16" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <circle cx="30" cy="25" r="2.5" fill="#0f172a"/>
+          <circle cx="40" cy="25" r="2.5" fill="#0f172a"/>
+          <path d="M29 34 Q35 39 41 34" stroke="#b45309" stroke-width="2" fill="none"/>
+          <path d="M16 62 Q35 42 54 62 Z" fill="#1d4ed8"/>
+        </svg>
+        <div class="speech-bubble" data-i18n="s3Speech">
+          <strong>Akmal:</strong> «3-ti 1000-ǵa kóbeytiw — bul 3-ti úsh márte izbe-iz 10-ǵa kóbeytiw menen teń!»
+        </div>
+      </div>
+
+      <div id="chainVisualBox" style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:16px 0;"></div>
+
+      <div class="info-card" style="font-size:20px;font-weight:700;text-align:center;" data-i18n="s3Summary">
+        100 = 10 × 10 (eki nol qosıladı) &nbsp;&nbsp;|&nbsp;&nbsp; 1000 = 10 × 10 × 10 (úsh nol qosıladı)
+      </div>
+    </section>
+
+    <!-- SLIDE 4: TURMISTA MATEMATIKA (PAXTAKOR STADIONI HÁM AVTOBUS) -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s4Title">4. Turmısta matematika: Avtobus hám stadion</h2>
+        <button class="action-btn" id="solveLifeBtn" data-i18n="showSolution">Sheshimin kórsetiw</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card" style="text-align:center;">
+          <!-- Custom SVG Bus vs Stadium Comparison -->
+          <svg viewBox="0 0 540 245" width="100%" height="235">
+            <rect x="10" y="10" width="520" height="225" rx="16" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+            <!-- Bus box -->
+            <rect x="35" y="55" width="150" height="90" rx="14" fill="#3b82f6"/>
+            <rect x="50" y="70" width="32" height="24" rx="4" fill="#dbeafe"/>
+            <rect x="92" y="70" width="32" height="24" rx="4" fill="#dbeafe"/>
+            <rect x="134" y="70" width="32" height="24" rx="4" fill="#dbeafe"/>
+            <circle cx="70" cy="148" r="13" fill="#1e293b"/>
+            <circle cx="150" cy="148" r="13" fill="#1e293b"/>
+            <text x="110" y="185" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Avtobus: 55 adam</text>
+
+            <!-- Arrow ×1000 -->
+            <text x="245" y="105" text-anchor="middle" font-size="22" font-weight="900" fill="#e11d48">× 1 000</text>
+            <path d="M205 118 L285 118" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Stadium oval -->
+            <ellipse cx="405" cy="102" rx="95" ry="52" fill="#059669"/>
+            <ellipse cx="405" cy="102" rx="64" ry="30" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
+            <text x="405" y="185" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46" id="stadiumCapText">Stadion: ? adam</text>
+          </svg>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="question-banner" data-i18n="s4Problem">
+            Avtobusqa 55 adam sıyadı. Stadionǵa bolsa onnan 1000 márte kóp adam sıyadı. Stadionǵa neshe adam sıyadı?
+          </div>
+          <div class="info-card" id="lifeSolutionBox" style="font-size:21px;font-weight:800;color:var(--emerald);display:none;">
+            55 × 1 000 = 55 000 adam!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: TÚSIRIP QALDIRILǴAN KÓBEYTIWSHINI TABIW -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s5Title">5. Túsirip qaldırılǵan sanlardı jazıń</h2>
+        <button class="action-btn" id="checkBlankMultBtn" data-i18n="checkBtn">Juwaptı tekseriw</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:22px;font-weight:800;">
+        <div class="info-card">
+          a) 648 × <input type="number" id="bm1" style="width:105px;height:42px;font-size:20px;font-weight:800;text-align:center;border-radius:10px;border:2px solid #94a3b8;" /> = 6 480
+          <span id="bmFb1"></span>
+        </div>
+        <div class="info-card">
+          b) 13 × <input type="number" id="bm2" style="width:105px;height:42px;font-size:20px;font-weight:800;text-align:center;border-radius:10px;border:2px solid #94a3b8;" /> = 1 300
+          <span id="bmFb2"></span>
+        </div>
+        <div class="info-card">
+          c) 59 × <input type="number" id="bm3" style="width:115px;height:42px;font-size:20px;font-weight:800;text-align:center;border-radius:10px;border:2px solid #94a3b8;" /> = 59 000
+          <span id="bmFb3"></span>
+        </div>
+        <div class="info-card">
+          d) <input type="number" id="bm4" style="width:125px;height:42px;font-size:20px;font-weight:800;text-align:center;border-radius:10px;border:2px solid #94a3b8;" /> × 100 = 45 000
+          <span id="bmFb4"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: JUP BOLIP ISLEW OYINI -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s6Title">6. Jup bolıp shınıǵıw: Kóbeymeni tez esapla!</h2>
+        <button class="action-btn" id="newMultPairBtn" data-i18n="newTask">Jańa mısal</button>
+      </div>
+
+      <div class="number-readout" style="justify-content:center;gap:20px;">
+        <span class="big-number" id="pairMultExpr">124 × 100 = ?</span>
+      </div>
+
+      <div style="display:flex;gap:14px;justify-content:center;align-items:center;">
+        <input type="number" id="pairMultAns" placeholder="Juwaptı jazıń..." style="width:260px;height:54px;font-size:26px;font-weight:800;text-align:center;border-radius:14px;border:2.5px solid #3b82f6;" />
+        <button class="action-btn" id="checkMultPairBtn" data-i18n="checkBtn">Juwaptı tekseriw</button>
+      </div>
+
+      <div id="pairMultFb" style="text-align:center;font-size:22px;font-weight:800;"></div>
+    </section>
+
+    <!-- SLIDE 7: TEZ TEKSERIW -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s7Title">7. Ózińizdi tekseriń</h2>
+        <div style="font-size:20px;font-weight:800;color:var(--emerald);" id="quizScoreText">Ball: 0 / 3</div>
+      </div>
+
+      <div class="quiz-grid" id="quizContainer"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <footer class="bottombar">
+    <button class="nav-btn secondary" id="prevSlideBtn">← <span data-i18n="prev">Aldınǵı</span></button>
+    <div class="progress-dots" id="progressDots"></div>
+    <button class="nav-btn" id="nextSlideBtn"><span data-i18n="next">Keyingi</span> →</button>
+  </footer>
+</div>
+
+<script>
+const i18n = {
+  kaa: {
+    grade: "5-klass",
+    lessonTitle: "1. Natural sanlar: Sandı 10, 100 hám 1000-ǵa kóbeytiw",
+    start: "Baslaw", pause: "Toqtatıw", pen: "Qálem", clear: "Tazalaw",
+    prev: "Aldınǵı", next: "Keyingi",
+    s1Title: "1. Sanlıq túymelerdi 10-ǵa kóbeytsek ne boladı?",
+    s1Sub: "Personajlar menen birge túymelerdiń ózgeriwin baqlań",
+    s1Speech: "<strong>Madina:</strong> «Hár bir 1 túymesi 10-ǵa aylanadı, al 10 túymesi 100-ge aylanadı!»",
+    s1Q: "Sandı 10-ǵa kóbeytkende onıń oń tárepine neshe nol qosıladı?",
+    s2Title: "2. Xanaliq kestede 10, 100 hám 1000-ǵa kóbeytiw",
+    c1m: "Millionlar", c100k: "Júz mıńlıq", c10k: "On mıńlıq", c1k: "Mıńlıq", c100: "Júzlik", c10: "Onlıq", c1: "Birlik",
+    s3Title: "3. Qádembe-qádem kóbeytiw nızamlılıǵı",
+    nextStep: "Keyingi qádem",
+    s3Speech: "<strong>Akmal:</strong> «3-ti 1000-ǵa kóbeytiw — bul 3-ti úsh márte izbe-iz 10-ǵa kóbeytiw menen teń!»",
+    s3Summary: "100 = 10 × 10 (eki nol qosıladı)   |   1000 = 10 × 10 × 10 (úsh nol qosıladı)",
+    s4Title: "4. Turmısta matematika: Avtobus hám stadion",
+    showSolution: "Sheshimin kórsetiw",
+    s4Problem: "Avtobusqa 55 adam sıyadı. Stadionǵa bolsa onnan 1000 márte kóp adam sıyadı. Stadionǵa neshe adam sıyadı?",
+    s5Title: "5. Túsirip qaldırılǵan sanlardı jazıń",
+    checkBtn: "Juwaptı tekseriw",
+    s6Title: "6. Jup bolıp shınıǵıw: Kóbeymeni tez esapla!",
+    newTask: "Jańa mısal",
+    s7Title: "7. Ózińizdi tekseriń",
+    scoreLabel: "Ball"
+  },
+  uz: {
+    grade: "5-sinf",
+    lessonTitle: "1. Natural sonlar: Sonni 10, 100 va 1000 ga ko‘paytirish",
+    start: "Boshlash", pause: "To‘xtatish", pen: "Qalam", clear: "Tozalash",
+    prev: "Oldingi", next: "Keyingi",
+    s1Title: "1. Sonli tugmalarni 10 ga ko‘paytirsak nima bo‘ladi?",
+    s1Sub: "Qahramonlar bilan birga tugmalarning o‘zgarishini kuzating",
+    s1Speech: "<strong>Madina:</strong> «Har bir 1 tugmasi 10 ga aylanadi, 10 tugmasi esa 100 ga aylanadi!»",
+    s1Q: "Sonni 10 ga ko‘paytirganda uning o‘ng tomoniga nechta nol qo‘shiladi?",
+    s2Title: "2. Xonalar jadvalida 10, 100 va 1000 ga ko‘paytirish",
+    c1m: "Millionlar", c100k: "Yuz minglar", c10k: "O‘n minglar", c1k: "Minglar", c100: "Yuzlar", c10: "O‘nlar", c1: "Birlar",
+    s3Title: "3. Qadamma-qadam ko‘paytirish qonuniyati",
+    nextStep: "Keyingi qadam",
+    s3Speech: "<strong>Akmal:</strong> «3 ni 1000 ga ko‘paytirish — bu 3 ni uch marta ketma-ket 10 ga ko‘paytirish bilan teng!»",
+    s3Summary: "100 = 10 × 10 (ikkita nol qo‘shiladi)   |   1000 = 10 × 10 × 10 (uchta nol qo‘shiladi)",
+    s4Title: "4. Turmushda matematika: Avtobus va stadion",
+    showSolution: "Yechimini ko‘rsatish",
+    s4Problem: "Avtobusga 55 nafar odam sig‘adi. Stadionga esa undan 1000 marta ko‘proq odam sig‘adi. Stadionga necha nafar odam sig‘adi?",
+    s5Title: "5. Tushirib qoldirilgan sonlarni yozing",
+    checkBtn: "Javobni tekshirish",
+    s6Title: "6. Juftlikda mashq: Ko‘paytmani tez hisoblang!",
+    newTask: "Yangi misol",
+    s7Title: "7. O‘zingizni tekshiring",
+    scoreLabel: "Ball"
+  },
+  ru: {
+    grade: "5 класс",
+    lessonTitle: "1. Натуральные числа: Умножение числа на 10, 100 и 1000",
+    start: "Старт", pause: "Пауза", pen: "Перо", clear: "Очистить",
+    prev: "Назад", next: "Далее",
+    s1Title: "1. Что происходит при умножении числовых дисков на 10?",
+    s1Sub: "Наблюдайте за изменением разрядов вместе с персонажами",
+    s1Speech: "<strong>Мадина:</strong> «Каждый диск 1 превращается в 10, а диск 10 превращается в 100!»",
+    s1Q: "Сколько нулей приписывается справа при умножении числа на 10?",
+    s2Title: "2. Умножение на 10, 100 и 1000 в таблице разрядов",
+    c1m: "Миллионы", c100k: "Сотни тыс.", c10k: "Дес. тыс.", c1k: "Тысячи", c100: "Сотни", c10: "Десятки", c1: "Единицы",
+    s3Title: "3. Пошаговая закономерность умножения",
+    nextStep: "Следующий шаг",
+    s3Speech: "<strong>Акмаль:</strong> «Умножить 3 на 1000 — это то же самое, что трижды подряд умножить 3 на 10!»",
+    s3Summary: "100 = 10 × 10 (приписываются два нуля)   |   1000 = 10 × 10 × 10 (приписываются три нуля)",
+    s4Title: "4. Математика в жизни: Автобус и стадион",
+    showSolution: "Показать решение",
+    s4Problem: "В автобус помещается 55 человек, а на стадион — в 1000 раз больше. Сколько человек вмещает стадион?",
+    s5Title: "5. Впишите пропущенные числа",
+    checkBtn: "Проверить ответ",
+    s6Title: "6. Работа в парах: Быстро вычисли произведение!",
+    newTask: "Новый пример",
+    s7Title: "7. Проверьте себя",
+    scoreLabel: "Баллы"
+  }
+};
+
+let currentLang = 'kaa', currentSlide = 0, soundEnabled = true;
+const totalSlides = 7;
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, duration = 0.12, type = 'sine') {
+  if (!soundEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + duration);
+}
+function playSuccess() { playTone(523.25, 0.12, 'triangle'); setTimeout(() => playTone(659.25, 0.16, 'triangle'), 90); }
+function playError()   { playTone(220, 0.2, 'sawtooth'); }
+function fmt(num)      { return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+
+/* NAV */
+function renderDots() {
+  const w = document.getElementById('progressDots'); w.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentSlide ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    w.appendChild(d);
+  }
+}
+function goToSlide(idx) {
+  if (idx < 0 || idx >= totalSlides) return;
+  currentSlide = idx;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+  document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides - 1;
+  renderDots(); clearCanvas(); playTone(440, 0.07);
+}
+document.getElementById('prevSlideBtn').onclick = () => goToSlide(currentSlide - 1);
+document.getElementById('nextSlideBtn').onclick = () => goToSlide(currentSlide + 1);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+  if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+});
+
+/* TIMER & SOUND */
+let secondsLeft = 45 * 60, timerRunning = false, timerInterval = null;
+function updateTimerDisplay() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+}
+document.getElementById('timerToggle').onclick = () => {
+  timerRunning = !timerRunning;
+  document.getElementById('timerToggle').textContent = timerRunning ? i18n[currentLang].pause : i18n[currentLang].start;
+  if (timerRunning) {
+    timerInterval = setInterval(() => { if (secondsLeft > 0) { secondsLeft--; updateTimerDisplay(); } else { clearInterval(timerInterval); playSuccess(); } }, 1000);
+  } else clearInterval(timerInterval);
+};
+document.getElementById('soundToggleBtn').onclick = (e) => { soundEnabled = !soundEnabled; e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇'; };
+
+/* PEN OVERLAY */
+const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d');
+let penActive = false, isDrawing = false, penColor = '#e11d48';
+function resizeCanvas() { const r = document.getElementById('stageArea').getBoundingClientRect(); canvas.width = r.width; canvas.height = r.height; }
+window.addEventListener('resize', resizeCanvas); resizeCanvas();
+function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+document.getElementById('penToggleBtn').onclick = () => {
+  penActive = !penActive;
+  document.getElementById('penToggleBtn').classList.toggle('active', penActive);
+  document.getElementById('drawToolbar').classList.toggle('visible', penActive);
+  canvas.classList.toggle('drawing-active', penActive);
+  playTone(520, 0.08);
+};
+document.getElementById('clearCanvasBtn').onclick = () => { clearCanvas(); playTone(320, 0.08); };
+document.querySelectorAll('.color-dot').forEach(dot => {
+  dot.onclick = () => { document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected')); dot.classList.add('selected'); penColor = dot.dataset.color; };
+});
+function getPos(e) { const r = canvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: cx - r.left, y: cy - r.top }; }
+canvas.addEventListener('mousedown', (e) => { if (!penActive) return; isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', (e) => { if (!isDrawing || !penActive) return; const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+window.addEventListener('mouseup', () => { isDrawing = false; });
+canvas.addEventListener('touchstart', (e) => { if (!penActive) return; e.preventDefault(); isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener('touchmove', (e) => { if (!isDrawing || !penActive) return; e.preventDefault(); const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+window.addEventListener('touchend', () => { isDrawing = false; });
+
+/* SLIDE 1: DISC MULTIPLICATION SVG */
+let discBase = 2;
+function setDiscBase(n) {
+  discBase = n;
+  document.querySelectorAll('[data-slide="0"] .pill-choice').forEach(b => b.classList.toggle('active', b.textContent.startsWith(n + ' ')));
+  playTone(470, 0.09);
+  renderDiscSvg();
+}
+function renderDiscSvg() {
+  const res = discBase * 10;
+  const svg = document.getElementById('discMultSvg');
+  svg.innerHTML = `
+    <rect x="10" y="10" width="560" height="230" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="130" cy="115" r="56" fill="#2563eb"/>
+    <text x="130" y="123" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">${fmt(discBase)}</text>
+    <text x="275" y="108" text-anchor="middle" font-size="24" font-weight="900" fill="#e11d48">× 10</text>
+    <path d="M225 124 L325 124" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="445" cy="115" r="64" fill="#059669"/>
+    <text x="445" y="124" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">${fmt(res)}</text>
+    <text x="290" y="218" text-anchor="middle" font-size="22" font-weight="900" fill="#1e3a8a">${fmt(discBase)} × 10 = ${fmt(res)}</text>
+  `;
+}
+
+/* SLIDE 2: PLACE VALUE SHIFT TABLE */
+let baseNum = 24, multFactor = 10;
+function selectBaseNum(n) {
+  baseNum = n;
+  document.querySelectorAll('[data-slide="1"] .pill-choice').forEach(b => b.classList.toggle('active', b.textContent.replace(/\s/g,'') === String(n)));
+  playTone(450, 0.08);
+  renderShiftTable();
+}
+function selectMult(m) {
+  multFactor = m;
+  playTone(520, 0.09);
+  renderShiftTable();
+}
+function renderShiftTable() {
+  const res = baseNum * multFactor;
+  const s = String(res).padStart(7, ' ');
+  const zerosCount = multFactor === 1 ? 0 : multFactor === 10 ? 1 : multFactor === 100 ? 2 : 3;
+  const row = document.getElementById('shiftRow');
+  row.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const ch = s[i];
+    const td = document.createElement('td');
+    td.textContent = ch === ' ' ? '' : ch;
+    if (ch !== ' ') {
+      if (i >= 7 - zerosCount) td.className = 'zero-added pop-in';
+      else td.className = 'digit-shifted pop-in';
+    }
+    row.appendChild(td);
+  }
+  document.getElementById('shiftFormulaText').textContent = `${fmt(baseNum)} × ${fmt(multFactor)} = ${fmt(res)}`;
+  const exp = {
+    kaa: zerosCount === 0 ? "Baslanǵısh san" : `Barlıq cifralar ${zerosCount} xana shepke jıljıdı hám ońǵa ${zerosCount} nol qosıldı!`,
+    uz:  zerosCount === 0 ? "Boshlang‘ich son" : `Barcha raqamlar ${zerosCount} xona chapga surildi va o‘ngga ${zerosCount} ta nol qo‘shildi!`,
+    ru:  zerosCount === 0 ? "Исходное число" : `Цифры сдвинулись на ${zerosCount} разряд(а) влево, справа приписано ${zerosCount} ноль(я)!`
+  };
+  document.getElementById('shiftRuleText').textContent = exp[currentLang];
+}
+
+/* SLIDE 3: STEP-BY-STEP ×10 CHAIN */
+let chainSteps = 1;
+const chainVals = ["3", "3 × 10 = 30", "30 × 10 = 300", "300 × 10 = 3 000"];
+function renderChain() {
+  const box = document.getElementById('chainVisualBox');
+  box.innerHTML = '';
+  for (let i = 0; i < chainSteps; i++) {
+    const card = document.createElement('div');
+    card.className = 'info-card pop-in';
+    card.style.fontSize = '24px';
+    card.style.fontWeight = '900';
+    card.style.borderColor = '#3b82f6';
+    card.style.background = i === chainSteps - 1 ? '#d1fae5' : '#eff6ff';
+    card.textContent = chainVals[i];
+    box.appendChild(card);
+    if (i < chainSteps - 1) {
+      const sp = document.createElement('span');
+      sp.style.fontSize = '24px'; sp.style.fontWeight = '900'; sp.style.color = '#e11d48';
+      sp.textContent = '→ ×10 →';
+      box.appendChild(sp);
+    }
+  }
+}
+document.getElementById('stepChainBtn').onclick = () => {
+  chainSteps = chainSteps < chainVals.length ? chainSteps + 1 : 1;
+  playSuccess(); renderChain();
+};
+
+/* SLIDE 4: LIFE PROBLEM */
+document.getElementById('solveLifeBtn').onclick = () => {
+  document.getElementById('lifeSolutionBox').style.display = 'block';
+  const lbl = { kaa: "Stadion: 55 000 adam", uz: "Stadion: 55 000 odam", ru: "Стадион: 55 000 чел." };
+  document.getElementById('stadiumCapText').textContent = lbl[currentLang];
+  playSuccess();
+};
+
+/* SLIDE 5: MISSING MULTIPLIERS */
+document.getElementById('checkBlankMultBtn').onclick = () => {
+  const checks = [
+    { id: 'bm1', fb: 'bmFb1', ans: 10 },
+    { id: 'bm2', fb: 'bmFb2', ans: 100 },
+    { id: 'bm3', fb: 'bmFb3', ans: 1000 },
+    { id: 'bm4', fb: 'bmFb4', ans: 450 }
+  ];
+  let allOk = true;
+  checks.forEach(c => {
+    const ok = parseInt(document.getElementById(c.id).value, 10) === c.ans;
+    document.getElementById(c.fb).innerHTML = ok ? ' <span style="color:#059669;">✓</span>' : ` <span style="color:#e11d48;">✗ (${c.ans})</span>`;
+    if (!ok) allOk = false;
+  });
+  if (allOk) playSuccess(); else playError();
+};
+
+/* SLIDE 6: PAIR QUICK MULTIPLY */
+let pLeft = 124, pRight = 100;
+function newPairMult() {
+  const nums = [14, 43, 132, 362, 529, 1243, 2304];
+  const mults = [10, 100, 1000];
+  pLeft = nums[Math.floor(Math.random() * nums.length)];
+  pRight = mults[Math.floor(Math.random() * mults.length)];
+  document.getElementById('pairMultExpr').textContent = `${fmt(pLeft)} × ${fmt(pRight)} = ?`;
+  document.getElementById('pairMultAns').value = '';
+  document.getElementById('pairMultFb').textContent = '';
+}
+document.getElementById('newMultPairBtn').onclick = () => { playTone(440, 0.08); newPairMult(); };
+document.getElementById('checkMultPairBtn').onclick = () => {
+  const val = parseInt(document.getElementById('pairMultAns').value.replace(/\s/g,''), 10);
+  const expected = pLeft * pRight;
+  const fb = document.getElementById('pairMultFb');
+  if (val === expected) {
+    fb.style.color = '#059669';
+    fb.textContent = `✓ ${fmt(pLeft)} × ${fmt(pRight)} = ${fmt(expected)}`;
+    playSuccess();
+  } else {
+    fb.style.color = '#e11d48';
+    fb.textContent = `✗ (${fmt(expected)})`;
+    playError();
+  }
+};
+
+/* SLIDE 7: QUIZ */
+const quizData = [
+  {
+    q: { kaa: "1. 5296 × 100 kóbeymesi neshege teń?", uz: "1. 5296 × 100 ko‘paytmasi nechaga teng?", ru: "1. Чему равно произведение 5296 × 100?" },
+    opts: [
+      { kaa: "52 960", uz: "52 960", ru: "52 960" },
+      { kaa: "529 600", uz: "529 600", ru: "529 600" },
+      { kaa: "5 296 000", uz: "5 296 000", ru: "5 296 000" }
+    ],
+    ans: 1
+  },
+  {
+    q: { kaa: "2. 1000 × 362 kóbeymesin tabıń:", uz: "2. 1000 × 362 ko‘paytmasini toping:", ru: "2. Найдите произведение 1000 × 362:" },
+    opts: [
+      { kaa: "362 000", uz: "362 000", ru: "362 000" },
+      { kaa: "36 200", uz: "36 200", ru: "36 200" },
+      { kaa: "3 620 000", uz: "3 620 000", ru: "3 620 000" }
+    ],
+    ans: 0
+  },
+  {
+    q: { kaa: "3. 8 030 000 sanın alıw ushın 1000-ǵa qaysı sandı kóbeytemiz?", uz: "3. 8 030 000 sonini olish uchun 1000 ga qaysi sonni ko‘paytiramiz?", ru: "3. Какое число нужно умножить на 1000, чтобы получить 8 030 000?" },
+    opts: [
+      { kaa: "803", uz: "803", ru: "803" },
+      { kaa: "80 300", uz: "80 300", ru: "80 300" },
+      { kaa: "8 030", uz: "8 030", ru: "8 030" }
+    ],
+    ans: 2
+  }
+];
+let quizSolved = [false, false, false], quizScore = 0;
+function renderQuiz() {
+  const wrap = document.getElementById('quizContainer'); wrap.innerHTML = '';
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement('div'); card.className = 'quiz-card';
+    let optsHtml = '';
+    item.opts.forEach((o, oIdx) => { optsHtml += `<button class="quiz-opt" onclick="answerQuiz(${qIdx}, ${oIdx}, this)">${o[currentLang]}</button>`; });
+    card.innerHTML = `<div class="quiz-q">${item.q[currentLang]}</div><div>${optsHtml}</div>`;
+    wrap.appendChild(card);
+  });
+  document.getElementById('quizScoreText').textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+}
+function answerQuiz(qIdx, oIdx, btn) {
+  if (quizSolved[qIdx]) return;
+  if (oIdx === quizData[qIdx].ans) {
+    btn.classList.add('correct'); quizSolved[qIdx] = true; quizScore++;
+    document.getElementById('quizScoreText').textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+    playSuccess();
+  } else { btn.classList.add('wrong'); playError(); }
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (i18n[lang][k]) el.innerHTML = i18n[lang][k]; });
+  renderDiscSvg(); renderShiftTable(); renderChain(); renderQuiz();
+}
+document.querySelectorAll('.lang-btn').forEach(btn => { btn.onclick = () => { applyLanguage(btn.dataset.lang); playTone(550, 0.08); }; });
+
+renderDots(); newPairMult();
+(function () {
+  const qLang = new URLSearchParams(window.location.search).get('lang');
+  applyLanguage(qLang && i18n[qLang] ? qLang : 'kaa');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teńleme Tárezi Kvesti | Ámeliy Sınaw</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .game-shell {
+      width: min(820px, 100%);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(165, 180, 252, 0.3);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .title-wrap h1 { font-size: 1.45rem; font-weight: 800; color: #a5b4fc; }
+    .title-wrap p { font-size: 0.9rem; color: #cbd5e1; margin-top: 4px; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(30,41,59,0.8); color: #e2e8f0; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: #4f46e5; border-color: #a5b4fc; color: #fff; }
+    .eq-card {
+      background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(165,180,252,0.25);
+      border-radius: 18px; padding: 26px; text-align: center;
+    }
+    .eq-display {
+      font-family: "JetBrains Mono", monospace; font-size: 2.2rem; font-weight: 800;
+      color: #fde68a; margin: 14px 0 20px;
+    }
+    .input-row {
+      display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .x-input {
+      width: 130px; padding: 10px 14px; border-radius: 12px; border: 2px solid #6366f1;
+      background: #0f172a; color: #fff; font-size: 1.3rem; font-weight: 800; text-align: center;
+    }
+    .btn-primary {
+      padding: 11px 22px; border-radius: 12px; border: none;
+      background: #10b981; color: #06281e; font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+    .btn-next {
+      padding: 11px 20px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.35);
+      background: #334155; color: #f8fafc; font-weight: 700; cursor: pointer;
+    }
+    .fb { min-height: 28px; font-weight: 700; font-size: 1.05rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <div class="top-bar">
+      <div class="title-wrap">
+        <h1 id="gTitle">⚖️ Teńleme Tárezi Kvesti</h1>
+        <p id="gSub">Belgisiz x mánisin tabıń hám tárezdi teńlestiriń!</p>
+      </div>
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+        <button type="button" class="lang-btn" data-lang="uz">O‘Z</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+
+    <div class="eq-card">
+      <div id="scoreBar" style="color:#6ee7b7;font-weight:800;">Upay: 0 | 1 / 6</div>
+      <div class="eq-display" id="eqDisplay">2x + 5 = 13</div>
+      <div class="input-row">
+        <span style="font-size:1.35rem;font-weight:800;">x =</span>
+        <input type="number" id="xInput" class="x-input" placeholder="?" />
+        <button type="button" class="btn-primary" id="checkBtn">Tekseriw</button>
+        <button type="button" class="btn-next" id="nextBtn">Keyingi →</button>
+      </div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      kaa: {
+        title: "⚖️ Teńleme Tárezi Kvesti",
+        sub: "Belgisiz x mánisin tabıń hám tárezdi teńlestiriń!",
+        score: "Upay", check: "Tekseriw", next: "Keyingi →", reset: "🔄 Qayta baslaw",
+        ok: "✅ Tárez teńlesti! +15 upay!", bad: "❌ Qáte! Qayta oylap kóriń."
+      },
+      uz: {
+        title: "⚖️ Tenglama Tarozi Kvesti",
+        sub: "Noma’lum x qiymatini toping va tarozini tenglashtiring!",
+        score: "Ball", check: "Tekshirish", next: "Keyingi →", reset: "🔄 Qayta boshlash",
+        ok: "✅ Tarozi tenglashdi! +15 ball!", bad: "❌ Noto‘g‘ri! Qayta urinib ko‘ring."
+      },
+      ru: {
+        title: "⚖️ Квест Весы Уравнений",
+        sub: "Найдите неизвестное x и уравновесьте чаши весов!",
+        score: "Очки", check: "Проверить", next: "Следующее →", reset: "🔄 Начать заново",
+        ok: "✅ Весы в равновесии! +15 очков!", bad: "❌ Неверно! Попробуйте ещё раз."
+      }
+    };
+
+    const PUZZLES = [
+      { eq: "2x + 5 = 13", ans: 4 },
+      { eq: "3x − 4 = 11", ans: 5 },
+      { eq: "5x + 10 = 35", ans: 5 },
+      { eq: "4x − 7 = 21", ans: 7 },
+      { eq: "6x + 3 = 39", ans: 6 },
+      { eq: "7x − 14 = 28", ans: 6 }
+    ];
+
+    let lang = "kaa", idx = 0, score = 0, solved = false;
+
+    function applyLanguage(nextLang) {
+      if (!I18N[nextLang]) return;
+      lang = nextLang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const t = I18N[lang];
+      document.getElementById("gTitle").textContent = t.title;
+      document.getElementById("gSub").textContent = t.sub;
+      document.getElementById("checkBtn").textContent = t.check;
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      const p = PUZZLES[idx];
+      const t = I18N[lang];
+      document.getElementById("scoreBar").textContent = `${t.score}: ${score} | ${idx + 1} / ${PUZZLES.length}`;
+      document.getElementById("eqDisplay").textContent = p.eq;
+      document.getElementById("nextBtn").textContent = idx < PUZZLES.length - 1 ? t.next : t.reset;
+    }
+
+    document.getElementById("checkBtn").onclick = () => {
+      const val = Number(document.getElementById("xInput").value);
+      const t = I18N[lang];
+      if (!Number.isFinite(val) || document.getElementById("xInput").value.trim() === "") return;
+      if (val === PUZZLES[idx].ans) {
+        if (!solved) { score += 15; solved = true; }
+        document.getElementById("fb").textContent = t.ok;
+        document.getElementById("scoreBar").textContent = `${t.score}: ${score} | ${idx + 1} / ${PUZZLES.length}`;
+      } else {
+        document.getElementById("fb").textContent = t.bad;
+      }
+    };
+
+    document.getElementById("nextBtn").onclick = () => {
+      solved = false;
+      document.getElementById("xInput").value = "";
+      document.getElementById("fb").textContent = "";
+      if (idx < PUZZLES.length - 1) idx++;
+      else { idx = 0; score = 0; }
+      renderPuzzle();
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => applyLanguage(btn.dataset.lang);
+    });
+
+    const qLang = new URLSearchParams(window.location.search).get("lang");
+    applyLanguage(qLang && I18N[qLang] ? qLang : "kaa");
+    window.addEventListener("message", function (e) {
+      if (e.data && e.data.type === "setLang" && I18N[e.data.lang]) {
+        applyLanguage(e.data.lang);
+      }
+    });
+  </script>
+</body>
+</html>

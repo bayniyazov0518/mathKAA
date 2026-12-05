@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5-klass Matematika | Qawsli ańlatpalarda ámellerdi orınlaw tártibi</title>
+<style>
+  :root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #dbeafe;
+    --emerald: #059669;
+    --emerald-light: #d1fae5;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --rose: #e11d48;
+    --rose-light: #ffe4e6;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --cyan: #0891b2;
+    --cyan-light: #cffafe;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .topbar {
+    height: 68px;
+    background: #ffffff;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .lesson-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .grade-pill {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .lesson-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary-dark);
+  }
+
+  .icon-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .icon-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  .lang-group {
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .lang-btn.active { background: var(--primary); color: #ffffff; }
+
+  .stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-width: 1360px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid #e2e8f0;
+    padding: 24px 32px;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: slideEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+
+  .slide.active { display: flex; }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes popScale {
+    0% { transform: scale(0.9); opacity: 0.4; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .char-anim {
+    animation: floatSoft 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .pop-in {
+    animation: popScale 0.25s ease-out;
+  }
+
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .slide-heading {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .slide-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  #drawCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  #drawCanvas.drawing-active {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  .draw-toolbar {
+    position: absolute;
+    top: 80px;
+    right: 36px;
+    z-index: 35;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .draw-toolbar.visible { display: flex; }
+
+  .color-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #94a3b8;
+    cursor: pointer;
+  }
+
+  .color-dot.selected {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2.5px #0f172a;
+  }
+
+  .bottombar {
+    height: 66px;
+    background: #ffffff;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 30;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 34px;
+    height: 12px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .dot.active { width: 54px; background: var(--primary); }
+
+  .nav-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn:hover { background: var(--primary-dark); }
+  .nav-btn.secondary { background: #e2e8f0; color: var(--text-main); }
+  .nav-btn.secondary:hover { background: #cbd5e1; }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .info-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .char-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 14px 18px;
+  }
+
+  .speech-bubble {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+
+  .question-banner {
+    background: var(--amber-light);
+    border-left: 6px solid var(--amber);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  .pill-choice {
+    padding: 9px 15px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pill-choice.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .action-btn {
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .action-btn:hover { background: #047857; }
+
+  .expr-display {
+    font-size: 32px;
+    font-weight: 900;
+    text-align: center;
+    color: var(--primary-dark);
+    padding: 14px;
+    background: #eff6ff;
+    border-radius: 16px;
+    border: 2px solid #93c5fd;
+  }
+
+  .step-box {
+    background: #ecfdf5;
+    border: 2px solid #6ee7b7;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #065f46;
+    text-align: center;
+  }
+
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .ex-item {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+  }
+
+  .quiz-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .quiz-q { font-size: 18px; font-weight: 700; }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .quiz-opt:hover { background: #eff6ff; }
+  .quiz-opt.correct { background: var(--emerald-light); border-color: var(--emerald); color: #065f46; }
+  .quiz-opt.wrong   { background: var(--rose-light); border-color: var(--rose); color: #9f1239; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="lesson-badge">
+      <span class="grade-pill" data-i18n="grade">5-klass</span>
+      <span class="lesson-title" data-i18n="lessonTitle">2-bap: Qawsli ańlatpalarda ámellerdi orınlaw tártibi</span>
+    </div>
+
+    <div class="top-controls">
+      <div class="timer-box">
+        <span>⏱</span>
+        <span id="timerText">45:00</span>
+        <button class="icon-btn" id="timerToggle" style="padding:4px 10px;font-size:13px;" data-i18n="start">Baslaw</button>
+      </div>
+
+      <button class="icon-btn" id="penToggleBtn">✏️ <span data-i18n="pen">Qálem</span></button>
+      <button class="icon-btn" id="soundToggleBtn">🔊</button>
+
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="kaa">KAA</button>
+        <button class="lang-btn" data-lang="uz">O‘Z</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="draw-toolbar" id="drawToolbar">
+    <span class="color-dot selected" data-color="#e11d48" style="background:#e11d48;"></span>
+    <span class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;"></span>
+    <span class="color-dot" data-color="#059669" style="background:#059669;"></span>
+    <span class="color-dot" data-color="#0f172a" style="background:#0f172a;"></span>
+    <button class="icon-btn" id="clearCanvasBtn" style="padding:5px 10px;font-size:14px;" data-i18n="clear">Tazalaw</button>
+  </div>
+
+  <main class="stage" id="stageArea">
+    <canvas id="drawCanvas"></canvas>
+
+    <!-- SLIDE 1: QAWSLÍ MÍSEL 1 — (4 + 3) × 5 -->
+    <section class="slide active" data-slide="0">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s1Title">1. Qaws ne ushın kerek? (4 + 3) × 5</h2>
+        <span class="slide-sub" data-i18n="s1Sub">Personajlar menen birge mevalardı esaplań</span>
+      </div>
+      <div class="grid-2">
+        <div class="info-card">
+          <div class="expr-display" style="margin-bottom:14px;">(4 + 3) × 5 = ?</div>
+          <svg viewBox="0 0 540 190" width="100%" height="185">
+            <rect x="10" y="8" width="520" height="174" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+            <text x="270" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">5 tárelke • Hárbirinde: 4 alma + 3 apelsin = 7 miywe</text>
+            <rect x="35" y="62" width="82" height="92" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+            <circle cx="58" cy="92" r="11" fill="#ef4444"/><circle cx="92" cy="92" r="11" fill="#ef4444"/>
+            <circle cx="58" cy="126" r="11" fill="#f97316"/><circle cx="92" cy="126" r="11" fill="#f97316"/>
+            <text x="76" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">7 miywe</text>
+            <text x="270" y="115" text-anchor="middle" font-size="22" font-weight="900" fill="#059669">× 5 tárelke = 35 miywe</text>
+          </svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="char-box">
+            <svg class="char-anim" viewBox="0 0 70 70" width="60" height="60">
+              <circle cx="35" cy="26" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+              <circle cx="30" cy="25" r="2.5" fill="#0f172a"/><circle cx="40" cy="25" r="2.5" fill="#0f172a"/>
+              <path d="M16 62 Q35 42 54 62 Z" fill="#059669"/>
+            </svg>
+            <div class="speech-bubble" data-i18n="s1Speech">
+              <strong>Gúlnaz:</strong> «Dáslep bir tárelkedegi miywelerdi qosamız: 4 + 3 = 7, soń 5 tárelkege kóbeytemiz: 7 × 5 = 35!»
+            </div>
+          </div>
+          <div class="question-banner" data-i18n="s1Q">
+            Qaws bolmasa 4 + 3 × 5 = 19 bolar edi; qaws bolǵanı ushın 4 + 3 birinshi orınlanadı!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: QAWSLÍ MÍSEL 2 — 8 × (6 − 2) -->
+    <section class="slide" data-slide="1">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s2Title">2. Qaws ishindegi ayırıw: 8 × (6 − 2)</h2>
+        <button class="action-btn" id="nextP2Btn" data-i18n="nextStep">Keyingi qádem</button>
+      </div>
+      <div class="expr-display">8 × (6 − 2) = ?</div>
+      <div id="p2StepsBox" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="char-box">
+        <svg class="char-anim" viewBox="0 0 70 70" width="56" height="56">
+          <circle cx="35" cy="26" r="16" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <circle cx="30" cy="25" r="2.5" fill="#0f172a"/><circle cx="40" cy="25" r="2.5" fill="#0f172a"/>
+          <path d="M16 62 Q35 42 54 62 Z" fill="#1d4ed8"/>
+        </svg>
+        <div class="speech-bubble" data-i18n="s2Speech">
+          <strong>Ájiniyaz:</strong> «8 qutınıń hárbirinde 6 jumırtqa bar edi, hárbirinen 2 jumırtqa alındı. Dáslep 6 − 2 = 4, soń 8 × 4 = 32!»
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: QAWSLÍ ÁŃLATPALARDA ÁMELLER TÁRTIBI -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s3Title">3. Qawsli ańlatpalarda ámellerdi orınlaw tártibi</h2>
+        <button class="action-btn" id="nextP3Btn" data-i18n="nextStep">Keyingi qádem</button>
+      </div>
+      <div class="expr-display">(60 ÷ 6) × (5 + 7) − 45</div>
+      <div id="p3StepsBox" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="question-banner" data-i18n="s3Rule">
+        Tártip: 1) Qaws ishindegi ámeller → 2) Shepten ońǵa × hám ÷ → 3) Shepten ońǵa + hám −.
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SABAQLIQTAǴI MISALLAR (38-BET, a–f) -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s4Title">4. Ańlatpalardıń mánisin tabıń</h2>
+        <button class="action-btn" id="toggleP4AnsBtn" data-i18n="showAnswers">Juwaplardı ashıw</button>
+      </div>
+      <div class="ex-grid" id="p4ExGrid"></div>
+    </section>
+
+    <!-- SLIDE 5: JUP BOLIP SHINIǴIW — QAWSTÍ DURIS QOYIW / TEKSERIW -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s5Title">5. Jup bolıp shınıǵıw: Qaws ishindegi birinshi ámel</h2>
+        <button class="action-btn" id="nextP5Btn" data-i18n="newTask">Jańa mısal</button>
+      </div>
+      <div class="expr-display" id="p5ExprText">27 − (69 − 46) = ?</div>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;" id="p5OptsRow"></div>
+      <div id="p5Fb" style="text-align:center;font-size:22px;font-weight:800;"></div>
+    </section>
+
+    <!-- SLIDE 6: QÁTELERDI TABIW (SARDARDÍŃ TÚSINDORMESI) -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s6Title">6. Qáteni tabıw: (700 − 150) ÷ 5 ÷ (5 × 2)</h2>
+        <button class="action-btn" id="solveP6Btn" data-i18n="showSolution">Sheshimin kórsetiw</button>
+      </div>
+      <div class="grid-2">
+        <div class="info-card">
+          <div class="question-banner" style="margin-bottom:12px;" data-i18n="s6Q">
+            Eger oqıwshı qawslardı esapqa almay shepten ońǵa qaray 700 − 150 = 550 dep, keyin 550 ÷ 5 = 110 dep qoysa, 5 × 2 qawsı qashan orınlanadı?
+          </div>
+          <div class="step-box" id="p6SolBox" style="display:none;">
+            1) 700 − 150 = 550  |  2) 5 × 2 = 10  |  3) 550 ÷ 5 = 110  |  4) 110 ÷ 10 = 11
+          </div>
+        </div>
+        <div class="char-box">
+          <svg class="char-anim" viewBox="0 0 70 70" width="60" height="60">
+            <circle cx="35" cy="26" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+            <circle cx="30" cy="25" r="2.5" fill="#0f172a"/><circle cx="40" cy="25" r="2.5" fill="#0f172a"/>
+            <path d="M16 62 Q35 42 54 62 Z" fill="#d97706"/>
+          </svg>
+          <div class="speech-bubble" data-i18n="s6Speech">
+            <strong>Sardar:</strong> «Eki qaws bolsa, ekewindegi ámellerdi de aldın orınlap, soń bólip esaplaymız!»
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: TEZ TEKSERIW -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <h2 class="slide-heading" data-i18n="s7Title">7. Ózińizdi tekseriń</h2>
+        <div style="font-size:20px;font-weight:800;color:var(--emerald);" id="quizScoreText">Ball: 0 / 3</div>
+      </div>
+      <div class="quiz-grid" id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <footer class="bottombar">
+    <button class="nav-btn secondary" id="prevSlideBtn">← <span data-i18n="prev">Aldınǵı</span></button>
+    <div class="progress-dots" id="progressDots"></div>
+    <button class="nav-btn" id="nextSlideBtn"><span data-i18n="next">Keyingi</span> →</button>
+  </footer>
+</div>
+
+<script>
+let currentLang = 'kaa', currentSlide = 0, soundEnabled = true;
+const totalSlides = 7;
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, duration = 0.12, type = 'sine') {
+  if (!soundEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + duration);
+}
+function playSuccess() { playTone(523.25, 0.12, 'triangle'); setTimeout(() => playTone(659.25, 0.16, 'triangle'), 90); }
+function playError()   { playTone(220, 0.2, 'sawtooth'); }
+function fmt(num)      { return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+
+function renderDots() {
+  const w = document.getElementById('progressDots'); w.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentSlide ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    w.appendChild(d);
+  }
+}
+function goToSlide(idx) {
+  if (idx < 0 || idx >= totalSlides) return;
+  currentSlide = idx;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+  document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides - 1;
+  renderDots(); clearCanvas(); playTone(440, 0.07);
+}
+document.getElementById('prevSlideBtn').onclick = () => goToSlide(currentSlide - 1);
+document.getElementById('nextSlideBtn').onclick = () => goToSlide(currentSlide + 1);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+  if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+});
+
+let secondsLeft = 45 * 60, timerRunning = false, timerInterval = null;
+function updateTimerDisplay() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+}
+document.getElementById('timerToggle').onclick = () => {
+  timerRunning = !timerRunning;
+  document.getElementById('timerToggle').textContent = timerRunning ? i18n[currentLang].pause : i18n[currentLang].start;
+  if (timerRunning) {
+    timerInterval = setInterval(() => { if (secondsLeft > 0) { secondsLeft--; updateTimerDisplay(); } else { clearInterval(timerInterval); playSuccess(); } }, 1000);
+  } else clearInterval(timerInterval);
+};
+document.getElementById('soundToggleBtn').onclick = (e) => { soundEnabled = !soundEnabled; e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇'; };
+
+const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d');
+let penActive = false, isDrawing = false, penColor = '#e11d48';
+function resizeCanvas() { const r = document.getElementById('stageArea').getBoundingClientRect(); canvas.width = r.width; canvas.height = r.height; }
+window.addEventListener('resize', resizeCanvas); resizeCanvas();
+function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+document.getElementById('penToggleBtn').onclick = () => {
+  penActive = !penActive;
+  document.getElementById('penToggleBtn').classList.toggle('active', penActive);
+  document.getElementById('drawToolbar').classList.toggle('visible', penActive);
+  canvas.classList.toggle('drawing-active', penActive);
+  playTone(520, 0.08);
+};
+document.getElementById('clearCanvasBtn').onclick = () => { clearCanvas(); playTone(320, 0.08); };
+document.querySelectorAll('.color-dot').forEach(dot => {
+  dot.onclick = () => { document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected')); dot.classList.add('selected'); penColor = dot.dataset.color; };
+});
+function getPos(e) { const r = canvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: cx - r.left, y: cy - r.top }; }
+canvas.addEventListener('mousedown', (e) => { if (!penActive) return; isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', (e) => { if (!isDrawing || !penActive) return; const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+window.addEventListener('mouseup', () => { isDrawing = false; });
+canvas.addEventListener('touchstart', (e) => { if (!penActive) return; e.preventDefault(); isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener('touchmove', (e) => { if (!isDrawing || !penActive) return; e.preventDefault(); const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+window.addEventListener('touchend', () => { isDrawing = false; });
+
+
+const i18n = {
+  kaa: {
+    grade: "5-klass",
+    lessonTitle: "2-bap: Qawsli ańlatpalarda ámellerdi orınlaw tártibi",
+    start: "Baslaw", pause: "Toqtatıw", pen: "Qálem", clear: "Tazalaw",
+    prev: "Aldınǵı", next: "Keyingi", nextStep: "Keyingi qádem",
+    showAnswers: "Juwaplardı ashıw", hideAnswers: "Juwaplardı jasırıw",
+    newTask: "Jańa mısal", showSolution: "Sheshimin kórsetiw",
+    s1Title: "1. Qaws ne ushın kerek? (4 + 3) × 5",
+    s1Sub: "Personajlar menen birge mevalardı esaplań",
+    s1Speech: "<strong>Gúlnaz:</strong> «Dáslep bir tárelkedegi miywelerdi qosamız: 4 + 3 = 7, soń 5 tárelkege kóbeytemiz: 7 × 5 = 35!»",
+    s1Q: "Qaws bolmasa 4 + 3 × 5 = 19 bolar edi; qaws bolǵanı ushın 4 + 3 birinshi orınlanadı!",
+    s2Title: "2. Qaws ishindegi ayırıw: 8 × (6 − 2)",
+    s2Speech: "<strong>Ájiniyaz:</strong> «8 qutınıń hárbirinde 6 jumırtqa bar edi, hárbirinen 2 jumırtqa alındı. Dáslep 6 − 2 = 4, soń 8 × 4 = 32!»",
+    s3Title: "3. Qawsli ańlatpalarda ámellerdi orınlaw tártibi",
+    s3Rule: "Tártip: 1) Qaws ishindegi ámeller → 2) Shepten ońǵa × hám ÷ → 3) Shepten ońǵa + hám −.",
+    s4Title: "4. Ańlatpalardıń mánisin tabıń",
+    s5Title: "5. Jup bolıp shınıǵıw: Qaws ishindegi birinshi ámel",
+    s6Title: "6. Qáteni tabıw: (700 − 150) ÷ 5 ÷ (5 × 2)",
+    s6Q: "Eger oqıwshı qawslardı esapqa almay shepten ońǵa qaray 700 − 150 = 550 dep, keyin 550 ÷ 5 = 110 dep qoysa, 5 × 2 qawsı qashan orınlanadı?",
+    s6Speech: "<strong>Sardar:</strong> «Eki qaws bolsa, ekewindegi ámellerdi de aldın orınlap, soń bólip esaplaymız!»",
+    s7Title: "7. Ózińizdi tekseriń",
+    scoreLabel: "Ball"
+  },
+  uz: {
+    grade: "5-sinf",
+    lessonTitle: "2-bob: Qavsli ifodalarda amallarni bajarish tartibi",
+    start: "Boshlash", pause: "To‘xtatish", pen: "Qalam", clear: "Tozalash",
+    prev: "Oldingi", next: "Keyingi", nextStep: "Keyingi qadam",
+    showAnswers: "Javoblarni ochish", hideAnswers: "Javoblarni yashirish",
+    newTask: "Yangi misol", showSolution: "Yechimini ko‘rsatish",
+    s1Title: "1. Qavs nima uchun kerak? (4 + 3) × 5",
+    s1Sub: "Qahramonlar bilan birga mevalarni hisoblang",
+    s1Speech: "<strong>Gulnoz:</strong> «Avval bitta likopchadagi mevalarni qo‘shamiz: 4 + 3 = 7, so‘ng 5 ta likopchaga ko‘paytiramiz: 7 × 5 = 35!»",
+    s1Q: "Qavs bo‘lmasa 4 + 3 × 5 = 19 bo‘lar edi; qavs bo‘lgani uchun 4 + 3 birinchi bajariladi!",
+    s2Title: "2. Qavs ichidagi ayirish: 8 × (6 − 2)",
+    s2Speech: "<strong>Ajiniyaz:</strong> «8 ta qutining har birida 6 tadan tuxum bor edi, har biridan 2 tadan olindi. Avval 6 − 2 = 4, so‘ng 8 × 4 = 32!»",
+    s3Title: "3. Qavsli ifodalarda amallarni bajarish tartibi",
+    s3Rule: "Tartib: 1) Qavs ichidagi amallar → 2) Chapdan o‘ngga × va ÷ → 3) Chapdan o‘ngga + va −.",
+    s4Title: "4. Ifodalarning qiymatini toping",
+    s5Title: "5. Juftlikda mashq: Qavs ichidagi birinchi amal",
+    s6Title: "6. Xatoni topish: (700 − 150) ÷ 5 ÷ (5 × 2)",
+    s6Q: "Agar o‘quvchi qavslarni hisobga olmay chapdan o‘ngga 700 − 150 = 550 deb, keyin 550 ÷ 5 = 110 qilsa, 5 × 2 qavsi qachon bajariladi?",
+    s6Speech: "<strong>Sardor:</strong> «Ikki qavs bo‘lsa, ikkalasidagi amallarni ham avval bajarib, so‘ng bo‘lib hisoblaymiz!»",
+    s7Title: "7. O‘zingizni tekshiring",
+    scoreLabel: "Ball"
+  },
+  ru: {
+    grade: "5 класс",
+    lessonTitle: "2 глава: Порядок действий в выражениях со скобками",
+    start: "Старт", pause: "Пауза", pen: "Перо", clear: "Очистить",
+    prev: "Назад", next: "Далее", nextStep: "Следующий шаг",
+    showAnswers: "Показать ответы", hideAnswers: "Скрыть ответы",
+    newTask: "Новый пример", showSolution: "Показать решение",
+    s1Title: "1. Зачем нужны скобки? (4 + 3) × 5",
+    s1Sub: "Посчитайте фрукты вместе с героями",
+    s1Speech: "<strong>Гульноз:</strong> «Сначала сложим фрукты на одном блюде: 4 + 3 = 7, затем умножим на 5 блюд: 7 × 5 = 35!»",
+    s1Q: "Без скобок 4 + 3 × 5 = 19, а со скобками первым выполняется 4 + 3!",
+    s2Title: "2. Вычитание в скобках: 8 × (6 − 2)",
+    s2Speech: "<strong>Ажинияз:</strong> «В 8 коробках было по 6 яиц, из каждой взяли по 2. Сначала 6 − 2 = 4, затем 8 × 4 = 32!»",
+    s3Title: "3. Порядок действий в выражениях со скобками",
+    s3Rule: "Порядок: 1) Действия в скобках → 2) Слева направо × и ÷ → 3) Слева направо + и −.",
+    s4Title: "4. Найдите значения выражений",
+    s5Title: "5. Работа в парах: Первое действие в скобках",
+    s6Title: "6. Поиск ошибки: (700 − 150) ÷ 5 ÷ (5 × 2)",
+    s6Q: "Если не учитывать скобки и сразу считать слева направо, когда выполнится (5 × 2)?",
+    s6Speech: "<strong>Сардор:</strong> «Если скобок две, сначала вычисляем обе скобки, а затем выполняем деление!»",
+    s7Title: "7. Проверьте себя",
+    scoreLabel: "Баллы"
+  }
+};
+
+/* SLIDE 2 */
+const p2Steps = ["1) Qaws ishi: 6 − 2 = 4", "2) Kóbeytiw: 8 × 4 = 32"];
+let p2Cnt = 1;
+function renderP2() {
+  const b = document.getElementById('p2StepsBox'); b.innerHTML = '';
+  for (let i = 0; i < p2Cnt; i++) { const d = document.createElement('div'); d.className = 'step-box pop-in'; d.textContent = p2Steps[i]; b.appendChild(d); }
+}
+document.getElementById('nextP2Btn').onclick = () => { p2Cnt = p2Cnt < p2Steps.length ? p2Cnt + 1 : 1; playSuccess(); renderP2(); };
+
+/* SLIDE 3 */
+const p3Steps = ["1) 60 ÷ 6 = 10", "2) 5 + 7 = 12", "3) 10 × 12 = 120", "4) 120 − 45 = 75"];
+let p3Cnt = 1;
+function renderP3() {
+  const b = document.getElementById('p3StepsBox'); b.innerHTML = '';
+  for (let i = 0; i < p3Cnt; i++) { const d = document.createElement('div'); d.className = 'step-box pop-in'; d.textContent = p3Steps[i]; b.appendChild(d); }
+}
+document.getElementById('nextP3Btn').onclick = () => { p3Cnt = p3Cnt < p3Steps.length ? p3Cnt + 1 : 1; playSuccess(); renderP3(); };
+
+/* SLIDE 4 */
+const p4ExList = [
+  { e: "a) (38 − 6) × 2", a: "64" },
+  { e: "b) 56 ÷ (4 × 2)", a: "7" },
+  { e: "c) 70 − (12 + 43)", a: "15" },
+  { e: "d) (8 × 8) − (20 × 3)", a: "4" },
+  { e: "e) (60 ÷ 6) × (5 + 7) − 45", a: "75" },
+  { e: "f) 5 × (100 ÷ 4) × (4 + 10)", a: "1 750" }
+];
+let p4AnsShow = false;
+function renderP4Ex() {
+  const g = document.getElementById('p4ExGrid'); g.innerHTML = '';
+  p4ExList.forEach(it => {
+    const d = document.createElement('div'); d.className = 'ex-item';
+    d.innerHTML = `<span>${it.e}</span><span style="color:var(--emerald);">${p4AnsShow ? '= ' + it.a : '= ?'}</span>`;
+    g.appendChild(d);
+  });
+}
+document.getElementById('toggleP4AnsBtn').onclick = (e) => {
+  p4AnsShow = !p4AnsShow;
+  e.currentTarget.textContent = p4AnsShow ? i18n[currentLang].hideAnswers : i18n[currentLang].showAnswers;
+  playSuccess(); renderP4Ex();
+};
+
+/* SLIDE 5 */
+const p5Puzzles = [
+  { expr: "27 − (69 − 46) = ?", opts: ["69 − 46 = 23 → 4", "27 − 69 = −42", "69 + 46 = 115"], ok: 0 },
+  { expr: "(9970 + 830) ÷ 30 = ?", opts: ["9970 + 830 = 10 800 → 360", "830 ÷ 30", "9970 ÷ 30"], ok: 0 },
+  { expr: "108 + (93 − 57) × 8 = ?", opts: ["93 − 57 = 36 → 396", "108 + 93 = 201", "57 × 8 = 456"], ok: 0 }
+];
+let p5Idx = 0;
+function renderP5() {
+  const item = p5Puzzles[p5Idx];
+  document.getElementById('p5ExprText').textContent = item.expr;
+  document.getElementById('p5Fb').textContent = '';
+  const row = document.getElementById('p5OptsRow'); row.innerHTML = '';
+  item.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'pill-choice';
+    b.textContent = txt;
+    b.onclick = () => {
+      const fb = document.getElementById('p5Fb');
+      if (i === item.ok) { fb.style.color = '#059669'; fb.textContent = "✓ Durıs!"; playSuccess(); }
+      else { fb.style.color = '#e11d48'; fb.textContent = "✗ Dáslep qaws ishindegi ámeldı orınlań"; playError(); }
+    };
+    row.appendChild(b);
+  });
+}
+document.getElementById('nextP5Btn').onclick = () => { p5Idx = (p5Idx + 1) % p5Puzzles.length; playTone(440, 0.08); renderP5(); };
+
+/* SLIDE 6 */
+document.getElementById('solveP6Btn').onclick = () => { document.getElementById('p6SolBox').style.display = 'block'; playSuccess(); };
+
+/* SLIDE 7 */
+const quizData = [
+  {
+    q: { kaa: "1. (38 − 6) × 2 ańlatpasınıń mánisi neshe?", uz: "1. (38 − 6) × 2 ifodaning qiymati nechaga teng?", ru: "1. Чему равно значение выражения (38 − 6) × 2?" },
+    opts: [{ kaa: "64", uz: "64", ru: "64" }, { kaa: "14", uz: "14", ru: "14" }, { kaa: "70", uz: "70", ru: "70" }],
+    ans: 0
+  },
+  {
+    q: { kaa: "2. 56 ÷ (4 × 2) ańlatpasınıń mánisin tabıń:", uz: "2. 56 ÷ (4 × 2) ifodaning qiymatini toping:", ru: "2. Найдите значение выражения 56 ÷ (4 × 2):" },
+    opts: [{ kaa: "28", uz: "28", ru: "28" }, { kaa: "7", uz: "7", ru: "7" }, { kaa: "112", uz: "112", ru: "112" }],
+    ans: 1
+  },
+  {
+    q: { kaa: "3. 70 − (12 + 43) ańlatpasınıń mánisi neshe?", uz: "3. 70 − (12 + 43) ifodaning qiymati nechaga teng?", ru: "3. Чему равно значение выражения 70 − (12 + 43)?" },
+    opts: [{ kaa: "101", uz: "101", ru: "101" }, { kaa: "25", uz: "25", ru: "25" }, { kaa: "15", uz: "15", ru: "15" }],
+    ans: 2
+  }
+];
+let quizSolved = [false, false, false], quizScore = 0;
+function renderQuiz() {
+  const wrap = document.getElementById('quizContainer'); wrap.innerHTML = '';
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement('div'); card.className = 'quiz-card';
+    let optsHtml = '';
+    item.opts.forEach((o, oIdx) => { optsHtml += `<button class="quiz-opt" onclick="answerQuiz(${qIdx}, ${oIdx}, this)">${o[currentLang]}</button>`; });
+    card.innerHTML = `<div class="quiz-q">${item.q[currentLang]}</div><div>${optsHtml}</div>`;
+    wrap.appendChild(card);
+  });
+  document.getElementById('quizScoreText').textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+}
+function answerQuiz(qIdx, oIdx, btn) {
+  if (quizSolved[qIdx]) return;
+  if (oIdx === quizData[qIdx].ans) {
+    btn.classList.add('correct'); quizSolved[qIdx] = true; quizScore++;
+    document.getElementById('quizScoreText').textContent = `${i18n[currentLang].scoreLabel}: ${quizScore} / 3`;
+    playSuccess();
+  } else { btn.classList.add('wrong'); playError(); }
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (i18n[lang][k]) el.innerHTML = i18n[lang][k]; });
+  renderP2(); renderP3(); renderP4Ex(); renderP5(); renderQuiz();
+}
+document.querySelectorAll('.lang-btn').forEach(btn => { btn.onclick = () => { applyLanguage(btn.dataset.lang); playTone(550, 0.08); }; });
+
+renderDots();
+(function () {
+  const qLang = new URLSearchParams(window.location.search).get('lang');
+  applyLanguage(qLang && i18n[qLang] ? qLang : 'kaa');
+})();
+
+</script>
+</body>
+</html>
