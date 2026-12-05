@@ -317,12 +317,39 @@
     }
   ];
 
+  function getModuleSlug(brandSuffix) {
+    const map = {
+      "\u00e1": "a", "\u00c1": "a",
+      "\u00f3": "o", "\u00d3": "o",
+      "\u00fa": "u", "\u00da": "u",
+      "\u01f5": "g", "\u01f4": "g",
+      "\u0144": "n", "\u0143": "n",
+      "\u0131": "i", "\u00cd": "i",
+      "i": "i", "I": "i"
+    };
+    return String(brandSuffix || "")
+      .replace(/[\u00e1\u00c1\u00f3\u00d3\u00fa\u00da\u01f5\u01f4\u0144\u0143\u0131\u00cd]/g, (ch) => map[ch] || ch)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function assignModulePath(mod) {
+    if (!mod.modulePath && mod.brandSuffix) {
+      mod.modulePath = `modules/kaa-${getModuleSlug(mod.brandSuffix)}`;
+    }
+    return mod;
+  }
+
+  MODULES.forEach(assignModulePath);
+
   function formatBrandHtml(mod) {
     return `<span class="kaa-k">K</span><span class="kaa-a1">A</span><span class="kaa-a2">A</span>${mod.brandSuffix}`;
   }
 
   function registerModule(modDef) {
     if (!modDef || !modDef.id) return false;
+    assignModulePath(modDef);
     const idx = MODULES.findIndex((m) => m.id === modDef.id);
     if (idx >= 0) MODULES[idx] = modDef;
     else MODULES.push(modDef);
@@ -342,6 +369,7 @@
     getAll,
     getById,
     registerModule,
-    formatBrandHtml
+    formatBrandHtml,
+    getModuleSlug
   };
 })();

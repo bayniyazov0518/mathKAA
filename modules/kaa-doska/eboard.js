@@ -1,5 +1,5 @@
 /**
- * VizualMatematika — «E-taxta» (Elektron mektep doskası)
+ * MathKAA — «KAADoska» (Elektron mektep doskası)
  * Pointer Events API (sichqansha / sensor / stilus), vektorlıq qatlamlar,
  * Undo/Redo, geometriya, funkciya grafigi, transportir, tolıq ekran hám PNG eksport.
  */
@@ -555,7 +555,7 @@
   function exportPng() {
     if (!mainCanvas) return;
     const link = document.createElement("a");
-    link.download = `vizual-matematika-etaxta-${Date.now()}.png`;
+    link.download = `mathkaa-kaadoska-${Date.now()}.png`;
     link.href = mainCanvas.toDataURL("image/png");
     document.body.appendChild(link);
     link.click();

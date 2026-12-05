@@ -303,7 +303,7 @@
                 </div>
                 <div class="canvas-toolbar-actions">
                   <button type="button" class="btn btn-sm btn-outline" id="btnVisualToggleAns" data-i18n="visuals.toggleHide">🙈 Jasırıw</button>
-                  <button type="button" class="btn btn-sm btn-emerald" id="btnSendVisualToEboard" data-i18n="visuals.sendToEboard">🖥️ E-taxtaǵa jiberiw</button>
+                  <button type="button" class="btn btn-sm btn-emerald" id="btnSendVisualToEboard" data-i18n="visuals.sendToEboard">🖥️ KAADoskaǵa jiberiw</button>
                   <button type="button" class="btn btn-sm btn-primary" id="btnLabFullscreen" data-i18n="visuals.labFullscreenBtn">⛶ Tolıq ekran</button>
                   <button type="button" class="btn btn-sm btn-outline" id="btnResetVisual" data-i18n="visuals.resetBtn">🔄 Qaytarıw (Reset)</button>
                 </div>
@@ -329,7 +329,7 @@
         </div>
       </section>
 
-      <!-- SECTION 3B: E-taxta (Elektron mektep doskası) -->
+      <!-- SECTION 3B: KAADoska (Elektron mektep doskası) -->
       <section id="section-eboard" class="view-section">
         <div class="section-head">
           <div class="section-title-wrap">
@@ -337,7 +337,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 11l3-3 3 2 4-4"/></svg>
             </div>
             <div>
-              <h1 data-i18n="eboard.title">E-taxta — Elektron mektep doskası</h1>
+              <h1 data-i18n="eboard.title">KAADoska — Elektron mektep doskası</h1>
               <p class="section-desc" data-i18n="eboard.subtitle">Tolıq ekranlı sızıw, geometriya, funkciya grafigi, transportir hám formulalar maydanı</p>
             </div>
           </div>
@@ -366,7 +366,7 @@
             <canvas id="eboardProtractorCanvas"></canvas>
 
             <!-- Collapsible Floating Toolbar -->
-            <aside class="eboard-floating-toolbar" id="eboardToolbar" aria-label="E-taxta Toolbar">
+            <aside class="eboard-floating-toolbar" id="eboardToolbar" aria-label="KAADoska Toolbar">
               <div class="eb-toolbar-head">
                 <span class="eb-toolbar-title" data-i18n="eboard.toolbarTitle">Ásbaplar paneli</span>
                 <button type="button" class="btn btn-sm btn-outline" id="eboardCollapseToolbarBtn" style="padding:0.18rem 0.45rem; font-size:0.72rem;" data-i18n="eboard.collapseBtn">Jıynaw</button>
@@ -662,10 +662,10 @@
   <script defer src="translations.js"></script>
   <script defer src="data.js"></script>
   <script defer src="math.js"></script>
-  <script defer src="generator.js"></script>
-  <script defer src="exporter.js"></script>
-  <script defer src="eboard.js"></script>
-  <script defer src="visual_labs.js"></script>
+  <script defer src="modules/kaa-sabaq/generator.js"></script>
+  <script defer src="modules/kaa-sabaq/exporter.js"></script>
+  <script defer src="modules/kaa-doska/eboard.js"></script>
+  <script defer src="modules/kaa-lab/visual_labs.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>
   <script defer src="core/lab-registry.js"></script>

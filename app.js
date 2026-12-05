@@ -64,6 +64,20 @@
     };
   }
 
+  function resolveModuleResourcePath(rawPath, kind) {
+    if (!rawPath || typeof rawPath !== "string") return rawPath;
+    const trimmed = rawPath.trim();
+    if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+    const clean = trimmed.replace(/^\.\//, "");
+    if (kind === "game" && clean.startsWith("games/")) {
+      return `./modules/kaa-sinaw/${clean}`;
+    }
+    if (kind === "lesson" && clean.startsWith("lessons/")) {
+      return `./modules/kaa-sabaq/${clean}`;
+    }
+    return trimmed;
+  }
+
   function normalizeCurriculum(raw) {
     if (!raw || !Array.isArray(raw.grades) || !Array.isArray(raw.lessons)) return null;
     const grades = raw.grades.map((g, gi) => {
@@ -82,7 +96,8 @@
         sections
       };
     });
-    return { grades, lessons: raw.lessons };
+    const lessons = raw.lessons.map((l) => (l && l.lessonUrl ? { ...l, lessonUrl: resolveModuleResourcePath(l.lessonUrl, "lesson") } : l));
+    return { grades, lessons };
   }
 
   function loadCurriculum() {
@@ -174,12 +189,16 @@
       const raw = localStorage.getItem(STORAGE_KEYS.GAMES);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.map((g) => (g && g.filePath ? { ...g, filePath: resolveModuleResourcePath(g.filePath, "game") } : g));
+        }
       }
     } catch (_) {
       // Fall back to built-in games
     }
-    return deepClone((window.APP_DATA && window.APP_DATA.games) || []);
+    return deepClone((window.APP_DATA && window.APP_DATA.games) || []).map((g) =>
+      g && g.filePath ? { ...g, filePath: resolveModuleResourcePath(g.filePath, "game") } : g
+    );
   }
 
   function savePracticeGames() {
@@ -750,7 +769,8 @@
       window.MathKAADashboard.recordActivity({ id: lesson.id, type: "lesson", module: "KAASabaq", title });
     }
     const useInline = Boolean(lesson.preferInlineHtml && lesson.htmlContent);
-    openIframeLesson(useInline ? lesson.htmlContent : lesson.lessonUrl, title, enterFullscreen, useInline, false);
+    const resolvedUrl = resolveModuleResourcePath(lesson.lessonUrl, "lesson");
+    openIframeLesson(useInline ? lesson.htmlContent : resolvedUrl, title, enterFullscreen, useInline, false);
   }
 
   function openIframeGameById(gameId) {
@@ -764,7 +784,8 @@
       window.MathKAADashboard.recordActivity({ id: game.id, type: "game", module: "KAASınaw", title });
     }
     const useInline = Boolean(game.preferInlineHtml && game.htmlContent);
-    openIframeLesson(useInline ? game.htmlContent : game.filePath, title, false, useInline, true);
+    const resolvedPath = resolveModuleResourcePath(game.filePath, "game");
+    openIframeLesson(useInline ? game.htmlContent : resolvedPath, title, false, useInline, true);
   }
 
   function openIframeLesson(urlOrHtml, title, enterFullscreen = false, isInlineHtml = false, isGame = false) {
@@ -3925,7 +3946,7 @@
         const title = gt.title || game.id;
         const desc = gt.desc || "";
         const gradeBadge = `${escapeHtml(game.grade || "5–9")}${escapeHtml(t("constructor.games.gradeSuffix"))}`;
-        const pathLabel = game.filePath || "./games/...";
+        const pathLabel = resolveModuleResourcePath(game.filePath, "game") || "./modules/kaa-sinaw/games/...";
         return `
           <article class="game-card" data-game-id="${escapeHtml(game.id)}">
             <div>
@@ -4701,7 +4722,7 @@
         grade: String(ctx.gradeNum),
         sectionKey: `adm-${uid}`,
         chapterKey: ctx.chapterId,
-        lessonUrl: filePath || (pending ? `./lessons/${pending.fileName}` : null),
+        lessonUrl: resolveModuleResourcePath(filePath, "lesson") || (pending ? `./modules/kaa-sabaq/lessons/${pending.fileName}` : null),
         htmlContent: pending ? pending.content : null,
         preferInlineHtml: Boolean(pending),
         branch: "algebra",
@@ -4723,7 +4744,7 @@
         id: `game-${uid}`,
         grade: numVal || "5–9",
         badge: "HTML5 Oyın",
-        filePath: filePath || (pending ? `./games/${pending.fileName}` : "./games/custom_game.html"),
+        filePath: resolveModuleResourcePath(filePath, "game") || (pending ? `./modules/kaa-sinaw/games/${pending.fileName}` : "./modules/kaa-sinaw/games/custom_game.html"),
         htmlContent: pending ? pending.content : null,
         preferInlineHtml: Boolean(pending && !filePath),
         i18n: {
@@ -5175,7 +5196,9 @@
           return;
         }
         if (pathInp && !pathInp.value.trim()) {
-          const folder = state.adminModalContext && state.adminModalContext.type === "game" ? "games" : "lessons";
+          const folder = state.adminModalContext && state.adminModalContext.type === "game"
+            ? "modules/kaa-sinaw/games"
+            : "modules/kaa-sabaq/lessons";
           pathInp.value = `./${folder}/${file.name}`;
         }
         const reader = new FileReader();
