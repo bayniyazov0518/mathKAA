@@ -27,21 +27,50 @@
   };
 
   const CATEGORY_ICON_SHAPES = {
-    "cat-01-numbers": `<rect x="3.5" y="4" width="17" height="16" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M8 9.5h1.5v5M13.5 9.5h2.5v2.3h-2.5V15h2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
-    "cat-02-fractions": `<circle cx="8" cy="8" r="2.2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="16" r="2.2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`,
-    "cat-03-expressions": `<rect x="3.5" y="5" width="17" height="14" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 14.5l3-5m0 5l-3-5M13.5 10.5h3.5M13.5 13.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`,
-    "cat-04-equations": `<path d="M4 17h16M12 5v12M6 8.5h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 12.5L6 8.5l1.5 4h-3zm12 0L18 8.5l1.5 4h-3z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
-    "cat-05-functions": `<path d="M3.5 19.5h17M4.5 4.5v15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="anim-line" d="M5.5 16c2.5-6.5 4.5-8 6.5-4s4 3 6.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-    "cat-06-plane-geo": `<rect x="4" y="5" width="10.5" height="10.5" rx="1.8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="14.5" r="4.8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7"/>`,
-    "cat-07-triangles": `<polygon points="4.5,18.5 12,4.5 19.5,18.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 4.5v14M12 16h2.2v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
-    "cat-08-polygons": `<polygon points="12,3.5 19.5,8.5 17,18.5 7,18.5 4.5,8.5" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 18.5l12.5-10" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>`,
-    "cat-09-circles": `<circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.13" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
-    "cat-10-solid-geo": `<path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7L12 3.5z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" stroke="currentColor" stroke-width="1.6"/>`,
-    "cat-11-trigonometry": `<circle cx="9.5" cy="13" r="5.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.7"/><path d="M3 13h18M9.5 6v14" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 13l4-3.8v3.8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`,
-    "cat-12-calculus": `<path d="M15.5 5.5c-2 0-2.5 2-3.2 6.5-.7 4.5-1.2 6.5-3.2 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 17.5h14M17 8.5l2 2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-    "cat-13-stats-prob": `<rect x="4" y="4" width="16" height="16" rx="3.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor"/><circle cx="15.2" cy="8.8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.8" cy="15.2" r="1.2" fill="currentColor"/><circle cx="15.2" cy="15.2" r="1.2" fill="currentColor"/>`,
-    "cat-14-analytic": `<path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 16.5l9-9m0 0h-3.8m3.8 0v3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`,
-    "cat-15-creative": `<path d="M12 3.5l2.3 4.8 5.2.8-3.8 3.7.9 5.2-4.6-2.4L7.4 18l.9-5.2L4.5 9.1l5.2-.8L12 3.5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>`
+    "01-arithmetic": `<rect x="3.5" y="4" width="17" height="16" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M8 9.5h1.5v5M13.5 9.5h2.5v2.3h-2.5V15h2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
+    "02-fractions": `<circle cx="8" cy="8" r="2.2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="16" r="2.2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`,
+    "03-algebra": `<rect x="3.5" y="5" width="17" height="14" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 14.5l3-5m0 5l-3-5M13.5 10.5h3.5M13.5 13.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`,
+    "04-equations": `<path d="M4 17h16M12 5v12M6 8.5h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 12.5L6 8.5l1.5 4h-3zm12 0L18 8.5l1.5 4h-3z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+    "05-functions": `<path d="M3.5 19.5h17M4.5 4.5v15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="anim-line" d="M5.5 16c2.5-6.5 4.5-8 6.5-4s4 3 6.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    "06-plane-geometry": `<rect x="4" y="5" width="10.5" height="10.5" rx="1.8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="14.5" r="4.8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7"/>`,
+    "07-triangles": `<polygon points="4.5,18.5 12,4.5 19.5,18.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 4.5v14M12 16h2.2v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+    "08-polygons": `<polygon points="12,3.5 19.5,8.5 17,18.5 7,18.5 4.5,8.5" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 18.5l12.5-10" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>`,
+    "09-circles": `<circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.13" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path class="anim-line" d="M12 12l6-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
+    "10-solid-geometry": `<path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7L12 3.5z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" stroke="currentColor" stroke-width="1.6"/>`,
+    "11-trigonometry": `<circle cx="9.5" cy="13" r="5.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.7"/><path d="M3 13h18M9.5 6v14" stroke="currentColor" stroke-width="1.3"/><path class="anim-line" d="M9.5 13l4-3.8v3.8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`,
+    "12-calculus": `<path class="anim-line" d="M15.5 5.5c-2 0-2.5 2-3.2 6.5-.7 4.5-1.2 6.5-3.2 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 17.5h14M17 8.5l2 2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    "13-statistics-probability": `<rect x="4" y="4" width="16" height="16" rx="3.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor"/><circle cx="15.2" cy="8.8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.8" cy="15.2" r="1.2" fill="currentColor"/><circle cx="15.2" cy="15.2" r="1.2" fill="currentColor"/>`,
+    "14-analytic-geometry": `<path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="anim-line" d="M7.5 16.5l9-9m0 0h-3.8m3.8 0v3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    "15-creative-math": `<path class="anim-spin" d="M12 3.5l2.3 4.8 5.2.8-3.8 3.7.9 5.2-4.6-2.4L7.4 18l.9-5.2L4.5 9.1l5.2-.8L12 3.5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>`
+  };
+
+  const LAB_ICON_SHAPES = {
+    blocks: `<rect class="anim-block" x="4" y="13" width="6.5" height="6.5" rx="1.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13" width="6.5" height="6.5" rx="1.2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/><rect class="anim-lift" x="8.8" y="4.5" width="6.5" height="6.5" rx="1.2" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.6"/>`,
+    "number-line": `<path d="M3 13h18M6 10.5v5M12 9.5v7M18 10.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle class="anim-dot" cx="15.5" cy="13" r="2" fill="currentColor"/>`,
+    arithmetic: `<path d="M5 7.5h4M7 5.5v4M15 7.5h4M5 17h4m5.5-2l4 4m0-4l-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`,
+    "fraction-circle": `<circle cx="12" cy="12" r="8" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.8"/><path class="anim-liquid" d="M12 12V4a8 8 0 0 1 8 8z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.3"/>`,
+    "percent-ratio": `<circle cx="7.5" cy="7.5" r="2.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="16.5" r="2.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path class="anim-line" d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    algebra: `<rect x="3.5" y="5" width="17" height="14" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 14.5l3-5m0 5l-3-5M14 9.5v5m2.5-2.5h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`,
+    balance: `<path d="M4 18h16M12 4.5V18M5.5 8h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="anim-lift" d="M4 12.5L5.5 8l1.5 4.5H4zm13 0L18.5 8l1.5 4.5H17z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+    "linear-graph": `<path d="M4 4v16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="anim-line" d="M5.5 17.5L18.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/>`,
+    parabola: `<path d="M4 19h16M12 4v16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="anim-line" d="M5.5 6.5Q12 22 18.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    "function-curve": `<path d="M4 4v16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="anim-line" d="M5 18c4-1 5.5-10 14-12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    "plane-geo": `<path d="M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="anim-line" d="M6 16l9-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.2 16a4.2 4.2 0 0 0-1.3-3" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
+    triangle: `<polygon class="anim-lift" points="4.5,18.5 12,4.5 19.5,18.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 4.5v14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>`,
+    pythagoras: `<polygon points="6,17 17,17 6,7" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="6" y="14.5" width="2.5" height="2.5" stroke="currentColor" stroke-width="1.4"/><rect class="anim-block" x="17" y="12.5" width="4" height="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.3"/>`,
+    polygon: `<polygon class="anim-lift" points="6.5,18 19.5,18 17,6.5 4.5,6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`,
+    "circle-radius": `<circle cx="12" cy="12" r="8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path class="anim-line" d="M4 12h16M12 12l5.6-5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`,
+    "cube-3d": `<path class="anim-lift" d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7L12 3.5z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" stroke="currentColor" stroke-width="1.5"/>`,
+    "trig-circle": `<circle cx="12" cy="12" r="7.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.2"/><path class="anim-line" d="M12 12l5.2-5.2v5.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`,
+    "trig-wave": `<path d="M3 12h18" stroke="currentColor" stroke-width="1.3"/><path class="anim-line" d="M3.5 12c2.2-7 4.2-7 6.5 0s4.3 7 6.5 0 3.2-4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    derivative: `<path d="M4 19h16M4 4v15" stroke="currentColor" stroke-width="1.4"/><path d="M6 17Q12 15 17 5" fill="none" stroke="currentColor" stroke-width="1.9"/><path class="anim-line" d="M8 16.5L18.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="13" cy="12.2" r="2" fill="currentColor"/>`,
+    integral: `<path d="M4 19h16M4 4v15" stroke="currentColor" stroke-width="1.5"/><path class="anim-liquid" d="M6.5 19V13c2.5-5 7.5-5 11 0v6z" fill="currentColor" fill-opacity="0.28"/><path d="M5.5 14c3-6 8.5-6 13-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    sequence: `<rect x="4.5" y="14" width="3.5" height="5" rx="1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/><rect x="10.2" y="10" width="3.5" height="9" rx="1" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><rect class="anim-lift" x="16" y="5" width="3.5" height="14" rx="1" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="1.5"/>`,
+    "chart-bars": `<path d="M4 19.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect class="anim-bar1" x="5.5" y="12" width="3" height="7.5" rx="1" fill="currentColor" fill-opacity="0.4"/><rect class="anim-bar2" x="10.5" y="7" width="3" height="12.5" rx="1" fill="currentColor" fill-opacity="0.7"/><rect class="anim-bar1" x="15.5" y="9.5" width="3" height="10" rx="1" fill="currentColor" fill-opacity="0.55"/>`,
+    dice: `<rect class="anim-block" x="4" y="4" width="16" height="16" rx="3.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>`,
+    vectors: `<path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.3"/><path class="anim-line" d="M6.5 16.5l10-9m0 0h-4m4 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    fractal: `<polygon points="12,3.5 19.5,17.5 4.5,17.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><polygon class="anim-spin" points="12,17.5 15.8,10.5 8.2,10.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`,
+    clock: `<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v4.8l3.2 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
   };
 
   function render(id) {
@@ -50,14 +79,21 @@
   }
 
   function renderCategory(catId) {
-    const inner = CATEGORY_ICON_SHAPES[catId] || ICON_SHAPES.visuals;
+    const inner = CATEGORY_ICON_SHAPES[catId] || CATEGORY_ICON_SHAPES[catId && catId.replace(/^cat-\d+-/, "")] || ICON_SHAPES.visuals;
     return `<svg class="mk-svg mk-svg-cat" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;
+  }
+
+  function renderLabIcon(iconKey) {
+    const inner = LAB_ICON_SHAPES[iconKey] || CATEGORY_ICON_SHAPES[iconKey] || ICON_SHAPES.visuals;
+    return `<svg class="mk-svg mk-svg-lab" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;
   }
 
   window.MathKAAIcons = {
     ICON_SHAPES,
     CATEGORY_ICON_SHAPES,
+    LAB_ICON_SHAPES,
     render,
-    renderCategory
+    renderCategory,
+    renderLabIcon
   };
 })();

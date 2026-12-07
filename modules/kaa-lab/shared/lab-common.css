@@ -1,0 +1,40 @@
+/* MathKAA — Shared Stylesheet for Standalone KAALab HTML Laboratories */
+:root {
+  --lab-bg: #f4f7fb;
+  --lab-surface: #ffffff;
+  --lab-text: #0f172a;
+  --lab-muted: #475569;
+  --lab-border: #e2e8f0;
+  --lab-blue: #2563eb;
+  --lab-teal: #0d9488;
+  --lab-amber: #f59e0b;
+}
+
+[data-theme="dark"] {
+  --lab-bg: #0f172a;
+  --lab-surface: #1e293b;
+  --lab-text: #f8fafc;
+  --lab-muted: #94a3b8;
+  --lab-border: #334155;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--lab-bg);
+  color: var(--lab-text);
+  font-family: "Inter", "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+
+.kaalab-standalone-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

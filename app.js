@@ -353,6 +353,7 @@
       btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
       btn.setAttribute("data-tooltip", state.theme === "dark" ? t("theme.lightLabel") : t("theme.darkLabel"));
     }
+    if (window.KAALabCatalogUI) window.KAALabCatalogUI.syncViewerContext();
   }
 
   function toggleTheme() {
@@ -576,20 +577,19 @@
         });
       }
     });
-    // 3. Visual Labs (15-category registry + active labs)
+    // 3. Visual Labs (15-category registry)
     const regLabs = window.CentralLabRegistry
       ? window.CentralLabRegistry.searchLabs(q, state.lang)
-      : (window.VisualLabs ? window.VisualLabs.LAB_DEFS : []);
+      : [];
     regLabs.forEach((lab) => {
-      const trLab = (lab.translations && (lab.translations[state.lang] || lab.translations.kaa)) || {};
-      const lt = trLab.title || t(`visuals.labs.items.${lab.id}.title`) || lab.title || lab.id;
+      const lt = (lab.title && (lab.title[state.lang] || lab.title.kaa)) || lab.id;
       const catObj = window.CentralLabRegistry && window.CentralLabRegistry.getCategoryById(lab.categoryId);
       const catLabel = catObj ? (catObj[state.lang] || catObj.kaa) : "";
       hits.push({
         type: "lab",
         id: lab.id,
         title: `${lab.registryId || lab.id} — ${lt}`,
-        meta: `KAALab • ${catLabel || (lab.platforms || []).join(", ")}${lab.status === "soon" ? ` • ${t("common.soonBadge") || "Tez arada"}` : ""}`
+        meta: `KAALab • ${catLabel}${lab.status !== "active" ? ` • ${t("visuals.catalog.statusSoon") || "Tez arada"}` : ""}`
       });
     });
     // 4. Practice Games
@@ -638,7 +638,7 @@
         else if (h.type === "lesson") openLessonModal(h.id);
         else if (h.type === "lab") {
           switchSection("visuals");
-          if (window.VisualLabs) window.VisualLabs.selectLabFromLegacy(h.id);
+          if (window.KAALabCatalogUI) window.KAALabCatalogUI.openByKey(h.id);
         } else if (h.type === "game") {
           openIframeGameById(h.id);
         }
@@ -674,10 +674,8 @@
     if (state.activeSection === "home") {
       renderHome();
     } else if (state.activeSection === "visuals") {
-      if (window.VisualLabs) {
-        requestAnimationFrame(() => window.VisualLabs.init(t, escapeHtml, { onReturnOrigin: handleReturnFromLabOrigin, onSendEboard: sendVisualToEboard }));
-      } else {
-        requestAnimationFrame(drawVisualCanvas);
+      if (window.KAALabCatalogUI) {
+        requestAnimationFrame(() => window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast }));
       }
     } else if (state.activeSection === "eboard" && window.EBoard) {
       requestAnimationFrame(() => window.EBoard.init(t));
@@ -693,7 +691,7 @@
         t,
         counts: {
           lessons: allLessons.length,
-          labs: window.VisualLabs ? window.VisualLabs.LAB_DEFS.length : Object.keys(state.visualParams).length,
+          labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           diagnostics: window.APP_DATA.questions.length,
           practice: (state.practiceGames ? state.practiceGames.length : 0) + state.customLessons.length
         },
@@ -705,7 +703,7 @@
         },
         openLabById: (id) => {
           switchSection("visuals");
-          if (window.VisualLabs) window.VisualLabs.selectLabFromLegacy(id);
+          if (window.KAALabCatalogUI) window.KAALabCatalogUI.openByKey(id);
         },
         openGameById: openIframeGameById
       });
@@ -754,10 +752,8 @@
       btn.addEventListener("click", () => {
         state.activeEnv = btn.dataset.openVisual;
         switchSection("visuals");
-        if (window.VisualLabs) {
-          window.VisualLabs.selectLabFromLegacy(btn.dataset.openVisual, { type: "lessons" });
-        } else {
-          renderVisualWorkspace();
+        if (window.KAALabCatalogUI) {
+          window.KAALabCatalogUI.openByKey(btn.dataset.openVisual, { type: "lessons" });
         }
       });
     });
@@ -1495,10 +1491,8 @@
         const originLessonId = lesson.id;
         closeLessonModal();
         switchSection("visuals");
-        if (window.VisualLabs) {
-          window.VisualLabs.selectLabFromLegacy(lesson.visualEnv, { type: "lessonModal", lessonId: originLessonId });
-        } else {
-          renderVisualWorkspace();
+        if (window.KAALabCatalogUI) {
+          window.KAALabCatalogUI.openByKey(lesson.visualEnv, { type: "lessonModal", lessonId: originLessonId });
         }
       });
     }
@@ -1556,22 +1550,9 @@
   }
 
   function renderVisualWorkspace() {
-    if (window.VisualLabs) {
-      window.VisualLabs.init(t, escapeHtml, { onReturnOrigin: handleReturnFromLabOrigin, onSendEboard: sendVisualToEboard });
-      return;
+    if (window.KAALabCatalogUI) {
+      window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast });
     }
-    document.querySelectorAll("#envTabs .env-tab").forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.env === state.activeEnv);
-    });
-
-    const panel = document.getElementById("visualControlsPanel");
-    const legendEl = document.getElementById("canvasLegend");
-    renderControlsForEnv(state.activeEnv, panel, legendEl, () => {
-      drawVisualCanvas();
-      syncVisualMask();
-    });
-    syncVisualMask();
-    drawVisualCanvas();
   }
 
   function sendVisualToEboard() {
@@ -4926,8 +4907,8 @@
     });
     document.getElementById("eboardOpenLabBtn")?.addEventListener("click", () => {
       switchSection("visuals");
-      if (window.VisualLabs) {
-        window.VisualLabs.selectLabFromLegacy("functions", { type: "eboard" });
+      if (window.KAALabCatalogUI) {
+        window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast });
       }
     });
     document.getElementById("btnIframeOpenLab")?.addEventListener("click", () => {
@@ -4936,8 +4917,8 @@
       const envKey = (lesson && lesson.visualEnv) || "numbers";
       closeIframeLesson();
       switchSection("visuals");
-      if (window.VisualLabs) {
-        window.VisualLabs.selectLabFromLegacy(envKey, { type: "iframeLesson", lessonId: originLessonId });
+      if (window.KAALabCatalogUI) {
+        window.KAALabCatalogUI.openByKey(envKey, { type: "iframeLesson", lessonId: originLessonId });
       }
     });
     document.getElementById("btnSendVisualToEboard")?.addEventListener("click", sendVisualToEboard);

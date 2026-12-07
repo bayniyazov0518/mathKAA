@@ -9,4 +9,4 @@
 - **RU:** Виртуальные лаборатории — Интерактивные модели GeoGebra, Scratch, Blockly и Desmos
 
 ## Architecture
-Implemented via `visual_labs.js`, `universal-lab-engine.js`, `lab-data.js`, `core/lab-registry.js` (15 categories, `LAB-001`..`LAB-150`), and `#section-visuals`.
+Implemented via `catalog-150.js`, `catalog-ui.js`, `universal-lab-engine.js`, `core/lab-registry.js` (15 categories, `LAB-001`..`LAB-150`), `shared/lab-common.{css,js}`, and `#section-visuals`.

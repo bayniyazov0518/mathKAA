@@ -1,5 +1,22 @@
 # Changelog
 
+## v3.2.0 — KAALab 150 Virtual Mathematics Laboratories Catalog (2026-12-07)
+
+### Added
+- Complete **15-category × 10-lab = 150-laboratory registry** (`LAB-001`..`LAB-150`) in pure Karakalpak (`kaa`), Uzbek (`uz`), and Russian (`ru`) via `modules/kaa-lab/catalog-150.js` & `core/lab-registry.js`.
+- 15 numbered topic directories (`modules/kaa-lab/01-arithmetic/`..`15-creative-math/`) plus `modules/kaa-lab/shared/lab-common.{css,js}` for future standalone HTML labs.
+- 26 duotone mathematical SVG icons (`MathKAAIcons.LAB_ICON_SHAPES` + `clock`) with `prefers-reduced-motion` support in `core/icons.js`.
+- Interactive 15-category cards with live auto-calculated progress bars, real-time 150-lab search & multi-filters (Category, Grade 5–11, Status, Visualization Type), Coming Soon info modal (`#labSoonModalBackdrop`), Universal HTML Lab Viewer (`#kaalabHtmlViewerBackdrop`), and PIN-protected Admin Registry editor (`#labAdminModalBackdrop` + JSON export).
+- Complete catalog table documented in `KAALAB_CATALOG.md`.
+
+### Preserved
+- All 5 integrated interactive engines (`LAB-001` / `numbers`, `LAB-041` / `functions`, `LAB-070` / `geometry`, `LAB-092` / `space3d`, `LAB-130` / `probability`), `UniversalLabEngine`, `KAASabaq`, `KAADoska`, `KAABaha`, `KAASınaw`, and `localStorage` backward compatibility.
+
+## v3.1.0 — KAALab Phase 01 Universal Lab Engine (2026-12-07)
+
+### Added
+- `modules/kaa-lab/universal-lab-engine.js` & `lab-data.js`: 14 universal lab components, 6 Learning Modes (`explore`, `guided`, `experiment`, `challenge`, `teacher`, `assessment`), Canvas Zoom, Drag-and-Drop, Undo/Redo, Step/Play animations, Experiment Log, and cross-module origin return (`KAASabaq` ↔ `KAALab` ↔ `KAADoska`).
+
 ## v3.0.0 — MathKAA Professional EdTech Redesign & Integration (2026-12-05)
 
 ### Added

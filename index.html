@@ -271,69 +271,34 @@
             <div>
               <h1 data-i18n="visuals.title">Visual ortalıqlar laboratoriyası</h1>
               <p class="section-desc" data-i18n="visuals.subtitle">
-                GeoGebra, Scratch, Blockly hám Desmos ortalıqlarında mánislerdi ózgertip izertlew ótkeriwshi 5 interaktiv laboratoriya
+                15 matematikalıq baǵdar hám 150 interaktiv virtual laboratoriya katalogı
               </p>
             </div>
           </div>
         </div>
 
-        <!-- 15-Category Mathematical Catalog -->
+        <!-- KAALab Live Statistics Strip -->
+        <div class="lab-stats-bar" id="labStatsBar"></div>
+
+        <!-- Real-Time Catalog Search & Filters -->
+        <div class="lab-catalog-filters" id="labCatalogFilters">
+          <div class="lab-filter-search-wrap">
+            <input type="search" id="labCatalogSearch" class="form-control" data-i18n-placeholder="visuals.catalog.searchPlaceholder" placeholder="LAB-ID, tema yamasa gilt sóz boyınsha izlew..." />
+          </div>
+          <select id="labCategorySelect" class="form-control lab-filter-select" aria-label="Category"></select>
+          <select id="labGradeFilter" class="form-control lab-filter-select" aria-label="Grade"></select>
+          <select id="labStatusFilter" class="form-control lab-filter-select" aria-label="Status"></select>
+          <select id="labVizFilter" class="form-control lab-filter-select" aria-label="Visualization"></select>
+          <div class="env-tabs" style="margin-bottom:0;">
+            <button type="button" class="env-tab active" data-catalog-view="categories" data-i18n="visuals.catalog.viewCategories">15 Kategoriya</button>
+            <button type="button" class="env-tab" data-catalog-view="catalog" data-i18n="visuals.catalog.viewAllLabs">Barlıq 150 laboratoriya</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" id="btnOpenLabAdmin" style="display:none;" data-i18n="visuals.catalog.adminManageBtn">⚙️ Reyestrdi basqarıw</button>
+        </div>
+
+        <!-- 15-Category Mathematical Catalog & Selected Category Cards -->
         <div class="lab-categories-grid" id="labCategoriesGrid" role="region" aria-label="KAALab Categories"></div>
         <div class="lab-cat-items-panel" id="labCategoryItemsPanel" style="display:none;"></div>
-
-        <!-- Platform Filter Bar -->
-        <div class="lab-filter-bar" id="labFilterBar">
-          <span class="lab-filter-label" data-i18n="visuals.labs.filterLabel">Ortalıq boyınsha filtr:</span>
-          <div class="env-tabs" id="labPlatformFilter" style="margin-bottom:0;">
-            <button type="button" class="env-tab active" data-platform="all" data-i18n="visuals.labs.filterAll">Barlıǵı (5)</button>
-            <button type="button" class="env-tab" data-platform="geogebra">GeoGebra</button>
-            <button type="button" class="env-tab" data-platform="scratch">Scratch</button>
-            <button type="button" class="env-tab" data-platform="blockly">Blockly</button>
-            <button type="button" class="env-tab" data-platform="desmos">Desmos</button>
-          </div>
-        </div>
-
-        <!-- Active Laboratories Selector Grid -->
-        <div class="lab-cards-grid" id="labCardsGrid"></div>
-
-        <!-- Interactive Lab Workspace (UniversalLabLayout, Fullscreen-capable) -->
-        <div class="visual-lab-shell" id="visualLabShell">
-          <div class="lab-engine-header" id="labEngineHeader"></div>
-          <div class="visual-workspace">
-            <div class="canvas-panel">
-              <div class="canvas-toolbar">
-                <div class="lab-toolbar-left">
-                  <span class="badge badge-indigo" id="labPlatformBadge">Scratch / Blockly</span>
-                  <div class="live-equation-badge" id="liveEquationBadge">N = 325 146</div>
-                </div>
-                <div class="canvas-toolbar-actions">
-                  <button type="button" class="btn btn-sm btn-outline" id="btnVisualToggleAns" data-i18n="visuals.toggleHide">🙈 Jasırıw</button>
-                  <button type="button" class="btn btn-sm btn-emerald" id="btnSendVisualToEboard" data-i18n="visuals.sendToEboard">🖥️ KAADoskaǵa jiberiw</button>
-                  <button type="button" class="btn btn-sm btn-primary" id="btnLabFullscreen" data-i18n="visuals.labFullscreenBtn">⛶ Tolıq ekran</button>
-                  <button type="button" class="btn btn-sm btn-outline" id="btnResetVisual" data-i18n="visuals.resetBtn">🔄 Qaytarıw (Reset)</button>
-                </div>
-              </div>
-              <div class="lab-workspace-controls" id="labWorkspaceControls"></div>
-
-              <div class="canvas-wrapper" id="labCanvasWrap">
-                <canvas id="mathCanvas" width="760" height="440"></canvas>
-              </div>
-              <div class="lab-embed-frame-wrap" id="labEmbedWrap" style="display:none;">
-                <iframe id="labExternalIframe" title="External Visual Environment" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
-              </div>
-
-              <div class="canvas-legend" id="canvasLegend"></div>
-
-              <!-- GeoGebra / Scratch / Blockly / Desmos Embed & Launcher Panel -->
-              <div class="lab-embed-bar" id="labEmbedBar"></div>
-            </div>
-
-            <div class="controls-panel" id="visualControlsPanel">
-              <!-- Dynamically rendered numeric/slider controls, live analytics & block/formula output -->
-            </div>
-          </div>
-          <div class="lab-pedagogy-dock" id="labPedagogyDock"></div>
-        </div>
       </section>
 
       <!-- SECTION 3B: KAADoska (Elektron mektep doskası) -->
@@ -666,6 +631,126 @@
 
     <!-- Toast Notification -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Coming Soon Laboratory Info Modal -->
+    <div class="modal-backdrop" id="labSoonModalBackdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" style="max-width:520px;">
+        <div class="modal-header">
+          <div>
+            <div style="display:flex;gap:0.45rem;align-items:center;margin-bottom:0.3rem;">
+              <span class="badge badge-blue" id="labSoonIdBadge">LAB-002</span>
+              <span class="badge badge-amber" id="labSoonStatusBadge">Tez arada</span>
+            </div>
+            <h2 id="labSoonModalTitle" style="margin:0;">Laboratoriya</h2>
+          </div>
+          <button type="button" class="modal-close" id="labSoonCloseBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:0.65rem;">
+          <div><strong data-i18n="visuals.catalog.soonCategoryLbl">Kategoriya:</strong> <span id="labSoonCategoryName"></span></div>
+          <div><strong data-i18n="visuals.catalog.soonGradesLbl">Klass / Format:</strong> <span id="labSoonGradesText"></span></div>
+          <p id="labSoonModalDesc" style="margin:0;line-height:1.5;color:var(--text-secondary);"></p>
+          <div class="insight-box" data-i18n="visuals.catalog.soonFutureNote">Bul interaktiv laboratoriya keyingi basqıshta jaratıladı hám sol waqıtta avtomat túrde «Aktiv» statusına ótedi.</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
+          <button type="button" class="btn btn-sm btn-primary" id="labSoonCloseFooterBtn" data-i18n="common.closeBtn">Jawıw</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Universal HTML Lab Viewer Modal -->
+    <div class="modal-backdrop" id="kaalabHtmlViewerBackdrop" aria-hidden="true">
+      <div class="modal-card" id="kaalabViewerCard" role="dialog" aria-modal="true" style="width:min(1180px,96vw);max-width:none;height:min(88vh,860px);display:flex;flex-direction:column;gap:0.65rem;">
+        <div class="modal-header" style="margin-bottom:0;">
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <span class="badge badge-blue" id="kaalabViewerId">LAB</span>
+            <h2 id="kaalabViewerTitle" style="margin:0;font-size:1.05rem;">KAALab Viewer</h2>
+          </div>
+          <div style="display:flex;gap:0.45rem;align-items:center;">
+            <button type="button" class="btn btn-sm btn-outline" id="kaalabViewerNewTabBtn" data-i18n="visuals.labs.embedOpenTab">↗ Jańa aynada ashıw</button>
+            <button type="button" class="btn btn-sm btn-outline" id="kaalabViewerFsBtn" data-i18n="visuals.labFullscreenBtn">⛶ Tolıq ekran</button>
+            <button type="button" class="modal-close" id="kaalabViewerCloseBtn" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <iframe id="kaalabViewerFrame" title="KAALab HTML Viewer" style="flex:1;width:100%;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-page);" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- PIN-Protected Admin KAALab Registry Modal -->
+    <div class="modal-backdrop" id="labAdminModalBackdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" style="max-width:600px;">
+        <div class="modal-header">
+          <h2 style="margin:0;" data-i18n="visuals.catalog.adminModalTitle">⚙️ KAALab Reyestrin basqarıw</h2>
+          <button type="button" class="modal-close" id="labAdminCloseBtn" aria-label="Close">✕</button>
+        </div>
+        <form id="labAdminForm" style="display:flex;flex-direction:column;gap:0.65rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+            <div class="form-group">
+              <label for="labAdminIdInput">LAB-ID *</label>
+              <input type="text" id="labAdminIdInput" class="form-control" required placeholder="LAB-002" />
+            </div>
+            <div class="form-group">
+              <label for="labAdminCatInput" data-i18n="visuals.catalog.soonCategoryLbl">Kategoriya</label>
+              <select id="labAdminCatInput" class="form-control"></select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
+            <div class="form-group"><label for="labAdminTitleKaa">KAA *</label><input type="text" id="labAdminTitleKaa" class="form-control" required /></div>
+            <div class="form-group"><label for="labAdminTitleUz">O‘Z</label><input type="text" id="labAdminTitleUz" class="form-control" /></div>
+            <div class="form-group"><label for="labAdminTitleRu">RU</label><input type="text" id="labAdminTitleRu" class="form-control" /></div>
+          </div>
+          <div class="form-group">
+            <label for="labAdminDescKaa" data-i18n="admin.formDesc">Qısqasha túsindirme</label>
+            <input type="text" id="labAdminDescKaa" class="form-control" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
+            <div class="form-group">
+              <label for="labAdminGradesInput" data-i18n="lessons.filterGradeLabel">Klass</label>
+              <input type="text" id="labAdminGradesInput" class="form-control" value="5,6" />
+            </div>
+            <div class="form-group">
+              <label for="labAdminIconInput">SVG Icon Key</label>
+              <input type="text" id="labAdminIconInput" class="form-control" value="blocks" />
+            </div>
+            <div class="form-group">
+              <label for="labAdminStatusInput">Status</label>
+              <select id="labAdminStatusInput" class="form-control">
+                <option value="coming-soon">coming-soon</option>
+                <option value="development">development</option>
+                <option value="testing">testing</option>
+                <option value="active">active</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:0.5rem;">
+            <div class="form-group">
+              <label for="labAdminFileInput">HTML File Path</label>
+              <input type="text" id="labAdminFileInput" class="form-control" placeholder="modules/kaa-lab/01-arithmetic/LAB-002.html" />
+            </div>
+            <div class="form-group">
+              <label for="labAdminVizInput">Visualization</label>
+              <select id="labAdminVizInput" class="form-control">
+                <option value="2d">2d</option>
+                <option value="3d">3d</option>
+                <option value="graph">graph</option>
+                <option value="simulation">simulation</option>
+                <option value="interactive">interactive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="labAdminVerInput">Version</label>
+              <input type="text" id="labAdminVerInput" class="form-control" placeholder="1.0.0" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.35rem;">
+            <button type="button" class="btn btn-sm btn-outline" id="btnExportLabRegistry" data-i18n="visuals.catalog.exportRegistryBtn">📥 JSON Eksport</button>
+            <div style="display:flex;gap:0.5rem;">
+              <button type="button" class="btn btn-sm btn-outline" id="labAdminCancelBtn" data-i18n="admin.pinCancel">Biykar etiw</button>
+              <button type="submit" class="btn btn-sm btn-emerald" data-i18n="admin.formSave">Saqlaw</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script defer src="translations.js"></script>
@@ -676,10 +761,10 @@
   <script defer src="modules/kaa-doska/eboard.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>
+  <script defer src="modules/kaa-lab/catalog-150.js"></script>
   <script defer src="core/lab-registry.js"></script>
-  <script defer src="modules/kaa-lab/lab-data.js"></script>
   <script defer src="modules/kaa-lab/universal-lab-engine.js"></script>
-  <script defer src="modules/kaa-lab/visual_labs.js"></script>
+  <script defer src="modules/kaa-lab/catalog-ui.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="app.js"></script>
 </body>
