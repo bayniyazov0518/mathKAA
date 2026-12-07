@@ -277,6 +277,10 @@
           </div>
         </div>
 
+        <!-- 15-Category Mathematical Catalog -->
+        <div class="lab-categories-grid" id="labCategoriesGrid" role="region" aria-label="KAALab Categories"></div>
+        <div class="lab-cat-items-panel" id="labCategoryItemsPanel" style="display:none;"></div>
+
         <!-- Platform Filter Bar -->
         <div class="lab-filter-bar" id="labFilterBar">
           <span class="lab-filter-label" data-i18n="visuals.labs.filterLabel">Ortalıq boyınsha filtr:</span>
@@ -289,11 +293,12 @@
           </div>
         </div>
 
-        <!-- 5 Core Laboratories Selector Grid -->
+        <!-- Active Laboratories Selector Grid -->
         <div class="lab-cards-grid" id="labCardsGrid"></div>
 
-        <!-- Interactive Lab Workspace (Fullscreen-capable) -->
+        <!-- Interactive Lab Workspace (UniversalLabLayout, Fullscreen-capable) -->
         <div class="visual-lab-shell" id="visualLabShell">
+          <div class="lab-engine-header" id="labEngineHeader"></div>
           <div class="visual-workspace">
             <div class="canvas-panel">
               <div class="canvas-toolbar">
@@ -308,6 +313,7 @@
                   <button type="button" class="btn btn-sm btn-outline" id="btnResetVisual" data-i18n="visuals.resetBtn">🔄 Qaytarıw (Reset)</button>
                 </div>
               </div>
+              <div class="lab-workspace-controls" id="labWorkspaceControls"></div>
 
               <div class="canvas-wrapper" id="labCanvasWrap">
                 <canvas id="mathCanvas" width="760" height="440"></canvas>
@@ -326,6 +332,7 @@
               <!-- Dynamically rendered numeric/slider controls, live analytics & block/formula output -->
             </div>
           </div>
+          <div class="lab-pedagogy-dock" id="labPedagogyDock"></div>
         </div>
       </section>
 
@@ -355,6 +362,7 @@
                 <span data-i18n="eboard.protAngleLabel">Burıw (°):</span>
                 <input type="range" id="eboardProtAngle" min="-180" max="180" value="0" style="width:95px;" />
               </div>
+              <button type="button" class="btn btn-sm btn-outline" id="eboardOpenLabBtn" data-i18n="visuals.engine.openLabShortcut">🧪 KAALab</button>
               <button type="button" class="btn btn-sm btn-emerald" id="eboardPngBtn" data-i18n="eboard.exportPngBtn">📷 PNG Júklew</button>
               <button type="button" class="btn btn-sm btn-primary" id="eboardFullscreenBtn" data-i18n="eboard.fullscreenBtn">⛶ Tolıq ekran</button>
             </div>
@@ -648,6 +656,7 @@
       <div class="iframe-lesson-topbar">
         <div class="iframe-lesson-meta">
           <button type="button" class="btn btn-sm btn-emerald" id="btnCloseIframeLesson" data-i18n="lessons.returnToPlatform">← Platformaǵa qaytıw</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btnIframeOpenLab" style="display:none;" data-i18n="visuals.engine.openLabShortcut">🧪 KAALab</button>
           <span class="iframe-lesson-title" id="iframeLessonTitle"></span>
         </div>
         <span class="badge badge-blue" id="iframeLessonLangBadge">KAA</span>
@@ -665,10 +674,12 @@
   <script defer src="modules/kaa-sabaq/generator.js"></script>
   <script defer src="modules/kaa-sabaq/exporter.js"></script>
   <script defer src="modules/kaa-doska/eboard.js"></script>
-  <script defer src="modules/kaa-lab/visual_labs.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>
   <script defer src="core/lab-registry.js"></script>
+  <script defer src="modules/kaa-lab/lab-data.js"></script>
+  <script defer src="modules/kaa-lab/universal-lab-engine.js"></script>
+  <script defer src="modules/kaa-lab/visual_labs.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="app.js"></script>
 </body>

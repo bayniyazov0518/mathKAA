@@ -344,6 +344,55 @@ window.TRANSLATIONS = {
             insight: "{n} sınaqtan {hits} ret waqıya júz berdi ({exp}%). Sınaqlar sanı kóbeygen sayın teoriyalıq {theo}% ke jaqınlasadı."
           }
         }
+      },
+      engine: {
+        allCategories: "Barlıq baǵdarlar (15)",
+        activeShort: "belsendi",
+        categorySoonDesc: "Bul matematikalıq baǵdar ushın jańa laboratoriyalar keyingi basqıshlarda qosıladı.",
+        readyBadge: "Aktiv",
+        openLabBtn: "Ashıw",
+        openLabShortcut: "🧪 KAALab",
+        returnOriginBtn: "← Aldınǵı bólimge qaytıw",
+        showParams: "Parametrlerdi ashıw",
+        hideParams: "Paneldi jıynaw",
+        play: "Animaciya",
+        pause: "Pauza",
+        dragHint: "Súyrew",
+        guidedTitle: "Basqıshlı kórsetpeler",
+        predictPlaceholder: "Boljawıńızdı jazıń (máselen: maydan ózgermeydi)...",
+        recordTrial: "+ Tájiriybe jazıw",
+        clearTrials: "Tazalaw",
+        expEmpty: "Házirshe jazba joq. Parametrlerdi ózgertip «Tájiriybe jazıw» túymesin basıń.",
+        colParams: "Parametrler",
+        colPrediction: "Boljaw",
+        colResult: "Nátiyje",
+        solvedBadge: "✓ Orınlandı",
+        pendingBadge: "Kútilmekte",
+        exportJson: "JSON eksport",
+        assessScore: "Nátiyje:",
+        modes: {
+          explore: "Izertlew (Explore)",
+          guided: "Baǵdarlı (Guided)",
+          experiment: "Tájiriybe",
+          challenge: "Sınaq (Challenge)",
+          teacher: "Muǵallim",
+          assessment: "Bahalaw"
+        },
+        flow: {
+          visualize: "Kór",
+          manipulate: "Ózgert",
+          predict: "Bolja",
+          experiment: "Sına",
+          analyze: "Analizle",
+          conclude: "Juwmaqla"
+        },
+        dockTabs: {
+          theory: "Teoriya hám Kórsetpe",
+          experiment: "Tájiriybe jurnalı",
+          challenge: "Tapsırmalar",
+          teacher: "Muǵallim rejimi",
+          assessment: "Bahalaw testi"
+        }
       }
     },
     diagnostics: {
@@ -935,6 +984,55 @@ window.TRANSLATIONS = {
             insight: "{n} ta sinovdan {hits} marta hodisa ro‘y berdi ({exp}%). Sinovlar soni ortgan sari nazariy {theo}% ga yaqinlashadi."
           }
         }
+      },
+      engine: {
+        allCategories: "Barcha yo‘nalishlar (15)",
+        activeShort: "faol",
+        categorySoonDesc: "Ushbu matematik yo‘nalish uchun yangi laboratoriyalar keyingi bosqichlarda qo‘shiladi.",
+        readyBadge: "Faol",
+        openLabBtn: "Ochish",
+        openLabShortcut: "🧪 KAALab",
+        returnOriginBtn: "← Oldingi bo‘limga qaytish",
+        showParams: "Parametrlarni ochish",
+        hideParams: "Panelni yig‘ish",
+        play: "Animatsiya",
+        pause: "Pauza",
+        dragHint: "Sudrash",
+        guidedTitle: "Bosqichma-bosqich ko‘rsatmalar",
+        predictPlaceholder: "Bashoratingizni yozing (masalan: yuza o‘zgarmaydi)...",
+        recordTrial: "+ Tajriba yozish",
+        clearTrials: "Tozalash",
+        expEmpty: "Hozircha yozuv yo‘q. Parametrlarni o‘zgartirib «Tajriba yozish» tugmasini bosing.",
+        colParams: "Parametrlar",
+        colPrediction: "Bashorat",
+        colResult: "Natija",
+        solvedBadge: "✓ Bajarildi",
+        pendingBadge: "Kutilmoqda",
+        exportJson: "JSON eksport",
+        assessScore: "Natija:",
+        modes: {
+          explore: "Tadqiq (Explore)",
+          guided: "Yo‘naltirilgan",
+          experiment: "Tajriba",
+          challenge: "Topshiriq",
+          teacher: "O‘qituvchi",
+          assessment: "Baholash"
+        },
+        flow: {
+          visualize: "Ko‘rish",
+          manipulate: "O‘zgartirish",
+          predict: "Bashorat",
+          experiment: "Sinov",
+          analyze: "Tahlil",
+          conclude: "Xulosa"
+        },
+        dockTabs: {
+          theory: "Nazariya va Ko‘rsatma",
+          experiment: "Tajriba jurnali",
+          challenge: "Topshiriqlar",
+          teacher: "O‘qituvchi rejimi",
+          assessment: "Baholash testi"
+        }
       }
     },
     diagnostics: {
@@ -1525,6 +1623,55 @@ window.TRANSLATIONS = {
             hitsLbl: "Успешных исходов",
             insight: "Из {n} испытаний событие произошло {hits} раз ({exp}%). При росте N частота стремится к {theo}%."
           }
+        }
+      },
+      engine: {
+        allCategories: "Все направления (15)",
+        activeShort: "акт.",
+        categorySoonDesc: "Новые лаборатории для этого направления появятся на следующих этапах развития.",
+        readyBadge: "Активна",
+        openLabBtn: "Открыть",
+        openLabShortcut: "🧪 KAALab",
+        returnOriginBtn: "← Вернуться назад",
+        showParams: "Открыть параметры",
+        hideParams: "Свернуть панель",
+        play: "Анимация",
+        pause: "Пауза",
+        dragHint: "Перетаскивание",
+        guidedTitle: "Пошаговое руководство",
+        predictPlaceholder: "Введите прогноз (напр.: площадь не изменится)...",
+        recordTrial: "+ Записать опыт",
+        clearTrials: "Очистить",
+        expEmpty: "Записей пока нет. Измените параметры и нажмите «Записать опыт».",
+        colParams: "Параметры",
+        colPrediction: "Прогноз",
+        colResult: "Результат",
+        solvedBadge: "✓ Выполнено",
+        pendingBadge: "В процессе",
+        exportJson: "Экспорт JSON",
+        assessScore: "Результат:",
+        modes: {
+          explore: "Исследование",
+          guided: "С подсказками",
+          experiment: "Эксперимент",
+          challenge: "Челлендж",
+          teacher: "Учитель",
+          assessment: "Оценка"
+        },
+        flow: {
+          visualize: "Вижу",
+          manipulate: "Меняю",
+          predict: "Прогноз",
+          experiment: "Опыт",
+          analyze: "Анализ",
+          conclude: "Вывод"
+        },
+        dockTabs: {
+          theory: "Теория и шаги",
+          experiment: "Журнал опытов",
+          challenge: "Задания",
+          teacher: "Режим учителя",
+          assessment: "Самопроверка"
         }
       }
     },

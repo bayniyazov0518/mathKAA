@@ -576,21 +576,22 @@
         });
       }
     });
-    // 3. Visual Labs
-    if (window.VisualLabs) {
-      window.VisualLabs.LAB_DEFS.forEach((lab) => {
-        const lt = t(`visuals.labs.items.${lab.id}.title`) || lab.id;
-        const ld = t(`visuals.labs.items.${lab.id}.desc`) || "";
-        if (`${lt} ${ld} ${lab.platforms.join(" ")}`.toLowerCase().includes(q)) {
-          hits.push({
-            type: "lab",
-            id: lab.id,
-            title: lt,
-            meta: `KAALab • ${lab.platforms.join(", ")}`
-          });
-        }
+    // 3. Visual Labs (15-category registry + active labs)
+    const regLabs = window.CentralLabRegistry
+      ? window.CentralLabRegistry.searchLabs(q, state.lang)
+      : (window.VisualLabs ? window.VisualLabs.LAB_DEFS : []);
+    regLabs.forEach((lab) => {
+      const trLab = (lab.translations && (lab.translations[state.lang] || lab.translations.kaa)) || {};
+      const lt = trLab.title || t(`visuals.labs.items.${lab.id}.title`) || lab.title || lab.id;
+      const catObj = window.CentralLabRegistry && window.CentralLabRegistry.getCategoryById(lab.categoryId);
+      const catLabel = catObj ? (catObj[state.lang] || catObj.kaa) : "";
+      hits.push({
+        type: "lab",
+        id: lab.id,
+        title: `${lab.registryId || lab.id} — ${lt}`,
+        meta: `KAALab • ${catLabel || (lab.platforms || []).join(", ")}${lab.status === "soon" ? ` • ${t("common.soonBadge") || "Tez arada"}` : ""}`
       });
-    }
+    });
     // 4. Practice Games
     (state.practiceGames || []).forEach((g) => {
       const gt = (g.i18n && (g.i18n[state.lang] || g.i18n.kaa)) || {};
@@ -674,7 +675,7 @@
       renderHome();
     } else if (state.activeSection === "visuals") {
       if (window.VisualLabs) {
-        requestAnimationFrame(() => window.VisualLabs.init(t, escapeHtml));
+        requestAnimationFrame(() => window.VisualLabs.init(t, escapeHtml, { onReturnOrigin: handleReturnFromLabOrigin, onSendEboard: sendVisualToEboard }));
       } else {
         requestAnimationFrame(drawVisualCanvas);
       }
@@ -754,7 +755,7 @@
         state.activeEnv = btn.dataset.openVisual;
         switchSection("visuals");
         if (window.VisualLabs) {
-          window.VisualLabs.selectLabFromLegacy(btn.dataset.openVisual);
+          window.VisualLabs.selectLabFromLegacy(btn.dataset.openVisual, { type: "lessons" });
         } else {
           renderVisualWorkspace();
         }
@@ -808,6 +809,10 @@
 
     if (backBtn) {
       backBtn.textContent = isGame ? t("lessons.returnToSection") : t("lessons.returnToPlatform");
+    }
+    const openLabBtn = document.getElementById("btnIframeOpenLab");
+    if (openLabBtn) {
+      openLabBtn.style.display = !isGame && state.openIframeLessonId ? "inline-flex" : "none";
     }
 
     if (state.activeBlobUrl) {
@@ -1487,10 +1492,11 @@
     if (goVisual) {
       goVisual.addEventListener("click", () => {
         state.activeEnv = lesson.visualEnv;
+        const originLessonId = lesson.id;
         closeLessonModal();
         switchSection("visuals");
         if (window.VisualLabs) {
-          window.VisualLabs.selectLabFromLegacy(lesson.visualEnv);
+          window.VisualLabs.selectLabFromLegacy(lesson.visualEnv, { type: "lessonModal", lessonId: originLessonId });
         } else {
           renderVisualWorkspace();
         }
@@ -1533,9 +1539,25 @@
     if (btn) btn.textContent = state.visualAnswerHidden ? t("visuals.toggleShow") : t("visuals.toggleHide");
   }
 
+  function handleReturnFromLabOrigin(originCtx) {
+    if (!originCtx) return;
+    if (window.UniversalLabEngine) window.UniversalLabEngine.clearOriginContext();
+    if (originCtx.type === "iframeLesson" && originCtx.lessonId) {
+      switchSection("lessons");
+      openIframeLessonById(originCtx.lessonId);
+    } else if (originCtx.type === "lessonModal" && originCtx.lessonId) {
+      switchSection("lessons");
+      openLessonModal(originCtx.lessonId);
+    } else if (originCtx.type === "eboard") {
+      switchSection("eboard");
+    } else {
+      switchSection("lessons");
+    }
+  }
+
   function renderVisualWorkspace() {
     if (window.VisualLabs) {
-      window.VisualLabs.init(t, escapeHtml);
+      window.VisualLabs.init(t, escapeHtml, { onReturnOrigin: handleReturnFromLabOrigin, onSendEboard: sendVisualToEboard });
       return;
     }
     document.querySelectorAll("#envTabs .env-tab").forEach((tab) => {
@@ -4900,6 +4922,22 @@
       if (window.EBoard) {
         window.EBoard.init(t);
         window.EBoard.enterFullscreen();
+      }
+    });
+    document.getElementById("eboardOpenLabBtn")?.addEventListener("click", () => {
+      switchSection("visuals");
+      if (window.VisualLabs) {
+        window.VisualLabs.selectLabFromLegacy("functions", { type: "eboard" });
+      }
+    });
+    document.getElementById("btnIframeOpenLab")?.addEventListener("click", () => {
+      const originLessonId = state.openIframeLessonId;
+      const lesson = getAllLessons().find((l) => l.id === originLessonId);
+      const envKey = (lesson && lesson.visualEnv) || "numbers";
+      closeIframeLesson();
+      switchSection("visuals");
+      if (window.VisualLabs) {
+        window.VisualLabs.selectLabFromLegacy(envKey, { type: "iframeLesson", lessonId: originLessonId });
       }
     });
     document.getElementById("btnSendVisualToEboard")?.addEventListener("click", sendVisualToEboard);

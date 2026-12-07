@@ -21,7 +21,8 @@ All future AI agents and contributors working in `D:\Visual math\` must adhere s
 
 ## 4. Mathematical Accuracy & UniversalLabLayout
 - Every mathematical visualization (`KAAOray` showcase, `KAALab` models, `KAADoska` function plotter) must respect edge cases cleanly (e.g., `k = 0` horizontal line with `OX: ∅` when `b ≠ 0`).
-- New virtual labs register via `core/lab-registry.js` (`CentralLabRegistry.registerLab`) and wrap UI mounting with `CentralLabRegistry.mountLabSafe`.
+- New virtual labs must follow `LAB_DEVELOPMENT_STANDARD.md`, register via `core/lab-registry.js` (`CentralLabRegistry.registerLab`) with `LAB-XXX` IDs across the 15 categories, and wrap UI mounting with `CentralLabRegistry.mountLabSafe` / `UniversalLabEngine.ErrorHandler`.
+- Planned/unimplemented labs must keep `status: "soon"` (`Tez arada` / `Tez orada` / `Скоро`) — never create empty placeholder files, fake stats, or active non-working buttons.
 
 ## 5. Preservation & Regression QA
 - Preserve all existing curriculum lessons (`KAASabaq`), labs (`KAALab`), board tools (`KAADoska`), quizzes (`KAABaha`), `.html` games (`KAASınaw`), and PIN-protected Admin controls.

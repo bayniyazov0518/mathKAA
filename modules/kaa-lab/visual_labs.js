@@ -6,8 +6,36 @@
   const LAB_DEFS = [
     {
       id: "numbers",
+      registryId: "LAB-001",
+      legacyId: "numbers",
+      categoryId: "cat-01-numbers",
+      gradeLevels: ["5", "6"],
+      difficulty: "basic",
+      version: "3.1.0",
+      route: "visuals/LAB-001",
+      status: "active",
       icon: "🔢",
       platforms: ["scratch", "blockly"],
+      capabilities: {
+        dragDrop: false,
+        svg: true,
+        canvas: true,
+        render3d: false,
+        sliders: true,
+        numericInputs: true,
+        playPause: true,
+        stepNav: true,
+        speed: true,
+        undoRedo: true,
+        zoom: true,
+        reset: true,
+        fullscreen: true
+      },
+      learningObjectives: {
+        kaa: ["Kóp xanalı natural sanlardı xana birliklerine ajıratıw", "Bólshek hám procent baylanısın kórsetiw"],
+        uz: ["Ko‘p xonali natural sonlarni xonalarga ajratish", "Kasr va foiz bog‘lanishini ko‘rsatish"],
+        ru: ["Разложение натуральных чисел на разряды", "Визуальная связь дроби и процента"]
+      },
       presets: [
         { tool: "scratch", label: "Scratch Editor", url: "https://scratch.mit.edu/projects/editor/" },
         { tool: "blockly", label: "Blockly Workspace", url: "https://blockly-demo.appspot.com/static/demos/code/index.html" }
@@ -16,8 +44,36 @@
     },
     {
       id: "geometry",
+      registryId: "LAB-031",
+      legacyId: "geometry",
+      categoryId: "cat-07-triangles",
+      gradeLevels: ["5", "7", "8"],
+      difficulty: "basic",
+      version: "3.1.0",
+      route: "visuals/LAB-031",
+      status: "active",
       icon: "📐",
       platforms: ["geogebra"],
+      capabilities: {
+        dragDrop: true,
+        svg: true,
+        canvas: true,
+        render3d: false,
+        sliders: true,
+        numericInputs: true,
+        playPause: true,
+        stepNav: true,
+        speed: true,
+        undoRedo: true,
+        zoom: true,
+        reset: true,
+        fullscreen: true
+      },
+      learningObjectives: {
+        kaa: ["Úshmúyeshlik maydanınıń tóbe jıljıwına turaqlılıǵı", "Múyesh túrlerin (súyir, tik, keń) anıqlaw"],
+        uz: ["Uchburchak yuzasining uch siljishiga nisbatan o‘zgarmasligi", "Burchak turlarini aniqlash"],
+        ru: ["Инвариантность площади при сдвиге вершины", "Классификация углов (острый, прямой, тупой)"]
+      },
       presets: [
         { tool: "geogebra", label: "GeoGebra Geometry", url: "https://www.geogebra.org/geometry?embed" },
         { tool: "geogebra", label: "GeoGebra Classic", url: "https://www.geogebra.org/classic?embed" }
@@ -26,8 +82,36 @@
     },
     {
       id: "space3d",
+      registryId: "LAB-041",
+      legacyId: "space3d",
+      categoryId: "cat-10-solid-geo",
+      gradeLevels: ["5", "6", "10", "11"],
+      difficulty: "intermediate",
+      version: "3.1.0",
+      route: "visuals/LAB-041",
+      status: "active",
       icon: "🧊",
       platforms: ["geogebra", "scratch"],
+      capabilities: {
+        dragDrop: true,
+        svg: false,
+        canvas: true,
+        render3d: true,
+        sliders: true,
+        numericInputs: true,
+        playPause: true,
+        stepNav: true,
+        speed: true,
+        undoRedo: true,
+        zoom: true,
+        reset: true,
+        fullscreen: true
+      },
+      learningObjectives: {
+        kaa: ["Kuboid kólemin 1 sm³ kublar menen modellestiriw", "Tóliq bet maydanı hám qabırǵa uzınlıǵın esaplaw"],
+        uz: ["Kuboid hajmini 1 sm³ kublar bilan modellashtirish", "To‘la sirt yuzasini hisoblash"],
+        ru: ["Моделирование объёма единичными кубиками", "Вычисление площади полной поверхности"]
+      },
       presets: [
         { tool: "geogebra", label: "GeoGebra 3D", url: "https://www.geogebra.org/3d?embed" },
         { tool: "scratch", label: "Scratch 3D Loop", url: "https://scratch.mit.edu/projects/editor/" }
@@ -36,8 +120,36 @@
     },
     {
       id: "functions",
+      registryId: "LAB-021",
+      legacyId: "functions",
+      categoryId: "cat-05-functions",
+      gradeLevels: ["7", "8", "9"],
+      difficulty: "intermediate",
+      version: "3.1.0",
+      route: "visuals/LAB-021",
+      status: "active",
       icon: "📈",
       platforms: ["geogebra", "desmos"],
+      capabilities: {
+        dragDrop: true,
+        svg: true,
+        canvas: true,
+        render3d: false,
+        sliders: true,
+        numericInputs: true,
+        playPause: true,
+        stepNav: true,
+        speed: true,
+        undoRedo: true,
+        zoom: true,
+        reset: true,
+        fullscreen: true
+      },
+      learningObjectives: {
+        kaa: ["k hám b parametrleriniń sızıqlı grafiktegi roli", "Parabola tóbesi hám diskriminant analizi"],
+        uz: ["k va b parametrlarining chiziqli grafikdagi roli", "Parabola uchi va diskriminant tahlili"],
+        ru: ["Влияние параметров k и b на прямую", "Вершина параболы и анализ дискриминанта"]
+      },
       presets: [
         { tool: "geogebra", label: "GeoGebra Graphing", url: "https://www.geogebra.org/graphing?embed" },
         { tool: "desmos", label: "Desmos Calculator", url: "https://www.desmos.com/calculator?embed" }
@@ -46,8 +158,36 @@
     },
     {
       id: "probability",
+      registryId: "LAB-051",
+      legacyId: "probability",
+      categoryId: "cat-13-stats-prob",
+      gradeLevels: ["5", "6", "9", "11"],
+      difficulty: "intermediate",
+      version: "3.1.0",
+      route: "visuals/LAB-051",
+      status: "active",
       icon: "🎲",
       platforms: ["scratch", "blockly"],
+      capabilities: {
+        dragDrop: false,
+        svg: true,
+        canvas: true,
+        render3d: false,
+        sliders: true,
+        numericInputs: true,
+        playPause: true,
+        stepNav: true,
+        speed: true,
+        undoRedo: true,
+        zoom: true,
+        reset: true,
+        fullscreen: true
+      },
+      learningObjectives: {
+        kaa: ["Teoriyalıq ítimallıq hám tájiriybelik jiyilikti salıstırıw", "Úlken sanlar nızamın baqlaw"],
+        uz: ["Nazariy ehtimollik va tajribaviy chastotani taqqoslash", "Katta sonlar qonunini kuzatish"],
+        ru: ["Сравнение теоретической вероятности и частоты", "Наблюдение закона больших чисел"]
+      },
       presets: [
         { tool: "scratch", label: "Scratch Simulation", url: "https://scratch.mit.edu/projects/editor/" },
         { tool: "blockly", label: "Blockly Logic", url: "https://blockly-demo.appspot.com/static/demos/code/index.html" }
@@ -96,6 +236,7 @@
 
   const labState = {
     filter: "all",
+    categoryFilter: "all",
     activeLab: "numbers",
     embedOpen: false,
     fullscreen: false,
@@ -112,6 +253,8 @@
 
   let translateFn = (k) => k;
   let escapeFn = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let onReturnOriginFn = null;
+  let onSendEboardFn = null;
   let initialized = false;
 
   function fmt(n) {
@@ -131,15 +274,33 @@
   }
 
   function resolveLabKey(envKey) {
+    if (window.CentralLabRegistry) {
+      const reg = window.CentralLabRegistry.resolveLab(envKey);
+      if (reg && reg.status === "active") return reg.legacyId || reg.id;
+    }
     return LEGACY_TO_LAB[envKey] || "numbers";
   }
 
-  function selectLabFromLegacy(envKey) {
+  function selectLabFromLegacy(envKey, originCtx) {
+    const ULE = window.UniversalLabEngine;
+    if (ULE) {
+      ULE.AnimationController.stop();
+      if (originCtx) ULE.setOriginContext(originCtx);
+    }
+    if (window.CentralLabRegistry) {
+      const reg = window.CentralLabRegistry.resolveLab(envKey);
+      if (reg && reg.status === "soon") {
+        labState.categoryFilter = reg.categoryId || "cat-01-numbers";
+        labState.embedOpen = false;
+        render();
+        return;
+      }
+    }
     const resolved = resolveLabKey(envKey);
     labState.activeLab = resolved;
     if (envKey === "fractionRem" || envKey === "ratioSplit") {
       labState.params.numbers.mode = "fraction";
-    } else if (envKey === "g5ch1_place100k" || envKey === "g5ch1_million" || envKey === "g5ch1_tenMillion") {
+    } else if (envKey === "g5ch1_place100k" || envKey === "g5ch1_million" || envKey === "g5ch1_tenMillion" || envKey === "LAB-001") {
       labState.params.numbers.mode = "place";
     } else if (envKey === "quadratic") {
       labState.params.functions.mode = "quadratic";
@@ -192,7 +353,160 @@
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = isDark() ? "#0f172a" : "#ffffff";
     ctx.fillRect(0, 0, w, h);
+    const zoom = window.UniversalLabEngine ? window.UniversalLabEngine.state.zoom || 1 : 1;
+    if (Math.abs(zoom - 1) > 1e-4) {
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-w / 2, -h / 2);
+    }
     return { ctx, w, h };
+  }
+
+  function getLiveSummary() {
+    const badge = document.getElementById("liveEquationBadge");
+    return badge ? badge.textContent.trim() : labState.activeLab;
+  }
+
+  function applyAnimationStep(stepIdx) {
+    const def = getDef();
+    const p = labState.params[def.id];
+    if (def.id === "numbers") {
+      if (p.mode === "place") {
+        const bases = [125430, 325146, 540820, 789012, 905310, 462195];
+        p.num = bases[stepIdx % bases.length];
+      } else {
+        p.a = (stepIdx % Math.max(1, p.b)) + 1;
+      }
+    } else if (def.id === "geometry") {
+      if (p.mode === "triangle") {
+        const shifts = [-4, -1, 2, 5, 8, 11, 8, 5, 2, -1, 0, 3];
+        p.shift = shifts[stepIdx % shifts.length];
+      } else {
+        p.angle = 30 + (stepIdx % 10) * 15;
+      }
+    } else if (def.id === "space3d") {
+      p.c = (stepIdx % 10) + 1;
+    } else if (def.id === "functions") {
+      p.x0 = Number((-5 + (stepIdx % 11)).toFixed(1));
+    } else if (def.id === "probability") {
+      let hits = 0;
+      for (let i = 0; i < p.trials; i++) {
+        if (Math.random() * 100 < p.targetP) hits++;
+      }
+      p.hits = hits;
+    }
+    renderControls();
+    drawCanvas();
+    syncMask();
+    renderDock();
+  }
+
+  function renderCatalogBrowsers() {
+    const catGrid = document.getElementById("labCategoriesGrid");
+    const itemsPanel = document.getElementById("labCategoryItemsPanel");
+    if (!catGrid || !window.CentralLabRegistry) return;
+
+    const lang = (document.documentElement && document.documentElement.lang) || "kaa";
+    const cats = window.CentralLabRegistry.getCategories();
+    const allLabel = translateFn("visuals.engine.allCategories") || "Barlıq baǵdarlar (15)";
+    const activeTxt = translateFn("visuals.engine.activeShort") || "belsendi";
+    const soonTxt = translateFn("common.soonBadge") || (lang === "ru" ? "Скоро" : lang === "uz" ? "Tez orada" : "Tez arada");
+
+    const catButtons = [
+      `<button type="button" class="lab-cat-chip${labState.categoryFilter === "all" ? " active" : ""}" data-lab-cat="all">
+        <span class="lab-cat-ico">${window.MathKAAIcons ? window.MathKAAIcons.render("visuals") : "🧪"}</span>
+        <span>${escapeFn(allLabel)}</span>
+      </button>`
+    ];
+
+    cats.forEach((cat) => {
+      const catLabs = window.CentralLabRegistry.getLabsByCategory(cat.id);
+      const actCount = catLabs.filter((l) => l.status === "active").length;
+      const totCount = catLabs.length;
+      const ico = window.MathKAAIcons ? window.MathKAAIcons.renderCategory(cat.id) : "";
+      const countBadge = totCount > 0 ? `<span class="lab-cat-count">${actCount}/${totCount}</span>` : `<span class="lab-cat-count">0</span>`;
+      catButtons.push(`
+        <button type="button" class="lab-cat-chip${labState.categoryFilter === cat.id ? " active" : ""}" data-lab-cat="${cat.id}" style="--cat-accent:${cat.color};">
+          <span class="lab-cat-ico">${ico}</span>
+          <span class="lab-cat-name">${escapeFn(cat[lang] || cat.kaa)}</span>
+          ${countBadge}
+        </button>`);
+    });
+    catGrid.innerHTML = catButtons.join("");
+
+    catGrid.querySelectorAll("[data-lab-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        labState.categoryFilter = btn.dataset.labCat;
+        renderCatalogBrowsers();
+        renderFilterAndCards();
+      });
+    });
+
+    if (itemsPanel) {
+      if (labState.categoryFilter === "all") {
+        itemsPanel.style.display = "none";
+        itemsPanel.innerHTML = "";
+      } else {
+        const catObj = window.CentralLabRegistry.getCategoryById(labState.categoryFilter);
+        const catLabs = window.CentralLabRegistry.getLabsByCategory(labState.categoryFilter);
+        itemsPanel.style.display = "block";
+        if (!catLabs.length) {
+          itemsPanel.innerHTML = `
+            <div class="lab-cat-empty">
+              <strong>${escapeFn(catObj ? (catObj[lang] || catObj.kaa) : labState.categoryFilter)}</strong>
+              <span class="badge badge-amber">${escapeFn(soonTxt)}</span>
+              <p>${escapeFn(translateFn("visuals.engine.categorySoonDesc") || "Bul matematikalıq baǵdar ushın laboratoriyalar keleshekte qosıladı.")}</p>
+            </div>`;
+        } else {
+          itemsPanel.innerHTML = `
+            <div class="lab-cat-panel-head">
+              <strong>${escapeFn(catObj ? (catObj[lang] || catObj.kaa) : "")}</strong>
+              <span class="badge badge-blue">${catLabs.filter((l) => l.status === "active").length} ${escapeFn(activeTxt)} / ${catLabs.length}</span>
+            </div>
+            <div class="lab-cat-items-grid">
+              ${catLabs
+                .map((lab) => {
+                  const isSoon = lab.status === "soon";
+                  const trObj = (lab.translations && (lab.translations[lang] || lab.translations.kaa)) || {};
+                  const itemTitle = trObj.title || translateFn(`visuals.labs.items.${lab.id}.title`) || lab.id;
+                  const itemDesc = trObj.description || translateFn(`visuals.labs.items.${lab.id}.desc`) || "";
+                  const idDisp = lab.registryId || lab.id;
+                  const objs = (lab.learningObjectives && (lab.learningObjectives[lang] || lab.learningObjectives.kaa)) || [];
+                  const grades = Array.isArray(lab.gradeLevels) && lab.gradeLevels.length ? `${lab.gradeLevels.join(", ")}-kl.` : "";
+                  return `
+                    <div class="lab-reg-item${isSoon ? " is-soon" : " is-active"}">
+                      <div class="lab-reg-top">
+                        <span class="badge badge-blue">${escapeFn(idDisp)}</span>
+                        ${grades ? `<span class="badge badge-emerald">${escapeFn(grades)}</span>` : ""}
+                        <span class="badge ${isSoon ? "badge-amber" : "badge-emerald"}">${escapeFn(
+                    isSoon ? soonTxt : (translateFn("visuals.engine.readyBadge") || "Aktiv")
+                  )}</span>
+                      </div>
+                      <div class="lab-reg-title">${escapeFn(itemTitle)}</div>
+                      <div class="lab-reg-desc">${escapeFn(itemDesc)}</div>
+                      ${objs[0] ? `<div class="lab-reg-obj">🎯 ${escapeFn(objs[0])}</div>` : ""}
+                      ${
+                        isSoon
+                          ? `<div class="lab-reg-soon-note">${escapeFn(trObj.badge || soonTxt)}</div>`
+                          : `<button type="button" class="btn btn-sm btn-primary" data-open-reg-lab="${escapeFn(lab.id)}">${escapeFn(
+                              translateFn("visuals.engine.openLabBtn") || "Ashıw"
+                            )}</button>`
+                      }
+                    </div>`;
+                })
+                .join("")}
+            </div>`;
+
+          itemsPanel.querySelectorAll("[data-open-reg-lab]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              labState.activeLab = btn.dataset.openRegLab;
+              labState.embedOpen = false;
+              render();
+            });
+          });
+        }
+      }
+    }
   }
 
   function renderFilterAndCards() {
@@ -204,7 +518,9 @@
     }
 
     const visibleDefs = LAB_DEFS.filter(
-      (d) => labState.filter === "all" || d.platforms.includes(labState.filter)
+      (d) =>
+        (labState.filter === "all" || d.platforms.includes(labState.filter)) &&
+        (labState.categoryFilter === "all" || d.categoryId === labState.categoryFilter)
     );
     if (visibleDefs.length && !visibleDefs.some((d) => d.id === labState.activeLab)) {
       labState.activeLab = visibleDefs[0].id;
@@ -214,16 +530,21 @@
     const grid = document.getElementById("labCardsGrid");
     if (!grid) return;
     grid.innerHTML = LAB_DEFS.map((def) => {
-      const show = labState.filter === "all" || def.platforms.includes(labState.filter);
+      const matchPlatform = labState.filter === "all" || def.platforms.includes(labState.filter);
+      const matchCat = labState.categoryFilter === "all" || def.categoryId === labState.categoryFilter;
+      const show = matchPlatform && matchCat;
       const isActive = def.id === labState.activeLab;
       const title = translateFn(`visuals.labs.items.${def.id}.title`);
       const desc = translateFn(`visuals.labs.items.${def.id}.desc`);
       const badge = translateFn(`visuals.labs.items.${def.id}.badge`);
       return `
-        <button type="button" class="lab-card${isActive ? " active" : ""}${show ? "" : " is-dimmed"}" data-lab-id="${def.id}">
+        <button type="button" class="lab-card${isActive ? " active" : ""}${show ? "" : " is-dimmed"}" data-lab-id="${def.id}" data-registry-id="${def.registryId || def.id}">
           <div class="lab-card-top">
             <span class="lab-card-icon">${def.icon}</span>
-            <span class="badge badge-blue">${escapeFn(badge)}</span>
+            <div style="display:flex;gap:0.3rem;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+              ${def.registryId ? `<span class="badge badge-emerald">${escapeFn(def.registryId)}</span>` : ""}
+              <span class="badge badge-blue">${escapeFn(badge)}</span>
+            </div>
           </div>
           <div class="lab-card-title">${escapeFn(title)}</div>
           <div class="lab-card-desc">${escapeFn(desc)}</div>
@@ -232,6 +553,7 @@
 
     grid.querySelectorAll(".lab-card").forEach((card) => {
       card.addEventListener("click", () => {
+        if (window.UniversalLabEngine) window.UniversalLabEngine.AnimationController.stop();
         labState.activeLab = card.dataset.labId;
         labState.embedOpen = false;
         if (window.MathKAADashboard) {
@@ -270,6 +592,9 @@
       const key = rangeEl.dataset.labRange;
       const numEl = panel.querySelector(`[data-lab-num="${key}"]`);
       const valEl = panel.querySelector(`[data-lab-val="${key}"]`);
+      rangeEl.addEventListener("pointerdown", () => {
+        if (window.UniversalLabEngine) window.UniversalLabEngine.HistoryManager.push(labState.activeLab, p);
+      });
       rangeEl.addEventListener("input", () => {
         const v = Number(rangeEl.value);
         p[key] = v;
@@ -285,6 +610,9 @@
       const valEl = panel.querySelector(`[data-lab-val="${key}"]`);
       const min = Number(numEl.min);
       const max = Number(numEl.max);
+      numEl.addEventListener("focus", () => {
+        if (window.UniversalLabEngine) window.UniversalLabEngine.HistoryManager.push(labState.activeLab, p);
+      });
       numEl.addEventListener("input", () => {
         if (numEl.value === "" || numEl.value === "-") return;
         const v = clamp(numEl.value, min, max);
@@ -571,6 +899,10 @@
       drawCanvas();
       refreshDynamicOutputs();
       syncMask();
+      renderWorkspaceToolbar();
+      if (window.UniversalLabEngine && window.UniversalLabEngine.state.dockTab === "challenge") {
+        renderDock();
+      }
     });
   }
 
@@ -1262,8 +1594,148 @@
     }
   }
 
+  function renderEngineHeader() {
+    const hdr = document.getElementById("labEngineHeader");
+    if (!hdr || !window.UniversalLabEngine) return;
+    const def = getDef();
+    const regEntry = window.CentralLabRegistry ? window.CentralLabRegistry.resolveLab(def.registryId || def.id) : def;
+    window.UniversalLabEngine.LabHeader.render(hdr, {
+      regEntry,
+      activeLabId: def.id,
+      tFn: translateFn,
+      escFn: escapeFn,
+      onModeChange: () => {
+        renderEngineHeader();
+        renderDock();
+      },
+      onReturnOrigin: (ctx) => {
+        if (onReturnOriginFn) onReturnOriginFn(ctx);
+      }
+    });
+  }
+
+  function renderWorkspaceToolbar() {
+    const tb = document.getElementById("labWorkspaceControls");
+    const ULE = window.UniversalLabEngine;
+    if (!tb || !ULE) return;
+    const def = getDef();
+    ULE.SimulationWorkspace.renderToolbar(tb, {
+      activeLabId: def.id,
+      caps: def.capabilities,
+      tFn: translateFn,
+      escFn: escapeFn,
+      onUndo: () => {
+        const prev = ULE.HistoryManager.undo(def.id, labState.params[def.id]);
+        if (prev) {
+          labState.params[def.id] = prev;
+          render();
+        }
+      },
+      onRedo: () => {
+        const next = ULE.HistoryManager.redo(def.id, labState.params[def.id]);
+        if (next) {
+          labState.params[def.id] = next;
+          render();
+        }
+      },
+      onPlayToggle: () => ULE.AnimationController.toggle(applyAnimationStep, renderWorkspaceToolbar),
+      onPrevStep: () => ULE.AnimationController.step(-1, applyAnimationStep, renderWorkspaceToolbar),
+      onNextStep: () => ULE.AnimationController.step(1, applyAnimationStep, renderWorkspaceToolbar),
+      onSpeedChange: (spd) => ULE.AnimationController.setSpeed(spd),
+      onZoomDelta: (delta) => {
+        ULE.state.zoom = Math.min(1.6, Math.max(0.75, Number((ULE.state.zoom + delta).toFixed(2))));
+        drawCanvas();
+        renderWorkspaceToolbar();
+      },
+      onExportPng: () => ULE.ExportController.exportPng("mathCanvas", def.id)
+    });
+  }
+
+  function renderDock() {
+    const dock = document.getElementById("labPedagogyDock");
+    if (!dock || !window.UniversalLabEngine) return;
+    const def = getDef();
+    window.UniversalLabEngine.LabLayout.renderPedagogyDock(dock, {
+      activeLabId: def.id,
+      params: labState.params[def.id],
+      liveSummary: getLiveSummary(),
+      tFn: translateFn,
+      escFn: escapeFn,
+      onSendEboard: () => {
+        if (onSendEboardFn) onSendEboardFn();
+      }
+    });
+  }
+
+  function bindCanvasDragDrop() {
+    const canvas = document.getElementById("mathCanvas");
+    if (!canvas) return;
+    let dragging = false;
+
+    const toLogical = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const rawX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 760;
+      const rawY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 440;
+      const z = window.UniversalLabEngine ? window.UniversalLabEngine.state.zoom || 1 : 1;
+      return {
+        x: (rawX - 380) / z + 380,
+        y: (rawY - 220) / z + 220
+      };
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const def = getDef();
+      if (!def.capabilities || !def.capabilities.dragDrop) return;
+      dragging = true;
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (window.UniversalLabEngine) {
+        window.UniversalLabEngine.HistoryManager.push(def.id, labState.params[def.id]);
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const pt = toLogical(e);
+      const lab = labState.activeLab;
+      const p = labState.params[lab];
+      if (lab === "geometry") {
+        if (p.mode === "triangle") {
+          p.shift = Math.round(clamp((pt.x - 160) / 18, -6, 14));
+          p.height = Math.round(clamp((365 - pt.y) / 18, 2, 16));
+        } else {
+          const deg = Math.round((Math.atan2(325 - pt.y, pt.x - 360) * 180) / Math.PI);
+          p.angle = Math.round(clamp(deg, 15, 165) / 5) * 5;
+        }
+      } else if (lab === "functions") {
+        p.x0 = Number((Math.round(clamp((pt.x - 380) / 30, -6, 6) * 2) / 2).toFixed(1));
+      } else if (lab === "space3d") {
+        p.a = Math.round(clamp((pt.x - 160) / 26, 1, 12));
+        p.c = Math.round(clamp((360 - pt.y) / 24, 1, 10));
+      }
+      renderControls();
+      drawCanvas();
+      syncMask();
+      if (window.UniversalLabEngine && window.UniversalLabEngine.state.dockTab === "challenge") renderDock();
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      renderWorkspaceToolbar();
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+  }
+
   function resetActiveLab() {
     const def = getDef();
+    if (window.UniversalLabEngine) {
+      window.UniversalLabEngine.AnimationController.stop();
+      window.UniversalLabEngine.state.zoom = 1;
+      window.UniversalLabEngine.HistoryManager.push(def.id, labState.params[def.id]);
+    }
     labState.params[def.id] = { ...def.defaults };
     labState.embedOpen = false;
     delete labState.embedUrls[def.id];
@@ -1274,6 +1746,7 @@
   function bindGlobalEvents() {
     if (initialized) return;
     initialized = true;
+    bindCanvasDragDrop();
 
     const filterBar = document.getElementById("labPlatformFilter");
     if (filterBar) {
@@ -1307,21 +1780,37 @@
     });
   }
 
-  function init(tFn, escFn) {
+  function init(tFn, escFn, hooks) {
     if (typeof tFn === "function") translateFn = tFn;
     if (typeof escFn === "function") escapeFn = escFn;
+    if (hooks && typeof hooks === "object") {
+      if (typeof hooks.onReturnOrigin === "function") onReturnOriginFn = hooks.onReturnOrigin;
+      if (typeof hooks.onSendEboard === "function") onSendEboardFn = hooks.onSendEboard;
+    }
     bindGlobalEvents();
     render();
   }
 
   function render() {
-    renderFilterAndCards();
-    renderControls();
-    renderEmbedBar();
-    syncEmbedViewport();
-    drawCanvas();
-    syncMask();
-    syncFullscreenButton();
+    const shell = document.getElementById("visualLabShell");
+    const runMount = () => {
+      renderCatalogBrowsers();
+      renderFilterAndCards();
+      renderEngineHeader();
+      renderWorkspaceToolbar();
+      renderControls();
+      renderEmbedBar();
+      syncEmbedViewport();
+      drawCanvas();
+      syncMask();
+      syncFullscreenButton();
+      renderDock();
+    };
+    if (window.UniversalLabEngine) {
+      window.UniversalLabEngine.ErrorHandler.mountSafe(runMount, shell);
+    } else {
+      runMount();
+    }
   }
 
   window.VisualLabs = {

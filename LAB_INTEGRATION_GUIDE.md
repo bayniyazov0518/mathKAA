@@ -1,25 +1,25 @@
 # Virtual Laboratory Integration Guide (`KAALab`)
 
-`KAALab` uses `window.VisualLabs` + `window.CentralLabRegistry` (`core/lab-registry.js`) to support 15 mathematical branches and scale to 150+ interactive laboratories without rewriting platform code.
+`KAALab` uses `window.CentralLabRegistry` (`core/lab-registry.js`), `window.UniversalLabEngine` (`modules/kaa-lab/universal-lab-engine.js`), and `window.VisualLabs` (`modules/kaa-lab/visual_labs.js`) to support 15 mathematical categories and scale cleanly to 150+ interactive laboratories (`LAB-001`–`LAB-150`).
 
-## Anatomy of a Laboratory Definition
+## 1. Opening KAALab from KAASabaq & KAADoska
 
-```js
-{
-  id: "my-lab",
-  icon: "📐",
-  platforms: ["geogebra", "desmos"], // filter tabs: geogebra | scratch | blockly | desmos
-  presets: [
-    { tool: "geogebra", label: "GeoGebra Geometry", url: "https://www.geogebra.org/geometry?embed" }
-  ],
-  defaults: { a: 6, b: 8 }
-}
-```
+- **From KAASabaq Lesson Card / Modal / Slide:**
+  Pass an origin context object to preserve a 1-click return link in `LabHeader`:
+  ```js
+  window.VisualLabs.selectLabFromLegacy("LAB-031", {
+    type: "iframeLesson", // or "lessonModal" | "lessons" | "eboard"
+    lessonId: "lesson-5-ch3-1"
+  });
+  ```
+- **From KAADoska:** `#eboardOpenLabBtn` opens `KAALab` with `{ type: "eboard" }`. Clicking `#btnLabReturnToOrigin` restores `KAADoska`.
+- **Snapshot to KAADoska:** `#btnSendVisualToEboard` or Teacher Panel `#btnTeacherSendBoard` exports `mathCanvas` to `window.EBoard.loadSnapshot(dataUrl, title)`.
 
-## Steps to Add a New Laboratory
+## 2. Integrating a New Laboratory
 
-1. Add `visuals.labs.items.<id>` translations (`title`, `desc`, `badge`, parameter labels, `insight`) to `translations.js` (and `locales/{kaa,uz,ru}.json`).
-2. Register the lab descriptor in `visual_labs.js` (`LAB_DEFS`) or dynamically via `window.CentralLabRegistry.registerLab(descriptor)`.
-3. Implement parameter controls using synced `paramFieldHtml(key, label, value, min, max, step)` (number input + slider) and Canvas visualization inside `drawCanvas()`.
-4. Call `window.CentralLabRegistry.mountLabSafe(renderFn, container)` so any runtime exception is isolated inside the lab workspace.
-5. Verify Light/Dark mode contrast, `KAA`/`UZ`/`RU` language switching, Reset (`#btnResetVisual`), Fullscreen (`#btnLabFullscreen`), and E-board snapshot transfer (`#btnSendVisualToEboard`).
+Follow `LAB_DEVELOPMENT_STANDARD.md`:
+1. Register complete metadata (`id: "LAB-XXX"`, `categoryId`, `translations`, `gradeLevels`, `difficulty`, `learningObjectives`, `capabilities`, `status`) via `window.CentralLabRegistry.registerLab(descriptor)`.
+2. Attach theory, guided steps, challenge checks, teacher notes, and quiz items in `window.KAALabPedagogy`.
+3. Render controls using `paramFieldHtml(key, label, value, min, max, step)` and record history snapshots via `UniversalLabEngine.HistoryManager.push(...)`.
+4. Wrap mounting inside `CentralLabRegistry.mountLabSafe(renderFn, container)`.
+5. Verify Light/Dark mode, `KAA`/`UZ`/`RU`, `360px`–`1920px` responsiveness, and zero console errors.
