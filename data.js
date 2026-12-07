@@ -4058,7 +4058,7 @@ window.APP_DATA = {
       filePath: "./modules/kaa-sinaw/games/fraction_speed_game.html",
       i18n: {
         kaa: {
-          title: "⚡ Bólshekler Jarıspası",
+          title: "⚡ Bólshekler Jarısı",
           desc: "Bólsheklerdi tez qosıw, alıw hám kóbeytiw boyınsha 10 raundlıq interaktiv jarıs."
         },
         uz: {

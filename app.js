@@ -184,21 +184,31 @@
     return saved && window.TRANSLATIONS[saved] ? saved : "kaa";
   }
 
+  function normalizePracticeGame(g) {
+    if (!g || typeof g !== "object") return g;
+    const next = g.filePath ? { ...g, filePath: resolveModuleResourcePath(g.filePath, "game") } : { ...g };
+    if (next.i18n && next.i18n.kaa && typeof next.i18n.kaa.title === "string" && next.i18n.kaa.title.includes("Bólshekler Jarıspası")) {
+      next.i18n = {
+        ...next.i18n,
+        kaa: { ...next.i18n.kaa, title: next.i18n.kaa.title.replace(/Bólshekler Jarıspası/g, "Bólshekler Jarısı") }
+      };
+    }
+    return next;
+  }
+
   function loadPracticeGames() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.GAMES);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          return parsed.map((g) => (g && g.filePath ? { ...g, filePath: resolveModuleResourcePath(g.filePath, "game") } : g));
+          return parsed.map(normalizePracticeGame);
         }
       }
     } catch (_) {
       // Fall back to built-in games
     }
-    return deepClone((window.APP_DATA && window.APP_DATA.games) || []).map((g) =>
-      g && g.filePath ? { ...g, filePath: resolveModuleResourcePath(g.filePath, "game") } : g
-    );
+    return deepClone((window.APP_DATA && window.APP_DATA.games) || []).map(normalizePracticeGame);
   }
 
   function savePracticeGames() {
