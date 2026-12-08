@@ -5,8 +5,9 @@
 | Shared Antigravity and Codex workflow | Done | Codex / PR #1 | Merged into `main` at `21dfeca`. |
 | Reproducible static checks | Done | PR #2 | Merged into `main` at `bac8a65`. |
 | Browser smoke automation | Done | PR #3 | Merged into `main` at `4a69031` after static and browser CI passed. |
-| KAALab documentation alignment | In review | Codex / `docs/kaalab-standard` | Align the authoring standard with the current HTML catalog, registry and viewer. |
-| First end-to-end KAALab simulation | Backlog | Unassigned | One catalog entry launches a working simulation in KAA, UZ and RU with mathematical edge cases and navigation tested. |
+| KAALab documentation alignment | Done | PR #4 | Merged into `main` at `4024bcf`. |
+| LAB-001 Natural Numbers | In review | Codex / `feature/lab-001` | Verify normal catalog viewer launch, supported interactions, localization, edge cases, and browser checks. |
+| LAB-001 studio UI refinement | In review | Codex / `feature/lab-001` | Six tabs, place-value presentation, localized assessment and focused desktop/mobile interaction checks. |
 | Translation export sync | Done | Codex / `test/automated-quality-checks` | `translations.js` is canonical. JSON exports had HTML entities in 20 values. Literal catalog text is restored and the strict parity test passes. |
 | Incremental `app.js` modularization | Backlog | Unassigned | Use the regression checks to preserve the existing flows and browser storage compatibility. |
 

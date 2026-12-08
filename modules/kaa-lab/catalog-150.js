@@ -68,12 +68,12 @@
       "2, 3, 5, 9 va 10 ga bo‘linish alomatlarini raqamlar yig‘indisi orqali tekshirish.",
       "Интерактивная проверка признаков делимости на 2, 3, 5, 9 и 10.",
       [5, 6], "arithmetic", "interactive", ["boliniw", "belgi", "делимость"], null],
-    ["LAB-009", "01-arithmetic", "EÚUB hám EKIU", "EKUB va EKUK", "НОД и НОК",
+    ["LAB-009", "01-arithmetic", "EÚUB hám EKUE", "EKUB va EKUK", "НОД и НОК",
       "Evklid algoritmi hám Venn diagramması járdeminde ortaq bóliwshi hám eselikti tabıw.",
       "Evklid algoritmi va Venn diagrammasi yordamida EKUB va EKUK topish.",
       "Нахождение НОД и НОК с помощью алгоритма Евклида и диаграмм Венна.",
-      [5, 6], "arithmetic", "2d", ["euub", "ekiu", "ekub", "ekuk", "нод", "нок"], null],
-    ["LAB-010", "01-arithmetic", "Dáreje hám túbir", "Daraja va ildiz", "Степень и корень",
+      [5, 6], "arithmetic", "2d", ["euub", "ekue", "ekub", "ekuk", "нод", "нок"], null],
+    ["LAB-010", "01-arithmetic", "Dáreje hám koren", "Daraja va ildiz", "Степень и корень",
       "Kvadrat hám kub modelleri tiykarında dáreje ósiwi menen túbir baylanısın kóriw.",
       "Kvadrat va kub modellari asosida daraja o‘sishi va ildiz bog‘liqligini ko‘rish.",
       "Геометрическая связь степени числа и извлечения квадратного корня.",
@@ -835,6 +835,13 @@
       visualizationType,
       engineKey: engineKey || null
     };
+  });
+
+  Object.assign(LABS_150[0], {
+    status: "active",
+    file: "modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html",
+    version: "1.0.0",
+    componentReference: "modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html"
   });
 
   window.KAALabCatalog150 = {

@@ -94,6 +94,17 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#labCategorySelect').selectOption('01-arithmetic');
       assert.equal(await page.locator('[data-reg-id]').count(), 10);
     }],
+    ['LAB-001 normal viewer launch', async page => {
+      await goToModule(page, 'visuals');
+      await page.locator('#labCatalogSearch').fill('LAB-001');
+      await page.locator('[data-launch-lab="LAB-001"]').click();
+      const frame = page.frameLocator('#kaalabViewerFrame');
+      await frame.locator('#numberInput').waitFor();
+      await frame.locator('#numberInput').fill('109');
+      await frame.locator('#applyBtn').click();
+      await frame.locator('#expanded').filter({ hasText: /^100 \+ 9$/ }).waitFor();
+      await page.locator('#kaalabViewerCloseBtn').click();
+    }],
     ['KAASabaq opens a local HTML lesson', async page => {
       await goToModule(page, 'lessons');
       await page.locator('[data-cview="all"]').click();
