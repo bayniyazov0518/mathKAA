@@ -105,6 +105,40 @@ async function runScenarios(browser, origin, width) {
       await frame.locator('#expanded').filter({ hasText: /^100 \+ 9$/ }).waitFor();
       await page.locator('#kaalabViewerCloseBtn').click();
     }],
+    ['LAB-002 integer models and return to catalog', async page => {
+      await goToModule(page, 'visuals');
+      await page.locator('#labCatalogSearch').fill('LAB-002');
+      const launch = page.locator('[data-launch-lab="LAB-002"]');
+      await launch.click();
+      const frame = page.frameLocator('#kaalabViewerFrame');
+      await frame.locator('#temperatureValue').filter({hasText:'+3 °C'}).waitFor();
+      await frame.locator('#cancelPairs').click();
+      await frame.locator('#pairSummary').filter({hasText:'✓'}).waitFor();
+      assert.equal(await frame.locator('#chips .chip').count(), 3);
+      await frame.locator('#a').fill('-20');
+      await frame.locator('#b').fill('20');
+      await frame.locator('#operation').selectOption('subtract');
+      await frame.locator('#apply').click();
+      await frame.locator('#temperatureValue').filter({hasText:'−40 °C'}).waitFor();
+      await frame.locator('#step').click();
+      await frame.locator('#floorValue').filter({hasText:'−20'}).waitFor();
+      await frame.locator('#step').click();
+      await frame.locator('#floorValue').filter({hasText:'−21'}).waitFor();
+      await frame.locator('#undo').click();
+      await frame.locator('#floorValue').filter({hasText:'−20'}).waitFor();
+      await frame.locator('#redo').click();
+      await frame.locator('#floorValue').filter({hasText:'−21'}).waitFor();
+      await frame.locator('#assessmentTab').click();
+      await frame.locator('#question-0-2').check();
+      await frame.locator('[data-lang="ru"]').click();
+      await frame.locator('h1').filter({hasText:'Целые числа'}).waitFor();
+      assert.equal(await frame.locator('#quizProgress').innerText(), '1 / 5');
+      await frame.locator('#simulationTab').click();
+      assert.equal(await frame.locator('#floorValue').innerText(), '−21');
+      await frame.locator('#returnLab').click();
+      await page.locator('#kaalabHtmlViewerBackdrop').waitFor({state:'hidden'});
+      assert.equal(await launch.evaluate(el=>document.activeElement===el), true);
+    }],
     ['KAASabaq opens a local HTML lesson', async page => {
       await goToModule(page, 'lessons');
       await page.locator('[data-cview="all"]').click();

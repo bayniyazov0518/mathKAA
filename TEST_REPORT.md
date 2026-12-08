@@ -75,3 +75,10 @@ The prior 20 mismatches were HTML entities in literal locale text. [LOCALIZATION
 | 10 | Responsive `360px`–`1920px` & KAALab mobile | PASS | `360..1920` OK; KAALab mobile `w360=345` |
 | 11 | Cross-module nav (`KAADoska` → `KAALab`) | PASS | `openedFromBoard=true` |
 | 12 | All other modules intact & `0` JS errors | PASS | `28` lessons, interactive slide, E-board, quiz, 4 games, PIN `2026` Admin, `KAA`/`UZ`/`RU`, Dark/Light, `errs=[]` |
+
+## LAB-002 verification (2026-12-09)
+
+- PASS: all 3,362 input and operation combinations, invalid operands and integer facts.
+- PASS: LAB-001 math regression and 9 static checks.
+- PASS: 50 browser checks across 360, 768, 1024, 1440 and 1920 px, including the LAB-002 viewer, stepped operations, cancellation, undo/redo, assessment state and return to catalog.
+- PASS: focused 360 px touch emulation, Uzbek and dark theme state, PNG/CSV downloads and standalone return. Physical touch hardware was not tested.

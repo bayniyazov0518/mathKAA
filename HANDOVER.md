@@ -34,3 +34,7 @@ For each task, record the date, agent, branch and base commit, changed files, ve
 Codex, feature/lab-001, base 4024bcf. Updated the LAB-001 HTML, UI script and stylesheet, and added opt-in studio layout styles to shared lab-common.css. The numerical model is unchanged. Reverse exchange shows equivalent blocks without changing the represented number. Review the screenshots and verify touch gestures on physical hardware if available.
 
 Verification: 9 static checks, LAB-001 math, 45 browser smoke checks and focused browser checks at five widths passed. Verified desktop drag and mobile emulated tap; physical touch drag was not verified.
+
+## LAB-002 Integers (2026-12-09)
+
+Base: LAB-001 commit fc4eb94 (PR #5). Branch: feature/lab-002. The Grade 6 simulation has a pure integer model and four synchronized views. Shared opt-in studio helpers provide keyboard tabs, assessment cards and file downloads. The HTML viewer validates the return message against its current frame, origin and lab ID, then restores catalog focus. Keep this work on its own branch until LAB-001 merges.
