@@ -1,6 +1,13 @@
 # AGENTS.md — MathKAA Engineering & Quality Standards
 
-All future AI agents and contributors working in `D:\Visual math\` must adhere strictly to the following standards:
+These standards apply to MathKAA contributors and AI agents, including Gemini in Antigravity and ChatGPT in Codex, in every checkout of this repository.
+
+## Shared Antigravity and Codex workflow
+
+1. Read this file, [HANDOVER.md](HANDOVER.md), [TASKS.md](TASKS.md), and any instructions relevant to the files being changed. Check Git status before editing. Preserve existing work, and use a separate checkout or worktree if another agent is editing the current one.
+2. Fetch `origin` and compare `main` with `origin/main`. Start from the verified base on a dedicated branch. If the branch histories diverge, record the difference and preserve both histories while the owner decides how to reconcile them.
+3. Coordinate active work in `TASKS.md`. Record the task, assigned agent, branch, scope, and acceptance checks. Hand off the same task explicitly before another agent takes it over.
+4. Record the base commit, files changed, checks run, failures, and pending work in `HANDOVER.md`. Verify the final diff and show it to the owner. Commit, push, and deploy only with explicit authorization for the respective action. GitHub is the shared code source. Uncommitted changes and browser `localStorage` stay local.
 
 ## 1. Brand Standards
 - **Platform:** `MathKAA` | **Slogan:** `Kór. Analizle. Anıqla.`
@@ -21,8 +28,8 @@ All future AI agents and contributors working in `D:\Visual math\` must adhere s
 
 ## 4. Mathematical Accuracy & UniversalLabLayout
 - Every mathematical visualization (`KAAOray` showcase, `KAALab` models, `KAADoska` function plotter) must respect edge cases cleanly (e.g., `k = 0` horizontal line with `OX: ∅` when `b ≠ 0`).
-- New virtual labs must follow `LAB_DEVELOPMENT_STANDARD.md`, register via `core/lab-registry.js` (`CentralLabRegistry.registerLab`) with `LAB-XXX` IDs across the 15 categories, and wrap UI mounting with `CentralLabRegistry.mountLabSafe` / `UniversalLabEngine.ErrorHandler`.
-- Planned/unimplemented labs must keep `status: "soon"` (`Tez arada` / `Tez orada` / `Скоро`) — never create empty placeholder files, fake stats, or active non-working buttons.
+- New virtual labs use `LAB-XXX` IDs across the 15 categories and register via `core/lab-registry.js` (`CentralLabRegistry.registerLab`). Use [LAB_REGISTRY.md](LAB_REGISTRY.md) for the current record schema and [LAB_INTEGRATION_GUIDE.md](LAB_INTEGRATION_GUIDE.md) for standalone HTML labs. Apply the mathematical, pedagogical, and QA requirements from [LAB_DEVELOPMENT_STANDARD.md](LAB_DEVELOPMENT_STANDARD.md). Its older JS authoring example references removed files. For in-app simulation mounting, use `CentralLabRegistry.mountLabSafe` / `UniversalLabEngine.ErrorHandler`.
+- Planned labs use the canonical lab status `coming-soon` (`Tez arada` / `Tez orada` / `Скоро`). Publish active status only when the simulation works through its normal launch path.
 
 ## 5. Preservation & Regression QA
 - Preserve all existing curriculum lessons (`KAASabaq`), labs (`KAALab`), board tools (`KAADoska`), quizzes (`KAABaha`), `.html` games (`KAASınaw`), and PIN-protected Admin controls.
