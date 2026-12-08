@@ -4,10 +4,10 @@
 
 - Date: 2026-12-08
 - Agent: Codex
-- Branch: `test/browser-smoke`
-- Base: `bac8a65`, the merge commit for PR #2. Local `main` was fast-forwarded to `origin/main`.
-- Scope: browser smoke tests, PR workflow, and QA records. The working changes are uncommitted.
-- Verification and local commands are in [TEST_REPORT.md](TEST_REPORT.md).
+- Branch: `docs/kaalab-standard`
+- Base: `4a69031`, the merge commit for PR #3. Static and browser CI passed before merge.
+- Scope: align [LAB_DEVELOPMENT_STANDARD.md](LAB_DEVELOPMENT_STANDARD.md) with the current registry and standalone HTML viewer.
+- Verification: documentation diff checked. Existing test commands and setup are in [TEST_REPORT.md](TEST_REPORT.md).
 - Translation source: `translations.js` is canonical, as documented in [LOCALIZATION.md](LOCALIZATION.md). The 20 export differences were HTML-escaped characters in literal text. Locale JSON exports now match runtime values.
 - Checks: `node tests/static.mjs` passes all 9 checks. The PR workflow invokes that same command.
 - Next action: review the focused diff. All changes remain uncommitted on this branch.
