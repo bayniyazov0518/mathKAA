@@ -1,7 +1,39 @@
 # Test Report — MathKAA V3.2 & KAALab Clean 150-Catalog State
 
+## Automated QA baseline — 2026-12-08
+
+Branch `test/automated-quality-checks` is based on `21dfeca`. Application source and content were preserved.
+
+### Run locally
+
+Use Node.js 24. The static checks use only Node's standard library, and the pull request workflow runs the same command.
+
+```sh
+node tests/static.mjs
+```
+
+### Results
+
+| Suite | Result | Evidence |
+|---|---|---|
+| JavaScript syntax | PASS | 16 files and 26 inline scripts |
+| JSON syntax | PASS | 22 JSON files |
+| HTML links and curriculum targets | PASS | 24 local references |
+| Main entry points and static resource links | PASS | 21 local resource references |
+| Module registry and manifests | PASS | 17 modules with 6 active views |
+| KAALab count and coverage | PASS | 150 entries and 15 categories with 10 entries each |
+| Laboratory IDs | PASS | Unique IDs from `LAB-001` to `LAB-150` |
+| Laboratory statuses and active targets | PASS | Statuses match the registry schema |
+| KAA, UZ and RU translation parity | PASS | Locale JSON matches canonical runtime text across all languages. |
+| Browser automation | SKIPPED | Deferred to a separate task as requested. |
+| Pull request workflow configuration | PASS | Workflow runs `node tests/static.mjs` for pull requests. Hosted execution is pending publication. |
+
+The prior 20 mismatches were HTML entities in literal locale text. [LOCALIZATION.md](LOCALIZATION.md) identifies `translations.js` as the synchronous runtime dictionary and locale JSON files as exports. The affected JSON values now match the runtime. The strict parity test remains enabled.
+
+## Historical results
+
 **Environment:** Headless Microsoft Edge (`--headless=new`), local HTTP server  
-**Latest Automated Suite (`task-1945`):** `39 / 39` **PASS**, `0` failures, `0` JS errors (`LOCALES_REGENERATED=OK`, `CATALOG_MD_GENERATED=OK`).
+**Historical automated suite (`task-1945`):** `39 / 39` **PASS**, `0` failures, `0` JS errors (`LOCALES_REGENERATED=OK`, `CATALOG_MD_GENERATED=OK`).
 
 ## 1. Clean Catalog State After Removing Legacy Labs (`task-1945`)
 
