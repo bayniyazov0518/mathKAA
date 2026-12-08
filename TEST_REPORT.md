@@ -1,5 +1,12 @@
 # Test Report — MathKAA V3.2 & KAALab Clean 150-Catalog State
 
+## LAB-001 verification — 2026-12-08
+
+- Focused math tests: PASS. Verified 1, 9, 10, 99, 100, 109, 909, 999, invalid values, regrouping and reverse regrouping.
+- Static checks: PASS, 9 checks. 20 JavaScript files, 22 JSON files, 25 local HTML references, 26 static resources, 17 modules, 150 registry entries, unique IDs/statuses, and three-language parity.
+- Browser smoke: PASS, 45 checks across 360, 768, 1024, 1440, and 1920 px. Includes normal LAB-001 viewer launch and place-value update to 109, language/theme switching, KAALab search, lessons, diagnostics, games, board undo/redo, and zero console/HTTP errors.
+- Browser CI was not rerun. The existing PR workflow now runs `node tests/lab-001.mjs` with static checks.
+
 ## Browser smoke — 2026-12-08
 
 PR #2 merged at `bac8a65`. The browser suite on `test/browser-smoke` reuses the saved draft.

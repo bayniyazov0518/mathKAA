@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natural sanlar · KAALab</title>
+  <link rel="stylesheet" href="../shared/lab-common.css">
+  <link rel="stylesheet" href="lab-001.css">
+  <script defer src="../shared/lab-common.js"></script>
+  <script defer src="lab-001.js"></script>
+  <script defer src="lab-001-ui.js"></script>
+</head>
+<body>
+  <main class="kaalab-standalone-shell lab001" id="labApp">
+    <header class="lab-header">
+      <div><a class="brand" href="../../../index.html">Math<span>KAA</span></a>
+        <h1 data-i18n="title">Natural sanlar</h1></div>
+      <div class="header-actions"><button id="fullscreenBtn" class="icon-button" type="button" data-i18n="fullscreen">⛶</button></div>
+      <nav class="language-switch" aria-label="Language"><button data-lang="kaa">KAA</button><button data-lang="uz">UZ</button><button data-lang="ru">RU</button></nav>
+    </header>
+    <nav class="lab-tabs" role="tablist" data-label="sections" aria-label="Laboratoriya bólimleri">
+      <button type="button" role="tab" id="tab-theory" aria-controls="view-theory" aria-selected="false" tabindex="-1" data-i18n="theory">Teoriya</button>
+      <button type="button" role="tab" id="tab-simulation" aria-controls="view-simulation" aria-selected="true" tabindex="0" data-i18n="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="tab-experiment" aria-controls="view-experiment" aria-selected="false" tabindex="-1" data-i18n="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tab-tasks" aria-controls="view-tasks" aria-selected="false" tabindex="-1" data-i18n="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="tab-assessment" aria-controls="view-assessment" aria-selected="false" tabindex="-1" data-i18n="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="tab-teacher" aria-controls="view-teacher" aria-selected="false" tabindex="-1" data-i18n="teacher">Muǵallimge</button>
+    </nav>
+    <section role="tabpanel" id="view-theory" aria-labelledby="tab-theory" tabindex="0" hidden>
+<div class="panel"><h2 data-i18n="theory"></h2><p data-i18n="theoryText"></p><div class="theory-cards"><article class="hundreds"><strong data-i18n="hundreds"></strong><p>100</p></article><article class="tens"><strong data-i18n="tens"></strong><p>10</p></article><article class="units"><strong data-i18n="units"></strong><p>1</p></article></div><p class="expanded" id="formula"></p></div>
+    </section>
+    <section role="tabpanel" id="view-simulation" aria-labelledby="tab-simulation" tabindex="0">
+    <section class="toolbar" aria-label="Simulation controls">
+      <label><span data-i18n="number">Natural san</span><input id="numberInput" type="number" min="1" max="999" value="326" inputmode="numeric"></label>
+      <button id="applyBtn" data-i18n="apply">Kórsetiw</button><button id="randomBtn" data-i18n="random">Tosınanlı</button>
+      <button id="undoBtn" data-i18n="undo" disabled>↶</button><button id="redoBtn" data-i18n="redo" disabled>↷</button><button id="resetBtn" data-i18n="reset">Qayta</button>
+      <span id="message" role="status" aria-live="polite"></span>
+    </section>
+      <div class="studio-grid">
+      <aside class="panel controls">
+        <h2 data-i18n="placeValue">Xana mánisleri</h2>
+        <div class="place-control"><span data-i18n="hundreds">Júzlik</span><button data-place="hundreds" data-delta="-1">−</button><output id="outH"></output><button data-place="hundreds" data-delta="1">+</button><button data-unbundle="hundreds" data-i18n="unbundle">Ashıw</button></div>
+        <div class="place-control"><span data-i18n="tens">Onlıq</span><button data-place="tens" data-delta="-1">−</button><output id="outT"></output><button data-place="tens" data-delta="1">+</button><button data-unbundle="tens" data-i18n="unbundle">Ashıw</button></div>
+        <div class="place-control"><span data-i18n="units">Birlik</span><button data-place="units" data-delta="-1">−</button><output id="outU"></output><button data-place="units" data-delta="1">+</button><button data-unbundle="units" data-i18n="unbundle">Ashıw</button></div>
+      </aside>
+      <article class="panel visualization">
+        <div class="panel-heading"><h2 data-i18n="model">Xana birlikleri modeli</h2><button id="pngBtn" data-i18n="png">PNG saqlaw</button></div>
+        <output class="expanded" id="expanded" aria-live="polite"></output>
+        <p id="exchange" role="status"></p>
+        <div id="visual" class="visual-canvas">
+          <div class="place hundreds" data-lane="hundreds"><h3 data-i18n="hundreds">Júzlik</h3><div id="hundredBlocks" class="blocks"></div></div>
+          <div class="place tens" data-lane="tens"><h3 data-i18n="tens">Onlıq</h3><div id="tenBlocks" class="blocks"></div></div>
+          <div class="place units" data-lane="units"><h3 data-i18n="units">Birlik</h3><div id="unitBlocks" class="blocks"></div></div>
+          <div class="number-line"><span>1</span><input id="numberLine" type="range" min="1" max="999" value="326" data-label="numberLine" aria-label="Number line"><span>999</span></div>
+        </div>
+        <div class="models"><div class="abacus" role="img" data-label="abacus" aria-label="Abacus"><div class="rod hundreds"><span data-i18n="hundreds"></span><div class="beads" id="beads0"></div></div><div class="rod tens"><span data-i18n="tens"></span><div class="beads" id="beads1"></div></div><div class="rod units"><span data-i18n="units"></span><div class="beads" id="beads2"></div></div></div><table class="place-table"><caption data-i18n="placeValue"></caption><thead><tr><th class="hundreds" scope="col" data-i18n="hundreds"></th><th class="tens" scope="col" data-i18n="tens"></th><th class="units" scope="col" data-i18n="units"></th></tr></thead><tbody><tr><td id="abH"></td><td id="abT"></td><td id="abU"></td></tr></tbody></table></div>
+      </article>
+      </div>
+    </section>
+    <section role="tabpanel" id="view-experiment" aria-labelledby="tab-experiment" tabindex="0" hidden>
+<article class="panel"><h2 data-i18n="guided"></h2><ol><li data-i18n="step1">Birliklerdi sanap, 10 bolǵanda onlıqqa toparlań.</li><li data-i18n="step2">Onlıqlardı sanap, 10 bolǵanda júzlikke toparlań.</li></ol>
+        <button id="nextStep" data-i18n="next">Keyingi qádem</button><p id="stepStatus" role="status"></p>
+</article>    <section class="panel"><div class="panel-heading"><h2 data-i18n="log">Tájiriybe tariyxı</h2><button id="csvBtn" data-i18n="csv">CSV eksport</button></div><ol id="log"></ol></section>
+    </section>
+    <section role="tabpanel" id="view-tasks" aria-labelledby="tab-tasks" tabindex="0" hidden>
+      <article class="panel"><h2 data-i18n="challenge">Tapsırma</h2><p id="challengeText"></p><button id="challengeBtn" data-i18n="challengeAction">Juwap tekseriw</button><p id="challengeStatus" role="status"></p></article><article class="panel"><h2 data-i18n="tasks"></h2><p data-i18n="taskText"></p></article>
+    </section>
+    <section role="tabpanel" id="view-assessment" aria-labelledby="tab-assessment" tabindex="0" hidden>
+<article class="panel"><div class="panel-heading"><h2 data-i18n="assessment"></h2><output id="quizFeedback" role="status">0 / 5</output></div><progress id="quizProgress" max="5" value="0" data-label="assessment"></progress><div id="quiz"></div></article>
+    </section>
+    <section role="tabpanel" id="view-teacher" aria-labelledby="tab-teacher" tabindex="0" hidden>
+<article class="panel"><h2 data-i18n="teacher"></h2><p data-i18n="teacherText"></p></article>
+    </section>
+    <footer><button id="returnBtn" data-i18n="return">Laboratoriyaǵa qaytıw</button></footer>
+  </main>
+</body>
+</html>
