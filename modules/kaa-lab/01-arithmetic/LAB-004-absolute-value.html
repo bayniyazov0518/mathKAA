@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAB-004 · MathKAA</title>
+  <link rel="stylesheet" href="../shared/lab-common.css">
+  <link rel="stylesheet" href="lab-002.css">
+  <link rel="stylesheet" href="arithmetic-studio.css">
+  <script defer src="../shared/lab-common.js"></script>
+  <script defer src="../shared/lab-studio.js"></script>
+  <script defer src="arithmetic-models.js"></script>
+  <script defer src="arithmetic-content.js"></script>
+  <script defer src="arithmetic-studio.js"></script>
+</head>
+<body>
+  <main class="kaalab-standalone-shell integer-studio arithmetic-studio" data-lab="4">
+    <header class="studio-heading">
+      <div><a class="studio-brand" href="../../../index.html">Math<span>KAA</span></a><h1 data-text="title">LAB-004</h1><p>LAB-004 · <span data-text="grade"></span></p></div>
+      <div class="studio-actions"><button type="button" data-lang="kaa">KAA</button><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button></div>
+    </header>
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory"></button>
+      <button role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" data-text="simulation"></button>
+      <button role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment"></button>
+      <button role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks"></button>
+      <button role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment"></button>
+      <button role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher"></button>
+    </nav>
+    <section id="theory" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" class="studio-card" hidden>
+      <h2 data-text="objective"></h2><p data-text="goal"></p><h2 data-text="theory"></h2><p data-text="concept"></p>
+    </section>
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="studio-grid"><form class="studio-card parameters" id="parameters"><h2 data-text="parameters"></h2><label for="a" data-text="first"></label><input id="a" type="number" min="-20" max="20" required><input id="aRange" type="range" min="-20" max="20" data-label="first"><label for="b" data-text="second"></label><input id="b" type="number" min="-20" max="20" required><input id="bRange" type="range" min="-20" max="20" data-label="second"><button class="primary" type="submit" data-text="apply"></button><button id="reset" type="button" data-text="reset"></button></form><div class="arithmetic-models"><article class="studio-card"><h2 data-text="line"></h2><output id="result" aria-live="polite"></output><svg id="line" viewBox="0 0 640 150" role="img"></svg></article><article class="studio-card"><h2 data-text="distance"></h2><output id="distance"></output></article><article class="studio-card"><h2 data-text="opposite"></h2><output id="opposite"></output></article><article class="studio-card"><h2 data-text="magnitude"></h2><output id="magnitude"></output></article></div></div>
+    </section>
+    <section id="experiment" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" class="studio-card" hidden>
+      <h2 data-text="experiment"></h2><ol id="experimentSteps"></ol><button id="nextTrial" data-text="nextTrial"></button><ol id="history"></ol>
+    </section>
+    <section id="tasks" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" class="studio-card" hidden>
+      <h2 data-text="tasks"></h2><p data-text="practice"></p>
+    </section>
+    <section id="assessment" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" class="studio-card" hidden>
+      <h2 data-text="assessment"></h2><output id="quizCount" aria-live="polite"></output><progress id="progress" max="5" value="0" aria-labelledby="assessmentTab"></progress><div id="questions"></div>
+    </section>
+    <section id="teacher" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" class="studio-card" hidden>
+      <h2 data-text="teacher"></h2><p data-text="guidance"></p>
+    </section>
+    <footer><a class="studio-button" id="returnLab" href="../../../index.html#visuals" data-text="return"></a></footer>
+  </main>
+</body>
+</html>

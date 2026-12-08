@@ -38,3 +38,6 @@ Verification: 9 static checks, LAB-001 math, 45 browser smoke checks and focused
 ## LAB-002 Integers (2026-12-09)
 
 Base: LAB-001 commit fc4eb94 (PR #5). Branch: feature/lab-002. The Grade 6 simulation has a pure integer model and four synchronized views. Shared opt-in studio helpers provide keyboard tabs, assessment cards and file downloads. The HTML viewer validates the return message against its current frame, origin and lab ID, then restores catalog focus. Keep this work on its own branch until LAB-001 merges.
+## LAB-003–005 arithmetic studios (2026-12-09)
+
+PR #6 merged at a853fde, the base of feature/labs-003-005. The number classification, absolute value and comparison labs use separate entry pages, localized curriculum and a common arithmetic model, studio controller and layout. They reuse the LAB-002 studio styles, shared tabs and assessment helper, and the existing catalog return protocol. Local verification and the LAB-005 drag retest are recorded in TEST_REPORT.md.
