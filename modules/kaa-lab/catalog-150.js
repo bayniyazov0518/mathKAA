@@ -844,6 +844,13 @@
     componentReference: "modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html"
   });
 
+  Object.assign(LABS_150[1], {
+    status: "active",
+    file: "modules/kaa-lab/01-arithmetic/LAB-002-butun-sanlar.html",
+    version: "1.0.0",
+    componentReference: "modules/kaa-lab/01-arithmetic/LAB-002-butun-sanlar.html"
+  });
+
   window.KAALabCatalog150 = {
     CATEGORIES_15,
     LABS_150,

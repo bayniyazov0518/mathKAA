@@ -8,6 +8,7 @@
 | KAALab documentation alignment | Done | PR #4 | Merged into `main` at `4024bcf`. |
 | LAB-001 Natural Numbers | In review | Codex / `feature/lab-001` | Verify normal catalog viewer launch, supported interactions, localization, edge cases, and browser checks. |
 | LAB-001 studio UI refinement | In review | Codex / `feature/lab-001` | Six tabs, place-value presentation, localized assessment and focused desktop/mobile interaction checks. |
+| LAB-002 Integers | In review | Codex / `feature/lab-002` | Verify integer model, synchronized views, assessment and return to catalog. Open PR after LAB-001 merges. |
 | Translation export sync | Done | Codex / `test/automated-quality-checks` | `translations.js` is canonical. JSON exports had HTML entities in 20 values. Literal catalog text is restored and the strict parity test passes. |
 | Incremental `app.js` modularization | Backlog | Unassigned | Use the regression checks to preserve the existing flows and browser storage compatibility. |
 
