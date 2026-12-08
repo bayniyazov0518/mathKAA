@@ -1,5 +1,22 @@
 # Test Report — MathKAA V3.2 & KAALab Clean 150-Catalog State
 
+## Browser smoke — 2026-12-08
+
+PR #2 merged at `bac8a65`. The browser suite on `test/browser-smoke` reuses the saved draft.
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+npx --no-install playwright install chromium
+node tests/browser.mjs
+node tests/static.mjs
+```
+
+An installed Chromium browser can be used via `QA_BROWSER_EXECUTABLE`. An existing Playwright package can be selected via `QA_PLAYWRIGHT_PATH`. Set `QA_REQUIRE_BROWSER=1` to treat missing browser prerequisites as failures. The browser checks serve the site on loopback, exercise offline fallback, and close the browser and server after the run.
+
+- Browser smoke: 40 PASS, 0 FAIL across 360, 768, 1024, 1440, and 1920 px using installed Edge and bundled Playwright 1.62.1. No JavaScript, console, or local HTTP errors were reported.
+- Static checks: 9 PASS, 0 FAIL. Both local commands exited with code 0.
+- Hosted browser CI: skipped locally. The PR job installs pinned Playwright and Chromium, requires browser prerequisites, and has a 10-minute timeout.
+
 ## Automated QA baseline — 2026-12-08
 
 Branch `test/automated-quality-checks` is based on `21dfeca`. Application source and content were preserved.
