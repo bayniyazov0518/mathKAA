@@ -1,0 +1,215 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const widths = [360, 768, 1024, 1440, 1920];
+const languages = ['kaa', 'uz', 'ru'];
+const modules = ['home', 'lessons', 'visuals', 'eboard', 'diagnostics', 'constructor'];
+const mime = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
+  '.json': 'application/json'
+};
+
+function serve(req, res) {
+  const send = async () => {
+    const url = new URL(req.url, 'http://localhost');
+    const file = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+    const relative = path.relative(root, file);
+    const type = mime[path.extname(file)];
+    if (!type || path.isAbsolute(relative) || relative.split(path.sep).some(part => part.startsWith('.'))) {
+      res.writeHead(404).end();
+      return;
+    }
+    const bytes = await readFile(file);
+    res.writeHead(200, { 'Content-Type': type }).end(bytes);
+  };
+  send().catch(error => res.writeHead(error.code === 'ENOENT' ? 404 : 500).end());
+}
+
+async function goToModule(page, id) {
+  const nav = page.locator('[data-mod-nav="' + id + '"]');
+  if (await page.locator('#btnMobileMenu').isVisible()
+      && !(await page.locator('body').evaluate(body => body.classList.contains('drawer-open')))) {
+    await page.locator('#btnMobileMenu').click();
+  }
+  await nav.click();
+  await page.locator('#section-' + id + '.active').waitFor();
+}
+
+async function runScenarios(browser, origin, width) {
+  const context = await browser.newContext({ viewport: { width, height: 960 }, reducedMotion: 'reduce' });
+  const errors = [];
+  // Exercise the app's offline fallback without depending on external CDN availability.
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin === origin || !['http:', 'https:'].includes(url.protocol)) return route.continue();
+    const types = { stylesheet: 'text/css', script: 'application/javascript' };
+    return route.fulfill({ status: 200, contentType: types[route.request().resourceType()] || 'text/plain', body: '' });
+  });
+  const scenarios = [
+    ['Home loads', async page => {
+      await page.locator('#section-home h1').waitFor();
+      await page.locator('#mkShowcaseSvg > *').first().waitFor({ state: 'attached' });
+    }],
+    ['Six-module navigation', async page => {
+      for (const id of [...modules.slice(1), 'home']) await goToModule(page, id);
+    }],
+    ['KAABaha and KAASınaw render their content', async page => {
+      await goToModule(page, 'diagnostics');
+      await page.locator('#diagSidebar').waitFor();
+      await goToModule(page, 'constructor');
+      await page.locator('#practiceGamesGrid > *').first().waitFor();
+    }],
+    ['Language switching and Light/Dark themes', async page => {
+      const headings = new Set();
+      for (const lang of languages) {
+        await page.locator('[data-lang="' + lang + '"]').click();
+        assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        headings.add(await page.locator('#section-home h1').innerText());
+        for (const theme of ['dark', 'light']) {
+          await page.locator('#btnToggleTheme').click();
+          assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+        }
+      }
+      assert.equal(headings.size, 3, 'The home heading should be translated in all three languages');
+      await page.reload();
+      assert.equal(await page.locator('html').getAttribute('lang'), 'ru');
+    }],
+    ['KAALab search and filters', async page => {
+      await goToModule(page, 'visuals');
+      assert.equal(await page.locator('[data-lab-cat]').count(), 15);
+      await page.locator('#labCatalogSearch').fill('LAB-068');
+      await page.locator('[data-reg-id="LAB-068"]').waitFor();
+      assert.equal(await page.locator('[data-reg-id]').count(), 1);
+      await page.locator('#labStatusFilter').selectOption('testing');
+      assert.equal(await page.locator('[data-reg-id]').count(), 0);
+      await page.locator('#labStatusFilter').selectOption('all');
+      await page.locator('#labCatalogSearch').fill('');
+      await page.locator('#labCategorySelect').selectOption('01-arithmetic');
+      assert.equal(await page.locator('[data-reg-id]').count(), 10);
+    }],
+    ['KAASabaq opens a local HTML lesson', async page => {
+      await goToModule(page, 'lessons');
+      await page.locator('[data-cview="all"]').click();
+      await page.locator('button[data-open-iframe]').first().click();
+      const iframe = page.locator('#lessonIframe');
+      await iframe.waitFor();
+      const src = await iframe.getAttribute('src');
+      assert.match(src, /\.html\?lang=kaa$/);
+      const frame = await (await iframe.elementHandle()).contentFrame();
+      await frame.waitForURL(new URL(src, origin).href);
+      await frame.locator('body > :not(script):not(style)').first().waitFor({ state: 'attached' });
+    }],
+    ['KAADoska draws, undoes and redoes a stroke', async page => {
+      await goToModule(page, 'eboard');
+      await page.locator('[data-eb-tool="pen"]').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const bounds = await canvas.boundingBox();
+      assert.ok(bounds && bounds.width > 80 && bounds.height > 80, 'Board canvas did not size');
+      // The floating toolbar covers the upper-left part of the canvas.
+      const x = bounds.x + bounds.width - 24;
+      const y = bounds.y + 24;
+      assert.ok(await canvas.evaluate((element, point) => document.elementFromPoint(point.x, point.y) === element, { x, y }),
+        'The stroke start is obscured');
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x - 48, y + 48, { steps: 5 });
+      await page.mouse.up();
+      const objects = () => page.evaluate(() => window.EBoard.getState().objectCount);
+      assert.equal(await objects(), 1, 'Stroke was not recorded');
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal(await objects(), 0, 'Undo did not remove the stroke');
+      await page.locator('#eboardRedoBtn').click();
+      assert.equal(await objects(), 1, 'Redo did not restore the stroke');
+    }]
+  ];
+
+  async function report(label, verify) {
+    try {
+      await verify();
+      console.log('PASS ' + width + 'px ' + label);
+    } catch (error) {
+      console.error('FAIL ' + width + 'px ' + label + '\n' + error.message);
+      process.exitCode = 1;
+    }
+  }
+
+  try {
+    for (const [label, verify] of scenarios) {
+      await report(label, async () => {
+        const page = await context.newPage();
+        try {
+          page.setDefaultTimeout(5000);
+          page.on('pageerror', error => errors.push(label + ': ' + error.message));
+          page.on('console', message => {
+            if (message.type() === 'error') errors.push(label + ': ' + message.text());
+          });
+          page.on('response', response => {
+            if (response.url().startsWith(origin + '/') && response.status() >= 400) {
+              errors.push(label + ': HTTP ' + response.status() + ' ' + response.url());
+            }
+          });
+          await page.goto(origin, { timeout: 10000 });
+          await verify(page);
+        } finally {
+          await page.evaluate(() => localStorage.clear()).catch(() => {});
+          await page.close();
+        }
+      });
+    }
+    await report('No JavaScript, console or local HTTP errors', () => {
+      assert.equal(errors.length, 0, errors.join('\n'));
+    });
+  } finally {
+    await context.close();
+  }
+}
+
+async function main() {
+  const require = createRequire(import.meta.url);
+  const packageName = process.env.QA_PLAYWRIGHT_PATH || 'playwright';
+  let entry;
+  try {
+    entry = require.resolve(packageName);
+  } catch (error) {
+    if (error.code !== 'MODULE_NOT_FOUND' || process.env.QA_PLAYWRIGHT_PATH) throw error;
+  }
+  const executablePath = process.env.QA_BROWSER_EXECUTABLE;
+  const playwright = entry && require(entry);
+  const destination = executablePath || playwright?.chromium.executablePath();
+  if (!playwright || !destination || !existsSync(destination)) {
+    const required = process.env.QA_REQUIRE_BROWSER === '1' || executablePath;
+    console[required ? 'error' : 'log']((required ? 'FAIL' : 'SKIPPED') + ' browser smoke — install Playwright and Chromium or configure an installed Chromium browser');
+    if (required) process.exitCode = 1;
+    return;
+  }
+  const { chromium } = playwright;
+  const server = createServer(serve);
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  try {
+    const browser = await chromium.launch({ executablePath, headless: true, timeout: 15000 });
+    try {
+      const origin = 'http://127.0.0.1:' + server.address().port;
+      for (const width of widths) await runScenarios(browser, origin, width);
+    } finally {
+      await browser.close();
+    }
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
+main().catch(error => {
+  console.error('FAIL browser setup\n' + error.message);
+  process.exitCode = 1;
+});

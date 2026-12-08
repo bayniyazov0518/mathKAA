@@ -17,3 +17,18 @@ jobs:
         with:
           node-version: '24'
       - run: node tests/static.mjs
+
+  browser:
+    name: Browser smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      QA_REQUIRE_BROWSER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node tests/browser.mjs
