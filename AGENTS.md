@@ -2,6 +2,14 @@
 
 These standards apply to MathKAA contributors and AI agents, including Gemini in Antigravity and ChatGPT in Codex, in every checkout of this repository.
 
+## ECO MODE
+
+- Read only task-relevant files and project instructions. Avoid full repository scans.
+- Preserve uncommitted changes. Reuse existing tools and utilities, and keep edits targeted.
+- Run relevant checks first, then required regression checks. Use deterministic scripts for repetitive checks.
+- Report existing failures without changing unrelated application behavior. Do not fabricate passing results.
+- Avoid unrelated refactoring, dependencies, and verbose handover notes. Commit, push, merge, and deploy only with explicit authorization.
+
 ## Shared Antigravity and Codex workflow
 
 1. Read this file, [HANDOVER.md](HANDOVER.md), [TASKS.md](TASKS.md), and any instructions relevant to the files being changed. Check Git status before editing. Preserve existing work, and use a separate checkout or worktree if another agent is editing the current one.

@@ -4,10 +4,14 @@
 
 - Date: 2026-12-08
 - Agent: Codex
-- Branch: `docs/shared-agent-workflow`
-- Base: `5e75ba4e4ea9dfbe1febf027172a8f73158f6e98`. After fetching `origin`, local `main` and `origin/main` were 0 commits ahead and 0 behind.
-- Scope: shared agent instructions, local preview instructions, this handover, and the task list.
-- Status: ready for review on `docs/shared-agent-workflow`.
+- Branch: `test/automated-quality-checks`
+- Base: `21dfecaf270ea09f2da5936a442dfdf5ca4e8a97`. After fetching `origin`, local `main` was already at `origin/main`.
+- Scope: `tests/static.mjs`, `.github/workflows/quality.yml`, `TEST_REPORT.md`, `HANDOVER.md`, and `TASKS.md`.
+- Status: uncommitted, ready for review in the local MathKAA checkout. `node tests/static.mjs` returns 9 PASS and exit code 0. See [TEST_REPORT.md](TEST_REPORT.md).
+- Browser automation is deferred to a separate task.
+- Translation source: `translations.js` is canonical, as documented in [LOCALIZATION.md](LOCALIZATION.md). The 20 export differences were HTML-escaped characters in literal text. Locale JSON exports now match runtime values.
+- Checks: `node tests/static.mjs` passes all 9 checks. The PR workflow invokes that same command.
+- Next action: review the focused diff. All changes remain uncommitted on this branch.
 
 ## Local environment
 
