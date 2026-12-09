@@ -81,13 +81,14 @@
 
     function localize() {
       for (const el of root.querySelectorAll("[data-eb-label]")) label(el, tr(el.dataset.ebLabel));
+      for (const el of root.querySelectorAll(".eboard-header button[data-i18n]")) label(el, tr(el.dataset.i18n));
       for (const btn of root.querySelectorAll("[data-eb-tool]")) {
         label(btn, tr(btn.querySelector("[data-i18n]").dataset.i18n));
       }
       update();
     }
 
-    function changePage(action) {
+    function changePage(action, confirmedPage) {
       const { pages, page } = board;
       const index = pages.indexOf(page);
       const delta = ["previous", "earlier"].includes(action) ? -1 : 1;
@@ -96,7 +97,14 @@
         if (adjacent) actions.navigate(adjacent.id);
         return;
       }
-      if (action === "delete" && (pages.length === 1 || !window.confirm(tr("eboard.pageDeleteConfirm")))) return;
+      if (action === "delete") {
+        if (pages.length === 1) return;
+        if (!confirmedPage) {
+          actions.confirm("eboard.pageDeleteConfirm", "eboard.delete", () => changePage(action, page));
+          return;
+        }
+        if (confirmedPage !== page) return;
+      }
       actions.resetSession();
       const next = [...pages];
       let id = page.id;

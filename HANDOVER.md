@@ -75,3 +75,13 @@ Codex, `feature/kaadoska-3.4.0`, base `175ce46`. Added local canvas recording,
 board export, project migration and image/PDF insertion. See [the project
 handoff](docs/ai/HANDOFF.md) for verification and [integration notes](modules/kaa-doska/INTEGRATION.md)
 for codec, storage and recording limits.
+
+## KAADoska v4.0.0 Professional (2026-12-09)
+
+Codex, `feature/kaadoska-4.0.0`, base `dee805b`. Added the board library,
+classroom controls, storage recovery, and rendering and recording improvements.
+See [the project handoff](docs/ai/HANDOFF.md) for validation and
+[INTEGRATION.md](modules/kaa-doska/INTEGRATION.md) for offline behavior.
+
+The board shell now hosts Clear, page deletion, and recovery confirmations.
+Clear preserves the active page's background and viewport and remains undoable.

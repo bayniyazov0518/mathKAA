@@ -29,9 +29,13 @@
       env.clearInterval(s.timer);
       env.clearTimeout(s.watchdog);
       env.clearTimeout(s.startWatchdog);
-      stopTracks(s.stream);
-      stopTracks(s.mic);
+      const tracks = new Set([...(s.stream?.getTracks() || []), ...(s.mic?.getTracks() || [])]);
+      tracks.forEach(track => track.stop());
       s.context?.close().catch(() => {});
+      s.stream = s.mic = s.context = s.analyser = s.samples = null;
+      if (s.recorder) {
+        s.recorder.onstart = s.recorder.onstop = s.recorder.onerror = s.recorder.ondataavailable = null;
+      }
       s.audio = null;
       s.level = 0;
       canvas.width = canvas.height = 1;
@@ -42,11 +46,14 @@
       if (active !== s) return;
       active = null;
       cleanup(s);
-      if (s.chunks.length) {
+      const recorded = Boolean(s.chunks.length);
+      if (recorded) {
         const type = s.recorder?.mimeType || s.type;
         completed(new Blob(s.chunks, { type }), type.includes("mp4") ? "mp4" : "webm");
       }
-      show(s, status || s.reason || (s.chunks.length ? "recordComplete" : "recordError"));
+      s.chunks.length = 0;
+      s.recorder = null;
+      show(s, status || s.reason || (recorded ? "recordComplete" : "recordError"));
     }
 
     function stop(reason) {
@@ -73,7 +80,7 @@
       try {
         if (s.phase !== "paused") {
           s.stream.getVideoTracks?.()[0]?.requestFrame?.();
-          paint(canvas.getContext("2d"));
+          paint(canvas.getContext("2d"), s.phase === "starting");
         }
         if (s.analyser && s.audio.enabled && s.phase === "recording") {
           s.analyser.getByteTimeDomainData(s.samples);
@@ -128,7 +135,7 @@
         }
         canvas.height = height === 1080 ? 1080 : 720;
         canvas.width = canvas.height * 16 / 9;
-        paint(canvas.getContext("2d"));
+        paint(canvas.getContext("2d"), true);
         s.stream = canvas.captureStream(30);
         if (s.audio) s.stream.addTrack(s.audio);
         const recorder = s.recorder = new env.MediaRecorder(s.stream, { mimeType: type,
@@ -160,7 +167,7 @@
           if (active === s && s.phase === "starting") stop("recordError");
         }, 6000);
         s.stream.getVideoTracks?.()[0]?.requestFrame?.();
-        paint(canvas.getContext("2d"));
+        paint(canvas.getContext("2d"), true);
         s.timer = env.setInterval(() => tick(s), 1000 / 30);
         show(s);
       } catch (error) {
@@ -171,6 +178,14 @@
 
     return {
       start, stop,
+      frame() {
+        const s = active;
+        if (s?.phase !== "recording") return;
+        try {
+          s.stream.getVideoTracks?.()[0]?.requestFrame?.();
+          paint(canvas.getContext("2d"));
+        } catch { stop("recordError"); }
+      },
       pause() {
         const s = active;
         if (s?.phase !== "recording") return;
@@ -207,6 +222,8 @@
           try { s.recorder.stop(); } catch { /* The stream is closed below. */ }
         }
         cleanup(s);
+        s.chunks.length = 0;
+        s.recorder = null;
       }
     };
   }

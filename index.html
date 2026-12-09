@@ -325,7 +325,7 @@
             <div class="eboard-header-left">
               <button type="button" class="btn btn-sm btn-outline" id="eboardUndoBtn" data-i18n="eboard.undoBtn">↶ Artqa</button>
               <button type="button" class="btn btn-sm btn-outline" id="eboardRedoBtn" data-i18n="eboard.redoBtn">↷ Aldıǵa</button>
-              <button type="button" class="btn btn-sm btn-danger-ghost" id="eboardClearBtn" data-i18n="eboard.clearBtn">🗑 Tazalaw</button>
+              <button type="button" class="btn btn-sm btn-danger-ghost" id="eboardClearBtn" aria-haspopup="dialog" data-i18n="eboard.clearBtn">🗑 Tazalaw</button>
             </div>
             <div class="eboard-header-right">
               <div id="eboardProtAngleWrap" style="display:none; align-items:center; gap:0.35rem; font-size:0.78rem; font-weight:700;">
@@ -343,6 +343,7 @@
             <canvas id="eboardMainCanvas" tabindex="0" data-eb-label="eboard.canvasLabel"></canvas>
             <canvas id="eboardPreviewCanvas"></canvas>
             <canvas id="eboardProtractorCanvas"></canvas>
+            <canvas id="eboardPresentationCanvas" aria-hidden="true"></canvas>
 
             <!-- Collapsible Floating Toolbar -->
             <aside class="eboard-floating-toolbar" id="eboardToolbar" aria-label="Ásbaplar paneli">
@@ -391,7 +392,7 @@
             <!-- Function Plotter Popover -->
             <form class="eb-popover" id="eboardGraphPopover">
               <strong data-i18n="eboard.graphTitle">Funkciya grafigin qurıw</strong>
-              <input type="text" id="eboardGraphExpr" class="form-control" value="2*x + 1" placeholder="2*x + 1, x^2 - 3, sin(x)" aria-describedby="eboardGraphHint eboardGraphError" maxlength="512" />
+              <input type="text" id="eboardGraphExpr" class="form-control" value="2*x + 1" data-i18n-placeholder="eboard.graphPlaceholder" aria-describedby="eboardGraphHint eboardGraphError" maxlength="512" />
               <small id="eboardGraphHint" style="color:var(--text-muted);" data-i18n="eboard.graphHint">Mısalı: 2*x + 1, x^2 - 3, sin(x)</small>
               <small id="eboardGraphError" role="alert" hidden></small>
               <details class="eb-advanced">
@@ -416,7 +417,7 @@
             <!-- Text / Formula Popover -->
             <form class="eb-popover" id="eboardTextPopover">
               <strong data-i18n="eboard.textTitle">Mátin yamasa formula qosıw</strong>
-              <input type="text" id="eboardTextInput" class="form-control" placeholder="S = ½ a·h" required />
+              <input type="text" id="eboardTextInput" class="form-control" data-i18n-placeholder="eboard.textPlaceholder" required />
               <small style="color:var(--text-muted);" data-i18n="eboard.textHint">Mısalı: S = ½ a·h yamasa Pifagor: a² + b² = c²</small>
               <div style="display:flex; justify-content:flex-end; gap:0.4rem;">
                 <button type="button" class="btn btn-sm btn-outline" id="eboardTextCancelBtn" data-i18n="eboard.cancelBtn">Biykar</button>
@@ -485,6 +486,27 @@
               </details>
             </div>
             <div class="eb-workspace-group eb-media-controls">
+              <button type="button" class="eb-icon-btn" id="eboardLibraryOpen" data-eb-icon="library" data-eb-label="eboard.library" aria-haspopup="dialog"><span data-i18n="eboard.library"></span><span id="eboardLibraryCount"></span></button>
+              <details class="eb-workspace-menu eb-teacher-menu">
+                <summary class="eb-icon-btn" data-eb-icon="present"><span data-i18n="eboard.presenter"></span><time id="eboardTimerBadge"></time></summary>
+                <div class="eb-workspace-panel eb-media-panel">
+                  <div class="eb-media-actions">
+                    <button type="button" class="btn btn-sm btn-outline" id="eboardLaserToggle" data-i18n="eboard.laserToggle"></button>
+                    <button type="button" class="btn btn-sm btn-outline" id="eboardCurtainToggle" data-i18n="eboard.curtainClose"></button>
+                    <button type="button" class="btn btn-sm btn-outline" id="eboardAnswerReveal" data-i18n="eboard.answerReveal"></button>
+                  </div>
+                  <details class="eb-advanced">
+                    <summary data-i18n="eboard.answerEdit"></summary>
+                    <label><span data-i18n="eboard.answerLabel"></span><textarea id="eboardAnswerInput" maxlength="400" rows="3"></textarea></label>
+                  </details>
+                  <label><span data-i18n="eboard.timerMinutes"></span><input id="eboardTimerMinutes" type="number" min="1" max="180" value="5" required /></label>
+                  <div class="eb-media-actions">
+                    <time id="eboardTimerValue"></time>
+                    <button type="button" class="btn btn-sm btn-primary" id="eboardTimerToggle" data-i18n="eboard.timerStart"></button>
+                    <button type="button" class="btn btn-sm btn-outline" id="eboardTimerReset" data-i18n="eboard.timerReset"></button>
+                  </div>
+                </div>
+              </details>
               <details class="eb-workspace-menu" id="eboardRecordMenu">
                 <summary class="eb-icon-btn"><span data-i18n="eboard.recordMenu"></span><time id="eboardRecordTime">00:00</time></summary>
                 <div class="eb-workspace-panel eb-media-panel">
@@ -521,10 +543,49 @@
                   <input id="eboardFilePicker" type="file" hidden />
                   <output id="eboardFileStatus" aria-live="polite"></output>
                   <output id="eboardStorageStatus" aria-live="polite"></output>
+                  <div class="eb-media-actions" id="eboardRecovery" hidden>
+                    <button type="button" class="btn btn-sm btn-outline" id="eboardRecoverDownload" data-i18n="eboard.recoverDownload"></button>
+                    <button type="button" class="btn btn-sm btn-outline" id="eboardRecoverReplace" data-i18n="eboard.recoverReplace"></button>
+                  </div>
                 </div>
               </details>
             </div>
           </footer>
+          <output id="eboardAnswerLive" class="eb-sr-only" aria-live="polite"></output>
+          <dialog id="eboardConfirm" class="eb-library eb-confirm" aria-labelledby="eboardConfirmMessage">
+            <form method="dialog">
+              <h2 id="eboardConfirmMessage"></h2>
+              <div class="eb-object-actions">
+                <button type="submit" class="btn btn-sm btn-outline" id="eboardConfirmCancel" value="cancel" data-i18n="eboard.cancelBtn" autofocus></button>
+                <button type="submit" class="btn btn-sm btn-danger-ghost" id="eboardConfirmOk" value="confirm"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog id="eboardLibrary" class="eb-library" aria-labelledby="eboardLibraryHeading">
+            <header>
+              <h2 id="eboardLibraryHeading" data-i18n="eboard.library"></h2>
+              <button id="eboardLibraryClose" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.libraryClose"></button>
+            </header>
+            <div class="eb-library-layout">
+              <div class="eb-library-index">
+                <label><span data-i18n="eboard.librarySearch"></span><input id="eboardLibrarySearch" type="search" autocomplete="off" /></label>
+                <label><span data-i18n="eboard.libraryFilter"></span><select id="eboardLibraryFilter"></select></label>
+                <strong data-i18n="eboard.libraryPinned"></strong>
+                <ul id="eboardLibraryPinned"></ul>
+                <strong data-i18n="eboard.libraryResults"></strong>
+                <ul id="eboardLibraryResults"></ul>
+                <p id="eboardLibraryEmpty" data-i18n="eboard.libraryEmpty" hidden></p>
+              </div>
+              <article>
+                <h3 id="eboardLibraryTitle" tabindex="-1"></h3>
+                <output id="eboardLibraryStatus" aria-live="polite"></output>
+                <iframe id="eboardLibraryFrame" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+                <a id="eboardLibraryTabLink" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" data-i18n="eboard.libraryOpenTab" hidden></a>
+                <div id="eboardLibraryMaterial"></div>
+                <button id="eboardLibraryExcerpt" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.libraryExcerpt" hidden></button>
+              </article>
+            </div>
+          </dialog>
         </div>
       </section>
 
@@ -912,6 +973,8 @@
   <script defer src="modules/kaa-doska/vector-export.js"></script>
   <script defer src="modules/kaa-doska/recorder.js"></script>
   <script defer src="modules/kaa-doska/media-ui.js"></script>
+  <script defer src="modules/kaa-doska/library.js"></script>
+  <script defer src="modules/kaa-doska/presenter.js"></script>
   <script defer src="modules/kaa-doska/eboard.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>

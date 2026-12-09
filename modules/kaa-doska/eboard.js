@@ -26,7 +26,8 @@
   const unit = 32;
   const files = window.KAADoskaFiles;
   const imageCache = new Map();
-  let renderingPage, renderingSnapshot, media;
+  let renderingPage, renderingSnapshot, media, library, presenter;
+  let autosave, viewportFrame, frameRevision = 0, lastCaptured, capturedAt = 0, captureBurst = 0;
   const visiblePage = () => renderingPage || board.page;
   const state = {
     initialized: false,
@@ -57,7 +58,7 @@
     tFn: (k) => k
   };
 
-  let mainCanvas, previewCanvas, protCanvas;
+  let mainCanvas, previewCanvas, protCanvas, presentationCanvas;
   let mainCtx, prevCtx, protCtx, inkCanvas, inkCtx, layerCanvas, layerCtx;
   let view = { w: 800, h: 520, cx: 400, cy: 260, dpr: 1 };
   let snapshotImg, displayedSnapshot, pendingSnapshot, protractorStart;
@@ -78,7 +79,10 @@
     const { width: w, height: h } = rect;
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    [mainCanvas, previewCanvas, protCanvas, inkCanvas, layerCanvas].filter(Boolean).forEach(c => {
+    if (view.w === w && view.h === h && view.dpr === dpr
+        && mainCanvas.width === Math.round(w * dpr)
+        && presentationCanvas.width === Math.round(w * dpr)) return;
+    [mainCanvas, previewCanvas, protCanvas, presentationCanvas, inkCanvas, layerCanvas].filter(Boolean).forEach(c => {
       const width = Math.round(w * dpr);
       const height = Math.round(h * dpr);
       if (c.width !== width) c.width = width;
@@ -88,6 +92,7 @@
     renderAll();
     renderPreview(state.preview);
     renderProtractor();
+    presenter?.paint();
   }
 
   function screenSpace(ctx) {
@@ -389,6 +394,7 @@
 
   function renderAll() {
     if (!mainCtx || !inkCtx) return;
+    frameRevision++;
     const objects = state.objects.map(obj => obj.id === draft?.id ? draft : obj);
     if (state.activeStroke?.type === "erase") objects.push(state.activeStroke);
     paintBoard(mainCtx, inkCtx, objects);
@@ -449,6 +455,7 @@
   function renderPreview(obj) {
     state.preview = obj;
     if (!prevCtx) return;
+    frameRevision++;
     screenSpace(prevCtx);
     prevCtx.clearRect(0, 0, view.w + 1, view.h + 1);
     if (obj?.type === "erase") {
@@ -463,6 +470,7 @@
   /* ================= PROTRACTOR OVERLAY ================= */
   function renderProtractor() {
     if (!protCtx) return;
+    frameRevision++;
     screenSpace(protCtx);
     protCtx.clearRect(0, 0, view.w + 1, view.h + 1);
     if (!state.protractor.visible) return;
@@ -534,12 +542,26 @@
 
   function setViewport(next, persist = true) {
     next = { ...next, x: geo.clamp(next.x, -1e6, 1e6), y: geo.clamp(next.y, -1e6, 1e6) };
-    board.setViewport(next, persist);
-    refreshWorkspace();
+    board.setViewport(next, false);
+    if (persist) {
+      saveBoard();
+      if (viewportFrame) cancelAnimationFrame(viewportFrame);
+      viewportFrame = 0;
+      refreshWorkspace();
+    } else if (!viewportFrame) {
+      viewportFrame = requestAnimationFrame(() => {
+        viewportFrame = 0;
+        refreshWorkspace();
+      });
+    }
   }
 
-  function zoomAt(pixel, zoom) {
-    setViewport(geo.anchoredViewport(view, geo.world(view, state.viewport, pixel), pixel, zoom));
+  function zoomAt(pixel, zoom, deferred = false) {
+    setViewport(geo.anchoredViewport(view, geo.world(view, state.viewport, pixel), pixel, zoom), !deferred);
+    if (deferred) {
+      clearTimeout(autosave);
+      autosave = setTimeout(saveBoard, 250);
+    }
   }
 
   function zoomBy(factor) {
@@ -739,6 +761,11 @@
   }
 
   function onPointerDown(e) {
+    if (presenter?.blocked()) {
+      e.preventDefault();
+      presenter.move(pointerPixel(e));
+      return;
+    }
     if (startTouch(e) || (!e.isPrimary && e.pointerType !== "touch")
         || ![0, 1].includes(e.button) || state.pointerId !== null) return;
     e.preventDefault();
@@ -792,6 +819,10 @@
   }
 
   function onPointerMove(e) {
+    if (presenter?.blocked()) {
+      presenter.move(pointerPixel(e));
+      return;
+    }
     if (touches.has(e.pointerId)) touches.set(e.pointerId, pointerPixel(e));
     if (pinch && touches.has(e.pointerId)) {
       const { pixel, distance } = touchPair();
@@ -956,14 +987,27 @@
   }
 
   /* ================= UNDO / REDO / CLEAR / PNG ================= */
+  function saveBoard() {
+    clearTimeout(autosave);
+    autosave = 0;
+    const saved = data.save(board);
+    media?.storage(saved);
+  }
+
+  function trimImages() {
+    const attached = new Set(board.page.objects.filter(obj => obj.type === "image").map(obj => obj.src));
+    for (const src of imageCache.keys()) if (!attached.has(src)) imageCache.delete(src);
+  }
+
   function onBoardChange() {
     syncBackgroundButtons();
     syncSnapshotImage();
-    const saved = data.save(board);
-    media?.storage(saved);
-    const attached = new Set(board.pages.flatMap(page => page.objects.map(obj => obj.src)));
-    for (const src of imageCache.keys()) if (!attached.has(src)) imageCache.delete(src);
+    saveBoard();
+    trimImages();
     refreshWorkspace();
+    library?.update();
+    presenter?.update();
+    media?.frame();
   }
 
   function refreshWorkspace() {
@@ -1007,17 +1051,41 @@
     board.history.redo();
   }
 
-  function clearBoard() {
-    if (!state.objects.length && !state.snapshot) {
-      pendingSnapshot = null;
-      return;
+  function confirmBoard(message, label, action, trigger = document.activeElement) {
+    const dialog = document.getElementById("eboardConfirm");
+    const section = document.getElementById("section-eboard");
+    if (!section.classList.contains("active") || dialog.open
+        || document.getElementById("eboardLibrary").open) return;
+    for (const [id, key] of [["eboardConfirmMessage", message], ["eboardConfirmOk", label]]) {
+      const element = document.getElementById(id);
+      element.dataset.i18n = key;
+      element.textContent = tr(key);
     }
-    if (!window.confirm(tr("eboard.clearConfirm", "Doskadaǵı barlıq sızılmalardı tazalawdı qáleysiz be?"))) return;
-    cancelGesture();
-    pendingSnapshot = null;
-    state.polyPoints = [];
-    renderPreview(null);
-    changeBoard({ objects: [], snapshot: null });
+    function submit(event) {
+      event.preventDefault();
+      dialog.close();
+      if (event.submitter?.value === "confirm" && section.classList.contains("active")) action();
+    }
+    dialog.addEventListener("submit", submit, { once: true });
+    dialog.showModal();
+    dialog.addEventListener("close", () => {
+      dialog.removeEventListener("submit", submit);
+      if (!section.classList.contains("active") || dialog.open) return;
+      if (trigger?.isConnected && !trigger.disabled && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+      else document.getElementById("eboardPageSelect").focus({ preventScroll: true });
+    }, { once: true });
+  }
+
+  function clearBoard() {
+    const page = board.page;
+    if (!page.objects.length) return;
+    confirmBoard("eboard.clearConfirm", "eboard.clearBtn", () => {
+      if (board.page !== page || !page.objects.length) return;
+      cancelGesture();
+      state.polyPoints = [];
+      selectObject(null);
+      changeBoard({ objects: [] }, page);
+    }, document.getElementById("eboardClearBtn"));
   }
 
   function exportPng() {
@@ -1043,6 +1111,7 @@
     } finally {
       renderingPage = renderingSnapshot = null;
       view = previousView;
+      trimImages();
     }
   }
 
@@ -1081,14 +1150,19 @@
     return svg.serialize(background, ink, labels);
   }
 
-  function paintRecording(ctx) {
+  function paintRecording(ctx, force = false) {
+    const now = performance.now();
+    if (force || lastCaptured !== frameRevision) captureBurst = now + 250;
+    if (!force && now > captureBurst && now - capturedAt < 750) return;
+    lastCaptured = frameRevision;
+    capturedAt = now;
     const { width, height } = ctx.canvas;
     const ratio = Math.min(width / view.w, height / view.h);
     const w = view.w * ratio, h = view.h * ratio;
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, width, height);
     const x = (width - w) / 2, y = (height - h) / 2;
-    [mainCanvas, previewCanvas, protCanvas].forEach(surface => ctx.drawImage(surface, x, y, w, h));
+    [mainCanvas, previewCanvas, protCanvas, presentationCanvas].forEach(surface => ctx.drawImage(surface, x, y, w, h));
   }
 
   function updateUndoRedoButtons() {
@@ -1150,6 +1224,8 @@
     const key = state.isFullscreen ? "eboard.exitFullscreenBtn" : "eboard.fullscreenBtn";
     btn.dataset.i18n = key;
     btn.textContent = tr(key, state.isFullscreen ? "✕ Shıǵıw" : "⛶ Tolıq ekran");
+    btn.title = btn.textContent;
+    btn.setAttribute("aria-label", btn.textContent);
   }
 
   /* ================= POPOVERS & TOOLS ================= */
@@ -1290,7 +1366,9 @@
 
   function onKeyDown(e) {
     if (!document.getElementById("section-eboard")?.classList.contains("active") || e.defaultPrevented) return;
+    if (document.getElementById("eboardLibrary")?.open || document.getElementById("eboardConfirm")?.open) return;
     if (e.key === "Escape") {
+      if (presenter?.escape()) return;
       if (document.querySelector(".eb-popover.open")) setTool("pen");
       else if (state.isFullscreen) exitFullscreen();
       else if (state.pointerId !== null || pinch) cancelGesture();
@@ -1354,13 +1432,16 @@
       media.localize();
       advanced.localize();
       advanced.update(selectedObject());
+      library.localize();
+      presenter.update();
       return;
     }
 
     mainCanvas = document.getElementById("eboardMainCanvas");
     previewCanvas = document.getElementById("eboardPreviewCanvas");
     protCanvas = document.getElementById("eboardProtractorCanvas");
-    if (!mainCanvas || !previewCanvas || !protCanvas) return;
+    presentationCanvas = document.getElementById("eboardPresentationCanvas");
+    if (!mainCanvas || !previewCanvas || !protCanvas || !presentationCanvas) return;
 
     mainCtx = mainCanvas.getContext("2d");
     prevCtx = previewCanvas.getContext("2d");
@@ -1368,8 +1449,13 @@
     inkCanvas = document.createElement("canvas");
     inkCtx = inkCanvas.getContext("2d");
     board = data.workspace(data.load(), onBoardChange);
-    data.save(board);
+    const confirmation = document.getElementById("eboardConfirm");
+    const section = document.getElementById("section-eboard");
+    new MutationObserver(() => {
+      if (!section.classList.contains("active") && confirmation.open) confirmation.close("cancel");
+    }).observe(section, { attributes: true, attributeFilter: ["class"] });
     ui = window.KAADoskaWorkspaceUI.create(board, tr, {
+      confirm: confirmBoard,
       selected: selectedObject, resetSession, navigate, zoom: zoomBy,
       resetViewport: () => setViewport({ ...data.defaultViewport }),
       modify: modifySelection, object: objectAction
@@ -1413,6 +1499,7 @@
       }
     });
     media = window.KAADoskaMediaUI.create(tr, {
+      confirm: confirmBoard,
       board, paint: paintRecording,
       renderer() {
         const dimensions = { ...view };
@@ -1436,7 +1523,42 @@
         selectObject(object);
       }
     });
+    library = window.KAADoskaLibrary.create(tr, {
+      page: () => board.page,
+      change: resources => changeBoard({ resources }),
+      excerpt(title, paragraph) {
+        const origin = geo.world(view, state.viewport, { x: view.w * 0.27, y: view.h * 0.27 });
+        const wrap = (value, font, width) => {
+          mainCtx.font = geo.textFont(font);
+          const lines = [""];
+          for (const word of value.trim().split(/\s+/u)) {
+            const prev = lines.at(-1);
+            const next = prev ? prev + " " + word : word;
+            if (prev && mainCtx.measureText(next).width > width) lines.push(word);
+            else lines[lines.length - 1] = next;
+          }
+          return lines;
+        };
+        const width = view.w * 0.65 / state.viewport.zoom;
+        mainCtx.save();
+        const sizes = [[title, 6], [paragraph, 4]];
+        let y = origin.y;
+        const objects = sizes.flatMap(([value, size]) => wrap(value, size, width).slice(0, 12).map(text => {
+          const obj = { id: data.id(), type: "text", x: origin.x, y, text, size,
+            color: state.bgMode === "dark" ? "#ffffff" : "#0f172a" };
+          y += Math.max(20, size * 4.5);
+          return obj;
+        }));
+        mainCtx.restore();
+        changeBoard({ objects: [...state.objects, ...objects] });
+      }
+    });
+    presenter = window.KAADoskaPresenter.create(tr, {
+      page: () => board.page, view: () => view, changed: () => { frameRevision++; },
+      cancel: () => cancelGesture(), answer: answer => changeBoard({ answer })
+    });
     ui.localize();
+    saveBoard();
     syncBackgroundButtons();
     syncSnapshotImage();
 
@@ -1546,9 +1668,9 @@
 
     mainCanvas.addEventListener("wheel", e => {
       e.preventDefault();
-      if (state.pointerId !== null || pinch) return;
+      if (state.pointerId !== null || pinch || presenter.blocked()) return;
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view.h : 1);
-      zoomAt(pointerPixel(e), state.viewport.zoom * Math.exp(-geo.clamp(delta, -400, 400) / 400));
+      zoomAt(pointerPixel(e), state.viewport.zoom * Math.exp(-geo.clamp(delta, -400, 400) / 400), true);
     }, { passive: false });
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", e => {
@@ -1570,6 +1692,10 @@
       new ResizeObserver(resizeCanvases).observe(document.getElementById("eboardStage"));
     }
     window.addEventListener("resize", resizeCanvases);
+    window.addEventListener("pagehide", () => { if (autosave) saveBoard(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && autosave) saveBoard();
+    });
     state.initialized = true;
     mainCanvas.dataset.tool = state.tool;
     resizeCanvases();

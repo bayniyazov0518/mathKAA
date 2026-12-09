@@ -2,7 +2,7 @@
   "use strict";
 
   const key = "mathkaa.kaadoska";
-  const version = 3;
+  const version = 4;
   const modes = ["white", "grid", "axes", "dark"];
   const defaultViewport = { x: 0, y: 0, zoom: 1 };
   let sequence = 0;
@@ -13,7 +13,8 @@
   }
 
   function newPage() {
-    return { id: id(), name: "", bgMode: "grid", objects: [], snapshot: null, viewport: { ...defaultViewport } };
+    return { id: id(), name: "", bgMode: "grid", objects: [], snapshot: null,
+      resources: [], answer: "", viewport: { ...defaultViewport } };
   }
 
   function point(p) {
@@ -67,6 +68,13 @@
   function validContent(page) {
     if (!page || !modes.includes(page.bgMode) || !Array.isArray(page.objects)
         || !page.objects.every(validObject)) return false;
+    if (page.answer !== undefined && (typeof page.answer !== "string" || page.answer.length > 400)) return false;
+    if (page.resources !== undefined) {
+      if (!Array.isArray(page.resources) || page.resources.length > 200 || !page.resources.every(item =>
+        item && Object.keys(item).length === 2 && ["lesson", "lab", "tool"].includes(item.kind)
+        && typeof item.id === "string" && /^[\p{L}\p{N}_.:-]{1,128}$/u.test(item.id))) return false;
+      if (new Set(page.resources.map(item => item.kind + ":" + item.id)).size !== page.resources.length) return false;
+    }
     const snapshot = page.snapshot;
     return snapshot === null || (snapshot && typeof snapshot.src === "string"
       && typeof snapshot.title === "string"
@@ -87,7 +95,7 @@
       };
       return { pages: [page], activeId: page.id };
     }
-    if (![2, version].includes(saved?.version) || !Array.isArray(saved.pages) || !saved.pages.length
+    if (![2, 3, version].includes(saved?.version) || !Array.isArray(saved.pages) || !saved.pages.length
         || !saved.pages.every(page => validContent(page) && typeof page.name === "string"
           && point(page.viewport) && typeof page.viewport.zoom === "number"
           && Math.abs(page.viewport.x) <= 1e6 && Math.abs(page.viewport.y) <= 1e6
@@ -113,13 +121,32 @@
       // Preserve an unreadable or newer workspace for recovery.
       if (current !== null && current !== lastValidSave && !migrate(JSON.parse(current))) return;
       const serialized = JSON.stringify({ version, pages, activeId });
-      window.localStorage.setItem(key, serialized);
+      if (current !== serialized) window.localStorage.setItem(key, serialized);
       lastValidSave = serialized;
       return true;
     } catch {
       // A blocked or full store leaves the last successful save intact.
       return false;
     }
+  }
+
+  function recoverable() {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null || raw === lastValidSave) return null;
+      try { return migrate(JSON.parse(raw)) ? null : raw; }
+      catch { return raw; }
+    } catch { return null; }
+  }
+
+  function recover(raw, { pages, activeId }) {
+    try {
+      if (raw === null || recoverable() !== raw) return false;
+      const next = JSON.stringify({ version, pages, activeId });
+      window.localStorage.setItem(key, next);
+      lastValidSave = next;
+      return true;
+    } catch { return false; }
   }
 
   function project(book) {
@@ -209,5 +236,6 @@
     };
   }
 
-  window.KAADoskaData = { modes, id, newPage, defaultViewport, migrate, load, save, history, workspace, project, importProject };
+  window.KAADoskaData = { modes, id, newPage, defaultViewport, migrate, load, save,
+    history, workspace, project, importProject, recoverable, recover };
 })();

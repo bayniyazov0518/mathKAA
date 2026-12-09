@@ -16,5 +16,6 @@
 | KAADoska v3.2.0 | In review | Codex / `feature/kaadoska-3.2.0` | Object editing, page isolation, viewport, pressure, migration and localization validated. |
 | KAADoska v3.3.0 | In review | Codex / `feature/kaadoska-3.3.0` | Drafting, linked geometry, graph analysis and formula rendering validated. |
 | KAADoska v3.4.0 | In review | Codex / `feature/kaadoska-3.4.0` | Board recording, exports, project import and embedded images validated. |
+| KAADoska v4.0.0 | In review | Codex / `feature/kaadoska-4.0.0` | Library, classroom tools, storage, accessibility and media regressions validated. |
 
 Before starting, record the assigned agent, branch, scope and acceptance checks. Move the task to review when the diff and verification results are ready. Record blockers and unfinished work in [HANDOVER.md](HANDOVER.md).

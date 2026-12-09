@@ -96,7 +96,21 @@
       update();
       get("FileStatus").textContent = fileStatus ? text(fileStatus) : "";
       get("StorageStatus").textContent = storageError ? text("fileStorage") : "";
+      get("Recovery").hidden = !storageError || data.recoverable() === null;
     }
+
+    get("RecoverDownload").addEventListener("click", () => {
+      const raw = data.recoverable();
+      if (raw !== null) files.download(new Blob([raw], { type: "text/plain;charset=utf-8" }), "recovery.txt");
+    });
+    get("RecoverReplace").addEventListener("click", () => {
+      const raw = data.recoverable();
+      if (raw === null) return;
+      actions.confirm("eboard.recoverConfirm", "eboard.recoverReplace", () => {
+        storageError = !data.recover(raw, actions.board);
+        localize();
+      });
+    });
 
     async function work(task) {
       fileButtons.forEach(button => { button.disabled = true; });
@@ -171,7 +185,7 @@
       });
     });
     localize();
-    return { localize, exportPng: () => work(() => exportFile("png")), storage(saved) {
+    return { localize, frame: controller.frame, exportPng: () => work(() => exportFile("png")), storage(saved) {
       storageError = !saved;
       localize();
     } };

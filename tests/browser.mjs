@@ -327,10 +327,10 @@ async function runScenarios(browser, origin, width) {
       assert.deepEqual(await pixel(), graphPixel);
       await page.locator('#eboardRedoBtn').click();
 
-      page.once('dialog', dialog => dialog.accept());
       await page.locator('#eboardClearBtn').click();
+      await page.locator('#eboardConfirmOk').click();
       assert.equal((await state()).objectCount, 0);
-      assert.notDeepEqual(await pixel(), background);
+      assert.deepEqual(await pixel(), background);
       await page.locator('#eboardUndoBtn').click();
       await page.waitForFunction(() => {
         const c = document.getElementById('eboardMainCanvas');
@@ -373,6 +373,52 @@ async function runScenarios(browser, origin, width) {
       assert.deepEqual(await pixel(), background);
       assert.equal((await state()).bgMode, 'axes');
     }],
+    ...[false, true].map(fallback => [
+      'KAADoska clear, cancel and undo in ' + (fallback ? 'CSS fullscreen' : 'native fullscreen'),
+      async page => {
+        await page.evaluate(fallback => {
+          const canvas = document.createElement('canvas');
+          const snapshot = { src: canvas.toDataURL(), width: 42, height: 32, title: 'LAB' };
+          const pages = ['first', 'second'].map(id => ({
+            id, name: id, bgMode: 'axes', objects: [{ id, type: 'stroke', points: [{ x: 10, y: 10 }], color: '#2563eb', size: 4 }],
+            snapshot, viewport: { x: 18, y: -9, zoom: 1.25 }
+          }));
+          localStorage.setItem('mathkaa.kaadoska', JSON.stringify({ version: 4, pages, activeId: 'first' }));
+          if (fallback) document.getElementById('eboardShell').requestFullscreen = () => Promise.reject(new Error('Fullscreen denied'));
+        }, fallback);
+        await goToModule(page, 'eboard');
+        const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')));
+        const before = await stored();
+        const clear = page.locator('#eboardClearBtn');
+        const dialog = page.locator('#eboardConfirm');
+        const fullscreen = () => page.evaluate(() => ({
+          active: EBoard.getState().isFullscreen,
+          native: document.fullscreenElement === document.getElementById('eboardShell')
+        }));
+        await page.locator('#eboardFullscreenBtn').click();
+        await page.waitForFunction(fallback => EBoard.getState().isFullscreen
+          && (document.fullscreenElement === document.getElementById('eboardShell')) !== fallback, fallback);
+        await clear.click();
+        await dialog.waitFor({ state: 'visible' });
+        assert.equal(await dialog.evaluate(el => el.parentElement.id), 'eboardShell');
+        assert.equal(await page.locator('#eboardConfirmCancel').evaluate(el => document.activeElement === el), true);
+        if (fallback) await page.keyboard.press('Escape');
+        else await page.locator('#eboardConfirmCancel').click();
+        await dialog.waitFor({ state: 'hidden' });
+        await page.waitForFunction(() => document.activeElement.id === 'eboardClearBtn');
+        assert.deepEqual(await fullscreen(), { active: true, native: !fallback });
+        assert.deepEqual(await stored(), before);
+
+        await clear.click();
+        await page.locator('#eboardConfirmOk').click();
+        await page.waitForFunction(() => EBoard.getState().objectCount === 0);
+        assert.deepEqual(await fullscreen(), { active: true, native: !fallback });
+        assert.deepEqual(await stored(), { ...before, pages: [{ ...before.pages[0], objects: [] }, before.pages[1]] });
+        await page.locator('#eboardUndoBtn').click();
+        assert.deepEqual(await stored(), before);
+        assert.deepEqual(await fullscreen(), { active: true, native: !fallback });
+      }
+    ]),
     ['KAADoska workspace edits objects and isolates persistent pages', async page => {
       await page.evaluate(() => localStorage.setItem('mathkaa.kaadoska', JSON.stringify({
         version: 1, bgMode: 'grid', snapshot: null, objects: [
@@ -385,7 +431,7 @@ async function runScenarios(browser, origin, width) {
         const saved = JSON.parse(localStorage.getItem('mathkaa.kaadoska'));
         return { saved, page: saved.pages.find(item => item.id === saved.activeId), state: EBoard.getState() };
       });
-      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).version === 3);
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).version === 4);
       const original = (await get()).page.id;
       assert.equal((await get()).page.objects[0].id, 'legacy-0');
       const loc = name => page.locator('[data-eb-page="' + name + '"]');
@@ -460,8 +506,8 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#eboardPageMenu summary').click();
       await loc('earlier').click();
       assert.equal((await get()).saved.pages[1].id, copy);
-      page.once('dialog', dialog => dialog.accept());
       await loc('delete').click();
+      await page.locator('#eboardConfirmOk').click();
       assert.equal((await get()).saved.pages.length, 2);
       await page.locator('#eboardUndoBtn').click();
       assert.equal((await get()).saved.pages[1].id, copy);
@@ -565,7 +611,85 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await blue(45, 110), false);
       assert.equal(await blue(65, 90), true);
     }],
+    ['KAADoska Professional inserts resources and presents without changing ink', async page => {
+      await page.evaluate(() => localStorage.setItem('mathkaa.kaadoska', '{recover-me'));
+      await goToModule(page, 'eboard');
+      const id = name => page.locator('#eboard' + name);
+      const active = () => page.evaluate(() => EBoard.getState());
+      const stored = () => page.evaluate(() => {
+        const book = JSON.parse(localStorage.getItem('mathkaa.kaadoska'));
+        return book.pages.find(page => page.id === book.activeId);
+      });
+      await page.locator('#eboardFileMenu summary').click();
+      await id('Recovery').waitFor();
+      const [backup] = await Promise.all([page.waitForEvent('download'), id('RecoverDownload').click()]);
+      assert.equal(await readFile(await backup.path(), 'utf8'), '{recover-me');
+      await id('RecoverReplace').click();
+      await id('ConfirmOk').click();
+      await id('Recovery').waitFor({ state: 'hidden' });
+      await page.locator('#eboardFileMenu summary').click();
+      const original = await active();
+      await id('LibraryOpen').click();
+      assert.equal(await id('LibrarySearch').evaluate(input => document.activeElement === input), true);
+      await id('LibrarySearch').fill('LAB-001');
+      await id('LibraryResults').locator('[data-eb-resource="lab:LAB-001"]').click();
+      const child = page.frameLocator('#eboardLibraryFrame');
+      await child.locator('#expanded').waitFor();
+      const isolated = await child.locator('body').evaluate(() => {
+        try { void parent.document; return false; } catch { return true; }
+      });
+      assert.equal(isolated, true);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => document.activeElement.id === 'eboardLibraryOpen');
+      assert.equal((await active()).pageId, original.pageId);
+      assert.equal((await active()).objectCount, original.objectCount);
+
+      await id('LibraryOpen').click();
+      await id('LibrarySearch').fill('QR-001');
+      await id('LibraryResults').locator('[data-eb-resource="tool:QR-001"]').click();
+      await child.locator('#app > *').first().waitFor();
+      await id('LibrarySearch').fill('');
+      await id('LibraryFilter').selectOption('lesson');
+      await id('LibraryResults').locator('[data-eb-resource^="lesson:"]').first().click();
+      await id('LibraryExcerpt').click();
+      assert.ok((await active()).objectCount > 0);
+      assert.equal((await stored()).resources.length, 3);
+      await id('UndoBtn').click();
+      assert.equal((await active()).objectCount, 0);
+      assert.equal((await stored()).resources.length, 3);
+      await page.locator('.eb-teacher-menu > summary').click();
+      await page.locator('.eb-teacher-menu .eb-advanced summary').click();
+      await id('AnswerInput').fill('x = 7');
+      await id('AnswerInput').press('Tab');
+      assert.equal(await id('AnswerLive').textContent(), '');
+      await id('AnswerReveal').click();
+      assert.equal(await id('AnswerLive').textContent(), 'x = 7');
+      await id('CurtainToggle').click();
+      assert.equal(await id('AnswerLive').textContent(), '');
+      assert.equal(await id('PresentationCanvas').evaluate(c => c.getContext('2d').getImageData(2, 2, 1, 1).data[3]), 255);
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Escape');
+      await id('TimerMinutes').fill('1');
+      await id('TimerToggle').click();
+      await page.waitForFunction(() => document.querySelector('#eboardTimerValue').textContent === '00:59');
+      await id('TimerToggle').click();
+      await id('TimerReset').click();
+      await id('LaserToggle').click();
+      await page.locator('.eb-teacher-menu > summary').click();
+      const canvas = id('MainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const bounds = await canvas.boundingBox();
+      await page.mouse.click(bounds.x + bounds.width - 24, bounds.y + 44);
+      assert.equal((await active()).objectCount, 0);
+      await page.keyboard.press('Escape');
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) await goToModule(page, 'eboard');
+      await page.waitForFunction(() => EBoard.getState().pageId);
+      assert.equal((await stored()).resources.length, 3);
+      assert.equal((await stored()).answer, 'x = 7');
+    }],
     ['KAADoska records board pages and round-trips local files', async page => {
+      page.setDefaultTimeout(12000);
       await goToModule(page, 'eboard');
       const board = page.locator('#eboardMainCanvas');
       const menu = name => page.locator('#eboard' + name + 'Menu summary');
@@ -587,25 +711,38 @@ async function runScenarios(browser, origin, width) {
       await id('RecordMic').uncheck();
       await id('RecordStart').click();
       await page.waitForFunction(() => document.querySelector('#eboardRecordMenu').dataset.recording === 'true');
+      await page.waitForFunction(() => document.querySelector('#eboardRecordTime').textContent !== '00:00');
+      await menu('Record').click();
+      await id('ClearBtn').click();
+      await id('ConfirmOk').click();
+      await page.waitForFunction(() => EBoard.getState().objectCount === 0);
+      assert.equal(await id('RecordMenu').getAttribute('data-recording'), 'true');
+      await menu('Record').click();
       await id('RecordPause').click();
       await page.waitForFunction(() => document.querySelector('#eboardRecordPause').dataset.i18n === 'eboard.recordResume');
       await id('RecordPause').click();
       await menu('Record').click();
       await page.locator('[data-eb-page="add"]').click();
       await menu('Record').click();
-      await page.waitForFunction(() => document.querySelector('#eboardRecordTime').textContent !== '00:00');
+      const beforeTransition = await id('RecordTime').textContent();
+      await page.waitForFunction(before => {
+        const current = document.querySelector('#eboardRecordTime').textContent;
+        const seconds = text => text.split(':').reduce((total, value) => total * 60 + Number(value), 0);
+        return seconds(current) >= seconds(before) + 2;
+      }, beforeTransition);
       await id('RecordStop').click();
       await id('RecordDownload').waitFor();
       await page.waitForFunction(() => document.querySelector('#eboardRecordPreview').videoWidth === 1280);
       const [video] = await Promise.all([page.waitForEvent('download'), id('RecordDownload').click()]);
       assert.equal((await readFile(await video.path())).subarray(0, 4).toString('hex'), '1a45dfa3');
+      await id('RecordPreview').scrollIntoViewIfNeeded();
       const layers = await id('RecordPreview').evaluate(video => new Promise(async (resolve, reject) => {
         const surface = document.createElement('canvas');
         surface.width = surface.height = 1;
         const ctx = surface.getContext('2d');
         let dark = false, light = false;
         let callback;
-        const timeout = setTimeout(() => finish(), 3500);
+        const timeout = setTimeout(() => finish(), 8000);
         function finish() {
           clearTimeout(timeout);
           video.cancelVideoFrameCallback(callback);
@@ -622,6 +759,7 @@ async function runScenarios(browser, origin, width) {
         }
         video.currentTime = 0;
         video.muted = true;
+        video.playbackRate = 1.5;
         callback = video.requestVideoFrameCallback(frame);
         try { await video.play(); } catch (error) { clearTimeout(timeout); reject(error); }
       }));

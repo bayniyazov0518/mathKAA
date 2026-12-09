@@ -287,6 +287,16 @@
     return (lesson.i18n && (lesson.i18n.uz || lesson.i18n.kaa || lesson.i18n.ru)) || {};
   }
 
+  window.KAADoskaLibrary?.configure(() => getAllLessons().map(lesson => {
+    const content = getLessonContent(lesson);
+    const notes = [content.objective,
+      ...(Array.isArray(content.stages) ? content.stages.flatMap(part => [part.stage, part.teacher]) : []),
+      content.tips].filter(value => typeof value === "string" && value.trim())
+      .slice(0, 24).map(value => value.slice(0, 1400));
+    return { id: lesson.id, title: content.title || lesson.id, notes,
+      file: lesson.isCustom ? null : resolveModuleResourcePath(lesson.lessonUrl, "lesson") };
+  }));
+
   function getEnvLabel(envKey) {
     const map = {
       numbers: t("visuals.envNumbers"),

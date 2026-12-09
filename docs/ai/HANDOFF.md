@@ -40,6 +40,13 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - Passed 16 regression tests, 9 static checks, 5 workspace checks and 90 Chromium scenarios across 360–1920px. WebM playback, MP4 export, recording denial, file validity and migration passed. Chromium synthetic microphone audio and mute passed.
 - Physical microphone, touch and stylus hardware were not tested. See [integration notes](../../modules/kaa-doska/INTEGRATION.md).
 
+## KAADoska v4.0.0 Professional
+
+- Codex added the board library, classroom overlays and storage recovery on `feature/kaadoska-4.0.0` from `dee805b`. See [integration notes](../../modules/kaa-doska/INTEGRATION.md).
+- Passed 18 regressions, 9 static checks, 5 workspace checks and all 95 Chromium browser cases across 360–1920px, including targeted retries for the narrow and desktop recording checks. Offline direct-file launch, fullscreen library and synthetic microphone cleanup passed.
+- A 30-second board-only WebM finalized after leaving KAADoska. Physical microphone, touch and stylus hardware and a full 45-minute recording were not tested.
+- Clear, page deletion, and storage recovery use a shared confirmation dialog mounted in the board shell. Clear removes only the active page’s drawing objects. Undo restores the objects while the background, viewport, other pages and recorder retain their state. Browser coverage exercises both native fullscreen and the CSS fallback.
+
 ## Handoff Template (Copy for Next Session)
 
 ```markdown

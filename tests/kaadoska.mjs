@@ -12,7 +12,7 @@ const window = {
 };
 const context = vm.createContext({ window, TextEncoder, URL, Blob,
   document: { currentScript: { src: 'https://board.invalid/modules/kaa-doska/board-files.js' } } });
-for (const file of ['math.js', 'constructions.js', 'formulas.js', 'board-files.js', 'board-data.js', 'geometry.js', 'recorder.js']) {
+for (const file of ['math.js', 'constructions.js', 'formulas.js', 'board-files.js', 'library.js', 'board-data.js', 'geometry.js', 'recorder.js']) {
   vm.runInContext(readFileSync(new URL('../modules/kaa-doska/' + file, import.meta.url), 'utf8'), context);
 }
 const { compile, trace, zeros } = window.KAADoskaMath;
@@ -159,7 +159,7 @@ test('v3.1.0 migrates in order and round-trips pages, viewport and object data',
   page.objects[0].pose = { x: 25, y: 4, angle: 0.2, scale: 1.6 };
   page.objects[0].locked = true;
   data.save(migrated);
-  assert.equal(JSON.parse(storage.get(key)).version, 3);
+  assert.equal(JSON.parse(storage.get(key)).version, 4);
   assert.equal(JSON.stringify(data.load()), JSON.stringify(migrated));
 
   for (const value of ['{', JSON.stringify({ version: 99 }),
@@ -191,9 +191,43 @@ test('editable projects round-trip images, viewport and legacy version 2', () =>
   assert.deepEqual(JSON.parse(JSON.stringify(imported.pages[0])), JSON.parse(JSON.stringify(page)));
   const older = { ...page, objects: [] };
   assert.equal(data.importProject(JSON.stringify({ version: 2, pages: [older], activeId: older.id })).activeId, page.id);
+  assert.equal(data.importProject(JSON.stringify({ version: 3, pages: [older], activeId: older.id })).activeId, page.id);
   page.objects[0].src = 'https://external.invalid/pixel.png';
   assert.equal(data.importProject(data.project({ pages: [page], activeId: page.id })), null);
   assert.equal(data.importProject(JSON.stringify({ version: 99 })), null);
+});
+
+test('library admits packaged HTML only and project resources cannot supply URLs', () => {
+  const source = 'https://board.invalid/demo/index.html';
+  const resolve = window.KAADoskaLibrary.packagedPath;
+  assert.equal(resolve('lab', 'modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html', source).hostname, 'board.invalid');
+  assert.equal(resolve('tool', '01/QR-001.html', source).pathname, '/demo/modules/kaa-qural/01/QR-001.html');
+  assert.match(resolve('lesson', 'lessons/Karakalpak sabaq.html', 'file:///MathKAA/index.html').href, /Karakalpak%20sabaq/);
+  for (const url of ['https://else.invalid/lessons/x.html', 'javascript:alert(1)', '../modules/kaa-sabaq/lessons/x.html',
+    'lessons/%2e%2e/x.html', 'lessons/x.html?returnTo=other', 'lessons/x.html#y', 'lessons/%5c..%5cx.html']) {
+    assert.equal(resolve('lesson', url, source), null, url);
+  }
+  const page = data.newPage();
+  page.resources = [{ kind: 'tool', id: 'QR-001' }];
+  assert.ok(data.importProject(data.project({ pages: [page], activeId: page.id })));
+  page.resources[0].url = 'https://else.invalid/';
+  assert.equal(data.importProject(data.project({ pages: [page], activeId: page.id })), null);
+});
+
+test('corrupt storage remains downloadable until an explicit recovery write', () => {
+  const key = 'mathkaa.kaadoska';
+  const raw = '{invalid';
+  const board = data.workspace(null, () => {});
+  storage.set(key, raw);
+  assert.equal(data.load(), null);
+  assert.equal(data.save(board), false);
+  assert.equal(storage.get(key), raw);
+  assert.equal(data.recoverable(), raw);
+  assert.equal(data.recover('different', board), false);
+  assert.equal(data.recover(raw, board), true);
+  assert.equal(data.load().activeId, board.activeId);
+  assert.equal(data.recoverable(), null);
+  storage.clear();
 });
 
 test('PDF export writes a page tree and byte-correct cross-reference', async () => {
