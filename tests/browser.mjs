@@ -480,6 +480,90 @@ async function runScenarios(browser, origin, width) {
       assert.deepEqual((await get()).state.viewport, viewport);
       assert.equal((await get()).state.objectCount, 1);
     }],
+    ['KAADoska drafts geometry, analyzes graphs and stores typeset formulas', async page => {
+      await goToModule(page, 'eboard');
+      const tool = name => page.evaluate(name => EBoard.setTool(name), name);
+      const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].objects);
+      await page.locator('#eboardAdvancedTools summary').first().click();
+      await page.locator('[data-eb-tool="ruler"]').click();
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      const x = box.x + box.width / 2, y = box.y + box.height / 2 - 60;
+      await page.mouse.move(x - 48, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 48, y);
+      await page.mouse.up();
+      assert.equal((await stored())[0].kind, 'ruler');
+      await tool('select');
+      await page.mouse.click(x, y);
+      assert.match(await page.locator('#eboardMeasurement').innerText(), /3 u/);
+      await page.locator('#eboardTraceGuide').click();
+      assert.equal((await stored())[1].type, 'line');
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal((await stored()).length, 1);
+
+      await tool('graph');
+      const expr = page.locator('#eboardGraphExpr');
+      await expr.fill('x');
+      await expr.press('Enter');
+      await tool('graph');
+      await expr.fill('a*x^2');
+      await page.locator('#eboardGraphPopover details').last().locator('summary').click();
+      await page.locator('#eboardGraphFrom').fill('-2');
+      await page.locator('#eboardGraphTo').fill('2');
+      await page.locator('#eboardAnalyze').click();
+      assert.match(await page.locator('#eboardGraphResults').innerText(), /0, 1/);
+      assert.equal(await page.locator('#eboardGraphResults tbody tr').count(), 9);
+      await expr.press('Enter');
+      assert.equal((await stored()).filter(obj => obj.type === 'graph').length, 2);
+
+      await tool('formula');
+      await page.locator('#eboardFormulaKind').selectOption('fraction');
+      const inputs = page.locator('#eboardFormulaFields input');
+      await inputs.nth(0).fill('x');
+      await inputs.nth(1).fill('2');
+      assert.equal(await page.locator('#eboardFormulaPreview').evaluate(c =>
+        c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((n, i) => i % 4 === 3 && n)), true);
+      await page.locator('#eboardFormulaPopover button[type="submit"]').click();
+      assert.deepEqual((await stored()).at(-1).formula, { kind: 'fraction', values: ['x', '2'] });
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) {
+        await goToModule(page, 'eboard');
+      }
+      await page.waitForFunction(() => EBoard.getState().objectCount === 4);
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      await canvas.scrollIntoViewIfNeeded();
+      const current = await canvas.boundingBox();
+      const middle = { x: current.x + current.width / 2, y: current.y + current.height / 2 };
+      async function draw(dx, dy, ex, ey) {
+        await page.mouse.move(middle.x + dx, middle.y + dy);
+        await page.mouse.down();
+        await page.mouse.move(middle.x + ex, middle.y + ey);
+        await page.mouse.up();
+      }
+      await tool('line');
+      await draw(-42, 45, 25, 45);
+      const source = (await stored()).at(-1);
+      await tool('select');
+      await page.mouse.click(middle.x - 8, middle.y + 45);
+      await tool('perpendicular');
+      await draw(45, 90, 62, 120);
+      assert.equal((await stored()).at(-1).reference, source.id);
+      const blue = (dx, dy) => canvas.evaluate((c, [x, y]) => {
+        const data = c.getContext('2d').getImageData(Math.round(c.width / 2 + x),
+          Math.round(c.height / 2 + y), 1, 1).data;
+        return data[0] < 95 && data[2] > 180;
+      }, [dx, dy]);
+      assert.equal(await blue(45, 110), true);
+      await tool('select');
+      await page.mouse.click(middle.x - 8, middle.y + 45);
+      await page.locator('#eboardObjectAngle').fill('90');
+      await page.locator('#eboardObjectAngle').press('Tab');
+      assert.equal(await blue(45, 110), false);
+      assert.equal(await blue(65, 90), true);
+    }],
     ['KAADoska captures pen pressure and pinch without stray ink', async page => {
       await goToModule(page, 'eboard');
       await page.locator('#eboardCollapseToolbarBtn').click();

@@ -42,8 +42,20 @@
         return [obj.x1, obj.y1, obj.x2, obj.y2].every(Number.isFinite);
       case "text":
         return point(obj) && typeof obj.text === "string";
+      case "construction": {
+        const n = obj.kind === "point" ? 1 : ["angle", "sector", "angleGuide"].includes(obj.kind) ? 3 : 2;
+        return window.KAADoskaConstructions.kinds.includes(obj.kind) && Array.isArray(obj.points)
+          && obj.points.length === n && obj.points.every(point)
+          && (!["parallel", "perpendicular"].includes(obj.kind) || Number.isFinite(obj.direction))
+          && (obj.yaw === undefined || Number.isFinite(obj.yaw));
+      }
+      case "formula":
+        return point(obj) && window.KAADoskaFormulas.valid(obj.formula);
       case "graph":
-        return Number.isInteger(obj.labelOffset) && Boolean(window.KAADoskaMath.compile(obj.expr));
+        return Number.isInteger(obj.labelOffset)
+          && (obj.parameters === undefined || (obj.parameters && ["a", "b", "c"].every(key =>
+            Number.isFinite(obj.parameters[key]) && Math.abs(obj.parameters[key]) <= 20)))
+          && Boolean(window.KAADoskaMath.compile(obj.expr, obj.parameters));
       default:
         return false;
     }

@@ -37,6 +37,12 @@
     if (obj.type === "graph") {
       left = top = -32;
       right = bottom = 32;
+    } else if (obj.type === "formula") {
+      const box = window.KAADoskaFormulas.layout(ctx, obj.formula, Math.max(16, obj.size * 4));
+      left = obj.x;
+      top = obj.y;
+      right = obj.x + box.width;
+      bottom = obj.y + box.height;
     } else if (obj.type === "text") {
       ctx.save();
       ctx.font = textFont(obj.size);
@@ -53,7 +59,7 @@
       top = obj.y1 - radius;
       bottom = obj.y1 + radius;
     } else {
-      const points = obj.points || [{ x: obj.x1, y: obj.y1 }, { x: obj.x2, y: obj.y2 }];
+      const points = (obj.type === "construction" ? window.KAADoskaConstructions.extents(obj) : obj.points) || [{ x: obj.x1, y: obj.y1 }, { x: obj.x2, y: obj.y2 }];
       for (const { x, y } of points) {
         left = Math.min(left, x);
         right = Math.max(right, x);
@@ -61,7 +67,8 @@
         bottom = Math.max(bottom, y);
       }
     }
-    const box = { left, right, top, bottom, x: (left + right) / 2, y: (top + bottom) / 2 };
+    const pivot = obj.type === "construction" ? obj.points[0] : null;
+    const box = { left, right, top, bottom, x: pivot?.x ?? (left + right) / 2, y: pivot?.y ?? (top + bottom) / 2 };
     boundsCache.set(obj, box);
     return box;
   }
@@ -96,6 +103,13 @@
     const pad = tolerance / transform.scale + obj.size / 2;
     if (obj.type === "graph") {
       return [-pad / 2, 0, pad / 2].some(dx => Math.abs(graphValue(local.x + dx) - local.y) <= pad);
+    }
+    if (["ray", "parallel", "perpendicular"].includes(obj.kind)) {
+      const [a, b] = window.KAADoskaConstructions.vertices(obj);
+      const theta = window.KAADoskaConstructions.direction(a, b);
+      const dx = local.x - a.x, dy = local.y - a.y;
+      return (obj.kind !== "ray" || dx * Math.cos(theta) + dy * Math.sin(theta) >= -pad)
+        && Math.abs(dy * Math.cos(theta) - dx * Math.sin(theta)) <= pad;
     }
     if (local.x < center.left - pad || local.x > center.right + pad
         || local.y < center.top - pad || local.y > center.bottom + pad) return false;

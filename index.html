@@ -373,6 +373,7 @@
                   <button type="button" class="eb-tool-btn" data-eb-tool="protractor" data-eb-icon="protractor"><span class="eb-lbl" data-i18n="eboard.toolProtractor">Transportir</span></button>
                 </div>
 
+                <div id="eboardAdvancedTools"></div>
                 <div class="eb-group-label" data-i18n="eboard.strokeLabel">Qalıńlıq:</div>
                 <input type="range" id="eboardStrokeSize" data-eb-label="eboard.strokeLabel" min="2" max="14" value="4" style="width:100%; margin-bottom:0.35rem;" />
                 <div class="eb-color-row" id="eboardColorSwatches"></div>
@@ -393,6 +394,19 @@
               <input type="text" id="eboardGraphExpr" class="form-control" value="2*x + 1" placeholder="2*x + 1, x^2 - 3, sin(x)" aria-describedby="eboardGraphHint eboardGraphError" maxlength="512" />
               <small id="eboardGraphHint" style="color:var(--text-muted);" data-i18n="eboard.graphHint">Mısalı: 2*x + 1, x^2 - 3, sin(x)</small>
               <small id="eboardGraphError" role="alert" hidden></small>
+              <details class="eb-advanced">
+                <summary data-i18n="eboard.graphParameters"></summary>
+                <div id="eboardGraphParameters"></div>
+              </details>
+              <details class="eb-advanced">
+                <summary data-i18n="eboard.graphAnalysis"></summary>
+                <div class="eb-analysis-range">
+                  <label><span data-i18n="eboard.graphFrom"></span><input id="eboardGraphFrom" type="number" value="-10" step="any" /></label>
+                  <label><span data-i18n="eboard.graphTo"></span><input id="eboardGraphTo" type="number" value="10" step="any" /></label>
+                </div>
+                <button id="eboardAnalyze" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.calculate"></button>
+                <div id="eboardGraphResults" aria-live="polite"></div>
+              </details>
               <div style="display:flex; justify-content:flex-end; gap:0.4rem;">
                 <button type="button" class="btn btn-sm btn-outline" id="eboardGraphCancelBtn" data-i18n="eboard.cancelBtn">Biykar</button>
                 <button type="submit" class="btn btn-sm btn-primary" data-i18n="eboard.graphAddBtn">Doskaǵa qosıw</button>
@@ -410,12 +424,28 @@
               </div>
             </form>
 
+            <form class="eb-popover" id="eboardFormulaPopover">
+              <strong data-i18n="eboard.formulaEditor"></strong>
+              <select id="eboardFormulaKind" data-eb-label="eboard.formulaEditor"></select>
+              <div id="eboardFormulaFields"></div>
+              <canvas id="eboardFormulaPreview" width="480" height="130" data-eb-label="eboard.formulaPreview"></canvas>
+              <div class="eb-object-actions">
+                <button id="eboardFormulaCancel" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.cancelBtn"></button>
+                <button type="submit" class="btn btn-sm btn-primary" data-i18n="eboard.textAddBtn"></button>
+              </div>
+            </form>
             <aside class="eb-object-properties" id="eboardProperties" data-eb-label="eboard.properties" hidden>
               <div class="eb-property-fields">
                 <label><span data-i18n="eboard.objectColor"></span><input id="eboardObjectColor" type="color" /></label>
                 <label><span data-i18n="eboard.objectWidth"></span><input id="eboardObjectSize" type="number" min="2" max="14" step="1" /></label>
                 <label><span data-i18n="eboard.objectScale"></span><input id="eboardObjectScale" type="number" min="10" max="1200" step="1" /></label>
                 <label><span data-i18n="eboard.objectAngle"></span><input id="eboardObjectAngle" type="number" min="-180" max="180" step="1" /></label>
+              </div>
+              <output id="eboardMeasurement"></output>
+              <div id="eboardSpecialProperties">
+                <button id="eboardTraceGuide" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.traceGuide" hidden></button>
+                <button id="eboardEditGraph" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.editGraph" hidden></button>
+                <label id="eboardSolidControl" hidden><span data-i18n="eboard.solidYaw"></span><input id="eboardSolidYaw" type="range" min="-180" max="180" value="32" /></label>
               </div>
               <div class="eb-object-actions">
                 <button type="button" class="eb-icon-btn" data-eb-object="lock" data-eb-icon="lock" data-eb-label="eboard.lock"></button>
@@ -832,9 +862,12 @@
   <script defer src="modules/kaa-sabaq/generator.js"></script>
   <script defer src="modules/kaa-sabaq/exporter.js"></script>
   <script defer src="modules/kaa-doska/math.js"></script>
+  <script defer src="modules/kaa-doska/constructions.js"></script>
+  <script defer src="modules/kaa-doska/formulas.js"></script>
   <script defer src="modules/kaa-doska/board-data.js"></script>
   <script defer src="modules/kaa-doska/geometry.js"></script>
   <script defer src="modules/kaa-doska/workspace-ui.js"></script>
+  <script defer src="modules/kaa-doska/advanced-ui.js"></script>
   <script defer src="modules/kaa-doska/eboard.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>

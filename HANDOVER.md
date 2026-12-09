@@ -62,3 +62,9 @@ storage migration. Changes cover the board module, its markup, icons and
 styles, locales, version metadata and tests. Integration details and browser
 results are in [INTEGRATION.md](modules/kaa-doska/INTEGRATION.md) and
 [the project handoff](docs/ai/HANDOFF.md).
+
+## KAADoska v3.3.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.3.0`, base `186aa2a`. Board tools, renderers, parser,
+storage validation, markup, styles, localized strings and regression tests were
+updated. Validation and LAB-003 timing are in the [project handoff](docs/ai/HANDOFF.md).

@@ -11,12 +11,62 @@ const window = {
   }
 };
 const context = vm.createContext({ window });
-for (const file of ['math.js', 'board-data.js', 'geometry.js']) {
+for (const file of ['math.js', 'constructions.js', 'formulas.js', 'board-data.js', 'geometry.js']) {
   vm.runInContext(readFileSync(new URL('../modules/kaa-doska/' + file, import.meta.url), 'utf8'), context);
 }
-const { compile, trace } = window.KAADoskaMath;
+const { compile, trace, zeros } = window.KAADoskaMath;
 const data = window.KAADoskaData;
 const geo = window.KAADoskaGeometry;
+
+test('parameter functions and numerical analysis separate roots from poles', () => {
+  const fn = compile('a(x-b)^2+c', { a: 2, b: 0.371, c: 0 });
+  assert.ok(Math.abs(zeros(fn, -2, 2)[0] - 0.371) < 1e-7);
+  assert.deepEqual(Array.from(zeros(compile('1/(x-0.371)'), -2, 2)), []);
+  assert.deepEqual(Array.from(zeros(compile('1e-30/(x-0.371)'), -2, 2)), []);
+  assert.deepEqual(Array.from(zeros(() => 1e-13, -2, 2)), []);
+  assert.ok(Math.abs(zeros(compile('sqrt(x-0.371)'), -2, 2)[0] - 0.371) < 1e-9);
+  assert.deepEqual(Array.from(zeros(compile('(x-0.371)^2+0.000000001'), -2, 2)), []);
+  assert.deepEqual(Array.from(zeros(x => x ** 2 - 2 * x, -1, 3)), [0, 2]);
+  assert.equal(zeros(() => 0, -1, 1), null);
+});
+
+test('drafting geometry constrains direction and measures in graph units', () => {
+  const { constrain, metrics, snap } = window.KAADoskaConstructions;
+  const a = { x: 0, y: 0 }, b = { x: 96, y: 0 }, c = { x: 0, y: 128 };
+  const right = constrain(a, { x: 70, y: 35 }, Math.PI / 2);
+  assert.ok(Math.abs(right.x) < 1e-12 && Math.abs(right.y - 35) < 1e-12);
+  assert.equal(snap({ x: 94, y: 1 }, [b], 32, 4).x, 96);
+  assert.equal(snap({ x: 65, y: 41 }, [], 32, 4).y, 32);
+  assert.equal(metrics({ type: 'construction', kind: 'angle', points: [a, b, c] }).angle, 90);
+  const triangle = metrics({ type: 'polygon', points: [a, b, c] });
+  assert.equal(triangle.area, 6);
+  assert.equal(triangle.perimeter, 12);
+  assert.equal(metrics({ type: 'construction', kind: 'sector', points: [a, b, c] }).area, 9 * Math.PI / 4);
+});
+
+test('formula templates lay out canvas strokes and persist as structured objects', () => {
+  const formulas = window.KAADoskaFormulas;
+  const lines = [], glyphs = [];
+  const ctx = { save() {}, restore() {}, beginPath() {}, moveTo() {}, stroke() {},
+    lineTo: (...args) => lines.push(args), measureText: str => ({ width: str.length * 10 }),
+    fillText: (...args) => glyphs.push(args) };
+  const fraction = { kind: 'fraction', values: ['x', '2'] };
+  const layout = formulas.layout(ctx, fraction, 24);
+  layout.draw(0, 0);
+  assert.equal(lines.length, 1);
+  assert.ok(glyphs[0][2] < glyphs[1][2]);
+  for (const [kind, fields] of Object.entries(formulas.fields)) {
+    const value = { kind, values: fields.map(() => 'x') };
+    assert.equal(formulas.valid(value), true);
+    assert.ok(formulas.layout(ctx, value, 24).width > 0);
+  }
+  const book = data.workspace(null, () => {});
+  book.patch({ objects: [{ id: 'fraction', type: 'formula', formula: fraction, color: '#2563eb', size: 4, x: 5, y: 2 },
+    { id: 'guide', type: 'construction', kind: 'ruler', color: '#2563eb', size: 4, points: [{ x: 0, y: 0 }, { x: 32, y: 0 }] }] });
+  data.save(book);
+  assert.equal(data.load().pages[0].objects[1].kind, 'ruler');
+  storage.clear();
+});
 
 test('parser keeps mathematical precedence, functions and implicit multiplication', () => {
   assert.equal(compile('f(X) = -X^2 + 2^3^2 + 2x(x+1)')(3), 527);

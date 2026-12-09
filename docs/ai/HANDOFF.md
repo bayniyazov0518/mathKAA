@@ -28,6 +28,12 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - Passed 10 regression tests, 9 static checks, 5 workspace checks and 80 Chromium checks across 360–1920px. The 1024px LAB-003 navigation timeout cleared on retry. Localization parity holds at 615 keys per language.
 - See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md) for storage migration and script order. Physical touch and stylus hardware were not tested.
 
+## KAADoska v3.3.0
+
+- Codex added drafting instruments, linked geometry, shape and solid tools, graph analysis, and visual formulas on `feature/kaadoska-3.3.0` from `186aa2a`.
+- Passed 13 regressions, 9 static checks, 5 workspace checks and Chromium QA across 360–1920px. Four timed LAB-003 reruns passed. Shell load took 535–655 ms and lab interaction took 1.86–2.46 s. The prior shell-navigation timeout did not recur.
+- See [integration notes](../../modules/kaa-doska/INTEGRATION.md). Physical drafting on touch and pen devices was not tested.
+
 ## Handoff Template (Copy for Next Session)
 
 ```markdown

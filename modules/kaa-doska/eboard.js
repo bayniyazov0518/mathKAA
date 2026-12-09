@@ -14,6 +14,9 @@
   const math = window.KAADoskaMath;
   const data = window.KAADoskaData;
   const geo = window.KAADoskaGeometry;
+  const drafting = window.KAADoskaConstructions;
+  const formulas = window.KAADoskaFormulas;
+  let advanced, constructionAngle, constructionReference, preferredReference;
   let board = data.workspace(null, onBoardChange);
   let ui;
   let selectedId, selectedPage, selectionAnchor, drag, draft, pan, pinch, spaceHeld;
@@ -238,7 +241,7 @@
   }
 
   function graphFunction(obj) {
-    if (!graphFunctions.has(obj)) graphFunctions.set(obj, math.compile(obj.expr));
+    if (!graphFunctions.has(obj)) graphFunctions.set(obj, math.compile(obj.expr, obj.parameters));
     return graphFunctions.get(obj);
   }
 
@@ -256,7 +259,20 @@
     ctx.restore();
   }
 
+  function constrained(obj, seen = new Set()) {
+    if (!obj.reference || seen.has(obj.id)) return obj;
+    const upstream = state.objects.find(item => item.id === obj.reference);
+    if (!upstream) return obj;
+    seen.add(obj.id);
+    const reference = constrained(draft?.id === upstream.id ? draft : upstream, seen);
+    const points = editablePoints(reference, true);
+    if (points.length < 2) return obj;
+    return { ...obj, direction: drafting.direction(...points) + geo.pose(reference).angle - geo.pose(obj).angle
+      + (obj.kind === "perpendicular" ? Math.PI / 2 : 0) };
+  }
+
   function drawObject(ctx, obj) {
+    obj = constrained(obj);
     ctx.save();
     if (obj.pose) {
       const { x, y, angle, scale } = obj.pose;
@@ -272,7 +288,15 @@
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    if (obj.type === "stroke" || obj.type === "erase") {
+    if (obj.type === "construction") {
+      const start = geo.toWorld(obj.points[0], geo.bounds(obj, ctx), geo.pose(obj));
+      const origin = geo.world(view, state.viewport, { x: 0, y: 0 });
+      const reach = (geo.distance(start, origin) + Math.hypot(view.w, view.h) / state.viewport.zoom) / geo.pose(obj).scale;
+      drafting.draw(ctx, obj, reach);
+    } else if (obj.type === "formula") {
+      ctx.lineWidth = Math.max(1, obj.size / 3);
+      formulas.layout(ctx, obj.formula, Math.max(16, obj.size * 4)).draw(obj.x, obj.y);
+    } else if (obj.type === "stroke" || obj.type === "erase") {
       const erase = obj.type === "erase";
       if (erase) ctx.globalCompositeOperation = "destination-out";
       const width = erase ? Math.max(16, obj.size * 3.5) : obj.size * (obj.marker ? 2.4 : 1);
@@ -525,9 +549,11 @@
     selectionAnchor = local;
     renderPreview(null);
     ui?.update();
+    advanced?.update(selectedObject() ? constrained(selectedObject()) : null);
   }
 
   function selectionFrame(obj) {
+    obj = constrained(obj);
     const center = geo.bounds(obj, prevCtx);
     let { left, right, top, bottom } = center;
     if (obj.type === "graph" && selectionAnchor) {
@@ -544,7 +570,8 @@
       corners: [point(left - px, top - py), point(right + px, top - py),
         point(right + px, bottom + py), point(left - px, bottom + py)],
       top: point((left + right) / 2, top - py),
-      rotate: point((left + right) / 2, top - py - 25 / density)
+      rotate: point((left + right) / 2, top - py - 25 / density),
+      vertices: controlPoints(obj).map(p => point(p.x, p.y))
     };
   }
 
@@ -573,7 +600,43 @@
         prevCtx.stroke();
       }
     }
+    if (!obj.locked) {
+      prevCtx.fillStyle = "#0d9488";
+      for (const vertex of frame.vertices) {
+        prevCtx.beginPath();
+        prevCtx.arc(vertex.x, vertex.y, 5, 0, Math.PI * 2);
+        prevCtx.fill();
+      }
+    }
     prevCtx.restore();
+  }
+
+  function editablePoints(obj, resolved = false) {
+    if (!resolved) obj = constrained(obj);
+    if (obj.type === "construction") return drafting.vertices(obj).slice(0, obj.points.length);
+    if (obj.type === "polygon") return obj.points;
+    if (["line", "vector", "circle", "rect", "triangle"].includes(obj.type)) {
+      return [{ x: obj.x1, y: obj.y1 }, { x: obj.x2, y: obj.y2 }];
+    }
+    return [];
+  }
+
+  function controlPoints(obj) {
+    if (["pentagon", "hexagon"].includes(obj.kind)) return obj.points;
+    return editablePoints(obj);
+  }
+
+  function lineReference(obj) {
+    return obj && (["line", "vector"].includes(obj.type)
+      || ["ray", "parallel", "perpendicular"].includes(obj.kind));
+  }
+
+  function snapped(point, exclude) {
+    const [grid, nearby] = advanced?.snap() || [];
+    const targets = nearby ? state.objects.filter(obj => obj.id !== exclude).flatMap(obj =>
+      (obj.type === "construction" ? drafting.vertices(obj) : editablePoints(obj))
+        .map(p => geo.toWorld(p, geo.bounds(obj, mainCtx), geo.pose(obj)))) : [];
+    return drafting.snap(point, targets, grid ? unit : 0, 12 / state.viewport.zoom);
   }
 
   function startSelection(pos, pixel) {
@@ -581,6 +644,12 @@
     if (current && !current.locked) {
       const frame = selectionFrame(current);
       const near = point => geo.distance(point, pixel) <= 13;
+      const handleDistance = Math.min(...[...frame.corners, frame.rotate].map(p => geo.distance(p, pixel)));
+      const index = frame.vertices.findIndex(p => near(p) && geo.distance(p, pixel) < handleDistance);
+      if (index !== -1) {
+        drag = { kind: "vertex", original: current, start: pos, index };
+        return;
+      }
       const kind = near(frame.rotate) ? "rotate" : frame.corners.some(near) ? "resize" : "";
       if (kind) {
         drag = { kind, original: current, start: pos };
@@ -588,7 +657,7 @@
       }
     }
     const obj = state.objects.findLast(obj => obj.type !== "erase"
-      && geo.hit(obj, pos, 10 / state.viewport.zoom, mainCtx, x => -unit * graphFunction(obj)(x / unit)));
+      && geo.hit(constrained(obj), pos, 10 / state.viewport.zoom, mainCtx, x => -unit * graphFunction(obj)(x / unit)));
     const local = obj?.type === "graph" ? geo.toLocal(pos, geo.bounds(obj, mainCtx), geo.pose(obj)) : undefined;
     selectObject(obj, local);
     if (obj && !obj.locked) drag = { kind: "move", original: obj, start: pos };
@@ -597,7 +666,18 @@
   function updateDraft(pos) {
     const { kind, original, start } = drag;
     if (!draft && geo.distance(start, pos) * state.viewport.zoom < 2) return;
-    draft = { ...original, pose: geo.dragPose(kind, original, geo.bounds(original, mainCtx), start, pos) };
+    const center = geo.bounds(original, mainCtx);
+    if (kind === "vertex") {
+      const points = [...controlPoints(original)];
+      points[drag.index] = geo.toLocal(snapped(pos, original.id), center, geo.pose(original));
+      draft = original.points ? { ...original, points } : { ...original,
+        x1: points[0].x, y1: points[0].y, x2: points[1].x, y2: points[1].y };
+      const pivot = geo.bounds(draft, mainCtx);
+      const anchor = geo.toWorld(pivot, center, geo.pose(original));
+      draft.pose = { ...geo.pose(original), x: anchor.x - pivot.x, y: anchor.y - pivot.y };
+    } else {
+      draft = { ...original, pose: geo.dragPose(kind, original, center, start, pos) };
+    }
     renderAll();
     renderPreview(null);
   }
@@ -651,7 +731,7 @@
       return;
     }
 
-    if (state.tool === "graph" || state.tool === "protractor") return;
+    if (["graph", "protractor", "formula"].includes(state.tool)) return;
     state.pointerId = e.pointerId;
     mainCanvas.setPointerCapture(e.pointerId);
     if (state.tool === "pen" || state.tool === "marker" || state.tool === "eraser") {
@@ -664,8 +744,16 @@
         protectedIds: state.tool === "eraser" ? state.objects.filter(obj => obj.locked).map(obj => obj.id) : undefined
       };
       renderPreview(state.activeStroke);
-    } else if (["line", "vector", "circle", "rect", "triangle"].includes(state.tool)) {
-      state.dragStart = pos;
+    } else if (drafting.kinds.includes(state.tool) || ["line", "vector", "circle", "rect", "triangle"].includes(state.tool)) {
+      state.dragStart = snapped(pos);
+      if (["parallel", "perpendicular"].includes(state.tool)) {
+        const reference = state.objects.find(obj => obj.id === preferredReference && lineReference(obj))
+          || state.objects.findLast(lineReference);
+        const points = reference ? editablePoints(reference) : [{ x: 0, y: 0 }, { x: 1, y: 0 }];
+        constructionReference = reference?.id;
+        constructionAngle = drafting.direction(...points) + (reference ? geo.pose(reference).angle : 0)
+          + (state.tool === "perpendicular" ? Math.PI / 2 : 0);
+      }
     }
   }
 
@@ -711,17 +799,20 @@
       return;
     }
 
-    if (state.dragStart) {
-      renderPreview({
-        type: state.tool,
-        x1: state.dragStart.x,
-        y1: state.dragStart.y,
-        x2: pos.x,
-        y2: pos.y,
-        color: state.color,
-        size: state.size
-      });
+    if (state.dragStart) renderPreview(drawing(snapped(pos)));
+  }
+
+  function drawing(end) {
+    const start = state.dragStart;
+    const style = { color: state.color, size: state.size };
+    if (!drafting.kinds.includes(state.tool)) return { ...style, type: state.tool,
+      x1: start.x, y1: start.y, x2: end.x, y2: end.y };
+    const kind = state.tool;
+    const points = kind === "point" ? [end] : [start, end];
+    if (["angle", "angleGuide", "sector"].includes(kind)) {
+      points.splice(1, 0, { x: start.x + geo.distance(start, end), y: start.y });
     }
+    return { ...style, type: "construction", kind, points, direction: constructionAngle, reference: constructionReference };
   }
 
   function onPointerUp(e) {
@@ -736,7 +827,7 @@
       updateDraft(getCanvasPos(e));
       const result = draft;
       draft = drag = null;
-      if (result) modifySelection({ pose: result.pose });
+      if (result) modifySelection(result);
       return;
     }
     if (state.protractor.dragging) {
@@ -754,7 +845,7 @@
     if (state.tool === "polygon") {
       const last = state.polyPoints.at(-1);
       if (!last || Math.hypot(last.x - pos.x, last.y - pos.y) > 3) {
-        state.polyPoints.push(pos);
+        state.polyPoints.push(snapped(pos));
       }
       previewPolygon(state.polyPoints);
       return;
@@ -769,17 +860,9 @@
       return;
     }
     if (state.dragStart) {
-      if (geo.distance(pos, state.dragStart) * state.viewport.zoom > 3) {
-        pushObject({
-          type: state.tool,
-          x1: state.dragStart.x,
-          y1: state.dragStart.y,
-          x2: pos.x,
-          y2: pos.y,
-          color: state.color,
-          size: state.size
-        });
-      }
+      const end = snapped(pos);
+      if (state.tool === "point" || geo.distance(end, state.dragStart) * state.viewport.zoom > 3) pushObject(drawing(end));
+      constructionAngle = constructionReference = undefined;
       state.dragStart = null;
       renderPreview(null);
     }
@@ -802,6 +885,7 @@
     state.pointerId = null;
     state.activeStroke = null;
     state.dragStart = null;
+    constructionAngle = constructionReference = undefined;
     if (state.protractor.dragging) {
       Object.assign(state.protractor, protractorStart, { dragging: false });
       protractorStart = null;
@@ -850,6 +934,7 @@
     renderPreview(state.preview);
     renderProtractor();
     ui?.update();
+    advanced?.update(selectedObject() ? constrained(selectedObject()) : null);
   }
 
   function pushObject(obj, mode = state.bgMode) {
@@ -971,20 +1056,23 @@
 
   /* ================= POPOVERS & TOOLS ================= */
   function openPopover(id) {
-    ["eboardGraphPopover", "eboardTextPopover"].forEach((pid) => {
+    ["eboardGraphPopover", "eboardTextPopover", "eboardFormulaPopover"].forEach((pid) => {
       const el = document.getElementById(pid);
       if (el) el.classList.toggle("open", pid === id);
     });
   }
 
   function closePopovers() {
-    ["eboardGraphPopover", "eboardTextPopover"].forEach((pid) => {
+    ["eboardGraphPopover", "eboardTextPopover", "eboardFormulaPopover"].forEach((pid) => {
       const el = document.getElementById(pid);
       if (el) el.classList.remove("open");
     });
   }
 
   function setTool(toolName) {
+    const previousSelection = selectedObject();
+    preferredReference = ["parallel", "perpendicular"].includes(toolName) && lineReference(previousSelection)
+      ? previousSelection.id : undefined;
     cancelGesture();
     if (toolName !== "graph") setGraphError(false);
     if (toolName !== "select") selectObject(null);
@@ -1000,7 +1088,11 @@
       renderProtractor();
     }
     if (toolName === "graph") {
+      advanced?.startGraph();
       openPopover("eboardGraphPopover");
+    } else if (toolName === "formula") {
+      advanced?.startFormula();
+      openPopover("eboardFormulaPopover");
     } else if (toolName !== "text") {
       closePopovers();
     }
@@ -1161,6 +1253,8 @@
       updateToolbarLabel();
       setGraphError(graphInvalid);
       ui.localize();
+      advanced.localize();
+      advanced.update(selectedObject());
       return;
     }
 
@@ -1180,6 +1274,44 @@
       selected: selectedObject, resetSession, navigate, zoom: zoomBy,
       resetViewport: () => setViewport({ ...data.defaultViewport }),
       modify: modifySelection, object: objectAction
+    });
+    advanced = window.KAADoskaAdvancedUI.create(tr, {
+      tool: setTool, selected: selectedObject, modify: modifySelection,
+      graphs: () => state.objects.filter(object => object.type === "graph"),
+      editGraph(obj) {
+        advanced.startGraph(obj);
+        setGraphError(false);
+        openPopover("eboardGraphPopover");
+      },
+      openFormula: () => openPopover("eboardFormulaPopover"),
+      formula(model, target) {
+        if (target) {
+          const obj = state.objects.find(obj => obj.id === target);
+          if (obj?.type === "formula" && !obj.locked) {
+            changeBoard({ objects: state.objects.map(item => item === obj ? { ...obj, formula: model } : item) });
+          }
+        } else {
+          const pos = geo.world(view, state.viewport, { x: view.w * 0.44, y: view.h * 0.42 });
+          pushObject({ type: "formula", formula: model, ...pos, color: state.color, size: Math.max(4, state.size) });
+        }
+        setTool("select");
+        selectObject(state.objects.find(obj => obj.id === target) || state.objects.at(-1));
+      },
+      traceGuide() {
+        const object = selectedObject();
+        if (!object || !drafting.guides.includes(object.kind)) return;
+        const [a, b, c] = drafting.vertices(object);
+        const style = { id: data.id(), color: state.color, size: state.size };
+        const replacement = object.kind === "angleGuide" ? { type: "construction", kind: "angle", points: [a, b, c] }
+          : object.kind === "squareGuide" ? { type: "polygon", points: [a, b, c], closed: true }
+            : { type: object.kind === "compass" ? "circle" : "line", x1: a.x, y1: a.y, x2: b.x, y2: b.y };
+        const mark = { ...replacement, ...style };
+        const center = geo.bounds(mark, mainCtx);
+        const pivot = geo.toWorld(center, geo.bounds(object, mainCtx), geo.pose(object));
+        mark.pose = { ...geo.pose(object), x: pivot.x - center.x, y: pivot.y - center.y };
+        pushObject(mark);
+        selectObject(mark);
+      }
     });
     ui.localize();
     syncBackgroundButtons();
@@ -1201,7 +1333,7 @@
     }
 
     // Tool buttons
-    document.querySelectorAll("#eboardToolbar [data-eb-tool]").forEach((btn) => {
+    document.querySelectorAll("#eboardToolbar [data-eb-tool][data-eb-icon]").forEach((btn) => {
       btn.addEventListener("click", () => setTool(btn.dataset.ebTool));
     });
 
@@ -1242,15 +1374,17 @@
     document.getElementById("eboardGraphExpr")?.addEventListener("input", () => setGraphError(false));
     document.getElementById("eboardGraphPopover")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const expr = (document.getElementById("eboardGraphExpr")?.value || "").trim();
-      const fn = math.compile(expr);
+      const { expr, parameters, fn, editing } = advanced.graphDraft();
       setGraphError(!fn);
       if (!fn) return;
-      const mode = ["white", "grid"].includes(state.bgMode) ? "axes" : state.bgMode;
-      const labelOffset = state.objects.filter(o => o.type === "graph").length;
-      const graph = { type: "graph", expr, color: state.color, size: 3, labelOffset };
-      graphFunctions.set(graph, fn);
-      pushObject(graph, mode);
+      const existing = state.objects.find(obj => obj.id === editing && !obj.locked);
+      if (existing) {
+        changeBoard({ objects: state.objects.map(obj => obj === existing ? { ...obj, expr, parameters } : obj) });
+      } else {
+        const mode = ["white", "grid"].includes(state.bgMode) ? "axes" : state.bgMode;
+        const labelOffset = state.objects.filter(obj => obj.type === "graph").length;
+        pushObject({ type: "graph", expr, parameters, color: state.color, size: 3, labelOffset }, mode);
+      }
       closePopovers();
       setTool("pen");
     });
