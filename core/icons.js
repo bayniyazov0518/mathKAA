@@ -73,6 +73,24 @@
     clock: `<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v4.8l3.2 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
   };
 
+  const BOARD_PATHS = {
+    select: "M5 3l14 10-7 1-3 6z", pan: "M12 22c-4 0-6-2-7-5l-2-4c-.7-2 1-3 2-2l3 3V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v5-2a1.5 1.5 0 0 1 3 0v6c0 4-2 7-8 7Z",
+    pen: "M4 20l1-5L17 3l4 4L9 19zM14 6l4 4", marker: "M6 13l9-9 5 5-9 9-5-5Zm1 1-3 4 2 2 4-3M3 22h11",
+    eraser: "M3 13l9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-8 8H9zM8 8l9 9M10 20h12",
+    text: "M5 6V4h14v2M12 4v16m-4 0h8", line: "M4 20L20 4", vector: "M4 20L20 4m-7 0h7v7",
+    circle: "M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z", rect: "M3 6h18v12H3z", triangle: "M12 4l9 16H3z",
+    polygon: "M12 3l9 7-4 11H7L3 10z", graph: "M3 3v18h18M6 15c5 5 6-10 11-10 2 0 3 2 4 4",
+    protractor: "M3 18a9 9 0 1 1 18 0H3Zm5-6 2 3m6-3-2 3m-2-6v3", add: "M5 12h14m-7-7v14",
+    minus: "M5 12h14", previous: "m15 5-7 7 7 7", next: "m9 5 7 7-7 7",
+    menu: "M4 6h16M4 12h16M4 18h16", duplicate: "M8 8h12v12H8zM16 4H4v12",
+    delete: "M3 6h18m-13 0V3h8v3m-11 0 1 15h12l1-15M10 10v7m4-7v7",
+    lock: "M6 10h12v11H6zm2 0V7a4 4 0 1 1 8 0v3m-4 5v2",
+    unlock: "M6 10h12v11H6zm2 0V7a4 4 0 0 1 7-2m-3 10v2"
+  };
+  for (const [id, d] of Object.entries(BOARD_PATHS)) {
+    ICON_SHAPES["board-" + id] = `<path d="${d}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
   function render(id) {
     const inner = ICON_SHAPES[id] || ICON_SHAPES.home;
     return `<svg class="mk-svg mk-svg-${id}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;

@@ -340,7 +340,7 @@
           </div>
 
           <div class="eboard-stage" id="eboardStage">
-            <canvas id="eboardMainCanvas"></canvas>
+            <canvas id="eboardMainCanvas" tabindex="0" data-eb-label="eboard.canvasLabel"></canvas>
             <canvas id="eboardPreviewCanvas"></canvas>
             <canvas id="eboardProtractorCanvas"></canvas>
 
@@ -353,26 +353,28 @@
               <div class="eb-toolbar-body">
                 <div class="eb-group-label" data-i18n="eboard.grpDraw">Sızıw</div>
                 <div class="eb-tools-grid">
-                  <button type="button" class="eb-tool-btn active" data-eb-tool="pen">✏️<span class="eb-lbl" data-i18n="eboard.toolPen">Qálem</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="marker">🖍️<span class="eb-lbl" data-i18n="eboard.toolMarker">Marker</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="eraser">🧽<span class="eb-lbl" data-i18n="eboard.toolEraser">Óshirgish</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="text">T$<span class="eb-lbl" data-i18n="eboard.toolText">Tekst/$</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="select" data-eb-icon="select"><span class="eb-lbl" data-i18n="eboard.toolSelect"></span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="pan" data-eb-icon="pan"><span class="eb-lbl" data-i18n="eboard.toolPan"></span></button>
+                  <button type="button" class="eb-tool-btn active" data-eb-tool="pen" data-eb-icon="pen"><span class="eb-lbl" data-i18n="eboard.toolPen">Qálem</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="marker" data-eb-icon="marker"><span class="eb-lbl" data-i18n="eboard.toolMarker">Marker</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="eraser" data-eb-icon="eraser"><span class="eb-lbl" data-i18n="eboard.toolEraser">Óshirgish</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="text" data-eb-icon="text"><span class="eb-lbl" data-i18n="eboard.toolText">Tekst/$</span></button>
                 </div>
 
                 <div class="eb-group-label" data-i18n="eboard.grpGeo">Geometriya</div>
                 <div class="eb-tools-grid">
-                  <button type="button" class="eb-tool-btn" data-eb-tool="line">╱<span class="eb-lbl" data-i18n="eboard.toolLine">Sızıq</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="vector">↗<span class="eb-lbl" data-i18n="eboard.toolVector">Vektor</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="circle">◯<span class="eb-lbl" data-i18n="eboard.toolCircle">Sheńber</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="rect">▭<span class="eb-lbl" data-i18n="eboard.toolRect">Tórtmúyesh</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="triangle">△<span class="eb-lbl" data-i18n="eboard.toolTriangle">Úshmúyesh</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="polygon">⬠<span class="eb-lbl" data-i18n="eboard.toolPolygon">Kópmúyesh</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="graph">📈<span class="eb-lbl" data-i18n="eboard.toolGraph">f(x) Grafik</span></button>
-                  <button type="button" class="eb-tool-btn" data-eb-tool="protractor">📐<span class="eb-lbl" data-i18n="eboard.toolProtractor">Transportir</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="line" data-eb-icon="line"><span class="eb-lbl" data-i18n="eboard.toolLine">Sızıq</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="vector" data-eb-icon="vector"><span class="eb-lbl" data-i18n="eboard.toolVector">Vektor</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="circle" data-eb-icon="circle"><span class="eb-lbl" data-i18n="eboard.toolCircle">Sheńber</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="rect" data-eb-icon="rect"><span class="eb-lbl" data-i18n="eboard.toolRect">Tórtmúyesh</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="triangle" data-eb-icon="triangle"><span class="eb-lbl" data-i18n="eboard.toolTriangle">Úshmúyesh</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="polygon" data-eb-icon="polygon"><span class="eb-lbl" data-i18n="eboard.toolPolygon">Kópmúyesh</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="graph" data-eb-icon="graph"><span class="eb-lbl" data-i18n="eboard.toolGraph">f(x) Grafik</span></button>
+                  <button type="button" class="eb-tool-btn" data-eb-tool="protractor" data-eb-icon="protractor"><span class="eb-lbl" data-i18n="eboard.toolProtractor">Transportir</span></button>
                 </div>
 
                 <div class="eb-group-label" data-i18n="eboard.strokeLabel">Qalıńlıq:</div>
-                <input type="range" id="eboardStrokeSize" min="2" max="14" value="4" style="width:100%; margin-bottom:0.35rem;" />
+                <input type="range" id="eboardStrokeSize" data-eb-label="eboard.strokeLabel" min="2" max="14" value="4" style="width:100%; margin-bottom:0.35rem;" />
                 <div class="eb-color-row" id="eboardColorSwatches"></div>
 
                 <div class="eb-group-label" data-i18n="eboard.grpBg">Doska fonı</div>
@@ -408,8 +410,51 @@
               </div>
             </form>
 
+            <aside class="eb-object-properties" id="eboardProperties" data-eb-label="eboard.properties" hidden>
+              <div class="eb-property-fields">
+                <label><span data-i18n="eboard.objectColor"></span><input id="eboardObjectColor" type="color" /></label>
+                <label><span data-i18n="eboard.objectWidth"></span><input id="eboardObjectSize" type="number" min="2" max="14" step="1" /></label>
+                <label><span data-i18n="eboard.objectScale"></span><input id="eboardObjectScale" type="number" min="10" max="1200" step="1" /></label>
+                <label><span data-i18n="eboard.objectAngle"></span><input id="eboardObjectAngle" type="number" min="-180" max="180" step="1" /></label>
+              </div>
+              <div class="eb-object-actions">
+                <button type="button" class="eb-icon-btn" data-eb-object="lock" data-eb-icon="lock" data-eb-label="eboard.lock"></button>
+                <button type="button" class="eb-icon-btn" data-eb-object="duplicate" data-eb-icon="duplicate" data-eb-label="eboard.duplicate"></button>
+                <button type="button" class="eb-icon-btn" data-eb-object="delete" data-eb-icon="delete" data-eb-label="eboard.delete"></button>
+              </div>
+            </aside>
             <div class="eb-status-pill" id="eboardStatusPill">Tayar</div>
           </div>
+          <footer class="eb-workspace-bar" id="eboardWorkspaceBar">
+            <div class="eb-workspace-group">
+              <button type="button" class="eb-icon-btn" data-eb-page="previous" data-eb-icon="previous" data-eb-label="eboard.pagePrevious"></button>
+              <select id="eboardPageSelect" data-eb-label="eboard.pages"></select>
+              <button type="button" class="eb-icon-btn" data-eb-page="next" data-eb-icon="next" data-eb-label="eboard.pageNext"></button>
+              <button type="button" class="eb-icon-btn eb-add-page" data-eb-page="add" data-eb-icon="add" data-eb-label="eboard.pageAdd"></button>
+              <details class="eb-workspace-menu" id="eboardPageMenu">
+                <summary class="eb-icon-btn" data-eb-icon="menu" data-eb-label="eboard.pageOptions"></summary>
+                <div class="eb-workspace-panel">
+                  <label for="eboardPageName" data-i18n="eboard.pageName"></label>
+                  <input id="eboardPageName" type="text" maxlength="80" />
+                  <div class="eb-page-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-page="earlier" data-i18n="eboard.pageEarlier"></button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-page="later" data-i18n="eboard.pageLater"></button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-page="duplicate" data-i18n="eboard.duplicate"></button>
+                    <button type="button" class="btn btn-sm btn-danger-ghost" data-eb-page="delete" data-i18n="eboard.delete"></button>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="eb-workspace-group eb-zoom-controls">
+              <button type="button" class="eb-icon-btn" data-eb-zoom="out" data-eb-icon="minus" data-eb-label="eboard.zoomOut"></button>
+              <button type="button" class="eb-icon-btn" id="eboardZoomValue" data-eb-zoom="reset" data-eb-label="eboard.zoomReset"></button>
+              <button type="button" class="eb-icon-btn" data-eb-zoom="in" data-eb-icon="add" data-eb-label="eboard.zoomIn"></button>
+              <details class="eb-workspace-menu eb-shortcuts">
+                <summary class="eb-icon-btn" data-i18n="eboard.shortcuts"></summary>
+                <div class="eb-workspace-panel" data-i18n="eboard.shortcutHelp"></div>
+              </details>
+            </div>
+          </footer>
         </div>
       </section>
 
@@ -788,6 +833,8 @@
   <script defer src="modules/kaa-sabaq/exporter.js"></script>
   <script defer src="modules/kaa-doska/math.js"></script>
   <script defer src="modules/kaa-doska/board-data.js"></script>
+  <script defer src="modules/kaa-doska/geometry.js"></script>
+  <script defer src="modules/kaa-doska/workspace-ui.js"></script>
   <script defer src="modules/kaa-doska/eboard.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>

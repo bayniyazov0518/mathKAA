@@ -300,7 +300,7 @@ async function runScenarios(browser, origin, width) {
         ctx.fillRect(0, 0, 120, 200);
         EBoard.loadSnapshot(snapshot.toDataURL(), 'LAB');
       });
-      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).snapshot);
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].snapshot);
       await page.waitForFunction(() => {
         const c = document.getElementById('eboardMainCanvas');
         return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 40, 1, 1).data[0] === 223;
@@ -371,6 +371,159 @@ async function runScenarios(browser, origin, width) {
       });
       assert.deepEqual(await pixel(), background);
       assert.equal((await state()).bgMode, 'axes');
+    }],
+    ['KAADoska workspace edits objects and isolates persistent pages', async page => {
+      await page.evaluate(() => localStorage.setItem('mathkaa.kaadoska', JSON.stringify({
+        version: 1, bgMode: 'grid', snapshot: null, objects: [
+          { type: 'stroke', color: '#2563eb', size: 4, points: [{ x: 40, y: 75 }] }
+        ]
+      })));
+      await goToModule(page, 'eboard');
+      const canvas = page.locator('#eboardMainCanvas');
+      const get = () => page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('mathkaa.kaadoska'));
+        return { saved, page: saved.pages.find(item => item.id === saved.activeId), state: EBoard.getState() };
+      });
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).version === 2);
+      const original = (await get()).page.id;
+      assert.equal((await get()).page.objects[0].id, 'legacy-0');
+      const loc = name => page.locator('[data-eb-page="' + name + '"]');
+      await loc('add').click();
+      const second = (await get()).page.id;
+      assert.notEqual(second, original);
+      assert.equal((await get()).page.objects.length, 0);
+      await page.locator('#eboardPageMenu summary').click();
+      await page.locator('#eboardPageName').fill('Doska 2');
+      await page.locator('#eboardPageName').press('Enter');
+      assert.equal((await get()).page.name, 'Doska 2');
+      await page.locator('#eboardPageMenu summary').click();
+      await page.locator('[data-eb-tool="rect"]').click();
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      const at = (dx, dy) => [box.x + box.width / 2 + dx, box.y + box.height / 2 + dy];
+      const drag = async (x, y, dx, dy) => {
+        await page.mouse.move(...at(x, y));
+        await page.mouse.down();
+        await page.mouse.move(...at(x + dx, y + dy), { steps: 6 });
+        await page.mouse.up();
+      };
+      await drag(-46, -80, 82, 58);
+      assert.equal((await get()).page.objects[0].type, 'rect');
+      await page.keyboard.press('v');
+      await drag(-5, -51, 22, 8);
+      let [rect] = (await get()).page.objects;
+      assert.ok(Math.abs(rect.pose.x - 22) < 2 && Math.abs(rect.pose.y - 8) < 2);
+      await drag(65, -7, 20, 16);
+      [rect] = (await get()).page.objects;
+      assert.ok(rect.pose.scale > 1.1, 'The resize handle should increase the scale');
+      await page.locator('#eboardObjectAngle').fill('45');
+      await page.locator('#eboardObjectAngle').press('Tab');
+      assert.equal((await get()).page.objects[0].pose.angle, Math.PI / 4);
+      const lock = page.locator('[data-eb-object="lock"]');
+      await lock.click();
+      assert.equal((await get()).page.objects[0].locked, true);
+      assert.equal(await page.locator('#eboardObjectScale').isDisabled(), true);
+      assert.equal(await page.locator('[data-eb-object="delete"]').isDisabled(), true);
+      await drag(17, -43, 30, 0);
+      assert.deepEqual((await get()).page.objects[0].pose, { ...rect.pose, angle: Math.PI / 4 });
+      await lock.click();
+      await page.locator('[data-eb-object="duplicate"]').click();
+      assert.equal((await get()).page.objects.length, 2);
+      await page.locator('[data-eb-object="delete"]').click();
+      assert.equal((await get()).page.objects.length, 1);
+      await canvas.focus();
+      await page.keyboard.press('Control+z');
+      assert.equal((await get()).page.objects.length, 2);
+      await page.keyboard.press('Control+Shift+z');
+      assert.equal((await get()).page.objects.length, 1);
+
+      await page.keyboard.press('h');
+      await drag(0, -82, 40, 18);
+      assert.ok(Math.abs((await get()).page.viewport.x + 40) < 2);
+      await page.locator('[data-eb-zoom="in"]').click();
+      const viewport = (await get()).page.viewport;
+      assert.equal(viewport.zoom, 1.25);
+      await loc('previous').click();
+      assert.equal((await get()).page.id, original);
+      assert.equal((await get()).page.viewport.zoom, 1);
+      assert.equal((await get()).page.objects.length, 1);
+      await loc('next').click();
+      assert.deepEqual((await get()).page.viewport, viewport);
+
+      await page.locator('#eboardPageMenu summary').click();
+      await loc('duplicate').click();
+      const copy = (await get()).page.id;
+      assert.notEqual(copy, second);
+      assert.equal((await get()).page.objects.length, 1);
+      await page.locator('#eboardPageMenu summary').click();
+      await loc('earlier').click();
+      assert.equal((await get()).saved.pages[1].id, copy);
+      page.once('dialog', dialog => dialog.accept());
+      await loc('delete').click();
+      assert.equal((await get()).saved.pages.length, 2);
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal((await get()).saved.pages[1].id, copy);
+      await page.locator('#eboardRedoBtn').click();
+      assert.equal((await get()).saved.pages.length, 2);
+      await page.locator('#eboardPageSelect').selectOption(second);
+      for (const [lang, text] of [['uz', 'Sahifa qo‘shish'], ['ru', 'Добавить страницу'], ['kaa', 'Bet qosıw']]) {
+        await page.locator('[data-lang="' + lang + '"]').evaluate(button => button.click());
+        assert.equal(await loc('add').getAttribute('aria-label'), text);
+        assert.equal((await get()).page.name, 'Doska 2');
+      }
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) {
+        await goToModule(page, 'eboard');
+      }
+      await page.waitForFunction(id => EBoard.getState().pageId === id, second);
+      assert.deepEqual((await get()).state.viewport, viewport);
+      assert.equal((await get()).state.objectCount, 1);
+    }],
+    ['KAADoska captures pen pressure and pinch without stray ink', async page => {
+      await goToModule(page, 'eboard');
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = await canvas.boundingBox();
+      const cx = x + width / 2;
+      const cy = y + height / 2;
+      const cdp = await page.context().newCDPSession(page);
+      const pen = (type, offset, force, buttons) => cdp.send('Input.dispatchMouseEvent', {
+        type, x: cx + offset, y: cy, pointerType: 'pen', force, buttons,
+        button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1
+      });
+      try {
+        await pen('mousePressed', -35, 0.2, 1);
+        await pen('mouseMoved', 15, 0.8, 1);
+        await pen('mouseReleased', 15, 0, 0);
+        const points = await page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].objects[0].points);
+        assert.ok(points.some(p => Math.abs(p.pressure - 0.2) < 0.02));
+        assert.ok(points.some(p => Math.abs(p.pressure - 0.8) < 0.02));
+
+        const ink = () => canvas.evaluate(c => Array.from(c.getContext('2d').getImageData(
+          Math.floor(c.width / 2 - 6), Math.floor(c.height / 2), 1, 1).data));
+        const strokePixel = await ink();
+        assert.ok(strokePixel[2] > 180 && strokePixel[0] < 80);
+        await page.evaluate(() => EBoard.setTool('select'));
+        await page.mouse.click(cx - 6, cy);
+        await page.locator('[data-eb-object="lock"]').click();
+        await page.evaluate(() => EBoard.setTool('eraser'));
+        await page.mouse.click(cx - 6, cy);
+        assert.deepEqual(await ink(), strokePixel, 'The eraser must preserve locked ink');
+
+        await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
+        const touch = (type, offsets) => cdp.send('Input.dispatchTouchEvent', {
+          type, touchPoints: offsets.map((dx, id) => ({ x: cx + dx, y: cy - 50, id }))
+        });
+        await touch('touchStart', [-25, 25]);
+        await touch('touchMove', [-50, 50]);
+        await touch('touchEnd', []);
+        await page.waitForFunction(() => EBoard.getState().viewport.zoom > 1.8);
+        assert.equal(await page.evaluate(() => EBoard.getState().objectCount), 2);
+      } finally {
+        await cdp.detach();
+      }
     }]
   ];
 

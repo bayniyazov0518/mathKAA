@@ -7,13 +7,17 @@
   "use strict";
 
   const PALETTE = [
-    "#0f172a", "#dc2626", "#2563eb", "#059669",
-    "#d97706", "#7c3aed", "#0891b2", "#ffffff"
+    "#0f172a", "#dc2626", "#2563eb", "#0d9488",
+    "#f59e0b", "#7c3aed", "#0891b2", "#ffffff"
   ];
 
   const math = window.KAADoskaMath;
   const data = window.KAADoskaData;
-  const history = data.history(onBoardChange);
+  const geo = window.KAADoskaGeometry;
+  let board = data.workspace(null, onBoardChange);
+  let ui;
+  let selectedId, selectedPage, selectionAnchor, drag, draft, pan, pinch, spaceHeld;
+  const touches = new Map();
   const graphFunctions = new WeakMap();
   const graphPaths = new WeakMap();
   const unit = 32;
@@ -22,15 +26,16 @@
     tool: "pen",
     color: "#2563eb",
     size: 4,
-    bgMode: "grid",
-    objects: [],
+    get bgMode() { return board.page.bgMode; },
+    get objects() { return board.page.objects; },
+    get viewport() { return board.page.viewport; },
     pointerId: null,
     preview: null,
     activeStroke: null,
     dragStart: null,
     polyPoints: [],
     pendingTextPos: null,
-    snapshot: null,
+    get snapshot() { return board.page.snapshot; },
     isFullscreen: false,
     protractor: {
       visible: false,
@@ -46,7 +51,7 @@
   };
 
   let mainCanvas, previewCanvas, protCanvas;
-  let mainCtx, prevCtx, protCtx, inkCanvas, inkCtx;
+  let mainCtx, prevCtx, protCtx, inkCanvas, inkCtx, layerCanvas, layerCtx;
   let view = { w: 800, h: 520, cx: 400, cy: 260, dpr: 1 };
   let snapshotImg, displayedSnapshot, pendingSnapshot, protractorStart;
   let fullscreenFallback = false;
@@ -55,7 +60,8 @@
 
   function tr(key, fallback) {
     const val = state.tFn ? state.tFn(key) : undefined;
-    return typeof val === "string" ? val : (fallback || key);
+    return typeof val === "string" && val !== key ? val
+      : window.TRANSLATIONS?.kaa?.eboard?.[key.split(".").at(-1)] || fallback || key;
   }
 
   function resizeCanvases() {
@@ -65,7 +71,7 @@
     const { width: w, height: h } = rect;
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    [mainCanvas, previewCanvas, protCanvas, inkCanvas].forEach(c => {
+    [mainCanvas, previewCanvas, protCanvas, inkCanvas, layerCanvas].filter(Boolean).forEach(c => {
       const width = Math.round(w * dpr);
       const height = Math.round(h * dpr);
       if (c.width !== width) c.width = width;
@@ -83,7 +89,9 @@
 
   function worldSpace(ctx) {
     screenSpace(ctx);
-    ctx.translate(view.cx, view.cy);
+    const { x, y, zoom } = state.viewport;
+    ctx.translate(view.cx - x * zoom, view.cy - y * zoom);
+    ctx.scale(zoom, zoom);
   }
 
   /* ================= BACKGROUND RENDERING ================= */
@@ -92,16 +100,17 @@
     ctx.fillStyle = isChalk ? "#0f172a" : "#ffffff";
     ctx.fillRect(0, 0, w + 1, h + 1);
 
+    const { x: cx, y: cy } = geo.screen(view, state.viewport, { x: 0, y: 0 });
+    const step = unit * state.viewport.zoom;
     if (state.bgMode === "grid" || state.bgMode === "axes") {
-      const { cx, cy } = view;
       ctx.strokeStyle = isChalk ? "rgba(148,163,184,0.16)" : "rgba(148,163,184,0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      for (let x = cx % unit; x < w; x += unit) {
+      for (let x = cx % step; x < w; x += step) {
         ctx.moveTo(x, 0);
         ctx.lineTo(x, h);
       }
-      for (let y = cy % unit; y < h; y += unit) {
+      for (let y = cy % step; y < h; y += step) {
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
       }
@@ -109,8 +118,6 @@
     }
 
     if (state.bgMode === "axes") {
-      const { cx, cy } = view;
-      const ticks = Math.ceil(Math.max(cx, cy) / unit);
       ctx.strokeStyle = "#334155";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -133,18 +140,18 @@
 
       ctx.font = "600 11px Inter, sans-serif";
       ctx.fillStyle = "#475569";
-      for (let i = -ticks; i <= ticks; i++) {
-        if (i === 0) continue;
-        const px = cx + i * unit;
-        const py = cy - i * unit;
-        if (px > 18 && px < w - 18) {
-          ctx.fillRect(px, cy - 3, 1, 6);
-          if (i % 2 === 0) ctx.fillText(String(i), px - 4, cy + 15);
-        }
-        if (py > 18 && py < h - 18) {
-          ctx.fillRect(cx - 3, py, 6, 1);
-          if (i % 2 === 0) ctx.fillText(String(i), cx + 7, py + 4);
-        }
+      const labels = Math.ceil(36 / step);
+      for (let i = Math.ceil(-cx / step); i * step + cx < w - 18; i++) {
+        const px = cx + i * step;
+        if (!i || px < 18) continue;
+        ctx.fillRect(px, cy - 3, 1, 6);
+        if (i % labels === 0) ctx.fillText(String(i), px - 4, cy + 15);
+      }
+      for (let i = Math.ceil((cy - h) / step); cy - i * step > 18; i++) {
+        const py = cy - i * step;
+        if (!i || py > h - 18) continue;
+        ctx.fillRect(cx - 3, py, 6, 1);
+        if (i % labels === 0) ctx.fillText(String(i), cx + 7, py + 4);
       }
       ctx.fillText("O", cx - 13, cy + 14);
       ctx.fillText("X", w - 16, cy - 8);
@@ -153,19 +160,20 @@
 
     if (snapshotImg?.naturalWidth) {
       const { width: dw, height: dh } = state.snapshot;
-      const dx = (w - dw) / 2;
-      const dy = (h - dh) / 2;
+      const dx = -dw / 2;
+      const dy = -dh / 2;
       ctx.save();
+      worldSpace(ctx);
       ctx.strokeStyle = "rgba(79,70,229,0.35)";
       ctx.lineWidth = 2;
       ctx.drawImage(snapshotImg, dx, dy, dw, dh);
       ctx.strokeRect(dx, dy, dw, dh);
       if (state.snapshot.title) {
         ctx.fillStyle = "rgba(15,23,42,0.82)";
-        ctx.fillRect(dx, Math.max(4, dy - 26), Math.min(dw, 380), 24);
+        ctx.fillRect(dx, dy - 26, Math.min(dw, 380), 24);
         ctx.fillStyle = "#f8fafc";
         ctx.font = "700 12px Inter, sans-serif";
-        ctx.fillText(state.snapshot.title, dx + 8, Math.max(20, dy - 10));
+        ctx.fillText(state.snapshot.title, dx + 8, dy - 10);
       }
       ctx.restore();
     }
@@ -181,6 +189,11 @@
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.beginPath();
+    if (pts.some(point => point.pressure !== undefined)) {
+      drawPressureStroke(ctx, pts, color, size);
+      ctx.restore();
+      return;
+    }
     if (pts.length === 1) {
       ctx.arc(pts[0].x, pts[0].y, size / 2, 0, Math.PI * 2);
       ctx.fillStyle = color;
@@ -200,6 +213,35 @@
     ctx.restore();
   }
 
+  function drawPressureStroke(ctx, points, color, size) {
+    const radius = p => size * (0.25 + 0.5 * (p.pressure ?? 0.5));
+    ctx.fillStyle = color;
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      const r = radius(p);
+      ctx.moveTo(p.x + r, p.y);
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      const previous = points[i - 1];
+      if (!previous) continue;
+      const d = geo.distance(p, previous);
+      if (!d) continue;
+      const nx = (previous.y - p.y) / d;
+      const ny = (p.x - previous.x) / d;
+      const start = radius(previous);
+      ctx.moveTo(previous.x + nx * start, previous.y + ny * start);
+      ctx.lineTo(previous.x - nx * start, previous.y - ny * start);
+      ctx.lineTo(p.x - nx * r, p.y - ny * r);
+      ctx.lineTo(p.x + nx * r, p.y + ny * r);
+      ctx.closePath();
+    }
+    ctx.fill();
+  }
+
+  function graphFunction(obj) {
+    if (!graphFunctions.has(obj)) graphFunctions.set(obj, math.compile(obj.expr));
+    return graphFunctions.get(obj);
+  }
+
   function drawArrowHead(ctx, x1, y1, x2, y2, size, color) {
     const angle = Math.atan2(y2 - y1, x2 - x1);
     const len = Math.max(11, size * 2.8);
@@ -216,6 +258,14 @@
 
   function drawObject(ctx, obj) {
     ctx.save();
+    if (obj.pose) {
+      const { x, y, angle, scale } = obj.pose;
+      const center = geo.bounds(obj, ctx);
+      ctx.translate(center.x + x, center.y + y);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+      ctx.translate(-center.x, -center.y);
+    }
     ctx.strokeStyle = obj.color || "#2563eb";
     ctx.fillStyle = obj.color || "#2563eb";
     ctx.lineWidth = obj.size || 3;
@@ -260,19 +310,25 @@
       if (obj.closed) ctx.closePath();
       ctx.stroke();
     } else if (obj.type === "text") {
-      ctx.font = `700 ${Math.max(16, obj.size * 3.5)}px "Plus Jakarta Sans", "Inter", sans-serif`;
+      ctx.font = geo.textFont(obj.size);
       ctx.fillText(obj.text, obj.x, obj.y);
     } else if (obj.type === "graph") {
-      if (!graphFunctions.has(obj)) graphFunctions.set(obj, math.compile(obj.expr));
-      const fn = graphFunctions.get(obj);
+      const fn = graphFunction(obj);
       if (fn) {
+        const center = geo.bounds(obj, ctx);
+        const corners = [0, view.w].flatMap(x => [0, view.h].map(y =>
+          geo.toLocal(geo.world(view, state.viewport, { x, y }), center, geo.pose(obj)).x));
+        const left = Math.floor(Math.min(...corners) / unit) * unit;
+        const right = Math.ceil(Math.max(...corners) / unit) * unit;
+        const density = state.viewport.zoom * geo.pose(obj).scale;
+        const sampleStep = geo.clamp(2 / density, 0.25, 12);
         let graph = graphPaths.get(obj);
-        if (graph?.width !== view.w) {
-          graph = { width: view.w, path: new Path2D() };
-          math.trace(graph.path, fn, -view.cx, view.cx, unit);
+        if (!graph || graph.left !== left || graph.right !== right || graph.sampleStep !== sampleStep) {
+          graph = { left, right, sampleStep, path: new Path2D() };
+          math.trace(graph.path, fn, left, right, unit, sampleStep);
           graphPaths.set(obj, graph);
         }
-        ctx.lineWidth = 2.8;
+        ctx.lineWidth = obj.size * 2.8 / 3;
         ctx.stroke(graph.path);
       }
     }
@@ -285,20 +341,51 @@
     screenSpace(mainCtx);
     drawBackground(mainCtx, w, h);
 
-    screenSpace(inkCtx);
-    inkCtx.clearRect(0, 0, w + 1, h + 1);
-    worldSpace(inkCtx);
-    state.objects.forEach(obj => drawObject(inkCtx, obj));
-    if (state.activeStroke?.type === "erase") drawObject(inkCtx, state.activeStroke);
+    const objects = state.objects.map(obj => obj.id === draft?.id ? draft : obj);
+    if (state.activeStroke?.type === "erase") objects.push(state.activeStroke);
+    resetInk(inkCtx);
+    if (objects.some(obj => obj.protectedIds?.length)) {
+      renderProtectedInk(objects);
+    } else {
+      objects.forEach(obj => drawObject(inkCtx, obj));
+    }
     mainCtx.drawImage(inkCanvas, 0, 0, inkCanvas.width / view.dpr, inkCanvas.height / view.dpr);
 
     mainCtx.font = "700 13px 'JetBrains Mono', monospace";
-    for (const obj of state.objects) {
+    let labelRow = 0;
+    for (const obj of objects) {
       if (obj.type !== "graph") continue;
       mainCtx.fillStyle = obj.color;
-      mainCtx.fillText("y = " + obj.expr, 18, 28 + obj.labelOffset * 20);
+      mainCtx.fillText("y = " + obj.expr, 18, 28 + labelRow++ * 20);
     }
     updateUndoRedoButtons();
+  }
+
+  function resetInk(ctx) {
+    screenSpace(ctx);
+    ctx.clearRect(0, 0, view.w + 1, view.h + 1);
+    worldSpace(ctx);
+  }
+
+  function renderProtectedInk(objects) {
+    // Replay each layer against later masks that apply to it, then composite in draw order.
+    if (!layerCtx) {
+      layerCanvas = document.createElement("canvas");
+      layerCanvas.width = mainCanvas.width;
+      layerCanvas.height = mainCanvas.height;
+      layerCtx = layerCanvas.getContext("2d");
+    }
+    const erasures = objects.flatMap((obj, i) => obj.type === "erase" ? [{ mask: obj, i }] : []);
+    screenSpace(inkCtx);
+    objects.forEach((obj, i) => {
+      if (obj.type === "erase") return;
+      resetInk(layerCtx);
+      drawObject(layerCtx, obj);
+      for (const { mask, i: index } of erasures) {
+        if (index > i && !mask.protectedIds?.includes(obj.id)) drawObject(layerCtx, mask);
+      }
+      inkCtx.drawImage(layerCanvas, 0, 0, layerCanvas.width / view.dpr, layerCanvas.height / view.dpr);
+    });
   }
 
   function renderPreview(obj) {
@@ -312,6 +399,7 @@
       worldSpace(prevCtx);
       drawObject(prevCtx, obj);
     }
+    drawSelection();
   }
 
   /* ================= PROTRACTOR OVERLAY ================= */
@@ -366,9 +454,19 @@
   }
 
   /* ================= POINTER EVENTS (MOUSE / TOUCH / STYLUS) ================= */
-  function getCanvasPos(e) {
+  function pointerPixel(e) {
     const r = mainCanvas.getBoundingClientRect();
-    return { x: e.clientX - r.left - view.cx, y: e.clientY - r.top - view.cy };
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function getCanvasPos(e) {
+    return geo.world(view, state.viewport, pointerPixel(e));
+  }
+
+  function strokePoint(e) {
+    const point = getCanvasPos(e);
+    if (e.pointerType === "pen") point.pressure = geo.clamp(e.pressure, 0, 1);
+    return point;
   }
 
   function isInsideProtractor(pos) {
@@ -376,10 +474,172 @@
     return Math.hypot(pos.x - state.protractor.x, pos.y - state.protractor.y) <= state.protractor.radius * 0.85;
   }
 
-  function onPointerDown(e) {
-    if (!e.isPrimary || e.button !== 0 || state.pointerId !== null) return;
+  function setViewport(next, persist = true) {
+    next = { ...next, x: geo.clamp(next.x, -1e6, 1e6), y: geo.clamp(next.y, -1e6, 1e6) };
+    board.setViewport(next, persist);
+    refreshWorkspace();
+  }
+
+  function zoomAt(pixel, zoom) {
+    setViewport(geo.anchoredViewport(view, geo.world(view, state.viewport, pixel), pixel, zoom));
+  }
+
+  function zoomBy(factor) {
+    zoomAt({ x: view.cx, y: view.cy }, state.viewport.zoom * factor);
+  }
+
+  function touchPair() {
+    const [a, b] = touches.values();
+    return { pixel: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, distance: Math.max(1, geo.distance(a, b)) };
+  }
+
+  function startTouch(e) {
+    if (e.pointerType !== "touch") return false;
+    if (touches.size >= 2) return true;
+    touches.set(e.pointerId, pointerPixel(e));
+    if (touches.size < 2) return false;
     e.preventDefault();
+    cancelGesture(undefined, true);
+    const { pixel, distance } = touchPair();
+    pinch = { original: state.viewport, anchor: geo.world(view, state.viewport, pixel), distance };
+    for (const id of touches.keys()) mainCanvas.setPointerCapture(id);
+    return true;
+  }
+
+  function endTouch(e, cancelled) {
+    if (!touches.delete(e.pointerId) || !pinch) return false;
+    const { original } = pinch;
+    pinch = null;
+    if (cancelled) setViewport(original);
+    else data.save(board);
+    return true;
+  }
+
+  function selectedObject() {
+    return selectedPage === board.page.id ? state.objects.find(obj => obj.id === selectedId) : undefined;
+  }
+
+  function selectObject(obj, local) {
+    selectedId = obj?.id;
+    selectedPage = board.page.id;
+    selectionAnchor = local;
+    renderPreview(null);
+    ui?.update();
+  }
+
+  function selectionFrame(obj) {
+    const center = geo.bounds(obj, prevCtx);
+    let { left, right, top, bottom } = center;
+    if (obj.type === "graph" && selectionAnchor) {
+      left = selectionAnchor.x - 24;
+      right = selectionAnchor.x + 24;
+      top = selectionAnchor.y - 24;
+      bottom = selectionAnchor.y + 24;
+    }
+    const density = state.viewport.zoom * geo.pose(obj).scale;
+    const px = Math.max(7 / density, (28 / density - right + left) / 2);
+    const py = Math.max(7 / density, (28 / density - bottom + top) / 2);
+    const point = (x, y) => geo.screen(view, state.viewport, geo.toWorld({ x, y }, center, geo.pose(obj)));
+    return {
+      corners: [point(left - px, top - py), point(right + px, top - py),
+        point(right + px, bottom + py), point(left - px, bottom + py)],
+      top: point((left + right) / 2, top - py),
+      rotate: point((left + right) / 2, top - py - 25 / density)
+    };
+  }
+
+  function drawSelection() {
+    const obj = draft || selectedObject();
+    if (!obj || state.tool !== "select") return;
+    const frame = selectionFrame(obj);
+    screenSpace(prevCtx);
+    prevCtx.save();
+    prevCtx.strokeStyle = obj.locked ? "#f59e0b" : "#2563eb";
+    prevCtx.fillStyle = "#ffffff";
+    prevCtx.lineWidth = 1.5;
+    prevCtx.beginPath();
+    frame.corners.forEach((point, index) => index ? prevCtx.lineTo(point.x, point.y) : prevCtx.moveTo(point.x, point.y));
+    prevCtx.closePath();
+    prevCtx.stroke();
+    if (!obj.locked) {
+      prevCtx.beginPath();
+      prevCtx.moveTo(frame.top.x, frame.top.y);
+      prevCtx.lineTo(frame.rotate.x, frame.rotate.y);
+      prevCtx.stroke();
+      for (const point of [...frame.corners, frame.rotate]) {
+        prevCtx.beginPath();
+        prevCtx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+        prevCtx.fill();
+        prevCtx.stroke();
+      }
+    }
+    prevCtx.restore();
+  }
+
+  function startSelection(pos, pixel) {
+    const current = selectedObject();
+    if (current && !current.locked) {
+      const frame = selectionFrame(current);
+      const near = point => geo.distance(point, pixel) <= 13;
+      const kind = near(frame.rotate) ? "rotate" : frame.corners.some(near) ? "resize" : "";
+      if (kind) {
+        drag = { kind, original: current, start: pos };
+        return;
+      }
+    }
+    const obj = state.objects.findLast(obj => obj.type !== "erase"
+      && geo.hit(obj, pos, 10 / state.viewport.zoom, mainCtx, x => -unit * graphFunction(obj)(x / unit)));
+    const local = obj?.type === "graph" ? geo.toLocal(pos, geo.bounds(obj, mainCtx), geo.pose(obj)) : undefined;
+    selectObject(obj, local);
+    if (obj && !obj.locked) drag = { kind: "move", original: obj, start: pos };
+  }
+
+  function updateDraft(pos) {
+    const { kind, original, start } = drag;
+    if (!draft && geo.distance(start, pos) * state.viewport.zoom < 2) return;
+    draft = { ...original, pose: geo.dragPose(kind, original, geo.bounds(original, mainCtx), start, pos) };
+    renderAll();
+    renderPreview(null);
+  }
+
+  function modifySelection(changes) {
+    const obj = selectedObject();
+    if (!obj || (obj.locked && !("locked" in changes))) return;
+    changeBoard({ objects: state.objects.map(item => item.id === obj.id ? { ...item, ...changes } : item) });
+  }
+
+  function objectAction(action) {
+    const obj = selectedObject();
+    if (!obj) return;
+    if (action === "lock") {
+      modifySelection({ locked: !obj.locked });
+    } else if (!obj.locked && action === "delete") {
+      selectObject(null);
+      changeBoard({ objects: state.objects.filter(item => item.id !== obj.id) });
+    } else if (!obj.locked && action === "duplicate") {
+      const pose = geo.pose(obj);
+      const copy = { ...obj, id: data.id(), pose: { ...pose, x: pose.x + 20, y: pose.y + 20 } };
+      pushObject(copy);
+      selectObject(copy, selectionAnchor);
+    }
+  }
+
+  function onPointerDown(e) {
+    if (startTouch(e) || (!e.isPrimary && e.pointerType !== "touch")
+        || ![0, 1].includes(e.button) || state.pointerId !== null) return;
+    e.preventDefault();
+    mainCanvas.focus({ preventScroll: true });
     const pos = getCanvasPos(e);
+    if (state.tool === "pan" || spaceHeld || e.button === 1 || state.tool === "select") {
+      state.pointerId = e.pointerId;
+      mainCanvas.setPointerCapture(e.pointerId);
+      if (state.tool === "pan" || spaceHeld || e.button === 1) {
+        pan = { anchor: pos, original: state.viewport };
+      } else {
+        startSelection(pos, pointerPixel(e));
+      }
+      return;
+    }
 
     if (state.protractor.visible && isInsideProtractor(pos) && state.tool === "protractor") {
       state.pointerId = e.pointerId;
@@ -400,7 +660,8 @@
         color: state.color,
         size: state.size,
         marker: state.tool === "marker",
-        points: [pos]
+        points: [strokePoint(e)],
+        protectedIds: state.tool === "eraser" ? state.objects.filter(obj => obj.locked).map(obj => obj.id) : undefined
       };
       renderPreview(state.activeStroke);
     } else if (["line", "vector", "circle", "rect", "triangle"].includes(state.tool)) {
@@ -409,8 +670,24 @@
   }
 
   function onPointerMove(e) {
-    if (!e.isPrimary || (state.pointerId !== null && state.pointerId !== e.pointerId)) return;
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, pointerPixel(e));
+    if (pinch && touches.has(e.pointerId)) {
+      const { pixel, distance } = touchPair();
+      setViewport(geo.anchoredViewport(view, pinch.anchor, pixel,
+        pinch.original.zoom * distance / pinch.distance), false);
+      return;
+    }
+    if ((!e.isPrimary && e.pointerType !== "touch")
+        || (state.pointerId !== null && state.pointerId !== e.pointerId)) return;
+    if (pan) {
+      setViewport(geo.anchoredViewport(view, pan.anchor, pointerPixel(e), pan.original.zoom), false);
+      return;
+    }
     const pos = getCanvasPos(e);
+    if (drag) {
+      updateDraft(pos);
+      return;
+    }
     if (state.protractor.dragging) {
       state.protractor.x = pos.x - state.protractor.dragOffsetX;
       state.protractor.y = pos.y - state.protractor.dragOffsetY;
@@ -424,7 +701,12 @@
     }
 
     if (state.activeStroke) {
-      state.activeStroke.points.push(pos);
+      const samples = e.getCoalescedEvents?.();
+      for (const sample of samples?.length ? samples : [e]) {
+        const point = strokePoint(sample);
+        if (e.pointerType === "pen") point.pressure = geo.clamp(sample.pressure, 0, 1);
+        state.activeStroke.points.push(point);
+      }
       renderPreview(state.activeStroke);
       return;
     }
@@ -443,8 +725,20 @@
   }
 
   function onPointerUp(e) {
-    if (state.pointerId !== e.pointerId) return;
+    if (endTouch(e, false) || state.pointerId !== e.pointerId) return;
     state.pointerId = null;
+    if (pan) {
+      setViewport(geo.anchoredViewport(view, pan.anchor, pointerPixel(e), pan.original.zoom));
+      pan = null;
+      return;
+    }
+    if (drag) {
+      updateDraft(getCanvasPos(e));
+      const result = draft;
+      draft = drag = null;
+      if (result) modifySelection({ pose: result.pose });
+      return;
+    }
     if (state.protractor.dragging) {
       state.protractor.dragging = false;
       protractorStart = null;
@@ -469,13 +763,13 @@
       const stroke = state.activeStroke;
       state.activeStroke = null;
       const last = stroke.points.at(-1);
-      if (last.x !== pos.x || last.y !== pos.y) stroke.points.push(pos);
+      if (last.x !== pos.x || last.y !== pos.y) stroke.points.push({ ...pos, pressure: last.pressure });
       pushObject(stroke);
       renderPreview(null);
       return;
     }
     if (state.dragStart) {
-      if (Math.hypot(pos.x - state.dragStart.x, pos.y - state.dragStart.y) > 3) {
+      if (geo.distance(pos, state.dragStart) * state.viewport.zoom > 3) {
         pushObject({
           type: state.tool,
           x1: state.dragStart.x,
@@ -491,10 +785,20 @@
     }
   }
 
-  function cancelGesture(e) {
-    if (e && state.pointerId !== e.pointerId) return;
+  function cancelGesture(e, keepCapture = false) {
+    if (e && (endTouch(e, true) || state.pointerId !== e.pointerId)) return;
+    if (!e && !keepCapture && pinch) {
+      const { original } = pinch;
+      pinch = null;
+      const ids = [...touches.keys()];
+      touches.clear();
+      for (const touch of ids) {
+        if (mainCanvas.hasPointerCapture(touch)) mainCanvas.releasePointerCapture(touch);
+      }
+      setViewport(original);
+    }
     const id = state.pointerId;
-    const rerender = state.activeStroke?.type === "erase";
+    const rerender = state.activeStroke?.type === "erase" || Boolean(draft);
     state.pointerId = null;
     state.activeStroke = null;
     state.dragStart = null;
@@ -503,7 +807,13 @@
       protractorStart = null;
       renderProtractor();
     }
-    if (id !== null && mainCanvas.hasPointerCapture(id)) mainCanvas.releasePointerCapture(id);
+    drag = draft = null;
+    if (pan) {
+      const { original } = pan;
+      pan = null;
+      setViewport(original);
+    }
+    if (!keepCapture && id !== null && mainCanvas.hasPointerCapture(id)) mainCanvas.releasePointerCapture(id);
     if (state.tool === "polygon" && state.polyPoints.length) previewPolygon(state.polyPoints);
     else renderPreview(null);
     if (rerender) renderAll();
@@ -531,42 +841,48 @@
   function onBoardChange() {
     syncBackgroundButtons();
     syncSnapshotImage();
-    data.save(state);
+    data.save(board);
+    refreshWorkspace();
+  }
+
+  function refreshWorkspace() {
     renderAll();
+    renderPreview(state.preview);
+    renderProtractor();
+    ui?.update();
   }
 
   function pushObject(obj, mode = state.bgMode) {
-    const oldMode = state.bgMode;
-    history.run({
-      apply() {
-        state.objects.push(obj);
-        state.bgMode = mode;
-      },
-      revert() {
-        state.objects.pop();
-        state.bgMode = oldMode;
-      }
-    });
+    changeBoard({ objects: [...state.objects, { ...obj, id: obj.id || data.id() }], bgMode: mode });
   }
 
-  function changeBoard(next) {
-    const previous = Object.fromEntries(Object.keys(next).map(key => [key, state[key]]));
-    history.run({
-      apply: () => Object.assign(state, next),
-      revert: () => Object.assign(state, previous)
-    });
+  function changeBoard(next, page) {
+    board.patch(next, page);
+  }
+
+  function resetSession() {
+    cancelGesture();
+    pendingSnapshot = null;
+    state.polyPoints = [];
+    state.pendingTextPos = null;
+    selectObject(null);
+    closePopovers();
+  }
+
+  function navigate(pageId) {
+    if (board.activeId === pageId) return;
+    resetSession();
+    board.navigate(pageId);
   }
 
   function undo() {
-    cancelGesture();
-    pendingSnapshot = null;
-    history.undo();
+    resetSession();
+    board.history.undo();
   }
 
   function redo() {
-    cancelGesture();
-    pendingSnapshot = null;
-    history.redo();
+    resetSession();
+    board.history.redo();
   }
 
   function clearBoard() {
@@ -595,8 +911,8 @@
   function updateUndoRedoButtons() {
     const u = document.getElementById("eboardUndoBtn");
     const r = document.getElementById("eboardRedoBtn");
-    if (u) u.disabled = history.undoCount === 0;
-    if (r) r.disabled = history.redoCount === 0;
+    if (u) u.disabled = board.history.undoCount === 0;
+    if (r) r.disabled = board.history.redoCount === 0;
   }
 
   /* ================= FULLSCREEN MODE ================= */
@@ -671,6 +987,7 @@
   function setTool(toolName) {
     cancelGesture();
     if (toolName !== "graph") setGraphError(false);
+    if (toolName !== "select") selectObject(null);
     if (toolName !== "text") state.pendingTextPos = null;
     if (state.tool === "polygon" && toolName !== "polygon") {
       finishPolygon();
@@ -691,8 +1008,11 @@
     document.querySelectorAll("#eboardToolbar [data-eb-tool]").forEach((b) => {
       const isActive = b.dataset.ebTool === toolName && (toolName !== "protractor" || state.protractor.visible);
       b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
     });
+    mainCanvas && (mainCanvas.dataset.tool = toolName);
     updateStatusLabel();
+    ui?.update();
   }
 
   function setBgMode(mode) {
@@ -701,7 +1021,9 @@
 
   function syncBackgroundButtons() {
     document.querySelectorAll("#eboardToolbar [data-eb-bg]").forEach(b => {
-      b.classList.toggle("active", b.dataset.ebBg === state.bgMode);
+      const active = b.dataset.ebBg === state.bgMode;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
     });
   }
 
@@ -733,6 +1055,8 @@
     if (!el) return;
     if (state.tool === "polygon") el.textContent = tr("eboard.statusPolygonHint");
     else if (state.tool === "text") el.textContent = tr("eboard.statusTextHint");
+    else if (state.tool === "pan") el.textContent = tr("eboard.statusPan");
+    else if (state.tool === "select") el.textContent = tr("eboard.statusSelect");
     else if (state.protractor.visible) el.textContent = tr("eboard.statusProtractorOn");
     else el.textContent = tr("eboard.statusReady");
   }
@@ -756,6 +1080,7 @@
     const img = new Image();
     pendingSnapshot = img;
     const { w, h } = view;
+    const page = board.page;
     img.onload = () => {
       if (pendingSnapshot !== img) return;
       pendingSnapshot = null;
@@ -765,12 +1090,66 @@
         src: String(dataUrl), title: String(title || ""),
         width: img.naturalWidth * ratio, height: img.naturalHeight * ratio
       };
-      changeBoard({ snapshot });
+      changeBoard({ snapshot }, page);
     };
     img.onerror = () => {
       if (pendingSnapshot === img) pendingSnapshot = null;
     };
     img.src = dataUrl;
+  }
+
+  function onKeyDown(e) {
+    if (!document.getElementById("section-eboard")?.classList.contains("active") || e.defaultPrevented) return;
+    if (e.key === "Escape") {
+      if (document.querySelector(".eb-popover.open")) setTool("pen");
+      else if (state.isFullscreen) exitFullscreen();
+      else if (state.pointerId !== null || pinch) cancelGesture();
+      else selectObject(null);
+      return;
+    }
+    if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    const shortcut = e.code?.startsWith("Key") ? e.code.slice(3).toLowerCase() : e.key.toLowerCase();
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && ["z", "y", "d"].includes(shortcut)) {
+      if (shortcut === "d" && !selectedObject()) return;
+      e.preventDefault();
+      if (shortcut === "d") objectAction("duplicate");
+      else if (shortcut === "y" || e.shiftKey) redo();
+      else undo();
+      return;
+    }
+    if (ctrl) return;
+    if (e.altKey && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      ui.changePage(e.key === "ArrowLeft" ? "previous" : "next");
+      return;
+    }
+    if (e.altKey) return;
+    if (e.code === "Space" && !e.target.closest?.("button, summary")) {
+      e.preventDefault();
+      spaceHeld = true;
+    } else if (e.key === "Delete" || e.key === "Backspace") {
+      if (selectedObject()) {
+        e.preventDefault();
+        objectAction("delete");
+      }
+    } else if (["+", "=", "-"].includes(e.key)) {
+      e.preventDefault();
+      zoomBy(e.key === "-" ? 0.8 : 1.25);
+    } else if (e.key === "0") {
+      e.preventDefault();
+      setViewport({ ...data.defaultViewport });
+    } else if (shortcut === "v") setTool("select");
+    else if (shortcut === "h") setTool("pan");
+    else if (shortcut === "p") setTool("pen");
+    else if (shortcut === "f" && !e.repeat) toggleFullscreen();
+    else if (e.key === "Enter" && state.tool === "polygon" && e.target === mainCanvas) finishPolygon();
+    else if (state.protractor.visible && ["q", "e"].includes(shortcut)) {
+      const next = state.protractor.angleDeg + (shortcut === "q" ? -5 : 5);
+      state.protractor.angleDeg = ((next + 540) % 360) - 180;
+      document.getElementById("eboardProtAngle").value = state.protractor.angleDeg;
+      renderProtractor();
+    }
   }
 
   function init(tFunc) {
@@ -781,6 +1160,7 @@
       updateStatusLabel();
       updateToolbarLabel();
       setGraphError(graphInvalid);
+      ui.localize();
       return;
     }
 
@@ -794,7 +1174,14 @@
     protCtx = protCanvas.getContext("2d");
     inkCanvas = document.createElement("canvas");
     inkCtx = inkCanvas.getContext("2d");
-    if (!history.undoCount && !history.redoCount) Object.assign(state, data.load());
+    board = data.workspace(data.load(), onBoardChange);
+    data.save(board);
+    ui = window.KAADoskaWorkspaceUI.create(board, tr, {
+      selected: selectedObject, resetSession, navigate, zoom: zoomBy,
+      resetViewport: () => setViewport({ ...data.defaultViewport }),
+      modify: modifySelection, object: objectAction
+    });
+    ui.localize();
     syncBackgroundButtons();
     syncSnapshotImage();
 
@@ -877,7 +1264,7 @@
       e.preventDefault();
       const text = (document.getElementById("eboardTextInput")?.value || "").trim();
       if (!text) return;
-      const pos = state.pendingTextPos || { x: -view.w * 0.15, y: -view.h * 0.15 };
+      const pos = state.pendingTextPos || geo.world(view, state.viewport, { x: view.w * 0.35, y: view.h * 0.35 });
       pushObject({ type: "text", text, x: pos.x, y: pos.y, color: state.color, size: Math.max(4, state.size) });
       document.getElementById("eboardTextInput").value = "";
       state.pendingTextPos = null;
@@ -900,19 +1287,19 @@
       if (state.tool === "polygon") finishPolygon();
     });
 
-    // Keyboard shortcuts (ESC exits fullscreen, Q/E rotates protractor)
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.isFullscreen) {
-        exitFullscreen();
-      } else if (e.target.matches?.("input, textarea, [contenteditable]")) {
-        return;
-      } else if (state.protractor.visible && (e.key === "q" || e.key === "Q")) {
-        state.protractor.angleDeg -= 5;
-        renderProtractor();
-      } else if (state.protractor.visible && (e.key === "e" || e.key === "E")) {
-        state.protractor.angleDeg += 5;
-        renderProtractor();
-      }
+    mainCanvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      if (state.pointerId !== null || pinch) return;
+      const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view.h : 1);
+      zoomAt(pointerPixel(e), state.viewport.zoom * Math.exp(-geo.clamp(delta, -400, 400) / 400));
+    }, { passive: false });
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("keyup", e => {
+      if (e.code === "Space") spaceHeld = false;
+    });
+    window.addEventListener("blur", () => {
+      spaceHeld = false;
+      cancelGesture();
     });
 
     document.addEventListener("fullscreenchange", () => {
@@ -927,6 +1314,7 @@
     }
     window.addEventListener("resize", resizeCanvases);
     state.initialized = true;
+    mainCanvas.dataset.tool = state.tool;
     resizeCanvases();
     updateStatusLabel();
     updateToolbarLabel();
@@ -950,8 +1338,12 @@
       bgMode: state.bgMode,
       isFullscreen: state.isFullscreen,
       objectCount: state.objects.length,
-      redoCount: history.redoCount,
-      protractorVisible: state.protractor.visible
+      redoCount: board.history.redoCount,
+      protractorVisible: state.protractor.visible,
+      pageId: board.activeId,
+      pageCount: board.pages.length,
+      viewport: { ...state.viewport },
+      selectedId: selectedObject()?.id ?? null
     })
   };
 })();

@@ -53,3 +53,12 @@ Verification passed in `node --test tests/kaadoska.mjs` (5),
 `node tests/static.mjs` (9), and `node tests/browser.mjs` (70) with
 headless Chromium across 360–1920px. A 360px theme-click timeout on an earlier
 run cleared on rerun. Physical touch and stylus input were not tested.
+
+## KAADoska v3.2.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.2.0`, base `74a38f1`. Added the multipage workspace,
+object transforms and locking, viewport controls, stylus pressure and safe
+storage migration. Changes cover the board module, its markup, icons and
+styles, locales, version metadata and tests. Integration details and browser
+results are in [INTEGRATION.md](modules/kaa-doska/INTEGRATION.md) and
+[the project handoff](docs/ai/HANDOFF.md).

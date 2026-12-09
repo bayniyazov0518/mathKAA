@@ -82,7 +82,7 @@
     }
   }
 
-  function trace(ctx, fn, left, right, unit) {
+  function trace(ctx, fn, left, right, unit, step = 2) {
     const sample = x => ({ x, y: -unit * fn(x / unit) });
     let connected = false;
     function segment(a, b, depth) {
@@ -101,7 +101,9 @@
     }
     let previous = sample(left);
     for (let x = left; x < right;) {
-      x = Math.min(x + 2, right);
+      const nextX = Math.min(x + step, right);
+      if (nextX <= x) break;
+      x = nextX;
       const next = sample(x);
       segment(previous, next, 6);
       previous = next;

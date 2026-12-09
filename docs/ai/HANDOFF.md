@@ -22,6 +22,12 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - Passed 8 regression tests, 9 static checks, 5 workspace checks and 70 Chromium checks. The registry and manifest agree on version 3.1.0, and all three locales match the runtime translations (585 keys each).
 - See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md). Physical touch and stylus input were not tested.
 
+## KAADoska v3.2.0
+
+- Codex implemented the multipage workspace, object editing, viewport controls and pressure-sensitive ink on `feature/kaadoska-3.2.0` from `74a38f1`.
+- Passed 10 regression tests, 9 static checks, 5 workspace checks and 80 Chromium checks across 360–1920px. The 1024px LAB-003 navigation timeout cleared on retry. Localization parity holds at 615 keys per language.
+- See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md) for storage migration and script order. Physical touch and stylus hardware were not tested.
+
 ## Handoff Template (Copy for Next Session)
 
 ```markdown

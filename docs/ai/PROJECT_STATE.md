@@ -21,7 +21,7 @@
 | KAASabaq (Lessons) | `modules/kaa-sabaq/{generator.js,exporter.js,lessons/*.html}` | 28 lessons, 7 interactive slide HTML decks, 45-min classroom board, Word export |
 | KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`5` active: `LAB-001`–`LAB-005`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
 | KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (48 entries: 41 active, 7 `coming-soon`), draggable/resizable `KAAQuralHost` |
-| KAADoska (Board) | `modules/kaa-doska/{math,board-data,eboard}.js` | Canvas drawing, geometry, safe `f(x)` plotting, command history, rotatable protractor, PNG export |
+| KAADoska (Board) | `modules/kaa-doska/{math,board-data,geometry,workspace-ui,eboard}.js` | Multipage canvas workspace, object editing, pan/zoom, safe `f(x)` plotting, protractor, PNG export |
 | KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
 | QA & AI Workspace | `AGENTS.md`, `HANDOVER.md`, `TASKS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, `tests/*`, `imports/` | Shared Codex/Antigravity/Gemini workflow, CI tests, batch import & validation scripts |
 
@@ -51,9 +51,9 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 ## 5. Localization & Persistence Contracts
 
-- **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**585** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
+- **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**615** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
 - **`localStorage` Keys:** `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_admin_pin`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `vm_kaalab_registry_overrides_v1`, `mk_recent_activity_v1`, `kaaqural-favorites`.
-- **KAADoska persistence:** `mathkaa.kaadoska` stores board content, background mode and the optional snapshot in schema version 1. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
+- **KAADoska persistence:** `mathkaa.kaadoska` stores pages, their viewports and the active page ID in schema version 2. Version 1 content migrates into the first page. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
 
 ## 6. Do-Not-Scan / Heavy Directories
 

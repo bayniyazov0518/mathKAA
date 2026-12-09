@@ -11,11 +11,12 @@ const window = {
   }
 };
 const context = vm.createContext({ window });
-for (const file of ['math.js', 'board-data.js']) {
+for (const file of ['math.js', 'board-data.js', 'geometry.js']) {
   vm.runInContext(readFileSync(new URL('../modules/kaa-doska/' + file, import.meta.url), 'utf8'), context);
 }
 const { compile, trace } = window.KAADoskaMath;
 const data = window.KAADoskaData;
+const geo = window.KAADoskaGeometry;
 
 test('parser keeps mathematical precedence, functions and implicit multiplication', () => {
   assert.equal(compile('f(X) = -X^2 + 2^3^2 + 2x(x+1)')(3), 527);
@@ -83,22 +84,94 @@ test('commands undo and redo in order and a new command discards redo', () => {
   assert.equal(changes, 7);
 });
 
-test('versioned storage preserves ordered erase strokes and rejects invalid saves', () => {
-  const board = {
+test('v3.1.0 migrates in order and round-trips pages, viewport and object data', () => {
+  const legacy = {
+    version: 1,
     bgMode: 'axes',
     snapshot: { src: 'data:image/png;base64,abcd', title: 'LAB', width: 20, height: 10 },
-    objects: [{ type: 'erase', size: 4, color: '#2563eb', points: [{ x: 12, y: -4 }] }]
+    objects: [
+      { type: 'stroke', size: 4, color: '#2563eb', points: [{ x: 12, y: -4 }] },
+      { type: 'erase', size: 4, color: '#2563eb', points: [{ x: 12, y: -4 }] }
+    ]
   };
-  data.save(board);
-  assert.deepEqual(JSON.parse(JSON.stringify(data.load())), board);
   const key = 'mathkaa.kaadoska';
-  for (const value of ['{', JSON.stringify({ ...board, version: 99 }),
-    JSON.stringify({ ...board, version: 1, objects: [{ type: 'erase', points: [] }] })]) {
+  storage.set(key, JSON.stringify(legacy));
+  const migrated = data.load();
+  const page = migrated.pages[0];
+  assert.equal(migrated.activeId, page.id);
+  assert.equal(page.bgMode, 'axes');
+  assert.deepEqual(JSON.parse(JSON.stringify(page.snapshot)), legacy.snapshot);
+  assert.deepEqual(JSON.parse(JSON.stringify(page.objects.map(({ id, ...obj }) => obj))), legacy.objects);
+  assert.notEqual(page.objects[0].id, page.objects[1].id);
+  page.viewport = { x: -37, y: 23, zoom: 2 };
+  page.objects[0].points[0].pressure = 0.4;
+  page.objects[0].pose = { x: 25, y: 4, angle: 0.2, scale: 1.6 };
+  page.objects[0].locked = true;
+  data.save(migrated);
+  assert.equal(JSON.parse(storage.get(key)).version, 2);
+  assert.equal(JSON.stringify(data.load()), JSON.stringify(migrated));
+
+  for (const value of ['{', JSON.stringify({ version: 99 }),
+    JSON.stringify({ ...legacy, objects: [{ type: 'erase', points: [] }] })]) {
     storage.set(key, value);
     assert.equal(data.load(), null);
+    data.save(migrated);
+    assert.equal(storage.get(key), value);
   }
+  const future = JSON.stringify({ version: 99 });
+  storage.set(key, future);
+  data.save(migrated);
+  assert.equal(storage.get(key), future);
+  storage.delete(key);
   const setItem = window.localStorage.setItem;
   window.localStorage.setItem = () => { throw Error('storage full'); };
-  assert.doesNotThrow(() => data.save(board));
+  assert.doesNotThrow(() => data.save(migrated));
   window.localStorage.setItem = setItem;
+});
+
+test('page commands preserve isolation and later viewport navigation', () => {
+  const book = data.workspace(null, () => {});
+  const first = book.page;
+  const second = data.newPage();
+  book.changePages([first, second], second.id);
+  book.patch({ name: 'A', objects: ['stroke'] });
+  book.setViewport({ x: 10, y: 20, zoom: 1.2 }, false);
+  book.navigate(first.id);
+  assert.equal(book.page.objects.length, 0);
+  book.history.undo();
+  assert.equal(book.page, second);
+  assert.equal(second.objects.length, 0);
+  assert.equal(second.viewport.zoom, 1.2);
+  book.history.undo();
+  assert.equal(book.pages.length, 1);
+  book.history.redo();
+  book.history.redo();
+  assert.equal(book.page.name, 'A');
+  assert.equal(book.page.objects[0], 'stroke');
+  book.changePages([second, first], second.id);
+  assert.equal(book.pages[0], second);
+  book.history.undo();
+  assert.equal(book.pages[0], first);
+});
+
+test('world transforms round-trip and zoom preserves its pointer anchor', () => {
+  const view = { cx: 320, cy: 220 };
+  const viewport = { x: 17, y: -20, zoom: 1.4 };
+  const pixel = { x: 180, y: 330 };
+  const anchor = geo.world(view, viewport, pixel);
+  const zoomed = geo.anchoredViewport(view, anchor, pixel, 20);
+  assert.equal(zoomed.zoom, 4);
+  const actual = geo.screen(view, zoomed, anchor);
+  assert.ok(geo.distance(actual, pixel) < 1e-9);
+  const center = { x: 5, y: 5 };
+  const obj = { pose: { x: 10, y: 15, angle: 0, scale: 1 } };
+  const moved = geo.dragPose('move', obj, center, center, { x: 10, y: 12 });
+  assert.equal(moved.x, 15);
+  assert.equal(moved.y, 22);
+  const resized = geo.dragPose('resize', obj, center, { x: 25, y: 20 }, { x: 45, y: 20 });
+  assert.equal(resized.scale, 3);
+  const rotated = geo.dragPose('rotate', obj, center, { x: 25, y: 20 }, { x: 15, y: 30 });
+  assert.equal(rotated.angle, Math.PI / 2);
+  const point = { x: 10, y: 5 };
+  assert.ok(geo.distance(geo.toLocal(geo.toWorld(point, center, rotated), center, rotated), point) < 1e-9);
 });
