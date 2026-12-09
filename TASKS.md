@@ -12,5 +12,6 @@
 | LAB-003–005 | In review | Codex / `feature/labs-003-005` | Verify signs, absolute value, sorting and catalog launch/return. |
 | Translation export sync | Done | Codex / `test/automated-quality-checks` | `translations.js` is canonical. JSON exports had HTML entities in 20 values. Literal catalog text is restored and the strict parity test passes. |
 | Incremental `app.js` modularization | Backlog | Unassigned | Use the regression checks to preserve the existing flows and browser storage compatibility. |
+| KAADoska v3.1.0 | In review | Codex / `feature/kaadoska-3.1.0` | Validate graph parsing and drawing, ink erasure, history, local storage, pointer cancellation and fullscreen. |
 
 Before starting, record the assigned agent, branch, scope and acceptance checks. Move the task to review when the diff and verification results are ready. Record blockers and unfinished work in [HANDOVER.md](HANDOVER.md).

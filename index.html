@@ -345,7 +345,7 @@
             <canvas id="eboardProtractorCanvas"></canvas>
 
             <!-- Collapsible Floating Toolbar -->
-            <aside class="eboard-floating-toolbar" id="eboardToolbar" aria-label="KAADoska Toolbar">
+            <aside class="eboard-floating-toolbar" id="eboardToolbar" aria-label="Ásbaplar paneli">
               <div class="eb-toolbar-head">
                 <span class="eb-toolbar-title" data-i18n="eboard.toolbarTitle">Ásbaplar paneli</span>
                 <button type="button" class="btn btn-sm btn-outline" id="eboardCollapseToolbarBtn" style="padding:0.18rem 0.45rem; font-size:0.72rem;" data-i18n="eboard.collapseBtn">Jıynaw</button>
@@ -388,8 +388,9 @@
             <!-- Function Plotter Popover -->
             <form class="eb-popover" id="eboardGraphPopover">
               <strong data-i18n="eboard.graphTitle">Funkciya grafigin qurıw</strong>
-              <input type="text" id="eboardGraphExpr" class="form-control" value="2*x + 1" placeholder="2*x + 1, x^2 - 3, sin(x)" required />
-              <small style="color:var(--text-muted);" data-i18n="eboard.graphHint">Mısalı: 2*x + 1, x^2 - 3, sin(x)</small>
+              <input type="text" id="eboardGraphExpr" class="form-control" value="2*x + 1" placeholder="2*x + 1, x^2 - 3, sin(x)" aria-describedby="eboardGraphHint eboardGraphError" maxlength="512" />
+              <small id="eboardGraphHint" style="color:var(--text-muted);" data-i18n="eboard.graphHint">Mısalı: 2*x + 1, x^2 - 3, sin(x)</small>
+              <small id="eboardGraphError" role="alert" hidden></small>
               <div style="display:flex; justify-content:flex-end; gap:0.4rem;">
                 <button type="button" class="btn btn-sm btn-outline" id="eboardGraphCancelBtn" data-i18n="eboard.cancelBtn">Biykar</button>
                 <button type="submit" class="btn btn-sm btn-primary" data-i18n="eboard.graphAddBtn">Doskaǵa qosıw</button>
@@ -785,6 +786,8 @@
   <script defer src="math.js"></script>
   <script defer src="modules/kaa-sabaq/generator.js"></script>
   <script defer src="modules/kaa-sabaq/exporter.js"></script>
+  <script defer src="modules/kaa-doska/math.js"></script>
+  <script defer src="modules/kaa-doska/board-data.js"></script>
   <script defer src="modules/kaa-doska/eboard.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>

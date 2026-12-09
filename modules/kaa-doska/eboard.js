@@ -11,6 +11,12 @@
     "#d97706", "#7c3aed", "#0891b2", "#ffffff"
   ];
 
+  const math = window.KAADoskaMath;
+  const data = window.KAADoskaData;
+  const history = data.history(onBoardChange);
+  const graphFunctions = new WeakMap();
+  const graphPaths = new WeakMap();
+  const unit = 32;
   const state = {
     initialized: false,
     tool: "pen",
@@ -18,18 +24,18 @@
     size: 4,
     bgMode: "grid",
     objects: [],
-    redoStack: [],
+    pointerId: null,
+    preview: null,
     activeStroke: null,
     dragStart: null,
     polyPoints: [],
     pendingTextPos: null,
-    snapshotImg: null,
-    snapshotTitle: "",
+    snapshot: null,
     isFullscreen: false,
     protractor: {
       visible: false,
-      x: 420,
-      y: 280,
+      x: 0,
+      y: 20,
       radius: 135,
       angleDeg: 0,
       dragging: false,
@@ -40,7 +46,12 @@
   };
 
   let mainCanvas, previewCanvas, protCanvas;
-  let mainCtx, prevCtx, protCtx;
+  let mainCtx, prevCtx, protCtx, inkCanvas, inkCtx;
+  let view = { w: 800, h: 520, cx: 400, cy: 260, dpr: 1 };
+  let snapshotImg, displayedSnapshot, pendingSnapshot, protractorStart;
+  let fullscreenFallback = false;
+  let fullscreenRequest;
+  let graphInvalid = false;
 
   function tr(key, fallback) {
     const val = state.tFn ? state.tFn(key) : undefined;
@@ -51,48 +62,46 @@
     const stage = document.getElementById("eboardStage");
     if (!stage || !mainCanvas || !previewCanvas || !protCanvas) return;
     const rect = stage.getBoundingClientRect();
-    const w = Math.max(300, Math.round(rect.width));
-    const h = Math.max(260, Math.round(rect.height));
+    const { width: w, height: h } = rect;
+    if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    [mainCanvas, previewCanvas, protCanvas].forEach((c) => {
-      c.width = Math.round(w * dpr);
-      c.height = Math.round(h * dpr);
-      c.style.width = `${w}px`;
-      c.style.height = `${h}px`;
-      const ctx = c.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    [mainCanvas, previewCanvas, protCanvas, inkCanvas].forEach(c => {
+      const width = Math.round(w * dpr);
+      const height = Math.round(h * dpr);
+      if (c.width !== width) c.width = width;
+      if (c.height !== height) c.height = height;
     });
-
-    if (state.protractor.x > w - 40) state.protractor.x = w / 2;
-    if (state.protractor.y > h - 40) state.protractor.y = h / 2;
+    view = { w, h, cx: w / 2, cy: h / 2, dpr };
     renderAll();
+    renderPreview(state.preview);
     renderProtractor();
   }
 
-  function getLogicalSize() {
-    const stage = document.getElementById("eboardStage");
-    if (!stage) return { w: 800, h: 520 };
-    const r = stage.getBoundingClientRect();
-    return { w: Math.max(300, r.width), h: Math.max(260, r.height) };
+  function screenSpace(ctx) {
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  }
+
+  function worldSpace(ctx) {
+    screenSpace(ctx);
+    ctx.translate(view.cx, view.cy);
   }
 
   /* ================= BACKGROUND RENDERING ================= */
   function drawBackground(ctx, w, h) {
     const isChalk = state.bgMode === "dark";
     ctx.fillStyle = isChalk ? "#0f172a" : "#ffffff";
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillRect(0, 0, w + 1, h + 1);
 
     if (state.bgMode === "grid" || state.bgMode === "axes") {
-      const step = 32;
+      const { cx, cy } = view;
       ctx.strokeStyle = isChalk ? "rgba(148,163,184,0.16)" : "rgba(148,163,184,0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      for (let x = step; x < w; x += step) {
+      for (let x = cx % unit; x < w; x += unit) {
         ctx.moveTo(x, 0);
         ctx.lineTo(x, h);
       }
-      for (let y = step; y < h; y += step) {
+      for (let y = cy % unit; y < h; y += unit) {
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
       }
@@ -100,9 +109,8 @@
     }
 
     if (state.bgMode === "axes") {
-      const cx = Math.round(w / 2);
-      const cy = Math.round(h / 2);
-      const unit = 32;
+      const { cx, cy } = view;
+      const ticks = Math.ceil(Math.max(cx, cy) / unit);
       ctx.strokeStyle = "#334155";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -125,7 +133,7 @@
 
       ctx.font = "600 11px Inter, sans-serif";
       ctx.fillStyle = "#475569";
-      for (let i = -12; i <= 12; i++) {
+      for (let i = -ticks; i <= ticks; i++) {
         if (i === 0) continue;
         const px = cx + i * unit;
         const py = cy - i * unit;
@@ -143,25 +151,21 @@
       ctx.fillText("Y", cx + 8, 16);
     }
 
-    if (state.snapshotImg && state.snapshotImg.complete) {
-      const maxW = w * 0.72;
-      const maxH = h * 0.72;
-      const ratio = Math.min(maxW / state.snapshotImg.width, maxH / state.snapshotImg.height, 1);
-      const dw = state.snapshotImg.width * ratio;
-      const dh = state.snapshotImg.height * ratio;
+    if (snapshotImg?.naturalWidth) {
+      const { width: dw, height: dh } = state.snapshot;
       const dx = (w - dw) / 2;
       const dy = (h - dh) / 2;
       ctx.save();
       ctx.strokeStyle = "rgba(79,70,229,0.35)";
       ctx.lineWidth = 2;
-      ctx.drawImage(state.snapshotImg, dx, dy, dw, dh);
+      ctx.drawImage(snapshotImg, dx, dy, dw, dh);
       ctx.strokeRect(dx, dy, dw, dh);
-      if (state.snapshotTitle) {
+      if (state.snapshot.title) {
         ctx.fillStyle = "rgba(15,23,42,0.82)";
         ctx.fillRect(dx, Math.max(4, dy - 26), Math.min(dw, 380), 24);
         ctx.fillStyle = "#f8fafc";
         ctx.font = "700 12px Inter, sans-serif";
-        ctx.fillText(state.snapshotTitle, dx + 8, Math.max(20, dy - 10));
+        ctx.fillText(state.snapshot.title, dx + 8, Math.max(20, dy - 10));
       }
       ctx.restore();
     }
@@ -210,35 +214,7 @@
     ctx.restore();
   }
 
-  function compileMathFunction(exprRaw) {
-    let expr = String(exprRaw || "").trim();
-    if (!expr) return null;
-    expr = expr.replace(/^y\s*=\s*/i, "").replace(/^f\s*\(\s*x\s*\)\s*=\s*/i, "");
-    if (!/^[0-9xX+\-*/^().,\sA-Za-z]+$/.test(expr)) return null;
-    const jsExpr = expr
-      .replace(/(\d)([xX(])/g, "$1*$2")
-      .replace(/([xX)])(\d)/g, "$1*$2")
-      .replace(/\^/g, "**")
-      .replace(/\bpi\b/gi, "Math.PI")
-      .replace(/\bsin\b/gi, "Math.sin")
-      .replace(/\bcos\b/gi, "Math.cos")
-      .replace(/\btan\b/gi, "Math.tan")
-      .replace(/\babs\b/gi, "Math.abs")
-      .replace(/\bsqrt\b/gi, "Math.sqrt")
-      .replace(/\blog\b/gi, "Math.log10")
-      .replace(/\bln\b/gi, "Math.log")
-      .replace(/\be\b/g, "Math.E")
-      .replace(/X/g, "x");
-    try {
-      const fn = new Function("x", `"use strict"; return (${jsExpr});`);
-      fn(1);
-      return fn;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function drawObject(ctx, obj, w, h) {
+  function drawObject(ctx, obj) {
     ctx.save();
     ctx.strokeStyle = obj.color || "#2563eb";
     ctx.fillStyle = obj.color || "#2563eb";
@@ -246,10 +222,11 @@
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    if (obj.type === "stroke") {
-      const strokeColor = obj.eraser ? (state.bgMode === "dark" ? "#0f172a" : "#ffffff") : obj.color;
-      const strokeWidth = obj.eraser ? Math.max(16, obj.size * 3.5) : (obj.marker ? obj.size * 2.4 : obj.size);
-      drawSmoothStroke(ctx, obj.points, strokeColor, strokeWidth, obj.marker ? 0.35 : 1);
+    if (obj.type === "stroke" || obj.type === "erase") {
+      const erase = obj.type === "erase";
+      if (erase) ctx.globalCompositeOperation = "destination-out";
+      const width = erase ? Math.max(16, obj.size * 3.5) : obj.size * (obj.marker ? 2.4 : 1);
+      drawSmoothStroke(ctx, obj.points, erase ? "#000" : obj.color, width, obj.marker ? 0.35 : 1);
     } else if (obj.type === "line" || obj.type === "vector") {
       ctx.beginPath();
       ctx.moveTo(obj.x1, obj.y1);
@@ -286,64 +263,67 @@
       ctx.font = `700 ${Math.max(16, obj.size * 3.5)}px "Plus Jakarta Sans", "Inter", sans-serif`;
       ctx.fillText(obj.text, obj.x, obj.y);
     } else if (obj.type === "graph") {
-      const fn = compileMathFunction(obj.expr);
+      if (!graphFunctions.has(obj)) graphFunctions.set(obj, math.compile(obj.expr));
+      const fn = graphFunctions.get(obj);
       if (fn) {
-        const cx = w / 2;
-        const cy = h / 2;
-        const unit = 32;
-        ctx.strokeStyle = obj.color || "#4f46e5";
-        ctx.lineWidth = 2.8;
-        ctx.beginPath();
-        let started = false;
-        for (let px = 0; px <= w; px += 2) {
-          const xVal = (px - cx) / unit;
-          let yVal;
-          try { yVal = fn(xVal); } catch (_) { yVal = NaN; }
-          if (!Number.isFinite(yVal) || Math.abs(yVal) > 40) {
-            started = false;
-            continue;
-          }
-          const py = cy - yVal * unit;
-          if (!started) {
-            ctx.moveTo(px, py);
-            started = true;
-          } else {
-            ctx.lineTo(px, py);
-          }
+        let graph = graphPaths.get(obj);
+        if (graph?.width !== view.w) {
+          graph = { width: view.w, path: new Path2D() };
+          math.trace(graph.path, fn, -view.cx, view.cx, unit);
+          graphPaths.set(obj, graph);
         }
-        ctx.stroke();
-        ctx.font = "700 13px 'JetBrains Mono', monospace";
-        ctx.fillStyle = obj.color || "#4f46e5";
-        ctx.fillText(`y = ${obj.expr}`, 18, 28 + (obj.labelOffset || 0) * 20);
+        ctx.lineWidth = 2.8;
+        ctx.stroke(graph.path);
       }
     }
     ctx.restore();
   }
 
   function renderAll() {
-    if (!mainCtx) return;
-    const { w, h } = getLogicalSize();
+    if (!mainCtx || !inkCtx) return;
+    const { w, h } = view;
+    screenSpace(mainCtx);
     drawBackground(mainCtx, w, h);
-    state.objects.forEach((obj) => drawObject(mainCtx, obj, w, h));
+
+    screenSpace(inkCtx);
+    inkCtx.clearRect(0, 0, w + 1, h + 1);
+    worldSpace(inkCtx);
+    state.objects.forEach(obj => drawObject(inkCtx, obj));
+    if (state.activeStroke?.type === "erase") drawObject(inkCtx, state.activeStroke);
+    mainCtx.drawImage(inkCanvas, 0, 0, inkCanvas.width / view.dpr, inkCanvas.height / view.dpr);
+
+    mainCtx.font = "700 13px 'JetBrains Mono', monospace";
+    for (const obj of state.objects) {
+      if (obj.type !== "graph") continue;
+      mainCtx.fillStyle = obj.color;
+      mainCtx.fillText("y = " + obj.expr, 18, 28 + obj.labelOffset * 20);
+    }
     updateUndoRedoButtons();
   }
 
   function renderPreview(obj) {
+    state.preview = obj;
     if (!prevCtx) return;
-    const { w, h } = getLogicalSize();
-    prevCtx.clearRect(0, 0, w, h);
-    if (obj) drawObject(prevCtx, obj, w, h);
+    screenSpace(prevCtx);
+    prevCtx.clearRect(0, 0, view.w + 1, view.h + 1);
+    if (obj?.type === "erase") {
+      renderAll();
+    } else if (obj) {
+      worldSpace(prevCtx);
+      drawObject(prevCtx, obj);
+    }
   }
 
   /* ================= PROTRACTOR OVERLAY ================= */
   function renderProtractor() {
     if (!protCtx) return;
-    const { w, h } = getLogicalSize();
-    protCtx.clearRect(0, 0, w, h);
+    screenSpace(protCtx);
+    protCtx.clearRect(0, 0, view.w + 1, view.h + 1);
     if (!state.protractor.visible) return;
 
     const p = state.protractor;
     const rad = p.radius;
+    worldSpace(protCtx);
     protCtx.save();
     protCtx.translate(p.x, p.y);
     protCtx.rotate((p.angleDeg * Math.PI) / 180);
@@ -388,7 +368,7 @@
   /* ================= POINTER EVENTS (MOUSE / TOUCH / STYLUS) ================= */
   function getCanvasPos(e) {
     const r = mainCanvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+    return { x: e.clientX - r.left - view.cx, y: e.clientY - r.top - view.cy };
   }
 
   function isInsideProtractor(pos) {
@@ -397,11 +377,13 @@
   }
 
   function onPointerDown(e) {
-    if (!mainCanvas) return;
+    if (!e.isPrimary || e.button !== 0 || state.pointerId !== null) return;
     e.preventDefault();
     const pos = getCanvasPos(e);
 
     if (state.protractor.visible && isInsideProtractor(pos) && state.tool === "protractor") {
+      state.pointerId = e.pointerId;
+      protractorStart = { x: state.protractor.x, y: state.protractor.y };
       state.protractor.dragging = true;
       state.protractor.dragOffsetX = pos.x - state.protractor.x;
       state.protractor.dragOffsetY = pos.y - state.protractor.y;
@@ -409,28 +391,15 @@
       return;
     }
 
-    if (state.tool === "text") {
-      state.pendingTextPos = pos;
-      openPopover("eboardTextPopover");
-      const inp = document.getElementById("eboardTextInput");
-      if (inp) setTimeout(() => inp.focus(), 30);
-      return;
-    }
-
-    if (state.tool === "polygon") {
-      state.polyPoints.push(pos);
-      renderPreview({ type: "polygon", points: state.polyPoints, color: state.color, size: state.size, closed: false });
-      return;
-    }
-
+    if (state.tool === "graph" || state.tool === "protractor") return;
+    state.pointerId = e.pointerId;
     mainCanvas.setPointerCapture(e.pointerId);
     if (state.tool === "pen" || state.tool === "marker" || state.tool === "eraser") {
       state.activeStroke = {
-        type: "stroke",
+        type: state.tool === "eraser" ? "erase" : "stroke",
         color: state.color,
         size: state.size,
         marker: state.tool === "marker",
-        eraser: state.tool === "eraser",
         points: [pos]
       };
       renderPreview(state.activeStroke);
@@ -440,6 +409,7 @@
   }
 
   function onPointerMove(e) {
+    if (!e.isPrimary || (state.pointerId !== null && state.pointerId !== e.pointerId)) return;
     const pos = getCanvasPos(e);
     if (state.protractor.dragging) {
       state.protractor.x = pos.x - state.protractor.dragOffsetX;
@@ -449,13 +419,7 @@
     }
 
     if (state.tool === "polygon" && state.polyPoints.length > 0) {
-      renderPreview({
-        type: "polygon",
-        points: [...state.polyPoints, pos],
-        color: state.color,
-        size: state.size,
-        closed: false
-      });
+      previewPolygon([...state.polyPoints, pos]);
       return;
     }
 
@@ -479,14 +443,34 @@
   }
 
   function onPointerUp(e) {
+    if (state.pointerId !== e.pointerId) return;
+    state.pointerId = null;
     if (state.protractor.dragging) {
       state.protractor.dragging = false;
+      protractorStart = null;
       return;
     }
     const pos = getCanvasPos(e);
+    if (state.tool === "text") {
+      state.pendingTextPos = pos;
+      openPopover("eboardTextPopover");
+      document.getElementById("eboardTextInput")?.focus();
+      return;
+    }
+    if (state.tool === "polygon") {
+      const last = state.polyPoints.at(-1);
+      if (!last || Math.hypot(last.x - pos.x, last.y - pos.y) > 3) {
+        state.polyPoints.push(pos);
+      }
+      previewPolygon(state.polyPoints);
+      return;
+    }
     if (state.activeStroke) {
-      pushObject(state.activeStroke);
+      const stroke = state.activeStroke;
       state.activeStroke = null;
+      const last = stroke.points.at(-1);
+      if (last.x !== pos.x || last.y !== pos.y) stroke.points.push(pos);
+      pushObject(stroke);
       renderPreview(null);
       return;
     }
@@ -507,6 +491,28 @@
     }
   }
 
+  function cancelGesture(e) {
+    if (e && state.pointerId !== e.pointerId) return;
+    const id = state.pointerId;
+    const rerender = state.activeStroke?.type === "erase";
+    state.pointerId = null;
+    state.activeStroke = null;
+    state.dragStart = null;
+    if (state.protractor.dragging) {
+      Object.assign(state.protractor, protractorStart, { dragging: false });
+      protractorStart = null;
+      renderProtractor();
+    }
+    if (id !== null && mainCanvas.hasPointerCapture(id)) mainCanvas.releasePointerCapture(id);
+    if (state.tool === "polygon" && state.polyPoints.length) previewPolygon(state.polyPoints);
+    else renderPreview(null);
+    if (rerender) renderAll();
+  }
+
+  function previewPolygon(points) {
+    renderPreview({ type: "polygon", points, color: state.color, size: state.size, closed: false });
+  }
+
   function finishPolygon() {
     if (state.polyPoints.length >= 3) {
       pushObject({
@@ -522,34 +528,58 @@
   }
 
   /* ================= UNDO / REDO / CLEAR / PNG ================= */
-  function pushObject(obj) {
-    state.objects.push(obj);
-    state.redoStack = [];
+  function onBoardChange() {
+    syncBackgroundButtons();
+    syncSnapshotImage();
+    data.save(state);
     renderAll();
+  }
+
+  function pushObject(obj, mode = state.bgMode) {
+    const oldMode = state.bgMode;
+    history.run({
+      apply() {
+        state.objects.push(obj);
+        state.bgMode = mode;
+      },
+      revert() {
+        state.objects.pop();
+        state.bgMode = oldMode;
+      }
+    });
+  }
+
+  function changeBoard(next) {
+    const previous = Object.fromEntries(Object.keys(next).map(key => [key, state[key]]));
+    history.run({
+      apply: () => Object.assign(state, next),
+      revert: () => Object.assign(state, previous)
+    });
   }
 
   function undo() {
-    if (state.objects.length === 0) return;
-    state.redoStack.push(state.objects.pop());
-    renderAll();
+    cancelGesture();
+    pendingSnapshot = null;
+    history.undo();
   }
 
   function redo() {
-    if (state.redoStack.length === 0) return;
-    state.objects.push(state.redoStack.pop());
-    renderAll();
+    cancelGesture();
+    pendingSnapshot = null;
+    history.redo();
   }
 
   function clearBoard() {
-    if (state.objects.length === 0 && !state.snapshotImg) return;
+    if (!state.objects.length && !state.snapshot) {
+      pendingSnapshot = null;
+      return;
+    }
     if (!window.confirm(tr("eboard.clearConfirm", "Doskadaǵı barlıq sızılmalardı tazalawdı qáleysiz be?"))) return;
-    state.objects = [];
-    state.redoStack = [];
+    cancelGesture();
+    pendingSnapshot = null;
     state.polyPoints = [];
-    state.snapshotImg = null;
-    state.snapshotTitle = "";
     renderPreview(null);
-    renderAll();
+    changeBoard({ objects: [], snapshot: null });
   }
 
   function exportPng() {
@@ -565,34 +595,49 @@
   function updateUndoRedoButtons() {
     const u = document.getElementById("eboardUndoBtn");
     const r = document.getElementById("eboardRedoBtn");
-    if (u) u.disabled = state.objects.length === 0;
-    if (r) r.disabled = state.redoStack.length === 0;
+    if (u) u.disabled = history.undoCount === 0;
+    if (r) r.disabled = history.redoCount === 0;
   }
 
   /* ================= FULLSCREEN MODE ================= */
-  function enterFullscreen() {
+  function syncFullscreen() {
     const shell = document.getElementById("eboardShell");
     if (!shell) return;
-    state.isFullscreen = true;
-    shell.classList.add("is-fullscreen");
+    state.isFullscreen = fullscreenFallback || document.fullscreenElement === shell;
+    shell.classList.toggle("is-fullscreen", state.isFullscreen);
     updateFullscreenBtn();
+    resizeCanvases();
+  }
+
+  function enterFullscreen() {
+    const shell = document.getElementById("eboardShell");
+    if (!shell || state.isFullscreen) return;
+    const request = {};
+    fullscreenRequest = request;
+    fullscreenFallback = true;
+    syncFullscreen();
     if (shell.requestFullscreen) {
-      shell.requestFullscreen().catch(() => {
-        // CSS fixed 100vw x 100vh fallback already active via .is-fullscreen
+      shell.requestFullscreen().then(() => {
+        if (fullscreenRequest !== request) {
+          if (!fullscreenRequest && document.fullscreenElement === shell) exitFullscreen();
+          return;
+        }
+        fullscreenFallback = false;
+        syncFullscreen();
+      }).catch(() => {
+        // Keep the CSS fullscreen fallback when native fullscreen is unavailable.
       });
     }
-    setTimeout(resizeCanvases, 60);
   }
 
   function exitFullscreen() {
     const shell = document.getElementById("eboardShell");
-    state.isFullscreen = false;
-    if (shell) shell.classList.remove("is-fullscreen");
-    updateFullscreenBtn();
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+    fullscreenRequest = null;
+    fullscreenFallback = false;
+    if (shell && document.fullscreenElement === shell && document.exitFullscreen) {
+      document.exitFullscreen().then(syncFullscreen, syncFullscreen);
     }
-    setTimeout(resizeCanvases, 60);
+    syncFullscreen();
   }
 
   function toggleFullscreen() {
@@ -603,9 +648,9 @@
   function updateFullscreenBtn() {
     const btn = document.getElementById("eboardFullscreenBtn");
     if (!btn) return;
-    btn.textContent = state.isFullscreen
-      ? tr("eboard.exitFullscreenBtn", "✕ Shıǵıw")
-      : tr("eboard.fullscreenBtn", "⛶ Tolıq ekran");
+    const key = state.isFullscreen ? "eboard.exitFullscreenBtn" : "eboard.fullscreenBtn";
+    btn.dataset.i18n = key;
+    btn.textContent = tr(key, state.isFullscreen ? "✕ Shıǵıw" : "⛶ Tolıq ekran");
   }
 
   /* ================= POPOVERS & TOOLS ================= */
@@ -624,6 +669,9 @@
   }
 
   function setTool(toolName) {
+    cancelGesture();
+    if (toolName !== "graph") setGraphError(false);
+    if (toolName !== "text") state.pendingTextPos = null;
     if (state.tool === "polygon" && toolName !== "polygon") {
       finishPolygon();
     }
@@ -648,11 +696,36 @@
   }
 
   function setBgMode(mode) {
-    state.bgMode = mode;
-    document.querySelectorAll("#eboardToolbar [data-eb-bg]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.ebBg === mode);
+    if (data.modes.includes(mode) && state.bgMode !== mode) changeBoard({ bgMode: mode });
+  }
+
+  function syncBackgroundButtons() {
+    document.querySelectorAll("#eboardToolbar [data-eb-bg]").forEach(b => {
+      b.classList.toggle("active", b.dataset.ebBg === state.bgMode);
     });
-    renderAll();
+  }
+
+  function setGraphError(invalid) {
+    graphInvalid = invalid;
+    const input = document.getElementById("eboardGraphExpr");
+    const error = document.getElementById("eboardGraphError");
+    if (input) input.setAttribute("aria-invalid", String(invalid));
+    if (error) {
+      error.textContent = invalid ? tr("eboard.graphInvalid", "Ańlatpa nadurıs.") : "";
+      error.hidden = !invalid;
+    }
+  }
+
+  function updateToolbarLabel() {
+    const toolbar = document.getElementById("eboardToolbar");
+    const button = document.getElementById("eboardCollapseToolbarBtn");
+    if (!toolbar || !button) return;
+    toolbar.setAttribute("aria-label", tr("eboard.toolbarTitle", "Ásbaplar paneli"));
+    const collapsed = toolbar.classList.contains("collapsed");
+    const key = collapsed ? "eboard.expandBtn" : "eboard.collapseBtn";
+    button.dataset.i18n = key;
+    button.textContent = tr(key, collapsed ? "Ashıw" : "Jıynaw");
+    button.setAttribute("aria-expanded", String(!collapsed));
   }
 
   function updateStatusLabel() {
@@ -664,12 +737,38 @@
     else el.textContent = tr("eboard.statusReady");
   }
 
+  function syncSnapshotImage() {
+    if (displayedSnapshot === state.snapshot) return;
+    displayedSnapshot = state.snapshot;
+    snapshotImg = null;
+    if (!displayedSnapshot) return;
+    const img = new Image();
+    const snapshot = displayedSnapshot;
+    img.onload = () => {
+      if (displayedSnapshot !== snapshot) return;
+      snapshotImg = img;
+      renderAll();
+    };
+    img.src = snapshot.src;
+  }
+
   function loadSnapshot(dataUrl, title) {
     const img = new Image();
+    pendingSnapshot = img;
+    const { w, h } = view;
     img.onload = () => {
-      state.snapshotImg = img;
-      state.snapshotTitle = title || "";
-      renderAll();
+      if (pendingSnapshot !== img) return;
+      pendingSnapshot = null;
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const ratio = Math.min(w * 0.72 / img.naturalWidth, h * 0.72 / img.naturalHeight, 1);
+      const snapshot = {
+        src: String(dataUrl), title: String(title || ""),
+        width: img.naturalWidth * ratio, height: img.naturalHeight * ratio
+      };
+      changeBoard({ snapshot });
+    };
+    img.onerror = () => {
+      if (pendingSnapshot === img) pendingSnapshot = null;
     };
     img.src = dataUrl;
   }
@@ -680,6 +779,8 @@
       resizeCanvases();
       updateFullscreenBtn();
       updateStatusLabel();
+      updateToolbarLabel();
+      setGraphError(graphInvalid);
       return;
     }
 
@@ -691,6 +792,11 @@
     mainCtx = mainCanvas.getContext("2d");
     prevCtx = previewCanvas.getContext("2d");
     protCtx = protCanvas.getContext("2d");
+    inkCanvas = document.createElement("canvas");
+    inkCtx = inkCanvas.getContext("2d");
+    if (!history.undoCount && !history.redoCount) Object.assign(state, data.load());
+    syncBackgroundButtons();
+    syncSnapshotImage();
 
     // Color swatches
     const swatchesEl = document.getElementById("eboardColorSwatches");
@@ -733,16 +839,10 @@
     }
 
     // Collapse toolbar
-    const colBtn = document.getElementById("eboardCollapseToolbarBtn");
-    const toolbar = document.getElementById("eboardToolbar");
-    if (colBtn && toolbar) {
-      colBtn.addEventListener("click", () => {
-        toolbar.classList.toggle("collapsed");
-        colBtn.textContent = toolbar.classList.contains("collapsed")
-          ? tr("eboard.expandBtn", "Ashıw")
-          : tr("eboard.collapseBtn", "Jıynaw");
-      });
-    }
+    document.getElementById("eboardCollapseToolbarBtn")?.addEventListener("click", () => {
+      document.getElementById("eboardToolbar")?.classList.toggle("collapsed");
+      updateToolbarLabel();
+    });
 
     // Header actions
     document.getElementById("eboardUndoBtn")?.addEventListener("click", undo);
@@ -752,13 +852,18 @@
     document.getElementById("eboardFullscreenBtn")?.addEventListener("click", toggleFullscreen);
 
     // Graph plotter popover
+    document.getElementById("eboardGraphExpr")?.addEventListener("input", () => setGraphError(false));
     document.getElementById("eboardGraphPopover")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const expr = (document.getElementById("eboardGraphExpr")?.value || "").trim();
-      if (!expr) return;
-      if (state.bgMode === "white" || state.bgMode === "grid") setBgMode("axes");
-      const graphCount = state.objects.filter((o) => o.type === "graph").length;
-      pushObject({ type: "graph", expr, color: state.color, size: 3, labelOffset: graphCount });
+      const fn = math.compile(expr);
+      setGraphError(!fn);
+      if (!fn) return;
+      const mode = ["white", "grid"].includes(state.bgMode) ? "axes" : state.bgMode;
+      const labelOffset = state.objects.filter(o => o.type === "graph").length;
+      const graph = { type: "graph", expr, color: state.color, size: 3, labelOffset };
+      graphFunctions.set(graph, fn);
+      pushObject(graph, mode);
       closePopovers();
       setTool("pen");
     });
@@ -772,8 +877,7 @@
       e.preventDefault();
       const text = (document.getElementById("eboardTextInput")?.value || "").trim();
       if (!text) return;
-      const { w, h } = getLogicalSize();
-      const pos = state.pendingTextPos || { x: w * 0.35, y: h * 0.35 };
+      const pos = state.pendingTextPos || { x: -view.w * 0.15, y: -view.h * 0.15 };
       pushObject({ type: "text", text, x: pos.x, y: pos.y, color: state.color, size: Math.max(4, state.size) });
       document.getElementById("eboardTextInput").value = "";
       state.pendingTextPos = null;
@@ -790,7 +894,8 @@
     mainCanvas.addEventListener("pointerdown", onPointerDown);
     mainCanvas.addEventListener("pointermove", onPointerMove);
     mainCanvas.addEventListener("pointerup", onPointerUp);
-    mainCanvas.addEventListener("pointercancel", onPointerUp);
+    mainCanvas.addEventListener("pointercancel", cancelGesture);
+    mainCanvas.addEventListener("lostpointercapture", cancelGesture);
     mainCanvas.addEventListener("dblclick", () => {
       if (state.tool === "polygon") finishPolygon();
     });
@@ -799,6 +904,8 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && state.isFullscreen) {
         exitFullscreen();
+      } else if (e.target.matches?.("input, textarea, [contenteditable]")) {
+        return;
       } else if (state.protractor.visible && (e.key === "q" || e.key === "Q")) {
         state.protractor.angleDeg -= 5;
         renderProtractor();
@@ -809,16 +916,20 @@
     });
 
     document.addEventListener("fullscreenchange", () => {
-      const shell = document.getElementById("eboardShell");
-      if (!document.fullscreenElement && state.isFullscreen && shell && !shell.classList.contains("is-fullscreen")) {
-        exitFullscreen();
+      if (document.fullscreenElement === document.getElementById("eboardShell")) {
+        fullscreenFallback = false;
       }
+      syncFullscreen();
     });
 
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(resizeCanvases).observe(document.getElementById("eboardStage"));
+    }
     window.addEventListener("resize", resizeCanvases);
     state.initialized = true;
     resizeCanvases();
     updateStatusLabel();
+    updateToolbarLabel();
   }
 
   window.EBoard = {
@@ -839,7 +950,7 @@
       bgMode: state.bgMode,
       isFullscreen: state.isFullscreen,
       objectCount: state.objects.length,
-      redoCount: state.redoStack.length,
+      redoCount: history.redoCount,
       protractorVisible: state.protractor.visible
     })
   };

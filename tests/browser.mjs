@@ -246,6 +246,131 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await objects(), 0, 'Undo did not remove the stroke');
       await page.locator('#eboardRedoBtn').click();
       assert.equal(await objects(), 1, 'Redo did not restore the stroke');
+    }],
+    ['KAADoska graph, ink, restoration and fullscreen', async page => {
+      await goToModule(page, 'eboard');
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      const state = () => page.evaluate(() => EBoard.getState());
+      const pixel = (x = 0, y = 64) => canvas.evaluate((c, [dx, dy]) => {
+        const r = c.getBoundingClientRect();
+        return Array.from(c.getContext('2d').getImageData(
+          Math.floor((r.width / 2 + dx) * c.width / r.width),
+          Math.floor((r.height / 2 + dy) * c.height / r.height), 1, 1).data);
+      }, [x, y]);
+      const tool = name => page.evaluate(name => EBoard.setTool(name), name);
+      const point = async (dx = 0, dy = 64) => {
+        await canvas.scrollIntoViewIfNeeded();
+        const bounds = await canvas.boundingBox();
+        return [bounds.x + bounds.width / 2 + dx, bounds.y + bounds.height / 2 + dy];
+      };
+      await tool('graph');
+      const expr = page.locator('#eboardGraphExpr');
+      await expr.fill('x.constructor');
+      await expr.press('Enter');
+      assert.match(await page.locator('#eboardGraphError').innerText(), /Ańlatpa nadurıs/);
+      assert.equal((await state()).objectCount, 0);
+      for (const [lang, message] of [['uz', /Ifoda noto‘g‘ri/], ['ru', /Некорректное выражение/],
+        ['kaa', /Ańlatpa nadurıs/]]) {
+        await page.locator('[data-lang="' + lang + '"]').evaluate(button => button.click());
+        assert.match(await page.locator('#eboardGraphError').innerText(), message);
+      }
+      await expr.fill('-2');
+      await expr.press('Enter');
+      assert.equal((await state()).bgMode, 'axes');
+      const graphPixel = await pixel();
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal((await state()).bgMode, 'grid');
+      assert.notDeepEqual(await pixel(), graphPixel);
+      await page.locator('#eboardRedoBtn').click();
+
+      await tool('eraser');
+      await page.mouse.click(...await point());
+      const axisPixel = await pixel();
+      assert.ok(axisPixel[0] < 135 && axisPixel[2] < 155, 'Erasing should expose the dark axis');
+      assert.notDeepEqual(axisPixel, graphPixel);
+      await page.locator('#eboardUndoBtn').click();
+
+      await page.evaluate(() => {
+        const snapshot = document.createElement('canvas');
+        snapshot.width = 120;
+        snapshot.height = 200;
+        const ctx = snapshot.getContext('2d');
+        ctx.fillStyle = '#df9820';
+        ctx.fillRect(0, 0, 120, 200);
+        EBoard.loadSnapshot(snapshot.toDataURL(), 'LAB');
+      });
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).snapshot);
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 40, 1, 1).data[0] === 223;
+      });
+      const background = await pixel(0, 50);
+      await tool('eraser');
+      const at = await point();
+      await canvas.evaluate(c => c.addEventListener('pointerdown', e => {
+        c.dataset.testPointer = e.pointerId;
+      }, { once: true }));
+      await page.mouse.move(...at);
+      await page.mouse.down();
+      assert.deepEqual(await pixel(), background);
+      await canvas.evaluate(c => c.dispatchEvent(new PointerEvent('pointercancel', {
+        pointerId: Number(c.dataset.testPointer), isPrimary: true
+      })));
+      await page.mouse.up();
+      assert.equal((await state()).objectCount, 1);
+      assert.deepEqual(await pixel(), graphPixel);
+      await page.mouse.click(...at);
+      assert.deepEqual(await pixel(), background);
+      await page.locator('#eboardUndoBtn').click();
+      assert.deepEqual(await pixel(), graphPixel);
+      await page.locator('#eboardRedoBtn').click();
+
+      page.once('dialog', dialog => dialog.accept());
+      await page.locator('#eboardClearBtn').click();
+      assert.equal((await state()).objectCount, 0);
+      assert.notDeepEqual(await pixel(), background);
+      await page.locator('#eboardUndoBtn').click();
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 64, 1, 1).data[0] === 223;
+      });
+      assert.deepEqual(await pixel(), background);
+
+      const viewport = page.viewportSize();
+      await page.setViewportSize({ width: viewport.width + 46, height: viewport.height + 30 });
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return Math.abs(c.getBoundingClientRect().width - c.width / devicePixelRatio) < 1;
+      });
+      assert.deepEqual(await pixel(), background);
+      assert.deepEqual(await pixel(32, 64), graphPixel);
+      await page.setViewportSize(viewport);
+
+      await page.locator('#eboardFullscreenBtn').click();
+      assert.equal((await state()).isFullscreen, true);
+      assert.deepEqual(await pixel(), background);
+      assert.deepEqual(await pixel(32, 64), graphPixel);
+      const exitedNative = await page.evaluate(async () => {
+        if (!document.fullscreenElement) return false;
+        await document.exitFullscreen();
+        return true;
+      });
+      if (!exitedNative) await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !EBoard.getState().isFullscreen
+        && !document.getElementById('eboardShell').classList.contains('is-fullscreen'));
+
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) {
+        await goToModule(page, 'eboard');
+      }
+      await page.waitForFunction(() => EBoard.getState().objectCount === 2);
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 64, 1, 1).data[0] === 223;
+      });
+      assert.deepEqual(await pixel(), background);
+      assert.equal((await state()).bgMode, 'axes');
     }]
   ];
 

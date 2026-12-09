@@ -41,3 +41,15 @@ Base: LAB-001 commit fc4eb94 (PR #5). Branch: feature/lab-002. The Grade 6 simul
 ## LAB-003–005 arithmetic studios (2026-12-09)
 
 PR #6 merged at a853fde, the base of feature/labs-003-005. The number classification, absolute value and comparison labs use separate entry pages, localized curriculum and a common arithmetic model, studio controller and layout. They reuse the LAB-002 studio styles, shared tabs and assessment helper, and the existing catalog return protocol. Local verification and the LAB-005 drag retest are recorded in TEST_REPORT.md.
+
+## KAADoska v3.1.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.1.0`, rebased onto `origin/main` at `84e9fa7`.
+The changes cover the board scripts and manifest, EBoard markup
+and fullscreen CSS, module registry, translations and locale exports, focused
+tests, and [Antigravity integration notes](modules/kaa-doska/INTEGRATION.md).
+
+Verification passed in `node --test tests/kaadoska.mjs` (5),
+`node tests/static.mjs` (9), and `node tests/browser.mjs` (70) with
+headless Chromium across 360–1920px. A 360px theme-click timeout on an earlier
+run cleared on rerun. Physical touch and stylus input were not tested.

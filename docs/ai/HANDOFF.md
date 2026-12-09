@@ -16,6 +16,12 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 
 ---
 
+## KAADoska v3.1.0
+
+- Codex validated `feature/kaadoska-3.1.0` on `origin/main` at `84e9fa7`. Locale export conflicts were resolved by regenerating from `translations.js`.
+- Passed 8 regression tests, 9 static checks, 5 workspace checks and 70 Chromium checks. The registry and manifest agree on version 3.1.0, and all three locales match the runtime translations (585 keys each).
+- See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md). Physical touch and stylus input were not tested.
+
 ## Handoff Template (Copy for Next Session)
 
 ```markdown
