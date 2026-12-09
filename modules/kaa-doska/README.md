@@ -1,4 +1,4 @@
-# KAADoska
+# KAADoska Professional
 
 - **ID:** `eboard`
 - **Status:** `active`
@@ -9,4 +9,8 @@
 - **RU:** Электронная доска — Полноэкранная доска: черчение, графики и транспортир
 
 ## Architecture
-Implemented via `eboard.js` and `#section-eboard`.
+The multipage workspace includes drafting, graphs, formulas, and local
+recording. The board library pins KAASabaq, KAALab, and KAAQural resources.
+Classroom controls add a laser pointer, countdown, curtain, and answer reveal.
+
+See [INTEGRATION.md](INTEGRATION.md) for the adapter, storage, and offline behavior.

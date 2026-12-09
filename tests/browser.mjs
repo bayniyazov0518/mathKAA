@@ -13,7 +13,8 @@ const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'diagnostics',
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.json': 'application/json'
+  '.json': 'application/json', '.mjs': 'text/javascript', '.wasm': 'application/wasm',
+  '.pfb': 'application/octet-stream', '.bcmap': 'application/octet-stream', '.ttf': 'font/ttf'
 };
 
 function serve(req, res) {
@@ -246,6 +247,633 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await objects(), 0, 'Undo did not remove the stroke');
       await page.locator('#eboardRedoBtn').click();
       assert.equal(await objects(), 1, 'Redo did not restore the stroke');
+    }],
+    ['KAADoska graph, ink, restoration and fullscreen', async page => {
+      await goToModule(page, 'eboard');
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      const state = () => page.evaluate(() => EBoard.getState());
+      const pixel = (x = 0, y = 64) => canvas.evaluate((c, [dx, dy]) => {
+        const r = c.getBoundingClientRect();
+        return Array.from(c.getContext('2d').getImageData(
+          Math.floor((r.width / 2 + dx) * c.width / r.width),
+          Math.floor((r.height / 2 + dy) * c.height / r.height), 1, 1).data);
+      }, [x, y]);
+      const tool = name => page.evaluate(name => EBoard.setTool(name), name);
+      const point = async (dx = 0, dy = 64) => {
+        await canvas.scrollIntoViewIfNeeded();
+        const bounds = await canvas.boundingBox();
+        return [bounds.x + bounds.width / 2 + dx, bounds.y + bounds.height / 2 + dy];
+      };
+      await tool('graph');
+      const expr = page.locator('#eboardGraphExpr');
+      await expr.fill('x.constructor');
+      await expr.press('Enter');
+      assert.match(await page.locator('#eboardGraphError').innerText(), /Ańlatpa nadurıs/);
+      assert.equal((await state()).objectCount, 0);
+      for (const [lang, message] of [['uz', /Ifoda noto‘g‘ri/], ['ru', /Некорректное выражение/],
+        ['kaa', /Ańlatpa nadurıs/]]) {
+        await page.locator('[data-lang="' + lang + '"]').evaluate(button => button.click());
+        assert.match(await page.locator('#eboardGraphError').innerText(), message);
+      }
+      await expr.fill('-2');
+      await expr.press('Enter');
+      assert.equal((await state()).bgMode, 'axes');
+      const graphPixel = await pixel();
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal((await state()).bgMode, 'grid');
+      assert.notDeepEqual(await pixel(), graphPixel);
+      await page.locator('#eboardRedoBtn').click();
+
+      await tool('eraser');
+      await page.mouse.click(...await point());
+      const axisPixel = await pixel();
+      assert.ok(axisPixel[0] < 135 && axisPixel[2] < 155, 'Erasing should expose the dark axis');
+      assert.notDeepEqual(axisPixel, graphPixel);
+      await page.locator('#eboardUndoBtn').click();
+
+      await page.evaluate(() => {
+        const snapshot = document.createElement('canvas');
+        snapshot.width = 120;
+        snapshot.height = 200;
+        const ctx = snapshot.getContext('2d');
+        ctx.fillStyle = '#df9820';
+        ctx.fillRect(0, 0, 120, 200);
+        EBoard.loadSnapshot(snapshot.toDataURL(), 'LAB');
+      });
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].snapshot);
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 40, 1, 1).data[0] === 223;
+      });
+      const background = await pixel(0, 50);
+      await tool('eraser');
+      const at = await point();
+      await canvas.evaluate(c => c.addEventListener('pointerdown', e => {
+        c.dataset.testPointer = e.pointerId;
+      }, { once: true }));
+      await page.mouse.move(...at);
+      await page.mouse.down();
+      assert.deepEqual(await pixel(), background);
+      await canvas.evaluate(c => c.dispatchEvent(new PointerEvent('pointercancel', {
+        pointerId: Number(c.dataset.testPointer), isPrimary: true
+      })));
+      await page.mouse.up();
+      assert.equal((await state()).objectCount, 1);
+      assert.deepEqual(await pixel(), graphPixel);
+      await page.mouse.click(...at);
+      assert.deepEqual(await pixel(), background);
+      await page.locator('#eboardUndoBtn').click();
+      assert.deepEqual(await pixel(), graphPixel);
+      await page.locator('#eboardRedoBtn').click();
+
+      await page.locator('#eboardClearBtn').click();
+      await page.locator('#eboardConfirmOk').click();
+      assert.equal((await state()).objectCount, 0);
+      assert.deepEqual(await pixel(), background);
+      await page.locator('#eboardUndoBtn').click();
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 64, 1, 1).data[0] === 223;
+      });
+      assert.deepEqual(await pixel(), background);
+
+      const viewport = page.viewportSize();
+      await page.setViewportSize({ width: viewport.width + 46, height: viewport.height + 30 });
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return Math.abs(c.getBoundingClientRect().width - c.width / devicePixelRatio) < 1;
+      });
+      assert.deepEqual(await pixel(), background);
+      assert.deepEqual(await pixel(32, 64), graphPixel);
+      await page.setViewportSize(viewport);
+
+      await page.locator('#eboardFullscreenBtn').click();
+      assert.equal((await state()).isFullscreen, true);
+      assert.deepEqual(await pixel(), background);
+      assert.deepEqual(await pixel(32, 64), graphPixel);
+      const exitedNative = await page.evaluate(async () => {
+        if (!document.fullscreenElement) return false;
+        await document.exitFullscreen();
+        return true;
+      });
+      if (!exitedNative) await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !EBoard.getState().isFullscreen
+        && !document.getElementById('eboardShell').classList.contains('is-fullscreen'));
+
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) {
+        await goToModule(page, 'eboard');
+      }
+      await page.waitForFunction(() => EBoard.getState().objectCount === 2);
+      await page.waitForFunction(() => {
+        const c = document.getElementById('eboardMainCanvas');
+        return c.getContext('2d').getImageData(c.width / 2, c.height / 2 + 64, 1, 1).data[0] === 223;
+      });
+      assert.deepEqual(await pixel(), background);
+      assert.equal((await state()).bgMode, 'axes');
+    }],
+    ...[false, true].map(fallback => [
+      'KAADoska clear, cancel and undo in ' + (fallback ? 'CSS fullscreen' : 'native fullscreen'),
+      async page => {
+        await page.evaluate(fallback => {
+          const canvas = document.createElement('canvas');
+          const snapshot = { src: canvas.toDataURL(), width: 42, height: 32, title: 'LAB' };
+          const pages = ['first', 'second'].map(id => ({
+            id, name: id, bgMode: 'axes', objects: [{ id, type: 'stroke', points: [{ x: 10, y: 10 }], color: '#2563eb', size: 4 }],
+            snapshot, viewport: { x: 18, y: -9, zoom: 1.25 }
+          }));
+          localStorage.setItem('mathkaa.kaadoska', JSON.stringify({ version: 4, pages, activeId: 'first' }));
+          if (fallback) document.getElementById('eboardShell').requestFullscreen = () => Promise.reject(new Error('Fullscreen denied'));
+        }, fallback);
+        await goToModule(page, 'eboard');
+        const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')));
+        const before = await stored();
+        const clear = page.locator('#eboardClearBtn');
+        const dialog = page.locator('#eboardConfirm');
+        const fullscreen = () => page.evaluate(() => ({
+          active: EBoard.getState().isFullscreen,
+          native: document.fullscreenElement === document.getElementById('eboardShell')
+        }));
+        await page.locator('#eboardFullscreenBtn').click();
+        await page.waitForFunction(fallback => EBoard.getState().isFullscreen
+          && (document.fullscreenElement === document.getElementById('eboardShell')) !== fallback, fallback);
+        await clear.click();
+        await dialog.waitFor({ state: 'visible' });
+        assert.equal(await dialog.evaluate(el => el.parentElement.id), 'eboardShell');
+        assert.equal(await page.locator('#eboardConfirmCancel').evaluate(el => document.activeElement === el), true);
+        if (fallback) await page.keyboard.press('Escape');
+        else await page.locator('#eboardConfirmCancel').click();
+        await dialog.waitFor({ state: 'hidden' });
+        await page.waitForFunction(() => document.activeElement.id === 'eboardClearBtn');
+        assert.deepEqual(await fullscreen(), { active: true, native: !fallback });
+        assert.deepEqual(await stored(), before);
+
+        await clear.click();
+        await page.locator('#eboardConfirmOk').click();
+        await page.waitForFunction(() => EBoard.getState().objectCount === 0);
+        assert.deepEqual(await fullscreen(), { active: true, native: !fallback });
+        assert.deepEqual(await stored(), { ...before, pages: [{ ...before.pages[0], objects: [] }, before.pages[1]] });
+        await page.locator('#eboardUndoBtn').click();
+        assert.deepEqual(await stored(), before);
+        assert.deepEqual(await fullscreen(), { active: true, native: !fallback });
+      }
+    ]),
+    ['KAADoska workspace edits objects and isolates persistent pages', async page => {
+      await page.evaluate(() => localStorage.setItem('mathkaa.kaadoska', JSON.stringify({
+        version: 1, bgMode: 'grid', snapshot: null, objects: [
+          { type: 'stroke', color: '#2563eb', size: 4, points: [{ x: 40, y: 75 }] }
+        ]
+      })));
+      await goToModule(page, 'eboard');
+      const canvas = page.locator('#eboardMainCanvas');
+      const get = () => page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('mathkaa.kaadoska'));
+        return { saved, page: saved.pages.find(item => item.id === saved.activeId), state: EBoard.getState() };
+      });
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).version === 4);
+      const original = (await get()).page.id;
+      assert.equal((await get()).page.objects[0].id, 'legacy-0');
+      const loc = name => page.locator('[data-eb-page="' + name + '"]');
+      await loc('add').click();
+      const second = (await get()).page.id;
+      assert.notEqual(second, original);
+      assert.equal((await get()).page.objects.length, 0);
+      await page.locator('#eboardPageMenu summary').click();
+      await page.locator('#eboardPageName').fill('Doska 2');
+      await page.locator('#eboardPageName').press('Enter');
+      assert.equal((await get()).page.name, 'Doska 2');
+      await page.locator('#eboardPageMenu summary').click();
+      await page.locator('[data-eb-tool="rect"]').click();
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      const at = (dx, dy) => [box.x + box.width / 2 + dx, box.y + box.height / 2 + dy];
+      const drag = async (x, y, dx, dy) => {
+        await page.mouse.move(...at(x, y));
+        await page.mouse.down();
+        await page.mouse.move(...at(x + dx, y + dy), { steps: 6 });
+        await page.mouse.up();
+      };
+      await drag(-46, -80, 82, 58);
+      assert.equal((await get()).page.objects[0].type, 'rect');
+      await page.keyboard.press('v');
+      await drag(-5, -51, 22, 8);
+      let [rect] = (await get()).page.objects;
+      assert.ok(Math.abs(rect.pose.x - 22) < 2 && Math.abs(rect.pose.y - 8) < 2);
+      await drag(65, -7, 20, 16);
+      [rect] = (await get()).page.objects;
+      assert.ok(rect.pose.scale > 1.1, 'The resize handle should increase the scale');
+      await page.locator('#eboardObjectAngle').fill('45');
+      await page.locator('#eboardObjectAngle').press('Tab');
+      assert.equal((await get()).page.objects[0].pose.angle, Math.PI / 4);
+      const lock = page.locator('[data-eb-object="lock"]');
+      await lock.click();
+      assert.equal((await get()).page.objects[0].locked, true);
+      assert.equal(await page.locator('#eboardObjectScale').isDisabled(), true);
+      assert.equal(await page.locator('[data-eb-object="delete"]').isDisabled(), true);
+      await drag(17, -43, 30, 0);
+      assert.deepEqual((await get()).page.objects[0].pose, { ...rect.pose, angle: Math.PI / 4 });
+      await lock.click();
+      await page.locator('[data-eb-object="duplicate"]').click();
+      assert.equal((await get()).page.objects.length, 2);
+      await page.locator('[data-eb-object="delete"]').click();
+      assert.equal((await get()).page.objects.length, 1);
+      await canvas.focus();
+      await page.keyboard.press('Control+z');
+      assert.equal((await get()).page.objects.length, 2);
+      await page.keyboard.press('Control+Shift+z');
+      assert.equal((await get()).page.objects.length, 1);
+
+      await page.keyboard.press('h');
+      await drag(0, -82, 40, 18);
+      assert.ok(Math.abs((await get()).page.viewport.x + 40) < 2);
+      await page.locator('[data-eb-zoom="in"]').click();
+      const viewport = (await get()).page.viewport;
+      assert.equal(viewport.zoom, 1.25);
+      await loc('previous').click();
+      assert.equal((await get()).page.id, original);
+      assert.equal((await get()).page.viewport.zoom, 1);
+      assert.equal((await get()).page.objects.length, 1);
+      await loc('next').click();
+      assert.deepEqual((await get()).page.viewport, viewport);
+
+      await page.locator('#eboardPageMenu summary').click();
+      await loc('duplicate').click();
+      const copy = (await get()).page.id;
+      assert.notEqual(copy, second);
+      assert.equal((await get()).page.objects.length, 1);
+      await page.locator('#eboardPageMenu summary').click();
+      await loc('earlier').click();
+      assert.equal((await get()).saved.pages[1].id, copy);
+      await loc('delete').click();
+      await page.locator('#eboardConfirmOk').click();
+      assert.equal((await get()).saved.pages.length, 2);
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal((await get()).saved.pages[1].id, copy);
+      await page.locator('#eboardRedoBtn').click();
+      assert.equal((await get()).saved.pages.length, 2);
+      await page.locator('#eboardPageSelect').selectOption(second);
+      for (const [lang, text] of [['uz', 'Sahifa qo‘shish'], ['ru', 'Добавить страницу'], ['kaa', 'Bet qosıw']]) {
+        await page.locator('[data-lang="' + lang + '"]').evaluate(button => button.click());
+        assert.equal(await loc('add').getAttribute('aria-label'), text);
+        assert.equal((await get()).page.name, 'Doska 2');
+      }
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) {
+        await goToModule(page, 'eboard');
+      }
+      await page.waitForFunction(id => EBoard.getState().pageId === id, second);
+      assert.deepEqual((await get()).state.viewport, viewport);
+      assert.equal((await get()).state.objectCount, 1);
+    }],
+    ['KAADoska drafts geometry, analyzes graphs and stores typeset formulas', async page => {
+      await goToModule(page, 'eboard');
+      const tool = name => page.evaluate(name => EBoard.setTool(name), name);
+      const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].objects);
+      await page.locator('#eboardAdvancedTools summary').first().click();
+      await page.locator('[data-eb-tool="ruler"]').click();
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      const x = box.x + box.width / 2, y = box.y + box.height / 2 - 60;
+      await page.mouse.move(x - 48, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 48, y);
+      await page.mouse.up();
+      assert.equal((await stored())[0].kind, 'ruler');
+      await tool('select');
+      await page.mouse.click(x, y);
+      assert.match(await page.locator('#eboardMeasurement').innerText(), /3 u/);
+      await page.locator('#eboardTraceGuide').click();
+      assert.equal((await stored())[1].type, 'line');
+      await page.locator('#eboardUndoBtn').click();
+      assert.equal((await stored()).length, 1);
+
+      await tool('graph');
+      const expr = page.locator('#eboardGraphExpr');
+      await expr.fill('x');
+      await expr.press('Enter');
+      await tool('graph');
+      await expr.fill('a*x^2');
+      await page.locator('#eboardGraphPopover details').last().locator('summary').click();
+      await page.locator('#eboardGraphFrom').fill('-2');
+      await page.locator('#eboardGraphTo').fill('2');
+      await page.locator('#eboardAnalyze').click();
+      assert.match(await page.locator('#eboardGraphResults').innerText(), /0, 1/);
+      assert.equal(await page.locator('#eboardGraphResults tbody tr').count(), 9);
+      await expr.press('Enter');
+      assert.equal((await stored()).filter(obj => obj.type === 'graph').length, 2);
+
+      await tool('formula');
+      await page.locator('#eboardFormulaKind').selectOption('fraction');
+      const inputs = page.locator('#eboardFormulaFields input');
+      await inputs.nth(0).fill('x');
+      await inputs.nth(1).fill('2');
+      assert.equal(await page.locator('#eboardFormulaPreview').evaluate(c =>
+        c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((n, i) => i % 4 === 3 && n)), true);
+      await page.locator('#eboardFormulaPopover button[type="submit"]').click();
+      assert.deepEqual((await stored()).at(-1).formula, { kind: 'fraction', values: ['x', '2'] });
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) {
+        await goToModule(page, 'eboard');
+      }
+      await page.waitForFunction(() => EBoard.getState().objectCount === 4);
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      await canvas.scrollIntoViewIfNeeded();
+      const current = await canvas.boundingBox();
+      const middle = { x: current.x + current.width / 2, y: current.y + current.height / 2 };
+      async function draw(dx, dy, ex, ey) {
+        await page.mouse.move(middle.x + dx, middle.y + dy);
+        await page.mouse.down();
+        await page.mouse.move(middle.x + ex, middle.y + ey);
+        await page.mouse.up();
+      }
+      await tool('line');
+      await draw(-42, 45, 25, 45);
+      const source = (await stored()).at(-1);
+      await tool('select');
+      await page.mouse.click(middle.x - 8, middle.y + 45);
+      await tool('perpendicular');
+      await draw(45, 90, 62, 120);
+      assert.equal((await stored()).at(-1).reference, source.id);
+      const blue = (dx, dy) => canvas.evaluate((c, [x, y]) => {
+        const data = c.getContext('2d').getImageData(Math.round(c.width / 2 + x),
+          Math.round(c.height / 2 + y), 1, 1).data;
+        return data[0] < 95 && data[2] > 180;
+      }, [dx, dy]);
+      assert.equal(await blue(45, 110), true);
+      await tool('select');
+      await page.mouse.click(middle.x - 8, middle.y + 45);
+      await page.locator('#eboardObjectAngle').fill('90');
+      await page.locator('#eboardObjectAngle').press('Tab');
+      assert.equal(await blue(45, 110), false);
+      assert.equal(await blue(65, 90), true);
+    }],
+    ['KAADoska Professional inserts resources and presents without changing ink', async page => {
+      await page.evaluate(() => localStorage.setItem('mathkaa.kaadoska', '{recover-me'));
+      await goToModule(page, 'eboard');
+      const id = name => page.locator('#eboard' + name);
+      const active = () => page.evaluate(() => EBoard.getState());
+      const stored = () => page.evaluate(() => {
+        const book = JSON.parse(localStorage.getItem('mathkaa.kaadoska'));
+        return book.pages.find(page => page.id === book.activeId);
+      });
+      await page.locator('#eboardFileMenu summary').click();
+      await id('Recovery').waitFor();
+      const [backup] = await Promise.all([page.waitForEvent('download'), id('RecoverDownload').click()]);
+      assert.equal(await readFile(await backup.path(), 'utf8'), '{recover-me');
+      await id('RecoverReplace').click();
+      await id('ConfirmOk').click();
+      await id('Recovery').waitFor({ state: 'hidden' });
+      await page.locator('#eboardFileMenu summary').click();
+      const original = await active();
+      await id('LibraryOpen').click();
+      assert.equal(await id('LibrarySearch').evaluate(input => document.activeElement === input), true);
+      await id('LibrarySearch').fill('LAB-001');
+      await id('LibraryResults').locator('[data-eb-resource="lab:LAB-001"]').click();
+      const child = page.frameLocator('#eboardLibraryFrame');
+      await child.locator('#expanded').waitFor();
+      const isolated = await child.locator('body').evaluate(() => {
+        try { void parent.document; return false; } catch { return true; }
+      });
+      assert.equal(isolated, true);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => document.activeElement.id === 'eboardLibraryOpen');
+      assert.equal((await active()).pageId, original.pageId);
+      assert.equal((await active()).objectCount, original.objectCount);
+
+      await id('LibraryOpen').click();
+      await id('LibrarySearch').fill('QR-001');
+      await id('LibraryResults').locator('[data-eb-resource="tool:QR-001"]').click();
+      await child.locator('#app > *').first().waitFor();
+      await id('LibrarySearch').fill('');
+      await id('LibraryFilter').selectOption('lesson');
+      await id('LibraryResults').locator('[data-eb-resource^="lesson:"]').first().click();
+      await id('LibraryExcerpt').click();
+      assert.ok((await active()).objectCount > 0);
+      assert.equal((await stored()).resources.length, 3);
+      await id('UndoBtn').click();
+      assert.equal((await active()).objectCount, 0);
+      assert.equal((await stored()).resources.length, 3);
+      await page.locator('.eb-teacher-menu > summary').click();
+      await page.locator('.eb-teacher-menu .eb-advanced summary').click();
+      await id('AnswerInput').fill('x = 7');
+      await id('AnswerInput').press('Tab');
+      assert.equal(await id('AnswerLive').textContent(), '');
+      await id('AnswerReveal').click();
+      assert.equal(await id('AnswerLive').textContent(), 'x = 7');
+      await id('CurtainToggle').click();
+      assert.equal(await id('AnswerLive').textContent(), '');
+      assert.equal(await id('PresentationCanvas').evaluate(c => c.getContext('2d').getImageData(2, 2, 1, 1).data[3]), 255);
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Escape');
+      await id('TimerMinutes').fill('1');
+      await id('TimerToggle').click();
+      await page.waitForFunction(() => document.querySelector('#eboardTimerValue').textContent === '00:59');
+      await id('TimerToggle').click();
+      await id('TimerReset').click();
+      await id('LaserToggle').click();
+      await page.locator('.eb-teacher-menu > summary').click();
+      const canvas = id('MainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const bounds = await canvas.boundingBox();
+      await page.mouse.click(bounds.x + bounds.width - 24, bounds.y + 44);
+      assert.equal((await active()).objectCount, 0);
+      await page.keyboard.press('Escape');
+      await page.reload();
+      if (!await page.locator('#section-eboard').evaluate(el => el.classList.contains('active'))) await goToModule(page, 'eboard');
+      await page.waitForFunction(() => EBoard.getState().pageId);
+      assert.equal((await stored()).resources.length, 3);
+      assert.equal((await stored()).answer, 'x = 7');
+    }],
+    ['KAADoska records board pages and round-trips local files', async page => {
+      page.setDefaultTimeout(12000);
+      await goToModule(page, 'eboard');
+      const board = page.locator('#eboardMainCanvas');
+      const menu = name => page.locator('#eboard' + name + 'Menu summary');
+      const button = type => page.locator('[data-eb-file="' + type + '"]');
+      const book = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')));
+      const id = name => page.locator('#eboard' + name);
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      await page.evaluate(() => EBoard.setBgMode('dark'));
+      await board.scrollIntoViewIfNeeded();
+      const box = await board.boundingBox();
+      await page.mouse.click(box.x + box.width * 0.65, box.y + box.height * 0.45);
+      await menu('Record').click();
+      await page.evaluate(() => {
+        navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('Denied for test', 'NotAllowedError'); };
+      });
+      await id('RecordMic').check();
+      await id('RecordStart').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordStatus').textContent.includes('ruqsat berilmedi'));
+      await id('RecordMic').uncheck();
+      await id('RecordStart').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordMenu').dataset.recording === 'true');
+      await page.waitForFunction(() => document.querySelector('#eboardRecordTime').textContent !== '00:00');
+      await menu('Record').click();
+      await id('ClearBtn').click();
+      await id('ConfirmOk').click();
+      await page.waitForFunction(() => EBoard.getState().objectCount === 0);
+      assert.equal(await id('RecordMenu').getAttribute('data-recording'), 'true');
+      await menu('Record').click();
+      await id('RecordPause').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordPause').dataset.i18n === 'eboard.recordResume');
+      await id('RecordPause').click();
+      await menu('Record').click();
+      await page.locator('[data-eb-page="add"]').click();
+      await menu('Record').click();
+      const beforeTransition = await id('RecordTime').textContent();
+      await page.waitForFunction(before => {
+        const current = document.querySelector('#eboardRecordTime').textContent;
+        const seconds = text => text.split(':').reduce((total, value) => total * 60 + Number(value), 0);
+        return seconds(current) >= seconds(before) + 2;
+      }, beforeTransition);
+      await id('RecordStop').click();
+      await id('RecordDownload').waitFor();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordPreview').videoWidth === 1280);
+      const [video] = await Promise.all([page.waitForEvent('download'), id('RecordDownload').click()]);
+      assert.equal((await readFile(await video.path())).subarray(0, 4).toString('hex'), '1a45dfa3');
+      await id('RecordPreview').scrollIntoViewIfNeeded();
+      const layers = await id('RecordPreview').evaluate(video => new Promise(async (resolve, reject) => {
+        const surface = document.createElement('canvas');
+        surface.width = surface.height = 1;
+        const ctx = surface.getContext('2d');
+        let dark = false, light = false;
+        let callback;
+        const timeout = setTimeout(() => finish(), 8000);
+        function finish() {
+          clearTimeout(timeout);
+          video.cancelVideoFrameCallback(callback);
+          video.pause();
+          resolve({ dark, light });
+        }
+        function frame() {
+          ctx.drawImage(video, 639, 359, 1, 1, 0, 0, 1, 1);
+          const red = ctx.getImageData(0, 0, 1, 1).data[0];
+          dark ||= red < 50;
+          light ||= red > 170;
+          if (dark && light) finish();
+          else callback = video.requestVideoFrameCallback(frame);
+        }
+        video.currentTime = 0;
+        video.muted = true;
+        video.playbackRate = 1.5;
+        callback = video.requestVideoFrameCallback(frame);
+        try { await video.play(); } catch (error) { clearTimeout(timeout); reject(error); }
+      }));
+      assert.deepEqual(layers, { dark: true, light: true }, 'The video should contain both page backgrounds');
+      if (width === 768 && !await id('RecordFormat').locator('option[value="mp4"]').isDisabled()) {
+        await id('RecordQuality').selectOption('1080');
+        await id('RecordFormat').selectOption('mp4');
+        const existing = await id('RecordPreview').getAttribute('src');
+        await id('RecordStart').click();
+        await page.waitForFunction(() => document.querySelector('#eboardRecordTime').textContent !== '00:00'
+          && !document.querySelector('#eboardRecordPause').disabled);
+        await id('RecordStop').click();
+        await page.waitForFunction(url => document.querySelector('#eboardRecordPreview').src !== url
+          && document.querySelector('#eboardRecordPreview').videoWidth === 1920, existing);
+        const [mp4] = await Promise.all([page.waitForEvent('download'), id('RecordDownload').click()]);
+        assert.equal((await readFile(await mp4.path())).subarray(4, 8).toString(), 'ftyp');
+      }
+      await menu('Record').click();
+      await menu('File').click();
+
+      async function loadFile(kind, name, mimeType, buffer) {
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), button(kind).click()]);
+        await chooser.setFiles({ name, mimeType, buffer });
+        await page.waitForFunction(() => !document.querySelector('[data-eb-file="open"]').disabled);
+      }
+      async function save(kind) {
+        const [download] = await Promise.all([page.waitForEvent('download'), button(kind).click()]);
+        const bytes = await readFile(await download.path());
+        await page.waitForFunction(() => !document.querySelector('[data-eb-file="open"]').disabled);
+        return bytes;
+      }
+      const image = await page.evaluate(() => {
+        const c = document.createElement('canvas');
+        c.width = 40;
+        c.height = 30;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(0, 0, 40, 30);
+        return c.toDataURL('image/png').split(',')[1];
+      });
+      await loadFile('image', 'shape.png', 'image/png', Buffer.from(image, 'base64'));
+      assert.equal((await book()).pages[1].objects[0].type, 'image');
+      await menu('File').click();
+      await id('ObjectScale').fill('125');
+      await id('ObjectScale').press('Tab');
+      await page.locator('[data-eb-object="lock"]').click();
+      const importedImage = (await book()).pages[1].objects[0];
+      assert.equal(importedImage.pose.scale, 1.25);
+      assert.equal(importedImage.locked, true);
+      await menu('File').click();
+      assert.equal((await save('png')).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+      assert.match((await save('svg')).toString(), /<svg[^>]+>.*<image href="data:image\/png/s);
+      const pdf = await save('pdf');
+      assert.match(pdf.toString('latin1'), /^%PDF-1.4/);
+      assert.match(pdf.toString('latin1'), /\/Count 2/);
+      await id('PdfPage').fill('2');
+      await loadFile('insert', 'board.pdf', 'application/pdf', pdf);
+      assert.equal((await book()).pages[1].objects.length, 2);
+      const project = await save('project');
+      assert.equal(JSON.parse(project).kind, 'KAADoska');
+      await loadFile('open', 'invalid.json', 'application/json', Buffer.from('{"version":99}'));
+      assert.match(await id('FileStatus').innerText(), /múmkin bolmadı/);
+      assert.equal((await book()).pages[1].objects.length, 2);
+      await loadFile('open', 'board.kaadoska.json', 'application/json', project);
+      assert.deepEqual((await book()).pages, JSON.parse(project).pages);
+      for (const [lang, label] of [['uz', 'Video yozish'], ['ru', 'Запись видео'], ['kaa', 'Video jazıw']]) {
+        await page.locator('[data-lang="' + lang + '"]').evaluate(action => action.click());
+        assert.ok((await menu('Record').innerText()).includes(label));
+      }
+    }],
+    ['KAADoska captures pen pressure and pinch without stray ink', async page => {
+      await goToModule(page, 'eboard');
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      const canvas = page.locator('#eboardMainCanvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = await canvas.boundingBox();
+      const cx = x + width / 2;
+      const cy = y + height / 2;
+      const cdp = await page.context().newCDPSession(page);
+      const pen = (type, offset, force, buttons) => cdp.send('Input.dispatchMouseEvent', {
+        type, x: cx + offset, y: cy, pointerType: 'pen', force, buttons,
+        button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1
+      });
+      try {
+        await pen('mousePressed', -35, 0.2, 1);
+        await pen('mouseMoved', 15, 0.8, 1);
+        await pen('mouseReleased', 15, 0, 0);
+        const points = await page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].objects[0].points);
+        assert.ok(points.some(p => Math.abs(p.pressure - 0.2) < 0.02));
+        assert.ok(points.some(p => Math.abs(p.pressure - 0.8) < 0.02));
+
+        const ink = () => canvas.evaluate(c => Array.from(c.getContext('2d').getImageData(
+          Math.floor(c.width / 2 - 6), Math.floor(c.height / 2), 1, 1).data));
+        const strokePixel = await ink();
+        assert.ok(strokePixel[2] > 180 && strokePixel[0] < 80);
+        await page.evaluate(() => EBoard.setTool('select'));
+        await page.mouse.click(cx - 6, cy);
+        await page.locator('[data-eb-object="lock"]').click();
+        await page.evaluate(() => EBoard.setTool('eraser'));
+        await page.mouse.click(cx - 6, cy);
+        assert.deepEqual(await ink(), strokePixel, 'The eraser must preserve locked ink');
+
+        await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
+        const touch = (type, offsets) => cdp.send('Input.dispatchTouchEvent', {
+          type, touchPoints: offsets.map((dx, id) => ({ x: cx + dx, y: cy - 50, id }))
+        });
+        await touch('touchStart', [-25, 25]);
+        await touch('touchMove', [-50, 50]);
+        await touch('touchEnd', []);
+        await page.waitForFunction(() => EBoard.getState().viewport.zoom > 1.8);
+        assert.equal(await page.evaluate(() => EBoard.getState().objectCount), 2);
+      } finally {
+        await cdp.detach();
+      }
     }]
   ];
 

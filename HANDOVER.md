@@ -41,3 +41,50 @@ Base: LAB-001 commit fc4eb94 (PR #5). Branch: feature/lab-002. The Grade 6 simul
 ## LAB-003–005 arithmetic studios (2026-12-09)
 
 PR #6 merged at a853fde, the base of feature/labs-003-005. The number classification, absolute value and comparison labs use separate entry pages, localized curriculum and a common arithmetic model, studio controller and layout. They reuse the LAB-002 studio styles, shared tabs and assessment helper, and the existing catalog return protocol. Local verification and the LAB-005 drag retest are recorded in TEST_REPORT.md.
+
+## KAADoska v3.1.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.1.0`, rebased onto `origin/main` at `84e9fa7`.
+The changes cover the board scripts and manifest, EBoard markup
+and fullscreen CSS, module registry, translations and locale exports, focused
+tests, and [Antigravity integration notes](modules/kaa-doska/INTEGRATION.md).
+
+Verification passed in `node --test tests/kaadoska.mjs` (5),
+`node tests/static.mjs` (9), and `node tests/browser.mjs` (70) with
+headless Chromium across 360–1920px. A 360px theme-click timeout on an earlier
+run cleared on rerun. Physical touch and stylus input were not tested.
+
+## KAADoska v3.2.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.2.0`, base `74a38f1`. Added the multipage workspace,
+object transforms and locking, viewport controls, stylus pressure and safe
+storage migration. Changes cover the board module, its markup, icons and
+styles, locales, version metadata and tests. Integration details and browser
+results are in [INTEGRATION.md](modules/kaa-doska/INTEGRATION.md) and
+[the project handoff](docs/ai/HANDOFF.md).
+
+## KAADoska v3.3.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.3.0`, base `186aa2a`. Board tools, renderers, parser,
+storage validation, markup, styles, localized strings and regression tests were
+updated. Validation and LAB-003 timing are in the [project handoff](docs/ai/HANDOFF.md).
+
+## KAADoska v3.4.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.4.0`, base `175ce46`. Added local canvas recording,
+board export, project migration and image/PDF insertion. See [the project
+handoff](docs/ai/HANDOFF.md) for verification and [integration notes](modules/kaa-doska/INTEGRATION.md)
+for codec, storage and recording limits.
+
+## KAADoska v4.0.0 Professional (2026-12-09)
+
+Codex, `feature/kaadoska-4.0.0`, base `dee805b`. Added the board library,
+classroom controls, storage recovery, and rendering and recording improvements.
+See [the project handoff](docs/ai/HANDOFF.md) for validation and
+[INTEGRATION.md](modules/kaa-doska/INTEGRATION.md) for offline behavior.
+
+The board shell now hosts Clear, page deletion, and recovery confirmations.
+Clear preserves the active page's background and viewport and remains undoable.
+
+Final readiness passed on `de4bb704` against fetched `origin/main` at `84e9fa7`.
+See the [release notes](CHANGELOG.md) and [verification results](docs/ai/HANDOFF.md).

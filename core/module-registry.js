@@ -72,7 +72,7 @@
       color: "#16A34A",
       permissions: ["student", "teacher", "admin"],
       componentReference: "section-eboard",
-      version: "3.0.0",
+      version: "4.0.0",
       translations: {
         kaa: { label: "Elektron doska", desc: "Tolıq ekranlı sızıw, geometriya, grafik hám transportir" },
         uz: { label: "Elektron doska", desc: "To‘liq ekranli chizish, geometriya, grafik va transportir" },
