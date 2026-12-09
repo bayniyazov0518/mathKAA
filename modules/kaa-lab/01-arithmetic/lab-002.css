@@ -1,0 +1,45 @@
+.integer-studio { max-width: 1440px; --positive: #0d9488; --negative: #be185d; color-scheme: light; }
+[data-theme="dark"] .integer-studio { --positive: #2dd4bf; --negative: #f9a8d4; color-scheme: dark; }
+.studio-heading,.studio-actions,.model-dial { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.studio-heading,.model-dial { justify-content:space-between; }
+.studio-heading h1 { margin:.25rem 0 0; font-size:clamp(1.5rem,3vw,2.2rem); }
+.studio-heading p { margin:.2rem 0; color:var(--lab-muted); }
+.studio-brand { color:var(--lab-blue); font-weight:800; text-decoration:none; }
+.studio-brand span { color:var(--lab-teal); }
+.integer-studio button,.studio-button,.integer-studio input,.integer-studio select { font:inherit; }
+.integer-studio button,.studio-button { display:inline-grid; place-items:center; min-height:44px; padding:0 .7rem; border:1px solid var(--lab-border); border-radius:.55rem; background:var(--lab-surface); color:var(--lab-text); cursor:pointer; }
+.studio-button { text-decoration:none; }
+.integer-studio :focus-visible { outline:2px solid var(--lab-blue); outline-offset:2px; }
+.integer-studio button:disabled { opacity:.5; cursor:default; }
+.integer-studio .primary,.integer-studio [aria-pressed="true"] { background:var(--lab-blue); color:white; }
+.studio-card,.studio-quiz-card { background:var(--lab-surface); border:1px solid var(--lab-border); border-radius:.8rem; padding:.8rem; min-width:0; }
+.studio-card h2,.studio-quiz-card h3 { margin:.1rem 0 .45rem; font-size:1.05rem; }
+.studio-actions + .studio-grid { margin-top:.65rem; }
+.parameters { display:grid; gap:.35rem; }
+.parameters input,.parameters select { min-width:0; min-height:40px; accent-color:var(--lab-blue); }
+.parameters input:not([type=range]),.parameters select { padding:0 .45rem; border:1px solid var(--lab-border); border-radius:.5rem; background:var(--lab-bg); color:var(--lab-text); }
+#inputError:empty,.studio-quiz-card p:empty { display:none; }
+.studio-models { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+.studio-models > :is(:first-child,:nth-child(2),:last-child) { grid-column:1/-1; }
+#equation { display:block; font-size:clamp(1.15rem,3vw,1.65rem); font-weight:800; padding:.45rem .65rem; border-radius:.45rem; background:var(--lab-bg); border-inline-start:4px solid var(--lab-blue); }
+#numberLine { width:100%; height:auto; display:block; margin-top:.3rem; }
+.model-note { margin:.1rem 0; color:var(--lab-muted); }
+#chips { display:flex; flex-wrap:wrap; gap:.16rem; margin:.45rem 0; }
+.chip { display:grid; place-items:center; width:1.5rem; aspect-ratio:1; border:1px solid currentColor; border-radius:50%; color:var(--positive); font-weight:800; }
+.chip.minus { color:var(--negative); }
+.chip.pair { border-style:dashed; background:var(--lab-bg); }
+.model-dial output { font-size:1.3rem; font-weight:800; }
+.model-dial p { margin:.2rem 0; }
+#temperatureScale { width:min(100%,10rem); height:2rem; }
+.shaft { position:relative; width:2rem; height:5rem; border:1px solid var(--lab-border); border-radius:.35rem; background:linear-gradient(var(--lab-border),var(--lab-border)) center/100% 2px no-repeat; }
+#cabin { position:absolute; left:.25rem; right:.25rem; bottom:calc(var(--position, 50%) * .8 + 10%); transform:translateY(50%); height:.85rem; background:var(--lab-blue); border-radius:.2rem; transition:bottom .22s ease; }
+.facts { display:flex; flex-wrap:wrap; gap:.35rem 1rem; }
+.facts p { margin:.12rem 0; }
+.studio-quiz-card { margin-top:.45rem; background:var(--lab-bg); }
+.studio-choices { display:flex; flex-wrap:wrap; gap:.35rem; }
+.studio-choices label { display:flex; gap:.3rem; align-items:center; min-height:44px; border:1px solid var(--lab-border); padding:0 .45rem; border-radius:.5rem; background:var(--lab-surface); }
+.studio-choices label:has(:checked) { border-color:var(--lab-blue); }
+#progress { width:100%; accent-color:var(--lab-blue); }
+#log { max-height:18rem; overflow:auto; }
+.integer-studio footer { display:flex; justify-content:flex-end; padding-top:.7rem; }
+@media (max-width: 480px) { .integer-studio { padding:.55rem; } .studio-models { grid-template-columns:minmax(0,1fr); } }

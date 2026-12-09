@@ -1,76 +1,32 @@
-# KAALab Development Standard (`LAB-002` .. `LAB-150`)
+﻿# KAALab Development Standard (`LAB-001` through `LAB-150`)
 
-This document defines the mandatory engineering, mathematical, pedagogical, and QA standard for building and integrating any new virtual mathematics laboratory into `MathKAA` / `KAALab`.
+## Authoring and registration
 
-## 1. Descriptor Contract (`CentralLabRegistry`)
+Create each lab as a standalone HTML page in its existing category directory under `modules/kaa-lab/`. For example, the file for `LAB-002` belongs at `modules/kaa-lab/01-arithmetic/LAB-002-butun-sonlar.html`. Use the category and ID already assigned in the [catalog](KAALAB_CATALOG.md).
 
-Every laboratory MUST register with the complete metadata schema (`core/lab-registry.js`):
+Update the existing record in `modules/kaa-lab/catalog-150.js` using the [registry schema](LAB_REGISTRY.md). Keep the unique `id`, canonical `categoryId`, localized `title` and `description` objects keyed by `kaa`, `uz`, and `ru`, numeric `gradeLevels`, `icon`, `status`, `file`, `version`, `tags`, and `visualizationType`. Supported visualization types are `2d`, `3d`, `graph`, `simulation`, and `interactive`. Set `file` to the repository-relative HTML path when a file exists. Follow the [integration guide](LAB_INTEGRATION_GUIDE.md) for runtime registration and viewer behavior.
 
-```js
-{
-  id: "LAB-002",               // Sequential ID: LAB-001 .. LAB-150
-  legacyId: "integers",        // Optional short internal key
-  categoryId: "cat-01-numbers",// One of the 15 official category IDs
-  title: "Pútin sanlar",       // Primary KAA title
-  description: "...",          // Primary KAA summary
-  translations: {
-    kaa: { title, description, badge },
-    uz:  { title, description, badge },
-    ru:  { title, description, badge }
-  },
-  gradeLevels: ["5", "6"],
-  difficulty: "basic",         // "basic" | "intermediate" | "advanced"
-  learningObjectives: {
-    kaa: ["..."], uz: ["..."], ru: ["..."]
-  },
-  componentReference: "modules/kaa-lab/labs/lab-002.js",
-  route: "visuals/LAB-002",
-  status: "active",            // "active" | "soon"
-  icon: "cat-01-numbers",
-  version: "1.0.0",
-  platforms: ["geogebra", "scratch"],
-  capabilities: {
-    dragDrop: true,
-    svg: false,
-    canvas: true,
-    render3d: false,
-    sliders: true,
-    numericInputs: true,
-    playPause: true,
-    stepNav: true,
-    speed: true,
-    undoRedo: true,
-    zoom: true,
-    reset: true,
-    fullscreen: true
-  }
-}
-```
+| Status | Use |
+| --- | --- |
+| `coming-soon` | Planned entry with no implementation. Keep `file` and `version` null. |
+| `development` | Implementation is in progress. |
+| `testing` | Implementation is ready for verification. |
+| `active` | Verification is complete, `file` points to the working HTML page, and `version` identifies the release. |
 
-## 2. Capability-Driven Controls Rule
+## Shared runtime and state
 
-- Never force irrelevant tools onto a lab. Enable only the flags in `capabilities` that make mathematical sense for that simulation.
-- `UniversalLabEngine.SimulationWorkspace.renderToolbar` inspects `capabilities` and renders only active tools.
+Load `../shared/lab-common.css` and `../shared/lab-common.js`. Call `window.KAALabShared.init(({ lang, theme }) => { ... })` to apply the initial language and respond to viewer language and theme changes. Localize instructions, controls, feedback, and assessment in KAA, UZ, and RU. Use the shared Light/Dark styles and reduced-motion support. Update labels and colors in place so parameters, zoom, undo history, experiment logs, and assessment answers survive language and theme switches.
 
-## 3. Authoring Workflow for a New Laboratory
+## Mathematics and teaching
 
-1. **Create standalone module file** under `modules/kaa-lab/labs/lab-XXX-<slug>.js` (self-contained IIFE compatible with offline `file://` and static HTTP, no external bundler required).
-2. **Add 3-language translations** (`kaa`, `uz`, `ru`) to `translations.js` (`visuals.labs.items.<key>`) and regenerate `locales/{kaa,uz,ru}.json`.
-3. **Add Pedagogical Content** to `modules/kaa-lab/lab-data.js` (`window.KAALabPedagogy[<key>]`):
-   - `formulaLatex`: KaTeX string rendered via `FormulaRenderer`
-   - `theory`: summary + `guidedSteps` (`kaa`, `uz`, `ru`)
-   - `challenges`: live `check(params)` conditions
-   - `teacher`: facilitation cues + board integration notes
-   - `quiz`: formative multiple-choice check items with explanations
-4. **Mount safely via `ErrorHandler`**: Wrap all rendering and parameter callbacks inside `CentralLabRegistry.mountLabSafe(...)`.
-5. **Handle mathematical edge cases**: Division by zero (`a = 0` or `b = 0`), negative bounds, degenerate triangles (`a + b <= c`), `Math.round` vs floating precision formatting (`fmt()`).
-6. **Preserve state on language/theme switch**: Switching `KAA | UZ | RU` or `Light | Dark` must never reset parameters, zoom, undo stack, experiment log rows, or quiz answers.
-7. **Status Discipline**: Unimplemented labs MUST keep `status: "soon"` (`Tez arada` / `Tez orada` / `Скоро`) with no active broken launch buttons.
+- Define the learning objective, explain the model and formulas, and provide guided steps. Include a challenge, teacher notes, and a formative assessment with feedback that explains the reasoning.
+- Check the mathematical domain and interpret invalid input clearly. Cover relevant edge cases such as zero denominators, negative bounds, degenerate triangles, and floating-point rounding. Keep the visualization consistent with the values and formulas shown.
+- Include only controls that serve the model. Test the relevant controls, such as reset, undo/redo, drag, zoom, step or playback, and export, when offered.
 
-## 4. Testing Checklist Before Completion
+## Release verification
 
-- Headless Edge QA passes across viewports `360px`, `768px`, `1024px`, `1440px`, `1920px`.
-- Verify `KAA`, `UZ`, `RU` rendering and proper Karakalpak glyphs (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`).
-- Verify Light & Dark canvas legibility.
-- Test Undo/Redo, Reset, Play/Pause, Step Nav, Zoom, Drag-and-Drop (if enabled), Experiment Log, Live Challenge evaluation, Formative Assessment, PNG Export, `KAADoska` transfer, and `KAASabaq` origin return.
-- Confirm `0` console/runtime JS errors (`errs.length === 0`).
+Before assigning `active`, test the lab over local HTTP using the normal KAALab catalog launch and HTML viewer. For a candidate still in `testing`, use a temporary local registry override for the viewer check. Review responsive behavior at 360, 768, 1024, 1440, and 1920 px, mathematical edge cases, controls and assessment, all three languages, both themes, state preservation, and browser console errors.
+
+Preserve `originContext` when launching from KAASabaq or KAADoska. Verify that the viewer return action (`#btnLabReturnToOrigin`) returns to the originating lesson slide or modal, or to the board, as applicable. Exercise the existing cross-module entry points described in the [integration guide](LAB_INTEGRATION_GUIDE.md).
+
+Run `node tests/static.mjs` and `node tests/browser.mjs` using the setup in [TEST_REPORT.md](TEST_REPORT.md). Record the lab-specific checks separately from the shared smoke tests.

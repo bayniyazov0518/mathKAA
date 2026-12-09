@@ -612,6 +612,14 @@
     });
 
     document.getElementById("kaalabViewerCloseBtn")?.addEventListener("click", closeHtmlLabViewer);
+    window.addEventListener("message", event => {
+      const frame = document.getElementById("kaalabViewerFrame");
+      if (!uiState.viewerOpen || !frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+      if (event.data?.type !== "returnToOrigin" || event.data.labId !== uiState.viewerLab?.id) return;
+      const launch = document.querySelector('[data-launch-lab="' + uiState.viewerLab.id + '"]');
+      closeHtmlLabViewer();
+      (launch || document.getElementById("labCatalogSearch"))?.focus();
+    });
     document.getElementById("kaalabViewerNewTabBtn")?.addEventListener("click", () => {
       if (uiState.viewerLab && isSafeLabFileUrl(uiState.viewerLab.file)) {
         window.open(uiState.viewerLab.file, "_blank", "noopener,noreferrer");

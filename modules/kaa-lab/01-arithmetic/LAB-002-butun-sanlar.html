@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pútin sanlar · MathKAA</title>
+  <link rel="stylesheet" href="../shared/lab-common.css">
+  <link rel="stylesheet" href="lab-002.css">
+  <script defer src="../shared/lab-common.js"></script>
+  <script defer src="../shared/lab-studio.js"></script>
+  <script defer src="lab-002.js"></script>
+  <script defer src="lab-002-ui.js"></script>
+</head>
+<body>
+  <main class="kaalab-standalone-shell integer-studio">
+    <header class="studio-heading">
+      <div><a class="studio-brand" href="../../../index.html">Math<span>KAA</span></a><h1 data-text="title">Pútin sanlar</h1><p data-text="grade">6-klass</p></div>
+      <div class="studio-actions"><button type="button" data-lang="kaa">KAA</button><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button></div>
+    </header>
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory"></button>
+      <button role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" data-text="simulation"></button>
+      <button role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment"></button>
+      <button role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks"></button>
+      <button role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment"></button>
+      <button role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher"></button>
+    </nav>
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="studio-card studio-actions">
+        <button id="undo" data-text="undo"></button><button id="redo" data-text="redo"></button>
+        <button id="reset" data-text="reset"></button><button id="random" data-text="random"></button>
+        <button id="png">PNG</button>
+      </div>
+      <div class="studio-grid">
+        <form id="operands" class="studio-card parameters">
+          <h2 data-text="parameters"></h2>
+          <label for="a">a</label><input id="a" type="number" required min="-20" max="20" step="1" value="-4">
+          <input id="aRange" type="range" min="-20" max="20" value="-4" aria-label="a (−20…20)">
+          <label for="operation" data-text="operation"></label>
+          <select id="operation"><option value="add" data-text="add"></option><option value="subtract" data-text="subtract"></option></select>
+          <label for="b">b</label><input id="b" type="number" required min="-20" max="20" step="1" value="7">
+          <input id="bRange" type="range" min="-20" max="20" value="7" aria-label="b (−20…20)">
+          <button class="primary" id="apply" type="submit" data-text="apply"></button>
+          <button id="step" type="button" data-text="step"></button>
+          <p id="inputError" role="status"></p>
+        </form>
+        <div class="studio-models">
+          <article class="studio-card">
+            <h2 data-text="numberLine"></h2>
+            <output id="equation" aria-live="polite"></output>
+            <svg id="numberLine" viewBox="0 0 640 138" role="img"></svg>
+            <p class="model-note" id="movement"></p>
+          </article>
+          <article class="studio-card">
+            <h2 data-text="counters"></h2>
+            <p id="pairSummary"></p>
+            <div id="chips" aria-hidden="true"></div>
+            <button id="cancelPairs" data-text="cancel"></button>
+          </article>
+          <article class="studio-card model-dial">
+            <div><h2 data-text="temperature"></h2><output id="temperatureValue"></output></div>
+            <meter id="temperatureScale" min="-40" max="40" low="-1" high="1" optimum="0"></meter>
+          </article>
+          <article class="studio-card model-dial">
+            <div><h2 data-text="elevator"></h2><p data-text="ground"></p><output id="floorValue"></output></div>
+            <div class="shaft" aria-hidden="true"><span id="cabin"></span></div>
+          </article>
+          <article class="studio-card facts">
+            <p id="opposite"></p><p id="absolute"></p><p id="comparison"></p><p id="distance"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden><h2 data-text="theory"></h2><p data-text="theoryText"></p><p data-text="rules"></p></section>
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden><h2 data-text="experiment"></h2><p data-text="experimentText"></p><button id="csv">CSV</button><ol id="log"></ol></section>
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden><h2 data-text="tasks"></h2><p data-text="taskText"></p></section>
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden><h2 data-text="assessment"></h2><output id="quizProgress" aria-live="polite"></output><progress id="progress" max="5" value="0" aria-labelledby="assessmentTab"></progress><div id="questions"></div></section>
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden><h2 data-text="teacher"></h2><p data-text="teacherText"></p></section>
+    <footer><a class="studio-button" id="returnLab" href="../../../index.html#visuals" data-text="return"></a></footer>
+  </main>
+</body>
+</html>

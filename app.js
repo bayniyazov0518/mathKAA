@@ -5324,6 +5324,7 @@
     applyLanguage();
     const gLang = document.getElementById("gLang");
     if (gLang) gLang.value = state.lang;
+    if (location.hash === "#visuals") switchSection("visuals");
   });
 
   window.addEventListener("load", () => {

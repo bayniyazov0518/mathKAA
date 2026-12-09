@@ -1,0 +1,16 @@
+# MathKAA tasks
+
+| Task | Status | Agent / branch | Acceptance check |
+| --- | --- | --- | --- |
+| Shared Antigravity and Codex workflow | Done | Codex / PR #1 | Merged into `main` at `21dfeca`. |
+| Reproducible static checks | Done | PR #2 | Merged into `main` at `bac8a65`. |
+| Browser smoke automation | Done | PR #3 | Merged into `main` at `4a69031` after static and browser CI passed. |
+| KAALab documentation alignment | Done | PR #4 | Merged into `main` at `4024bcf`. |
+| LAB-001 Natural Numbers | In review | Codex / `feature/lab-001` | Verify normal catalog viewer launch, supported interactions, localization, edge cases, and browser checks. |
+| LAB-001 studio UI refinement | In review | Codex / `feature/lab-001` | Six tabs, place-value presentation, localized assessment and focused desktop/mobile interaction checks. |
+| LAB-002 Integers | Done | PR #6 | Merged into main at `a853fde`. |
+| LAB-003–005 | In review | Codex / `feature/labs-003-005` | Verify signs, absolute value, sorting and catalog launch/return. |
+| Translation export sync | Done | Codex / `test/automated-quality-checks` | `translations.js` is canonical. JSON exports had HTML entities in 20 values. Literal catalog text is restored and the strict parity test passes. |
+| Incremental `app.js` modularization | Backlog | Unassigned | Use the regression checks to preserve the existing flows and browser storage compatibility. |
+
+Before starting, record the assigned agent, branch, scope and acceptance checks. Move the task to review when the diff and verification results are ready. Record blockers and unfinished work in [HANDOVER.md](HANDOVER.md).

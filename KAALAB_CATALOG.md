@@ -2,20 +2,22 @@
 
 Total Categories: **15** | Total Laboratories: **150**
 
+`LAB-001` is the first active standalone lab at `modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html`. It demonstrates the shared runtime, catalog viewer path, and a separate mathematical model module. Its toolbar, place controls, log, assessment shell, and responsive layout are reference patterns for future labs.
+
 ## 01. Sanlar hám arifmetika / Sonlar va arifmetika / Числа и арифметика (`01-arithmetic`)
 
 | ID | KAA | UZ | RU | Grades | Type | Status |
 |---|---|---|---|---|---|---|
-| LAB-001 | Natural sanlar | Natural sonlar | Натуральные числа | 5 | interactive | `coming-soon` |
-| LAB-002 | Pútin sanlar | Butun sonlar | Целые числа | 6 | 2d | `coming-soon` |
-| LAB-003 | Oń hám teris sanlar | Musbat va manfiy sonlar | Положительные и отрицательные числа | 6 | simulation | `coming-soon` |
-| LAB-004 | Sannıń moduli | Sonning moduli | Модуль числа | 6, 7 | 2d | `coming-soon` |
-| LAB-005 | Sanlardı salıstırıw | Sonlarni taqqoslash | Сравнение чисел | 5, 6 | interactive | `coming-soon` |
+| LAB-001 | Natural sanlar | Natural sonlar | Натуральные числа | 5 | interactive | `active` |
+| LAB-002 | Pútin sanlar | Butun sonlar | Целые числа | 6 | 2d | `active` |
+| LAB-003 | Oń hám teris sanlar | Musbat va manfiy sonlar | Положительные и отрицательные числа | 6 | simulation | `active` |
+| LAB-004 | Sannıń moduli | Sonning moduli | Модуль числа | 6, 7 | 2d | `active` |
+| LAB-005 | Sanlardı salıstırıw | Sonlarni taqqoslash | Сравнение чисел | 5, 6 | interactive | `active` |
 | LAB-006 | Arifmetikalıq ámeller | Arifmetik amallar | Арифметические действия | 5, 6 | interactive | `coming-soon` |
 | LAB-007 | Ápiwayı hám quramalı sanlar | Tub va murakkab sonlar | Простые и составные числа | 5, 6 | simulation | `coming-soon` |
 | LAB-008 | Bóliniw belgileri | Bo‘linish alomatlari | Признаки делимости | 5, 6 | interactive | `coming-soon` |
-| LAB-009 | EÚUB hám EKIU | EKUB va EKUK | НОД и НОК | 5, 6 | 2d | `coming-soon` |
-| LAB-010 | Dáreje hám túbir | Daraja va ildiz | Степень и корень | 5, 7, 8 | 2d | `coming-soon` |
+| LAB-009 | EÚUB hám EKUE | EKUB va EKUK | НОД и НОК | 5, 6 | 2d | `coming-soon` |
+| LAB-010 | Dáreje hám koren | Daraja va ildiz | Степень и корень | 5, 7, 8 | 2d | `coming-soon` |
 
 ## 02. Bólshekler, qatnaslar hám procentler / Kasrlar, nisbatlar va foizlar / Дроби, отношения и проценты (`02-fractions`)
 

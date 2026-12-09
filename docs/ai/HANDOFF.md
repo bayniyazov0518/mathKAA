@@ -8,16 +8,11 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 
 - **Date:** 2026-12-09
 - **Last Agent:** Antigravity
-- **Goal Completed:** Initialized MathKAA Unified AI Workspace v1.0 (reconciled `AGENTS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, exported `LAB_REGISTRY.json`).
-- **Git / Worktree State:** Branch `main` (base commit `5e75ba4`) holds uncommitted user-approved `KAAQural` integration (`modules/kaa-qural/*`, `app.js`, `index.html`, `styles/components.css`, `core/module-registry.js`, `core/dashboard.js`, `translations.js`, `locales/*.json`, `TEST_REPORT.md`, `CHANGELOG.md`) plus Unified AI Workspace files. **Never revert or push without approval.**
-- **KAALab Status:** `0 / 150` active (`modules/kaa-lab/01-arithmetic/`..`15-creative-math/` hold `.gitkeep`). `KAAQural` is `41 / 48` active (`7` `coming-soon`).
-- **Open Blocker for Gemini Lab Factory:** `prompts/BOOTSTRAP.md` and `Core/EXPORT_FACTORY.md` were not present in workspace/Downloads on arrival; recreated cleanly under `prompts/`. Formal `REFERENCE_LAB.html` does not exist yet because `modules/kaa-lab/` has `0` HTML labs (best visual candidate: `modules/kaa-sinaw/games/turmisliq_matematika_ekspediciyasi.html`, lacks `KAALabShared` `setTheme`).
-- **Recommended Next Task:** Author pilot lab `LAB-001` (`modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html`), test in `#kaalabHtmlViewerBackdrop`, then promote as Gemini `REFERENCE_LAB.html` alongside `exports/LAB_REGISTRY.json`.
-- **Last Verified Checks:**
-  - `node scripts/validate-workspace.mjs`: **PASS** (`5/5`: `modules_registry` 17/7, `kaalab_catalog_150` 15x10=150, `kaaqural_tools_48` 48/41, `locales_parity` 584 keys, `ai_workspace_files` 8/8).
-  - `node scripts/export-lab-registry.mjs`: **PASS** (`exports/LAB_REGISTRY.json`, 150 labs / 15 categories).
-  - `node scripts/sync-locales.mjs`: **PASS** (`locales/{kaa,uz,ru}.json`).
-  - `--batch` mode & post-init Edge browser QA: **NOT TESTED** (no runtime code touched; prior `48/48 PASS` baseline in `TEST_REPORT.md` `task-2144`).
+- **Goal Completed:** Merged `origin/main` (`ca9b66a`, `PR #1`–`#7`: `LAB-001`–`LAB-005`, `tests/*`, `quality.yml`, `HANDOVER.md`, `TASKS.md`) cleanly with local `KAAQural` (`41/48` tools + draggable `Kóshpeli KAAQural páneli`) and `Unified AI Workspace v1.0`.
+- **KAALab Readiness:** `5 / 150` active (`LAB-001`–`LAB-005` in `modules/kaa-lab/01-arithmetic/`), `145` `coming-soon`.
+- **KAAQural Readiness:** `41 / 48` active (`7` `coming-soon` overlay tools), integrated in `#section-tools` & draggable `#kaaquralHostPane`.
+- **Recommended Next Task:** Author remaining Category 01 labs (`LAB-006`–`LAB-010`) using `LAB-001`/`LAB-002` + `shared/lab-studio.js` patterns and `exports/LAB_REGISTRY.json`.
+- **Validation Status:** Executed `tests/static.mjs`, `tests/lab-001.mjs`, `tests/lab-002.mjs`, `tests/labs-003-005.mjs`, `scripts/validate-workspace.mjs`, `scripts/export-lab-registry.mjs`, `scripts/sync-locales.mjs`, and headless Edge QA (see final run report / `TEST_REPORT.md`).
 
 ---
 
@@ -31,5 +26,5 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - **Files Touched:** <exact relative paths>
 - **Open Blockers / Edge Cases:** <exact path or none>
 - **Next Task:** <exact ID/step>
-- **Validation Status:** `validate-workspace.mjs`: PASS/FAIL | Headless QA: PASS/FAIL/NOT TESTED
+- **Validation Status:** `tests/static.mjs`: PASS/FAIL | `validate-workspace.mjs`: PASS/FAIL | Browser QA: PASS/FAIL/NOT TESTED
 ```

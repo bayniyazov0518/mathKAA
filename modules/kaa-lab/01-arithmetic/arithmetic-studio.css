@@ -1,0 +1,13 @@
+.arithmetic-models {display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.arithmetic-models > :first-child,.arithmetic-studio[data-lab="5"] .arithmetic-models > article {grid-column:1/-1}
+.arithmetic-models output {display:block;margin:.45rem 0;font-size:clamp(1.1rem,3vw,1.65rem);font-weight:800}
+.arithmetic-models meter {width:100%;min-height:1.3rem}
+#line {width:100%;height:auto;display:block;border:1px solid var(--lab-border);border-radius:.6rem;background:var(--lab-bg)}
+#sortList {list-style:none;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem}
+#sortList li {display:grid;gap:.35rem;text-align:center;border:1px solid var(--lab-border);border-radius:.55rem;padding:.35rem;background:var(--lab-bg);cursor:grab}
+#sortList li[data-over] {outline:2px solid var(--lab-blue)}
+#sortList li strong {font-size:1.2rem}
+#sortList button {min-width:44px}
+#history {max-height:12rem;overflow:auto}
+.arithmetic-studio [role="tabpanel"] p,.arithmetic-studio [role="tabpanel"] li {line-height:1.5}
+@media(max-width:720px) {.arithmetic-models {grid-row:1}}

@@ -1,0 +1,43 @@
+# MathKAA handover
+
+## Current work
+
+- Date: 2026-12-08
+- Agent: Codex
+- Branch: `feature/lab-001`
+- Base: `4024bcf`, the merge commit for PR #4.
+- Scope: implement and verify standalone LAB-001 Natural Numbers. Only the LAB-001 record was activated.
+- Checks: `node tests/lab-001.mjs`, `node tests/static.mjs`, and `node tests/browser.mjs`. Results are in [TEST_REPORT.md](TEST_REPORT.md).
+- Reusable patterns: pure place-value model in `lab-001.js`, shared `lab-common` runtime, data-attribute language strings, place controls, experiment log, assessment shell, and responsive panel layout.
+- Translation source: `translations.js` is canonical, as documented in [LOCALIZATION.md](LOCALIZATION.md). The 20 export differences were HTML-escaped characters in literal text. Locale JSON exports now match runtime values.
+- Checks: `node tests/static.mjs` passes all 9 checks. The PR workflow invokes that same command.
+- Next action: review the focused diff. All changes remain uncommitted on this branch.
+
+## Local environment
+
+- Python 3.14.2 was verified by running the installed interpreter directly. In the Codex shell, `python` resolved to a Microsoft Store alias and `py` did not find the interpreter. See [README.md](README.md) for the full-path example.
+- A temporary Python HTTP server bound to `127.0.0.1` returned HTTP 200 for `/` and `/app.js`. It was stopped after verification.
+- The Windows checkout and its `.git` directory are owned by the built-in Administrators group. Git runs as the regular Windows user, so Git flags the ownership mismatch. Check the owner with `(Get-Acl .).Owner` and `(Get-Acl .git).Owner`.
+- For this verified checkout, use a command-scoped exception for Git. For a permanent fix, prefer a fresh clone created by the regular user in a user-owned directory. Keep any existing uncommitted work before switching checkouts. Avoid wildcard trust.
+
+```powershell
+$mathKaaRepo = (Get-Location).Path
+git -c "safe.directory=$mathKaaRepo" status --short --branch
+```
+
+## Next handover
+
+For each task, record the date, agent, branch and base commit, changed files, verification commands and results, blockers, and the next action. If changes are still uncommitted, identify the checkout where they are available. Update the matching entry in [TASKS.md](TASKS.md).
+
+## LAB-001 studio UI refinement (2026-12-09)
+
+Codex, feature/lab-001, base 4024bcf. Updated the LAB-001 HTML, UI script and stylesheet, and added opt-in studio layout styles to shared lab-common.css. The numerical model is unchanged. Reverse exchange shows equivalent blocks without changing the represented number. Review the screenshots and verify touch gestures on physical hardware if available.
+
+Verification: 9 static checks, LAB-001 math, 45 browser smoke checks and focused browser checks at five widths passed. Verified desktop drag and mobile emulated tap; physical touch drag was not verified.
+
+## LAB-002 Integers (2026-12-09)
+
+Base: LAB-001 commit fc4eb94 (PR #5). Branch: feature/lab-002. The Grade 6 simulation has a pure integer model and four synchronized views. Shared opt-in studio helpers provide keyboard tabs, assessment cards and file downloads. The HTML viewer validates the return message against its current frame, origin and lab ID, then restores catalog focus. Keep this work on its own branch until LAB-001 merges.
+## LAB-003–005 arithmetic studios (2026-12-09)
+
+PR #6 merged at a853fde, the base of feature/labs-003-005. The number classification, absolute value and comparison labs use separate entry pages, localized curriculum and a common arithmetic model, studio controller and layout. They reuse the LAB-002 studio styles, shared tabs and assessment helper, and the existing catalog return protocol. Local verification and the LAB-005 drag retest are recorded in TEST_REPORT.md.
