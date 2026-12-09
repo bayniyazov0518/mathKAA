@@ -46,6 +46,7 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - Passed 18 regressions, 9 static checks, 5 workspace checks and all 95 Chromium browser cases across 360–1920px, including targeted retries for the narrow and desktop recording checks. Offline direct-file launch, fullscreen library and synthetic microphone cleanup passed.
 - A 30-second board-only WebM finalized after leaving KAADoska. Physical microphone, touch and stylus hardware and a full 45-minute recording were not tested.
 - Clear, page deletion, and storage recovery use a shared confirmation dialog mounted in the board shell. Clear removes only the active page’s drawing objects. Undo restores the objects while the background, viewport, other pages and recorder retain their state. Browser coverage exercises both native fullscreen and the CSS fallback.
+- Final release check on `de4bb70457b61e2080e142024a0beccf3ece188e` passed 18 regression tests, 9 static checks, 5 workspace checks and all 105 Chromium checks across 360–1920px. Version 4.0.0 matches the registry and manifest. KAA, UZ and RU have 749 matching keys. Fetched `origin/main` at `84e9fa7` is an ancestor of the release commit. The starting tree was clean, and only release documentation changed.
 
 ## Handoff Template (Copy for Next Session)
 

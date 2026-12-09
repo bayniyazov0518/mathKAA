@@ -1,5 +1,13 @@
 # Changelog
 
+## KAADoska v4.0.0 Professional (2026-12-09)
+
+- The board library pins packaged KAASabaq, KAALab, and KAAQural resources to individual pages. Teachers can place lesson excerpts directly on the board.
+- Classroom controls add a laser pointer, countdown, screen curtain, and answer reveal. Board recording includes these overlays and stays local.
+- Clear, page deletion, and storage recovery use accessible confirmations inside the board shell. Clearing drawings preserves fullscreen, the page background and viewport, other pages, and any active recording. Undo restores the drawings.
+- Editable project files accept schemas 1–4. PNG, SVG, and PDF export, image and PDF insertion, and supported WebM and MP4 recording formats remain available.
+- For direct `file://` use, interactive library items open in a separate tab. PDF insertion uses the bundled worker over HTTP(S). See [integration notes](modules/kaa-doska/INTEGRATION.md).
+
 ## v3.3.0 — KAAQural Digital Classroom Tools Integration (2026-12-07)
 
 ### Added

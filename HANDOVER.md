@@ -85,3 +85,6 @@ See [the project handoff](docs/ai/HANDOFF.md) for validation and
 
 The board shell now hosts Clear, page deletion, and recovery confirmations.
 Clear preserves the active page's background and viewport and remains undoable.
+
+Final readiness passed on `de4bb704` against fetched `origin/main` at `84e9fa7`.
+See the [release notes](CHANGELOG.md) and [verification results](docs/ai/HANDOFF.md).
