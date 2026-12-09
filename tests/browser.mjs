@@ -147,6 +147,12 @@ async function runScenarios(browser, origin, width) {
       await launch.click();
       const frame=page.frameLocator('#kaalabViewerFrame');
       const display=frame.locator('#result');
+      // The HTML can be visible before deferred scripts initialize the operands.
+      await frame.locator('#parameters:not([inert])').waitFor();
+      const expectText=async (locator,text)=>{
+        await locator.and(frame.getByText(text,{exact:true})).waitFor();
+        assert.equal(await locator.innerText(),text);
+      };
       const apply=async (a,b)=>{
         await frame.locator('#a').fill(String(a));
         if(b!==undefined) await frame.locator('#b').fill(String(b));
@@ -154,20 +160,20 @@ async function runScenarios(browser, origin, width) {
       };
       if(id==='003'){
         await apply(0);
-        assert.equal(await frame.locator('#temperature').innerText(),'0 °C');
-        assert.equal(await frame.locator('#elevation').innerText(),'0 m');
+        await expectText(frame.locator('#temperature'),'0 °C');
+        await expectText(frame.locator('#elevation'),'0 m');
         await apply(20);
-        assert.equal(await frame.locator('#temperature').innerText(),'+20 °C');
+        await expectText(frame.locator('#temperature'),'+20 °C');
         assert.match(await frame.locator('#direction').innerText(),/→/);
       } else if(id==='004'){
         await apply(0,0);
-        assert.equal(await frame.locator('#opposite').innerText(),'0 ↔ 0');
+        await expectText(frame.locator('#opposite'),'0 ↔ 0');
         await apply(-9,4);
-        assert.equal(await frame.locator('#magnitude').innerText(),'|−9| > |4|');
-        assert.equal(await frame.locator('#distance').innerText(),'9');
+        await expectText(frame.locator('#magnitude'),'|−9| > |4|');
+        await expectText(frame.locator('#distance'),'9');
       } else {
         await apply(-5,-8);
-        assert.equal(await display.innerText(),'−5 > −8');
+        await expectText(display,'−5 > −8');
         const cards=frame.locator('#sortList li');
         await cards.nth(3).locator('strong').dragTo(cards.first().locator('strong'));
         assert.equal(await cards.first().locator('strong').innerText(),'−7');
@@ -183,7 +189,7 @@ async function runScenarios(browser, origin, width) {
         assert.match(await frame.locator('#sortStatus').innerText(),/Durıs/);
         await frame.locator('#domain').selectOption('natural');
         await apply(1,20);
-        assert.equal(await display.innerText(),'1 < 20');
+        await expectText(display,'1 < 20');
       }
       const expected=await display.innerText();
       await frame.locator('#assessmentTab').click();

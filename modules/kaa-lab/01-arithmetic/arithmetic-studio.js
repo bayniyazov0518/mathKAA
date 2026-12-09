@@ -181,4 +181,5 @@
     render(false);
   });
   render();
+  $("parameters").inert = false;
 })();
