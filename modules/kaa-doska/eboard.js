@@ -24,21 +24,25 @@
   const graphFunctions = new WeakMap();
   const graphPaths = new WeakMap();
   const unit = 32;
+  const files = window.KAADoskaFiles;
+  const imageCache = new Map();
+  let renderingPage, renderingSnapshot, media;
+  const visiblePage = () => renderingPage || board.page;
   const state = {
     initialized: false,
     tool: "pen",
     color: "#2563eb",
     size: 4,
-    get bgMode() { return board.page.bgMode; },
-    get objects() { return board.page.objects; },
-    get viewport() { return board.page.viewport; },
+    get bgMode() { return visiblePage().bgMode; },
+    get objects() { return visiblePage().objects; },
+    get viewport() { return visiblePage().viewport; },
     pointerId: null,
     preview: null,
     activeStroke: null,
     dragStart: null,
     polyPoints: [],
     pendingTextPos: null,
-    get snapshot() { return board.page.snapshot; },
+    get snapshot() { return visiblePage().snapshot; },
     isFullscreen: false,
     protractor: {
       visible: false,
@@ -161,7 +165,8 @@
       ctx.fillText("Y", cx + 8, 16);
     }
 
-    if (snapshotImg?.naturalWidth) {
+    const image = renderingPage ? renderingSnapshot : snapshotImg;
+    if (image?.naturalWidth) {
       const { width: dw, height: dh } = state.snapshot;
       const dx = -dw / 2;
       const dy = -dh / 2;
@@ -169,7 +174,7 @@
       worldSpace(ctx);
       ctx.strokeStyle = "rgba(79,70,229,0.35)";
       ctx.lineWidth = 2;
-      ctx.drawImage(snapshotImg, dx, dy, dw, dh);
+      ctx.drawImage(image, dx, dy, dw, dh);
       ctx.strokeRect(dx, dy, dw, dh);
       if (state.snapshot.title) {
         ctx.fillStyle = "rgba(15,23,42,0.82)";
@@ -264,7 +269,7 @@
     const upstream = state.objects.find(item => item.id === obj.reference);
     if (!upstream) return obj;
     seen.add(obj.id);
-    const reference = constrained(draft?.id === upstream.id ? draft : upstream, seen);
+    const reference = constrained(!renderingPage && draft?.id === upstream.id ? draft : upstream, seen);
     const points = editablePoints(reference, true);
     if (points.length < 2) return obj;
     return { ...obj, direction: drafting.direction(...points) + geo.pose(reference).angle - geo.pose(obj).angle
@@ -293,6 +298,9 @@
       const origin = geo.world(view, state.viewport, { x: 0, y: 0 });
       const reach = (geo.distance(start, origin) + Math.hypot(view.w, view.h) / state.viewport.zoom) / geo.pose(obj).scale;
       drafting.draw(ctx, obj, reach);
+    } else if (obj.type === "image") {
+      const asset = imageAsset(obj.src);
+      if (asset.image) ctx.drawImage(asset.image, obj.x, obj.y, obj.width, obj.height);
     } else if (obj.type === "formula") {
       ctx.lineWidth = Math.max(1, obj.size / 3);
       formulas.layout(ctx, obj.formula, Math.max(16, obj.size * 4)).draw(obj.x, obj.y);
@@ -346,43 +354,68 @@
         const right = Math.ceil(Math.max(...corners) / unit) * unit;
         const density = state.viewport.zoom * geo.pose(obj).scale;
         const sampleStep = geo.clamp(2 / density, 0.25, 12);
+        ctx.lineWidth = obj.size * 2.8 / 3;
+        if (ctx.vector) {
+          ctx.beginPath();
+          math.trace(ctx, fn, left, right, unit, sampleStep);
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
         let graph = graphPaths.get(obj);
         if (!graph || graph.left !== left || graph.right !== right || graph.sampleStep !== sampleStep) {
           graph = { left, right, sampleStep, path: new Path2D() };
           math.trace(graph.path, fn, left, right, unit, sampleStep);
           graphPaths.set(obj, graph);
         }
-        ctx.lineWidth = obj.size * 2.8 / 3;
         ctx.stroke(graph.path);
       }
     }
     ctx.restore();
   }
 
+  function imageAsset(src) {
+    if (imageCache.has(src)) return imageCache.get(src);
+    const asset = {};
+    asset.promise = files.decode(src).then(image => {
+      asset.image = image;
+      if (board.page.objects.some(obj => obj.src === src)) renderAll();
+      return image;
+    });
+    asset.promise.catch(() => {});
+    imageCache.set(src, asset);
+    return asset;
+  }
+
   function renderAll() {
     if (!mainCtx || !inkCtx) return;
-    const { w, h } = view;
-    screenSpace(mainCtx);
-    drawBackground(mainCtx, w, h);
-
     const objects = state.objects.map(obj => obj.id === draft?.id ? draft : obj);
     if (state.activeStroke?.type === "erase") objects.push(state.activeStroke);
-    resetInk(inkCtx);
-    if (objects.some(obj => obj.protectedIds?.length)) {
-      renderProtectedInk(objects);
-    } else {
-      objects.forEach(obj => drawObject(inkCtx, obj));
-    }
-    mainCtx.drawImage(inkCanvas, 0, 0, inkCanvas.width / view.dpr, inkCanvas.height / view.dpr);
+    paintBoard(mainCtx, inkCtx, objects);
+    updateUndoRedoButtons();
+  }
 
-    mainCtx.font = "700 13px 'JetBrains Mono', monospace";
+  function paintBoard(ctx, ink, objects) {
+    screenSpace(ctx);
+    drawBackground(ctx, view.w, view.h);
+    resetInk(ink);
+    if (objects.some(obj => obj.protectedIds?.length)) {
+      renderProtectedInk(objects, ink);
+    } else {
+      objects.forEach(obj => drawObject(ink, obj));
+    }
+    ctx.drawImage(ink.canvas, 0, 0, ink.canvas.width / view.dpr, ink.canvas.height / view.dpr);
+    graphLabels(ctx, objects);
+  }
+
+  function graphLabels(ctx, objects) {
+    ctx.font = "700 13px 'JetBrains Mono', monospace";
     let labelRow = 0;
     for (const obj of objects) {
       if (obj.type !== "graph") continue;
-      mainCtx.fillStyle = obj.color;
-      mainCtx.fillText("y = " + obj.expr, 18, 28 + labelRow++ * 20);
+      ctx.fillStyle = obj.color;
+      ctx.fillText("y = " + obj.expr, 18, 28 + labelRow++ * 20);
     }
-    updateUndoRedoButtons();
   }
 
   function resetInk(ctx) {
@@ -391,16 +424,17 @@
     worldSpace(ctx);
   }
 
-  function renderProtectedInk(objects) {
+  function renderProtectedInk(objects, ink) {
     // Replay each layer against later masks that apply to it, then composite in draw order.
     if (!layerCtx) {
       layerCanvas = document.createElement("canvas");
-      layerCanvas.width = mainCanvas.width;
-      layerCanvas.height = mainCanvas.height;
+
       layerCtx = layerCanvas.getContext("2d");
     }
+    if (layerCanvas.width !== ink.canvas.width) layerCanvas.width = ink.canvas.width;
+    if (layerCanvas.height !== ink.canvas.height) layerCanvas.height = ink.canvas.height;
     const erasures = objects.flatMap((obj, i) => obj.type === "erase" ? [{ mask: obj, i }] : []);
-    screenSpace(inkCtx);
+    screenSpace(ink);
     objects.forEach((obj, i) => {
       if (obj.type === "erase") return;
       resetInk(layerCtx);
@@ -408,7 +442,7 @@
       for (const { mask, i: index } of erasures) {
         if (index > i && !mask.protectedIds?.includes(obj.id)) drawObject(layerCtx, mask);
       }
-      inkCtx.drawImage(layerCanvas, 0, 0, layerCanvas.width / view.dpr, layerCanvas.height / view.dpr);
+      ink.drawImage(layerCanvas, 0, 0, layerCanvas.width / view.dpr, layerCanvas.height / view.dpr);
     });
   }
 
@@ -925,7 +959,10 @@
   function onBoardChange() {
     syncBackgroundButtons();
     syncSnapshotImage();
-    data.save(board);
+    const saved = data.save(board);
+    media?.storage(saved);
+    const attached = new Set(board.pages.flatMap(page => page.objects.map(obj => obj.src)));
+    for (const src of imageCache.keys()) if (!attached.has(src)) imageCache.delete(src);
     refreshWorkspace();
   }
 
@@ -984,13 +1021,74 @@
   }
 
   function exportPng() {
-    if (!mainCanvas) return;
-    const link = document.createElement("a");
-    link.download = `mathkaa-kaadoska-${Date.now()}.png`;
-    link.href = mainCanvas.toDataURL("image/png");
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    return media?.exportPng();
+  }
+
+  async function renderExport(page, vector, dimensions, maxRaster) {
+    const snapshot = page.snapshot ? await files.decode(page.snapshot.src) : null;
+    await Promise.all(page.objects.filter(obj => obj.type === "image").map(obj => imageAsset(obj.src).promise));
+    const previousView = view;
+    renderingPage = page;
+    renderingSnapshot = snapshot;
+    const w = Math.round(dimensions.w), h = Math.round(dimensions.h);
+    view = { w, h, cx: w / 2, cy: h / 2, dpr: 1 };
+    try {
+      if (vector) return renderSvg(page.objects);
+      const ratio = Math.min(dimensions.dpr, maxRaster / Math.max(w, h));
+      view.dpr = ratio;
+      const surface = files.canvas(Math.round(w * ratio), Math.round(h * ratio));
+      const ink = files.canvas(surface.width, surface.height);
+      paintBoard(surface.getContext("2d"), ink.getContext("2d"), page.objects);
+      return surface;
+    } finally {
+      renderingPage = renderingSnapshot = null;
+      view = previousView;
+    }
+  }
+
+  function renderSvg(objects) {
+    const svg = window.KAADoskaVector.documentFor(view.w, view.h);
+    const background = svg.context();
+    drawBackground(background, view.w, view.h);
+    const ink = svg.context();
+    worldSpace(ink);
+    function applyMask(layer, erase) {
+      const mask = svg.context(true);
+      worldSpace(mask);
+      drawObject(mask, erase);
+      svg.erase(layer, mask);
+    }
+    if (!objects.some(obj => obj.protectedIds?.length)) {
+      for (const obj of objects) {
+        if (obj.type === "erase") applyMask(ink, obj);
+        else drawObject(ink, obj);
+      }
+    } else {
+      const erasures = objects.map((obj, index) => ({ obj, index })).filter(item => item.obj.type === "erase");
+      objects.forEach((obj, index) => {
+        if (obj.type === "erase") return;
+        const layer = svg.context();
+        worldSpace(layer);
+        drawObject(layer, obj);
+        for (const mask of erasures) {
+          if (mask.index > index && !mask.obj.protectedIds?.includes(obj.id)) applyMask(layer, mask.obj);
+        }
+        ink.elements.push(layer.elements.join(""));
+      });
+    }
+    const labels = svg.context();
+    graphLabels(labels, objects);
+    return svg.serialize(background, ink, labels);
+  }
+
+  function paintRecording(ctx) {
+    const { width, height } = ctx.canvas;
+    const ratio = Math.min(width / view.w, height / view.h);
+    const w = view.w * ratio, h = view.h * ratio;
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, width, height);
+    const x = (width - w) / 2, y = (height - h) / 2;
+    [mainCanvas, previewCanvas, protCanvas].forEach(surface => ctx.drawImage(surface, x, y, w, h));
   }
 
   function updateUndoRedoButtons() {
@@ -1253,6 +1351,7 @@
       updateToolbarLabel();
       setGraphError(graphInvalid);
       ui.localize();
+      media.localize();
       advanced.localize();
       advanced.update(selectedObject());
       return;
@@ -1311,6 +1410,30 @@
         mark.pose = { ...geo.pose(object), x: pivot.x - center.x, y: pivot.y - center.y };
         pushObject(mark);
         selectObject(mark);
+      }
+    });
+    media = window.KAADoskaMediaUI.create(tr, {
+      board, paint: paintRecording,
+      renderer() {
+        const dimensions = { ...view };
+        return (page, vector = false, maxRaster = Infinity) => renderExport(page, vector, dimensions, maxRaster);
+      },
+      open(project) {
+        resetSession();
+        board.changePages(project.pages, project.activeId);
+      },
+      async insert(image, page) {
+        if (!board.pages.includes(page)) throw new Error("Target page is unavailable");
+        await imageAsset(image.src).promise;
+        if (!board.pages.includes(page)) throw new Error("Target page is unavailable");
+        const factor = Math.min(1, view.w * 0.55 / (image.width * page.viewport.zoom),
+          view.h * 0.55 / (image.height * page.viewport.zoom));
+        const width = image.width * factor, height = image.height * factor;
+        const object = { ...image, id: data.id(), type: "image", color: state.color, size: 3,
+          x: page.viewport.x - width / 2, y: page.viewport.y - height / 2, width, height };
+        changeBoard({ objects: [...page.objects, object] }, page);
+        setTool("select");
+        selectObject(object);
       }
     });
     ui.localize();

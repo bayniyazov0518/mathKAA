@@ -13,7 +13,8 @@ const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'diagnostics',
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.json': 'application/json'
+  '.json': 'application/json', '.mjs': 'text/javascript', '.wasm': 'application/wasm',
+  '.pfb': 'application/octet-stream', '.bcmap': 'application/octet-stream', '.ttf': 'font/ttf'
 };
 
 function serve(req, res) {
@@ -384,7 +385,7 @@ async function runScenarios(browser, origin, width) {
         const saved = JSON.parse(localStorage.getItem('mathkaa.kaadoska'));
         return { saved, page: saved.pages.find(item => item.id === saved.activeId), state: EBoard.getState() };
       });
-      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).version === 2);
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).version === 3);
       const original = (await get()).page.id;
       assert.equal((await get()).page.objects[0].id, 'legacy-0');
       const loc = name => page.locator('[data-eb-page="' + name + '"]');
@@ -563,6 +564,133 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#eboardObjectAngle').press('Tab');
       assert.equal(await blue(45, 110), false);
       assert.equal(await blue(65, 90), true);
+    }],
+    ['KAADoska records board pages and round-trips local files', async page => {
+      await goToModule(page, 'eboard');
+      const board = page.locator('#eboardMainCanvas');
+      const menu = name => page.locator('#eboard' + name + 'Menu summary');
+      const button = type => page.locator('[data-eb-file="' + type + '"]');
+      const book = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')));
+      const id = name => page.locator('#eboard' + name);
+      await page.locator('#eboardCollapseToolbarBtn').click();
+      await page.evaluate(() => EBoard.setBgMode('dark'));
+      await board.scrollIntoViewIfNeeded();
+      const box = await board.boundingBox();
+      await page.mouse.click(box.x + box.width * 0.65, box.y + box.height * 0.45);
+      await menu('Record').click();
+      await page.evaluate(() => {
+        navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('Denied for test', 'NotAllowedError'); };
+      });
+      await id('RecordMic').check();
+      await id('RecordStart').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordStatus').textContent.includes('ruqsat berilmedi'));
+      await id('RecordMic').uncheck();
+      await id('RecordStart').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordMenu').dataset.recording === 'true');
+      await id('RecordPause').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordPause').dataset.i18n === 'eboard.recordResume');
+      await id('RecordPause').click();
+      await menu('Record').click();
+      await page.locator('[data-eb-page="add"]').click();
+      await menu('Record').click();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordTime').textContent !== '00:00');
+      await id('RecordStop').click();
+      await id('RecordDownload').waitFor();
+      await page.waitForFunction(() => document.querySelector('#eboardRecordPreview').videoWidth === 1280);
+      const [video] = await Promise.all([page.waitForEvent('download'), id('RecordDownload').click()]);
+      assert.equal((await readFile(await video.path())).subarray(0, 4).toString('hex'), '1a45dfa3');
+      const layers = await id('RecordPreview').evaluate(video => new Promise(async (resolve, reject) => {
+        const surface = document.createElement('canvas');
+        surface.width = surface.height = 1;
+        const ctx = surface.getContext('2d');
+        let dark = false, light = false;
+        let callback;
+        const timeout = setTimeout(() => finish(), 3500);
+        function finish() {
+          clearTimeout(timeout);
+          video.cancelVideoFrameCallback(callback);
+          video.pause();
+          resolve({ dark, light });
+        }
+        function frame() {
+          ctx.drawImage(video, 639, 359, 1, 1, 0, 0, 1, 1);
+          const red = ctx.getImageData(0, 0, 1, 1).data[0];
+          dark ||= red < 50;
+          light ||= red > 170;
+          if (dark && light) finish();
+          else callback = video.requestVideoFrameCallback(frame);
+        }
+        video.currentTime = 0;
+        video.muted = true;
+        callback = video.requestVideoFrameCallback(frame);
+        try { await video.play(); } catch (error) { clearTimeout(timeout); reject(error); }
+      }));
+      assert.deepEqual(layers, { dark: true, light: true }, 'The video should contain both page backgrounds');
+      if (width === 768 && !await id('RecordFormat').locator('option[value="mp4"]').isDisabled()) {
+        await id('RecordQuality').selectOption('1080');
+        await id('RecordFormat').selectOption('mp4');
+        const existing = await id('RecordPreview').getAttribute('src');
+        await id('RecordStart').click();
+        await page.waitForFunction(() => document.querySelector('#eboardRecordTime').textContent !== '00:00'
+          && !document.querySelector('#eboardRecordPause').disabled);
+        await id('RecordStop').click();
+        await page.waitForFunction(url => document.querySelector('#eboardRecordPreview').src !== url
+          && document.querySelector('#eboardRecordPreview').videoWidth === 1920, existing);
+        const [mp4] = await Promise.all([page.waitForEvent('download'), id('RecordDownload').click()]);
+        assert.equal((await readFile(await mp4.path())).subarray(4, 8).toString(), 'ftyp');
+      }
+      await menu('Record').click();
+      await menu('File').click();
+
+      async function loadFile(kind, name, mimeType, buffer) {
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), button(kind).click()]);
+        await chooser.setFiles({ name, mimeType, buffer });
+        await page.waitForFunction(() => !document.querySelector('[data-eb-file="open"]').disabled);
+      }
+      async function save(kind) {
+        const [download] = await Promise.all([page.waitForEvent('download'), button(kind).click()]);
+        const bytes = await readFile(await download.path());
+        await page.waitForFunction(() => !document.querySelector('[data-eb-file="open"]').disabled);
+        return bytes;
+      }
+      const image = await page.evaluate(() => {
+        const c = document.createElement('canvas');
+        c.width = 40;
+        c.height = 30;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(0, 0, 40, 30);
+        return c.toDataURL('image/png').split(',')[1];
+      });
+      await loadFile('image', 'shape.png', 'image/png', Buffer.from(image, 'base64'));
+      assert.equal((await book()).pages[1].objects[0].type, 'image');
+      await menu('File').click();
+      await id('ObjectScale').fill('125');
+      await id('ObjectScale').press('Tab');
+      await page.locator('[data-eb-object="lock"]').click();
+      const importedImage = (await book()).pages[1].objects[0];
+      assert.equal(importedImage.pose.scale, 1.25);
+      assert.equal(importedImage.locked, true);
+      await menu('File').click();
+      assert.equal((await save('png')).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+      assert.match((await save('svg')).toString(), /<svg[^>]+>.*<image href="data:image\/png/s);
+      const pdf = await save('pdf');
+      assert.match(pdf.toString('latin1'), /^%PDF-1.4/);
+      assert.match(pdf.toString('latin1'), /\/Count 2/);
+      await id('PdfPage').fill('2');
+      await loadFile('insert', 'board.pdf', 'application/pdf', pdf);
+      assert.equal((await book()).pages[1].objects.length, 2);
+      const project = await save('project');
+      assert.equal(JSON.parse(project).kind, 'KAADoska');
+      await loadFile('open', 'invalid.json', 'application/json', Buffer.from('{"version":99}'));
+      assert.match(await id('FileStatus').innerText(), /múmkin bolmadı/);
+      assert.equal((await book()).pages[1].objects.length, 2);
+      await loadFile('open', 'board.kaadoska.json', 'application/json', project);
+      assert.deepEqual((await book()).pages, JSON.parse(project).pages);
+      for (const [lang, label] of [['uz', 'Video yozish'], ['ru', 'Запись видео'], ['kaa', 'Video jazıw']]) {
+        await page.locator('[data-lang="' + lang + '"]').evaluate(action => action.click());
+        assert.ok((await menu('Record').innerText()).includes(label));
+      }
     }],
     ['KAADoska captures pen pressure and pinch without stray ink', async page => {
       await goToModule(page, 'eboard');

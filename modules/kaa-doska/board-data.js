@@ -2,7 +2,7 @@
   "use strict";
 
   const key = "mathkaa.kaadoska";
-  const version = 2;
+  const version = 3;
   const modes = ["white", "grid", "axes", "dark"];
   const defaultViewport = { x: 0, y: 0, zoom: 1 };
   let sequence = 0;
@@ -51,6 +51,9 @@
       }
       case "formula":
         return point(obj) && window.KAADoskaFormulas.valid(obj.formula);
+      case "image":
+        return point(obj) && [obj.width, obj.height].every(n => Number.isFinite(n) && n > 0 && n <= 16000)
+          && Boolean(window.KAADoskaFiles?.rasterSource(obj.src));
       case "graph":
         return Number.isInteger(obj.labelOffset)
           && (obj.parameters === undefined || (obj.parameters && ["a", "b", "c"].every(key =>
@@ -84,7 +87,7 @@
       };
       return { pages: [page], activeId: page.id };
     }
-    if (saved?.version !== version || !Array.isArray(saved.pages) || !saved.pages.length
+    if (![2, version].includes(saved?.version) || !Array.isArray(saved.pages) || !saved.pages.length
         || !saved.pages.every(page => validContent(page) && typeof page.name === "string"
           && point(page.viewport) && typeof page.viewport.zoom === "number"
           && Math.abs(page.viewport.x) <= 1e6 && Math.abs(page.viewport.y) <= 1e6
@@ -112,8 +115,29 @@
       const serialized = JSON.stringify({ version, pages, activeId });
       window.localStorage.setItem(key, serialized);
       lastValidSave = serialized;
+      return true;
     } catch {
       // A blocked or full store leaves the last successful save intact.
+      return false;
+    }
+  }
+
+  function project(book) {
+    return JSON.stringify({ kind: "KAADoska", version, pages: book.pages, activeId: book.activeId });
+  }
+
+  function importProject(raw) {
+    if (typeof raw !== "string" || raw.length > 64_000_000) return null;
+    try {
+      const source = JSON.parse(raw);
+      if (source?.kind !== undefined && source.kind !== "KAADoska") return null;
+      const book = migrate(source);
+      if (!book || book.pages.some(page => page.snapshot && !window.KAADoskaFiles?.rasterSource(page.snapshot.src))) {
+        return null;
+      }
+      return book;
+    } catch {
+      return null;
     }
   }
 
@@ -185,5 +209,5 @@
     };
   }
 
-  window.KAADoskaData = { modes, id, newPage, defaultViewport, migrate, load, save, history, workspace };
+  window.KAADoskaData = { modes, id, newPage, defaultViewport, migrate, load, save, history, workspace, project, importProject };
 })();

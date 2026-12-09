@@ -65,7 +65,7 @@
       const values = { color: obj.color, size: obj.size, scale: Math.round(pose.scale * 100),
         angle: Math.round(pose.angle * 180 / Math.PI) };
       for (const [key, input] of Object.entries(inputs)) {
-        input.disabled = Boolean(obj.locked);
+        input.disabled = Boolean(obj.locked || (obj.type === "image" && ["color", "size"].includes(key)));
         if (shownObject !== obj || document.activeElement !== input) input.value = values[key];
       }
       shownObject = obj;

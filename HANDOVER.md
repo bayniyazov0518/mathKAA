@@ -68,3 +68,10 @@ results are in [INTEGRATION.md](modules/kaa-doska/INTEGRATION.md) and
 Codex, `feature/kaadoska-3.3.0`, base `186aa2a`. Board tools, renderers, parser,
 storage validation, markup, styles, localized strings and regression tests were
 updated. Validation and LAB-003 timing are in the [project handoff](docs/ai/HANDOFF.md).
+
+## KAADoska v3.4.0 (2026-12-09)
+
+Codex, `feature/kaadoska-3.4.0`, base `175ce46`. Added local canvas recording,
+board export, project migration and image/PDF insertion. See [the project
+handoff](docs/ai/HANDOFF.md) for verification and [integration notes](modules/kaa-doska/INTEGRATION.md)
+for codec, storage and recording limits.

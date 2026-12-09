@@ -37,6 +37,11 @@
     if (obj.type === "graph") {
       left = top = -32;
       right = bottom = 32;
+    } else if (obj.type === "image") {
+      left = obj.x;
+      top = obj.y;
+      right = obj.x + obj.width;
+      bottom = obj.y + obj.height;
     } else if (obj.type === "formula") {
       const box = window.KAADoskaFormulas.layout(ctx, obj.formula, Math.max(16, obj.size * 4));
       left = obj.x;

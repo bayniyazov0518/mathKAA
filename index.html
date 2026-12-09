@@ -484,6 +484,46 @@
                 <div class="eb-workspace-panel" data-i18n="eboard.shortcutHelp"></div>
               </details>
             </div>
+            <div class="eb-workspace-group eb-media-controls">
+              <details class="eb-workspace-menu" id="eboardRecordMenu">
+                <summary class="eb-icon-btn"><span data-i18n="eboard.recordMenu"></span><time id="eboardRecordTime">00:00</time></summary>
+                <div class="eb-workspace-panel eb-media-panel">
+                  <div class="eb-media-settings">
+                    <label><span data-i18n="eboard.recordQuality"></span><select id="eboardRecordQuality"><option value="720">720p</option><option value="1080">1080p</option></select></label>
+                    <label><span data-i18n="eboard.recordFormat"></span><select id="eboardRecordFormat"><option value="webm">WebM</option><option value="mp4">MP4</option></select></label>
+                    <label><input id="eboardRecordMic" type="checkbox" /><span data-i18n="eboard.recordMic"></span></label>
+                    <label><span data-i18n="eboard.recordLevel"></span><meter id="eboardRecordLevel" min="0" max="1" value="0"></meter></label>
+                  </div>
+                  <div class="eb-media-actions">
+                    <button id="eboardRecordStart" type="button" class="btn btn-sm btn-primary" data-i18n="eboard.recordStart"></button>
+                    <button id="eboardRecordPause" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.recordPause" disabled></button>
+                    <button id="eboardRecordStop" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.recordStop" disabled></button>
+                    <button id="eboardRecordMute" type="button" class="btn btn-sm btn-outline" data-i18n="eboard.recordMute" disabled></button>
+                  </div>
+                  <output id="eboardRecordStatus" aria-live="polite"></output>
+                  <video id="eboardRecordPreview" controls playsinline preload="metadata" hidden></video>
+                  <a id="eboardRecordDownload" class="btn btn-sm btn-outline" data-i18n="eboard.recordDownload" hidden></a>
+                </div>
+              </details>
+              <details class="eb-workspace-menu" id="eboardFileMenu">
+                <summary class="eb-icon-btn" data-i18n="eboard.fileMenu"></summary>
+                <div class="eb-workspace-panel eb-media-panel">
+                  <div class="eb-media-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="png">PNG</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="svg">SVG</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="pdf" data-i18n="eboard.filePdf"></button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="project" data-i18n="eboard.fileProject"></button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="open" data-i18n="eboard.fileOpen"></button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="image" data-i18n="eboard.fileImage"></button>
+                    <button type="button" class="btn btn-sm btn-outline" data-eb-file="insert" data-i18n="eboard.fileInsert"></button>
+                  </div>
+                  <label><span data-i18n="eboard.filePage"></span><input id="eboardPdfPage" type="number" min="1" value="1" step="1" /></label>
+                  <input id="eboardFilePicker" type="file" hidden />
+                  <output id="eboardFileStatus" aria-live="polite"></output>
+                  <output id="eboardStorageStatus" aria-live="polite"></output>
+                </div>
+              </details>
+            </div>
           </footer>
         </div>
       </section>
@@ -868,6 +908,10 @@
   <script defer src="modules/kaa-doska/geometry.js"></script>
   <script defer src="modules/kaa-doska/workspace-ui.js"></script>
   <script defer src="modules/kaa-doska/advanced-ui.js"></script>
+  <script defer src="modules/kaa-doska/board-files.js"></script>
+  <script defer src="modules/kaa-doska/vector-export.js"></script>
+  <script defer src="modules/kaa-doska/recorder.js"></script>
+  <script defer src="modules/kaa-doska/media-ui.js"></script>
   <script defer src="modules/kaa-doska/eboard.js"></script>
   <script defer src="core/icons.js"></script>
   <script defer src="core/module-registry.js"></script>

@@ -10,8 +10,9 @@ const window = {
     setItem: (key, value) => storage.set(key, value)
   }
 };
-const context = vm.createContext({ window });
-for (const file of ['math.js', 'constructions.js', 'formulas.js', 'board-data.js', 'geometry.js']) {
+const context = vm.createContext({ window, TextEncoder, URL, Blob,
+  document: { currentScript: { src: 'https://board.invalid/modules/kaa-doska/board-files.js' } } });
+for (const file of ['math.js', 'constructions.js', 'formulas.js', 'board-files.js', 'board-data.js', 'geometry.js', 'recorder.js']) {
   vm.runInContext(readFileSync(new URL('../modules/kaa-doska/' + file, import.meta.url), 'utf8'), context);
 }
 const { compile, trace, zeros } = window.KAADoskaMath;
@@ -158,7 +159,7 @@ test('v3.1.0 migrates in order and round-trips pages, viewport and object data',
   page.objects[0].pose = { x: 25, y: 4, angle: 0.2, scale: 1.6 };
   page.objects[0].locked = true;
   data.save(migrated);
-  assert.equal(JSON.parse(storage.get(key)).version, 2);
+  assert.equal(JSON.parse(storage.get(key)).version, 3);
   assert.equal(JSON.stringify(data.load()), JSON.stringify(migrated));
 
   for (const value of ['{', JSON.stringify({ version: 99 }),
@@ -177,6 +178,111 @@ test('v3.1.0 migrates in order and round-trips pages, viewport and object data',
   window.localStorage.setItem = () => { throw Error('storage full'); };
   assert.doesNotThrow(() => data.save(migrated));
   window.localStorage.setItem = setItem;
+});
+
+test('editable projects round-trip images, viewport and legacy version 2', () => {
+  const page = data.newPage();
+  page.viewport = { x: 12, y: -4, zoom: 1.35 };
+  page.objects = [{
+    id: 'image', type: 'image', x: 4, y: 5, width: 75, height: 40, size: 3, color: '#2563eb',
+    locked: true, src: 'data:image/png;base64,AAAA', pose: { x: 3, y: 4, angle: 0.1, scale: 1.3 }
+  }];
+  const imported = data.importProject(data.project({ pages: [page], activeId: page.id }));
+  assert.deepEqual(JSON.parse(JSON.stringify(imported.pages[0])), JSON.parse(JSON.stringify(page)));
+  const older = { ...page, objects: [] };
+  assert.equal(data.importProject(JSON.stringify({ version: 2, pages: [older], activeId: older.id })).activeId, page.id);
+  page.objects[0].src = 'https://external.invalid/pixel.png';
+  assert.equal(data.importProject(data.project({ pages: [page], activeId: page.id })), null);
+  assert.equal(data.importProject(JSON.stringify({ version: 99 })), null);
+});
+
+test('PDF export writes a page tree and byte-correct cross-reference', async () => {
+  const JPEG = Uint8Array.of(255, 216, 255, 217);
+  const spec = { jpeg: JPEG, width: 720, height: 480 };
+  const blob = window.KAADoskaFiles.pdf([spec, spec]);
+  const raw = Buffer.from(await blob.arrayBuffer()).toString('latin1');
+  assert.match(raw, /^%PDF-1\.4/);
+  assert.match(raw, /\/Count 2/);
+  const offset = Number(/startxref\n(\d+)/.exec(raw)[1]);
+  assert.match(raw.slice(offset), /^xref\n0 9/);
+  const refs = raw.slice(offset).split('\n').slice(3, 11);
+  for (const [index, ref] of refs.entries()) {
+    assert.ok(raw.slice(Number(ref.slice(0, 10))).startsWith((index + 1) + ' 0 obj'));
+  }
+});
+
+test('recorder handles mute, timing, pause, stop and microphone denial', async () => {
+  let time = 10, paints = 0, tick, closed = false;
+  let lastRecorder, finished;
+  const audio = { enabled: true, stopped: false, stop() { this.stopped = true; } };
+  const video = { stopped: false, stop() { this.stopped = true; } };
+  const tracks = [video];
+  const stream = { getTracks: () => tracks, addTrack: track => tracks.push(track) };
+  class Recorder {
+    static isTypeSupported(type) { return type.startsWith('video/webm'); }
+    constructor(_, options) { this.mimeType = options.mimeType; lastRecorder = this; }
+    start() { this.state = 'recording'; queueMicrotask(() => this.onstart()); }
+    pause() { this.state = 'paused'; }
+    resume() { this.state = 'recording'; }
+    stop() {
+      this.state = 'inactive';
+      queueMicrotask(() => {
+        this.ondataavailable({ data: new Blob(['board']) });
+        this.onstop();
+      });
+    }
+  }
+  const surface = { getContext: () => ({}), captureStream: () => stream };
+  class MeterContext {
+    async resume() {}
+    async close() { closed = true; }
+    createAnalyser() {
+      return { fftSize: 512, getByteTimeDomainData(samples) { samples.fill(144); } };
+    }
+    createMediaStreamSource() { return { connect() {} }; }
+  }
+  const env = { MediaRecorder: Recorder, performance: { now: () => time },
+    navigator: { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [audio], getAudioTracks: () => [audio] }) } },
+    AudioContext: MeterContext, setTimeout, clearTimeout, setInterval: fn => { tick = fn; }, clearInterval() {} };
+  let state;
+  const controller = window.KAADoskaRecorder.create(surface, () => paints++, next => { state = next; },
+    (blob, format) => { finished = { blob, format }; }, env);
+  await controller.start({ height: 1080, format: 'webm', microphone: true });
+  assert.equal(surface.width, 1920);
+  assert.equal(paints, 2);
+  assert.equal(lastRecorder.state, 'recording');
+  time = 200;
+  tick();
+  assert.ok(state.level > 0);
+  controller.mute();
+  assert.equal(audio.enabled, false);
+  time = 1010;
+  controller.pause();
+  assert.equal(state.elapsed, 1000);
+  time = 1510;
+  controller.resume();
+  time = 2010;
+  controller.stop();
+  await new Promise(resolve => queueMicrotask(resolve));
+  assert.equal(state.elapsed, 1500);
+  assert.equal(finished.format, 'webm');
+  assert.equal(await finished.blob.text(), 'board');
+  assert.equal(audio.stopped && video.stopped, true);
+  assert.equal(closed, true);
+  env.navigator.mediaDevices.getUserMedia = async () => { throw { name: 'NotAllowedError' }; };
+  await controller.start({ height: 720, format: 'webm', microphone: true });
+  assert.equal(state.status, 'recordDenied');
+  assert.equal(state.phase, 'idle');
+  await controller.start({ height: 720, format: 'mp4', microphone: false });
+  assert.equal(state.status, 'recordUnsupported');
+  await controller.start({ height: 720, format: 'webm', microphone: false });
+  time += 45 * 60 * 1000;
+  tick();
+  await new Promise(resolve => queueMicrotask(resolve));
+  assert.equal(state.status, 'recordLimit');
+  assert.equal(state.phase, 'idle');
+  assert.equal(state.level, 0);
+  assert.equal(surface.width, 1);
 });
 
 test('page commands preserve isolation and later viewport navigation', () => {

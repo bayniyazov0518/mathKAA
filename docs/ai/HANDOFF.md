@@ -34,6 +34,12 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - Passed 13 regressions, 9 static checks, 5 workspace checks and Chromium QA across 360–1920px. Four timed LAB-003 reruns passed. Shell load took 535–655 ms and lab interaction took 1.86–2.46 s. The prior shell-navigation timeout did not recur.
 - See [integration notes](../../modules/kaa-doska/INTEGRATION.md). Physical drafting on touch and pen devices was not tested.
 
+## KAADoska v3.4.0
+
+- Codex added board recording, local file export and editable project/image/PDF import on `feature/kaadoska-3.4.0` from `175ce46` after validating the untouched v3.3.0 baseline.
+- Passed 16 regression tests, 9 static checks, 5 workspace checks and 90 Chromium scenarios across 360–1920px. WebM playback, MP4 export, recording denial, file validity and migration passed. Chromium synthetic microphone audio and mute passed.
+- Physical microphone, touch and stylus hardware were not tested. See [integration notes](../../modules/kaa-doska/INTEGRATION.md).
+
 ## Handoff Template (Copy for Next Session)
 
 ```markdown
