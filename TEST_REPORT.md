@@ -82,3 +82,13 @@ The prior 20 mismatches were HTML entities in literal locale text. [LOCALIZATION
 - PASS: LAB-001 math regression and 9 static checks.
 - PASS: 50 browser checks across 360, 768, 1024, 1440 and 1920 px, including the LAB-002 viewer, stepped operations, cancellation, undo/redo, assessment state and return to catalog.
 - PASS: focused 360 px touch emulation, Uzbek and dark theme state, PNG/CSV downloads and standalone return. Physical touch hardware was not tested.
+## LAB-003–005 verification (2026-12-09)
+
+- PASS: focused math checks for sign and zero, 1,681 absolute comparisons, integer/natural comparisons and both sorting directions. LAB-001 and LAB-002 math regressions and all 9 static checks passed.
+- Browser: ran one full regression across 360, 768, 1024, 1440 and 1920 px. LAB-005 initially failed on some widths because dragging from the tile body could begin over its controls. Moved the drag handle to the number and reran the LAB-005 scenario at all five widths. All five passed, with no JavaScript or local HTTP errors. The other 60 scenarios passed in the full run.
+- Verified the normal viewer, return and focus restoration, three languages and theme state, plus mouse dragging and keyboard/button reorder. Physical touch was not tested.
+## PR #7 initialization fix (2026-12-09)
+
+- CI run 48142919300 passed static and math checks and reported 62 browser PASS, 3 FAIL. The operand fields were editable before the deferred studio script ran; the first render could overwrite early input with the initial operands.
+- The form stays inert until the first render completes. Smoke tests wait for that ready state and the exact expected output.
+- Focused local retest on Windows with Playwright 1.58.2 and matching Chromium headless shell 145.0.7632.6: 15 lab scenarios and 5 error checks passed at 360, 768, 1024, 1440 and 1920 px. The retest held the deferred script until the initial inert form was observed.

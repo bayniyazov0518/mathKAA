@@ -851,6 +851,17 @@
     componentReference: "modules/kaa-lab/01-arithmetic/LAB-002-butun-sanlar.html"
   });
 
+  const newStudios = [
+    ["LAB-003", "LAB-003-positive-negative.html"],
+    ["LAB-004", "LAB-004-absolute-value.html"],
+    ["LAB-005", "LAB-005-number-comparison.html"]
+  ];
+  for (const [id, name] of newStudios) {
+    const lab = LABS_150.find(item => item.id === id);
+    const file = "modules/kaa-lab/01-arithmetic/" + name;
+    Object.assign(lab, { status: "active", file, version: "1.0.0", componentReference: file });
+  }
+
   window.KAALabCatalog150 = {
     CATEGORIES_15,
     LABS_150,

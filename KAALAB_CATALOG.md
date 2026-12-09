@@ -10,9 +10,9 @@ Total Categories: **15** | Total Laboratories: **150**
 |---|---|---|---|---|---|---|
 | LAB-001 | Natural sanlar | Natural sonlar | Натуральные числа | 5 | interactive | `active` |
 | LAB-002 | Pútin sanlar | Butun sonlar | Целые числа | 6 | 2d | `active` |
-| LAB-003 | Oń hám teris sanlar | Musbat va manfiy sonlar | Положительные и отрицательные числа | 6 | simulation | `coming-soon` |
-| LAB-004 | Sannıń moduli | Sonning moduli | Модуль числа | 6, 7 | 2d | `coming-soon` |
-| LAB-005 | Sanlardı salıstırıw | Sonlarni taqqoslash | Сравнение чисел | 5, 6 | interactive | `coming-soon` |
+| LAB-003 | Oń hám teris sanlar | Musbat va manfiy sonlar | Положительные и отрицательные числа | 6 | simulation | `active` |
+| LAB-004 | Sannıń moduli | Sonning moduli | Модуль числа | 6, 7 | 2d | `active` |
+| LAB-005 | Sanlardı salıstırıw | Sonlarni taqqoslash | Сравнение чисел | 5, 6 | interactive | `active` |
 | LAB-006 | Arifmetikalıq ámeller | Arifmetik amallar | Арифметические действия | 5, 6 | interactive | `coming-soon` |
 | LAB-007 | Ápiwayı hám quramalı sanlar | Tub va murakkab sonlar | Простые и составные числа | 5, 6 | simulation | `coming-soon` |
 | LAB-008 | Bóliniw belgileri | Bo‘linish alomatlari | Признаки делимости | 5, 6 | interactive | `coming-soon` |

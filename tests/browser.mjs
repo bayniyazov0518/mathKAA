@@ -139,6 +139,79 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#kaalabHtmlViewerBackdrop').waitFor({state:'hidden'});
       assert.equal(await launch.evaluate(el=>document.activeElement===el), true);
     }],
+
+    ...['003','004','005'].map(id=>[`LAB-${id} studio and return`, async page=>{
+      await goToModule(page,'visuals');
+      await page.locator('#labCatalogSearch').fill('LAB-'+id);
+      const launch=page.locator('[data-launch-lab="LAB-'+id+'"]');
+      await launch.click();
+      const frame=page.frameLocator('#kaalabViewerFrame');
+      const display=frame.locator('#result');
+      // The HTML can be visible before deferred scripts initialize the operands.
+      await frame.locator('#parameters:not([inert])').waitFor();
+      const expectText=async (locator,text)=>{
+        await locator.and(frame.getByText(text,{exact:true})).waitFor();
+        assert.equal(await locator.innerText(),text);
+      };
+      const apply=async (a,b)=>{
+        await frame.locator('#a').fill(String(a));
+        if(b!==undefined) await frame.locator('#b').fill(String(b));
+        await frame.locator('#parameters button[type=submit]').click();
+      };
+      if(id==='003'){
+        await apply(0);
+        await expectText(frame.locator('#temperature'),'0 °C');
+        await expectText(frame.locator('#elevation'),'0 m');
+        await apply(20);
+        await expectText(frame.locator('#temperature'),'+20 °C');
+        assert.match(await frame.locator('#direction').innerText(),/→/);
+      } else if(id==='004'){
+        await apply(0,0);
+        await expectText(frame.locator('#opposite'),'0 ↔ 0');
+        await apply(-9,4);
+        await expectText(frame.locator('#magnitude'),'|−9| > |4|');
+        await expectText(frame.locator('#distance'),'9');
+      } else {
+        await apply(-5,-8);
+        await expectText(display,'−5 > −8');
+        const cards=frame.locator('#sortList li');
+        await cards.nth(3).locator('strong').dragTo(cards.first().locator('strong'));
+        assert.equal(await cards.first().locator('strong').innerText(),'−7');
+        await cards.nth(1).locator('[data-direction="1"]').press('Enter');
+        assert.equal(await cards.nth(1).locator('strong').innerText(),'−3');
+        await cards.nth(2).locator('[data-direction="1"]').click();
+        await cards.nth(3).locator('[data-direction="1"]').click();
+        assert.match(await frame.locator('#sortStatus').innerText(),/Durıs/);
+        await frame.locator('#descending').click();
+        for(let index=4;index>0;index--){
+          await cards.nth(4).locator('strong').dragTo(cards.nth(4-index).locator('strong'));
+        }
+        assert.match(await frame.locator('#sortStatus').innerText(),/Durıs/);
+        await frame.locator('#domain').selectOption('natural');
+        await apply(1,20);
+        await expectText(display,'1 < 20');
+      }
+      const expected=await display.innerText();
+      await frame.locator('#assessmentTab').click();
+      await frame.locator('#question-0-0').check();
+      assert.equal(await frame.locator('#quizCount').innerText(),'1 / 5');
+      for(const language of ['uz','ru','kaa']){
+        await frame.locator('[data-lang="'+language+'"]').click();
+        await frame.locator('html[lang="'+language+'"]').waitFor({state:'attached'});
+        assert.equal(await frame.locator('#quizCount').innerText(),'1 / 5');
+      }
+      await frame.locator('#experimentTab').click();
+      await frame.locator('#nextTrial').click();
+      await frame.locator('#simulationTab[aria-selected=true]').waitFor();
+      assert.notEqual(await display.innerText(),expected);
+      const preserved=await display.innerText();
+      await frame.locator('html').evaluate(el=>el.ownerDocument.defaultView.postMessage({type:'setTheme',theme:'dark'},location.origin));
+      await frame.locator('html[data-theme=dark]').waitFor({state:'attached'});
+      assert.equal(await display.innerText(),preserved);
+      await frame.locator('#returnLab').click();
+      await page.locator('#kaalabHtmlViewerBackdrop').waitFor({state:'hidden'});
+      assert.equal(await launch.evaluate(el=>el===document.activeElement),true);
+    }]),
     ['KAASabaq opens a local HTML lesson', async page => {
       await goToModule(page, 'lessons');
       await page.locator('[data-cview="all"]').click();
