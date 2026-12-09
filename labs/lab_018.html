@@ -1,0 +1,2280 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-018.html)
+  Catalog ID: LAB-018 · Category: 02-fractions (Bólshekler, qatnaslar hám procentler)
+  Title: Tuwrı hám keri proporcional ǵárezlilik (Grades 6–7)
+  Conforms to: MathKAA Standalone Reference Laboratory v1.1.0 (REFERENCE_LAB.html)
+  Integration Contract:
+    - Offline single-file UTF-8 HTML (0 external network/CDN dependencies)
+    - Query params: ?lang=kaa|uz|ru & ?theme=light|dark (default: lang=kaa, theme=light)
+    - Inbound postMessage: { type: "setLang", lang } and { type: "setTheme", theme } (origin-checked)
+    - Outbound postMessage (when embedded in KAALab viewer): { type: "returnToOrigin", labId: "LAB-018" }
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mathkaa-lab-id" content="LAB-018">
+  <meta name="mathkaa-lab-category" content="02-fractions">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Tuwrı hám keri proporcional ǵárezlilik · MathKAA</title>
+  <style>
+/* ==========================================================================
+   MathKAA Design Tokens & Base Studio Layout (Light / Dark Theme)
+   ========================================================================== */
+:root {
+  --lab-bg: #f4f7fb;
+  --lab-surface: #ffffff;
+  --lab-text: #0f172a;
+  --lab-muted: #475569;
+  --lab-border: #e2e8f0;
+  --lab-blue: #2563eb;
+  --lab-teal: #0d9488;
+  --lab-amber: #f59e0b;
+  --lab-rose: #be185d;
+  --lab-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="dark"] {
+  --lab-bg: #0f172a;
+  --lab-surface: #1e293b;
+  --lab-text: #f8fafc;
+  --lab-muted: #94a3b8;
+  --lab-border: #334155;
+  --lab-shadow: 0 6px 22px rgba(2, 6, 23, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--lab-bg);
+  color: var(--lab-text);
+  font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.kaalab-standalone-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.kaalab-standalone-shell.is-maximized {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.kaalab-standalone-shell [role="tabpanel"][hidden],
+.kaalab-standalone-shell button[hidden],
+.kaalab-standalone-shell [hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Stacked Numerator / Denominator Fraction Typography
+   ========================================================================== */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  font-size: 0.88em;
+  margin: 0 0.14em;
+}
+
+.frac-num {
+  display: block;
+  padding: 0 0.26em 0.1em;
+  border-bottom: 1.8px solid currentColor;
+  text-align: center;
+}
+
+.frac-den {
+  display: block;
+  padding: 0.1em 0.26em 0;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Header, Brand Mark & Navigation Tabs
+   ========================================================================== */
+.prop-dep-studio {
+  color-scheme: light;
+}
+[data-theme="dark"] .prop-dep-studio {
+  color-scheme: dark;
+}
+
+.studio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.studio-heading h1 {
+  margin: .2rem 0 0;
+  font-size: clamp(1.42rem, 2.7vw, 2.05rem);
+  letter-spacing: -0.02em;
+}
+
+.studio-brand-mark {
+  font-weight: 850;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.studio-brand-mark .k { color: #2563eb; }
+.studio-brand-mark .a1 { color: #0d9488; }
+.studio-brand-mark .a2 { color: #f59e0b; }
+
+.studio-sub {
+  margin: .15rem 0 0;
+  font-size: .88rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.studio-actions {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+.prop-dep-studio button,
+.studio-button,
+.prop-dep-studio input,
+.prop-dep-studio select {
+  font: inherit;
+}
+
+.prop-dep-studio button,
+.studio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 42px;
+  padding: 0 .75rem;
+  border: 1px solid var(--lab-border);
+  border-radius: .6rem;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.prop-dep-studio button:hover:not(:disabled) {
+  border-color: var(--lab-blue);
+}
+
+.prop-dep-studio button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.prop-dep-studio :focus-visible {
+  outline: 2px solid var(--lab-blue);
+  outline-offset: 2px;
+}
+
+.prop-dep-studio button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.prop-dep-studio .primary,
+.prop-dep-studio [aria-pressed="true"] {
+  background: var(--lab-blue);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .75rem 0;
+  padding: .35rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: .85rem;
+  box-shadow: var(--lab-shadow);
+}
+
+.lab-tabs [aria-selected="true"] {
+  background: var(--lab-blue);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   Cards, Controls & Animation Media Player
+   ========================================================================== */
+.studio-card,
+.studio-quiz-card {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: .85rem;
+  padding: .9rem;
+  min-width: 0;
+  box-shadow: var(--lab-shadow);
+}
+
+.studio-card h2,
+.studio-quiz-card h3 {
+  margin: .05rem 0 .5rem;
+  font-size: 1.05rem;
+}
+
+.top-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+
+.media-player {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  padding: .35rem .55rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.media-player button {
+  min-height: 36px;
+  padding: 0 .6rem;
+  font-size: .9rem;
+}
+
+.step-scrubber {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.step-scrubber input[type="range"] {
+  width: 6.5rem;
+  accent-color: var(--lab-teal);
+  cursor: pointer;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.14);
+  color: var(--lab-teal);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 1fr) minmax(0, 2.8fr);
+  gap: .8rem;
+  align-items: start;
+}
+
+@media (max-width: 850px) {
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Parameter Panel */
+.parameters {
+  display: grid;
+  gap: .65rem;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .35rem;
+}
+
+.mode-btn {
+  min-height: 48px;
+  padding: .3rem .45rem;
+  font-size: .86rem;
+  line-height: 1.2;
+  flex-direction: column;
+}
+
+.mode-btn[data-mode="inverse"][aria-pressed="true"] {
+  background: var(--lab-teal);
+  color: #ffffff;
+}
+
+.invariant-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .55rem .7rem;
+  border-radius: .7rem;
+  font-size: .9rem;
+  font-weight: 700;
+  border: 1px solid var(--lab-blue);
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--lab-text);
+}
+
+.invariant-banner.is-inverse {
+  border-color: var(--lab-teal);
+  background: rgba(13, 148, 136, 0.12);
+}
+
+.param-box {
+  padding: .65rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  display: grid;
+  gap: .4rem;
+}
+
+.param-box.box-k {
+  border-inline-start: 4px solid var(--lab-amber);
+}
+
+.param-box.box-x {
+  border-inline-start: 4px solid var(--lab-blue);
+}
+
+.param-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.param-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .95rem;
+  font-weight: 800;
+  padding: .12rem .5rem;
+  border-radius: .45rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+}
+
+.slider-controls {
+  display: grid;
+  grid-template-columns: 1fr 3.6rem;
+  gap: .4rem;
+  align-items: center;
+}
+
+.slider-controls input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.box-k .slider-controls input[type="range"] {
+  accent-color: var(--lab-amber);
+}
+
+.box-x .slider-controls input[type="range"] {
+  accent-color: var(--lab-blue);
+}
+
+.slider-controls input[type="number"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 .35rem;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--lab-border);
+  border-radius: .45rem;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .35rem;
+}
+
+.preset-btn {
+  min-height: 38px;
+  padding: .2rem .3rem;
+  font-size: .82rem;
+}
+
+#inputError {
+  margin: 0;
+  padding: .5rem .65rem;
+  border-radius: .5rem;
+  background: rgba(245, 158, 11, 0.16);
+  border-inline-start: 3px solid var(--lab-amber);
+  color: var(--lab-text);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+#inputError:empty,
+.studio-quiz-card p:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   Visualization Stage & Models
+   ========================================================================== */
+.studio-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.studio-models > .span-all {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .studio-models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.equation-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  padding: .65rem .8rem;
+  border-radius: .65rem;
+  background: var(--lab-bg);
+  border-inline-start: 4px solid var(--lab-amber);
+  margin-bottom: .55rem;
+}
+
+#equationOutput {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  font-size: clamp(1.04rem, 2.15vw, 1.4rem);
+  font-weight: 800;
+}
+
+.step-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .35rem;
+  margin-bottom: .6rem;
+}
+
+.step-pill {
+  padding: .35rem .45rem;
+  border-radius: .5rem;
+  border: 1px solid var(--lab-border);
+  background: var(--lab-bg);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--lab-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+.step-pill.active {
+  border-color: var(--lab-blue);
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--lab-text);
+  font-weight: 700;
+}
+
+.step-pill.done {
+  border-color: var(--lab-teal);
+  color: var(--lab-teal);
+}
+
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: .65rem;
+}
+
+.clickable-item {
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+.clickable-item:hover {
+  opacity: 0.84;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-top: .5rem;
+  font-size: .84rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.legend-swatch {
+  width: .85rem;
+  height: .85rem;
+  border-radius: .22rem;
+  display: inline-block;
+}
+
+.model-note {
+  margin: .45rem 0 0;
+  color: var(--lab-muted);
+  font-size: .92rem;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .5rem;
+}
+
+.fact-chip {
+  padding: .55rem .7rem;
+  border-radius: .55rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.fact-chip > span {
+  display: block;
+  font-size: .78rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+  margin-bottom: .15rem;
+}
+
+.fact-chip strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Theory, Experiment, Tasks, Assessment & Teacher Tabs
+   ========================================================================== */
+.theory-list,
+.task-list,
+.teacher-list {
+  margin: .45rem 0;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: .6rem;
+}
+
+.formula-box {
+  margin: .6rem 0;
+  padding: .75rem .9rem;
+  border-radius: .6rem;
+  background: var(--lab-bg);
+  border-inline-start: 4px solid var(--lab-teal);
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.2rem;
+}
+
+.studio-quiz-card {
+  margin-top: .55rem;
+  background: var(--lab-bg);
+  box-shadow: none;
+}
+
+.studio-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.studio-choices label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 46px;
+  border: 1px solid var(--lab-border);
+  padding: .25rem .7rem;
+  border-radius: .55rem;
+  background: var(--lab-surface);
+  cursor: pointer;
+}
+
+.studio-choices label:has(:checked) {
+  border-color: var(--lab-blue);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+#progress {
+  width: 100%;
+  accent-color: var(--lab-blue);
+  margin-top: .4rem;
+}
+
+#log {
+  max-height: 18rem;
+  overflow: auto;
+  margin-top: .55rem;
+}
+
+#log li {
+  margin-bottom: .35rem;
+  font-size: .9rem;
+}
+
+.prop-dep-studio footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: .85rem;
+}
+  </style>
+</head>
+<body>
+  <main class="kaalab-standalone-shell prop-dep-studio" id="labRoot">
+    <!-- Header with Tri-Color Brand, Language, Sound, Theme & Fullscreen Controls -->
+    <header class="studio-heading">
+      <div>
+        <div class="studio-brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 data-text="title">Tuwrı hám keri proporcional ǵárezlilik</h1>
+        <p class="studio-sub"><span data-text="grade">6–7-klasslar</span> · <span>LAB-018</span></p>
+      </div>
+      <div class="studio-actions">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Studio Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-text="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 2: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <!-- Action & Step-by-Step Media Player Toolbar -->
+      <div class="studio-card top-toolbar">
+        <div class="studio-actions">
+          <button type="button" id="undo" data-text="undo">↶ Artqa</button>
+          <button type="button" id="redo" data-text="redo">↷ Aldıǵa</button>
+          <button type="button" id="reset" data-text="reset">Qayta</button>
+          <button type="button" id="random" data-text="random">Tosınanlı</button>
+          <button type="button" id="png">PNG</button>
+        </div>
+
+        <div class="media-player" role="region" aria-label="Animation Player">
+          <button type="button" id="prevStepBtn" aria-label="Previous step">⏮</button>
+          <button type="button" id="playPauseBtn" class="primary" data-text="play">▶ Animaciya</button>
+          <button type="button" id="nextStepBtn" aria-label="Next step">⏭</button>
+          <label class="step-scrubber" for="stepSlider">
+            <span data-text="stepWord">Qádem</span>
+            <input id="stepSlider" type="range" min="1" max="4" step="1" value="4">
+            <span id="stepCounter">4 / 4</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Parameter Controls -->
+        <form id="controlsForm" class="studio-card parameters" inert>
+          <h2 data-text="parameters">Parametrler</h2>
+
+          <!-- Dependence Type Toggle -->
+          <div class="mode-switch" role="group" aria-label="Dependence Type">
+            <button type="button" class="mode-btn" id="modeDirectBtn" data-mode="direct" aria-pressed="true">
+              <span data-text="modeDirectLabel">Tuwrı proporcional</span>
+              <span style="font-size:.82rem;opacity:.92">y = k · x</span>
+            </button>
+            <button type="button" class="mode-btn" id="modeInverseBtn" data-mode="inverse" aria-pressed="false">
+              <span data-text="modeInverseLabel">Keri proporcional</span>
+              <span style="font-size:.82rem;opacity:.92">y = <span class="frac"><span class="frac-num">k</span><span class="frac-den">x</span></span></span>
+            </button>
+          </div>
+
+          <!-- Invariant Formula Banner -->
+          <div class="invariant-banner" id="invariantBanner" role="status">
+            <span id="invariantText"></span>
+          </div>
+
+          <!-- Coefficient k -->
+          <div class="param-box box-k">
+            <div class="param-box-header">
+              <label for="coeffK" data-text="coeffKLabel">Proporcionallıq koefficienti (k)</label>
+              <span class="param-pill" id="kPill">k = 3</span>
+            </div>
+            <div class="slider-controls">
+              <input id="coeffKRange" type="range" min="1" max="6" step="1" value="3" aria-label="k">
+              <input id="coeffK" type="number" min="1" max="36" step="1" value="3" required>
+            </div>
+          </div>
+
+          <!-- Independent variable x -->
+          <div class="param-box box-x">
+            <div class="param-box-header">
+              <label for="varX" data-text="varXLabel">Erkli ózgeriwshi (x)</label>
+              <span class="param-pill" id="xPill">x = 3</span>
+            </div>
+            <div class="slider-controls">
+              <input id="varXRange" type="range" min="1" max="6" step="1" value="3" aria-label="x">
+              <input id="varX" type="number" min="1" max="6" step="1" value="3" required>
+            </div>
+          </div>
+
+          <!-- Benchmark Presets -->
+          <div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--lab-muted);margin-bottom:.3rem" data-text="presetsLabel">Tiykarǵı úlgiler</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-preset="direct,2,4">y = 2x (x=4)</button>
+              <button type="button" class="preset-btn" data-preset="direct,4,3">y = 4x (x=3)</button>
+              <button type="button" class="preset-btn" data-preset="direct,5,2">y = 5x (x=2)</button>
+              <button type="button" class="preset-btn" data-preset="inverse,12,3">y = <span class="frac"><span class="frac-num">12</span><span class="frac-den">x</span></span> (x=3)</button>
+              <button type="button" class="preset-btn" data-preset="inverse,24,4">y = <span class="frac"><span class="frac-num">24</span><span class="frac-den">x</span></span> (x=4)</button>
+              <button type="button" class="preset-btn" data-preset="inverse,12,5">y = <span class="frac"><span class="frac-num">12</span><span class="frac-den">x</span></span> (x=5)</button>
+            </div>
+          </div>
+
+          <p id="inputError" role="status"></p>
+        </form>
+
+        <!-- Right Visual Models Stage -->
+        <div class="studio-models">
+          <!-- Model 1: Primary Physical / Geometric Area & Scaling Stage -->
+          <article class="studio-card span-all">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
+              <h2 style="margin:0" data-text="primaryModelTitle">Ózgermes qatnas hám ózgermes maydan modeli</h2>
+              <span class="step-badge" id="stepStageTitle">4-qádem: Proporcional ózgeriwdi salıstırıw</span>
+            </div>
+
+            <div class="equation-banner">
+              <output id="equationOutput" aria-live="polite"></output>
+            </div>
+
+            <!-- Interactive 4-Step Pills -->
+            <div class="step-timeline" id="stepPills">
+              <button type="button" class="step-pill" data-step="1" data-text="pill1">1. Formula</button>
+              <button type="button" class="step-pill" data-step="2" data-text="pill2">2. Esaplaw</button>
+              <button type="button" class="step-pill" data-step="3" data-text="pill3">3. Ózgermes shama</button>
+              <button type="button" class="step-pill active" data-step="4" data-text="pill4">4. Salıstırıw</button>
+            </div>
+
+            <svg id="mainStageSvg" class="viz-svg" viewBox="0 0 720 282" role="img"></svg>
+
+            <div class="legend-row" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span><span id="legend1">Erkli ózgeriwshi (x)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span><span id="legend2">Ǵárezli ózgeriwshi (y)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span><span id="legend3">Ózgermes koefficient (k)</span></span>
+            </div>
+            <p class="model-note" id="stepExplanation"></p>
+          </article>
+
+          <!-- Model 2: Coordinate Plane Graph (Ray vs Hyperbola) -->
+          <article class="studio-card">
+            <h2 data-text="graphModelTitle">Koordinatalar tegisligindegi grafik</h2>
+            <svg id="graphSvg" class="viz-svg" viewBox="0 0 360 192" role="img"></svg>
+            <p class="model-note" id="graphNote"></p>
+          </article>
+
+          <!-- Model 3: Dependence Values & Invariant Table -->
+          <article class="studio-card">
+            <h2 data-text="tableModelTitle">Mánisler hám turaqlı shama kestesi</h2>
+            <svg id="tableSvg" class="viz-svg" viewBox="0 0 360 192" role="img"></svg>
+            <p class="model-note" id="tableNote"></p>
+          </article>
+
+          <!-- Mathematical Facts & Properties Summary -->
+          <article class="studio-card span-all">
+            <h2 data-text="factsTitle">Matematikalıq kórsetkishler</h2>
+            <div class="facts-grid">
+              <div class="fact-chip">
+                <span data-text="factYLabel">Ǵárezli shaması (y)</span>
+                <strong id="factY"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factInvLabel">Ózgermes shama (k)</span>
+                <strong id="factInv"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factScaleLabel">x = 1 ge salıstırǵanda ózgeriw</span>
+                <strong id="factScale"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factPropLabel">Proporciya teńligi</span>
+                <strong id="factProp"></strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: THEORY -->
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 data-text="theory">Teoriya</h2>
+      <p data-text="theoryIntro"></p>
+      <div class="formula-box" id="theoryFormulas"></div>
+      <ul class="theory-list" id="theoryList"></ul>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 data-text="experiment">Tájiriybe</h2>
+      <p data-text="experimentText"></p>
+      <button type="button" id="csv">CSV</button>
+      <ol id="log"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 data-text="tasks">Tapsırmalar</h2>
+      <ol class="task-list" id="taskList"></ol>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 data-text="assessment">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite"></output>
+      <progress id="progress" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questions"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 data-text="teacher">Muǵallimge</h2>
+      <ul class="teacher-list" id="teacherList"></ul>
+    </section>
+
+    <footer>
+      <button type="button" class="studio-button" id="returnLab" data-text="return" hidden>Laboratoriyalarǵa qaytıw</button>
+    </footer>
+  </main>
+
+  <script>
+/**
+ * ============================================================================
+ * 1. MathKAA Shared Runtime (Query Sync, Theme Sync, Origin-Checked Messaging)
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+  const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+  function parseQuery() {
+    const params = new URLSearchParams(window.location.search || "");
+    const lang = params.get("lang");
+    const theme = params.get("theme");
+    return {
+      lang: ALLOWED_LANGS.has(lang) ? lang : "kaa",
+      theme: ALLOWED_THEMES.has(theme) ? theme : "light"
+    };
+  }
+
+  function applyState(nextLang, nextTheme, onSync) {
+    if (ALLOWED_LANGS.has(nextLang)) {
+      document.documentElement.lang = nextLang;
+    }
+    if (ALLOWED_THEMES.has(nextTheme)) {
+      document.documentElement.setAttribute("data-theme", nextTheme);
+    }
+    if (typeof onSync === "function") {
+      onSync({
+        lang: document.documentElement.lang || "kaa",
+        theme: document.documentElement.getAttribute("data-theme") || "light"
+      });
+    }
+  }
+
+  function init(onSync) {
+    const initial = parseQuery();
+    applyState(initial.lang, initial.theme, onSync);
+
+    window.addEventListener("message", (event) => {
+      if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+        return;
+      }
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+        applyState(data.lang, document.documentElement.getAttribute("data-theme"), onSync);
+      } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+        applyState(document.documentElement.lang, data.theme, onSync);
+      }
+    });
+  }
+
+  window.KAALabShared = { init, parseQuery };
+})();
+
+/**
+ * ============================================================================
+ * 2. MathKAA Studio Helpers (Accessible Tabs, Assessment Engine, File Download)
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  function setupTabs(container) {
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      for (const button of tabs) {
+        const active = button === tab;
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+      }
+    }
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => select(tab);
+      tab.onkeydown = event => {
+        const next = {
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(tabs[next]);
+        tabs[next].focus();
+      };
+    });
+  }
+
+  function download(name, type, content) {
+    const blob = content instanceof Blob ? content : new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function assessment(container, questions, onProgress, onAnswerSound) {
+    const answers = new Map();
+    return function render(language) {
+      const focus = document.activeElement?.id;
+      container.replaceChildren(...questions[language].map(([promptHtml, optionsHtml, correct, explanationHtml], i) => {
+        const card = document.createElement("section");
+        card.className = "studio-quiz-card";
+        const heading = document.createElement("h3");
+        heading.id = "question-" + i;
+        heading.innerHTML = promptHtml;
+        const group = document.createElement("div");
+        group.className = "studio-choices";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", heading.id);
+        const feedback = document.createElement("p");
+        feedback.setAttribute("role", "status");
+        const showFeedback = selection => {
+          feedback.innerHTML = selection === undefined ? "" : (selection === correct ? "✓ " : "✗ ") + explanationHtml;
+        };
+        optionsHtml.forEach((optionHtml, choice) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = heading.id;
+          input.id = heading.id + "-" + choice;
+          input.checked = answers.get(i) === choice;
+          input.onchange = () => {
+            answers.set(i, choice);
+            showFeedback(choice);
+            if (typeof onAnswerSound === "function") {
+              onAnswerSound(choice === correct);
+            }
+            onProgress(answers.size, questions[language].length);
+          };
+          const span = document.createElement("span");
+          span.innerHTML = optionHtml;
+          label.append(input, span);
+          group.append(label);
+        });
+        showFeedback(answers.get(i));
+        card.append(heading, group, feedback);
+        return card;
+      }));
+      if (focus?.startsWith("question-")) document.getElementById(focus)?.focus();
+      onProgress(answers.size, questions[language].length);
+    };
+  }
+
+  window.KAALabStudio = { setupTabs, assessment, download };
+})();
+
+/**
+ * ============================================================================
+ * 3. Offline Synthesized Web Audio Sound Effects (Zero External Files)
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  let ctx = null;
+  let enabled = true;
+
+  function ensureContext() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+    if (!enabled) return;
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  const SoundFX = {
+    isEnabled() {
+      return enabled;
+    },
+    setEnabled(val) {
+      enabled = Boolean(val);
+      if (enabled) tone(523.25, 0.12, "triangle", 0.07);
+    },
+    tick(pitchOffset = 0) {
+      tone(440 + pitchOffset * 18, 0.08, "triangle", 0.06);
+    },
+    step(stepIndex) {
+      const notes = [392.0, 440.0, 523.25, 659.25];
+      const f = notes[(stepIndex - 1) % notes.length] || 440;
+      tone(f, 0.14, "sine", 0.075, 0);
+      if (stepIndex === 4) {
+        tone(523.25, 0.22, "triangle", 0.06, 0.06);
+        tone(659.25, 0.24, "triangle", 0.06, 0.12);
+        tone(783.99, 0.28, "triangle", 0.06, 0.18);
+      }
+    },
+    success() {
+      tone(523.25, 0.16, "triangle", 0.07, 0);
+      tone(659.25, 0.18, "triangle", 0.07, 0.08);
+      tone(783.99, 0.25, "triangle", 0.07, 0.16);
+    },
+    warn() {
+      tone(246.94, 0.14, "sawtooth", 0.05, 0);
+      tone(220.0, 0.18, "sawtooth", 0.05, 0.12);
+    }
+  };
+
+  root.MathKAASound = SoundFX;
+})(globalThis);
+
+/**
+ * ============================================================================
+ * 4. Pure Mathematical Engine for Direct & Inverse Proportionality (LAB-018)
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  const MODES = new Set(["direct", "inverse"]);
+
+  function gcd(x, y) {
+    let a = Math.abs(Math.trunc(x));
+    let b = Math.abs(Math.trunc(y));
+    while (b !== 0) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function analyze(mode, k, x) {
+    if (!MODES.has(mode)) throw new RangeError("INVALID_MODE");
+    if (![k, x].every(Number.isInteger)) throw new RangeError("NON_INTEGER");
+    if (x < 1 || x > 6) throw new RangeError("INVALID_X");
+    if (mode === "direct" && (k < 1 || k > 6)) throw new RangeError("INVALID_K_DIRECT");
+    if (mode === "inverse" && (k < 1 || k > 36)) throw new RangeError("INVALID_K_INVERSE");
+
+    if (mode === "direct") {
+      const yNum = k * x;
+      const yDen = 1;
+      const yVal = yNum;
+      const y1Num = k;
+      const y1Den = 1;
+
+      const table = [1, 2, 3, 4, 5, 6].map(xi => ({
+        x: xi,
+        yNum: k * xi,
+        yDen: 1,
+        yVal: k * xi,
+        isExact: true
+      }));
+
+      return {
+        mode,
+        k,
+        x,
+        yNum,
+        yDen,
+        yVal,
+        isExact: true,
+        y1Num,
+        y1Den,
+        y1Val: k,
+        invariantVal: k,
+        table
+      };
+    }
+
+    // Inverse proportionality: y = k / x (x != 0)
+    const g = gcd(k, x);
+    const yNum = k / g;
+    const yDen = x / g;
+    const yVal = Number((k / x).toFixed(3));
+    const isExact = yDen === 1;
+
+    const table = [1, 2, 3, 4, 5, 6].map(xi => {
+      const gi = gcd(k, xi);
+      return {
+        x: xi,
+        yNum: k / gi,
+        yDen: xi / gi,
+        yVal: Number((k / xi).toFixed(3)),
+        isExact: (k % xi) === 0
+      };
+    });
+
+    return {
+      mode,
+      k,
+      x,
+      yNum,
+      yDen,
+      yVal,
+      isExact,
+      y1Num: k,
+      y1Den: 1,
+      y1Val: k,
+      invariantVal: k,
+      table
+    };
+  }
+
+  const model = Object.freeze({ gcd, analyze });
+  if (typeof module === "object" && module.exports) module.exports = model;
+  else root.ProportionalDependenceLab = model;
+})(globalThis);
+
+/**
+ * ============================================================================
+ * 5. Interactive UI, Stacked Fraction Renderer & Step Media Controller
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  /**
+   * Renders a true stacked numerator / denominator HTML fraction.
+   */
+  function fracHTML(num, den) {
+    return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+  }
+
+  function valOrFracHTML(num, den) {
+    if (den === 1) return `<span>${num}</span>`;
+    return fracHTML(num, den);
+  }
+
+  /**
+   * Renders a stacked fraction inside SVG at center (x, y).
+   */
+  function svgFrac(x, y, num, den, fill, size = 14) {
+    if (den === 1) {
+      return `<text x="${x.toFixed(1)}" y="${(y + size * 0.36).toFixed(1)}" fill="${fill}" font-size="${size + 1}" font-weight="800" text-anchor="middle">${num}</text>`;
+    }
+    const barHalf = Math.max(12, String(Math.max(num, den)).length * 4.8 + 4);
+    return [
+      `<text x="${x.toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="${fill}" font-size="${size}" font-weight="800" text-anchor="middle">${num}</text>`,
+      `<line x1="${(x - barHalf).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + barHalf).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${fill}" stroke-width="1.8"/>`,
+      `<text x="${x.toFixed(1)}" y="${(y + size + 1).toFixed(1)}" fill="${fill}" font-size="${size}" font-weight="800" text-anchor="middle">${den}</text>`
+    ].join("");
+  }
+
+  function svgRect(x, y, w, h, fill, stroke, extra = "") {
+    return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${Math.max(0, w).toFixed(2)}" height="${Math.max(0, h).toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="1.1" ${extra}/>`;
+  }
+
+  function svgText(x, y, text, fill, size = 13, anchor = "middle", weight = "700") {
+    return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${text}</text>`;
+  }
+
+  const i18n = {
+    kaa: {
+      title: "Tuwrı hám keri proporcional ǵárezlilik",
+      grade: "6–7-klasslar",
+      theory: "Teoriya",
+      simulation: "Simulyaciya",
+      experiment: "Tájiriybe",
+      tasks: "Tapsırmalar",
+      assessment: "Bilimdi tekseriw",
+      teacher: "Muǵallimge",
+      undo: "↶ Artqa",
+      redo: "↷ Aldıǵa",
+      reset: "Qayta",
+      random: "Tosınanlı",
+      play: "▶ Animaciya",
+      pause: "⏸ Toqtatıw",
+      stepWord: "Qádem",
+      parameters: "Parametrler",
+      modeDirectLabel: "Tuwrı proporcional",
+      modeInverseLabel: "Keri proporcional",
+      coeffKLabel: "Proporcionallıq koefficienti (k)",
+      varXLabel: "Erkli ózgeriwshi (x)",
+      presetsLabel: "Tiykarǵı úlgiler",
+      primaryModelTitle: "Ózgermes qatnas hám ózgermes maydan modeli",
+      graphModelTitle: "Koordinatalar tegisligindegi grafik",
+      tableModelTitle: "Mánisler hám turaqlı shama kestesi",
+      factsTitle: "Matematikalıq kórsetkishler",
+      factYLabel: "Ǵárezli shaması (y)",
+      factInvLabel: "Ózgermes shama (k)",
+      factScaleLabel: "x = 1 ge salıstırǵanda ózgeriw",
+      factPropLabel: "Proporciya teńligi",
+      pill1: "1. Formula",
+      pill2: "2. Esaplaw",
+      pill3: "3. Ózgermes shama",
+      pill4: "4. Salıstırıw",
+      legend1: "Erkli ózgeriwshi (x)",
+      legend2: "Ǵárezli ózgeriwshi (y)",
+      legend3: "Ózgermes koefficient (k)",
+      return: "Laboratoriyalarǵa qaytıw",
+      fullscreen: "Tolıq ekran",
+      soundToggle: "Dawıs effektleri",
+      themeToggle: "Temanı almastırıw",
+      errRangeDirect: "Tuwrı proporcional ushın k (1…6) hám x (1…6) pútin sanların kiritiń (x ≠ 0).",
+      errRangeInverse: "Keri proporcional ushın k (1…36) hám x (1…6) pútin sanların kiritiń (x ≠ 0).",
+      stage1Direct: "1-qádem: Tuwrı proporcional ǵárezlilik formulası (y = k · x)",
+      stage2Direct: "2-qádem: Berilgen x hám k boyınsha y mánisin esaplaw",
+      stage3Direct: "3-qádem: Qatnastıń turaqlılıǵın tekseriw (y / x = k)",
+      stage4Direct: "4-qádem: x neshe ese artsa, y da sonsha ese artadı",
+      stage1Inverse: "1-qádem: Keri proporcional ǵárezlilik formulası (y = k / x)",
+      stage2Inverse: "2-qádem: Ózgermes maydan k boyınsha biyiklik y ti tabıw",
+      stage3Inverse: "3-qádem: Kóbeymeniń turaqlılıǵın tekseriw (x · y = k)",
+      stage4Inverse: "4-qádem: x neshe ese artsa, y sonsha ese kemeyedi",
+      exp1Direct: "Hárbir baǵanada k birlik bar. x baǵana sanın ózgertip (baǵanalarǵa basıp), ulıwma muǵdar y = k · x qalay ósiwin baqlań.",
+      exp2Direct: "x baǵana hám hárbirindegi k elementti kóbeytip, y mánisin tabamız.",
+      exp3Direct: "Barlıq noqatlarda ǵárezli shaması y tıń erkli shaması x ke qatnası ózgermeydi hám k ǵa teń boladı.",
+      exp4Direct: "x = 1 bolǵanda y₁ = k edi. Endi x shaması x ese artqanda, y da x ese artıp, durıs proporciya dúzedi.",
+      exp1Inverse: "Tik tórtmúyeshliniń ulıwma maydanı turaqlı S = k ǵa teń. Eni x ti ózgertip, biyikligi y qalay ózgeriwin baqlań.",
+      exp2Inverse: "Maydan k nı eni x ke bólip (qısqartılǵan bólshek túrinde), biyikligi y ti alamız.",
+      exp3Inverse: "Eni x penen biyikligi y tiń kóbeymesi bárqulla turaqlı k sanına teń bolıp qaladı: x · y = k.",
+      exp4Inverse: "x = 1 bolǵanda y₁ = k edi. Endi x shaması x ese artqanda, y shaması x ese kemeyedi (keri qatnas).",
+      graphNoteDirect: "Tuwrı proporcional grafigi koordinatalar baslanǵıshı (0, 0) den ótetuǵın nur boladı.",
+      graphNoteInverse: "Keri proporcional grafigi 1-sherektegi giperbola iymek sızıǵı bolıp, astındaǵı maydan x · y = k ózgermeydi.",
+      tableNoteDirect: "Kestede hárbir baǵana ushın y / x = k qatnası ózgermeytuǵının tekseriń.",
+      tableNoteInverse: "Kestede hárbir baǵana ushın x · y = k kóbeymesi ózgermeytuǵının tekseriń.",
+      areaWord: "Maydan",
+      colWord: "Baǵana",
+      teacher1: "Oquwshılarǵa tuwrı proporcionalda (y / x = k) bólinbe, al keri proporcionalda (x · y = k) kóbeyme turaqlı bolıwın eki túrli reńli banner arqalı salıstırıń.",
+      teacher2: "Keri proporcional rejimde k = 12 qoyıp, x = 1, 2, 3, 4, 5, 6 mánislerin izbe-iz basıp, tik tórtmúyeshli maydanınıń ózgermeytuǵının kórsetiń.",
+      teacher3: "Koordinatalar tegisliginde tuwrı proporcionaldıń (0, 0) den ótetuǵının, al keri proporcionaldıń nolge hesh qashan jetpeytuǵının (x ≠ 0) talqılań."
+    },
+    uz: {
+      title: "To‘g‘ri va teskari proporsional bog‘liqlik",
+      grade: "6–7-sinflar",
+      theory: "Nazariya",
+      simulation: "Simulyatsiya",
+      experiment: "Tajriba",
+      tasks: "Topshiriqlar",
+      assessment: "Bilimni tekshirish",
+      teacher: "O‘qituvchiga",
+      undo: "↶ Ortga",
+      redo: "↷ Oldinga",
+      reset: "Qayta",
+      random: "Tasodifiy",
+      play: "▶ Animatsiya",
+      pause: "⏸ To‘xtatish",
+      stepWord: "Qadam",
+      parameters: "Parametrlar",
+      modeDirectLabel: "To‘g‘ri proporsional",
+      modeInverseLabel: "Teskari proporsional",
+      coeffKLabel: "Proporsionallik koeffitsiyenti (k)",
+      varXLabel: "Erkli o‘zgaruvchi (x)",
+      presetsLabel: "Asosiy namunalar",
+      primaryModelTitle: "O‘zgarmas nisbat va o‘zgarmas yuza modeli",
+      graphModelTitle: "Koordinatalar tekisligidagi grafik",
+      tableModelTitle: "Qiymatlar va o‘zgarmas miqdor jadvali",
+      factsTitle: "Matematik ko‘rsatkichlar",
+      factYLabel: "Bog‘liq miqdor (y)",
+      factInvLabel: "O‘zgarmas miqdor (k)",
+      factScaleLabel: "x = 1 ga nisbatan o‘zgarish",
+      factPropLabel: "Proporsiya tengligi",
+      pill1: "1. Formula",
+      pill2: "2. Hisoblash",
+      pill3: "3. O‘zgarmas miqdor",
+      pill4: "4. Taqqoslash",
+      legend1: "Erkli o‘zgaruvchi (x)",
+      legend2: "Bog‘liq o‘zgaruvchi (y)",
+      legend3: "O‘zgarmas koeffitsiyent (k)",
+      return: "Laboratoriyalarga qaytish",
+      fullscreen: "To‘liq ekran",
+      soundToggle: "Tovush effektlari",
+      themeToggle: "Mavzuni almashtirish",
+      errRangeDirect: "To‘g‘ri proporsional uchun k (1…6) va x (1…6) butun sonlarini kiriting (x ≠ 0).",
+      errRangeInverse: "Teskari proporsional uchun k (1…36) va x (1…6) butun sonlarini kiriting (x ≠ 0).",
+      stage1Direct: "1-qadam: To‘g‘ri proporsional bog‘liqlik formulasi (y = k · x)",
+      stage2Direct: "2-qadam: Berilgan x va k bo‘yicha y qiymatini hisoblash",
+      stage3Direct: "3-qadam: Nisbatning o‘zgarmasligini tekshirish (y / x = k)",
+      stage4Direct: "4-qadam: x necha marta ortsa, y ham shuncha marta ortadi",
+      stage1Inverse: "1-qadam: Teskari proporsional bog‘liqlik formulasi (y = k / x)",
+      stage2Inverse: "2-qadam: O‘zgarmas yuza k bo‘yicha balandlik y ni topish",
+      stage3Inverse: "3-qadam: Ko‘paytmaning o‘zgarmasligini tekshirish (x · y = k)",
+      stage4Inverse: "4-qadam: x necha marta ortsa, y shuncha marta kamayadi",
+      exp1Direct: "Har bir ustunda k birlik bor. x ustunlar sonini o‘zgartirib (ustunlarga bosib), umumiy miqdor y = k · x qanday o‘sishini kuzating.",
+      exp2Direct: "x ustun va har biridagi k elementni ko‘paytirib, y qiymatini topamiz.",
+      exp3Direct: "Barcha nuqtalarda bog‘liq miqdor y ning erkli miqdor x ga nisbati o‘zgarmaydi va k ga teng bo‘ladi.",
+      exp4Direct: "x = 1 bo‘lganda y₁ = k edi. Endi x miqdori x marta ortganda, y ham x marta ortib, to‘g‘ri proporsiya tuzadi.",
+      exp1Inverse: "To‘g‘ri to‘rtburchakning umumiy yuzi o‘zgarmas S = k ga teng. Eni x ni o‘zgartirib, balandligi y qanday o‘zgarishini kuzating.",
+      exp2Inverse: "Yuza k ni eni x ga bo‘lib (qisqartirilgan kasr ko‘rinishida), balandligi y ni olamiz.",
+      exp3Inverse: "Eni x bilan balandligi y ning ko‘paytmasi doimo o‘zgarmas k soniga teng bo‘lib qoladi: x · y = k.",
+      exp4Inverse: "x = 1 bo‘lganda y₁ = k edi. Endi x miqdori x marta ortganda, y miqdori x marta kamayadi (teskari nisbat).",
+      graphNoteDirect: "To‘g‘ri proporsional grafigi koordinatalar boshi (0, 0) dan o‘tuvchi nur bo‘ladi.",
+      graphNoteInverse: "Teskari proporsional grafigi 1-chorakdagi giperbola egri chizig‘i bo‘lib, ostidagi yuza x · y = k o‘zgarmaydi.",
+      tableNoteDirect: "Jadvalda har bir ustun uchun y / x = k nisbati o‘zgarmasligini tekshiring.",
+      tableNoteInverse: "Jadvalda har bir ustun uchun x · y = k ko‘paytmasi o‘zgarmasligini tekshiring.",
+      areaWord: "Yuza",
+      colWord: "Ustun",
+      teacher1: "O‘quvchilarga to‘g‘ri proporsionalda (y / x = k) bo‘linma, teskari proporsionalda esa (x · y = k) ko‘paytma o‘zgarmas bo‘lishini solishtirib ko‘rsating.",
+      teacher2: "Teskari proporsional rejimda k = 12 qo‘yib, x = 1, 2, 3, 4, 5, 6 qiymatlarini ketma-ket bosib, to‘g‘ri to‘rtburchak yuzasi o‘zgarmasligini ko‘rsating.",
+      teacher3: "Koordinatalar tekisligida to‘g‘ri proporsionalning (0, 0) dan o‘tishini, teskari proporsionalning esa nolga hech qachon yetmasligini (x ≠ 0) muhokama qiling."
+    },
+    ru: {
+      title: "Прямая и обратная пропорциональная зависимость",
+      grade: "6–7 классы",
+      theory: "Теория",
+      simulation: "Симуляция",
+      experiment: "Эксперимент",
+      tasks: "Задания",
+      assessment: "Проверка знаний",
+      teacher: "Учителю",
+      undo: "↶ Назад",
+      redo: "↷ Вперёд",
+      reset: "Сбросить",
+      random: "Случайно",
+      play: "▶ Анимация",
+      pause: "⏸ Пауза",
+      stepWord: "Шаг",
+      parameters: "Параметры",
+      modeDirectLabel: "Прямая пропорц.",
+      modeInverseLabel: "Обратная пропорц.",
+      coeffKLabel: "Коэффициент пропорциональности (k)",
+      varXLabel: "Независимая переменная (x)",
+      presetsLabel: "Базовые примеры",
+      primaryModelTitle: "Модель постоянного отношения и постоянной площади",
+      graphModelTitle: "График на координатной плоскости",
+      tableModelTitle: "Таблица значений и постоянной величины",
+      factsTitle: "Математические показатели",
+      factYLabel: "Зависимая величина (y)",
+      factInvLabel: "Постоянная величина (k)",
+      factScaleLabel: "Изменение относительно x = 1",
+      factPropLabel: "Равенство пропорции",
+      pill1: "1. Формула",
+      pill2: "2. Вычисление",
+      pill3: "3. Инвариант",
+      pill4: "4. Сравнение",
+      legend1: "Независимая переменная (x)",
+      legend2: "Зависимая переменная (y)",
+      legend3: "Постоянный коэффициент (k)",
+      return: "Вернуться к лабораториям",
+      fullscreen: "Полный экран",
+      soundToggle: "Звуковые эффекты",
+      themeToggle: "Переключить тему",
+      errRangeDirect: "Для прямой пропорциональности введите целые k (1…6) и x (1…6) (x ≠ 0).",
+      errRangeInverse: "Для обратной пропорциональности введите целые k (1…36) и x (1…6) (x ≠ 0).",
+      stage1Direct: "Шаг 1: Формула прямой пропорциональной зависимости (y = k · x)",
+      stage2Direct: "Шаг 2: Вычисление значения y по заданным x и k",
+      stage3Direct: "Шаг 3: Проверка постоянства отношения (y / x = k)",
+      stage4Direct: "Шаг 4: Во сколько раз растёт x, во столько же раз растёт y",
+      stage1Inverse: "Шаг 1: Формула обратной пропорциональной зависимости (y = k / x)",
+      stage2Inverse: "Шаг 2: Нахождение высоты y при постоянной площади k",
+      stage3Inverse: "Шаг 3: Проверка постоянства произведения (x · y = k)",
+      stage4Inverse: "Шаг 4: Во сколько раз растёт x, во столько же раз уменьшается y",
+      exp1Direct: "В каждом столбце k единиц. Меняя число столбцов x (нажимая на них), наблюдайте рост общего количества y = k · x.",
+      exp2Direct: "Умножаем число столбцов x на k элементов в каждом и находим значение y.",
+      exp3Direct: "Для всех точек отношение зависимой величины y к независимой x остаётся неизменным и равно k.",
+      exp4Direct: "При x = 1 было y₁ = k. При увеличении x в x раз величина y также увеличивается в x раз, образуя верную пропорцию.",
+      exp1Inverse: "Общая площадь прямоугольника постоянна и равна S = k. Меняя ширину x, наблюдайте изменение высоты y.",
+      exp2Inverse: "Делим площадь k на ширину x (в виде несократимой дроби) и получаем высоту y.",
+      exp3Inverse: "Произведение ширины x на высоту y всегда остаётся постоянным и равным k: x · y = k.",
+      exp4Inverse: "При x = 1 было y₁ = k. При увеличении x в x раз величина y уменьшается в x раз (обратное отношение).",
+      graphNoteDirect: "График прямой пропорциональности — луч, выходящий из начала координат (0, 0).",
+      graphNoteInverse: "График обратной пропорциональности — ветвь гиперболы в 1-й четверти; площадь прямоугольника x · y = k постоянна.",
+      tableNoteDirect: "Проверьте в таблице, что для каждого столбца отношение y / x = k неизменно.",
+      tableNoteInverse: "Проверьте в таблице, что для каждого столбца произведение x · y = k неизменно.",
+      areaWord: "Площадь",
+      colWord: "Столбец",
+      teacher1: "Сравните с учениками, что при прямой пропорциональности (y / x = k) постоянно частное, а при обратной (x · y = k) — произведение.",
+      teacher2: "В режиме обратной пропорциональности задайте k = 12 и последовательно нажимайте x = 1..6, показывая сохранение площади прямоугольника.",
+      teacher3: "Обсудите на координатной плоскости, что луч прямой пропорциональности проходит через (0, 0), а гипербола не пересекает оси (x ≠ 0)."
+    }
+  };
+
+  function buildRichContent(language) {
+    const f = (n, d) => fracHTML(n, d);
+
+    if (language === "kaa") {
+      return {
+        formulas: `<span><strong>Tuwrı:</strong> y = k · x ⇔ ${f("y", "x")} = k</span> <span><strong>Keri:</strong> y = ${f("k", "x")} ⇔ x · y = k (x ≠ 0)</span>`,
+        theoryRules: [
+          `<strong>Tuwrı proporcional ǵárezlilik:</strong> Bir shama neshe ese artsa (kemeyse), ekinshi shama da sonsha ese artsa (kemeyse), bunday shamalar <em>tuwrı proporcional</em> dep ataladı: y = k · x, al olardıń qatnası turaqlı: ${f("y", "x")} = k.`,
+          `<strong>Tuwrı proporcional qásiyeti:</strong> Eki noqat ushın mánislerdiń qatnasları óz-ara teń boladı: ${f("x₂", "x₁")} = ${f("y₂", "y₁")}.`,
+          `<strong>Keri proporcional ǵárezlilik:</strong> Bir shama neshe ese artsa, ekinshi shama sonsha ese kemeyse, bunday shamalar <em>keri proporcional</em> dep ataladı: y = ${f("k", "x")}, al olardıń kóbeymesi turaqlı: x · y = k.`,
+          `<strong>Keri proporcional qásiyeti:</strong> Eki noqat ushın ekinshi shama mánisleriniń qatnası birinshi shama mánisleriniń keri qatnasına teń: ${f("x₂", "x₁")} = ${f("y₁", "y₂")}.`
+        ],
+        tasks: [
+          `1. <strong>Tuwrı proporcional</strong> rejimde k = 3, x = 4 qoyıń. y = 12 ekenin hám barlıq baǵanalarda ${f("y", "x")} = 3 qatnası saqlanıwın tekseriń.`,
+          `2. <strong>Keri proporcional</strong> rejimin tańlap, k = 12 ornatıń. x = 1, 2, 3, 4, 6 baǵanalarına basıp, maydan x · y = 12 ózgermeytuǵının baqlań.`,
+          `3. Keri proporcional rejimde k = 12, x = 5 qoyıp, biyiklik y = ${f(12, 5)} bólshek túrinde shıǵıwın hám 5 · ${f(12, 5)} = 12 teńligin tekseriń.`,
+          `4. «Tosınanlı» túymesin 3 márte basıp, koordinatalar tegisligindegi nur menen giperbola iymek sızıǵınıń ayırmashılıǵın salıstırıń.`
+        ],
+        quiz: [
+          [`Tuwrı proporcional ǵárezlilikte y = 4 · x bolsa, x = 5 bolǵanda y neshege teń?`, [`20`, `${f(4, 5)}`, `9`], 0, `y = 4 · 5 = 20 (qatnas ${f(20, 5)} = 4).`],
+          [`Keri proporcional ǵárezlilikte x · y = 24 bolsa, x = 6 bolǵanda y neshege teń?`, [`4`, `144`, `18`], 0, `y = ${f(24, 6)} = 4.`],
+          [`Qaysı formula keri proporcional ǵárezlilikti bildiredi?`, [`y = ${f("k", "x")}`, `y = k · x`, `y = x + k`], 0, `Keri proporcional ǵárezlilik y = ${f("k", "x")} (x ≠ 0) formulası menen beriledi.`],
+          [`Tuwrı proporcional ǵárezlilikte birinshi shama 3 ese artsa, ekinshi shama qalay ózgeredi?`, [`3 ese artadı`, `3 ese kemeyedi`, `Ózgermeydi`], 0, `Tuwrı proporcionalda ${f("y₂", "y₁")} = ${f("x₂", "x₁")} = 3.`],
+          [`Keri proporcional ǵárezlilikte x = 5 hám k = 12 bolsa, y mánisin bólshek túrinde tabıń.`, [`${f(12, 5)}`, `${f(5, 12)}`, `60`], 0, `y = ${f("k", "x")} = ${f(12, 5)}.`]
+        ]
+      };
+    }
+
+    if (language === "uz") {
+      return {
+        formulas: `<span><strong>To‘g‘ri:</strong> y = k · x ⇔ ${f("y", "x")} = k</span> <span><strong>Teskari:</strong> y = ${f("k", "x")} ⇔ x · y = k (x ≠ 0)</span>`,
+        theoryRules: [
+          `<strong>To‘g‘ri proporsional bog‘liqlik:</strong> Bir miqdor necha marta ortsa (kamaysa), ikkinchi miqdor ham shuncha marta ortsa (kamaysa), bunday miqdorlar <em>to‘g‘ri proporsional</em> deyiladi: y = k · x, ularning nisbati o‘zgarmas: ${f("y", "x")} = k.`,
+          `<strong>To‘g‘ri proporsionallik xossasi:</strong> Ikki nuqta uchun qiymatlar nisbatlari o‘zaro teng bo‘ladi: ${f("x₂", "x₁")} = ${f("y₂", "y₁")}.`,
+          `<strong>Teskari proporsional bog‘liqlik:</strong> Bir miqdor necha marta ortsa, ikkinchi miqdor shuncha marta kamaysa, bunday miqdorlar <em>teskari proporsional</em> deyiladi: y = ${f("k", "x")}, ularning ko‘paytmasi o‘zgarmas: x · y = k.`,
+          `<strong>Teskari proporsionallik xossasi:</strong> Ikki nuqta uchun ikkinchi miqdor qiymatlarining nisbati birinchi miqdor qiymatlarining teskari nisbatiga teng: ${f("x₂", "x₁")} = ${f("y₁", "y₂")}.`
+        ],
+        tasks: [
+          `1. <strong>To‘g‘ri proporsional</strong> rejimda k = 3, x = 4 qo‘ying. y = 12 ekanini va barcha ustunlarda ${f("y", "x")} = 3 nisbati saqlanishini tekshiring.`,
+          `2. <strong>Teskari proporsional</strong> rejimini tanlab, k = 12 o‘rnating. x = 1, 2, 3, 4, 6 ustunlariga bosib, yuza x · y = 12 o‘zgarmasligini kuzating.`,
+          `3. Teskari proporsional rejimda k = 12, x = 5 qo‘yib, balandlik y = ${f(12, 5)} kasr ko‘rinishida chiqishini va 5 · ${f(12, 5)} = 12 tengligini tekshiring.`,
+          `4. «Tasodifiy» tugmasini 3 marta bosib, koordinatalar tekisligidagi nur bilan giperbola egri chizig‘ining farqini solishtiring.`
+        ],
+        quiz: [
+          [`To‘g‘ri proporsional bog‘liqlikda y = 4 · x bo‘lsa, x = 5 bo‘lganda y nechaga teng?`, [`20`, `${f(4, 5)}`, `9`], 0, `y = 4 · 5 = 20 (nisbat ${f(20, 5)} = 4).`],
+          [`Teskari proporsional bog‘liqlikda x · y = 24 bo‘lsa, x = 6 bo‘lganda y nechaga teng?`, [`4`, `144`, `18`], 0, `y = ${f(24, 6)} = 4.`],
+          [`Qaysi formula teskari proporsional bog‘liqlikni bildiradi?`, [`y = ${f("k", "x")}`, `y = k · x`, `y = x + k`], 0, `Teskari proporsional bog‘liqlik y = ${f("k", "x")} (x ≠ 0) formulasi bilan beriladi.`],
+          [`To‘g‘ri proporsional bog‘liqlikda birinchi miqdor 3 marta ortsa, ikkinchi miqdor qanday o‘zgaradi?`, [`3 marta ortadi`, `3 marta kamayadi`, `O‘zgarmaydi`], 0, `To‘g‘ri proporsionallikda ${f("y₂", "y₁")} = ${f("x₂", "x₁")} = 3.`],
+          [`Teskari proporsional bog‘liqlikda x = 5 va k = 12 bo‘lsa, y qiymatini kasr ko‘rinishida toping.`, [`${f(12, 5)}`, `${f(5, 12)}`, `60`], 0, `y = ${f("k", "x")} = ${f(12, 5)}.`]
+        ]
+      };
+    }
+
+    return {
+      formulas: `<span><strong>Прямая:</strong> y = k · x ⇔ ${f("y", "x")} = k</span> <span><strong>Обратная:</strong> y = ${f("k", "x")} ⇔ x · y = k (x ≠ 0)</span>`,
+      theoryRules: [
+        `<strong>Прямая пропорциональная зависимость:</strong> Две величины называют <em>прямо пропорциональными</em>, если при увеличении (уменьшении) одной из них в несколько раз другая увеличивается (уменьшается) во столько же раз: y = k · x, отношение постоянно: ${f("y", "x")} = k.`,
+        `<strong>Свойство прямой пропорциональности:</strong> Отношения соответствующих значений двух величин равны: ${f("x₂", "x₁")} = ${f("y₂", "y₁")}.`,
+        `<strong>Обратная пропорциональная зависимость:</strong> Две величины называют <em>обратно пропорциональными</em>, если при увеличении одной из них в несколько раз другая уменьшается во столько же раз: y = ${f("k", "x")}, произведение постоянно: x · y = k.`,
+        `<strong>Свойство обратной пропорциональности:</strong> Отношение значений второй величины равно обратному отношению значений первой величины: ${f("x₂", "x₁")} = ${f("y₁", "y₂")}.`
+      ],
+      tasks: [
+        `1. В режиме <strong>прямой пропорциональности</strong> задайте k = 3, x = 4. Убедитесь, что y = 12, а во всех столбцах сохраняется отношение ${f("y", "x")} = 3.`,
+        `2. Переключитесь на <strong>обратную пропорциональность</strong> и задайте k = 12. Нажимайте на столбцы x = 1, 2, 3, 4, 6 и следите за постоянством площади x · y = 12.`,
+        `3. В режиме обратной пропорциональности задайте k = 12, x = 5 и проверьте дробное значение y = ${f(12, 5)} и равенство 5 · ${f(12, 5)} = 12.`,
+        `4. Нажмите «Случайно» 3 раза и сравните луч прямой пропорциональности с ветвью гиперболы на координатной плоскости.`
+      ],
+      quiz: [
+        [`При прямой пропорциональной зависимости y = 4 · x найдите y, если x = 5.`, [`20`, `${f(4, 5)}`, `9`], 0, `y = 4 · 5 = 20 (отношение ${f(20, 5)} = 4).`],
+        [`При обратной пропорциональной зависимости x · y = 24 найдите y, если x = 6.`, [`4`, `144`, `18`], 0, `y = ${f(24, 6)} = 4.`],
+        [`Какая формула задаёт обратную пропорциональную зависимость?`, [`y = ${f("k", "x")}`, `y = k · x`, `y = x + k`], 0, `Обратная пропорциональность задаётся формулой y = ${f("k", "x")} (x ≠ 0).`],
+        [`Если при прямой пропорциональности первая величина увеличится в 3 раза, как изменится вторая?`, [`Увеличится в 3 раза`, `Уменьшится в 3 раза`, `Не изменится`], 0, `При прямой пропорциональности ${f("y₂", "y₁")} = ${f("x₂", "x₁")} = 3.`],
+        [`При обратной пропорциональности x = 5 и k = 12 найдите значение y в виде дроби.`, [`${f(12, 5)}`, `${f(5, 12)}`, `60`], 0, `y = ${f("k", "x")} = ${f(12, 5)}.`]
+      ]
+    };
+  }
+
+  const quizData = {
+    kaa: buildRichContent("kaa").quiz,
+    uz: buildRichContent("uz").quiz,
+    ru: buildRichContent("ru").quiz
+  };
+
+  const studio = window.KAALabStudio;
+  studio.setupTabs(document.querySelector(".lab-tabs"));
+  const renderQuiz = studio.assessment(
+    $("questions"),
+    quizData,
+    (answered, total) => {
+      $("progress").value = answered;
+      $("quizProgress").textContent = answered + " / " + total;
+    },
+    isCorrect => {
+      if (isCorrect) window.MathKAASound.success();
+      else window.MathKAASound.warn();
+    }
+  );
+
+  const initial = { mode: "direct", k: 3, x: 3, step: 4 };
+  let state = { ...initial };
+  let lang = "kaa";
+  let playTimer = null;
+  const history = [];
+  const future = [];
+  const log = [];
+
+  /* --------------------------------------------------------------------------
+     Render Model 1: Constant Ratio Columns vs Constant Area Rectangle (SVG)
+     -------------------------------------------------------------------------- */
+  function renderMainStage(res, step) {
+    const svg = $("mainStageSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const surface = cs.getPropertyValue("--lab-surface").trim() || "#ffffff";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const blue = "#2563eb";
+    const teal = "#0d9488";
+    const amber = "#f59e0b";
+
+    const t = i18n[lang];
+    const out = [`<rect width="720" height="282" rx="12" fill="${bg}"/>`];
+
+    if (res.mode === "direct") {
+      // Left Zone: 6 interactive columns, each stacked with k blocks; first x columns active
+      const colStartX = 36;
+      const baseLineY = 232;
+      const colW = 42;
+      const colGap = 12;
+      const blockH = 26;
+
+      for (let col = 1; col <= 6; col++) {
+        const cx = colStartX + (col - 1) * (colW + colGap);
+        const active = col <= res.x;
+        for (let row = 0; row < res.k; row++) {
+          const by = baseLineY - (row + 1) * blockH;
+          const fill = active ? (col === 1 ? amber : teal) : surface;
+          out.push(svgRect(
+            cx,
+            by,
+            colW,
+            blockH - 2,
+            fill,
+            active ? textCol : borderCol,
+            `rx="4" class="clickable-item" data-set-x="${col}"`
+          ));
+        }
+        out.push(svgText(cx + colW / 2, baseLineY + 18, `x=${col}`, active ? blue : mutedCol, 11, "middle", active ? "800" : "600"));
+        if (active) {
+          out.push(svgText(cx + colW / 2, baseLineY - res.k * blockH - 6, String(res.k * col), teal, 11, "middle", "800"));
+        }
+      }
+      out.push(svgText(colStartX + 3 * (colW + colGap) - 6, 268, `${t.colWord}: x = ${res.x},  y = ${res.yVal}`, textCol, 12, "middle", "700"));
+    } else {
+      // Inverse mode: Constant-Area Rectangle of width x and height k/x inside [1..6] grid
+      const originX = 52;
+      const baseLineY = 232;
+      const unitW = 48;
+      const maxH = 185;
+      const maxK = 36;
+      const scaleY = maxH / maxK;
+
+      // Grid background 1..6 columns
+      for (let col = 1; col <= 6; col++) {
+        const gx = originX + (col - 1) * unitW;
+        out.push(svgRect(gx, baseLineY - maxH, unitW, maxH, surface, borderCol, `class="clickable-item" data-set-x="${col}"`));
+        out.push(svgText(gx + unitW / 2, baseLineY + 18, `x=${col}`, col === res.x ? blue : mutedCol, 11, "middle", col === res.x ? "800" : "600"));
+      }
+
+      // Constant-area active rectangle (width = x * unitW, height = (k / x) * scaleY)
+      const rectW = res.x * unitW;
+      const rectH = Math.min(maxH, (res.k / res.x) * scaleY);
+      out.push(svgRect(
+        originX,
+        baseLineY - rectH,
+        rectW,
+        rectH,
+        "rgba(13, 148, 136, 0.24)",
+        teal,
+        `stroke-width="2.5" rx="4"`
+      ));
+      out.push(svgText(originX + rectW / 2, baseLineY - rectH / 2 + 5, `${t.areaWord} k = ${res.k}`, amber, 13, "middle", "800"));
+      out.push(svgFrac(originX - 24, baseLineY - rectH / 2, res.yNum, res.yDen, teal, 13));
+      out.push(svgText(originX + 144, 268, `x = ${res.x},  x · y = ${res.k}`, textCol, 12, "middle", "700"));
+    }
+
+    // Vertical divider
+    out.push(`<line x1="382" y1="20" x2="382" y2="262" stroke="${borderCol}" stroke-dasharray="4 4"/>`);
+
+    // Right Zone: Step-by-Step Verification
+    const rxCenter = 550;
+
+    // Step 1: General Formula
+    if (res.mode === "direct") {
+      out.push(svgText(rxCenter, 46, `y = k · x`, blue, 19, "middle", "800"));
+      out.push(svgText(rxCenter, 72, `k = ${res.k},   x = ${res.x}`, mutedCol, 13));
+    } else {
+      out.push(svgText(rxCenter - 26, 48, `y =`, teal, 19, "middle", "800"));
+      out.push(svgFrac(rxCenter + 14, 43, "k", "x", teal, 16));
+      out.push(svgText(rxCenter, 76, `k = ${res.k},   x = ${res.x}`, mutedCol, 13));
+    }
+
+    // Step 2: Calculation of y
+    if (step >= 2) {
+      out.push(svgRect(408, 92, 284, 48, surface, borderCol, `rx="8"`));
+      if (res.mode === "direct") {
+        out.push(svgText(rxCenter, 121, `y = ${res.k} · ${res.x} = ${res.yVal}`, teal, 16, "middle", "800"));
+      } else {
+        out.push(svgText(rxCenter - 58, 121, `y =`, teal, 16, "middle", "800"));
+        out.push(svgFrac(rxCenter - 18, 116, res.k, res.x, amber, 14));
+        if (!res.isExact || res.yNum !== res.k) {
+          out.push(svgText(rxCenter + 18, 121, `=`, textCol, 16, "middle", "800"));
+          out.push(svgFrac(rxCenter + 56, 116, res.yNum, res.yDen, teal, 14));
+        }
+      }
+    }
+
+    // Step 3: Invariant Verification (y/x = k vs x*y = k)
+    if (step >= 3) {
+      out.push(svgRect(408, 150, 284, 52, surface, amber, `rx="8"`));
+      if (res.mode === "direct") {
+        out.push(svgFrac(rxCenter - 45, 176, res.yVal, res.x, teal, 14));
+        out.push(svgText(rxCenter + 18, 181, `= ${res.k}  (const)`, amber, 15, "middle", "800"));
+      } else {
+        out.push(svgText(rxCenter - 55, 181, `${res.x} ·`, blue, 15, "middle", "800"));
+        out.push(svgFrac(rxCenter - 18, 176, res.yNum, res.yDen, teal, 14));
+        out.push(svgText(rxCenter + 45, 181, `= ${res.k}  (const)`, amber, 15, "middle", "800"));
+      }
+    }
+
+    // Step 4: Proportion Comparison against (x1 = 1, y1 = k)
+    if (step === 4) {
+      const badgeFill = res.mode === "direct" ? "rgba(37, 99, 235, 0.12)" : "rgba(13, 148, 136, 0.14)";
+      const badgeStroke = res.mode === "direct" ? blue : teal;
+      out.push(svgRect(408, 212, 284, 50, badgeFill, badgeStroke, `rx="8"`));
+      if (res.mode === "direct") {
+        out.push(svgFrac(rxCenter - 42, 237, res.x, 1, blue, 13));
+        out.push(svgText(rxCenter, 241, `=`, textCol, 16, "middle", "800"));
+        out.push(svgFrac(rxCenter + 42, 237, res.yVal, res.k, teal, 13));
+      } else {
+        out.push(svgFrac(rxCenter - 52, 237, res.x, 1, blue, 13));
+        out.push(svgText(rxCenter - 14, 241, `=`, textCol, 16, "middle", "800"));
+        out.push(svgText(rxCenter + 34, 241, `${res.k} ÷`, amber, 13, "middle", "800"));
+        out.push(svgFrac(rxCenter + 74, 237, res.yNum, res.yDen, teal, 13));
+      }
+    }
+
+    svg.setAttribute("aria-label", res.mode === "direct" ? `y = ${res.k} * ${res.x} = ${res.yVal}` : `y = ${res.k} / ${res.x}`);
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Render Model 2: Coordinate Plane Graph (Ray vs Hyperbola, SVG)
+     -------------------------------------------------------------------------- */
+  function renderGraphModel(res) {
+    const svg = $("graphSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const x0 = 42;
+    const y0 = 160;
+    const plotW = 290;
+    const plotH = 135;
+    const maxX = 6.5;
+    const maxY = res.mode === "direct" ? Math.max(6, res.k * 6) : Math.max(6, res.k);
+
+    const toSvgX = vx => x0 + (vx / maxX) * plotW;
+    const toSvgY = vy => y0 - (vy / maxY) * plotH;
+
+    const out = [`<rect width="360" height="192" rx="10" fill="${bg}"/>`];
+
+    // Grid lines
+    for (let gx = 1; gx <= 6; gx++) {
+      const sx = toSvgX(gx);
+      out.push(`<line x1="${sx.toFixed(1)}" y1="${y0 - plotH}" x2="${sx.toFixed(1)}" y2="${y0}" stroke="${borderCol}" stroke-dasharray="3 3"/>`);
+      out.push(svgText(sx, y0 + 16, String(gx), mutedCol, 11));
+    }
+
+    // Axes
+    out.push(`<line x1="${x0}" y1="${y0}" x2="${x0 + plotW + 10}" y2="${y0}" stroke="${textCol}" stroke-width="1.8"/>`);
+    out.push(`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0 - plotH - 10}" stroke="${textCol}" stroke-width="1.8"/>`);
+    out.push(svgText(x0 - 10, y0 + 14, "0", mutedCol, 11));
+    out.push(svgText(x0 + plotW + 14, y0 + 4, "x", textCol, 12, "middle", "800"));
+    out.push(svgText(x0 - 12, y0 - plotH - 8, "y", textCol, 12, "middle", "800"));
+
+    // Active point projection rectangle / lines
+    const actX = toSvgX(res.x);
+    const actY = toSvgY(res.yVal);
+    if (res.mode === "inverse") {
+      out.push(svgRect(x0, actY, actX - x0, y0 - actY, "rgba(13, 148, 136, 0.16)", "#0d9488", `stroke-dasharray="3 2"`));
+    } else {
+      out.push(`<line x1="${actX.toFixed(1)}" y1="${actY.toFixed(1)}" x2="${actX.toFixed(1)}" y2="${y0}" stroke="#2563eb" stroke-dasharray="3 2"/>`);
+      out.push(`<line x1="${x0}" y1="${actY.toFixed(1)}" x2="${actX.toFixed(1)}" y2="${actY.toFixed(1)}" stroke="#0d9488" stroke-dasharray="3 2"/>`);
+    }
+
+    // Curve or Ray
+    if (res.mode === "direct") {
+      const endX = toSvgX(6);
+      const endY = toSvgY(res.k * 6);
+      out.push(`<line x1="${x0}" y1="${y0}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="#2563eb" stroke-width="2.6"/>`);
+    } else {
+      const pts = [];
+      for (let px = 0.85; px <= 6.2; px += 0.15) {
+        const py = res.k / px;
+        if (py <= maxY * 1.05) {
+          pts.push(`${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`);
+        }
+      }
+      out.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="#0d9488" stroke-width="2.6"/>`);
+    }
+
+    // Sample points x = 1..6 (clickable)
+    res.table.forEach(pt => {
+      const sx = toSvgX(pt.x);
+      const sy = toSvgY(pt.yVal);
+      const isCur = pt.x === res.x;
+      const r = isCur ? 6.5 : 4.2;
+      const fill = isCur ? "#f59e0b" : res.mode === "direct" ? "#2563eb" : "#0d9488";
+      out.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${r}" fill="${fill}" stroke="${textCol}" stroke-width="${isCur ? 1.5 : 0.8}" class="clickable-item" data-set-x="${pt.x}"/>`);
+    });
+
+    // Active y label on y-axis
+    out.push(svgText(x0 - 20, actY + 4, String(res.yVal), "#0d9488", 11, "middle", "800"));
+
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Render Model 3: Values & Invariant Table (x = 1..6, SVG)
+     -------------------------------------------------------------------------- */
+  function renderTableModel(res) {
+    const svg = $("tableSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const surface = cs.getPropertyValue("--lab-surface").trim() || "#ffffff";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const out = [`<rect width="360" height="192" rx="10" fill="${bg}"/>`];
+    const x0 = 10;
+    const y0 = 16;
+    const headW = 52;
+    const colW = 48;
+    const rowH = 52;
+
+    // Row headers
+    out.push(svgRect(x0, y0, headW, rowH, surface, borderCol));
+    out.push(svgText(x0 + headW / 2, y0 + 31, "x", "#2563eb", 14, "middle", "800"));
+
+    out.push(svgRect(x0, y0 + rowH, headW, rowH, surface, borderCol));
+    out.push(svgText(x0 + headW / 2, y0 + rowH + 31, "y", "#0d9488", 14, "middle", "800"));
+
+    out.push(svgRect(x0, y0 + rowH * 2, headW, rowH, surface, borderCol));
+    if (res.mode === "direct") {
+      out.push(svgFrac(x0 + headW / 2, y0 + rowH * 2 + 26, "y", "x", "#f59e0b", 12));
+    } else {
+      out.push(svgText(x0 + headW / 2, y0 + rowH * 2 + 31, "x · y", "#f59e0b", 12, "middle", "800"));
+    }
+
+    res.table.forEach((cell, idx) => {
+      const cx = x0 + headW + idx * colW;
+      const isCur = cell.x === res.x;
+      const fill = isCur ? "rgba(245, 158, 11, 0.18)" : surface;
+      const extra = `class="clickable-item" data-set-x="${cell.x}"`;
+
+      out.push(svgRect(cx, y0, colW, rowH, fill, borderCol, extra));
+      out.push(svgText(cx + colW / 2, y0 + 31, String(cell.x), isCur ? "#2563eb" : textCol, 14, "middle", "800"));
+
+      out.push(svgRect(cx, y0 + rowH, colW, rowH, fill, borderCol, extra));
+      out.push(svgFrac(cx + colW / 2, y0 + rowH + 26, cell.yNum, cell.yDen, isCur ? "#0d9488" : textCol, 13));
+
+      out.push(svgRect(cx, y0 + rowH * 2, colW, rowH, fill, borderCol, extra));
+      out.push(svgText(cx + colW / 2, y0 + rowH * 2 + 31, String(res.k), mutedCol, 13, "middle", "800"));
+    });
+
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Master UI Synchronization & Step Animation Player
+     -------------------------------------------------------------------------- */
+  function buildEquationHTML(res, step) {
+    if (res.mode === "direct") {
+      if (step === 1) return `<span>y = k · x</span> <span>=</span> <span>${res.k} · x</span>`;
+      if (step === 2) return `<span>y = ${res.k} · ${res.x}</span> <span>=</span> <span>${res.yVal}</span>`;
+      if (step === 3) return `${fracHTML("y", "x")} <span>=</span> ${fracHTML(res.yVal, res.x)} <span>=</span> <span>${res.k}</span>`;
+      return `${fracHTML(res.x, 1)} <span>=</span> ${fracHTML(res.yVal, res.k)} <span>⇔</span> <span>y = ${res.yVal}</span>`;
+    }
+    const yFrac = valOrFracHTML(res.yNum, res.yDen);
+    if (step === 1) return `<span>y =</span> ${fracHTML("k", "x")} <span>=</span> ${fracHTML(res.k, "x")}`;
+    if (step === 2) return `<span>y =</span> ${fracHTML(res.k, res.x)} <span>=</span> ${yFrac}`;
+    if (step === 3) return `<span>x · y = ${res.x} ·</span> ${yFrac} <span>=</span> <span>${res.k}</span>`;
+    return `<span>x = ${res.x} ⇒ y =</span> ${yFrac} <span>(${res.yVal})</span>`;
+  }
+
+  function render(syncInputs = true) {
+    const t = i18n[lang];
+    const res = ProportionalDependenceLab.analyze(state.mode, state.k, state.x);
+
+    // Update slider limits based on mode
+    const kMax = state.mode === "direct" ? 6 : 36;
+    const kStep = state.mode === "direct" ? 1 : 6;
+    $("coeffKRange").max = String(kMax);
+    $("coeffKRange").step = String(kStep);
+    $("coeffK").max = String(kMax);
+
+    if (syncInputs) {
+      $("coeffK").value = $("coeffKRange").value = state.k;
+      $("varX").value = $("varXRange").value = state.x;
+      $("inputError").textContent = "";
+    }
+
+    $("modeDirectBtn").setAttribute("aria-pressed", String(state.mode === "direct"));
+    $("modeInverseBtn").setAttribute("aria-pressed", String(state.mode === "inverse"));
+
+    const invBanner = $("invariantBanner");
+    invBanner.classList.toggle("is-inverse", state.mode === "inverse");
+    if (state.mode === "direct") {
+      $("invariantText").innerHTML = `<span>y = ${res.k} · x</span> <span>|</span> <span>${fracHTML("y", "x")} = ${res.k}</span>`;
+    } else {
+      $("invariantText").innerHTML = `<span>y = ${fracHTML(res.k, "x")}</span> <span>|</span> <span>x · y = ${res.k}</span>`;
+    }
+
+    $("kPill").textContent = `k = ${state.k}`;
+    $("xPill").textContent = `x = ${state.x}`;
+
+    $("undo").disabled = history.length === 0;
+    $("redo").disabled = future.length === 0;
+
+    // Step player & pills
+    $("stepSlider").value = state.step;
+    $("stepCounter").textContent = `${state.step} / 4`;
+    $("prevStepBtn").disabled = state.step <= 1;
+    $("nextStepBtn").disabled = state.step >= 4;
+
+    document.querySelectorAll(".step-pill").forEach(pill => {
+      const pStep = Number(pill.dataset.step);
+      pill.classList.toggle("active", pStep === state.step);
+      pill.classList.toggle("done", pStep < state.step);
+    });
+
+    const suffix = state.mode === "direct" ? "Direct" : "Inverse";
+    $("stepStageTitle").textContent = t[`stage${state.step}${suffix}`];
+    $("stepExplanation").textContent = t[`exp${state.step}${suffix}`];
+    $("graphNote").textContent = t[`graphNote${suffix}`];
+    $("tableNote").textContent = t[`tableNote${suffix}`];
+    $("equationOutput").innerHTML = buildEquationHTML(res, state.step);
+
+    // Facts chips with stacked numerator/denominator fractions
+    $("factY").innerHTML = res.isExact
+      ? `<span>${res.yVal}</span>`
+      : `${fracHTML(res.yNum, res.yDen)} <span>(${res.yVal})</span>`;
+
+    $("factInv").innerHTML = state.mode === "direct"
+      ? `${fracHTML(res.yVal, res.x)} <span>= ${res.k}</span>`
+      : `<span>${res.x} ·</span> ${valOrFracHTML(res.yNum, res.yDen)} <span>= ${res.k}</span>`;
+
+    $("factScale").innerHTML = state.mode === "direct"
+      ? `<span>× ${res.x} (y: × ${res.x})</span>`
+      : `<span>× ${res.x} (y: ÷ ${res.x})</span>`;
+
+    $("factProp").innerHTML = state.mode === "direct"
+      ? `${fracHTML(res.x, 1)} <span>=</span> ${fracHTML(res.yVal, res.k)}`
+      : `${fracHTML(res.x, 1)} <span>=</span> ${fracHTML(res.k, res.yVal)}`;
+
+    renderMainStage(res, state.step);
+    renderGraphModel(res);
+    renderTableModel(res);
+
+    // Log table with stacked fractions
+    $("log").replaceChildren(...log.map(item => {
+      const li = document.createElement("li");
+      const yHtml = valOrFracHTML(item.yNum, item.yDen);
+      if (item.mode === "direct") {
+        li.innerHTML = `${item.time} · [y = ${item.k}·x] x = ${item.x} ⇒ y = <strong>${item.yVal}</strong> (${fracHTML(item.yVal, item.x)} = ${item.k})`;
+      } else {
+        li.innerHTML = `${item.time} · [y = ${fracHTML(item.k, "x")}] x = ${item.x} ⇒ y = <strong>${yHtml}</strong> (${item.x}·${yHtml} = ${item.k})`;
+      }
+      return li;
+    }));
+  }
+
+  function stopAutoPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+    $("playPauseBtn").textContent = i18n[lang].play;
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    if (state.step >= 4) {
+      state = { ...state, step: 1 };
+      window.MathKAASound.step(1);
+      render(false);
+    }
+    $("playPauseBtn").textContent = i18n[lang].pause;
+    playTimer = setInterval(() => {
+      if (state.step < 4) {
+        state = { ...state, step: state.step + 1 };
+        window.MathKAASound.step(state.step);
+        render(false);
+      } else {
+        stopAutoPlay();
+      }
+    }, 1150);
+  }
+
+  function commit(next, playSound = true) {
+    const res = ProportionalDependenceLab.analyze(next.mode, next.k, next.x);
+    history.push({ ...state });
+    if (history.length > 100) history.shift();
+    future.length = 0;
+    state = { ...next };
+
+    log.unshift({
+      time: new Date().toISOString().slice(11, 19),
+      mode: res.mode,
+      k: res.k,
+      x: res.x,
+      yNum: res.yNum,
+      yDen: res.yDen,
+      yVal: res.yVal
+    });
+    if (log.length > 100) log.pop();
+    if (playSound) window.MathKAASound.tick(res.x + res.k);
+    render(true);
+  }
+
+  function tryApply(mode, k, x, step = state.step) {
+    const t = i18n[lang];
+    try {
+      commit({ mode, k, x, step });
+    } catch (_) {
+      window.MathKAASound.warn();
+      $("inputError").textContent = mode === "direct" ? t.errRangeDirect : t.errRangeInverse;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Event Listeners
+     -------------------------------------------------------------------------- */
+  $("modeDirectBtn").onclick = () => {
+    stopAutoPlay();
+    const nextK = state.mode === "direct" ? state.k : 3;
+    tryApply("direct", nextK, state.x, 4);
+  };
+
+  $("modeInverseBtn").onclick = () => {
+    stopAutoPlay();
+    const nextK = state.mode === "inverse" ? state.k : 12;
+    tryApply("inverse", nextK, state.x, 4);
+  };
+
+  const bindPair = (rangeId, numId, key) => {
+    $(rangeId).oninput = () => {
+      stopAutoPlay();
+      $(numId).value = $(rangeId).value;
+      const next = { ...state, [key]: Number($(rangeId).value) };
+      tryApply(next.mode, next.k, next.x);
+    };
+    $(numId).onchange = () => {
+      stopAutoPlay();
+      const val = Math.trunc(Number($(numId).value));
+      const next = { ...state, [key]: val };
+      tryApply(next.mode, next.k, next.x);
+    };
+  };
+
+  bindPair("coeffKRange", "coeffK", "k");
+  bindPair("varXRange", "varX", "x");
+
+  // Benchmark Presets
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.onclick = () => {
+      stopAutoPlay();
+      const [mode, kStr, xStr] = btn.dataset.preset.split(",");
+      tryApply(mode, Number(kStr), Number(xStr), 4);
+    };
+  });
+
+  // Clickable SVG items (columns, graph points, table cells)
+  const handleSvgClick = e => {
+    const target = e.target.closest("[data-set-x]");
+    if (!target) return;
+    stopAutoPlay();
+    const nextX = Number(target.dataset.setX);
+    tryApply(state.mode, state.k, nextX);
+  };
+
+  $("mainStageSvg").onclick = handleSvgClick;
+  $("graphSvg").onclick = handleSvgClick;
+  $("tableSvg").onclick = handleSvgClick;
+
+  // Media Player Controls
+  $("playPauseBtn").onclick = () => {
+    if (playTimer) stopAutoPlay();
+    else startAutoPlay();
+  };
+
+  $("prevStepBtn").onclick = () => {
+    stopAutoPlay();
+    if (state.step > 1) {
+      state = { ...state, step: state.step - 1 };
+      window.MathKAASound.step(state.step);
+      render(false);
+    }
+  };
+
+  $("nextStepBtn").onclick = () => {
+    stopAutoPlay();
+    if (state.step < 4) {
+      state = { ...state, step: state.step + 1 };
+      window.MathKAASound.step(state.step);
+      render(false);
+    }
+  };
+
+  $("stepSlider").oninput = () => {
+    stopAutoPlay();
+    const nextStep = Number($("stepSlider").value);
+    state = { ...state, step: nextStep };
+    window.MathKAASound.step(nextStep);
+    render(false);
+  };
+
+  document.querySelectorAll(".step-pill").forEach(pill => {
+    pill.onclick = () => {
+      stopAutoPlay();
+      const nextStep = Number(pill.dataset.step);
+      state = { ...state, step: nextStep };
+      window.MathKAASound.step(nextStep);
+      render(false);
+    };
+  });
+
+  // Undo / Redo / Reset / Random
+  $("undo").onclick = () => {
+    stopAutoPlay();
+    if (!history.length) return;
+    future.push({ ...state });
+    state = history.pop();
+    window.MathKAASound.tick(1);
+    render(true);
+  };
+
+  $("redo").onclick = () => {
+    stopAutoPlay();
+    if (!future.length) return;
+    history.push({ ...state });
+    state = future.pop();
+    window.MathKAASound.tick(3);
+    render(true);
+  };
+
+  $("reset").onclick = () => {
+    stopAutoPlay();
+    commit({ ...initial }, true);
+  };
+
+  $("random").onclick = () => {
+    stopAutoPlay();
+    const rInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const mode = Math.random() < 0.5 ? "direct" : "inverse";
+    const x = rInt(1, 6);
+    const k = mode === "direct" ? rInt(1, 6) : [6, 12, 18, 24, 30, 36][rInt(0, 5)];
+    tryApply(mode, k, x, 4);
+  };
+
+  // CSV & PNG Exports
+  $("csv").onclick = () => {
+    const rows = log.map(r => [r.time, r.mode, r.k, r.x, r.yDen === 1 ? r.yNum : `${r.yNum}/${r.yDen}`, r.yVal].join(","));
+    studio.download("lab-018-proportional-dependence.csv", "text/csv", "time,mode,k,x,y_exact,y_decimal\n" + rows.join("\n"));
+  };
+
+  $("png").onclick = async () => {
+    const svg = $("mainStageSvg").cloneNode(true);
+    svg.setAttribute("width", "1440");
+    svg.setAttribute("height", "564");
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const exportBuf = document.createElement("canvas");
+      exportBuf.width = 1440;
+      exportBuf.height = 564;
+      exportBuf.getContext("2d").drawImage(image, 0, 0);
+      exportBuf.toBlob(blob => {
+        if (blob) studio.download("lab-018-model.png", "image/png", blob);
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  // Sound, Language, Theme, Fullscreen & Embedded Integration Hooks
+  $("soundBtn").onclick = () => {
+    const next = !window.MathKAASound.isEnabled();
+    window.MathKAASound.setEnabled(next);
+    $("soundBtn").textContent = next ? "🔊" : "🔇";
+    $("soundBtn").setAttribute("aria-pressed", String(next));
+  };
+
+  const targetOrigin = location.origin === "null" ? "*" : location.origin;
+  const embedded = window.parent !== window;
+  $("returnLab").hidden = !embedded;
+  $("returnLab").onclick = () => {
+    if (embedded) {
+      window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-018" }, targetOrigin);
+    }
+  };
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.onclick = () => window.postMessage({ type: "setLang", lang: button.dataset.lang }, targetOrigin);
+  });
+
+  $("themeBtn").onclick = () => {
+    const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    window.postMessage({ type: "setTheme", theme: nextTheme }, targetOrigin);
+  };
+
+  $("fullscreenBtn").onclick = () => {
+    const root = $("labRoot");
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        root.classList.toggle("is-maximized");
+      });
+    } else {
+      root.classList.toggle("is-maximized");
+    }
+  };
+
+  window.KAALabShared.init(({ lang: nextLang, theme }) => {
+    lang = nextLang;
+    const t = i18n[lang];
+    const rich = buildRichContent(lang);
+    document.title = t.title + " · MathKAA";
+    document.querySelectorAll("[data-text]").forEach(el => {
+      if (t[el.dataset.text] !== undefined) el.textContent = t[el.dataset.text];
+    });
+
+    $("legend1").textContent = t.legend1;
+    $("legend2").textContent = t.legend2;
+    $("legend3").textContent = t.legend3;
+
+    // Populate Theory, Tasks & Teacher with stacked fractions
+    $("theoryFormulas").innerHTML = rich.formulas;
+    $("theoryList").replaceChildren(...rich.theoryRules.map(html => {
+      const li = document.createElement("li");
+      li.innerHTML = html;
+      return li;
+    }));
+    $("taskList").replaceChildren(...rich.tasks.map(html => {
+      const li = document.createElement("li");
+      li.innerHTML = html;
+      return li;
+    }));
+    $("teacherList").replaceChildren(...[t.teacher1, t.teacher2, t.teacher3].map(txt => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      return li;
+    }));
+
+    document.querySelectorAll("[data-lang]").forEach(el => {
+      el.setAttribute("aria-pressed", String(el.dataset.lang === lang));
+    });
+
+    const isDark = theme === "dark";
+    $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    $("themeBtn").setAttribute("aria-pressed", String(isDark));
+    $("themeBtn").setAttribute("aria-label", t.themeToggle);
+    $("soundBtn").setAttribute("aria-label", t.soundToggle);
+    $("fullscreenBtn").setAttribute("aria-label", t.fullscreen);
+    $("fullscreenBtn").title = t.fullscreen;
+    $("playPauseBtn").textContent = playTimer ? t.pause : t.play;
+
+    renderQuiz(lang);
+    render(false);
+  });
+
+  // Initial seed calculation
+  commit({ ...initial }, false);
+  $("controlsForm").inert = false;
+})();
+  </script>
+</body>
+</html>

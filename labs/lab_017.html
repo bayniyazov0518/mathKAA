@@ -1,0 +1,2217 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-017.html)
+  Catalog ID: LAB-017 · Category: 02-fractions (Bólshekler, qatnaslar hám procentler)
+  Title: Qatnas hám proporciya (Grade 6)
+  Conforms to: MathKAA Standalone Reference Laboratory v1.1.0 (REFERENCE_LAB.html)
+  Integration Contract:
+    - Offline single-file UTF-8 HTML (0 external network/CDN dependencies)
+    - Query params: ?lang=kaa|uz|ru & ?theme=light|dark (default: lang=kaa, theme=light)
+    - Inbound postMessage: { type: "setLang", lang } and { type: "setTheme", theme } (origin-checked)
+    - Outbound postMessage (when embedded in KAALab viewer): { type: "returnToOrigin", labId: "LAB-017" }
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mathkaa-lab-id" content="LAB-017">
+  <meta name="mathkaa-lab-category" content="02-fractions">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Qatnas hám proporciya · MathKAA</title>
+  <style>
+/* ==========================================================================
+   MathKAA Design Tokens & Base Studio Layout (Light / Dark Theme)
+   ========================================================================== */
+:root {
+  --lab-bg: #f4f7fb;
+  --lab-surface: #ffffff;
+  --lab-text: #0f172a;
+  --lab-muted: #475569;
+  --lab-border: #e2e8f0;
+  --lab-blue: #2563eb;
+  --lab-teal: #0d9488;
+  --lab-amber: #f59e0b;
+  --lab-rose: #be185d;
+  --lab-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="dark"] {
+  --lab-bg: #0f172a;
+  --lab-surface: #1e293b;
+  --lab-text: #f8fafc;
+  --lab-muted: #94a3b8;
+  --lab-border: #334155;
+  --lab-shadow: 0 6px 22px rgba(2, 6, 23, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--lab-bg);
+  color: var(--lab-text);
+  font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.kaalab-standalone-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.kaalab-standalone-shell.is-maximized {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.kaalab-standalone-shell [role="tabpanel"][hidden],
+.kaalab-standalone-shell button[hidden],
+.kaalab-standalone-shell [hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Stacked Numerator / Denominator Typography
+   ========================================================================== */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  font-size: 0.88em;
+  margin: 0 0.14em;
+}
+
+.frac-num {
+  display: block;
+  padding: 0 0.26em 0.1em;
+  border-bottom: 1.8px solid currentColor;
+  text-align: center;
+}
+
+.frac-den {
+  display: block;
+  padding: 0.1em 0.26em 0;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Header, Brand Mark & Navigation Tabs
+   ========================================================================== */
+.ratio-studio {
+  color-scheme: light;
+}
+[data-theme="dark"] .ratio-studio {
+  color-scheme: dark;
+}
+
+.studio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.studio-heading h1 {
+  margin: .2rem 0 0;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.studio-brand-mark {
+  font-weight: 850;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.studio-brand-mark .k { color: #2563eb; }
+.studio-brand-mark .a1 { color: #0d9488; }
+.studio-brand-mark .a2 { color: #f59e0b; }
+
+.studio-sub {
+  margin: .15rem 0 0;
+  font-size: .88rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.studio-actions {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+.ratio-studio button,
+.studio-button,
+.ratio-studio input,
+.ratio-studio select {
+  font: inherit;
+}
+
+.ratio-studio button,
+.studio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 42px;
+  padding: 0 .75rem;
+  border: 1px solid var(--lab-border);
+  border-radius: .6rem;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.ratio-studio button:hover:not(:disabled) {
+  border-color: var(--lab-blue);
+}
+
+.ratio-studio button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ratio-studio :focus-visible {
+  outline: 2px solid var(--lab-blue);
+  outline-offset: 2px;
+}
+
+.ratio-studio button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.ratio-studio .primary,
+.ratio-studio [aria-pressed="true"] {
+  background: var(--lab-blue);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .75rem 0;
+  padding: .35rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: .85rem;
+  box-shadow: var(--lab-shadow);
+}
+
+.lab-tabs [aria-selected="true"] {
+  background: var(--lab-blue);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   Cards, Controls & Animation Media Player
+   ========================================================================== */
+.studio-card,
+.studio-quiz-card {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: .85rem;
+  padding: .9rem;
+  min-width: 0;
+  box-shadow: var(--lab-shadow);
+}
+
+.studio-card h2,
+.studio-quiz-card h3 {
+  margin: .05rem 0 .5rem;
+  font-size: 1.05rem;
+}
+
+.top-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+
+.media-player {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  padding: .35rem .55rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.media-player button {
+  min-height: 36px;
+  padding: 0 .6rem;
+  font-size: .9rem;
+}
+
+.step-scrubber {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.step-scrubber input[type="range"] {
+  width: 6.5rem;
+  accent-color: var(--lab-teal);
+  cursor: pointer;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.14);
+  color: var(--lab-teal);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.8fr);
+  gap: .8rem;
+  align-items: start;
+}
+
+@media (max-width: 840px) {
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Parameter Panel */
+.parameters {
+  display: grid;
+  gap: .65rem;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .55rem .7rem;
+  border-radius: .7rem;
+  font-size: .9rem;
+  font-weight: 700;
+  border: 1px solid var(--lab-border);
+  background: var(--lab-bg);
+}
+
+.status-banner.is-valid {
+  border-color: var(--lab-teal);
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--lab-teal);
+}
+
+.status-banner.is-invalid {
+  border-color: var(--lab-amber);
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--lab-text);
+}
+
+.ratio-box {
+  padding: .65rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  display: grid;
+  gap: .45rem;
+}
+
+.ratio-box.ratio-1 {
+  border-inline-start: 4px solid var(--lab-blue);
+}
+
+.ratio-box.ratio-2 {
+  border-inline-start: 4px solid var(--lab-teal);
+}
+
+.ratio-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.ratio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .95rem;
+  font-weight: 800;
+  padding: .12rem .5rem;
+  border-radius: .45rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+}
+
+.slider-row {
+  display: grid;
+  gap: .15rem;
+}
+
+.slider-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: .82rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.slider-controls {
+  display: grid;
+  grid-template-columns: 1fr 3.6rem;
+  gap: .4rem;
+  align-items: center;
+}
+
+.slider-controls input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--lab-blue);
+  cursor: pointer;
+}
+
+.ratio-2 .slider-controls input[type="range"] {
+  accent-color: var(--lab-teal);
+}
+
+.slider-controls input[type="number"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 .35rem;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--lab-border);
+  border-radius: .45rem;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .35rem;
+}
+
+.preset-btn {
+  min-height: 38px;
+  padding: .2rem .3rem;
+  font-size: .82rem;
+}
+
+#inputError {
+  margin: 0;
+  padding: .5rem .65rem;
+  border-radius: .5rem;
+  background: rgba(245, 158, 11, 0.16);
+  border-inline-start: 3px solid var(--lab-amber);
+  color: var(--lab-text);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+#inputError:empty,
+.studio-quiz-card p:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   Visualization Stage & Models
+   ========================================================================== */
+.studio-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.studio-models > .span-all {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 620px) {
+  .studio-models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.equation-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  padding: .65rem .8rem;
+  border-radius: .65rem;
+  background: var(--lab-bg);
+  border-inline-start: 4px solid var(--lab-amber);
+  margin-bottom: .55rem;
+}
+
+#equationOutput {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  font-size: clamp(1.04rem, 2.15vw, 1.4rem);
+  font-weight: 800;
+}
+
+.step-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .35rem;
+  margin-bottom: .6rem;
+}
+
+.step-pill {
+  padding: .35rem .45rem;
+  border-radius: .5rem;
+  border: 1px solid var(--lab-border);
+  background: var(--lab-bg);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--lab-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+.step-pill.active {
+  border-color: var(--lab-blue);
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--lab-text);
+  font-weight: 700;
+}
+
+.step-pill.done {
+  border-color: var(--lab-teal);
+  color: var(--lab-teal);
+}
+
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: .65rem;
+}
+
+.clickable-bar {
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+.clickable-bar:hover {
+  opacity: 0.85;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-top: .5rem;
+  font-size: .84rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.legend-swatch {
+  width: .85rem;
+  height: .85rem;
+  border-radius: .22rem;
+  display: inline-block;
+}
+
+.model-note {
+  margin: .45rem 0 0;
+  color: var(--lab-muted);
+  font-size: .92rem;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .5rem;
+}
+
+.fact-chip {
+  padding: .55rem .7rem;
+  border-radius: .55rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.fact-chip > span {
+  display: block;
+  font-size: .78rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+  margin-bottom: .15rem;
+}
+
+.fact-chip strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Theory, Experiment, Tasks, Assessment & Teacher Tabs
+   ========================================================================== */
+.theory-list,
+.task-list,
+.teacher-list {
+  margin: .45rem 0;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: .6rem;
+}
+
+.formula-box {
+  margin: .6rem 0;
+  padding: .75rem .9rem;
+  border-radius: .6rem;
+  background: var(--lab-bg);
+  border-inline-start: 4px solid var(--lab-teal);
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.2rem;
+}
+
+.studio-quiz-card {
+  margin-top: .55rem;
+  background: var(--lab-bg);
+  box-shadow: none;
+}
+
+.studio-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.studio-choices label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 46px;
+  border: 1px solid var(--lab-border);
+  padding: .25rem .7rem;
+  border-radius: .55rem;
+  background: var(--lab-surface);
+  cursor: pointer;
+}
+
+.studio-choices label:has(:checked) {
+  border-color: var(--lab-blue);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+#progress {
+  width: 100%;
+  accent-color: var(--lab-blue);
+  margin-top: .4rem;
+}
+
+#log {
+  max-height: 18rem;
+  overflow: auto;
+  margin-top: .55rem;
+}
+
+#log li {
+  margin-bottom: .35rem;
+  font-size: .9rem;
+}
+
+.ratio-studio footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: .85rem;
+}
+  </style>
+</head>
+<body>
+  <main class="kaalab-standalone-shell ratio-studio" id="labRoot">
+    <!-- Header with Tri-Color Brand, Language, Sound, Theme & Fullscreen Controls -->
+    <header class="studio-heading">
+      <div>
+        <div class="studio-brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 data-text="title">Qatnas hám proporciya</h1>
+        <p class="studio-sub"><span data-text="grade">6-klass</span> · <span>LAB-017</span></p>
+      </div>
+      <div class="studio-actions">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Studio Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-text="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 2: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <!-- Action & Step-by-Step Media Player Toolbar -->
+      <div class="studio-card top-toolbar">
+        <div class="studio-actions">
+          <button type="button" id="undo" data-text="undo">↶ Artqa</button>
+          <button type="button" id="redo" data-text="redo">↷ Aldıǵa</button>
+          <button type="button" id="reset" data-text="reset">Qayta</button>
+          <button type="button" id="random" data-text="random">Tosınanlı</button>
+          <button type="button" id="png">PNG</button>
+        </div>
+
+        <div class="media-player" role="region" aria-label="Animation Player">
+          <button type="button" id="prevStepBtn" aria-label="Previous step">⏮</button>
+          <button type="button" id="playPauseBtn" class="primary" data-text="play">▶ Animaciya</button>
+          <button type="button" id="nextStepBtn" aria-label="Next step">⏭</button>
+          <label class="step-scrubber" for="stepSlider">
+            <span data-text="stepWord">Qádem</span>
+            <input id="stepSlider" type="range" min="1" max="4" step="1" value="4">
+            <span id="stepCounter">4 / 4</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Parameter Controls -->
+        <form id="controlsForm" class="studio-card parameters" inert>
+          <h2 data-text="parameters">Parametrler</h2>
+
+          <!-- Proportion Status Banner -->
+          <div class="status-banner is-valid" id="propStatusBanner" role="status">
+            <span id="propStatusText">✓ Durıs proporciya</span>
+          </div>
+
+          <!-- First Ratio a : b -->
+          <div class="ratio-box ratio-1">
+            <div class="ratio-box-header">
+              <span data-text="ratio1Label">1-qatnas (a : b)</span>
+              <span class="ratio-pill" id="ratio1Pill">
+                <span>2 : 3</span>
+                <span>=</span>
+                <span class="frac"><span class="frac-num">2</span><span class="frac-den">3</span></span>
+              </span>
+            </div>
+            <div class="slider-row">
+              <div class="slider-row-top">
+                <label for="numA" data-text="termA">Aldıńǵı aǵza (a)</label>
+                <span>1…12</span>
+              </div>
+              <div class="slider-controls">
+                <input id="numARange" type="range" min="1" max="12" step="1" value="2" aria-label="a">
+                <input id="numA" type="number" min="1" max="12" step="1" value="2" required>
+              </div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-row-top">
+                <label for="denB" data-text="termB">Keyingi aǵza (b)</label>
+                <span>1…12</span>
+              </div>
+              <div class="slider-controls">
+                <input id="denBRange" type="range" min="1" max="12" step="1" value="3" aria-label="b">
+                <input id="denB" type="number" min="1" max="12" step="1" value="3" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Second Ratio c : d -->
+          <div class="ratio-box ratio-2">
+            <div class="ratio-box-header">
+              <span data-text="ratio2Label">2-qatnas (c : d)</span>
+              <span class="ratio-pill" id="ratio2Pill">
+                <span>4 : 6</span>
+                <span>=</span>
+                <span class="frac"><span class="frac-num">4</span><span class="frac-den">6</span></span>
+              </span>
+            </div>
+            <div class="slider-row">
+              <div class="slider-row-top">
+                <label for="numC" data-text="termC">Aldıńǵı aǵza (c)</label>
+                <span>1…16</span>
+              </div>
+              <div class="slider-controls">
+                <input id="numCRange" type="range" min="1" max="16" step="1" value="4" aria-label="c">
+                <input id="numC" type="number" min="1" max="16" step="1" value="4" required>
+              </div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-row-top">
+                <label for="denD" data-text="termD">Keyingi aǵza (d)</label>
+                <span>1…16</span>
+              </div>
+              <div class="slider-controls">
+                <input id="denDRange" type="range" min="1" max="16" step="1" value="6" aria-label="d">
+                <input id="denD" type="number" min="1" max="16" step="1" value="6" required>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="autoBalanceBtn" class="primary" data-text="autoBalance">⚖ Proporciyanı teńlestiriw</button>
+
+          <!-- Benchmark Presets -->
+          <div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--lab-muted);margin-bottom:.3rem" data-text="presetsLabel">Tiykarǵı úlgiler</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-preset="2,3,4,6">2:3 = 4:6</button>
+              <button type="button" class="preset-btn" data-preset="3,4,6,8">3:4 = 6:8</button>
+              <button type="button" class="preset-btn" data-preset="2,5,4,10">2:5 = 4:10</button>
+              <button type="button" class="preset-btn" data-preset="3,5,9,15">3:5 = 9:15</button>
+              <button type="button" class="preset-btn" data-preset="4,6,6,9">4:6 = 6:9</button>
+              <button type="button" class="preset-btn" data-preset="2,3,3,5">2:3 ≠ 3:5</button>
+            </div>
+          </div>
+
+          <p id="inputError" role="status"></p>
+        </form>
+
+        <!-- Right Visual Models Stage -->
+        <div class="studio-models">
+          <!-- Model 1: Primary Colored Segments & Cross-Product Stage -->
+          <article class="studio-card span-all">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
+              <h2 style="margin:0" data-text="primaryModelTitle">Reńli kesindiler hám proporciya modeli</h2>
+              <span class="step-badge" id="stepStageTitle">4-qádem: Proporciyanı tekseriw juwmaǵı</span>
+            </div>
+
+            <div class="equation-banner">
+              <output id="equationOutput" aria-live="polite"></output>
+            </div>
+
+            <!-- Interactive 4-Step Pills -->
+            <div class="step-timeline" id="stepPills">
+              <button type="button" class="step-pill" data-step="1" data-text="pill1">1. Qatnaslar</button>
+              <button type="button" class="step-pill" data-step="2" data-text="pill2">2. Qısqartıw</button>
+              <button type="button" class="step-pill" data-step="3" data-text="pill3">3. Kóbeymeler</button>
+              <button type="button" class="step-pill active" data-step="4" data-text="pill4">4. Juwmaq</button>
+            </div>
+
+            <svg id="mainStageSvg" class="viz-svg" viewBox="0 0 720 278" role="img"></svg>
+
+            <div class="legend-row" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span><span id="legend1">1-qatnas (a : b)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span><span id="legend2">2-qatnas (c : d)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span><span id="legend3">Shetki (a·d) hám ortańǵı (b·c) aǵzalar</span></span>
+            </div>
+            <p class="model-note" id="stepExplanation"></p>
+          </article>
+
+          <!-- Model 2: Proportion Scaling Table -->
+          <article class="studio-card">
+            <h2 data-text="tableModelTitle">Proporciya kestesi modeli</h2>
+            <svg id="tableSvg" class="viz-svg" viewBox="0 0 360 185" role="img"></svg>
+            <p class="model-note" id="tableNote"></p>
+          </article>
+
+          <!-- Model 3: Extremes vs Means Balance Scale -->
+          <article class="studio-card">
+            <h2 data-text="scaleModelTitle">Shetki hám ortańǵı aǵzalar tárezisı</h2>
+            <svg id="scaleSvg" class="viz-svg" viewBox="0 0 360 185" role="img"></svg>
+            <p class="model-note" id="scaleNote"></p>
+          </article>
+
+          <!-- Mathematical Facts & Properties Summary -->
+          <article class="studio-card span-all">
+            <h2 data-text="factsTitle">Matematikalıq kórsetkishler</h2>
+            <div class="facts-grid">
+              <div class="fact-chip">
+                <span data-text="factSimp1Label">1-qatnastıń qısqartılǵan túri</span>
+                <strong id="factSimp1"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factSimp2Label">2-qatnastıń qısqartılǵan túri</span>
+                <strong id="factSimp2"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factExtremesLabel">Shetki aǵzalar kóbeymesi (a · d)</span>
+                <strong id="factExtremes">12</strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factMeansLabel">Ortańǵı aǵzalar kóbeymesi (b · c)</span>
+                <strong id="factMeans">12</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: THEORY -->
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 data-text="theory">Teoriya</h2>
+      <p data-text="theoryIntro"></p>
+      <div class="formula-box" id="theoryFormulas"></div>
+      <ul class="theory-list" id="theoryList"></ul>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 data-text="experiment">Tájiriybe</h2>
+      <p data-text="experimentText"></p>
+      <button type="button" id="csv">CSV</button>
+      <ol id="log"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 data-text="tasks">Tapsırmalar</h2>
+      <ol class="task-list" id="taskList"></ol>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 data-text="assessment">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite"></output>
+      <progress id="progress" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questions"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 data-text="teacher">Muǵallimge</h2>
+      <ul class="teacher-list" id="teacherList"></ul>
+    </section>
+
+    <footer>
+      <button type="button" class="studio-button" id="returnLab" data-text="return" hidden>Laboratoriyalarǵa qaytıw</button>
+    </footer>
+  </main>
+
+  <script>
+/**
+ * ============================================================================
+ * 1. MathKAA Shared Runtime (Query Sync, Theme Sync, Origin-Checked Messaging)
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+  const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+  function parseQuery() {
+    const params = new URLSearchParams(window.location.search || "");
+    const lang = params.get("lang");
+    const theme = params.get("theme");
+    return {
+      lang: ALLOWED_LANGS.has(lang) ? lang : "kaa",
+      theme: ALLOWED_THEMES.has(theme) ? theme : "light"
+    };
+  }
+
+  function applyState(nextLang, nextTheme, onSync) {
+    if (ALLOWED_LANGS.has(nextLang)) {
+      document.documentElement.lang = nextLang;
+    }
+    if (ALLOWED_THEMES.has(nextTheme)) {
+      document.documentElement.setAttribute("data-theme", nextTheme);
+    }
+    if (typeof onSync === "function") {
+      onSync({
+        lang: document.documentElement.lang || "kaa",
+        theme: document.documentElement.getAttribute("data-theme") || "light"
+      });
+    }
+  }
+
+  function init(onSync) {
+    const initial = parseQuery();
+    applyState(initial.lang, initial.theme, onSync);
+
+    window.addEventListener("message", (event) => {
+      if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+        return;
+      }
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+        applyState(data.lang, document.documentElement.getAttribute("data-theme"), onSync);
+      } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+        applyState(document.documentElement.lang, data.theme, onSync);
+      }
+    });
+  }
+
+  window.KAALabShared = { init, parseQuery };
+})();
+
+/**
+ * ============================================================================
+ * 2. MathKAA Studio Helpers (Accessible Tabs, Assessment Engine, File Download)
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  function setupTabs(container) {
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      for (const button of tabs) {
+        const active = button === tab;
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+      }
+    }
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => select(tab);
+      tab.onkeydown = event => {
+        const next = {
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(tabs[next]);
+        tabs[next].focus();
+      };
+    });
+  }
+
+  function download(name, type, content) {
+    const blob = content instanceof Blob ? content : new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function assessment(container, questions, onProgress, onAnswerSound) {
+    const answers = new Map();
+    return function render(language) {
+      const focus = document.activeElement?.id;
+      container.replaceChildren(...questions[language].map(([promptHtml, optionsHtml, correct, explanationHtml], i) => {
+        const card = document.createElement("section");
+        card.className = "studio-quiz-card";
+        const heading = document.createElement("h3");
+        heading.id = "question-" + i;
+        heading.innerHTML = promptHtml;
+        const group = document.createElement("div");
+        group.className = "studio-choices";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", heading.id);
+        const feedback = document.createElement("p");
+        feedback.setAttribute("role", "status");
+        const showFeedback = selection => {
+          feedback.innerHTML = selection === undefined ? "" : (selection === correct ? "✓ " : "✗ ") + explanationHtml;
+        };
+        optionsHtml.forEach((optionHtml, choice) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = heading.id;
+          input.id = heading.id + "-" + choice;
+          input.checked = answers.get(i) === choice;
+          input.onchange = () => {
+            answers.set(i, choice);
+            showFeedback(choice);
+            if (typeof onAnswerSound === "function") {
+              onAnswerSound(choice === correct);
+            }
+            onProgress(answers.size, questions[language].length);
+          };
+          const span = document.createElement("span");
+          span.innerHTML = optionHtml;
+          label.append(input, span);
+          group.append(label);
+        });
+        showFeedback(answers.get(i));
+        card.append(heading, group, feedback);
+        return card;
+      }));
+      if (focus?.startsWith("question-")) document.getElementById(focus)?.focus();
+      onProgress(answers.size, questions[language].length);
+    };
+  }
+
+  window.KAALabStudio = { setupTabs, assessment, download };
+})();
+
+/**
+ * ============================================================================
+ * 3. Offline Synthesized Web Audio Sound Effects (Zero External Files)
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  let ctx = null;
+  let enabled = true;
+
+  function ensureContext() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+    if (!enabled) return;
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  const SoundFX = {
+    isEnabled() {
+      return enabled;
+    },
+    setEnabled(val) {
+      enabled = Boolean(val);
+      if (enabled) tone(523.25, 0.12, "triangle", 0.07);
+    },
+    tick(pitchOffset = 0) {
+      tone(440 + pitchOffset * 16, 0.08, "triangle", 0.06);
+    },
+    step(stepIndex, isBalanced = true) {
+      const notes = [392.0, 440.0, 523.25, 659.25];
+      const f = notes[(stepIndex - 1) % notes.length] || 440;
+      tone(f, 0.14, "sine", 0.075, 0);
+      if (stepIndex === 4) {
+        if (isBalanced) {
+          tone(523.25, 0.22, "triangle", 0.06, 0.06);
+          tone(659.25, 0.24, "triangle", 0.06, 0.12);
+          tone(783.99, 0.28, "triangle", 0.06, 0.18);
+        } else {
+          tone(329.63, 0.18, "triangle", 0.06, 0.08);
+          tone(293.66, 0.22, "triangle", 0.06, 0.18);
+        }
+      }
+    },
+    success() {
+      tone(523.25, 0.16, "triangle", 0.07, 0);
+      tone(659.25, 0.18, "triangle", 0.07, 0.08);
+      tone(783.99, 0.25, "triangle", 0.07, 0.16);
+    },
+    warn() {
+      tone(246.94, 0.14, "sawtooth", 0.05, 0);
+      tone(220.0, 0.18, "sawtooth", 0.05, 0.12);
+    }
+  };
+
+  root.MathKAASound = SoundFX;
+})(globalThis);
+
+/**
+ * ============================================================================
+ * 4. Pure Mathematical Engine for Ratios & Proportions (LAB-017)
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  function gcd(x, y) {
+    let a = Math.abs(Math.trunc(x));
+    let b = Math.abs(Math.trunc(y));
+    while (b !== 0) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function analyze(a, b, c, d) {
+    if (![a, b, c, d].every(Number.isInteger)) throw new RangeError("NON_INTEGER");
+    if (a < 1 || a > 12) throw new RangeError("INVALID_A");
+    if (b < 1 || b > 12) throw new RangeError("INVALID_B");
+    if (c < 1 || c > 16) throw new RangeError("INVALID_C");
+    if (d < 1 || d > 16) throw new RangeError("INVALID_D");
+
+    const g1 = gcd(a, b);
+    const simpA = a / g1;
+    const simpB = b / g1;
+
+    const g2 = gcd(c, d);
+    const simpC = c / g2;
+    const simpD = d / g2;
+
+    const extremesProd = a * d; // shetki aǵzalar kóbeymesi
+    const meansProd = b * c;    // ortańǵı aǵzalar kóbeymesi
+    const isProportion = extremesProd === meansProd;
+
+    const ratio1Val = a / b;
+    const ratio2Val = c / d;
+    const scaleFactor = isProportion ? Number((c / a).toFixed(3)) : null;
+
+    return {
+      a, b, c, d,
+      g1, simpA, simpB,
+      g2, simpC, simpD,
+      extremesProd,
+      meansProd,
+      isProportion,
+      ratio1Val,
+      ratio2Val,
+      scaleFactor
+    };
+  }
+
+  /**
+   * Finds a valid integer pair (c, d) in [1..16] proportional to a : b.
+   */
+  function findBalancedPair(a, b, currentC, currentD) {
+    const g = gcd(a, b);
+    const baseA = a / g;
+    const baseB = b / g;
+    const maxK = Math.min(Math.floor(16 / baseA), Math.floor(16 / baseB));
+    const candidates = [];
+    for (let k = 1; k <= maxK; k++) {
+      candidates.push({ c: baseA * k, d: baseB * k });
+    }
+    if (!candidates.length) return { c: a, d: b };
+    // Prefer a candidate different from (a, b) and different from current (c, d) if possible
+    const diffBoth = candidates.find(p => (p.c !== a || p.d !== b) && (p.c !== currentC || p.d !== currentD));
+    if (diffBoth) return diffBoth;
+    const diffCurrent = candidates.find(p => p.c !== currentC || p.d !== currentD);
+    return diffCurrent || candidates[0];
+  }
+
+  const model = Object.freeze({ gcd, analyze, findBalancedPair });
+  if (typeof module === "object" && module.exports) module.exports = model;
+  else root.RatioProportionLab = model;
+})(globalThis);
+
+/**
+ * ============================================================================
+ * 5. Interactive UI, Stacked Fraction Renderer & Step Media Controller
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  /**
+   * Renders a true stacked numerator / denominator HTML fraction.
+   */
+  function fracHTML(num, den) {
+    return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+  }
+
+  /**
+   * Renders a stacked fraction inside SVG at center (x, y).
+   */
+  function svgFrac(x, y, num, den, fill, size = 14) {
+    const barHalf = Math.max(12, String(Math.max(num, den)).length * 4.8 + 4);
+    return [
+      `<text x="${x.toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="${fill}" font-size="${size}" font-weight="800" text-anchor="middle">${num}</text>`,
+      `<line x1="${(x - barHalf).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + barHalf).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${fill}" stroke-width="1.8"/>`,
+      `<text x="${x.toFixed(1)}" y="${(y + size + 1).toFixed(1)}" fill="${fill}" font-size="${size}" font-weight="800" text-anchor="middle">${den}</text>`
+    ].join("");
+  }
+
+  function svgRect(x, y, w, h, fill, stroke, extra = "") {
+    return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${Math.max(0, w).toFixed(2)}" height="${Math.max(0, h).toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="1.1" ${extra}/>`;
+  }
+
+  function svgText(x, y, text, fill, size = 13, anchor = "middle", weight = "700") {
+    return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${text}</text>`;
+  }
+
+  const i18n = {
+    kaa: {
+      title: "Qatnas hám proporciya",
+      grade: "6-klass",
+      theory: "Teoriya",
+      simulation: "Simulyaciya",
+      experiment: "Tájiriybe",
+      tasks: "Tapsırmalar",
+      assessment: "Bilimdi tekseriw",
+      teacher: "Muǵallimge",
+      undo: "↶ Artqa",
+      redo: "↷ Aldıǵa",
+      reset: "Qayta",
+      random: "Tosınanlı",
+      play: "▶ Animaciya",
+      pause: "⏸ Toqtatıw",
+      stepWord: "Qádem",
+      parameters: "Parametrler",
+      validProp: "✓ Durıs proporciya (a·d = b·c)",
+      invalidProp: "✗ Proporciya emes (a·d ≠ b·c)",
+      ratio1Label: "1-qatnas (a : b)",
+      ratio2Label: "2-qatnas (c : d)",
+      termA: "Aldıńǵı aǵza (a)",
+      termB: "Keyingi aǵza (b)",
+      termC: "Aldıńǵı aǵza (c)",
+      termD: "Keyingi aǵza (d)",
+      autoBalance: "⚖ Proporciyanı teńlestiriw",
+      presetsLabel: "Tiykarǵı úlgiler",
+      primaryModelTitle: "Reńli kesindiler hám proporciya modeli",
+      tableModelTitle: "Proporciya kestesi modeli",
+      scaleModelTitle: "Shetki hám ortańǵı aǵzalar tárezisı",
+      factsTitle: "Matematikalıq kórsetkishler",
+      factSimp1Label: "1-qatnastıń qısqartılǵan túri",
+      factSimp2Label: "2-qatnastıń qısqartılǵan túri",
+      factExtremesLabel: "Shetki aǵzalar kóbeymesi (a · d)",
+      factMeansLabel: "Ortańǵı aǵzalar kóbeymesi (b · c)",
+      pill1: "1. Qatnaslar",
+      pill2: "2. Qısqartıw",
+      pill3: "3. Kóbeymeler",
+      pill4: "4. Juwmaq",
+      legend1: "1-qatnas (a : b)",
+      legend2: "2-qatnas (c : d)",
+      legend3: "Shetki (a·d) hám ortańǵı (b·c) aǵzalar",
+      return: "Laboratoriyalarǵa qaytıw",
+      fullscreen: "Tolıq ekran",
+      soundToggle: "Dawıs effektleri",
+      themeToggle: "Temanı almastırıw",
+      errRange: "a, b (1…12) hám c, d (1…16) ushın pútin sanlardı kiritiń (0 ge bóliwge bolmaydı).",
+      stage1: "1-qádem: Eki qatnastı reńli kesindiler túrinde súwretlew",
+      stage2: "2-qádem: Qatnaslardı EÚUB arqalı qısqartıp salıstırıw",
+      stage3: "3-qádem: Shetki (a·d) hám ortańǵı (b·c) aǵzalardı kóbeytiw",
+      stage4: "4-qádem: Proporciyanıń tiykarǵı qásiyeti boyınsha juwmaq",
+      exp1: "Joqarǵı kesinde b teń bólekke (a boyalǵan), tómengi kesinde d teń bólekke (c boyalǵan) bólingen. Kesindi bóleklerine basıp a yamasa c mánisin ózgertiwińiz múmkin.",
+      exp2: "Eki qatnastıń alımı hám bólimin EÚUB arqalı qısqartıp, eń ápiwayı qatnasqa keltiremiz.",
+      exp3: "Proporciyanıń shetki aǵzaların (a × d) hám ortańǵı aǵzaların (b × c) tik tórtmúyeshli maydanlar túrinde kóbeytemiz.",
+      exp4: "Eger a · d = b · c teńligi orınlansa, eki qatnas durıs proporciya dúzedi.",
+      tableNote: "1-qatnastıń natural eselikleri kestesinde (c, d) juplıǵınıń ornı tekseriledi.",
+      scaleNote: "tárezida shetki aǵzalar kóbeymesi (a · d) menen ortańǵı aǵzalar kóbeymesi (b · c) salıstırıladı.",
+      extremesWord: "Shetki",
+      meansWord: "Ortańǵı",
+      theoryIntro: "Eki sannıń bólinbesi olardıń qatnası dep ataladı, al eki qatnastıń teńligi proporciya dep ataladı:",
+      experimentText: "Parametrlerdi yamasa reńli kesindilerdi ózgertip, qatnaslar teńligin hám proporciyanıń tiykarǵı qásiyetin tekseriń. Jurnal maǵlıwmatların CSV formatında júklep alıw múmkin.",
+      teacher1: "Oquwshılarǵa reńli kesindilerde b hám d bólimleri hár qıylı bolsa da, boyalǵan bólekler uzınlıǵı teń bolǵanda qatnaslar teń ekenin kórsetiń.",
+      teacher2: "2:3 ≠ 3:5 úlgisin basıp, «qosıp qoyıw» (+1, +2) arqalı proporciya dúzilmeytuǵının, tek kóbeytiw arqalı teń qatnas alınatuǵının túsindiriń.",
+      teacher3: "3-qádemde shetki hám ortańǵı aǵzalar kóbeymesiniń (a·d = b·c) maydan teńligin talqılań."
+    },
+    uz: {
+      title: "Nisbat va proporsiya",
+      grade: "6-sinf",
+      theory: "Nazariya",
+      simulation: "Simulyatsiya",
+      experiment: "Tajriba",
+      tasks: "Topshiriqlar",
+      assessment: "Bilimni tekshirish",
+      teacher: "O‘qituvchiga",
+      undo: "↶ Ortga",
+      redo: "↷ Oldinga",
+      reset: "Qayta",
+      random: "Tasodifiy",
+      play: "▶ Animatsiya",
+      pause: "⏸ To‘xtatish",
+      stepWord: "Qadam",
+      parameters: "Parametrlar",
+      validProp: "✓ To‘g‘ri proporsiya (a·d = b·c)",
+      invalidProp: "✗ Proporsiya emas (a·d ≠ b·c)",
+      ratio1Label: "1-nisbat (a : b)",
+      ratio2Label: "2-nisbat (c : d)",
+      termA: "Oldingi had (a)",
+      termB: "Keyingi had (b)",
+      termC: "Oldingi had (c)",
+      termD: "Keyingi had (d)",
+      autoBalance: "⚖ Proporsiyani tenglashtirish",
+      presetsLabel: "Asosiy namunalar",
+      primaryModelTitle: "Rangli kesmalar va proporsiya modeli",
+      tableModelTitle: "Proporsiya jadvali modeli",
+      scaleModelTitle: "Chetki va o‘rta hadlar tarozisi",
+      factsTitle: "Matematik ko‘rsatkichlar",
+      factSimp1Label: "1-nisbatning qisqartirilgan ko‘rinishi",
+      factSimp2Label: "2-nisbatning qisqartirilgan ko‘rinishi",
+      factExtremesLabel: "Chetki hadlar ko‘paytmasi (a · d)",
+      factMeansLabel: "O‘rta hadlar ko‘paytmasi (b · c)",
+      pill1: "1. Nisbatlar",
+      pill2: "2. Qisqartirish",
+      pill3: "3. Ko‘paytmalar",
+      pill4: "4. Xulosa",
+      legend1: "1-nisbat (a : b)",
+      legend2: "2-nisbat (c : d)",
+      legend3: "Chetki (a·d) va o‘rta (b·c) hadlar",
+      return: "Laboratoriyalarga qaytish",
+      fullscreen: "To‘liq ekran",
+      soundToggle: "Tovush effektlari",
+      themeToggle: "Mavzuni almashtirish",
+      errRange: "a, b (1…12) va c, d (1…16) uchun butun sonlarni kiriting (0 ga bo‘lish mumkin emas).",
+      stage1: "1-qadam: Ikki nisbatni rangli kesmalar ko‘rinishida tasvirlash",
+      stage2: "2-qadam: Nisbatlarni EKUB orqali qisqartirib solishtirish",
+      stage3: "3-qadam: Chetki (a·d) va o‘rta (b·c) hadlarni ko‘paytirish",
+      stage4: "4-qadam: Proporsiyaning asosiy xossasi bo‘yicha xulosa",
+      exp1: "Yuqori kesma b teng bo‘lakka (a bo‘yalgan), pastki kesma d teng bo‘lakka (c bo‘yalgan) bo‘lingan. Kesma bo‘laklariga bosib qiymatni o‘zgartirishingiz mumkin.",
+      exp2: "Ikki nisbatning surati va maxrajini EKUB orqali qisqartirib, eng sodda nisbatga keltiramiz.",
+      exp3: "Proporsiyaning chetki hadlarini (a × d) va o‘rta hadlarini (b × c) to‘g‘ri to‘rtburchak yuzalari ko‘rinishida ko‘paytiramiz.",
+      exp4: "Agar a · d = b · c tengligi bajarilsa, ikki nisbat to‘g‘ri proporsiya hosil qiladi.",
+      tableNote: "1-nisbatning natural karralilari jadvalida (c, d) juftligining o‘rni tekshiriladi.",
+      scaleNote: "Tarozida chetki hadlar ko‘paytmasi (a · d) bilan o‘rta hadlar ko‘paytmasi (b · c) solishtiriladi.",
+      extremesWord: "Chetki",
+      meansWord: "O‘rta",
+      theoryIntro: "Ikki sonning bo‘linmasi ularning nisbati deyiladi, ikki nisbatning tengligi esa proporsiya deyiladi:",
+      experimentText: "Parametrlarni yoki rangli kesmalarni o‘zgartirib, nisbatlar tengligini va proporsiyaning asosiy xossasini tekshiring. Jurnal ma’lumotlarini CSV formatida yuklab olish mumkin.",
+      teacher1: "O‘quvchilarga rangli kesmalarda b va d maxrajlari har xil bo‘lsa ham, bo‘yalgan qismlar uzunligi teng bo‘lganda nisbatlar teng ekanini ko‘rsating.",
+      teacher2: "2:3 ≠ 3:5 namunasini bosib, «qo‘shib qo‘yish» (+1, +2) orqali proporsiya hosil bo‘lmasligini, faqat ko‘paytirish orqali teng nisbat olinishini tushuntiring.",
+      teacher3: "3-qadamda chetki va o‘rta hadlar ko‘paytmasining (a·d = b·c) yuza tengligini muhokama qiling."
+    },
+    ru: {
+      title: "Отношения и пропорции",
+      grade: "6 класс",
+      theory: "Теория",
+      simulation: "Симуляция",
+      experiment: "Эксперимент",
+      tasks: "Задания",
+      assessment: "Проверка знаний",
+      teacher: "Учителю",
+      undo: "↶ Назад",
+      redo: "↷ Вперёд",
+      reset: "Сбросить",
+      random: "Случайно",
+      play: "▶ Анимация",
+      pause: "⏸ Пауза",
+      stepWord: "Шаг",
+      parameters: "Параметры",
+      validProp: "✓ Верная пропорция (a·d = b·c)",
+      invalidProp: "✗ Не пропорция (a·d ≠ b·c)",
+      ratio1Label: "1-е отношение (a : b)",
+      ratio2Label: "2-е отношение (c : d)",
+      termA: "Предыдущий член (a)",
+      termB: "Последующий член (b)",
+      termC: "Предыдущий член (c)",
+      termD: "Последующий член (d)",
+      autoBalance: "⚖ Уравнять пропорцию",
+      presetsLabel: "Базовые примеры",
+      primaryModelTitle: "Модель цветных отрезков и пропорции",
+      tableModelTitle: "Модель таблицы пропорции",
+      scaleModelTitle: "Весы крайних и средних членов",
+      factsTitle: "Математические показатели",
+      factSimp1Label: "Сокращённый вид 1-го отношения",
+      factSimp2Label: "Сокращённый вид 2-го отношения",
+      factExtremesLabel: "Произведение крайних членов (a · d)",
+      factMeansLabel: "Произведение средних членов (b · c)",
+      pill1: "1. Отношения",
+      pill2: "2. Сокращение",
+      pill3: "3. Произведения",
+      pill4: "4. Вывод",
+      legend1: "1-е отношение (a : b)",
+      legend2: "2-е отношение (c : d)",
+      legend3: "Крайние (a·d) и средние (b·c) члены",
+      return: "Вернуться к лабораториям",
+      fullscreen: "Полный экран",
+      soundToggle: "Звуковые эффекты",
+      themeToggle: "Переключить тему",
+      errRange: "Введите целые числа для a, b (1…12) и c, d (1…16) (деление на 0 запрещено).",
+      stage1: "Шаг 1: Изображение двух отношений цветными отрезками",
+      stage2: "Шаг 2: Сокращение отношений на НОД и сравнение",
+      stage3: "Шаг 3: Умножение крайних (a·d) и средних (b·c) членов",
+      stage4: "Шаг 4: Вывод по основному свойству пропорции",
+      exp1: "Верхний отрезок разделён на b равных долей (закрашено a), нижний — на d долей (закрашено c). Нажимайте на доли отрезков.",
+      exp2: "Сокращаем числитель и знаменатель каждого отношения на НОД, приводя к несократимому виду.",
+      exp3: "Перемножаем крайние члены (a × d) и средние члены (b × c), представляя произведения в виде прямоугольников.",
+      exp4: "Если выполняется равенство a · d = b · c, то два отношения образуют верную пропорцию.",
+      tableNote: "Проверяется положение пары (c, d) в таблице кратных первого отношения.",
+      scaleNote: "На весах сравниваются произведение крайних (a · d) и средних (b · c) членов.",
+      extremesWord: "Крайние",
+      meansWord: "Средние",
+      theoryIntro: "Частное двух чисел называют отношением этих чисел, а равенство двух отношений называют пропорцией:",
+      experimentText: "Меняйте параметры или цветные отрезки, проверяя равенство отношений и основное свойство пропорции. Журнал можно выгрузить в CSV.",
+      teacher1: "Покажите ученикам на цветных отрезках, что при разных знаменателях b и d отношения равны, если закрашенные длины совпадают.",
+      teacher2: "На примере 2:3 ≠ 3:5 разберите типичную ошибку «прибавления» (+1, +2) вместо умножения обоих членов отношения.",
+      teacher3: "На 3-м шаге обсудите равенство площадей прямоугольников крайних и средних членов (a·d = b·c)."
+    }
+  };
+
+  function buildRichContent(language) {
+    const f = (n, d) => fracHTML(n, d);
+
+    if (language === "kaa") {
+      return {
+        formulas: `<span>a : b = ${f("a", "b")}</span> <span>${f("a", "b")} = ${f("c", "d")}</span> <span>a · d = b · c</span>`,
+        theoryRules: [
+          `<strong>Qatnas:</strong> Eki sannıń bólinbesi olardıń qatnası dep ataladı: a : b yamasa ${f("a", "b")} (b ≠ 0). Ol bir muǵdardıń ekinshisinen neshe ese úlken ekenin yamasa qanday bólegin quraytuǵının kórsetedi.`,
+          `<strong>Proporciya:</strong> Eki qatnastıń teńligi proporciya dep ataladı: a : b = c : d yamasa ${f("a", "b")} = ${f("c", "d")}. Munda a hám d — <em>shetki aǵzaları</em>, al b hám c — <em>ortańǵı aǵzaları</em>.`,
+          `<strong>Proporciyanıń tiykarǵı qásiyeti:</strong> Durıs proporciyada shetki aǵzalarınıń kóbeymesi ortańǵı aǵzalarınıń kóbeymesine teń: a · d = b · c.`,
+          `<strong>Belgisiz aǵzanı tabıw:</strong> Shetki aǵzanı tabıw ushın ortańǵı aǵzalar kóbeymesin belgili shetki aǵzaǵa bólemiz: d = ${f("b · c", "a")}.`
+        ],
+        tasks: [
+          `1. <strong>2 : 3</strong> hám <strong>4 : 6</strong> qatnasların ornatıń. Reńli kesindilerde ${f(2, 3)} hám ${f(4, 6)} bólekleriniń teń uzınlıqta ekenin hám 2 · 6 = 3 · 4 = 12 teńligin baqlań.`,
+          `2. <strong>2 : 3</strong> hám <strong>3 : 5</strong> úlgisin tańlap, ne ushın ${f(2, 3)} ≠ ${f(3, 5)} ekenin (2 · 5 = 10 ≠ 3 · 3 = 9) 3-qádemdegi maydanlarda salıstırıń.`,
+          `3. 1-qatnastı a = 3, b = 4 qoyıp, «⚖ Proporciyanı teńlestiriw» túymesin basıń hám ${f(3, 4)} = ${f(6, 8)} teńligin proporciya kestesinde tekseriń.`,
+          `4. «Tosınanlı» túymesin 3 márte basıp, shıqqan qatnaslardıń durıs proporciya ekenin a · d = b · c formulası arqalı anıqlań.`
+        ],
+        quiz: [
+          [`2 : 3 = 4 : 6 proporciyasında shetki aǵzalar kóbeymesi neshege teń?`, [`12`, `10`, `18`], 0, `Shetki aǵzalar 2 hám 6: 2 · 6 = 12 (ortańǵı aǵzalar: 3 · 4 = 12).`],
+          [`Qaysı teńlik durıs proporciya dúzedi?`, [`${f(3, 5)} = ${f(9, 15)}`, `${f(2, 3)} = ${f(4, 5)}`, `${f(3, 4)} = ${f(5, 6)}`], 0, `3 · 15 = 45 hám 5 · 9 = 45 bolǵanlıqtan, ${f(3, 5)} = ${f(9, 15)} durıs proporciya.`],
+          [`${f(2, 7)} = ${f(6, "x")} proporciyasınan belgisiz x aǵzasın tabıń.`, [`21`, `14`, `11`], 0, `x = ${f("7 · 6", 2)} = 21.`],
+          [`12 : 18 qatnasınıń eń ápiwayı qısqartılǵan túri qaysı?`, [`2 : 3 (${f(2, 3)})`, `3 : 4 (${f(3, 4)})`, `6 : 8 (${f(6, 8)})`], 0, `EÚUB(12, 18) = 6, sonlıqtan ${f(12, 18)} = ${f(2, 3)}.`],
+          [`Proporciyanıń tiykarǵı qásiyeti qaysı?`, [`a · d = b · c`, `a + d = b + c`, `a · b = c · d`], 0, `Durıs proporciyada shetki aǵzalar kóbeymesi ortańǵı aǵzalar kóbeymesine teń: a · d = b · c.`]
+        ]
+      };
+    }
+
+    if (language === "uz") {
+      return {
+        formulas: `<span>a : b = ${f("a", "b")}</span> <span>${f("a", "b")} = ${f("c", "d")}</span> <span>a · d = b · c</span>`,
+        theoryRules: [
+          `<strong>Nisbat:</strong> Ikki sonning bo‘linmasi ularning nisbati deyiladi: a : b yoki ${f("a", "b")} (b ≠ 0). U bir miqdorning ikkinchisidan necha marta katta ekanini yoki qanday qismini tashkil etishini ko‘rsatadi.`,
+          `<strong>Proporsiya:</strong> Ikki nisbatning tengligi proporsiya deyiladi: a : b = c : d yoki ${f("a", "b")} = ${f("c", "d")}. Bunda a va d — <em>chetki hadlar</em>, b va c — <em>o‘rta hadlar</em>.`,
+          `<strong>Proporsiyaning asosiy xossasi:</strong> To‘g‘ri proporsiyada chetki hadlar ko‘paytmasi o‘rta hadlar ko‘paytmasiga teng: a · d = b · c.`,
+          `<strong>Noma’lum hadni topish:</strong> Chetki hadni topish uchun o‘rta hadlar ko‘paytmasini ma’lum chetki hadga bo‘lamiz: d = ${f("b · c", "a")}.`
+        ],
+        tasks: [
+          `1. <strong>2 : 3</strong> va <strong>4 : 6</strong> nisbatlarini o‘rnating. Rangli kesmalarda ${f(2, 3)} va ${f(4, 6)} bo‘laklarining teng uzunlikda ekanini hamda 2 · 6 = 3 · 4 = 12 tengligini kuzating.`,
+          `2. <strong>2 : 3</strong> va <strong>3 : 5</strong> namunasini tanlab, nega ${f(2, 3)} ≠ ${f(3, 5)} ekanini (2 · 5 = 10 ≠ 3 · 3 = 9) 3-qadamdagi yuzalarda solishtiring.`,
+          `3. 1-nisbatni a = 3, b = 4 qo‘yib, «⚖ Proporsiyani tenglashtirish» tugmasini bosing va ${f(3, 4)} = ${f(6, 8)} tengligini proporsiya jadvalida tekshiring.`,
+          `4. «Tasodifiy» tugmasini 3 marta bosib, chiqqan nisbatlar to‘g‘ri proporsiya ekanini a · d = b · c formulasi orqali aniqlang.`
+        ],
+        quiz: [
+          [`2 : 3 = 4 : 6 proporsiyasida chetki hadlar ko‘paytmasi nechaga teng?`, [`12`, `10`, `18`], 0, `Chetki hadlar 2 va 6: 2 · 6 = 12 (o‘rta hadlar: 3 · 4 = 12).`],
+          [`Qaysi tenglik to‘g‘ri proporsiya tuzadi?`, [`${f(3, 5)} = ${f(9, 15)}`, `${f(2, 3)} = ${f(4, 5)}`, `${f(3, 4)} = ${f(5, 6)}`], 0, `3 · 15 = 45 va 5 · 9 = 45 bo‘lgani uchun ${f(3, 5)} = ${f(9, 15)} to‘g‘ri proporsiya.`],
+          [`${f(2, 7)} = ${f(6, "x")} proporsiyasidan noma’lum x hadini toping.`, [`21`, `14`, `11`], 0, `x = ${f("7 · 6", 2)} = 21.`],
+          [`12 : 18 nisbatining eng sodda qisqartirilgan ko‘rinishi qaysi?`, [`2 : 3 (${f(2, 3)})`, `3 : 4 (${f(3, 4)})`, `6 : 8 (${f(6, 8)})`], 0, `EKUB(12, 18) = 6, shuning uchun ${f(12, 18)} = ${f(2, 3)}.`],
+          [`Proporsiyaning asosiy xossasi qaysi?`, [`a · d = b · c`, `a + d = b + c`, `a · b = c · d`], 0, `To‘g‘ri proporsiyada chetki hadlar ko‘paytmasi o‘rta hadlar ko‘paytmasiga teng: a · d = b · c.`]
+        ]
+      };
+    }
+
+    return {
+      formulas: `<span>a : b = ${f("a", "b")}</span> <span>${f("a", "b")} = ${f("c", "d")}</span> <span>a · d = b · c</span>`,
+      theoryRules: [
+        `<strong>Отношение:</strong> Частное двух чисел называют отношением этих чисел: a : b или ${f("a", "b")} (b ≠ 0). Оно показывает, во сколько раз первое число больше второго или какую часть от него составляет.`,
+        `<strong>Пропорция:</strong> Равенство двух отношений называют пропорцией: a : b = c : d или ${f("a", "b")} = ${f("c", "d")}. Здесь a и d — <em>крайние члены</em>, а b и c — <em>средние члены</em>.`,
+        `<strong>Основное свойство пропорции:</strong> В верной пропорции произведение крайних членов равно произведению средних членов: a · d = b · c.`,
+        `<strong>Нахождение неизвестного члена:</strong> Чтобы найти крайний член пропорции, произведение средних членов делят на известный крайний член: d = ${f("b · c", "a")}.`
+      ],
+      tasks: [
+        `1. Задайте отношения <strong>2 : 3</strong> и <strong>4 : 6</strong>. Убедитесь на цветных отрезках, что доли ${f(2, 3)} и ${f(4, 6)} имеют одинаковую длину, а 2 · 6 = 3 · 4 = 12.`,
+        `2. Выберите пример <strong>2 : 3</strong> и <strong>3 : 5</strong> и на 3-м шаге сравните площади произведений: почему ${f(2, 3)} ≠ ${f(3, 5)} (2 · 5 = 10 ≠ 3 · 3 = 9).`,
+        `3. Задайте для 1-го отношения a = 3, b = 4, нажмите «⚖ Уравнять пропорцию» и проверьте равенство ${f(3, 4)} = ${f(6, 8)} в таблице пропорции.`,
+        `4. Нажмите «Случайно» 3 раза и проверьте каждое полученное равенство по основному свойству пропорции a · d = b · c.`
+      ],
+      quiz: [
+        [`Чему равно произведение крайних членов в пропорции 2 : 3 = 4 : 6?`, [`12`, `10`, `18`], 0, `Крайние члены 2 и 6: 2 · 6 = 12 (средние члены: 3 · 4 = 12).`],
+        [`Какое равенство является верной пропорцией?`, [`${f(3, 5)} = ${f(9, 15)}`, `${f(2, 3)} = ${f(4, 5)}`, `${f(3, 4)} = ${f(5, 6)}`], 0, `Так как 3 · 15 = 45 и 5 · 9 = 45, равенство ${f(3, 5)} = ${f(9, 15)} — верная пропорция.`],
+        [`Найдите неизвестный член x пропорции ${f(2, 7)} = ${f(6, "x")}.`, [`21`, `14`, `11`], 0, `x = ${f("7 · 6", 2)} = 21.`],
+        [`Какой несократимый вид имеет отношение 12 : 18?`, [`2 : 3 (${f(2, 3)})`, `3 : 4 (${f(3, 4)})`, `6 : 8 (${f(6, 8)})`], 0, `НОД(12, 18) = 6, поэтому ${f(12, 18)} = ${f(2, 3)}.`],
+        [`В чём заключается основное свойство пропорции?`, [`a · d = b · c`, `a + d = b + c`, `a · b = c · d`], 0, `В верной пропорции произведение крайних членов равно произведению средних: a · d = b · c.`]
+      ]
+    };
+  }
+
+  const quizData = {
+    kaa: buildRichContent("kaa").quiz,
+    uz: buildRichContent("uz").quiz,
+    ru: buildRichContent("ru").quiz
+  };
+
+  const studio = window.KAALabStudio;
+  studio.setupTabs(document.querySelector(".lab-tabs"));
+  const renderQuiz = studio.assessment(
+    $("questions"),
+    quizData,
+    (answered, total) => {
+      $("progress").value = answered;
+      $("quizProgress").textContent = answered + " / " + total;
+    },
+    isCorrect => {
+      if (isCorrect) window.MathKAASound.success();
+      else window.MathKAASound.warn();
+    }
+  );
+
+  const initial = { a: 2, b: 3, c: 4, d: 6, step: 4 };
+  let state = { ...initial };
+  let lang = "kaa";
+  let playTimer = null;
+  const history = [];
+  const future = [];
+  const log = [];
+
+  /* --------------------------------------------------------------------------
+     Render Model 1: Colored Tape Segments & Cross-Product Stage (SVG)
+     -------------------------------------------------------------------------- */
+  function renderMainStage(res, step) {
+    const svg = $("mainStageSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const surface = cs.getPropertyValue("--lab-surface").trim() || "#ffffff";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const blue = "#2563eb";
+    const teal = "#0d9488";
+    const amber = "#f59e0b";
+    const rose = "#be185d";
+
+    const t = i18n[lang];
+    const out = [`<rect width="720" height="278" rx="12" fill="${bg}"/>`];
+
+    // Left Zone: Aligned Colored Segments ("reńli kesindiler") for Ratio 1 and Ratio 2
+    const barX = 76;
+    const maxBarW = 285;
+    const maxVal = Math.max(res.a, res.b, res.c, res.d, 1);
+    const unitPx = maxBarW / maxVal;
+
+    // Bar 1: Ratio a : b (top)
+    const y1 = 44;
+    const barH = 34;
+    out.push(svgFrac(42, y1 + barH / 2, res.a, res.b, blue, 14));
+    const totalW1 = Math.max(res.a, res.b) * unitPx;
+    out.push(svgRect(barX, y1, totalW1, barH, surface, borderCol, `rx="5"`));
+    for (let i = 0; i < Math.max(res.a, res.b); i++) {
+      const filled = i < res.a;
+      out.push(svgRect(
+        barX + i * unitPx,
+        y1,
+        unitPx,
+        barH,
+        filled ? blue : "transparent",
+        borderCol,
+        `class="clickable-bar" data-bar="1" data-idx="${i + 1}"`
+      ));
+    }
+    out.push(svgText(barX + (res.a * unitPx) / 2, y1 - 8, `a = ${res.a}`, blue, 12));
+    out.push(svgText(barX + (res.b * unitPx) / 2, y1 + barH + 15, `b = ${res.b}`, mutedCol, 11));
+
+    // Bar 2: Ratio c : d (bottom)
+    const y2 = 128;
+    out.push(svgFrac(42, y2 + barH / 2, res.c, res.d, teal, 14));
+    const totalW2 = Math.max(res.c, res.d) * unitPx;
+    out.push(svgRect(barX, y2, totalW2, barH, surface, borderCol, `rx="5"`));
+    for (let j = 0; j < Math.max(res.c, res.d); j++) {
+      const filled = j < res.c;
+      out.push(svgRect(
+        barX + j * unitPx,
+        y2,
+        unitPx,
+        barH,
+        filled ? teal : "transparent",
+        borderCol,
+        `class="clickable-bar" data-bar="2" data-idx="${j + 1}"`
+      ));
+    }
+    out.push(svgText(barX + (res.c * unitPx) / 2, y2 - 8, `c = ${res.c}`, teal, 12));
+    out.push(svgText(barX + (res.d * unitPx) / 2, y2 + barH + 15, `d = ${res.d}`, mutedCol, 11));
+
+    // Proportional alignment guide line comparing a/b and c/d on unit scale [0..1]
+    const normX = 76;
+    const normW = 285;
+    const normY = 214;
+    out.push(`<line x1="${normX}" y1="${normY}" x2="${normX + normW}" y2="${normY}" stroke="${textCol}" stroke-width="1.8"/>`);
+    out.push(svgText(normX, normY + 18, "0", mutedCol, 11));
+    out.push(svgText(normX + normW, normY + 18, "1", mutedCol, 11));
+
+    const p1 = normX + Math.min(1.05, res.ratio1Val) * normW;
+    const p2 = normX + Math.min(1.05, res.ratio2Val) * normW;
+    out.push(`<circle cx="${p1.toFixed(1)}" cy="${normY - 5}" r="5.5" fill="${blue}"/>`);
+    out.push(`<circle cx="${p2.toFixed(1)}" cy="${normY + 5}" r="5.5" fill="${teal}"/>`);
+    if (res.isProportion) {
+      out.push(`<line x1="${p1.toFixed(1)}" y1="${normY - 14}" x2="${p1.toFixed(1)}" y2="${normY + 14}" stroke="${amber}" stroke-width="2" stroke-dasharray="3 2"/>`);
+    }
+
+    // Divider between left segments and right proportion analysis
+    out.push(`<line x1="392" y1="20" x2="392" y2="258" stroke="${borderCol}" stroke-dasharray="4 4"/>`);
+
+    // Right Zone: Step-by-Step Proportion Verification
+    const rxCenter = 556;
+
+    // Step 1 & 2: Proportion Statement & Simplified Fractions
+    out.push(svgFrac(rxCenter - 55, 48, res.a, res.b, blue, 16));
+    out.push(svgText(rxCenter, 54, res.isProportion ? "=" : "≠", res.isProportion ? teal : rose, 22, "middle", "800"));
+    out.push(svgFrac(rxCenter + 55, 48, res.c, res.d, teal, 16));
+
+    if (step >= 2) {
+      out.push(svgText(rxCenter - 110, 108, "↓", mutedCol, 14));
+      out.push(svgFrac(rxCenter - 55, 104, res.simpA, res.simpB, blue, 14));
+      out.push(svgText(rxCenter, 110, res.isProportion ? "=" : "≠", res.isProportion ? teal : rose, 18, "middle", "800"));
+      out.push(svgFrac(rxCenter + 55, 104, res.simpC, res.simpD, teal, 14));
+    }
+
+    // Step 3: Cross-Product Rectangles (Extremes a*d vs Means b*c)
+    if (step >= 3) {
+      const boxY = 144;
+      const boxH = 54;
+      const boxW = 122;
+      // Extremes box (a * d)
+      out.push(svgRect(420, boxY, boxW, boxH, surface, blue, `rx="8"`));
+      out.push(svgText(420 + boxW / 2, boxY + 18, `${t.extremesWord}: a · d`, mutedCol, 11));
+      out.push(svgText(420 + boxW / 2, boxY + 41, `${res.a} · ${res.d} = ${res.extremesProd}`, blue, 14, "middle", "800"));
+
+      out.push(svgText(rxCenter, boxY + 34, res.isProportion ? "=" : "≠", res.isProportion ? teal : rose, 20, "middle", "800"));
+
+      // Means box (b * c)
+      out.push(svgRect(570, boxY, boxW, boxH, surface, teal, `rx="8"`));
+      out.push(svgText(570 + boxW / 2, boxY + 18, `${t.meansWord}: b · c`, mutedCol, 11));
+      out.push(svgText(570 + boxW / 2, boxY + 41, `${res.b} · ${res.c} = ${res.meansProd}`, teal, 14, "middle", "800"));
+    }
+
+    // Step 4: Final Verdict Pill
+    if (step === 4) {
+      const badgeFill = res.isProportion ? "rgba(13, 148, 136, 0.16)" : "rgba(245, 158, 11, 0.18)";
+      const badgeStroke = res.isProportion ? teal : amber;
+      out.push(svgRect(420, 214, 272, 38, badgeFill, badgeStroke, `rx="8"`));
+      const verdictTxt = res.isProportion
+        ? `✓ ${res.extremesProd} = ${res.meansProd}`
+        : `✗ ${res.extremesProd} ≠ ${res.meansProd}`;
+      out.push(svgText(rxCenter, 238, verdictTxt, res.isProportion ? teal : textCol, 15, "middle", "800"));
+    }
+
+    svg.setAttribute("aria-label", `${res.a}:${res.b} ${res.isProportion ? "=" : "!="} ${res.c}:${res.d}`);
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Render Model 2: Proportion Scaling Table ("Proporciya kestesi", SVG)
+     -------------------------------------------------------------------------- */
+  function renderTableModel(res) {
+    const svg = $("tableSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const surface = cs.getPropertyValue("--lab-surface").trim() || "#ffffff";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const out = [`<rect width="360" height="185" rx="10" fill="${bg}"/>`];
+    const x0 = 14;
+    const y0 = 18;
+    const colW = 66;
+    const rowH = 44;
+
+    // Multipliers 1x, 2x, 3x, 4x of reduced ratio (simpA : simpB)
+    const mults = [1, 2, 3, 4];
+    // Header column
+    out.push(svgRect(x0, y0, colW, rowH, surface, borderCol));
+    out.push(svgText(x0 + colW / 2, y0 + 27, "× k", mutedCol, 12));
+    out.push(svgRect(x0, y0 + rowH, colW, rowH, surface, borderCol));
+    out.push(svgText(x0 + colW / 2, y0 + rowH + 27, "1-sham", "#2563eb", 12));
+    out.push(svgRect(x0, y0 + rowH * 2, colW, rowH, surface, borderCol));
+    out.push(svgText(x0 + colW / 2, y0 + rowH * 2 + 27, "2-sham", "#0d9488", 12));
+
+    let matchedCol = false;
+    mults.forEach((m, idx) => {
+      const cx = x0 + (idx + 1) * colW;
+      const topVal = res.simpA * m;
+      const botVal = res.simpB * m;
+      const isRatio1 = topVal === res.a && botVal === res.b;
+      const isRatio2 = topVal === res.c && botVal === res.d;
+      if (isRatio2) matchedCol = true;
+
+      const cellFill = isRatio2 ? "rgba(13, 148, 136, 0.18)" : isRatio1 ? "rgba(37, 99, 235, 0.14)" : surface;
+      out.push(svgRect(cx, y0, colW, rowH, cellFill, borderCol));
+      out.push(svgText(cx + colW / 2, y0 + 27, `×${m}`, mutedCol, 12));
+
+      out.push(svgRect(cx, y0 + rowH, colW, rowH, cellFill, borderCol));
+      out.push(svgText(cx + colW / 2, y0 + rowH + 27, String(topVal), textCol, 14, "middle", "800"));
+
+      out.push(svgRect(cx, y0 + rowH * 2, colW, rowH, cellFill, borderCol));
+      out.push(svgText(cx + colW / 2, y0 + rowH * 2 + 27, String(botVal), textCol, 14, "middle", "800"));
+    });
+
+    // Bottom status row showing (c, d) comparison
+    const footY = y0 + rowH * 3 + 18;
+    const statusTxt = res.isProportion
+      ? `(${res.c} : ${res.d}) = (${res.simpA} : ${res.simpB}) ✓`
+      : `(${res.c} : ${res.d}) ≠ (${res.simpA} : ${res.simpB}) ✗`;
+    out.push(svgText(180, footY, statusTxt, res.isProportion ? "#0d9488" : "#be185d", 13, "middle", "800"));
+    void matchedCol;
+
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Render Model 3: Extremes vs Means Balance Scale (SVG)
+     -------------------------------------------------------------------------- */
+  function renderBalanceScale(res) {
+    const svg = $("scaleSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+
+    const cx = 180;
+    const pivotY = 104;
+    const diff = res.meansProd - res.extremesProd;
+    const tiltDeg = res.isProportion ? 0 : Math.max(-14, Math.min(14, diff * 1.1));
+    const rad = (tiltDeg * Math.PI) / 180;
+    const halfBeam = 105;
+
+    const lx = cx - halfBeam * Math.cos(rad);
+    const ly = pivotY - halfBeam * Math.sin(rad);
+    const rx = cx + halfBeam * Math.cos(rad);
+    const ry = pivotY + halfBeam * Math.sin(rad);
+
+    const out = [
+      `<rect width="360" height="185" rx="10" fill="${bg}"/>`,
+      // Fulcrum base
+      `<polygon points="${cx},${pivotY} ${cx - 18},${pivotY + 46} ${cx + 18},${pivotY + 46}" fill="${mutedCol}"/>`,
+      `<rect x="${cx - 48}" y="${pivotY + 46}" width="96" height="8" rx="4" fill="${textCol}"/>`,
+      // Tilting beam
+      `<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${textCol}" stroke-width="4" stroke-linecap="round"/>`,
+      `<circle cx="${cx}" cy="${pivotY}" r="6" fill="#f59e0b"/>`,
+      // Left pan: Extremes (a * d)
+      `<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 24).toFixed(1)}" stroke="${mutedCol}" stroke-width="1.5"/>`,
+      `<rect x="${(lx - 44).toFixed(1)}" y="${(ly - 34).toFixed(1)}" width="88" height="30" rx="6" fill="#2563eb"/>`,
+      svgText(lx, ly - 14, `a·d = ${res.extremesProd}`, "#ffffff", 13, "middle", "800"),
+      // Right pan: Means (b * c)
+      `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(ry + 24).toFixed(1)}" stroke="${mutedCol}" stroke-width="1.5"/>`,
+      `<rect x="${(rx - 44).toFixed(1)}" y="${(ry - 34).toFixed(1)}" width="88" height="30" rx="6" fill="#0d9488"/>`,
+      svgText(rx, ry - 14, `b·c = ${res.meansProd}`, "#ffffff", 13, "middle", "800")
+    ];
+
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Master UI Synchronization & Step Animation Player
+     -------------------------------------------------------------------------- */
+  function buildEquationHTML(res, step) {
+    const sign = res.isProportion ? "=" : "≠";
+    const base = `${fracHTML(res.a, res.b)} <span>${sign}</span> ${fracHTML(res.c, res.d)}`;
+    if (step === 1) {
+      return `<span>${res.a} : ${res.b}</span> <span>${sign}</span> <span>${res.c} : ${res.d}</span> <span>⇔</span> ${base}`;
+    }
+    if (step === 2) {
+      return `${base} <span>⇔</span> ${fracHTML(res.simpA, res.simpB)} <span>${sign}</span> ${fracHTML(res.simpC, res.simpD)}`;
+    }
+    if (step === 3) {
+      return `${base} <span>⇒</span> <span>${res.a} · ${res.d}</span> <span>${sign}</span> <span>${res.b} · ${res.c}</span>`;
+    }
+    return `${base} <span>⇔</span> <span>${res.extremesProd} ${sign} ${res.meansProd}</span>`;
+  }
+
+  function render(syncInputs = true) {
+    const t = i18n[lang];
+    const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+
+    if (syncInputs) {
+      $("numA").value = $("numARange").value = state.a;
+      $("denB").value = $("denBRange").value = state.b;
+      $("numC").value = $("numCRange").value = state.c;
+      $("denD").value = $("denDRange").value = state.d;
+      $("inputError").textContent = "";
+    }
+
+    // Status Banner
+    const banner = $("propStatusBanner");
+    banner.classList.toggle("is-valid", res.isProportion);
+    banner.classList.toggle("is-invalid", !res.isProportion);
+    $("propStatusText").textContent = res.isProportion ? t.validProp : t.invalidProp;
+
+    // Stacked fraction pills
+    $("ratio1Pill").innerHTML = `<span>${state.a} : ${state.b}</span> <span>=</span> ${fracHTML(state.a, state.b)}`;
+    $("ratio2Pill").innerHTML = `<span>${state.c} : ${state.d}</span> <span>=</span> ${fracHTML(state.c, state.d)}`;
+
+    $("undo").disabled = history.length === 0;
+    $("redo").disabled = future.length === 0;
+
+    // Step player & pills
+    $("stepSlider").value = state.step;
+    $("stepCounter").textContent = `${state.step} / 4`;
+    $("prevStepBtn").disabled = state.step <= 1;
+    $("nextStepBtn").disabled = state.step >= 4;
+
+    document.querySelectorAll(".step-pill").forEach(pill => {
+      const pStep = Number(pill.dataset.step);
+      pill.classList.toggle("active", pStep === state.step);
+      pill.classList.toggle("done", pStep < state.step);
+    });
+
+    const stageKeys = { 1: "stage1", 2: "stage2", 3: "stage3", 4: "stage4" };
+    const expKeys = { 1: "exp1", 2: "exp2", 3: "exp3", 4: "exp4" };
+    $("stepStageTitle").textContent = t[stageKeys[state.step]];
+    $("stepExplanation").textContent = t[expKeys[state.step]];
+    $("equationOutput").innerHTML = buildEquationHTML(res, state.step);
+
+    // Facts chips with stacked numerator/denominator fractions
+    $("factSimp1").innerHTML = `<span>${res.simpA} : ${res.simpB}</span> <span>(</span>${fracHTML(res.simpA, res.simpB)}<span>)</span>`;
+    $("factSimp2").innerHTML = `<span>${res.simpC} : ${res.simpD}</span> <span>(</span>${fracHTML(res.simpC, res.simpD)}<span>)</span>`;
+    $("factExtremes").textContent = `${res.a} · ${res.d} = ${res.extremesProd}`;
+    $("factMeans").textContent = `${res.b} · ${res.c} = ${res.meansProd}`;
+
+    renderMainStage(res, state.step);
+    renderTableModel(res);
+    renderBalanceScale(res);
+
+    // Log table with stacked fractions
+    $("log").replaceChildren(...log.map(item => {
+      const li = document.createElement("li");
+      const sym = item.isProp ? "=" : "≠";
+      li.innerHTML = `${item.time} · ${fracHTML(item.a, item.b)} ${sym} ${fracHTML(item.c, item.d)} (${item.a}·${item.d}=${item.ext}, ${item.b}·${item.c}=${item.means})`;
+      return li;
+    }));
+  }
+
+  function stopAutoPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+    $("playPauseBtn").textContent = i18n[lang].play;
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+    if (state.step >= 4) {
+      state = { ...state, step: 1 };
+      window.MathKAASound.step(1, res.isProportion);
+      render(false);
+    }
+    $("playPauseBtn").textContent = i18n[lang].pause;
+    playTimer = setInterval(() => {
+      const cur = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+      if (state.step < 4) {
+        state = { ...state, step: state.step + 1 };
+        window.MathKAASound.step(state.step, cur.isProportion);
+        render(false);
+      } else {
+        stopAutoPlay();
+      }
+    }, 1150);
+  }
+
+  function commit(next, playSound = true) {
+    const res = RatioProportionLab.analyze(next.a, next.b, next.c, next.d);
+    history.push({ ...state });
+    if (history.length > 100) history.shift();
+    future.length = 0;
+    state = { ...next };
+
+    log.unshift({
+      time: new Date().toISOString().slice(11, 19),
+      a: res.a,
+      b: res.b,
+      c: res.c,
+      d: res.d,
+      ext: res.extremesProd,
+      means: res.meansProd,
+      isProp: res.isProportion
+    });
+    if (log.length > 100) log.pop();
+    if (playSound) {
+      if (res.isProportion) window.MathKAASound.success();
+      else window.MathKAASound.tick(res.a + res.c);
+    }
+    render(true);
+  }
+
+  function tryApply(a, b, c, d, step = state.step) {
+    try {
+      commit({ a, b, c, d, step });
+    } catch (_) {
+      window.MathKAASound.warn();
+      $("inputError").textContent = i18n[lang].errRange;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Event Listeners
+     -------------------------------------------------------------------------- */
+  const bindPair = (rangeId, numId, key) => {
+    $(rangeId).oninput = () => {
+      stopAutoPlay();
+      $(numId).value = $(rangeId).value;
+      const next = { ...state, [key]: Number($(rangeId).value) };
+      tryApply(next.a, next.b, next.c, next.d);
+    };
+    $(numId).onchange = () => {
+      stopAutoPlay();
+      const val = Math.trunc(Number($(numId).value));
+      const next = { ...state, [key]: val };
+      tryApply(next.a, next.b, next.c, next.d);
+    };
+  };
+
+  bindPair("numARange", "numA", "a");
+  bindPair("denBRange", "denB", "b");
+  bindPair("numCRange", "numC", "c");
+  bindPair("denDRange", "denD", "d");
+
+  // Auto-balance proportion button
+  $("autoBalanceBtn").onclick = () => {
+    stopAutoPlay();
+    const pair = RatioProportionLab.findBalancedPair(state.a, state.b, state.c, state.d);
+    tryApply(state.a, state.b, pair.c, pair.d, 4);
+  };
+
+  // Benchmark Presets
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.onclick = () => {
+      stopAutoPlay();
+      const [a, b, c, d] = btn.dataset.preset.split(",").map(Number);
+      tryApply(a, b, c, d, 4);
+    };
+  });
+
+  // Clickable SVG Colored Segments
+  $("mainStageSvg").onclick = e => {
+    const seg = e.target.closest("[data-bar]");
+    if (!seg) return;
+    stopAutoPlay();
+    const bar = seg.dataset.bar;
+    const idx = Number(seg.dataset.idx);
+    if (bar === "1") {
+      tryApply(Math.min(12, idx), state.b, state.c, state.d);
+    } else if (bar === "2") {
+      tryApply(state.a, state.b, Math.min(16, idx), state.d);
+    }
+  };
+
+  // Media Player Controls
+  $("playPauseBtn").onclick = () => {
+    if (playTimer) stopAutoPlay();
+    else startAutoPlay();
+  };
+
+  $("prevStepBtn").onclick = () => {
+    stopAutoPlay();
+    if (state.step > 1) {
+      const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+      state = { ...state, step: state.step - 1 };
+      window.MathKAASound.step(state.step, res.isProportion);
+      render(false);
+    }
+  };
+
+  $("nextStepBtn").onclick = () => {
+    stopAutoPlay();
+    if (state.step < 4) {
+      const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+      state = { ...state, step: state.step + 1 };
+      window.MathKAASound.step(state.step, res.isProportion);
+      render(false);
+    }
+  };
+
+  $("stepSlider").oninput = () => {
+    stopAutoPlay();
+    const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+    const nextStep = Number($("stepSlider").value);
+    state = { ...state, step: nextStep };
+    window.MathKAASound.step(nextStep, res.isProportion);
+    render(false);
+  };
+
+  document.querySelectorAll(".step-pill").forEach(pill => {
+    pill.onclick = () => {
+      stopAutoPlay();
+      const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+      const nextStep = Number(pill.dataset.step);
+      state = { ...state, step: nextStep };
+      window.MathKAASound.step(nextStep, res.isProportion);
+      render(false);
+    };
+  });
+
+  // Undo / Redo / Reset / Random
+  $("undo").onclick = () => {
+    stopAutoPlay();
+    if (!history.length) return;
+    future.push({ ...state });
+    state = history.pop();
+    window.MathKAASound.tick(1);
+    render(true);
+  };
+
+  $("redo").onclick = () => {
+    stopAutoPlay();
+    if (!future.length) return;
+    history.push({ ...state });
+    state = future.pop();
+    window.MathKAASound.tick(3);
+    render(true);
+  };
+
+  $("reset").onclick = () => {
+    stopAutoPlay();
+    commit({ ...initial }, true);
+  };
+
+  $("random").onclick = () => {
+    stopAutoPlay();
+    const rInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const a = rInt(1, 7);
+    const b = rInt(2, 8);
+    const pair = RatioProportionLab.findBalancedPair(a, b, 0, 0);
+    tryApply(a, b, pair.c, pair.d, 4);
+  };
+
+  // CSV & PNG Exports
+  $("csv").onclick = () => {
+    const rows = log.map(r => [r.time, `${r.a}:${r.b}`, `${r.c}:${r.d}`, r.ext, r.means, r.isProp].join(","));
+    studio.download("lab-017-ratios-proportions.csv", "text/csv", "time,ratio1,ratio2,extremes_product,means_product,is_proportion\n" + rows.join("\n"));
+  };
+
+  $("png").onclick = async () => {
+    const svg = $("mainStageSvg").cloneNode(true);
+    svg.setAttribute("width", "1440");
+    svg.setAttribute("height", "556");
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const exportBuf = document.createElement("canvas");
+      exportBuf.width = 1440;
+      exportBuf.height = 556;
+      exportBuf.getContext("2d").drawImage(image, 0, 0);
+      exportBuf.toBlob(blob => {
+        if (blob) studio.download("lab-017-model.png", "image/png", blob);
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  // Sound, Language, Theme, Fullscreen & Embedded Integration Hooks
+  $("soundBtn").onclick = () => {
+    const next = !window.MathKAASound.isEnabled();
+    window.MathKAASound.setEnabled(next);
+    $("soundBtn").textContent = next ? "🔊" : "🔇";
+    $("soundBtn").setAttribute("aria-pressed", String(next));
+  };
+
+  const targetOrigin = location.origin === "null" ? "*" : location.origin;
+  const embedded = window.parent !== window;
+  $("returnLab").hidden = !embedded;
+  $("returnLab").onclick = () => {
+    if (embedded) {
+      window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-017" }, targetOrigin);
+    }
+  };
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.onclick = () => window.postMessage({ type: "setLang", lang: button.dataset.lang }, targetOrigin);
+  });
+
+  $("themeBtn").onclick = () => {
+    const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    window.postMessage({ type: "setTheme", theme: nextTheme }, targetOrigin);
+  };
+
+  $("fullscreenBtn").onclick = () => {
+    const root = $("labRoot");
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        root.classList.toggle("is-maximized");
+      });
+    } else {
+      root.classList.toggle("is-maximized");
+    }
+  };
+
+  window.KAALabShared.init(({ lang: nextLang, theme }) => {
+    lang = nextLang;
+    const t = i18n[lang];
+    const rich = buildRichContent(lang);
+    document.title = t.title + " · MathKAA";
+    document.querySelectorAll("[data-text]").forEach(el => {
+      if (t[el.dataset.text] !== undefined) el.textContent = t[el.dataset.text];
+    });
+
+    $("legend1").textContent = t.legend1;
+    $("legend2").textContent = t.legend2;
+    $("legend3").textContent = t.legend3;
+    $("tableNote").textContent = t.tableNote;
+    $("scaleNote").textContent = t.scaleNote;
+
+    // Populate Theory, Tasks & Teacher with stacked fractions
+    $("theoryFormulas").innerHTML = rich.formulas;
+    $("theoryList").replaceChildren(...rich.theoryRules.map(html => {
+      const li = document.createElement("li");
+      li.innerHTML = html;
+      return li;
+    }));
+    $("taskList").replaceChildren(...rich.tasks.map(html => {
+      const li = document.createElement("li");
+      li.innerHTML = html;
+      return li;
+    }));
+    $("teacherList").replaceChildren(...[t.teacher1, t.teacher2, t.teacher3].map(txt => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      return li;
+    }));
+
+    document.querySelectorAll("[data-lang]").forEach(el => {
+      el.setAttribute("aria-pressed", String(el.dataset.lang === lang));
+    });
+
+    const isDark = theme === "dark";
+    $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    $("themeBtn").setAttribute("aria-pressed", String(isDark));
+    $("themeBtn").setAttribute("aria-label", t.themeToggle);
+    $("soundBtn").setAttribute("aria-label", t.soundToggle);
+    $("fullscreenBtn").setAttribute("aria-label", t.fullscreen);
+    $("fullscreenBtn").title = t.fullscreen;
+    $("playPauseBtn").textContent = playTimer ? t.pause : t.play;
+
+    renderQuiz(lang);
+    render(false);
+  });
+
+  // Initial seed calculation
+  commit({ ...initial }, false);
+  $("controlsForm").inert = false;
+})();
+  </script>
+</body>
+</html>

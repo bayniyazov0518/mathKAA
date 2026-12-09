@@ -362,7 +362,7 @@
     if (!filePath || typeof filePath !== "string") return false;
     const trimmed = filePath.trim();
     if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
-    return /^(modules\/kaa-lab\/|kaalab\/|\.\/modules\/kaa-lab\/|https?:\/\/)/i.test(trimmed) && /\.html?(\?|$)/i.test(trimmed);
+    return /^(\.?\/?labs\/|modules\/kaa-lab\/|kaalab\/|\.\/modules\/kaa-lab\/|https?:\/\/)/i.test(trimmed) && /\.html?(\?|$)/i.test(trimmed);
   }
 
   async function launchLab(lab) {

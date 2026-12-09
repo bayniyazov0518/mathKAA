@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Bayniyazov Abdikadir — MathKAA">
+<meta name="description" content="LAB-020: Procentlik ósiw hám kemeyiw — MathKAA interaktiv matematika laboratoriyası">
+<title>LAB-020 — Procentlik ósiw hám kemeyiw | MathKAA</title>
+<style>
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-soft: rgba(37, 99, 235, 0.12);
+  --teal: #0D9488;
+  --teal-soft: rgba(13, 148, 136, 0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --slate: #0F172A;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0B1120;
+  --surface: #0F172A;
+  --surface-alt: #1E293B;
+  --border: #334155;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --primary-soft: rgba(37, 99, 235, 0.24);
+  --teal-soft: rgba(13, 148, 136, 0.24);
+  --amber-soft: rgba(245, 158, 11, 0.24);
+  --danger-soft: rgba(220, 38, 38, 0.24);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Stacked Numerator / Denominator Fraction Styling */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.22em;
+  line-height: 1.08;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.frac .num {
+  padding: 0 0.28em 0.12em;
+  border-bottom: 2px solid currentColor;
+  text-align: center;
+  min-width: 1.35em;
+}
+.frac .den {
+  padding: 0.12em 0.28em 0;
+  text-align: center;
+  min-width: 1.35em;
+}
+.frac-sign {
+  display: inline-block;
+  vertical-align: middle;
+  font-weight: 800;
+  margin-right: 0.08em;
+}
+.math-expr {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.28em;
+  vertical-align: middle;
+}
+
+/* Header & Navigation */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 10px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+.brand-title h1 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.brand-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.grade-pill {
+  background: var(--amber-soft);
+  color: #B45309;
+  font-weight: 700;
+  padding: 0.08rem 0.48rem;
+  border-radius: 999px;
+}
+[data-theme="dark"] .grade-pill {
+  color: #FCD34D;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.lang-group {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.lang-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.36rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  transition: 0.15s;
+}
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.icon-btn.active-sound {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+/* Studio 6-Tab Navigation */
+.tabs-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.68rem 1rem;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.15s;
+}
+.tab-btn:hover {
+  color: var(--primary);
+}
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Main Container */
+.main-wrap {
+  max-width: 1360px;
+  margin: 1.1rem auto 2.5rem;
+  padding: 0 1rem;
+}
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards & Grid */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.sim-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
+/* Mode Selector Pills */
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  background: var(--surface-alt);
+  padding: 0.3rem;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  margin-bottom: 0.95rem;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.48rem 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.mode-btn.active[data-mode="inc"] {
+  background: var(--teal);
+  color: #fff;
+}
+.mode-btn.active[data-mode="dec"] {
+  background: var(--amber);
+  color: #0F172A;
+}
+.mode-btn.active[data-mode="seq"] {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Sliders & Controls */
+.ctrl-group {
+  margin-bottom: 0.95rem;
+  padding: 0.72rem 0.82rem;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ctrl-val {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  height: 6px;
+}
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.42rem;
+  margin-top: 0.55rem;
+}
+.preset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.44rem 0.55rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.15s;
+}
+.preset-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* KPI Summary Ribbon */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 760px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.kpi-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.72rem 0.85rem;
+  border-top: 4px solid var(--primary);
+}
+.kpi-box.teal { border-top-color: var(--teal); }
+.kpi-box.amber { border-top-color: var(--amber); }
+.kpi-box.slate { border-top-color: var(--slate); }
+[data-theme="dark"] .kpi-box.slate { border-top-color: #60A5FA; }
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.kpi-value {
+  font-size: 1.24rem;
+  font-weight: 800;
+  margin-top: 0.22rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Visual Models Stack */
+.models-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.model-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.model-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.model-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.svg-stage {
+  width: 100%;
+  overflow-x: auto;
+}
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+/* Step-by-Step Animation Player */
+.player-card {
+  background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.play-btn {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.82rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.play-btn.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.play-btn:hover { opacity: 0.92; }
+
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+@media (max-width: 850px) {
+  .steps-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .steps-list { grid-template-columns: 1fr; }
+}
+.step-item {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  transition: 0.18s;
+  opacity: 0.72;
+}
+.step-item.active {
+  border-color: var(--primary);
+  opacity: 1;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+  transform: translateY(-2px);
+}
+.step-item.done {
+  opacity: 0.95;
+  border-color: var(--teal);
+}
+.step-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+.step-body {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+/* Theory, Experiment, Tasks, Assessment, Teacher Layouts */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.formula-banner {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  padding: 0.85rem 1rem;
+  border-radius: 0 10px 10px 0;
+  margin: 0.65rem 0;
+  font-size: 1.02rem;
+}
+.formula-banner.teal { border-left-color: var(--teal); }
+.formula-banner.amber { border-left-color: var(--amber); }
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-top: 0.75rem;
+}
+table.data-table th, table.data-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.68rem;
+  text-align: center;
+}
+table.data-table th {
+  background: var(--surface-alt);
+  font-weight: 800;
+}
+
+.task-card, .quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+@media (max-width: 600px) {
+  .quiz-options { grid-template-columns: 1fr; }
+}
+.opt-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 0.58rem 0.8rem;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.opt-btn:hover { border-color: var(--primary); }
+.opt-btn.correct {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.opt-btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.feedback-msg {
+  margin-top: 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.feedback-msg.ok { color: var(--teal); }
+.feedback-msg.err { color: var(--danger); }
+
+.num-input {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 130px;
+}
+.action-btn {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.action-btn.teal { background: var(--teal); }
+.action-btn.amber { background: var(--amber); color: #0F172A; }
+
+.footer-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <div class="brand-badge">MathKAA · LAB-020</div>
+      <div class="brand-title">
+        <h1 id="labTitle">Procentlik ósiw hám kemeyiw</h1>
+        <div class="brand-meta">
+          <span id="brandSlogan">Kór. Analizle. Anıqla.</span>
+          <span>·</span>
+          <span class="grade-pill" id="gradeBadge">6–8-klasslar</span>
+          <span>·</span>
+          <span id="catBadge">02 · Bólshekler hám procentler</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="lang-group" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+      <button type="button" class="icon-btn active-sound" id="soundToggle" aria-pressed="true">
+        <span id="soundIcon">🔊</span> <span id="soundLabel">Dawıs</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeToggle">
+        <span id="themeIcon">🌙</span> <span id="themeLabel">Tema</span>
+      </button>
+      <button type="button" class="icon-btn" id="resetAllBtn">
+        <span>↺</span> <span id="resetLabel">Tazalaw</span>
+      </button>
+      <button type="button" class="icon-btn" id="fsToggle">
+        <span>⛶</span> <span id="fsLabel">Tolıq ekran</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="tabs-wrap" role="tablist" id="mainTabs">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sim" id="tabSim">Simulyaciya</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="theory" id="tabTheory">Teoriya</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exp" id="tabExp">Tájiriybe</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tasks" id="tabTasks">Tapsırmalar</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz" id="tabQuiz">Bahalaw</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="teacher" id="tabTeacher">Muǵallim</button>
+  </nav>
+</header>
+
+<main class="main-wrap">
+
+  <!-- TAB 1: SIMULATION -->
+  <section class="tab-panel active" id="panel-sim" role="tabpanel">
+    <div class="kpi-grid" id="kpiRibbon"></div>
+
+    <div class="sim-grid">
+      <!-- Left Controls Panel -->
+      <aside class="card">
+        <div class="card-title">
+          <span id="ctrlPanelTitle">Basqarıw paneli</span>
+        </div>
+
+        <div class="mode-switch" role="group" id="modeSwitch">
+          <button type="button" class="mode-btn active" data-mode="inc" id="modeInc">+ Ósiw</button>
+          <button type="button" class="mode-btn" data-mode="dec" id="modeDec">− Kemeyiw</button>
+          <button type="button" class="mode-btn" data-mode="seq" id="modeSeq">2-basqıshlı</button>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="baseSlider" id="lblBase">Baslanǵısh shama (B = 100%)</label>
+            <span class="ctrl-val" id="valBase">200</span>
+          </div>
+          <input type="range" id="baseSlider" min="20" max="1000" step="10" value="200">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="pct1Slider" id="lblPct1">1-procent ózgerisi (p₁)</label>
+            <span class="ctrl-val" id="valPct1">+25%</span>
+          </div>
+          <input type="range" id="pct1Slider" min="5" max="100" step="5" value="25">
+        </div>
+
+        <div class="ctrl-group" id="pct2Group" style="display:none;">
+          <div class="ctrl-head">
+            <label for="pct2Slider" id="lblPct2">2-procent ózgerisi (p₂)</label>
+            <span class="ctrl-val" id="valPct2">−25%</span>
+          </div>
+          <input type="range" id="pct2Slider" min="-70" max="100" step="5" value="-25">
+        </div>
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--text-muted);margin-bottom:0.35rem;" id="lblPresets">
+          Tayyar turmıslıq jaǵdaylar:
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </aside>
+
+      <!-- Right Visual Models + Step-by-Step Player -->
+      <div class="models-stack">
+        <!-- Step-by-step Animation Player -->
+        <div class="player-card">
+          <div class="card-title" style="margin-bottom:0.5rem;">
+            <span id="playerTitle">🎬 Qádemli animaciya pleyeri (4 basqısh)</span>
+            <span id="stepBadge" style="font-size:0.82rem;font-weight:800;color:var(--primary);">1 / 4</span>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="play-btn secondary" id="stepPrevBtn">⏮</button>
+            <button type="button" class="play-btn" id="playPauseBtn">▶ <span id="playBtnText">Baslaw</span></button>
+            <button type="button" class="play-btn secondary" id="stepNextBtn">⏭</button>
+            <input type="range" id="stepSlider" min="1" max="4" step="1" value="4" style="max-width:160px;margin-left:auto;" aria-label="Animation step">
+          </div>
+          <div class="steps-list" id="stepsContainer"></div>
+        </div>
+
+        <!-- Visual Model 1: Tape / Bar Comparison Model -->
+        <div class="model-box">
+          <div class="model-header">
+            <strong id="m1Title">1-model: Salıstırmalı kesindi hám baha modeli (100% ± p%)</strong>
+            <span class="model-tag" id="m1Tag">10% bóleklerge basıń</span>
+          </div>
+          <div class="svg-stage" id="svgBarStage"></div>
+        </div>
+
+        <!-- Visual Model 2: 10x10 Hundredths Multiplier Grid -->
+        <div class="model-box">
+          <div class="model-header">
+            <strong id="m2Title">2-model: 10×10 júzlik panjara hám koefficient (k)</strong>
+            <span class="model-tag" id="m2Tag">Alım / Bólim</span>
+          </div>
+          <div class="svg-stage" id="svgGridStage"></div>
+        </div>
+
+        <!-- Visual Model 3: Sequential / Compound Waterfall & Symmetry Trap -->
+        <div class="model-box">
+          <div class="model-header">
+            <strong id="m3Title">3-model: Basqıshpa-basqısh ózgeris hám simmetriya sınaǵı</strong>
+            <span class="model-tag" id="m3Tag">B → B₁ → B₂</span>
+          </div>
+          <div class="svg-stage" id="svgSeqStage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: THEORY -->
+  <section class="tab-panel" id="panel-theory" role="tabpanel">
+    <div class="two-col" id="theoryContent"></div>
+  </section>
+
+  <!-- TAB 3: EXPERIMENT -->
+  <section class="tab-panel" id="panel-exp" role="tabpanel">
+    <div class="card">
+      <div class="card-title">
+        <span id="expTitle">Laboratoriyalıq tájiriybe kestesi</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="action-btn teal" id="recordTrialBtn">+ Házirgi mánisti jazıw</button>
+          <button type="button" class="action-btn" id="exportCsvBtn">CSV júklew</button>
+          <button type="button" class="action-btn amber" id="clearTrialsBtn">Kesteni tazalaw</button>
+        </div>
+      </div>
+      <p id="expDesc" style="margin-top:0;color:var(--text-muted);font-size:0.9rem;"></p>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr id="expTableHead"></tr>
+          </thead>
+          <tbody id="expTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TASKS -->
+  <section class="tab-panel" id="panel-tasks" role="tabpanel">
+    <div id="tasksContainer"></div>
+  </section>
+
+  <!-- TAB 5: ASSESSMENT -->
+  <section class="tab-panel" id="panel-quiz" role="tabpanel">
+    <div class="card" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+      <div>
+        <strong id="quizHeaderTitle">Bilimdi tekseriw testi (6 soraw)</strong>
+        <div id="quizScoreText" style="font-size:0.88rem;color:var(--text-muted);">Nátiyje: 0 / 6</div>
+      </div>
+      <button type="button" class="action-btn" id="resetQuizBtn">Testti qayta baslaw</button>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- TAB 6: TEACHER -->
+  <section class="tab-panel" id="panel-teacher" role="tabpanel">
+    <div class="two-col" id="teacherContent"></div>
+  </section>
+
+  <footer class="footer-note">
+    MathKAA · KAALab v1.1.0 · Bayniyazov Abdikadir · LAB-020: Procentlik ósiw hám kemeyiw
+  </footer>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ---------- Mathematical Helpers & Stacked Fraction Renderer ---------- */
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function simplifyFraction(num, den) {
+    if (den === 0) return { num: 0, den: 1 };
+    const sign = (num * den < 0) ? -1 : 1;
+    const an = Math.abs(Math.round(num));
+    const ad = Math.abs(Math.round(den));
+    if (an === 0) return { num: 0, den: 1 };
+    const g = gcd(an, ad);
+    return { num: sign * (an / g), den: ad / g };
+  }
+
+  function fracHTML(num, den, signStr) {
+    const s = signStr ? `<span class="frac-sign">${signStr}</span>` : '';
+    return `${s}<span class="frac" aria-label="${signStr || ''}${num} / ${den}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  function fmtNum(val) {
+    const rounded = Math.round(val * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, '');
+  }
+
+  /* ---------- Offline Web Audio Synthesizer ---------- */
+  const SoundEngine = {
+    enabled: true,
+    ctx: null,
+    ensure() {
+      if (!this.enabled) return null;
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    },
+    tone(freq, dur = 0.11, type = 'sine', gainVal = 0.08, delay = 0) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    },
+    tick(val = 50) {
+      this.tone(320 + (val % 40) * 6, 0.055, 'triangle', 0.045);
+    },
+    step(idx) {
+      const notes = [392, 440, 523.25, 659.25];
+      this.tone(notes[(idx - 1) % 4], 0.14, 'sine', 0.075);
+    },
+    success() {
+      this.tone(523.25, 0.12, 'triangle', 0.08, 0);
+      this.tone(659.25, 0.12, 'triangle', 0.08, 0.09);
+      this.tone(783.99, 0.2, 'triangle', 0.09, 0.18);
+    },
+    error() {
+      this.tone(240, 0.16, 'sawtooth', 0.06, 0);
+      this.tone(195, 0.22, 'sawtooth', 0.06, 0.12);
+    }
+  };
+
+  /* ---------- Localization Dictionary (kaa / uz / ru) ---------- */
+  const I18N = {
+    kaa: {
+      title: 'Procentlik ósiw hám kemeyiw',
+      slogan: 'Kór. Analizle. Anıqla.',
+      grade: '6–8-klasslar',
+      cat: '02 · Bólshekler hám procentler',
+      sound: 'Dawıs',
+      theme: 'Tema',
+      reset: 'Tazalaw',
+      fullscreen: 'Tolıq ekran',
+      tabs: {
+        sim: 'Simulyaciya',
+        theory: 'Teoriya',
+        exp: 'Tájiriybe',
+        tasks: 'Tapsırmalar',
+        quiz: 'Bahalaw',
+        teacher: 'Muǵallim'
+      },
+      ctrlTitle: 'Basqarıw paneli',
+      modeInc: '+ Ósiw',
+      modeDec: '− Kemeyiw',
+      modeSeq: '2-basqıshlı',
+      lblBase: 'Baslanǵısh shama (B = 100%)',
+      lblPct1: '1-procent ózgerisi (p₁)',
+      lblPct2: '2-procent ózgerisi (p₂)',
+      lblPresets: 'Tayyar turmıslıq jaǵdaylar:',
+      presets: [
+        { name: '🏷️ −20% Shegirme (Baha 250)', mode: 'dec', b: 250, p1: 20, p2: 0 },
+        { name: '📈 +25% Ústeme (Baha 400)', mode: 'inc', b: 400, p1: 25, p2: 0 },
+        { name: '⚖️ +20% hám −20% sınaǵı', mode: 'seq', b: 100, p1: 20, p2: -20 },
+        { name: '🚀 +10% hám +10% quramalı ósiw', mode: 'seq', b: 200, p1: 10, p2: 10 }
+      ],
+      kpiBase: 'Baslanǵısh mánis (B)',
+      kpiDelta: 'Ózgeris muǵdarı (Δ)',
+      kpiCoeff: 'Ósiw / kemeyiw koefficienti (k)',
+      kpiNew: 'Jańa nátiyje mánis (N)',
+      playerTitle: '🎬 Qádemli animaciya pleyeri (4 basqısh)',
+      play: 'Baslaw',
+      pause: 'Toqtatıw',
+      m1Title: '1-model: Salıstırmalı kesindi hám baha modeli (100% ± p%)',
+      m1Tag: '10% bóleklerge basıń',
+      m2Title: '2-model: 10×10 júzlik panjara hám koefficient (k)',
+      m2Tag: 'Alım / Bólim kórinisi',
+      m3Title: '3-model: Basqıshpa-basqısh ózgeris hám simmetriya sınaǵı',
+      m3Tag: 'B → B₁ → B₂',
+      origLabel: 'Baslanǵısh (100%)',
+      newLabel: 'Jańa mánis',
+      addedLabel: 'Qosılǵan ústeme',
+      cutLabel: 'Alınǵan shegirme',
+      netDiffLabel: 'Ulıwma net ózgeris:',
+      expTitle: 'Laboratoriyalıq tájiriybe kestesi',
+      expDesc: 'Hár túrli baslanǵısh mánis hám procentler menen simulyaciya islep, ósiw/kemeyiw koefficientlerin alım hám bólim kórinisinde jazıp barıń.',
+      recordBtn: '+ Házirgi mánisti jazıw',
+      csvBtn: 'CSV júklew',
+      clearBtn: 'Kesteni tazalaw',
+      expHeaders: ['#', 'Rejim', 'Baslanǵısh (B)', 'Procent', 'Koefficient (Alım/Bólim)', 'Ózgeris (Δ)', 'Nátiyje (N)'],
+      quizTitle: 'Bilimdi tekseriw testi (6 soraw)',
+      quizReset: 'Testti qayta baslaw',
+      quizResult: 'Nátiyje:',
+      checkBtn: 'Tekseriw',
+      correctMsg: 'Durıs! Barakalla!',
+      wrongMsg: 'Qáte. Simulyatorda tekserip kóriń.'
+    },
+    uz: {
+      title: 'Foizli o‘sish va kamayish',
+      slogan: 'Ko‘r. Tahlil qil. Aniqlа.',
+      grade: '6–8-sinflar',
+      cat: '02 · Kasrlar va foizlar',
+      sound: 'Ovoz',
+      theme: 'Mavzu',
+      reset: 'Tozalash',
+      fullscreen: 'To‘liq ekran',
+      tabs: {
+        sim: 'Simulyatsiya',
+        theory: 'Nazariya',
+        exp: 'Tajriba',
+        tasks: 'Topshiriqlar',
+        quiz: 'Baholash',
+        teacher: 'O‘qituvchi'
+      },
+      ctrlTitle: 'Boshqaruv paneli',
+      modeInc: '+ O‘sish',
+      modeDec: '− Kamayish',
+      modeSeq: '2-bosqichli',
+      lblBase: 'Boshlang‘ich miqdor (B = 100%)',
+      lblPct1: '1-foiz o‘zgarishi (p₁)',
+      lblPct2: '2-foiz o‘zgarishi (p₂)',
+      lblPresets: 'Tayyor hayotiy holatlar:',
+      presets: [
+        { name: '🏷️ −20% Chegirma (Narx 250)', mode: 'dec', b: 250, p1: 20, p2: 0 },
+        { name: '📈 +25% Ustama (Narx 400)', mode: 'inc', b: 400, p1: 25, p2: 0 },
+        { name: '⚖️ +20% va −20% sinovi', mode: 'seq', b: 100, p1: 20, p2: -20 },
+        { name: '🚀 +10% va +10% murakkab o‘sish', mode: 'seq', b: 200, p1: 10, p2: 10 }
+      ],
+      kpiBase: 'Boshlang‘ich qiymat (B)',
+      kpiDelta: 'O‘zgarish miqdori (Δ)',
+      kpiCoeff: 'O‘sish / kamayish koeffitsiyenti (k)',
+      kpiNew: 'Yangi natija qiymat (N)',
+      playerTitle: '🎬 Qadamma-qadam animatsiya pleyeri (4 bosqich)',
+      play: 'Boshlash',
+      pause: 'To‘xtatish',
+      m1Title: '1-model: Solishtirma kesma va narx modeli (100% ± p%)',
+      m1Tag: '10% bo‘laklarga bosing',
+      m2Title: '2-model: 10×10 yuzlik panjara va koeffitsiyent (k)',
+      m2Tag: 'Surat / Maxraj ko‘rinishi',
+      m3Title: '3-model: Ketma-ket o‘zgarish va simmetriya sinovi',
+      m3Tag: 'B → B₁ → B₂',
+      origLabel: 'Boshlang‘ich (100%)',
+      newLabel: 'Yangi qiymat',
+      addedLabel: 'Qo‘shilgan ustama',
+      cutLabel: 'Ayrilgan chegirma',
+      netDiffLabel: 'Umumiy sof o‘zgarish:',
+      expTitle: 'Laboratoriya tajriba jadvali',
+      expDesc: 'Turli boshlang‘ich qiymat va foizlar bilan tajriba o‘tkazing va koeffitsiyentlarni surat/maxraj shaklida yozib boring.',
+      recordBtn: '+ Joriy qiymatni yozish',
+      csvBtn: 'CSV yuklash',
+      clearBtn: 'Jadvalni tozalash',
+      expHeaders: ['#', 'Rejim', 'Boshlang‘ich (B)', 'Foiz', 'Koeffitsiyent (Surat/Maxraj)', 'O‘zgarish (Δ)', 'Natija (N)'],
+      quizTitle: 'Bilimni tekshirish testi (6 savol)',
+      quizReset: 'Testni qayta boshlash',
+      quizResult: 'Natija:',
+      checkBtn: 'Tekshirish',
+      correctMsg: 'To‘g‘ri! Barakalla!',
+      wrongMsg: 'Xato. Simulyatorda tekshirib ko‘ring.'
+    },
+    ru: {
+      title: 'Процентный рост и уменьшение',
+      slogan: 'Смотри. Анализируй. Определяй.',
+      grade: '6–8 классы',
+      cat: '02 · Дроби и проценты',
+      sound: 'Звук',
+      theme: 'Тема',
+      reset: 'Сброс',
+      fullscreen: 'Полный экран',
+      tabs: {
+        sim: 'Симуляция',
+        theory: 'Теория',
+        exp: 'Эксперимент',
+        tasks: 'Задания',
+        quiz: 'Оценка',
+        teacher: 'Учителю'
+      },
+      ctrlTitle: 'Панель управления',
+      modeInc: '+ Рост',
+      modeDec: '− Скидка',
+      modeSeq: '2-шаговый',
+      lblBase: 'Исходная величина (B = 100%)',
+      lblPct1: '1-е изменение в процентах (p₁)',
+      lblPct2: '2-е изменение в процентах (p₂)',
+      lblPresets: 'Готовые жизненные ситуации:',
+      presets: [
+        { name: '🏷️ −20% Скидка (Цена 250)', mode: 'dec', b: 250, p1: 20, p2: 0 },
+        { name: '📈 +25% Наценка (Цена 400)', mode: 'inc', b: 400, p1: 25, p2: 0 },
+        { name: '⚖️ Проверка +20% и −20%', mode: 'seq', b: 100, p1: 20, p2: -20 },
+        { name: '🚀 +10% и +10% сложный рост', mode: 'seq', b: 200, p1: 10, p2: 10 }
+      ],
+      kpiBase: 'Исходное значение (B)',
+      kpiDelta: 'Величина изменения (Δ)',
+      kpiCoeff: 'Коэффициент изменения (k)',
+      kpiNew: 'Новое значение (N)',
+      playerTitle: '🎬 Пошаговый анимационный плеер (4 шага)',
+      play: 'Старт',
+      pause: 'Пауза',
+      m1Title: 'Модель 1: Сравнительная полоса и модель цены (100% ± p%)',
+      m1Tag: 'Нажмите на деления 10%',
+      m2Title: 'Модель 2: Сетка 10×10 и множитель (k)',
+      m2Tag: 'Числитель / Знаменатель',
+      m3Title: 'Модель 3: Последовательное изменение и тест симметрии',
+      m3Tag: 'B → B₁ → B₂',
+      origLabel: 'Исходное (100%)',
+      newLabel: 'Новое значение',
+      addedLabel: 'Наценка',
+      cutLabel: 'Скидка',
+      netDiffLabel: 'Итоговое изменение:',
+      expTitle: 'Таблица лабораторного эксперимента',
+      expDesc: 'Проводите опыты с разными исходными значениями и процентами, фиксируя множители в виде числителя и знаменателя.',
+      recordBtn: '+ Записать значение',
+      csvBtn: 'Скачать CSV',
+      clearBtn: 'Очистить таблицу',
+      expHeaders: ['#', 'Режим', 'Исходное (B)', 'Процент', 'Коэффициент (Числ./Знам.)', 'Изменение (Δ)', 'Итог (N)'],
+      quizTitle: 'Проверочный тест (6 вопросов)',
+      quizReset: 'Начать заново',
+      quizResult: 'Результат:',
+      checkBtn: 'Проверить',
+      correctMsg: 'Верно! Отлично!',
+      wrongMsg: 'Неверно. Проверьте на симуляторе.'
+    }
+  };
+
+  /* ---------- Application State ---------- */
+  const state = {
+    lang: 'kaa',
+    theme: 'light',
+    tab: 'sim',
+    mode: 'inc', // 'inc' | 'dec' | 'seq'
+    base: 200,
+    pct1: 25,
+    pct2: -25,
+    step: 4,
+    playing: false,
+    playTimer: null,
+    trials: [],
+    quizAnswers: {}
+  };
+
+  /* ---------- Core Mathematical Model ---------- */
+  function computeModel() {
+    const B = state.base;
+    if (state.mode === 'inc') {
+      const p = Math.abs(state.pct1);
+      const delta = B * p / 100;
+      const N = B + delta;
+      const numRaw = 100 + p;
+      const simp = simplifyFraction(numRaw, 100);
+      return {
+        mode: 'inc',
+        B,
+        p1: p,
+        p2: 0,
+        delta,
+        B1: N,
+        N,
+        numRaw,
+        denRaw: 100,
+        simp,
+        netPct: p
+      };
+    }
+    if (state.mode === 'dec') {
+      const p = Math.min(95, Math.abs(state.pct1));
+      const delta = B * p / 100;
+      const N = B - delta;
+      const numRaw = 100 - p;
+      const simp = simplifyFraction(numRaw, 100);
+      return {
+        mode: 'dec',
+        B,
+        p1: -p,
+        p2: 0,
+        delta: -delta,
+        B1: N,
+        N,
+        numRaw,
+        denRaw: 100,
+        simp,
+        netPct: -p
+      };
+    }
+    // Sequential 2-step mode
+    const p1 = state.pct1;
+    const p2 = state.pct2;
+    const B1 = B * (100 + p1) / 100;
+    const N = B1 * (100 + p2) / 100;
+    const delta = N - B;
+    const numRaw = (100 + p1) * (100 + p2);
+    const denRaw = 10000;
+    const simp = simplifyFraction(numRaw, denRaw);
+    const netPct = ((N - B) / B) * 100;
+    return {
+      mode: 'seq',
+      B,
+      p1,
+      p2,
+      delta,
+      B1,
+      N,
+      numRaw,
+      denRaw,
+      simp,
+      netPct
+    };
+  }
+
+  /* ---------- Render KPI Cards ---------- */
+  function renderKPIs(m) {
+    const t = I18N[state.lang];
+    const signDelta = m.delta >= 0 ? '+' : '−';
+    const deltaColor = m.delta >= 0 ? 'var(--teal)' : '#D97706';
+    const pctDisplay = m.mode === 'seq'
+      ? `${m.p1 >= 0 ? '+' : ''}${m.p1}%, ${m.p2 >= 0 ? '+' : ''}${m.p2}%`
+      : `${m.p1 >= 0 ? '+' : ''}${m.p1}%`;
+
+    const coeffExpr = m.simp.den !== m.denRaw
+      ? `${fracHTML(m.numRaw, m.denRaw)} = ${fracHTML(m.simp.num, m.simp.den)}`
+      : `${fracHTML(m.numRaw, m.denRaw)}`;
+
+    document.getElementById('kpiRibbon').innerHTML = `
+      <div class="kpi-box">
+        <div class="kpi-label">${t.kpiBase}</div>
+        <div class="kpi-value">${fmtNum(m.B)}</div>
+        <div class="kpi-sub">100% = ${fracHTML(100, 100)} · ${fmtNum(m.B)}</div>
+      </div>
+      <div class="kpi-box ${m.delta >= 0 ? 'teal' : 'amber'}">
+        <div class="kpi-label">${t.kpiDelta}</div>
+        <div class="kpi-value" style="color:${deltaColor};">${signDelta}${fmtNum(Math.abs(m.delta))}</div>
+        <div class="kpi-sub">${pctDisplay} (${signDelta}${fmtNum(Math.abs(m.netPct))}%)</div>
+      </div>
+      <div class="kpi-box teal">
+        <div class="kpi-label">${t.kpiCoeff}</div>
+        <div class="kpi-value">${coeffExpr}</div>
+        <div class="kpi-sub">k = ${fmtNum(m.N / m.B)}</div>
+      </div>
+      <div class="kpi-box slate">
+        <div class="kpi-label">${t.kpiNew}</div>
+        <div class="kpi-value">${fmtNum(m.N)}</div>
+        <div class="kpi-sub">${fmtNum(m.B)} × ${fracHTML(m.simp.num, m.simp.den)}</div>
+      </div>
+    `;
+  }
+
+  /* ---------- Render Step-by-Step Animation Player ---------- */
+  function renderSteps(m) {
+    const lang = state.lang;
+    const absP1 = Math.abs(m.p1);
+    const sign1 = m.p1 >= 0 ? '+' : '−';
+
+    let stepsData = [];
+    if (m.mode !== 'seq') {
+      const d1 = fmtNum(Math.abs(m.delta));
+      stepsData = [
+        {
+          kaa: `1-qádem: Baslanǵısh B = ${fmtNum(m.B)} (100%) hám ózgeris ${sign1}${absP1}% = ${fracHTML(absP1, 100, sign1)}`,
+          uz: `1-qadam: Boshlang‘ich B = ${fmtNum(m.B)} (100%) va o‘zgarish ${sign1}${absP1}% = ${fracHTML(absP1, 100, sign1)}`,
+          ru: `Шаг 1: Исходное B = ${fmtNum(m.B)} (100%) и изменение ${sign1}${absP1}% = ${fracHTML(absP1, 100, sign1)}`
+        },
+        {
+          kaa: `2-qádem: Ózgeris muǵdarı Δ = ${fmtNum(m.B)} × ${fracHTML(absP1, 100)} = ${d1}`,
+          uz: `2-qadam: O‘zgarish miqdori Δ = ${fmtNum(m.B)} × ${fracHTML(absP1, 100)} = ${d1}`,
+          ru: `Шаг 2: Величина Δ = ${fmtNum(m.B)} × ${fracHTML(absP1, 100)} = ${d1}`
+        },
+        {
+          kaa: `3-qádem: Koefficient k = 1 ${sign1} ${fracHTML(absP1, 100)} = ${fracHTML(m.numRaw, 100)} = ${fracHTML(m.simp.num, m.simp.den)}`,
+          uz: `3-qadam: Koeffitsiyent k = 1 ${sign1} ${fracHTML(absP1, 100)} = ${fracHTML(m.numRaw, 100)} = ${fracHTML(m.simp.num, m.simp.den)}`,
+          ru: `Шаг 3: Множитель k = 1 ${sign1} ${fracHTML(absP1, 100)} = ${fracHTML(m.numRaw, 100)} = ${fracHTML(m.simp.num, m.simp.den)}`
+        },
+        {
+          kaa: `4-qádem: Nátiyje N = ${fmtNum(m.B)} ${sign1} ${d1} = ${fmtNum(m.N)}`,
+          uz: `4-qadam: Natija N = ${fmtNum(m.B)} ${sign1} ${d1} = ${fmtNum(m.N)}`,
+          ru: `Шаг 4: Итог N = ${fmtNum(m.B)} ${sign1} ${d1} = ${fmtNum(m.N)}`
+        }
+      ];
+    } else {
+      stepsData = [
+        {
+          kaa: `1-qádem: Baslanǵısh B = ${fmtNum(m.B)}, k₁ = ${fracHTML(100 + m.p1, 100)}`,
+          uz: `1-qadam: Boshlang‘ich B = ${fmtNum(m.B)}, k₁ = ${fracHTML(100 + m.p1, 100)}`,
+          ru: `Шаг 1: Исходное B = ${fmtNum(m.B)}, k₁ = ${fracHTML(100 + m.p1, 100)}`
+        },
+        {
+          kaa: `2-qádem: 1-basqısh B₁ = ${fmtNum(m.B)} × ${fracHTML(100 + m.p1, 100)} = ${fmtNum(m.B1)}`,
+          uz: `2-qadam: 1-bosqich B₁ = ${fmtNum(m.B)} × ${fracHTML(100 + m.p1, 100)} = ${fmtNum(m.B1)}`,
+          ru: `Шаг 2: 1-й этап B₁ = ${fmtNum(m.B)} × ${fracHTML(100 + m.p1, 100)} = ${fmtNum(m.B1)}`
+        },
+        {
+          kaa: `3-qádem: Ulıwma k = ${fracHTML(100 + m.p1, 100)} × ${fracHTML(100 + m.p2, 100)} = ${fracHTML(m.simp.num, m.simp.den)}`,
+          uz: `3-qadam: Umumiy k = ${fracHTML(100 + m.p1, 100)} × ${fracHTML(100 + m.p2, 100)} = ${fracHTML(m.simp.num, m.simp.den)}`,
+          ru: `Шаг 3: Общий k = ${fracHTML(100 + m.p1, 100)} × ${fracHTML(100 + m.p2, 100)} = ${fracHTML(m.simp.num, m.simp.den)}`
+        },
+        {
+          kaa: `4-qádem: Sońǵı B₂ = ${fmtNum(m.B1)} × ${fracHTML(100 + m.p2, 100)} = ${fmtNum(m.N)}`,
+          uz: `4-qadam: Yakuniy B₂ = ${fmtNum(m.B1)} × ${fracHTML(100 + m.p2, 100)} = ${fmtNum(m.N)}`,
+          ru: `Шаг 4: Итог B₂ = ${fmtNum(m.B1)} × ${fracHTML(100 + m.p2, 100)} = ${fmtNum(m.N)}`
+        }
+      ];
+    }
+
+    document.getElementById('stepBadge').textContent = `${state.step} / 4`;
+    document.getElementById('stepSlider').value = state.step;
+
+    const container = document.getElementById('stepsContainer');
+    container.innerHTML = stepsData.map((item, idx) => {
+      const sNum = idx + 1;
+      const cls = sNum === state.step ? 'step-item active' : (sNum < state.step ? 'step-item done' : 'step-item');
+      return `
+        <div class="${cls}" data-step="${sNum}">
+          <div class="step-num">STEP ${sNum}</div>
+          <div class="step-body">${item[lang]}</div>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.step-item').forEach(el => {
+      el.addEventListener('click', () => {
+        stopPlayback();
+        state.step = Number(el.dataset.step);
+        SoundEngine.step(state.step);
+        updateAll();
+      });
+    });
+  }
+
+  /* ---------- Visual Model 1: Proportional Bar / Tape Diagram ---------- */
+  function renderBarModel(m) {
+    const t = I18N[state.lang];
+    const maxRatio = Math.max(1.2, m.N / m.B, 1.0);
+    const padL = 135;
+    const usableW = 540;
+    const baseW = usableW / maxRatio;
+    const newW = baseW * (m.N / m.B);
+    const stepHighlight2 = state.step >= 2;
+    const stepHighlight4 = state.step >= 4;
+
+    let segs = '';
+    for (let i = 1; i < 10; i++) {
+      const x = padL + (baseW * i / 10);
+      segs += `<line x1="${x}" y1="26" x2="${x}" y2="62" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>`;
+    }
+    // Clickable 10% hit zones on base bar
+    let hitZones = '';
+    for (let i = 1; i <= 10; i++) {
+      const x = padL + (baseW * (i - 1) / 10);
+      const w = baseW / 10;
+      hitZones += `<rect x="${x}" y="26" width="${w}" height="36" fill="transparent" style="cursor:pointer" data-pct="${i * 10}"><title>${i * 10}%</title></rect>`;
+    }
+
+    let secondRow = '';
+    if (m.N >= m.B) {
+      const extraW = newW - baseW;
+      secondRow = `
+        <rect x="${padL}" y="92" width="${baseW}" height="36" rx="6" fill="#2563EB" opacity="${stepHighlight4 ? 1 : 0.45}"/>
+        <rect x="${padL + baseW}" y="92" width="${Math.max(0, extraW)}" height="36" rx="6" fill="#0D9488" opacity="${stepHighlight2 ? 1 : 0.25}"/>
+        <text x="${padL + baseW / 2}" y="115" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${fmtNum(m.B)} (100%)</text>
+        ${extraW > 26 ? `<text x="${padL + baseW + extraW / 2}" y="115" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">+${fmtNum(m.delta)}</text>` : ''}
+      `;
+    } else {
+      const cutW = baseW - newW;
+      secondRow = `
+        <rect x="${padL}" y="92" width="${Math.max(4, newW)}" height="36" rx="6" fill="#2563EB" opacity="${stepHighlight4 ? 1 : 0.45}"/>
+        <rect x="${padL + newW}" y="92" width="${Math.max(0, cutW)}" height="36" rx="6" fill="#F59E0B" fill-opacity="${stepHighlight2 ? 0.35 : 0.12}" stroke="#F59E0B" stroke-dasharray="5,4" stroke-width="2"/>
+        ${newW > 42 ? `<text x="${padL + newW / 2}" y="115" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">${fmtNum(m.N)}</text>` : ''}
+        ${cutW > 30 ? `<text x="${padL + newW + cutW / 2}" y="115" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">−${fmtNum(Math.abs(m.delta))}</text>` : ''}
+      `;
+    }
+
+    const svg = `
+      <svg viewBox="0 0 720 155" role="img" aria-label="${t.m1Title}">
+        <text x="10" y="48" fill="currentColor" font-size="13" font-weight="700">${t.origLabel}</text>
+        <rect x="${padL}" y="26" width="${baseW}" height="36" rx="6" fill="#2563EB"/>
+        ${segs}
+        <text x="${padL + baseW / 2}" y="49" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">B = ${fmtNum(m.B)} (100%)</text>
+        ${hitZones}
+
+        <line x1="${padL + baseW}" y1="18" x2="${padL + baseW}" y2="136" stroke="#94A3B8" stroke-dasharray="4,4" stroke-width="1.5"/>
+        <text x="${padL + baseW}" y="13" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700">100%</text>
+
+        <text x="10" y="114" fill="currentColor" font-size="13" font-weight="700">${t.newLabel}</text>
+        ${secondRow}
+
+        <text x="${padL + newW + 8}" y="115" fill="currentColor" font-size="13" font-weight="800">= ${fmtNum(m.N)}</text>
+      </svg>
+    `;
+    const stage = document.getElementById('svgBarStage');
+    stage.innerHTML = svg;
+    stage.querySelectorAll('rect[data-pct]').forEach(r => {
+      r.addEventListener('click', () => {
+        const p = Number(r.dataset.pct);
+        state.pct1 = p;
+        document.getElementById('pct1Slider').value = p;
+        SoundEngine.tick(p);
+        updateAll();
+      });
+    });
+  }
+
+  /* ---------- Visual Model 2: 10x10 Hundredths Multiplier Grid ---------- */
+  function renderGridModel(m) {
+    const t = I18N[state.lang];
+    const pctTotal = Math.round((m.N / m.B) * 100);
+    const activeCells = Math.max(0, Math.min(200, pctTotal));
+
+    function buildSingleGrid(offsetX, filledCount, isBonusGrid) {
+      let cells = '';
+      const size = 13;
+      const gap = 2;
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const idx = r * 10 + c;
+          const x = offsetX + c * (size + gap);
+          const y = 24 + r * (size + gap);
+          let fill = '#E2E8F0';
+          let stroke = 'none';
+          if (idx < filledCount) {
+            fill = isBonusGrid ? '#0D9488' : '#2563EB';
+          } else if (!isBonusGrid && m.N < m.B) {
+            fill = 'rgba(245, 158, 11, 0.25)';
+            stroke = '#F59E0B';
+          }
+          cells += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="0.8"/>`;
+        }
+      }
+      return cells;
+    }
+
+    const firstGridFill = Math.min(100, activeCells);
+    const secondGridFill = Math.max(0, activeCells - 100);
+
+    const grid1 = buildSingleGrid(18, firstGridFill, false);
+    const grid2 = buildSingleGrid(195, secondGridFill, true);
+
+    const svg = `
+      <svg viewBox="0 0 720 190" role="img" aria-label="${t.m2Title}">
+        <text x="18" y="16" fill="currentColor" font-size="12" font-weight="800">100 / 100 (1-pútin = 100%)</text>
+        ${grid1}
+        <text x="195" y="16" fill="currentColor" font-size="12" font-weight="800">+100 / 100 (Qosımsha ósiw)</text>
+        ${grid2}
+
+        <g transform="translate(380, 34)">
+          <rect x="0" y="0" width="320" height="132" rx="12" fill="rgba(37,99,235,0.08)" stroke="#94A3B8" stroke-opacity="0.45"/>
+          <text x="16" y="28" fill="currentColor" font-size="13" font-weight="800">
+            ${activeCells} / 100 = ${m.simp.num} / ${m.simp.den}
+          </text>
+          <text x="16" y="54" fill="currentColor" font-size="12.5" font-weight="600">
+            • ${firstGridFill} / 100 (tiykarǵı bólek)
+          </text>
+          <text x="16" y="78" fill="#0D9488" font-size="12.5" font-weight="700">
+            • +${secondGridFill} / 100 (ústeme bólek)
+          </text>
+          <text x="16" y="108" fill="currentColor" font-size="13" font-weight="800">
+            N = ${fmtNum(m.B)} × (${m.simp.num} / ${m.simp.den}) = ${fmtNum(m.N)}
+          </text>
+        </g>
+      </svg>
+    `;
+    document.getElementById('svgGridStage').innerHTML = svg;
+  }
+
+  /* ---------- Visual Model 3: Sequential Waterfall & Symmetry Trap ---------- */
+  function renderSeqModel(m) {
+    const t = I18N[state.lang];
+    const p1 = m.p1;
+    const p2 = m.mode === 'seq' ? m.p2 : -Math.abs(m.p1);
+    const v0 = m.B;
+    const v1 = m.mode === 'seq' ? m.B1 : m.N;
+    const v2 = m.mode === 'seq' ? m.N : v1 * (100 + p2) / 100;
+
+    const maxV = Math.max(v0, v1, v2, 1) * 1.18;
+    const baseLine = 145;
+    const maxH = 105;
+
+    const h0 = (v0 / maxV) * maxH;
+    const h1 = (v1 / maxV) * maxH;
+    const h2 = (v2 / maxV) * maxH;
+
+    const netDiff = v2 - v0;
+    const netSign = netDiff >= 0 ? '+' : '−';
+
+    const svg = `
+      <svg viewBox="0 0 720 185" role="img" aria-label="${t.m3Title}">
+        <line x1="35" y1="${baseLine}" x2="500" y2="${baseLine}" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="35" y1="${baseLine - h0}" x2="500" y2="${baseLine - h0}" stroke="#2563EB" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+
+        <!-- Bar 0 -->
+        <rect x="65" y="${baseLine - h0}" width="72" height="${h0}" rx="6" fill="#2563EB"/>
+        <text x="101" y="${baseLine - h0 - 7}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">${fmtNum(v0)}</text>
+        <text x="101" y="166" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">B (100%)</text>
+
+        <!-- Arrow 1 -->
+        <text x="180" y="75" text-anchor="middle" fill="${p1 >= 0 ? '#0D9488' : '#D97706'}" font-size="12.5" font-weight="800">
+          ${p1 >= 0 ? '+' : ''}${p1}% →
+        </text>
+
+        <!-- Bar 1 -->
+        <rect x="225" y="${baseLine - h1}" width="72" height="${h1}" rx="6" fill="${p1 >= 0 ? '#0D9488' : '#F59E0B'}"/>
+        <text x="261" y="${baseLine - h1 - 7}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">${fmtNum(v1)}</text>
+        <text x="261" y="166" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">B₁ (${100 + p1}%)</text>
+
+        <!-- Arrow 2 -->
+        <text x="340" y="75" text-anchor="middle" fill="${p2 >= 0 ? '#0D9488' : '#D97706'}" font-size="12.5" font-weight="800">
+          ${p2 >= 0 ? '+' : ''}${p2}% →
+        </text>
+
+        <!-- Bar 2 -->
+        <rect x="385" y="${baseLine - h2}" width="72" height="${h2}" rx="6" fill="#1D4ED8"/>
+        <text x="421" y="${baseLine - h2 - 7}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">${fmtNum(v2)}</text>
+        <text x="421" y="166" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">B₂</text>
+
+        <!-- Summary Box -->
+        <g transform="translate(515, 24)">
+          <rect x="0" y="0" width="190" height="136" rx="12" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-opacity="0.55"/>
+          <text x="14" y="26" fill="currentColor" font-size="12" font-weight="800">${t.netDiffLabel}</text>
+          <text x="14" y="54" fill="${netDiff >= 0 ? '#0D9488' : '#DC2626'}" font-size="16" font-weight="800">
+            ${netSign}${fmtNum(Math.abs(netDiff))} (${netSign}${fmtNum(Math.abs((netDiff / v0) * 100))}%)
+          </text>
+          <text x="14" y="84" fill="currentColor" font-size="11.5" font-weight="700">
+            k = (${100 + p1}/100) × (${100 + p2}/100)
+          </text>
+          <text x="14" y="108" fill="currentColor" font-size="12" font-weight="800">
+            = ${simplifyFraction((100 + p1) * (100 + p2), 10000).num} / ${simplifyFraction((100 + p1) * (100 + p2), 10000).den}
+          </text>
+        </g>
+      </svg>
+    `;
+    document.getElementById('svgSeqStage').innerHTML = svg;
+  }
+
+  /* ---------- Theory, Tasks, Quiz, Teacher Content ---------- */
+  function renderStaticTabs() {
+    const lang = state.lang;
+
+    const theoryHTML = {
+      kaa: `
+        <div class="card">
+          <div class="card-title">1. Procentlik ósiw formulası (+p%)</div>
+          <p>Eger baslanǵısh <strong>B</strong> shaması <strong>p%</strong> ke ósse, oǵan <strong>B</strong> nıń ${fracHTML('p', '100')} bólegi qosıladı:</p>
+          <div class="formula-banner teal">
+            N = B + B · ${fracHTML('p', '100')} = B · ${fracHTML('100 + p', '100')}
+          </div>
+          <p>Bul jerde ${fracHTML('100 + p', '100')} bólshegi <strong>ósiw koefficienti</strong> dep ataladı. Mısalı, +25% ósiwde koefficient ${fracHTML('125', '100')} = ${fracHTML('5', '4')} boladı.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Procentlik kemeyiw hám shegirme (−p%)</div>
+          <p>Eger baslanǵısh <strong>B</strong> shaması <strong>p%</strong> ke kemeyse (shegirme berilse), odan ${fracHTML('p', '100')} bólegi alınadı:</p>
+          <div class="formula-banner amber">
+            N = B − B · ${fracHTML('p', '100')} = B · ${fracHTML('100 − p', '100')}
+          </div>
+          <p>Bul jerde ${fracHTML('100 − p', '100')} bólshegi <strong>kemeyiw koefficienti</strong> boladı. Mısalı, −20% shegirmede koefficient ${fracHTML('80', '100')} = ${fracHTML('4', '5')} boladı.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Izbe-iz eki procentlik ózgeris</div>
+          <p>Shama dáslep <strong>p₁%</strong> ke, keyin jańa mániske salıstırmalı <strong>p₂%</strong> ke ózgerse, koefficientler kóbeytiledi:</p>
+          <div class="formula-banner">
+            B₂ = B · ${fracHTML('100 + p₁', '100')} · ${fracHTML('100 + p₂', '100')}
+          </div>
+          <p><strong>Áhmiyetli qaǵıyda:</strong> Baha dáslep +20% ósip, keyin −20% kemeyse, dáslepki bahaǵa qaytpaydı: ${fracHTML('120', '100')} · ${fracHTML('80', '100')} = ${fracHTML('96', '100')} (yaǵnıy 4% kemeyedi).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Tez yadlaw kestesi (Alım hám Bólim)</div>
+          <table class="data-table">
+            <thead><tr><th>Ózgeris</th><th>Procent</th><th>Koefficient</th><th>Qısqartılǵan</th></tr></thead>
+            <tbody>
+              <tr><td>+10% ósiw</td><td>110%</td><td>${fracHTML('110', '100')}</td><td>${fracHTML('11', '10')}</td></tr>
+              <tr><td>+25% ósiw</td><td>125%</td><td>${fracHTML('125', '100')}</td><td>${fracHTML('5', '4')}</td></tr>
+              <tr><td>+50% ósiw</td><td>150%</td><td>${fracHTML('150', '100')}</td><td>${fracHTML('3', '2')}</td></tr>
+              <tr><td>−20% kemeyiw</td><td>80%</td><td>${fracHTML('80', '100')}</td><td>${fracHTML('4', '5')}</td></tr>
+              <tr><td>−25% kemeyiw</td><td>75%</td><td>${fracHTML('75', '100')}</td><td>${fracHTML('3', '4')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      uz: `
+        <div class="card">
+          <div class="card-title">1. Foizli o‘sish formulasi (+p%)</div>
+          <p>Agar boshlang‘ich <strong>B</strong> miqdor <strong>p%</strong> ga oshsa, unga <strong>B</strong> ning ${fracHTML('p', '100')} qismi qo‘shiladi:</p>
+          <div class="formula-banner teal">
+            N = B + B · ${fracHTML('p', '100')} = B · ${fracHTML('100 + p', '100')}
+          </div>
+          <p>Bu yerda ${fracHTML('100 + p', '100')} kasri <strong>o‘sish koeffitsiyenti</strong> deyiladi. Masalan, +25% o‘sishda koeffitsiyent ${fracHTML('125', '100')} = ${fracHTML('5', '4')} bo‘ladi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Foizli kamayish va chegirma (−p%)</div>
+          <p>Agar boshlang‘ich <strong>B</strong> miqdor <strong>p%</strong> ga kamaysa, undan ${fracHTML('p', '100')} qismi ayriladi:</p>
+          <div class="formula-banner amber">
+            N = B − B · ${fracHTML('p', '100')} = B · ${fracHTML('100 − p', '100')}
+          </div>
+          <p>Masalan, −20% chegirmada koeffitsiyent ${fracHTML('80', '100')} = ${fracHTML('4', '5')} ga teng.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Ketma-ket ikki foizli o‘zgarish</div>
+          <p>Miqdor avval <strong>p₁%</strong> ga, so‘ngra yangi qiymatga nisbatan <strong>p₂%</strong> ga o‘zgarsa, koeffitsiyentlar ko‘paytiriladi:</p>
+          <div class="formula-banner">
+            B₂ = B · ${fracHTML('100 + p₁', '100')} · ${fracHTML('100 + p₂', '100')}
+          </div>
+          <p><strong>Muhim xulosa:</strong> +20% va −20% ketma-ket qo‘llansa: ${fracHTML('120', '100')} · ${fracHTML('80', '100')} = ${fracHTML('96', '100')} (4% kamayish).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Asosiy koeffitsiyentlar jadvali</div>
+          <table class="data-table">
+            <thead><tr><th>O‘zgarish</th><th>Foiz</th><th>Koeffitsiyent</th><th>Qisqartirilgan</th></tr></thead>
+            <tbody>
+              <tr><td>+10% o‘sish</td><td>110%</td><td>${fracHTML('110', '100')}</td><td>${fracHTML('11', '10')}</td></tr>
+              <tr><td>+25% o‘sish</td><td>125%</td><td>${fracHTML('125', '100')}</td><td>${fracHTML('5', '4')}</td></tr>
+              <tr><td>−20% chegirma</td><td>80%</td><td>${fracHTML('80', '100')}</td><td>${fracHTML('4', '5')}</td></tr>
+              <tr><td>−25% chegirma</td><td>75%</td><td>${fracHTML('75', '100')}</td><td>${fracHTML('3', '4')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      ru: `
+        <div class="card">
+          <div class="card-title">1. Формула процентного роста (+p%)</div>
+          <p>Если исходная величина <strong>B</strong> увеличивается на <strong>p%</strong>, к ней прибавляется часть ${fracHTML('p', '100')}:</p>
+          <div class="formula-banner teal">
+            N = B + B · ${fracHTML('p', '100')} = B · ${fracHTML('100 + p', '100')}
+          </div>
+          <p>Дробь ${fracHTML('100 + p', '100')} называется <strong>коэффициентом роста</strong>. Например, при +25% множитель равен ${fracHTML('125', '100')} = ${fracHTML('5', '4')}.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Процентное уменьшение и скидка (−p%)</div>
+          <p>Если исходная величина <strong>B</strong> уменьшается на <strong>p%</strong>, из неё вычитается доля ${fracHTML('p', '100')}:</p>
+          <div class="formula-banner amber">
+            N = B − B · ${fracHTML('p', '100')} = B · ${fracHTML('100 − p', '100')}
+          </div>
+          <p>Например, при скидке −20% множитель равен ${fracHTML('80', '100')} = ${fracHTML('4', '5')}.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Последовательное процентное изменение</div>
+          <p>При двух последовательных изменениях на <strong>p₁%</strong> и <strong>p₂%</strong> множители перемножаются:</p>
+          <div class="formula-banner">
+            B₂ = B · ${fracHTML('100 + p₁', '100')} · ${fracHTML('100 + p₂', '100')}
+          </div>
+          <p><strong>Важно:</strong> +20% и затем −20% дают ${fracHTML('120', '100')} · ${fracHTML('80', '100')} = ${fracHTML('96', '100')}, то есть итоговое снижение на 4%.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Таблица коэффициентов</div>
+          <table class="data-table">
+            <thead><tr><th>Изменение</th><th>Процент</th><th>Множитель</th><th>Сокращённо</th></tr></thead>
+            <tbody>
+              <tr><td>+10% рост</td><td>110%</td><td>${fracHTML('110', '100')}</td><td>${fracHTML('11', '10')}</td></tr>
+              <tr><td>+25% рост</td><td>125%</td><td>${fracHTML('125', '100')}</td><td>${fracHTML('5', '4')}</td></tr>
+              <tr><td>−20% скидка</td><td>80%</td><td>${fracHTML('80', '100')}</td><td>${fracHTML('4', '5')}</td></tr>
+              <tr><td>−25% скидка</td><td>75%</td><td>${fracHTML('75', '100')}</td><td>${fracHTML('3', '4')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    };
+    document.getElementById('theoryContent').innerHTML = theoryHTML[lang];
+
+    /* Tasks Tab */
+    const tasksData = [
+      {
+        id: 't1',
+        kaa: `1-tapsırma: B = 300 bolǵanda +20% ósiwdi tabıń. Koefficient ${fracHTML('120', '100')} = ${fracHTML('6', '5')}. Jańa mánis N neshege teń?`,
+        uz: `1-topshiriq: B = 300 bo‘lganda +20% o‘sishni toping. Koeffitsiyent ${fracHTML('120', '100')} = ${fracHTML('6', '5')}. Yangi qiymat N nechaga teng?`,
+        ru: `Задание 1: Найдите рост на +20% при B = 300. Множитель ${fracHTML('120', '100')} = ${fracHTML('6', '5')}. Чему равно N?`,
+        ans: 360
+      },
+      {
+        id: 't2',
+        kaa: `2-tapsırma: Kitaptıń bahası 240 som edi. −25% shegirme (${fracHTML('75', '100')} = ${fracHTML('3', '4')}) berilgennen keyin baha neshe boldı?`,
+        uz: `2-topshiriq: Kitob narxi 240 so‘m edi. −25% chegirma (${fracHTML('75', '100')} = ${fracHTML('3', '4')}) berilgandan keyin narx necha bo‘ldi?`,
+        ru: `Задание 2: Цена книги 240. После скидки −25% (${fracHTML('75', '100')} = ${fracHTML('3', '4')}) какова новая цена?`,
+        ans: 180
+      },
+      {
+        id: 't3',
+        kaa: `3-tapsırma: B = 500 baha dáslep +10% ósip (${fracHTML('11', '10')}), keyin −10% kemeyse (${fracHTML('9', '10')}), sońǵı B₂ mánis neshe boladı?`,
+        uz: `3-topshiriq: B = 500 narx avval +10% oshib (${fracHTML('11', '10')}), keyin −10% kamaysa (${fracHTML('9', '10')}), yakuniy B₂ necha bo‘ladi?`,
+        ru: `Задание 3: Цена B = 500 сначала выросла на +10% (${fracHTML('11', '10')}), затем снизилась на −10% (${fracHTML('9', '10')}). Найдите B₂.`,
+        ans: 495
+      },
+      {
+        id: 't4',
+        kaa: `4-tapsırma: Simulyatorda B = 400 hám +40% ósiwdi ornatıń. Ózgeris muǵdarı Δ neshege teń?`,
+        uz: `4-topshiriq: Simulyatorda B = 400 va +40% o‘sishni o‘rnating. O‘zgarish miqdori Δ nechaga teng?`,
+        ru: `Задание 4: Установите в симуляторе B = 400 и рост +40%. Чему равна величина изменения Δ?`,
+        ans: 160
+      }
+    ];
+
+    const t = I18N[lang];
+    document.getElementById('tasksContainer').innerHTML = tasksData.map(task => `
+      <div class="task-card">
+        <div style="font-weight:700;margin-bottom:0.6rem;">${task[lang]}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <input type="number" class="num-input" id="inp-${task.id}" placeholder="N = ?">
+          <button type="button" class="action-btn" data-task="${task.id}" data-ans="${task.ans}">${t.checkBtn}</button>
+          <span class="feedback-msg" id="fb-${task.id}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('#tasksContainer button[data-task]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.task;
+        const expected = Number(btn.dataset.ans);
+        const val = Number(document.getElementById('inp-' + id).value);
+        const fb = document.getElementById('fb-' + id);
+        if (!Number.isNaN(val) && Math.abs(val - expected) < 0.01) {
+          fb.textContent = '✓ ' + t.correctMsg;
+          fb.className = 'feedback-msg ok';
+          SoundEngine.success();
+        } else {
+          fb.textContent = '✗ ' + t.wrongMsg;
+          fb.className = 'feedback-msg err';
+          SoundEngine.error();
+        }
+      });
+    });
+
+    /* Assessment Quiz Tab */
+    const quizData = [
+      {
+        q: {
+          kaa: `1. +30% procentlik ósiwge sáykes keletuǵın koefficientti tabıń:`,
+          uz: `1. +30% foizli o‘sishga mos keluvchi koeffitsiyentni toping:`,
+          ru: `1. Найдите коэффициент, соответствующий росту на +30%:`
+        },
+        opts: [
+          fracHTML('30', '100'),
+          fracHTML('130', '100'),
+          fracHTML('70', '100'),
+          fracHTML('100', '130')
+        ],
+        correct: 1
+      },
+      {
+        q: {
+          kaa: `2. −40% shegirme berilgende ${fracHTML('60', '100')} koefficientiniń qısqartılǵan túri qaysı?`,
+          uz: `2. −40% chegirma berilganda ${fracHTML('60', '100')} koeffitsiyentining qisqartirilgan ko‘rinishi qaysi?`,
+          ru: `2. Какой сокращённый вид имеет множитель ${fracHTML('60', '100')} при скидке −40%?`
+        },
+        opts: [
+          fracHTML('2', '5'),
+          fracHTML('3', '5'),
+          fracHTML('4', '5'),
+          fracHTML('3', '4')
+        ],
+        correct: 1
+      },
+      {
+        q: {
+          kaa: `3. 150 sanın +20% ke arttırsaq (${fracHTML('6', '5')}), qanday san payda boladı?`,
+          uz: `3. 150 sonini +20% ga oshirsak (${fracHTML('6', '5')}), qanday son hosil bo‘ladi?`,
+          ru: `3. Если число 150 увеличить на +20% (${fracHTML('6', '5')}), какое число получится?`
+        },
+        opts: ['170', '175', '180', '185'],
+        correct: 2
+      },
+      {
+        q: {
+          kaa: `4. 200 sanın −15% ke kemeytsek, nátiyje neshe boladı?`,
+          uz: `4. 200 sonini −15% ga kamaytirsak, natija necha bo‘ladi?`,
+          ru: `4. Если число 200 уменьшить на −15%, чему будет равен результат?`
+        },
+        opts: ['185', '170', '165', '180'],
+        correct: 1
+      },
+      {
+        q: {
+          kaa: `5. Baha dáslep +50% ósti (${fracHTML('3', '2')}), keyin −50% kemeydi (${fracHTML('1', '2')}). Ulıwma koefficient neshe?`,
+          uz: `5. Narx avval +50% oshdi (${fracHTML('3', '2')}), keyin −50% kamaydi (${fracHTML('1', '2')}). Umumiy koeffitsiyent necha?`,
+          ru: `5. Цена сначала выросла на +50% (${fracHTML('3', '2')}), затем упала на −50% (${fracHTML('1', '2')}). Каков общий множитель?`
+        },
+        opts: [
+          fracHTML('100', '100'),
+          fracHTML('3', '4'),
+          fracHTML('5', '4'),
+          fracHTML('1', '4')
+        ],
+        correct: 1
+      },
+      {
+        q: {
+          kaa: `6. Eger jańa mánis N = B · ${fracHTML('9', '10')} bolsa, shama neshe procentke ózgergen?`,
+          uz: `6. Agar yangi qiymat N = B · ${fracHTML('9', '10')} bo‘lsa, miqdor necha foizga o‘zgargan?`,
+          ru: `6. Если новое значение N = B · ${fracHTML('9', '10')}, на сколько процентов изменилась величина?`
+        },
+        opts: ['+10%', '−10%', '−9%', '+90%'],
+        correct: 1
+      }
+    ];
+
+    const qCont = document.getElementById('quizContainer');
+    qCont.innerHTML = quizData.map((item, qIdx) => {
+      const chosen = state.quizAnswers[qIdx];
+      return `
+        <div class="quiz-card">
+          <div style="font-weight:800;">${item.q[lang]}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oIdx) => {
+              let cls = 'opt-btn';
+              if (chosen !== undefined) {
+                if (oIdx === item.correct) cls += ' correct';
+                else if (oIdx === chosen) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}">${String.fromCharCode(65 + oIdx)}) ${opt}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    let score = 0;
+    Object.keys(state.quizAnswers).forEach(k => {
+      if (state.quizAnswers[k] === quizData[k].correct) score++;
+    });
+    document.getElementById('quizScoreText').textContent = `${t.quizResult} ${score} / ${quizData.length}`;
+
+    qCont.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        if (state.quizAnswers[qIdx] !== undefined) return;
+        state.quizAnswers[qIdx] = oIdx;
+        if (oIdx === quizData[qIdx].correct) SoundEngine.success();
+        else SoundEngine.error();
+        renderStaticTabs();
+      });
+    });
+
+    /* Teacher Guide Tab */
+    const teacherHTML = {
+      kaa: `
+        <div class="card">
+          <div class="card-title">Metodikalıq qollanba (6-klass)</div>
+          <p><strong>Maqset:</strong> Oqıwshılarǵa procentlik ósiw hám kemeyiwdi tek eki ámel menen emes, al bir kóbeytiwshi koefficient (${fracHTML('100 ± p', '100')}) arqalı esaplawdı úyretiw.</p>
+          <ul>
+            <li>1-basqısh (10 min): Kesindi modeli arqalı 100% + 25% = 125% = ${fracHTML('5', '4')} baylanısın kórsetiw.</li>
+            <li>2-basqısh (15 min): 10×10 panjara járdeminde shegirme (−20% → ${fracHTML('80', '100')} = ${fracHTML('4', '5')}) mánisin analizlew.</li>
+            <li>3-basqısh (15 min): «+20% hám −20%» simmetriya sınaǵı arqalı tiykarǵı shama ózgergenin dálillew.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Tipik qáteler hám sheshimler</div>
+          <p><strong>Qáte 1:</strong> «Baha +20% ósip, keyin −20% kemeyse, baha ózgermeydi» dep oylaw.</p>
+          <p><strong>Sheshim:</strong> 3-modelde ekinshi procent 100 emes, al 120 dan esaplanatuǵının kórsetiń.</p>
+          <p><strong>Qáte 2:</strong> Koefficientti alım hám bólimsiz tek onlıq san retinde yadlaw.</p>
+          <p><strong>Sheshim:</strong> Ápiwayı bólshek (${fracHTML('125', '100')} = ${fracHTML('5', '4')}) awızeki esaplawdı ańsatlastıradı.</p>
+        </div>
+      `,
+      uz: `
+        <div class="card">
+          <div class="card-title">Metodik qo‘llanma (6-sinf)</div>
+          <p><strong>Maqsad:</strong> O‘quvchilarga foizli o‘sish va kamayishni yagona ko‘paytiruvchi koeffitsiyent (${fracHTML('100 ± p', '100')}) orqali hisoblashni o‘rgatish.</p>
+          <ul>
+            <li>1-bosqich: Kesma modeli orqali 100% + 25% = ${fracHTML('5', '4')} bog‘liqligini tushuntirish.</li>
+            <li>2-bosqich: 10×10 panjara yordamida chegirma (−20% → ${fracHTML('4', '5')}) ma’nosini tahlil qilish.</li>
+            <li>3-bosqich: «+20% va −20%» sinovi orqali asosiy qiymat o‘zgarishini isbotlash.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Tipik xatolar va yechimlar</div>
+          <p><strong>Xato:</strong> «+20% va −20% o‘zgarishlar bir-birini yo‘qotadi» deb o‘ylash.</p>
+          <p><strong>Yechim:</strong> 3-modelda ikkinchi foiz yangi qiymatdan olinishini ko‘rsating.</p>
+        </div>
+      `,
+      ru: `
+        <div class="card">
+          <div class="card-title">Методические рекомендации (6 класс)</div>
+          <p><strong>Цель:</strong> Научить учащихся вычислять процентный рост и скидку через единый множитель (${fracHTML('100 ± p', '100')}).</p>
+          <ul>
+            <li>Этап 1: На модели полос показать связь 100% + 25% = ${fracHTML('5', '4')}.</li>
+            <li>Этап 2: На сетке 10×10 разобрать скидку −20% → ${fracHTML('4', '5')}.</li>
+            <li>Этап 3: Провести тест симметрии (+20% и −20%).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Типичные ошибки</div>
+          <p><strong>Ошибка:</strong> Считать, что +20% и −20% возвращают исходную цену.</p>
+          <p><strong>Решение:</strong> Продемонстрировать на Модели 3, что второй процент берётся от уже изменённой базы.</p>
+        </div>
+      `
+    };
+    document.getElementById('teacherContent').innerHTML = teacherHTML[lang];
+  }
+
+  /* ---------- Experiment Log Table ---------- */
+  function renderTrialsTable() {
+    const t = I18N[state.lang];
+    document.getElementById('expTableHead').innerHTML = t.expHeaders.map(h => `<th>${h}</th>`).join('');
+    const tbody = document.getElementById('expTableBody');
+    if (state.trials.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="color:var(--text-muted);padding:1rem;">—</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = state.trials.map((tr, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${tr.modeLabel}</td>
+        <td>${fmtNum(tr.B)}</td>
+        <td>${tr.pctStr}</td>
+        <td>${fracHTML(tr.numRaw, tr.denRaw)} = ${fracHTML(tr.simpNum, tr.simpDen)}</td>
+        <td>${tr.delta >= 0 ? '+' : '−'}${fmtNum(Math.abs(tr.delta))}</td>
+        <td><strong>${fmtNum(tr.N)}</strong></td>
+      </tr>
+    `).join('');
+  }
+
+  /* ---------- Playback Controls ---------- */
+  function stopPlayback() {
+    state.playing = false;
+    if (state.playTimer) {
+      clearInterval(state.playTimer);
+      state.playTimer = null;
+    }
+    document.getElementById('playBtnText').textContent = I18N[state.lang].play;
+  }
+
+  function startPlayback() {
+    stopPlayback();
+    state.playing = true;
+    state.step = 1;
+    SoundEngine.step(1);
+    updateAll();
+    document.getElementById('playBtnText').textContent = I18N[state.lang].pause;
+    state.playTimer = setInterval(() => {
+      if (state.step < 4) {
+        state.step++;
+        SoundEngine.step(state.step);
+        updateAll();
+      } else {
+        stopPlayback();
+      }
+    }, 1150);
+  }
+
+  /* ---------- Master Update & Localization Sync ---------- */
+  function applyTranslations() {
+    const t = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.getElementById('labTitle').textContent = t.title;
+    document.getElementById('brandSlogan').textContent = t.slogan;
+    document.getElementById('gradeBadge').textContent = t.grade;
+    document.getElementById('catBadge').textContent = t.cat;
+    document.getElementById('soundLabel').textContent = t.sound;
+    document.getElementById('themeLabel').textContent = t.theme;
+    document.getElementById('resetLabel').textContent = t.reset;
+    document.getElementById('fsLabel').textContent = t.fullscreen;
+
+    document.getElementById('tabSim').textContent = t.tabs.sim;
+    document.getElementById('tabTheory').textContent = t.tabs.theory;
+    document.getElementById('tabExp').textContent = t.tabs.exp;
+    document.getElementById('tabTasks').textContent = t.tabs.tasks;
+    document.getElementById('tabQuiz').textContent = t.tabs.quiz;
+    document.getElementById('tabTeacher').textContent = t.tabs.teacher;
+
+    document.getElementById('ctrlPanelTitle').textContent = t.ctrlTitle;
+    document.getElementById('modeInc').textContent = t.modeInc;
+    document.getElementById('modeDec').textContent = t.modeDec;
+    document.getElementById('modeSeq').textContent = t.modeSeq;
+    document.getElementById('lblBase').textContent = t.lblBase;
+    document.getElementById('lblPct1').textContent = t.lblPct1;
+    document.getElementById('lblPct2').textContent = t.lblPct2;
+    document.getElementById('lblPresets').textContent = t.lblPresets;
+
+    document.getElementById('playerTitle').textContent = t.playerTitle;
+    document.getElementById('playBtnText').textContent = state.playing ? t.pause : t.play;
+    document.getElementById('m1Title').textContent = t.m1Title;
+    document.getElementById('m1Tag').textContent = t.m1Tag;
+    document.getElementById('m2Title').textContent = t.m2Title;
+    document.getElementById('m2Tag').textContent = t.m2Tag;
+    document.getElementById('m3Title').textContent = t.m3Title;
+    document.getElementById('m3Tag').textContent = t.m3Tag;
+
+    document.getElementById('expTitle').textContent = t.expTitle;
+    document.getElementById('expDesc').textContent = t.expDesc;
+    document.getElementById('recordTrialBtn').textContent = t.recordBtn;
+    document.getElementById('exportCsvBtn').textContent = t.csvBtn;
+    document.getElementById('clearTrialsBtn').textContent = t.clearBtn;
+    document.getElementById('quizHeaderTitle').textContent = t.quizTitle;
+    document.getElementById('resetQuizBtn').textContent = t.quizReset;
+
+    // Presets
+    const pGrid = document.getElementById('presetGrid');
+    pGrid.innerHTML = t.presets.map((pr, idx) =>
+      `<button type="button" class="preset-btn" data-pidx="${idx}">${pr.name}</button>`
+    ).join('');
+    pGrid.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pr = t.presets[Number(btn.dataset.pidx)];
+        state.mode = pr.mode;
+        state.base = pr.b;
+        state.pct1 = pr.p1;
+        state.pct2 = pr.p2;
+        state.step = 4;
+        syncControlsFromState();
+        SoundEngine.success();
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === state.lang);
+    });
+  }
+
+  function syncControlsFromState() {
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === state.mode);
+    });
+    const pct1Slider = document.getElementById('pct1Slider');
+    const pct2Group = document.getElementById('pct2Group');
+    if (state.mode === 'seq') {
+      pct1Slider.min = '-70';
+      pct1Slider.max = '100';
+      pct2Group.style.display = 'block';
+    } else if (state.mode === 'dec') {
+      pct1Slider.min = '5';
+      pct1Slider.max = '95';
+      state.pct1 = Math.max(5, Math.min(95, Math.abs(state.pct1)));
+      pct2Group.style.display = 'none';
+    } else {
+      pct1Slider.min = '5';
+      pct1Slider.max = '150';
+      state.pct1 = Math.max(5, Math.abs(state.pct1));
+      pct2Group.style.display = 'none';
+    }
+
+    document.getElementById('baseSlider').value = state.base;
+    pct1Slider.value = state.pct1;
+    document.getElementById('pct2Slider').value = state.pct2;
+
+    document.getElementById('valBase').textContent = state.base;
+    const p1Label = state.mode === 'dec'
+      ? `−${Math.abs(state.pct1)}%`
+      : `${state.pct1 >= 0 ? '+' : '−'}${Math.abs(state.pct1)}%`;
+    document.getElementById('valPct1').textContent = p1Label;
+    document.getElementById('valPct2').textContent = `${state.pct2 >= 0 ? '+' : '−'}${Math.abs(state.pct2)}%`;
+  }
+
+  function updateAll() {
+    syncControlsFromState();
+    const model = computeModel();
+    renderKPIs(model);
+    renderSteps(model);
+    renderBarModel(model);
+    renderGridModel(model);
+    renderSeqModel(model);
+    renderTrialsTable();
+  }
+
+  function setLang(lang) {
+    if (!I18N[lang]) return;
+    state.lang = lang;
+    applyTranslations();
+    renderStaticTabs();
+    updateAll();
+  }
+
+  function setTheme(theme) {
+    if (theme !== 'light' && theme !== 'dark') return;
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  /* ---------- Event Listeners ---------- */
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      SoundEngine.tick(60);
+      setLang(btn.dataset.lang);
+    });
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    SoundEngine.tick(70);
+    setTheme(state.theme === 'light' ? 'dark' : 'light');
+  });
+
+  document.getElementById('soundToggle').addEventListener('click', () => {
+    SoundEngine.enabled = !SoundEngine.enabled;
+    const btn = document.getElementById('soundToggle');
+    btn.classList.toggle('active-sound', SoundEngine.enabled);
+    btn.setAttribute('aria-pressed', String(SoundEngine.enabled));
+    document.getElementById('soundIcon').textContent = SoundEngine.enabled ? '🔊' : '🔇';
+    if (SoundEngine.enabled) SoundEngine.tick(80);
+  });
+
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    stopPlayback();
+    state.mode = 'inc';
+    state.base = 200;
+    state.pct1 = 25;
+    state.pct2 = -25;
+    state.step = 4;
+    SoundEngine.tick(45);
+    updateAll();
+  });
+
+  document.getElementById('fsToggle').addEventListener('click', () => {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + tab);
+      });
+      SoundEngine.tick(55);
+    });
+  });
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlayback();
+      state.mode = btn.dataset.mode;
+      if (state.mode === 'seq' && state.pct1 < 0) state.pct1 = 20;
+      SoundEngine.step(2);
+      updateAll();
+    });
+  });
+
+  document.getElementById('baseSlider').addEventListener('input', e => {
+    state.base = Number(e.target.value);
+    SoundEngine.tick(state.base / 10);
+    updateAll();
+  });
+
+  document.getElementById('pct1Slider').addEventListener('input', e => {
+    state.pct1 = Number(e.target.value);
+    SoundEngine.tick(Math.abs(state.pct1));
+    updateAll();
+  });
+
+  document.getElementById('pct2Slider').addEventListener('input', e => {
+    state.pct2 = Number(e.target.value);
+    SoundEngine.tick(Math.abs(state.pct2));
+    updateAll();
+  });
+
+  document.getElementById('playPauseBtn').addEventListener('click', () => {
+    if (state.playing) stopPlayback();
+    else startPlayback();
+  });
+
+  document.getElementById('stepPrevBtn').addEventListener('click', () => {
+    stopPlayback();
+    state.step = Math.max(1, state.step - 1);
+    SoundEngine.step(state.step);
+    updateAll();
+  });
+
+  document.getElementById('stepNextBtn').addEventListener('click', () => {
+    stopPlayback();
+    state.step = Math.min(4, state.step + 1);
+    SoundEngine.step(state.step);
+    updateAll();
+  });
+
+  document.getElementById('stepSlider').addEventListener('input', e => {
+    stopPlayback();
+    state.step = Number(e.target.value);
+    SoundEngine.step(state.step);
+    updateAll();
+  });
+
+  document.getElementById('recordTrialBtn').addEventListener('click', () => {
+    const m = computeModel();
+    const t = I18N[state.lang];
+    const modeLabel = m.mode === 'inc' ? t.modeInc : (m.mode === 'dec' ? t.modeDec : t.modeSeq);
+    const pctStr = m.mode === 'seq'
+      ? `${m.p1 >= 0 ? '+' : ''}${m.p1}%, ${m.p2 >= 0 ? '+' : ''}${m.p2}%`
+      : `${m.p1 >= 0 ? '+' : ''}${m.p1}%`;
+    state.trials.push({
+      modeLabel,
+      B: m.B,
+      pctStr,
+      numRaw: m.numRaw,
+      denRaw: m.denRaw,
+      simpNum: m.simp.num,
+      simpDen: m.simp.den,
+      delta: m.delta,
+      N: m.N
+    });
+    SoundEngine.success();
+    renderTrialsTable();
+  });
+
+  document.getElementById('clearTrialsBtn').addEventListener('click', () => {
+    state.trials = [];
+    SoundEngine.tick(35);
+    renderTrialsTable();
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const rows = [['Index', 'Mode', 'Base', 'Percent', 'CoeffNum', 'CoeffDen', 'Delta', 'Result']];
+    state.trials.forEach((tr, i) => {
+      rows.push([i + 1, tr.modeLabel, tr.B, tr.pctStr, tr.simpNum, tr.simpDen, fmtNum(tr.delta), fmtNum(tr.N)]);
+    });
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'LAB-020-experiment.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    SoundEngine.success();
+  });
+
+  document.getElementById('resetQuizBtn').addEventListener('click', () => {
+    state.quizAnswers = {};
+    SoundEngine.tick(50);
+    renderStaticTabs();
+  });
+
+  /* ---------- URL Params & Origin-Checked postMessage Hooks ---------- */
+  const params = new URLSearchParams(window.location.search);
+  const qLang = params.get('lang');
+  const qTheme = params.get('theme');
+  if (qLang && I18N[qLang]) state.lang = qLang;
+  if (qTheme === 'light' || qTheme === 'dark') state.theme = qTheme;
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin && window.location.origin !== 'null') return;
+    const data = event.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'setLang' && typeof data.lang === 'string') {
+      setLang(data.lang);
+    } else if (data.type === 'setTheme' && typeof data.theme === 'string') {
+      setTheme(data.theme);
+    } else if (data.type === 'returnToOrigin' && window.parent !== window) {
+      window.parent.postMessage({ type: 'labReady', labId: 'LAB-020' }, event.origin);
+    }
+  });
+
+  /* ---------- Initialize ---------- */
+  setTheme(state.theme);
+  applyTranslations();
+  renderStaticTabs();
+  updateAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2168 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-016.html)
+  Catalog ID: LAB-016 · Category: 02-fractions (Bólshekler, qatnaslar hám procentler)
+  Title: Onlıq bólshekler (Grades 5–6)
+  Conforms to: MathKAA Standalone Reference Laboratory v1.1.0 (REFERENCE_LAB.html)
+  Integration Contract:
+    - Offline single-file UTF-8 HTML (0 external network/CDN dependencies)
+    - Query params: ?lang=kaa|uz|ru & ?theme=light|dark (default: lang=kaa, theme=light)
+    - Inbound postMessage: { type: "setLang", lang } and { type: "setTheme", theme } (origin-checked)
+    - Outbound postMessage (when embedded in KAALab viewer): { type: "returnToOrigin", labId: "LAB-016" }
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mathkaa-lab-id" content="LAB-016">
+  <meta name="mathkaa-lab-category" content="02-fractions">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Onlıq bólshekler · MathKAA</title>
+  <style>
+/* ==========================================================================
+   MathKAA Design Tokens & Base Studio Layout (Light / Dark Theme)
+   ========================================================================== */
+:root {
+  --lab-bg: #f4f7fb;
+  --lab-surface: #ffffff;
+  --lab-text: #0f172a;
+  --lab-muted: #475569;
+  --lab-border: #e2e8f0;
+  --lab-blue: #2563eb;
+  --lab-teal: #0d9488;
+  --lab-amber: #f59e0b;
+  --lab-rose: #be185d;
+  --lab-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="dark"] {
+  --lab-bg: #0f172a;
+  --lab-surface: #1e293b;
+  --lab-text: #f8fafc;
+  --lab-muted: #94a3b8;
+  --lab-border: #334155;
+  --lab-shadow: 0 6px 22px rgba(2, 6, 23, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--lab-bg);
+  color: var(--lab-text);
+  font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.kaalab-standalone-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.kaalab-standalone-shell.is-maximized {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.kaalab-standalone-shell [role="tabpanel"][hidden],
+.kaalab-standalone-shell button[hidden],
+.kaalab-standalone-shell [hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Stacked Numerator / Denominator Typography
+   ========================================================================== */
+.mixed-frac {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16em;
+  vertical-align: middle;
+}
+
+.mixed-whole {
+  font-weight: 800;
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  font-size: 0.86em;
+  margin: 0 0.12em;
+}
+
+.frac-num {
+  display: block;
+  padding: 0 0.24em 0.1em;
+  border-bottom: 1.8px solid currentColor;
+  text-align: center;
+}
+
+.frac-den {
+  display: block;
+  padding: 0.1em 0.24em 0;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Header, Brand Mark & Navigation Tabs
+   ========================================================================== */
+.decimal-studio {
+  color-scheme: light;
+}
+[data-theme="dark"] .decimal-studio {
+  color-scheme: dark;
+}
+
+.studio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.studio-heading h1 {
+  margin: .2rem 0 0;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.studio-brand-mark {
+  font-weight: 850;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.studio-brand-mark .k { color: #2563eb; }
+.studio-brand-mark .a1 { color: #0d9488; }
+.studio-brand-mark .a2 { color: #f59e0b; }
+
+.studio-sub {
+  margin: .15rem 0 0;
+  font-size: .88rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.studio-actions {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+.decimal-studio button,
+.studio-button,
+.decimal-studio input,
+.decimal-studio select {
+  font: inherit;
+}
+
+.decimal-studio button,
+.studio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 42px;
+  padding: 0 .75rem;
+  border: 1px solid var(--lab-border);
+  border-radius: .6rem;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.decimal-studio button:hover:not(:disabled) {
+  border-color: var(--lab-blue);
+}
+
+.decimal-studio button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.decimal-studio :focus-visible {
+  outline: 2px solid var(--lab-blue);
+  outline-offset: 2px;
+}
+
+.decimal-studio button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.decimal-studio .primary,
+.decimal-studio [aria-pressed="true"] {
+  background: var(--lab-blue);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .75rem 0;
+  padding: .35rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: .85rem;
+  box-shadow: var(--lab-shadow);
+}
+
+.lab-tabs [aria-selected="true"] {
+  background: var(--lab-blue);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   Cards, Controls & Animation Media Player
+   ========================================================================== */
+.studio-card,
+.studio-quiz-card {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: .85rem;
+  padding: .9rem;
+  min-width: 0;
+  box-shadow: var(--lab-shadow);
+}
+
+.studio-card h2,
+.studio-quiz-card h3 {
+  margin: .05rem 0 .5rem;
+  font-size: 1.05rem;
+}
+
+.top-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+
+.media-player {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  padding: .35rem .55rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.media-player button {
+  min-height: 36px;
+  padding: 0 .6rem;
+  font-size: .9rem;
+}
+
+.step-scrubber {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.step-scrubber input[type="range"] {
+  width: 6.5rem;
+  accent-color: var(--lab-teal);
+  cursor: pointer;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.14);
+  color: var(--lab-teal);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(16.5rem, 1fr) minmax(0, 2.8fr);
+  gap: .8rem;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Parameter Panel */
+.parameters {
+  display: grid;
+  gap: .65rem;
+}
+
+.decimal-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .55rem .75rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.decimal-readout-val {
+  font-size: 1.55rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: var(--lab-blue);
+}
+
+.place-box {
+  padding: .6rem .65rem;
+  border-radius: .7rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  display: grid;
+  gap: .35rem;
+}
+
+.place-box.place-w {
+  border-inline-start: 4px solid var(--lab-amber);
+}
+
+.place-box.place-t {
+  border-inline-start: 4px solid var(--lab-blue);
+}
+
+.place-box.place-h {
+  border-inline-start: 4px solid var(--lab-teal);
+}
+
+.place-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.place-pill {
+  font-size: .92rem;
+  font-weight: 800;
+  padding: .1rem .45rem;
+  border-radius: .4rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+}
+
+.slider-controls {
+  display: grid;
+  grid-template-columns: 1fr 3.6rem;
+  gap: .4rem;
+  align-items: center;
+}
+
+.slider-controls input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.place-w input[type="range"] { accent-color: var(--lab-amber); }
+.place-t input[type="range"] { accent-color: var(--lab-blue); }
+.place-h input[type="range"] { accent-color: var(--lab-teal); }
+
+.slider-controls input[type="number"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 .35rem;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--lab-border);
+  border-radius: .45rem;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .35rem;
+}
+
+.preset-btn {
+  min-height: 38px;
+  padding: .2rem .35rem;
+  font-size: .86rem;
+}
+
+#inputError {
+  margin: 0;
+  padding: .5rem .65rem;
+  border-radius: .5rem;
+  background: rgba(245, 158, 11, 0.16);
+  border-inline-start: 3px solid var(--lab-amber);
+  color: var(--lab-text);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+#inputError:empty,
+.studio-quiz-card p:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   Visualization Stage & Models
+   ========================================================================== */
+.studio-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.studio-models > .span-all {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .studio-models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.equation-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  padding: .65rem .8rem;
+  border-radius: .65rem;
+  background: var(--lab-bg);
+  border-inline-start: 4px solid var(--lab-amber);
+  margin-bottom: .55rem;
+}
+
+#equationOutput {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  font-size: clamp(1.06rem, 2.2vw, 1.42rem);
+  font-weight: 800;
+}
+
+.step-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .35rem;
+  margin-bottom: .6rem;
+}
+
+.step-pill {
+  padding: .35rem .45rem;
+  border-radius: .5rem;
+  border: 1px solid var(--lab-border);
+  background: var(--lab-bg);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--lab-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+.step-pill.active {
+  border-color: var(--lab-blue);
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--lab-text);
+  font-weight: 700;
+}
+
+.step-pill.done {
+  border-color: var(--lab-teal);
+  color: var(--lab-teal);
+}
+
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: .65rem;
+}
+
+.grid-cell {
+  cursor: pointer;
+  transition: opacity .12s ease;
+}
+.grid-cell:hover {
+  opacity: 0.82;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-top: .5rem;
+  font-size: .84rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.legend-swatch {
+  width: .85rem;
+  height: .85rem;
+  border-radius: .22rem;
+  display: inline-block;
+}
+
+.model-note {
+  margin: .45rem 0 0;
+  color: var(--lab-muted);
+  font-size: .92rem;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .5rem;
+}
+
+.fact-chip {
+  padding: .55rem .7rem;
+  border-radius: .55rem;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.fact-chip > span {
+  display: block;
+  font-size: .78rem;
+  color: var(--lab-muted);
+  font-weight: 600;
+  margin-bottom: .15rem;
+}
+
+.fact-chip strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Theory, Experiment, Tasks, Assessment & Teacher Tabs
+   ========================================================================== */
+.theory-list,
+.task-list,
+.teacher-list {
+  margin: .45rem 0;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: .6rem;
+}
+
+.formula-box {
+  margin: .6rem 0;
+  padding: .75rem .9rem;
+  border-radius: .6rem;
+  background: var(--lab-bg);
+  border-inline-start: 4px solid var(--lab-teal);
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.1rem;
+}
+
+.studio-quiz-card {
+  margin-top: .55rem;
+  background: var(--lab-bg);
+  box-shadow: none;
+}
+
+.studio-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.studio-choices label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 46px;
+  border: 1px solid var(--lab-border);
+  padding: .25rem .7rem;
+  border-radius: .55rem;
+  background: var(--lab-surface);
+  cursor: pointer;
+}
+
+.studio-choices label:has(:checked) {
+  border-color: var(--lab-blue);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+#progress {
+  width: 100%;
+  accent-color: var(--lab-blue);
+  margin-top: .4rem;
+}
+
+#log {
+  max-height: 18rem;
+  overflow: auto;
+  margin-top: .55rem;
+}
+
+#log li {
+  margin-bottom: .35rem;
+  font-size: .9rem;
+}
+
+.decimal-studio footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: .85rem;
+}
+  </style>
+</head>
+<body>
+  <main class="kaalab-standalone-shell decimal-studio" id="labRoot">
+    <!-- Header with Tri-Color Brand, Language, Sound, Theme & Fullscreen Controls -->
+    <header class="studio-heading">
+      <div>
+        <div class="studio-brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 data-text="title">Onlıq bólshekler</h1>
+        <p class="studio-sub"><span data-text="grade">5–6-klass</span> · <span>LAB-016</span></p>
+      </div>
+      <div class="studio-actions">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Studio Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-text="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 2: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <!-- Action & Step-by-Step Media Player Toolbar -->
+      <div class="studio-card top-toolbar">
+        <div class="studio-actions">
+          <button type="button" id="undo" data-text="undo">↶ Artqa</button>
+          <button type="button" id="redo" data-text="redo">↷ Aldıǵa</button>
+          <button type="button" id="reset" data-text="reset">Qayta</button>
+          <button type="button" id="random" data-text="random">Tosınanlı</button>
+          <button type="button" id="png">PNG</button>
+        </div>
+
+        <div class="media-player" role="region" aria-label="Animation Player">
+          <button type="button" id="prevStepBtn" aria-label="Previous step">⏮</button>
+          <button type="button" id="playPauseBtn" class="primary" data-text="play">▶ Animaciya</button>
+          <button type="button" id="nextStepBtn" aria-label="Next step">⏭</button>
+          <label class="step-scrubber" for="stepSlider">
+            <span data-text="stepWord">Qádem</span>
+            <input id="stepSlider" type="range" min="1" max="4" step="1" value="4">
+            <span id="stepCounter">4 / 4</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Parameter Controls -->
+        <form id="controlsForm" class="studio-card parameters" inert>
+          <h2 data-text="parameters">Parametrler</h2>
+
+          <!-- Live Decimal Readout -->
+          <div class="decimal-readout">
+            <span style="font-size:.86rem;font-weight:700;color:var(--lab-muted)" data-text="decimalLabel">Onlıq bólshek</span>
+            <span class="decimal-readout-val" id="decimalDisplay">0.75</span>
+          </div>
+
+          <!-- Whole part w -->
+          <div class="place-box place-w">
+            <div class="place-box-header">
+              <label for="wholeIn" data-text="wholeLabel">Pútin bólegi (w)</label>
+              <span class="place-pill" id="wholePill">0</span>
+            </div>
+            <div class="slider-controls">
+              <input id="wholeRange" type="range" min="0" max="2" step="1" value="0" aria-label="Whole part">
+              <input id="wholeIn" type="number" min="0" max="2" step="1" value="0" required>
+            </div>
+          </div>
+
+          <!-- Tenths digit t -->
+          <div class="place-box place-t">
+            <div class="place-box-header">
+              <label for="tenthsIn">
+                <span data-text="tenthsLabel">Ondan birler</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">10</span></span>
+              </label>
+              <span class="place-pill" id="tenthsPill">
+                <span class="frac"><span class="frac-num">7</span><span class="frac-den">10</span></span>
+              </span>
+            </div>
+            <div class="slider-controls">
+              <input id="tenthsRange" type="range" min="0" max="9" step="1" value="7" aria-label="Tenths">
+              <input id="tenthsIn" type="number" min="0" max="9" step="1" value="7" required>
+            </div>
+          </div>
+
+          <!-- Hundredths digit h -->
+          <div class="place-box place-h">
+            <div class="place-box-header">
+              <label for="hundredthsIn">
+                <span data-text="hundredthsLabel">Júzden birler</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">100</span></span>
+              </label>
+              <span class="place-pill" id="hundredthsPill">
+                <span class="frac"><span class="frac-num">5</span><span class="frac-den">100</span></span>
+              </span>
+            </div>
+            <div class="slider-controls">
+              <input id="hundredthsRange" type="range" min="0" max="9" step="1" value="5" aria-label="Hundredths">
+              <input id="hundredthsIn" type="number" min="0" max="9" step="1" value="5" required>
+            </div>
+          </div>
+
+          <!-- Benchmark Presets -->
+          <div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--lab-muted);margin-bottom:.3rem" data-text="presetsLabel">Tiykarǵı úlgiler</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-preset="0,5,0">0.5 (<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>)</button>
+              <button type="button" class="preset-btn" data-preset="0,2,5">0.25 (<span class="frac"><span class="frac-num">1</span><span class="frac-den">4</span></span>)</button>
+              <button type="button" class="preset-btn" data-preset="0,7,5">0.75 (<span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span>)</button>
+              <button type="button" class="preset-btn" data-preset="0,2,0">0.2 (<span class="frac"><span class="frac-num">1</span><span class="frac-den">5</span></span>)</button>
+              <button type="button" class="preset-btn" data-preset="0,0,8">0.08 (<span class="frac"><span class="frac-num">2</span><span class="frac-den">25</span></span>)</button>
+              <button type="button" class="preset-btn" data-preset="1,4,0">1.4 (1<span class="frac"><span class="frac-num">2</span><span class="frac-den">5</span></span>)</button>
+            </div>
+          </div>
+
+          <p id="inputError" role="status"></p>
+        </form>
+
+        <!-- Right Visual Models Stage -->
+        <div class="studio-models">
+          <!-- Model 1: Primary 10x10 Decimal Grid & Fraction Conversion -->
+          <article class="studio-card span-all">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
+              <h2 style="margin:0" data-text="primaryModelTitle">Onlıq panjara (10×10) hám bólshek modeli</h2>
+              <span class="step-badge" id="stepStageTitle">4-qádem: Qısqartıw hám juwmaq</span>
+            </div>
+
+            <div class="equation-banner">
+              <output id="equationOutput" aria-live="polite"></output>
+            </div>
+
+            <!-- Interactive 4-Step Pills -->
+            <div class="step-timeline" id="stepPills">
+              <button type="button" class="step-pill" data-step="1" data-text="pill1">1. Razryadlar</button>
+              <button type="button" class="step-pill" data-step="2" data-text="pill2">2. Qosındı</button>
+              <button type="button" class="step-pill" data-step="3" data-text="pill3">3. Júzden bir</button>
+              <button type="button" class="step-pill active" data-step="4" data-text="pill4">4. Qısqartıw</button>
+            </div>
+
+            <svg id="gridStageSvg" class="viz-svg" viewBox="0 0 720 278" role="img"></svg>
+
+            <div class="legend-row" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span><span id="legendW">Pútin birlikler (1)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span><span id="legendT">Ondan birler (1/10)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span><span id="legendH">Júzden birler (1/100)</span></span>
+            </div>
+            <p class="model-note" id="stepExplanation"></p>
+          </article>
+
+          <!-- Model 2: Magnified Number Line -->
+          <article class="studio-card">
+            <h2 data-text="lineModelTitle">San kósheri modeli</h2>
+            <svg id="lineSvg" class="viz-svg" viewBox="0 0 360 185" role="img"></svg>
+            <p class="model-note" id="lineNote"></p>
+          </article>
+
+          <!-- Model 3: Place-Value Columns & Stacked Fractions -->
+          <article class="studio-card">
+            <h2 data-text="placeModelTitle">Razryadlar kestesi modeli</h2>
+            <svg id="placeSvg" class="viz-svg" viewBox="0 0 360 185" role="img"></svg>
+            <p class="model-note" id="placeNote"></p>
+          </article>
+
+          <!-- Mathematical Facts & Properties Summary -->
+          <article class="studio-card span-all">
+            <h2 data-text="factsTitle">Matematikalıq kórsetkishler</h2>
+            <div class="facts-grid">
+              <div class="fact-chip">
+                <span data-text="factSimpleLabel">Qısqartılǵan ápiwayı bólshek</span>
+                <strong id="factSimple"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factHundredthLabel">Júzden bir bólshek túri</span>
+                <strong id="factHundredth"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factRoundLabel">Ondan birge dóńgeleklew</span>
+                <strong id="factRound"></strong>
+              </div>
+              <div class="fact-chip">
+                <span data-text="factPercentLabel">Procent (%) mánisi</span>
+                <strong id="factPercent">75%</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: THEORY -->
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 data-text="theory">Teoriya</h2>
+      <p data-text="theoryIntro"></p>
+      <div class="formula-box" id="theoryFormulas"></div>
+      <ul class="theory-list" id="theoryList"></ul>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 data-text="experiment">Tájiriybe</h2>
+      <p data-text="experimentText"></p>
+      <button type="button" id="csv">CSV</button>
+      <ol id="log"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 data-text="tasks">Tapsırmalar</h2>
+      <ol class="task-list" id="taskList"></ol>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 data-text="assessment">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite"></output>
+      <progress id="progress" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questions"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 data-text="teacher">Muǵallimge</h2>
+      <ul class="teacher-list" id="teacherList"></ul>
+    </section>
+
+    <footer>
+      <button type="button" class="studio-button" id="returnLab" data-text="return" hidden>Laboratoriyalarǵa qaytıw</button>
+    </footer>
+  </main>
+
+  <script>
+/**
+ * ============================================================================
+ * 1. MathKAA Shared Runtime (Query Sync, Theme Sync, Origin-Checked Messaging)
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+  const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+  function parseQuery() {
+    const params = new URLSearchParams(window.location.search || "");
+    const lang = params.get("lang");
+    const theme = params.get("theme");
+    return {
+      lang: ALLOWED_LANGS.has(lang) ? lang : "kaa",
+      theme: ALLOWED_THEMES.has(theme) ? theme : "light"
+    };
+  }
+
+  function applyState(nextLang, nextTheme, onSync) {
+    if (ALLOWED_LANGS.has(nextLang)) {
+      document.documentElement.lang = nextLang;
+    }
+    if (ALLOWED_THEMES.has(nextTheme)) {
+      document.documentElement.setAttribute("data-theme", nextTheme);
+    }
+    if (typeof onSync === "function") {
+      onSync({
+        lang: document.documentElement.lang || "kaa",
+        theme: document.documentElement.getAttribute("data-theme") || "light"
+      });
+    }
+  }
+
+  function init(onSync) {
+    const initial = parseQuery();
+    applyState(initial.lang, initial.theme, onSync);
+
+    window.addEventListener("message", (event) => {
+      if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+        return;
+      }
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+        applyState(data.lang, document.documentElement.getAttribute("data-theme"), onSync);
+      } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+        applyState(document.documentElement.lang, data.theme, onSync);
+      }
+    });
+  }
+
+  window.KAALabShared = { init, parseQuery };
+})();
+
+/**
+ * ============================================================================
+ * 2. MathKAA Studio Helpers (Accessible Tabs, Assessment Engine, File Download)
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  function setupTabs(container) {
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      for (const button of tabs) {
+        const active = button === tab;
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+      }
+    }
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => select(tab);
+      tab.onkeydown = event => {
+        const next = {
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(tabs[next]);
+        tabs[next].focus();
+      };
+    });
+  }
+
+  function download(name, type, content) {
+    const blob = content instanceof Blob ? content : new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function assessment(container, questions, onProgress, onAnswerSound) {
+    const answers = new Map();
+    return function render(language) {
+      const focus = document.activeElement?.id;
+      container.replaceChildren(...questions[language].map(([promptHtml, optionsHtml, correct, explanationHtml], i) => {
+        const card = document.createElement("section");
+        card.className = "studio-quiz-card";
+        const heading = document.createElement("h3");
+        heading.id = "question-" + i;
+        heading.innerHTML = promptHtml;
+        const group = document.createElement("div");
+        group.className = "studio-choices";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", heading.id);
+        const feedback = document.createElement("p");
+        feedback.setAttribute("role", "status");
+        const showFeedback = selection => {
+          feedback.innerHTML = selection === undefined ? "" : (selection === correct ? "✓ " : "✗ ") + explanationHtml;
+        };
+        optionsHtml.forEach((optionHtml, choice) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = heading.id;
+          input.id = heading.id + "-" + choice;
+          input.checked = answers.get(i) === choice;
+          input.onchange = () => {
+            answers.set(i, choice);
+            showFeedback(choice);
+            if (typeof onAnswerSound === "function") {
+              onAnswerSound(choice === correct);
+            }
+            onProgress(answers.size, questions[language].length);
+          };
+          const span = document.createElement("span");
+          span.innerHTML = optionHtml;
+          label.append(input, span);
+          group.append(label);
+        });
+        showFeedback(answers.get(i));
+        card.append(heading, group, feedback);
+        return card;
+      }));
+      if (focus?.startsWith("question-")) document.getElementById(focus)?.focus();
+      onProgress(answers.size, questions[language].length);
+    };
+  }
+
+  window.KAALabStudio = { setupTabs, assessment, download };
+})();
+
+/**
+ * ============================================================================
+ * 3. Offline Synthesized Web Audio Sound Effects (Zero External Files)
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  let ctx = null;
+  let enabled = true;
+
+  function ensureContext() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+    if (!enabled) return;
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  const SoundFX = {
+    isEnabled() {
+      return enabled;
+    },
+    setEnabled(val) {
+      enabled = Boolean(val);
+      if (enabled) tone(523.25, 0.12, "triangle", 0.07);
+    },
+    tick(pitchOffset = 0) {
+      tone(440 + pitchOffset * 18, 0.08, "triangle", 0.06);
+    },
+    step(stepIndex) {
+      const notes = [392.0, 440.0, 523.25, 659.25];
+      const f = notes[(stepIndex - 1) % notes.length] || 440;
+      tone(f, 0.14, "sine", 0.075, 0);
+      if (stepIndex === 4) {
+        tone(523.25, 0.22, "triangle", 0.06, 0.06);
+        tone(659.25, 0.24, "triangle", 0.06, 0.12);
+        tone(783.99, 0.28, "triangle", 0.06, 0.18);
+      }
+    },
+    success() {
+      tone(523.25, 0.16, "triangle", 0.07, 0);
+      tone(659.25, 0.18, "triangle", 0.07, 0.08);
+      tone(783.99, 0.25, "triangle", 0.07, 0.16);
+    },
+    warn() {
+      tone(246.94, 0.14, "sawtooth", 0.05, 0);
+      tone(220.0, 0.18, "sawtooth", 0.05, 0.12);
+    }
+  };
+
+  root.MathKAASound = SoundFX;
+})(globalThis);
+
+/**
+ * ============================================================================
+ * 4. Pure Mathematical Engine for Decimal Fractions (LAB-016)
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  function gcd(x, y) {
+    let a = Math.abs(Math.trunc(x));
+    let b = Math.abs(Math.trunc(y));
+    while (b !== 0) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function analyze(w, t, h) {
+    if (![w, t, h].every(Number.isInteger)) throw new RangeError("NON_INTEGER");
+    if (w < 0 || w > 2) throw new RangeError("INVALID_WHOLE");
+    if (t < 0 || t > 9) throw new RangeError("INVALID_TENTHS");
+    if (h < 0 || h > 9) throw new RangeError("INVALID_HUNDREDTHS");
+
+    const fracHundredths = t * 10 + h;
+    const totalHundredths = w * 100 + fracHundredths;
+
+    // Exact decimal representation without floating point drift
+    const decimalDot = h === 0 ? `${w}.${t}` : `${w}.${t}${h}`;
+    const decimalComma = h === 0 ? `${w},${t}` : `${w},${t}${h}`;
+    const numericVal = totalHundredths / 100;
+
+    // Simplified fractional part
+    const fracGcd = fracHundredths === 0 ? 100 : gcd(fracHundredths, 100);
+    const simpFracNum = fracHundredths === 0 ? 0 : fracHundredths / fracGcd;
+    const simpFracDen = fracHundredths === 0 ? 1 : 100 / fracGcd;
+
+    // Simplified improper fraction
+    const impGcd = totalHundredths === 0 ? 100 : gcd(totalHundredths, 100);
+    const simpImpNum = totalHundredths === 0 ? 0 : totalHundredths / impGcd;
+    const simpImpDen = totalHundredths === 0 ? 1 : 100 / impGcd;
+
+    // Rounding to nearest tenth (round half up: h >= 5 rounds up)
+    const roundedTenthsTotal = w * 10 + t + (h >= 5 ? 1 : 0);
+    const roundWhole = Math.floor(roundedTenthsTotal / 10);
+    const roundTenth = roundedTenthsTotal % 10;
+    const roundedDecimal = `${roundWhole}.${roundTenth}`;
+
+    return {
+      w,
+      t,
+      h,
+      fracHundredths,
+      totalHundredths,
+      decimalDot,
+      decimalComma,
+      numericVal,
+      fracGcd,
+      simpFracNum,
+      simpFracDen,
+      simpImpNum,
+      simpImpDen,
+      roundWhole,
+      roundTenth,
+      roundedDecimal,
+      percent: totalHundredths
+    };
+  }
+
+  const model = Object.freeze({ gcd, analyze });
+  if (typeof module === "object" && module.exports) module.exports = model;
+  else root.DecimalFractionsLab = model;
+})(globalThis);
+
+/**
+ * ============================================================================
+ * 5. Interactive UI, Stacked Fraction Renderer & Step Media Controller
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  /**
+   * Renders a true stacked numerator / denominator HTML fraction.
+   */
+  function fracHTML(num, den) {
+    return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+  }
+
+  function mixedHTML(whole, num, den) {
+    if (num === 0) return `<span class="mixed-whole">${whole}</span>`;
+    if (whole === 0) return fracHTML(num, den);
+    return `<span class="mixed-frac"><span class="mixed-whole">${whole}</span>${fracHTML(num, den)}</span>`;
+  }
+
+  /**
+   * Renders a stacked fraction inside SVG at center (x, y).
+   */
+  function svgFrac(x, y, whole, num, den, fill, size = 14) {
+    const parts = [];
+    let fx = x;
+    if (whole !== null && whole !== 0) {
+      const wOffset = num > 0 ? -14 : 0;
+      parts.push(`<text x="${(x + wOffset).toFixed(1)}" y="${(y + 5).toFixed(1)}" fill="${fill}" font-size="${size + 2}" font-weight="800" text-anchor="middle">${whole}</text>`);
+      if (num === 0) return parts.join("");
+      fx = x + 10;
+    } else if (whole === 0 && num === 0) {
+      parts.push(`<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" fill="${fill}" font-size="${size + 2}" font-weight="800" text-anchor="middle">0</text>`);
+      return parts.join("");
+    }
+    const barHalf = Math.max(12, String(Math.max(num, den)).length * 4.6 + 4);
+    parts.push(`<text x="${fx.toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="${fill}" font-size="${size}" font-weight="800" text-anchor="middle">${num}</text>`);
+    parts.push(`<line x1="${(fx - barHalf).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(fx + barHalf).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${fill}" stroke-width="1.8"/>`);
+    parts.push(`<text x="${fx.toFixed(1)}" y="${(y + size + 1).toFixed(1)}" fill="${fill}" font-size="${size}" font-weight="800" text-anchor="middle">${den}</text>`);
+    return parts.join("");
+  }
+
+  function svgRect(x, y, w, h, fill, stroke, extra = "") {
+    return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${Math.max(0, w).toFixed(2)}" height="${Math.max(0, h).toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="1" ${extra}/>`;
+  }
+
+  function svgText(x, y, text, fill, size = 13, anchor = "middle", weight = "700") {
+    return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${text}</text>`;
+  }
+
+  const i18n = {
+    kaa: {
+      title: "Onlıq bólshekler",
+      grade: "5–6-klass",
+      theory: "Teoriya",
+      simulation: "Simulyaciya",
+      experiment: "Tájiriybe",
+      tasks: "Tapsırmalar",
+      assessment: "Bilimdi tekseriw",
+      teacher: "Muǵallimge",
+      undo: "↶ Artqa",
+      redo: "↷ Aldıǵa",
+      reset: "Qayta",
+      random: "Tosınanlı",
+      play: "▶ Animaciya",
+      pause: "⏸ Toqtatıw",
+      stepWord: "Qádem",
+      parameters: "Parametrler",
+      decimalLabel: "Onlıq bólshek",
+      wholeLabel: "Pútin bólegi (w)",
+      tenthsLabel: "Ondan birler",
+      hundredthsLabel: "Júzden birler",
+      presetsLabel: "Tiykarǵı úlgiler",
+      primaryModelTitle: "Onlıq panjara (10×10) hám bólshek modeli",
+      lineModelTitle: "San kósheri modeli",
+      placeModelTitle: "Razryadlar kestesi modeli",
+      factsTitle: "Matematikalıq kórsetkishler",
+      factSimpleLabel: "Qısqartılǵan ápiwayı bólshek",
+      factHundredthLabel: "Júzden bir bólshek túri",
+      factRoundLabel: "Ondan birge dóńgeleklew",
+      factPercentLabel: "Procent (%) mánisi",
+      pill1: "1. Razryadlar",
+      pill2: "2. Qosındı",
+      pill3: "3. Júzden bir",
+      pill4: "4. Qısqartıw",
+      legendW: "Pútin birlikler (1)",
+      legendT: "Ondan birler",
+      legendH: "Júzden birler",
+      return: "Laboratoriyalarǵa qaytıw",
+      fullscreen: "Tolıq ekran",
+      soundToggle: "Dawıs effektleri",
+      themeToggle: "Temanı almastırıw",
+      errRange: "Pútin (0…2), ondan bir (0…9) hám júzden bir (0…9) ushın durıs pútin sanlardı kiritiń.",
+      stage1: "1-qádem: 10×10 panjarada razryadlardı ajıratıw",
+      stage2: "2-qádem: Razryadlı bólshekler qosındısına jayıw",
+      stage3: "3-qádem: Bólimi 100 bolǵan bólshekke biriktiriw",
+      stage4: "4-qádem: Qısqartıw hám juwmaqlawshı teńlik",
+      exp1: "10×10 kvadrat 100 teń bólekke bólingen: hárbir baǵana ondan bir (10 kletka), al hárbir kletka júzden bir úles. Kletkalarǵa basıp mánisti ózgertiwińiz múmkin.",
+      exp2: "Ondan bir baǵanalardı júzden birlerge maydalaymız: hárbir 1/10 baǵana 10/100 kletkaǵa teń.",
+      exp3: "Barlıq boyalǵan kletkalardı qosıp, bólimi 100 bolǵan ápiwayı bólshek túrinde jazamız.",
+      exp4: "Alım hám bólimdi EÚUB arqalı qısqartıp, eń ápiwayı bólshek kórinisin alamız.",
+      lineNote: "San kósherinde pútin aralıq 10 ondan birge hám 100 júzden birge bólingen.",
+      placeNote: "Hárbir razryad birlikleriniń bólshek mánisi kórsetilgen.",
+      colOnes: "Birlikler",
+      colTenths: "Ondan birler",
+      colHundredths: "Júzden birler",
+      theoryIntro: "Bólimi 10, 100, 1000, … bolǵan ápiwayı bólsheklerdi bólimsiz, útir (yamasa noqat) járdeminde jazıwǵa boladı — olar onlıq bólshekler dep ataladı:",
+      experimentText: "Parametrlerdi yamasa 10×10 panjara kletkaların ózgertip, onlıq hám ápiwayı bólshekler baylanısın izertleń. Jurnal maǵlıwmatların CSV formatında júklep alıw múmkin.",
+      teacher1: "Oquwshılarǵa 10×10 panjarada 1 baǵananıń 10 kletkaǵa teń ekenin kórsetip, ne ushın 0.3 = 0.30 ekenin dálilleń.",
+      teacher2: "San kósherinde 0.25 penen 0.3 sanların salıstırıp, «cifrlar kóp bolsa bólshek úlken» degen qáte túsinikti joq etiwge járdem beriń.",
+      teacher3: "4-qádemde 0.5, 0.25, 0.75, 0.2 sıyaqlı tiykarǵı onlıq bólsheklerdi tez qısqartıwdı shınıqtırıń."
+    },
+    uz: {
+      title: "O‘nli kasrlar",
+      grade: "5–6-sinf",
+      theory: "Nazariya",
+      simulation: "Simulyatsiya",
+      experiment: "Tajriba",
+      tasks: "Topshiriqlar",
+      assessment: "Bilimni tekshirish",
+      teacher: "O‘qituvchiga",
+      undo: "↶ Ortga",
+      redo: "↷ Oldinga",
+      reset: "Qayta",
+      random: "Tasodifiy",
+      play: "▶ Animatsiya",
+      pause: "⏸ To‘xtatish",
+      stepWord: "Qadam",
+      parameters: "Parametrlar",
+      decimalLabel: "O‘nli kasr",
+      wholeLabel: "Butun qismi (w)",
+      tenthsLabel: "O‘ndan birlar",
+      hundredthsLabel: "Yuzdan birlar",
+      presetsLabel: "Asosiy namunalar",
+      primaryModelTitle: "O‘nli panjara (10×10) va kasr modeli",
+      lineModelTitle: "Son o‘qi modeli",
+      placeModelTitle: "Xonalar jadvali modeli",
+      factsTitle: "Matematik ko‘rsatkichlar",
+      factSimpleLabel: "Qisqartirilgan oddiy kasr",
+      factHundredthLabel: "Yuzdan bir kasr ko‘rinishi",
+      factRoundLabel: "O‘ndan birgacha yaxlitlash",
+      factPercentLabel: "Foiz (%) qiymati",
+      pill1: "1. Xonalar",
+      pill2: "2. Yig‘indi",
+      pill3: "3. Yuzdan bir",
+      pill4: "4. Qisqartirish",
+      legendW: "Butun birliklar (1)",
+      legendT: "O‘ndan birlar",
+      legendH: "Yuzdan birlar",
+      return: "Laboratoriyalarga qaytish",
+      fullscreen: "To‘liq ekran",
+      soundToggle: "Tovush effektlari",
+      themeToggle: "Mavzuni almashtirish",
+      errRange: "Butun (0…2), o‘ndan bir (0…9) va yuzdan bir (0…9) uchun butun sonlarni kiriting.",
+      stage1: "1-qadam: 10×10 panjarada xonalarni ajratish",
+      stage2: "2-qadam: Xona qo‘shiluvchilari yig‘indisiga yoyish",
+      stage3: "3-qadam: Maxraji 100 bo‘lgan kasrga birlashtirish",
+      stage4: "4-qadam: Qisqartirish va yakuniy tenglik",
+      exp1: "10×10 kvadrat 100 teng bo‘lakka bo‘lingan: har bir ustun o‘ndan bir (10 katak), har bir katak esa yuzdan bir ulush. Kataklarga bosib qiymatni o‘zgartirishingiz mumkin.",
+      exp2: "O‘ndan bir ustunlarni yuzdan birlarga maydalaymiz: har bir ustun 10 ta yuzdan bir katakka teng.",
+      exp3: "Barcha bo‘yalgan kataklarni qo‘shib, maxraji 100 bo‘lgan oddiy kasr ko‘rinishida yozamiz.",
+      exp4: "Surat va maxrajni EKUB orqali qisqartirib, eng sodda kasr ko‘rinishini olamiz.",
+      lineNote: "Son o‘qida butun oraliq 10 ta o‘ndan birga va 100 ta yuzdan birga bo‘lingan.",
+      placeNote: "Har bir xona birliklarining kasr qiymati ko‘rsatilgan.",
+      colOnes: "Birliklar",
+      colTenths: "O‘ndan birlar",
+      colHundredths: "Yuzdan birlar",
+      theoryIntro: "Maxraji 10, 100, 1000, … bo‘lgan oddiy kasrlarni maxrajsiz, vergul (yoki nuqta) yordamida yozish mumkin — ular o‘nli kasrlar deyiladi:",
+      experimentText: "Parametrlarni yoki 10×10 panjara kataklarini o‘zgartirib, o‘nli va oddiy kasrlar bog‘lanishini o‘rganing. Jurnal ma’lumotlarini CSV formatida yuklab olish mumkin.",
+      teacher1: "O‘quvchilarga 10×10 panjarada 1 ustun 10 katakka teng ekanini ko‘rsatib, nega 0.3 = 0.30 ekanini isbotlang.",
+      teacher2: "Son o‘qida 0.25 va 0.3 sonlarini taqqoslab, «raqamlari ko‘p bo‘lsa kasr katta» degan noto‘g‘ri tasavvurni bartaraf eting.",
+      teacher3: "4-qadamda 0.5, 0.25, 0.75, 0.2 kabi asosiy o‘nli kasrlarni tez qisqartirishni mashq qildiring."
+    },
+    ru: {
+      title: "Десятичные дроби",
+      grade: "5–6 класс",
+      theory: "Теория",
+      simulation: "Симуляция",
+      experiment: "Эксперимент",
+      tasks: "Задания",
+      assessment: "Проверка знаний",
+      teacher: "Учителю",
+      undo: "↶ Назад",
+      redo: "↷ Вперёд",
+      reset: "Сбросить",
+      random: "Случайно",
+      play: "▶ Анимация",
+      pause: "⏸ Пауза",
+      stepWord: "Шаг",
+      parameters: "Параметры",
+      decimalLabel: "Десятичная дробь",
+      wholeLabel: "Целая часть (w)",
+      tenthsLabel: "Десятые",
+      hundredthsLabel: "Сотые",
+      presetsLabel: "Базовые примеры",
+      primaryModelTitle: "Десятичная сетка (10×10) и дробная модель",
+      lineModelTitle: "Модель числовой оси",
+      placeModelTitle: "Модель разрядной таблицы",
+      factsTitle: "Математические показатели",
+      factSimpleLabel: "Сокращённая обыкновенная дробь",
+      factHundredthLabel: "Запись со знаменателем 100",
+      factRoundLabel: "Округление до десятых",
+      factPercentLabel: "Значение в процентах (%)",
+      pill1: "1. Разряды",
+      pill2: "2. Сумма",
+      pill3: "3. Сотые",
+      pill4: "4. Сокращение",
+      legendW: "Целые единицы (1)",
+      legendT: "Десятые доли",
+      legendH: "Сотые доли",
+      return: "Вернуться к лабораториям",
+      fullscreen: "Полный экран",
+      soundToggle: "Звуковые эффекты",
+      themeToggle: "Переключить тему",
+      errRange: "Введите целые значения для целой части (0…2), десятых (0…9) и сотых (0…9).",
+      stage1: "Шаг 1: Выделение разрядов на сетке 10×10",
+      stage2: "Шаг 2: Разложение на сумму разрядных дробей",
+      stage3: "Шаг 3: Объединение в дробь со знаменателем 100",
+      stage4: "Шаг 4: Сокращение дроби и итоговое равенство",
+      exp1: "Квадрат 10×10 разделён на 100 равных клеток: каждый столбец — одна десятая (10 клеток), а каждая клетка — одна сотая. Нажимайте на клетки сетки.",
+      exp2: "Дробим столбцы десятых на сотые доли: каждый столбец содержит ровно 10 сотых клеток.",
+      exp3: "Складываем все закрашенные клетки и записываем обыкновенную дробь со знаменателем 100.",
+      exp4: "Сокращаем числитель и знаменатель на НОД, получая несократимую обыкновенную дробь.",
+      lineNote: "На числовой оси единичный отрезок разделён на 10 десятых и 100 сотых долей.",
+      placeNote: "Показано дробное значение каждого разряда числа.",
+      colOnes: "Единицы",
+      colTenths: "Десятые",
+      colHundredths: "Сотые",
+      theoryIntro: "Обыкновенные дроби со знаменателями 10, 100, 1000, … можно записывать без знаменателя с помощью запятой (или точки) — такие числа называют десятичными дробями:",
+      experimentText: "Меняйте параметры или нажимайте на клетки сетки 10×10, исследуя связь десятичных и обыкновенных дробей. Журнал можно выгрузить в CSV.",
+      teacher1: "Покажите ученикам на сетке 10×10, что 1 столбец равен 10 клеткам, доказывая равенство 0.3 = 0.30.",
+      teacher2: "Сравните на числовой оси числа 0.25 и 0.3, чтобы устранить типичную ошибку «больше цифр — больше число».",
+      teacher3: "На 4-м шаге отработайте быстрый перевод базовых дробей (0.5, 0.25, 0.75, 0.2) в несократимые обыкновенные."
+    }
+  };
+
+  function buildRichContent(language) {
+    const f = (n, d) => fracHTML(n, d);
+    const m = (w, n, d) => mixedHTML(w, n, d);
+
+    if (language === "kaa") {
+      return {
+        formulas: `<span>0.1 = ${f(1, 10)}</span> <span>0.01 = ${f(1, 100)}</span> <span>w.th = w + ${f("t", 10)} + ${f("h", 100)} = ${m("w", "10t + h", 100)}</span>`,
+        theoryRules: [
+          `<strong>Razryadlar:</strong> Útirden keyingi birinshi cifr ondan birlerdi (${f(1, 10)}), ekinshi cifr júzden birlerdi (${f(1, 100)}) bildiredi.`,
+          `<strong>Ápiwayı bólshekke aylandırıw:</strong> Onlıq bólshektiń pútin bólegin jazıp, bólshek bóleginiń alımına útirden keyingi sandı, al bólimine 10 yamasa 100 jazamız. Mısalı: 0.75 = ${f(75, 100)} = ${f(3, 4)}.`,
+          `<strong>Sońǵı noller qásiyeti:</strong> Onlıq bólshektiń oń jaq shetine noller jazılsa yamasa alıp taslansa, onıń mánisi ózgermeydi: 0.4 = 0.40 (${f(4, 10)} = ${f(40, 100)}).`,
+          `<strong>Dóńgeleklew:</strong> Ondan birge shekem dóńgeleklewde júzden bir cifrı 5 yamasa onnan úlken bolsa, ondan bir cifrı 1 ge arttırıladı.`
+        ],
+        tasks: [
+          `1. Slayderler arqalı <strong>0.75</strong> sanın ornatıń. 10×10 panjarada 75 kletka qalay ${f(75, 100)} hám ${f(3, 4)} bólshegine teń bolıwın baqlań.`,
+          `2. <strong>0.4</strong> (t = 4, h = 0) hám <strong>0.40</strong> mánislerin salıstırıń: ${f(4, 10)} = ${f(40, 100)} = ${f(2, 5)} teńligin tekseriń.`,
+          `3. 10×10 panjarada tek 8 kletka boyap (<strong>0.08</strong>), onıń ${f(8, 100)} = ${f(2, 25)} ekenin hám ondan birge dóńgeleklegende 0.1 shıǵıwın anıqlań.`,
+          `4. Pútin bólegin w = 1, ondan birin t = 2, júzden birin h = 5 qoyıp, <strong>1.25</strong> = ${m(1, 25, 100)} = ${m(1, 1, 4)} ekenin tekseriń.`
+        ],
+        quiz: [
+          [`0.75 onlıq bólsheginiń qısqartılǵan ápiwayı bólshek túri qaysı?`, [`${f(3, 4)}`, `${f(7, 5)}`, `${f(75, 10)}`], 0, `0.75 = ${f(75, 100)} = ${f(3, 4)}.`],
+          [`${f(2, 5)} ápiwayı bólshegin onlıq bólshek túrinde jazıń.`, [`0.4`, `0.25`, `0.5`], 0, `${f(2, 5)} = ${f(4, 10)} = 0.4.`],
+          [`1 + ${f(3, 10)} + ${f(7, 100)} qosındısı qaysı onlıq bólshekke teń?`, [`1.37`, `1.73`, `13.7`], 0, `1 + ${f(30, 100)} + ${f(7, 100)} = 1.37.`],
+          [`0.46 sanın ondan birlerge shekem dóńgelekleń.`, [`0.5`, `0.4`, `0.45`], 0, `Júzden bir cifrı 6 ≥ 5 bolǵanlıqtan, 0.46 ≈ 0.5.`],
+          [`Qaysı teńlik durıs?`, [`0.3 = ${f(30, 100)}`, `0.03 = ${f(3, 10)}`, `0.30 = ${f(3, 100)}`], 0, `0.3 = ${f(3, 10)} = ${f(30, 100)}.`]
+        ]
+      };
+    }
+
+    if (language === "uz") {
+      return {
+        formulas: `<span>0.1 = ${f(1, 10)}</span> <span>0.01 = ${f(1, 100)}</span> <span>w.th = w + ${f("t", 10)} + ${f("h", 100)} = ${m("w", "10t + h", 100)}</span>`,
+        theoryRules: [
+          `<strong>Xonalar:</strong> Verguldan keyingi birinchi raqam o‘ndan birlarni (${f(1, 10)}), ikkinchi raqam yuzdan birlarni (${f(1, 100)}) bildiradi.`,
+          `<strong>Oddiy kasrga aylantirish:</strong> O‘nli kasrning butun qismini yozib, kasr qismi suratiga verguldan keyingi sonni, maxrajiga esa 10 yoki 100 yozamiz. Masalan: 0.75 = ${f(75, 100)} = ${f(3, 4)}.`,
+          `<strong>Oxirgi nollar xossasi:</strong> O‘nli kasrning o‘ng tomoniga nollar yozilsa yoki olib tashlansa, uning qiymati o‘zgarmaydi: 0.4 = 0.40 (${f(4, 10)} = ${f(40, 100)}).`,
+          `<strong>Yaxlitlash:</strong> O‘ndan birlargacha yaxlitlashda yuzdan bir raqami 5 yoki undan katta bo‘lsa, o‘ndan bir raqami 1 ga orttiriladi.`
+        ],
+        tasks: [
+          `1. Slayderlar yordamida <strong>0.75</strong> sonini o‘rnating. 10×10 panjarada 75 katak qanday qilib ${f(75, 100)} va ${f(3, 4)} kasriga teng bo‘lishini kuzating.`,
+          `2. <strong>0.4</strong> (t = 4, h = 0) va <strong>0.40</strong> qiymatlarini solishtiring: ${f(4, 10)} = ${f(40, 100)} = ${f(2, 5)} tengligini tekshiring.`,
+          `3. 10×10 panjarada faqat 8 katak bo‘yab (<strong>0.08</strong>), uning ${f(8, 100)} = ${f(2, 25)} ekanini va o‘ndan birgacha yaxlitlanganda 0.1 chiqishini aniqlang.`,
+          `4. Butun qismini w = 1, o‘ndan birini t = 2, yuzdan birini h = 5 qo‘yib, <strong>1.25</strong> = ${m(1, 25, 100)} = ${m(1, 1, 4)} ekanini tekshiring.`
+        ],
+        quiz: [
+          [`0.75 o‘nli kasrining qisqartirilgan oddiy kasr ko‘rinishi qaysi?`, [`${f(3, 4)}`, `${f(7, 5)}`, `${f(75, 10)}`], 0, `0.75 = ${f(75, 100)} = ${f(3, 4)}.`],
+          [`${f(2, 5)} oddiy kasrini o‘nli kasr ko‘rinishida yozing.`, [`0.4`, `0.25`, `0.5`], 0, `${f(2, 5)} = ${f(4, 10)} = 0.4.`],
+          [`1 + ${f(3, 10)} + ${f(7, 100)} yig‘indisi qaysi o‘nli kasrga teng?`, [`1.37`, `1.73`, `13.7`], 0, `1 + ${f(30, 100)} + ${f(7, 100)} = 1.37.`],
+          [`0.46 sonini o‘ndan birlargacha yaxlitlang.`, [`0.5`, `0.4`, `0.45`], 0, `Yuzdan bir raqami 6 ≥ 5 bo‘lgani uchun 0.46 ≈ 0.5.`],
+          [`Qaysi tenglik to‘g‘ri?`, [`0.3 = ${f(30, 100)}`, `0.03 = ${f(3, 10)}`, `0.30 = ${f(3, 100)}`], 0, `0.3 = ${f(3, 10)} = ${f(30, 100)}.`]
+        ]
+      };
+    }
+
+    return {
+      formulas: `<span>0.1 = ${f(1, 10)}</span> <span>0.01 = ${f(1, 100)}</span> <span>w.th = w + ${f("t", 10)} + ${f("h", 100)} = ${m("w", "10t + h", 100)}</span>`,
+      theoryRules: [
+        `<strong>Разряды:</strong> Первая цифра после запятой обозначает десятые (${f(1, 10)}), вторая цифра — сотые (${f(1, 100)}).`,
+        `<strong>Перевод в обыкновенную дробь:</strong> Записываем целую часть, в числитель дробной части ставим число после запятой, а в знаменатель — 10 или 100. Например: 0.75 = ${f(75, 100)} = ${f(3, 4)}.`,
+        `<strong>Свойство нулей на конце:</strong> Если в конце десятичной дроби приписать или отбросить нули, её значение не изменится: 0.4 = 0.40 (${f(4, 10)} = ${f(40, 100)}).`,
+        `<strong>Округление:</strong> При округлении до десятых, если цифра сотых равна 5 или больше, цифра десятых увеличивается на 1.`
+      ],
+      tasks: [
+        `1. С помощью слайдеров задайте число <strong>0.75</strong>. Проследите на сетке 10×10, как 75 клеток соответствуют ${f(75, 100)} и ${f(3, 4)}.`,
+        `2. Сравните значения <strong>0.4</strong> (t = 4, h = 0) и <strong>0.40</strong>: убедитесь в равенстве ${f(4, 10)} = ${f(40, 100)} = ${f(2, 5)}.`,
+        `3. Закрасьте на сетке 10×10 ровно 8 клеток (<strong>0.08</strong>), проверьте перевод ${f(8, 100)} = ${f(2, 25)} и округление до десятых (0.1).`,
+        `4. Задайте w = 1, t = 2, h = 5 и проверьте равенство <strong>1.25</strong> = ${m(1, 25, 100)} = ${m(1, 1, 4)}.`
+      ],
+      quiz: [
+        [`Какая несократимая обыкновенная дробь соответствует числу 0.75?`, [`${f(3, 4)}`, `${f(7, 5)}`, `${f(75, 10)}`], 0, `0.75 = ${f(75, 100)} = ${f(3, 4)}.`],
+        [`Запишите обыкновенную дробь ${f(2, 5)} в виде десятичной.`, [`0.4`, `0.25`, `0.5`], 0, `${f(2, 5)} = ${f(4, 10)} = 0.4.`],
+        [`Чему равна сумма 1 + ${f(3, 10)} + ${f(7, 100)}?`, [`1.37`, `1.73`, `13.7`], 0, `1 + ${f(30, 100)} + ${f(7, 100)} = 1.37.`],
+        [`Округлите число 0.46 до десятых.`, [`0.5`, `0.4`, `0.45`], 0, `Цифра сотых 6 ≥ 5, поэтому 0.46 ≈ 0.5.`],
+        [`Какое равенство верно?`, [`0.3 = ${f(30, 100)}`, `0.03 = ${f(3, 10)}`, `0.30 = ${f(3, 100)}`], 0, `0.3 = ${f(3, 10)} = ${f(30, 100)}.`]
+      ]
+    };
+  }
+
+  const quizData = {
+    kaa: buildRichContent("kaa").quiz,
+    uz: buildRichContent("uz").quiz,
+    ru: buildRichContent("ru").quiz
+  };
+
+  const studio = window.KAALabStudio;
+  studio.setupTabs(document.querySelector(".lab-tabs"));
+  const renderQuiz = studio.assessment(
+    $("questions"),
+    quizData,
+    (answered, total) => {
+      $("progress").value = answered;
+      $("quizProgress").textContent = answered + " / " + total;
+    },
+    isCorrect => {
+      if (isCorrect) window.MathKAASound.success();
+      else window.MathKAASound.warn();
+    }
+  );
+
+  const initial = { w: 0, t: 7, h: 5, step: 4 };
+  let state = { ...initial };
+  let lang = "kaa";
+  let playTimer = null;
+  const history = [];
+  const future = [];
+  const log = [];
+
+  /* --------------------------------------------------------------------------
+     Render Model 1: 10x10 Decimal Grid & Stacked Fraction Steps (SVG)
+     -------------------------------------------------------------------------- */
+  function renderGridStage(res, step) {
+    const svg = $("gridStageSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const surface = cs.getPropertyValue("--lab-surface").trim() || "#ffffff";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const blue = "#2563eb";
+    const teal = "#0d9488";
+    const amber = "#f59e0b";
+
+    const out = [`<rect width="720" height="278" rx="12" fill="${bg}"/>`];
+
+    // Left: Whole unit blocks (if w > 0) + Interactive 10x10 Hundredths Grid
+    let gridX = 46;
+    const gridY = 34;
+    const gridSize = 200;
+
+    if (res.w > 0) {
+      gridX = 112;
+      const wSize = 54;
+      for (let wi = 0; wi < res.w; wi++) {
+        const wy = gridY + wi * (wSize + 14);
+        out.push(svgRect(34, wy, wSize, wSize, amber, textCol, `rx="6"`));
+        out.push(svgText(34 + wSize / 2, wy + wSize / 2 + 5, "1", "#ffffff", 16, "middle", "800"));
+      }
+    }
+
+    // 10x10 Grid background
+    out.push(svgRect(gridX, gridY, gridSize, gridSize, surface, borderCol, `rx="4"`));
+    const cell = gridSize / 10;
+    const tenthsCells = res.t * 10;
+    const totalShaded = res.fracHundredths;
+
+    for (let col = 0; col < 10; col++) {
+      for (let row = 0; row < 10; row++) {
+        const idx = col * 10 + row; // 0..99 column-major
+        let fill = "transparent";
+        if (idx < tenthsCells) {
+          fill = blue;
+        } else if (idx < totalShaded) {
+          fill = teal;
+        }
+        const cx = gridX + col * cell;
+        const cy = gridY + row * cell;
+        out.push(svgRect(cx, cy, cell, cell, fill, borderCol, `class="grid-cell" data-cell-idx="${idx + 1}"`));
+      }
+    }
+
+    // Column dividers (emphasize tenths on Step 1)
+    for (let c = 1; c < 10; c++) {
+      const lx = gridX + c * cell;
+      const strokeW = step === 1 ? 1.8 : 0.9;
+      out.push(`<line x1="${lx}" y1="${gridY}" x2="${lx}" y2="${gridY + gridSize}" stroke="${textCol}" stroke-width="${strokeW}" stroke-opacity="${step === 1 ? 0.55 : 0.22}"/>`);
+    }
+
+    // Step 4: Highlight simplified factor groups on the 10x10 grid when fracGcd > 1
+    if (step === 4 && res.fracHundredths > 0 && res.fracGcd > 1) {
+      const groupSize = res.fracGcd;
+      const numGroups = 100 / groupSize;
+      // Draw subtle dashed boundaries every groupSize cells if it divides 10 cleanly (e.g. 10, 20, 25, 50)
+      if (groupSize === 25) {
+        // 4 quadrants of 5x5
+        out.push(`<line x1="${gridX + 100}" y1="${gridY}" x2="${gridX + 100}" y2="${gridY + 200}" stroke="${amber}" stroke-width="2.5" stroke-dasharray="5 3"/>`);
+        out.push(`<line x1="${gridX}" y1="${gridY + 100}" x2="${gridX + 200}" y2="${gridY + 100}" stroke="${amber}" stroke-width="2.5" stroke-dasharray="5 3"/>`);
+      } else if (groupSize === 50) {
+        out.push(`<line x1="${gridX + 100}" y1="${gridY}" x2="${gridX + 100}" y2="${gridY + 200}" stroke="${amber}" stroke-width="2.5" stroke-dasharray="5 3"/>`);
+      } else if (groupSize === 20) {
+        for (let k = 2; k < 10; k += 2) {
+          out.push(`<line x1="${gridX + k * cell}" y1="${gridY}" x2="${gridX + k * cell}" y2="${gridY + 200}" stroke="${amber}" stroke-width="2.2" stroke-dasharray="4 3"/>`);
+        }
+      } else if (groupSize === 10) {
+        for (let k = 1; k < 10; k++) {
+          out.push(`<line x1="${gridX + k * cell}" y1="${gridY}" x2="${gridX + k * cell}" y2="${gridY + 200}" stroke="${amber}" stroke-width="1.8" stroke-dasharray="3 3"/>`);
+        }
+      }
+      void numGroups;
+    }
+
+    out.push(svgText(gridX + gridSize / 2, gridY + gridSize + 22, `${res.fracHundredths} / 100`, mutedCol, 13, "middle", "700"));
+
+    // Right Panel: Step-by-Step Stacked Fraction Diagram
+    const rx0 = 345;
+    out.push(`<line x1="330" y1="22" x2="330" y2="256" stroke="${borderCol}" stroke-dasharray="4 4"/>`);
+
+    // Decimal headline on right
+    out.push(svgText(525, 42, `${res.decimalDot}  (${res.decimalComma})`, textCol, 22, "middle", "800"));
+
+    // Step 1: Individual Place Cards with stacked numerator/denominator
+    if (step >= 1) {
+      const cardW = 104;
+      const cardH = 68;
+      const cy = 62;
+
+      // Whole card
+      out.push(svgRect(rx0, cy, cardW, cardH, surface, amber, `rx="8"`));
+      out.push(svgText(rx0 + cardW / 2, cy + 20, "w", mutedCol, 12));
+      out.push(svgText(rx0 + cardW / 2, cy + 48, String(res.w), amber, 20, "middle", "800"));
+
+      // Tenths card
+      out.push(svgRect(rx0 + 118, cy, cardW, cardH, surface, blue, `rx="8"`));
+      out.push(svgFrac(rx0 + 118 + cardW / 2, cy + 34, null, res.t, 10, blue, 15));
+
+      // Hundredths card
+      out.push(svgRect(rx0 + 236, cy, cardW, cardH, surface, teal, `rx="8"`));
+      out.push(svgFrac(rx0 + 236 + cardW / 2, cy + 34, null, res.h, 100, teal, 15));
+    }
+
+    // Step 2: Expanded Place-Value Sum with stacked fractions
+    if (step >= 2) {
+      out.push(svgText(370, 166, "=", textCol, 18, "middle", "800"));
+      out.push(svgText(405, 166, String(res.w), amber, 17, "middle", "800"));
+      out.push(svgText(432, 166, "+", textCol, 16));
+      out.push(svgFrac(468, 161, null, res.t, 10, blue, 14));
+      out.push(svgText(504, 166, "+", textCol, 16));
+      out.push(svgFrac(545, 161, null, res.h, 100, teal, 14));
+    }
+
+    // Step 3 & 4: Combined /100 and Simplified Fraction
+    if (step >= 3) {
+      out.push(svgText(370, 226, "=", textCol, 18, "middle", "800"));
+      out.push(svgFrac(430, 221, res.w, res.fracHundredths, 100, teal, 15));
+    }
+
+    if (step === 4) {
+      out.push(svgText(495, 226, "=", textCol, 18, "middle", "800"));
+      out.push(svgRect(520, 194, 145, 54, surface, amber, `rx="8"`));
+      out.push(svgFrac(592, 221, res.w, res.simpFracNum, res.simpFracDen, amber, 16));
+    }
+
+    svg.setAttribute("aria-label", `${res.decimalDot} = ${res.w} + ${res.t}/10 + ${res.h}/100`);
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Render Model 2: Magnified Number Line (SVG)
+     -------------------------------------------------------------------------- */
+  function renderNumberLine(res, step) {
+    const svg = $("lineSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+
+    const x0 = 28;
+    const x1 = 332;
+    const width = x1 - x0;
+    const yTop = 58;
+    const yBot = 142;
+
+    const out = [
+      `<rect width="360" height="185" rx="10" fill="${bg}"/>`,
+      // Top axis: [w, w + 1] divided into 10 tenths
+      `<line x1="${x0}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="${textCol}" stroke-width="2"/>`
+    ];
+
+    for (let i = 0; i <= 10; i++) {
+      const tx = x0 + (i / 10) * width;
+      const isEnd = i === 0 || i === 10;
+      out.push(`<line x1="${tx.toFixed(2)}" y1="${yTop - (isEnd ? 8 : 5)}" x2="${tx.toFixed(2)}" y2="${yTop + (isEnd ? 8 : 5)}" stroke="${textCol}" stroke-width="${isEnd ? 2 : 1.2}"/>`);
+      if (isEnd || i === res.t) {
+        const lbl = i === 0 ? String(res.w) : i === 10 ? String(res.w + 1) : `${res.w}.${i}`;
+        out.push(svgText(tx, yTop - 13, lbl, i === res.t && !isEnd ? "#2563eb" : textCol, 11));
+      }
+    }
+
+    // Highlighted tenth segment [w + t/10, w + (t+1)/10]
+    const segStart = x0 + (res.t / 10) * width;
+    const segEnd = x0 + ((res.t + 1) / 10) * width;
+    out.push(`<line x1="${segStart.toFixed(2)}" y1="${yTop}" x2="${segEnd.toFixed(2)}" y2="${yTop}" stroke="#2563eb" stroke-width="4.5"/>`);
+
+    // Magnifier trapezoid connecting [w + t/10, w + (t+1)/10] down to bottom hundredths axis
+    if (step >= 2) {
+      out.push(`<polygon points="${segStart.toFixed(2)},${yTop + 4} ${segEnd.toFixed(2)},${yTop + 4} ${x1},${yBot - 6} ${x0},${yBot - 6}" fill="rgba(13, 148, 136, 0.12)" stroke="#0d9488" stroke-dasharray="3 3"/>`);
+      out.push(`<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="${textCol}" stroke-width="2"/>`);
+      for (let j = 0; j <= 10; j++) {
+        const hx = x0 + (j / 10) * width;
+        const isEdge = j === 0 || j === 10;
+        out.push(`<line x1="${hx.toFixed(2)}" y1="${yBot - (isEdge ? 7 : 4)}" x2="${hx.toFixed(2)}" y2="${yBot + (isEdge ? 7 : 4)}" stroke="${isEdge ? textCol : mutedCol}" stroke-width="1.3"/>`);
+      }
+      out.push(svgText(x0, yBot + 20, `${res.w}.${res.t}0`, mutedCol, 11));
+      out.push(svgText(x1, yBot + 20, res.t === 9 ? `${res.w + 1}.00` : `${res.w}.${res.t + 1}0`, mutedCol, 11));
+
+      const px = x0 + (res.h / 10) * width;
+      out.push(`<circle cx="${px.toFixed(2)}" cy="${yBot}" r="6" fill="#0d9488" stroke="${textCol}" stroke-width="1.2"/>`);
+      out.push(svgText(px, yBot - 12, res.decimalDot, "#0d9488", 12, "middle", "800"));
+    } else {
+      const topPos = x0 + (res.fracHundredths / 100) * width;
+      out.push(`<circle cx="${topPos.toFixed(2)}" cy="${yTop}" r="5.5" fill="#f59e0b"/>`);
+    }
+
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Render Model 3: Place-Value Abacus & Stacked Fraction Columns (SVG)
+     -------------------------------------------------------------------------- */
+  function renderPlaceChart(res) {
+    const svg = $("placeSvg");
+    const cs = getComputedStyle(svg);
+    const bg = cs.getPropertyValue("--lab-bg").trim() || "#f4f7fb";
+    const surface = cs.getPropertyValue("--lab-surface").trim() || "#ffffff";
+    const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+    const borderCol = cs.getPropertyValue("--lab-border").trim() || "#cbd5e1";
+
+    const t = i18n[lang];
+    const cols = [
+      { title: t.colOnes, count: res.w, max: 2, color: "#f59e0b", num: res.w, den: 1 },
+      { title: t.colTenths, count: res.t, max: 9, color: "#2563eb", num: res.t, den: 10 },
+      { title: t.colHundredths, count: res.h, max: 9, color: "#0d9488", num: res.h, den: 100 }
+    ];
+
+    const out = [`<rect width="360" height="185" rx="10" fill="${bg}"/>`];
+    const colW = 104;
+    const gap = 12;
+    const xStart = 12;
+
+    cols.forEach((c, idx) => {
+      const cx = xStart + idx * (colW + gap);
+      out.push(svgRect(cx, 12, colW, 161, surface, borderCol, `rx="8"`));
+      out.push(svgText(cx + colW / 2, 30, c.title, textCol, 11, "middle", "700"));
+
+      // Bead rod
+      const rodX = cx + colW / 2;
+      out.push(`<line x1="${rodX}" y1="40" x2="${rodX}" y2="124" stroke="${borderCol}" stroke-width="2.5"/>`);
+      for (let b = 0; b < c.count; b++) {
+        const by = 117 - b * 8.5;
+        out.push(`<rect x="${rodX - 18}" y="${by.toFixed(1)}" width="36" height="6.5" rx="3" fill="${c.color}"/>`);
+      }
+
+      // Stacked fraction value at bottom of column
+      if (c.den === 1) {
+        out.push(svgText(rodX, 155, String(c.num), c.color, 16, "middle", "800"));
+      } else {
+        out.push(svgFrac(rodX, 148, null, c.num, c.den, c.color, 13));
+      }
+    });
+
+    svg.innerHTML = out.join("");
+  }
+
+  /* --------------------------------------------------------------------------
+     Master UI Synchronization & Step Animation Player
+     -------------------------------------------------------------------------- */
+  function buildEquationHTML(res, step) {
+    const dec = `<span>${res.decimalDot}</span>`;
+    if (step === 1) {
+      return `${dec} <span>=</span> <span>${res.w} + 0.${res.t} + 0.0${res.h}</span>`;
+    }
+    const expanded = `<span>${res.w}</span> <span>+</span> ${fracHTML(res.t, 10)} <span>+</span> ${fracHTML(res.h, 100)}`;
+    if (step === 2) {
+      return `${dec} <span>=</span> ${expanded}`;
+    }
+    const hundredths = mixedHTML(res.w, res.fracHundredths, 100);
+    if (step === 3) {
+      return `${dec} <span>=</span> ${expanded} <span>=</span> ${hundredths}`;
+    }
+    const simplified = mixedHTML(res.w, res.simpFracNum, res.simpFracDen);
+    return `${dec} <span>=</span> ${hundredths} <span>=</span> ${simplified}`;
+  }
+
+  function render(syncInputs = true) {
+    const t = i18n[lang];
+    const res = DecimalFractionsLab.analyze(state.w, state.t, state.h);
+
+    if (syncInputs) {
+      $("wholeIn").value = $("wholeRange").value = state.w;
+      $("tenthsIn").value = $("tenthsRange").value = state.t;
+      $("hundredthsIn").value = $("hundredthsRange").value = state.h;
+      $("inputError").textContent = "";
+    }
+
+    $("decimalDisplay").textContent = res.decimalDot;
+    $("wholePill").textContent = String(state.w);
+    $("tenthsPill").innerHTML = fracHTML(state.t, 10);
+    $("hundredthsPill").innerHTML = fracHTML(state.h, 100);
+
+    $("undo").disabled = history.length === 0;
+    $("redo").disabled = future.length === 0;
+
+    // Step player & pills
+    $("stepSlider").value = state.step;
+    $("stepCounter").textContent = `${state.step} / 4`;
+    $("prevStepBtn").disabled = state.step <= 1;
+    $("nextStepBtn").disabled = state.step >= 4;
+
+    document.querySelectorAll(".step-pill").forEach(pill => {
+      const pStep = Number(pill.dataset.step);
+      pill.classList.toggle("active", pStep === state.step);
+      pill.classList.toggle("done", pStep < state.step);
+    });
+
+    const stageKeys = { 1: "stage1", 2: "stage2", 3: "stage3", 4: "stage4" };
+    const expKeys = { 1: "exp1", 2: "exp2", 3: "exp3", 4: "exp4" };
+    $("stepStageTitle").textContent = t[stageKeys[state.step]];
+    $("stepExplanation").textContent = t[expKeys[state.step]];
+    $("equationOutput").innerHTML = buildEquationHTML(res, state.step);
+
+    // Facts chips with stacked numerator/denominator fractions
+    $("factSimple").innerHTML = mixedHTML(res.w, res.simpFracNum, res.simpFracDen);
+    $("factHundredth").innerHTML = mixedHTML(res.w, res.fracHundredths, 100);
+    $("factRound").innerHTML = `<span>≈ ${res.roundedDecimal}</span> <span>(</span>${mixedHTML(res.roundWhole, res.roundTenth, 10)}<span>)</span>`;
+    $("factPercent").textContent = `${res.percent}%`;
+
+    renderGridStage(res, state.step);
+    renderNumberLine(res, state.step);
+    renderPlaceChart(res);
+
+    // Log table
+    $("log").replaceChildren(...log.map(item => {
+      const li = document.createElement("li");
+      li.innerHTML = `${item.time} · <strong>${item.dec}</strong> = ${mixedHTML(item.w, item.fracHundredths, 100)} = ${mixedHTML(item.w, item.simpNum, item.simpDen)}`;
+      return li;
+    }));
+  }
+
+  function stopAutoPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+    $("playPauseBtn").textContent = i18n[lang].play;
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    if (state.step >= 4) {
+      state = { ...state, step: 1 };
+      window.MathKAASound.step(1);
+      render(false);
+    }
+    $("playPauseBtn").textContent = i18n[lang].pause;
+    playTimer = setInterval(() => {
+      if (state.step < 4) {
+        state = { ...state, step: state.step + 1 };
+        window.MathKAASound.step(state.step);
+        render(false);
+      } else {
+        stopAutoPlay();
+      }
+    }, 1150);
+  }
+
+  function commit(next, playSound = true) {
+    const res = DecimalFractionsLab.analyze(next.w, next.t, next.h);
+    history.push({ ...state });
+    if (history.length > 100) history.shift();
+    future.length = 0;
+    state = { ...next };
+
+    log.unshift({
+      time: new Date().toISOString().slice(11, 19),
+      dec: res.decimalDot,
+      w: res.w,
+      t: res.t,
+      h: res.h,
+      fracHundredths: res.fracHundredths,
+      simpNum: res.simpFracNum,
+      simpDen: res.simpFracDen,
+      percent: res.percent
+    });
+    if (log.length > 100) log.pop();
+    if (playSound) window.MathKAASound.tick(res.t + res.h);
+    render(true);
+  }
+
+  function tryApply(w, t, h, step = state.step) {
+    try {
+      commit({ w, t, h, step });
+    } catch (_) {
+      window.MathKAASound.warn();
+      $("inputError").textContent = i18n[lang].errRange;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Event Listeners
+     -------------------------------------------------------------------------- */
+  const bindPair = (rangeId, numId, key) => {
+    $(rangeId).oninput = () => {
+      stopAutoPlay();
+      $(numId).value = $(rangeId).value;
+      const next = { ...state, [key]: Number($(rangeId).value) };
+      tryApply(next.w, next.t, next.h);
+    };
+    $(numId).onchange = () => {
+      stopAutoPlay();
+      const val = Math.trunc(Number($(numId).value));
+      const next = { ...state, [key]: val };
+      tryApply(next.w, next.t, next.h);
+    };
+  };
+
+  bindPair("wholeRange", "wholeIn", "w");
+  bindPair("tenthsRange", "tenthsIn", "t");
+  bindPair("hundredthsRange", "hundredthsIn", "h");
+
+  // Benchmark Presets
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.onclick = () => {
+      stopAutoPlay();
+      const [w, t, h] = btn.dataset.preset.split(",").map(Number);
+      tryApply(w, t, h, 4);
+    };
+  });
+
+  // Clickable 10x10 Grid Cells (1..100)
+  $("gridStageSvg").onclick = e => {
+    const cellEl = e.target.closest("[data-cell-idx]");
+    if (!cellEl) return;
+    stopAutoPlay();
+    const clicked = Number(cellEl.dataset.cellIdx);
+    const current = state.t * 10 + state.h;
+    const nextHundredths = clicked === current ? clicked - 1 : clicked;
+    const nextT = Math.floor(nextHundredths / 10);
+    const nextH = nextHundredths % 10;
+    tryApply(state.w, nextT, nextH);
+  };
+
+  // Media Player Controls
+  $("playPauseBtn").onclick = () => {
+    if (playTimer) stopAutoPlay();
+    else startAutoPlay();
+  };
+
+  $("prevStepBtn").onclick = () => {
+    stopAutoPlay();
+    if (state.step > 1) {
+      state = { ...state, step: state.step - 1 };
+      window.MathKAASound.step(state.step);
+      render(false);
+    }
+  };
+
+  $("nextStepBtn").onclick = () => {
+    stopAutoPlay();
+    if (state.step < 4) {
+      state = { ...state, step: state.step + 1 };
+      window.MathKAASound.step(state.step);
+      render(false);
+    }
+  };
+
+  $("stepSlider").oninput = () => {
+    stopAutoPlay();
+    const nextStep = Number($("stepSlider").value);
+    state = { ...state, step: nextStep };
+    window.MathKAASound.step(nextStep);
+    render(false);
+  };
+
+  document.querySelectorAll(".step-pill").forEach(pill => {
+    pill.onclick = () => {
+      stopAutoPlay();
+      const nextStep = Number(pill.dataset.step);
+      state = { ...state, step: nextStep };
+      window.MathKAASound.step(nextStep);
+      render(false);
+    };
+  });
+
+  // Undo / Redo / Reset / Random
+  $("undo").onclick = () => {
+    stopAutoPlay();
+    if (!history.length) return;
+    future.push({ ...state });
+    state = history.pop();
+    window.MathKAASound.tick(1);
+    render(true);
+  };
+
+  $("redo").onclick = () => {
+    stopAutoPlay();
+    if (!future.length) return;
+    history.push({ ...state });
+    state = future.pop();
+    window.MathKAASound.tick(3);
+    render(true);
+  };
+
+  $("reset").onclick = () => {
+    stopAutoPlay();
+    commit({ ...initial }, true);
+  };
+
+  $("random").onclick = () => {
+    stopAutoPlay();
+    const rInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    tryApply(rInt(0, 2), rInt(0, 9), rInt(0, 9), 4);
+  };
+
+  // CSV & PNG Exports
+  $("csv").onclick = () => {
+    const rows = log.map(r => [r.time, r.dec, r.w, r.t, r.h, `${r.fracHundredths}/100`, `${r.simpNum}/${r.simpDen}`, `${r.percent}%`].join(","));
+    studio.download("lab-016-decimals.csv", "text/csv", "time,decimal,whole,tenths,hundredths,hundredths_fraction,simplified_fraction,percent\n" + rows.join("\n"));
+  };
+
+  $("png").onclick = async () => {
+    const svg = $("gridStageSvg").cloneNode(true);
+    svg.setAttribute("width", "1440");
+    svg.setAttribute("height", "556");
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const exportBuf = document.createElement("canvas");
+      exportBuf.width = 1440;
+      exportBuf.height = 556;
+      exportBuf.getContext("2d").drawImage(image, 0, 0);
+      exportBuf.toBlob(blob => {
+        if (blob) studio.download("lab-016-model.png", "image/png", blob);
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  // Sound, Language, Theme, Fullscreen & Embedded Integration Hooks
+  $("soundBtn").onclick = () => {
+    const next = !window.MathKAASound.isEnabled();
+    window.MathKAASound.setEnabled(next);
+    $("soundBtn").textContent = next ? "🔊" : "🔇";
+    $("soundBtn").setAttribute("aria-pressed", String(next));
+  };
+
+  const targetOrigin = location.origin === "null" ? "*" : location.origin;
+  const embedded = window.parent !== window;
+  $("returnLab").hidden = !embedded;
+  $("returnLab").onclick = () => {
+    if (embedded) {
+      window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-016" }, targetOrigin);
+    }
+  };
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.onclick = () => window.postMessage({ type: "setLang", lang: button.dataset.lang }, targetOrigin);
+  });
+
+  $("themeBtn").onclick = () => {
+    const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    window.postMessage({ type: "setTheme", theme: nextTheme }, targetOrigin);
+  };
+
+  $("fullscreenBtn").onclick = () => {
+    const root = $("labRoot");
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        root.classList.toggle("is-maximized");
+      });
+    } else {
+      root.classList.toggle("is-maximized");
+    }
+  };
+
+  window.KAALabShared.init(({ lang: nextLang, theme }) => {
+    lang = nextLang;
+    const t = i18n[lang];
+    const rich = buildRichContent(lang);
+    document.title = t.title + " · MathKAA";
+    document.querySelectorAll("[data-text]").forEach(el => {
+      if (t[el.dataset.text] !== undefined) el.textContent = t[el.dataset.text];
+    });
+
+    $("legendW").textContent = t.legendW;
+    $("legendT").innerHTML = `${t.legendT} (${fracHTML(1, 10)})`;
+    $("legendH").innerHTML = `${t.legendH} (${fracHTML(1, 100)})`;
+    $("lineNote").textContent = t.lineNote;
+    $("placeNote").textContent = t.placeNote;
+
+    // Populate Theory, Tasks & Teacher with stacked fractions
+    $("theoryFormulas").innerHTML = rich.formulas;
+    $("theoryList").replaceChildren(...rich.theoryRules.map(html => {
+      const li = document.createElement("li");
+      li.innerHTML = html;
+      return li;
+    }));
+    $("taskList").replaceChildren(...rich.tasks.map(html => {
+      const li = document.createElement("li");
+      li.innerHTML = html;
+      return li;
+    }));
+    $("teacherList").replaceChildren(...[t.teacher1, t.teacher2, t.teacher3].map(txt => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      return li;
+    }));
+
+    document.querySelectorAll("[data-lang]").forEach(el => {
+      el.setAttribute("aria-pressed", String(el.dataset.lang === lang));
+    });
+
+    const isDark = theme === "dark";
+    $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    $("themeBtn").setAttribute("aria-pressed", String(isDark));
+    $("themeBtn").setAttribute("aria-label", t.themeToggle);
+    $("soundBtn").setAttribute("aria-label", t.soundToggle);
+    $("fullscreenBtn").setAttribute("aria-label", t.fullscreen);
+    $("fullscreenBtn").title = t.fullscreen;
+    $("playPauseBtn").textContent = playTimer ? t.pause : t.play;
+
+    renderQuiz(lang);
+    render(false);
+  });
+
+  // Initial seed calculation
+  commit({ ...initial }, false);
+  $("controlsForm").inert = false;
+})();
+  </script>
+</body>
+</html>

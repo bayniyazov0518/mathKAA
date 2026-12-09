@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB-011: Ápiwayı bólshekler — MathKAA</title>
+  <style>
+    /* ==========================================================================
+       MathKAA Standalone Laboratory v1.1.0 — Design Tokens & Theme System
+       Brand Palette: Blue #2563EB | Teal #0D9488 | Amber #F59E0B | Navy #0F172A
+       ========================================================================== */
+    :root {
+      --lab-blue: #2563EB;
+      --lab-blue-soft: rgba(37, 99, 235, 0.12);
+      --lab-blue-mid: rgba(37, 99, 235, 0.25);
+      --lab-teal: #0D9488;
+      --lab-teal-soft: rgba(13, 148, 136, 0.13);
+      --lab-amber: #F59E0B;
+      --lab-amber-soft: rgba(245, 158, 11, 0.16);
+      --lab-navy: #0F172A;
+
+      --lab-bg: #F1F5F9;
+      --lab-surface: #FFFFFF;
+      --lab-surface-alt: #F8FAFC;
+      --lab-border: #CBD5E1;
+      --lab-text: #0F172A;
+      --lab-muted: #475569;
+      --lab-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --lab-radius: 14px;
+      --lab-radius-sm: 10px;
+      --lab-slice-empty: #E2E8F0;
+      --lab-slice-stroke: #94A3B8;
+      --lab-danger: #DC2626;
+      --lab-success: #059669;
+    }
+
+    html[data-theme="dark"] {
+      --lab-bg: #090E1A;
+      --lab-surface: #0F172A;
+      --lab-surface-alt: #1E293B;
+      --lab-border: #334155;
+      --lab-text: #F8FAFC;
+      --lab-muted: #94A3B8;
+      --lab-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --lab-slice-empty: #1E293B;
+      --lab-slice-stroke: #475569;
+      --lab-blue-soft: rgba(37, 99, 235, 0.22);
+      --lab-teal-soft: rgba(13, 148, 136, 0.22);
+      --lab-amber-soft: rgba(245, 158, 11, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--lab-bg);
+      color: var(--lab-text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .kaalab-standalone-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem;
+    }
+
+    /* Header & Brand Strip */
+    .lab-header {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--lab-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lab-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--lab-blue) 0%, var(--lab-teal) 52%, var(--lab-amber) 100%);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand-eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--lab-blue);
+    }
+
+    .tri-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .tri-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .grade-pill {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .lab-title {
+      font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--lab-text);
+    }
+
+    .lab-subtitle {
+      font-size: 0.88rem;
+      color: var(--lab-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 2px;
+    }
+
+    .lang-btn, .icon-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--lab-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover, .icon-btn:hover {
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    .icon-btn {
+      background: var(--lab-surface-alt);
+      border-color: var(--lab-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* 6-Tab Navigation */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.85rem 0;
+      padding: 0.4rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      box-shadow: var(--lab-shadow);
+    }
+
+    .lab-tabs [role="tab"] {
+      flex: 1 1 auto;
+      min-width: 110px;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--lab-radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--lab-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .lab-tabs [role="tab"]:hover {
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .lab-tabs [role="tab"][aria-selected="true"] {
+      background: linear-gradient(135deg, var(--lab-blue), #1D4ED8);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    [role="tabpanel"][hidden], button[hidden] {
+      display: none !important;
+    }
+
+    /* Studio Cards & Grid */
+    .studio-card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 1rem;
+      box-shadow: var(--lab-shadow);
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+      padding: 0.7rem 0.95rem;
+    }
+
+    .action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--lab-radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lab-blue), #1D4ED8);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1D4ED8, #1E40AF);
+      color: #FFFFFF;
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--lab-teal), #0F766E);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0F766E, #115E59);
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: var(--lab-amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #B45309;
+    }
+
+    html[data-theme="dark"] .btn-amber {
+      color: #FBBF24;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 355px) minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Parameter Sliders Panel */
+    .param-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .section-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--lab-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .fraction-badge-card {
+      background: linear-gradient(135deg, var(--lab-blue-soft), var(--lab-teal-soft));
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0.75rem;
+    }
+
+    .big-fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.95rem;
+      line-height: 1.1;
+      min-width: 56px;
+    }
+
+    .big-fraction .num {
+      color: var(--lab-blue);
+      padding: 0 0.4rem;
+    }
+
+    .big-fraction .bar {
+      width: 100%;
+      height: 4px;
+      background: var(--lab-text);
+      border-radius: 999px;
+      margin: 4px 0;
+    }
+
+    .big-fraction .den {
+      color: var(--lab-teal);
+      padding: 0 0.4rem;
+    }
+
+    .fraction-meta-text {
+      font-size: 0.84rem;
+      color: var(--lab-text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .slider-box {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .slider-val-pill {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .pill-blue {
+      background: var(--lab-blue);
+      color: #FFFFFF;
+    }
+
+    .pill-teal {
+      background: var(--lab-teal);
+      color: #FFFFFF;
+    }
+
+    .pill-amber {
+      background: var(--lab-amber);
+      color: #0F172A;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--lab-slice-empty);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--lab-blue);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].range-teal::-webkit-slider-thumb {
+      background: var(--lab-teal);
+    }
+
+    input[type="range"].range-amber::-webkit-slider-thumb {
+      background: var(--lab-amber);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--lab-blue);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].range-teal::-moz-range-thumb {
+      background: var(--lab-teal);
+    }
+
+    input[type="range"].range-amber::-moz-range-thumb {
+      background: var(--lab-amber);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .stepper-btn {
+      flex: 1;
+      padding: 0.35rem;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .stepper-btn:hover {
+      background: var(--lab-blue-soft);
+      border-color: var(--lab-blue);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.38rem;
+    }
+
+    .preset-btn {
+      padding: 0.42rem 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--lab-blue);
+      color: #FFFFFF;
+      border-color: var(--lab-blue);
+    }
+
+    /* Visual Stage & Model Switcher */
+    .visual-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .model-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      background: var(--lab-surface-alt);
+      padding: 0.35rem;
+      border-radius: var(--lab-radius-sm);
+      border: 1px solid var(--lab-border);
+    }
+
+    .model-tab {
+      padding: 0.55rem 0.5rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--lab-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .model-tab[aria-pressed="true"] {
+      background: var(--lab-surface);
+      color: var(--lab-blue);
+      border-color: var(--lab-blue);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+    }
+
+    .stage-wrapper {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.75rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stage-hint {
+      font-size: 0.8rem;
+      color: var(--lab-muted);
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+
+    #fractionSvg {
+      width: 100%;
+      max-height: 340px;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .interactive-piece {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.22s ease, opacity 0.22s ease;
+    }
+
+    .interactive-piece:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Media Animation Player Bar */
+    .media-bar {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .media-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .media-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .media-status {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--lab-teal);
+    }
+
+    /* Insight Cards Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .insight-card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .insight-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lab-muted);
+    }
+
+    .insight-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--lab-text);
+    }
+
+    .insight-desc {
+      font-size: 0.83rem;
+      color: var(--lab-muted);
+    }
+
+    /* Theory, Experiment, Tasks, Assessment, Teacher Panels */
+    .content-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .formula-box {
+      background: var(--lab-surface-alt);
+      border-left: 4px solid var(--lab-blue);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.85rem 1rem;
+    }
+
+    .formula-box.teal {
+      border-left-color: var(--lab-teal);
+    }
+
+    .formula-box.amber {
+      border-left-color: var(--lab-amber);
+    }
+
+    .formula-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: var(--lab-text);
+    }
+
+    .formula-box p {
+      font-size: 0.88rem;
+      color: var(--lab-muted);
+    }
+
+    /* Experiment Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--lab-border);
+    }
+
+    th {
+      background: var(--lab-surface-alt);
+      font-weight: 800;
+    }
+
+    /* Exploration Missions (Tasks) */
+    .mission-card {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mission-card.solved {
+      border-color: var(--lab-success);
+      background: rgba(5, 150, 105, 0.08);
+    }
+
+    .mission-badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--lab-amber-soft);
+      color: #B45309;
+    }
+
+    html[data-theme="dark"] .mission-badge {
+      color: #FBBF24;
+    }
+
+    .mission-card.solved .mission-badge {
+      background: var(--lab-success);
+      color: #FFFFFF;
+    }
+
+    /* Assessment Quiz */
+    .quiz-item {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--lab-success);
+      color: #FFFFFF;
+      border-color: var(--lab-success);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--lab-danger);
+      color: #FFFFFF;
+      border-color: var(--lab-danger);
+    }
+
+    progress {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    /* Toast Message (Replaces alert) */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--lab-navy);
+      color: #FFFFFF;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--lab-radius-sm);
+      border-left: 4px solid var(--lab-amber);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer & Return Button */
+    .lab-footer {
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--lab-muted);
+    }
+
+    @keyframes popSlice {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-pop {
+      transform-origin: center;
+      animation: popSlice 0.28s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="kaalab-standalone-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="lab-header">
+      <div class="brand-block">
+        <div class="brand-eyebrow">
+          <span class="tri-dots" aria-hidden="true">
+            <span style="background:#2563EB"></span>
+            <span style="background:#0D9488"></span>
+            <span style="background:#F59E0B"></span>
+          </span>
+          <span>KAALab · MathKAA</span>
+          <span class="grade-pill" data-i18n="gradeBadge">5-klass · LAB-011</span>
+        </div>
+        <h1 class="lab-title" data-i18n="title">LAB-011: Ápiwayı bólshekler</h1>
+        <p class="lab-subtitle" data-i18n="subtitle">Kór. Analizle. Anıqla. — Bólshek alımı hám bólimi, úlesler, dóńgelek, lenta hám san kósheri modelleri</p>
+      </div>
+
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="kaa" aria-pressed="true">KAA</button>
+          <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span data-i18n="soundOn">Dawıs</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+          <span data-i18n="themeLabel">Tema</span>
+        </button>
+        <button type="button" class="icon-btn" id="fullscreenToggle" data-i18n="fullscreen">⛶ Tolıq ekran</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-i18n="tabTheory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-i18n="tabSimulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-i18n="tabExperiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-i18n="tabTasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-i18n="tabAssessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-i18n="tabTeacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="studio-card studio-actions">
+        <div class="action-cluster">
+          <button type="button" class="btn" id="undoBtn" disabled data-i18n="undo">↶ Artqa</button>
+          <button type="button" class="btn" id="redoBtn" disabled data-i18n="redo">↷ Aldıǵa</button>
+          <button type="button" class="btn" id="resetBtn" data-i18n="reset">↺ Qayta tiklew</button>
+          <button type="button" class="btn btn-amber" id="randomBtn" data-i18n="random">🎲 Tosınanlı</button>
+        </div>
+        <div class="action-cluster">
+          <button type="button" class="btn btn-teal" id="recordExpBtn" data-i18n="recordExp">➕ Tájiriybege jazıw</button>
+          <button type="button" class="btn" id="pngBtn">🖼 PNG</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Controls: Sliders & Presets -->
+        <aside class="studio-card param-panel">
+          <div class="section-heading">
+            <span data-i18n="paramsHeading">Bólshek parametrleri</span>
+            <span style="font-size:0.8rem;color:var(--lab-muted)">a / b</span>
+          </div>
+
+          <!-- Big Live Fraction Display -->
+          <div class="fraction-badge-card" aria-live="polite">
+            <div class="big-fraction" id="bigFractionDisplay">
+              <span class="num" id="dispNum">3</span>
+              <span class="bar"></span>
+              <span class="den" id="dispDen">8</span>
+            </div>
+            <div class="fraction-meta-text">
+              <strong id="fractionReadText">Segizden úsh úles</strong>
+              <span id="fractionPartsText">3 teń bólek alındı (8 bólekten)</span>
+              <span id="unitFractionBadge" style="color:var(--lab-teal);font-weight:700;">1 úles = 1/8</span>
+            </div>
+          </div>
+
+          <!-- Numerator Slider (a) -->
+          <div class="slider-box">
+            <div class="slider-header">
+              <label for="numRange" style="color:var(--lab-blue)" data-i18n="numLabel">Alımı (a) — alınǵan bólekler</label>
+              <span class="slider-val-pill pill-blue" id="numValPill">3</span>
+            </div>
+            <input type="range" id="numRange" min="0" max="12" step="1" value="3">
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" id="numDec">−1</button>
+              <button type="button" class="stepper-btn" id="numZero">0</button>
+              <button type="button" class="stepper-btn" id="numHalf">b/2</button>
+              <button type="button" class="stepper-btn" id="numFull">a = b</button>
+              <button type="button" class="stepper-btn" id="numInc">+1</button>
+            </div>
+          </div>
+
+          <!-- Denominator Slider (b) -->
+          <div class="slider-box">
+            <div class="slider-header">
+              <label for="denRange" style="color:var(--lab-teal)" data-i18n="denLabel">Bólimi (b) — barlıq teń bólekler</label>
+              <span class="slider-val-pill pill-teal" id="denValPill">8</span>
+            </div>
+            <input type="range" id="denRange" class="range-teal" min="2" max="12" step="1" value="8">
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" id="denDec">−1</button>
+              <button type="button" class="stepper-btn" data-den="2">2</button>
+              <button type="button" class="stepper-btn" data-den="4">4</button>
+              <button type="button" class="stepper-btn" data-den="6">6</button>
+              <button type="button" class="stepper-btn" data-den="10">10</button>
+              <button type="button" class="stepper-btn" id="denInc">+1</button>
+            </div>
+          </div>
+
+          <!-- Quick Fraction Presets -->
+          <div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--lab-muted);margin-bottom:0.4rem;" data-i18n="presetsLabel">Tez úlgiler:</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-a="1" data-b="2">1/2</button>
+              <button type="button" class="preset-btn" data-a="1" data-b="4">1/4</button>
+              <button type="button" class="preset-btn" data-a="3" data-b="4">3/4</button>
+              <button type="button" class="preset-btn" data-a="2" data-b="5">2/5</button>
+              <button type="button" class="preset-btn" data-a="5" data-b="6">5/6</button>
+              <button type="button" class="preset-btn" data-a="7" data-b="10">7/10</button>
+              <button type="button" class="preset-btn" data-a="6" data-b="6">6/6 = 1</button>
+              <button type="button" class="preset-btn" data-a="7" data-b="4">7/4</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Visual Stage & Media Player -->
+        <div class="visual-column">
+          <div class="studio-card">
+            <!-- Model Switcher -->
+            <div class="model-switcher" role="group" aria-label="Visual Model">
+              <button type="button" class="model-tab" data-model="circle" aria-pressed="true" data-i18n="modelCircle">🍕 Dóńgelek (Sektorlar)</button>
+              <button type="button" class="model-tab" data-model="bar" aria-pressed="false" data-i18n="modelBar">🍫 Shokolad lentası</button>
+              <button type="button" class="model-tab" data-model="line" aria-pressed="false" data-i18n="modelLine">📏 San kósheri</button>
+            </div>
+
+            <!-- Interactive SVG Stage -->
+            <div class="stage-wrapper" style="margin-top:0.7rem;">
+              <p class="stage-hint" id="stageHint" data-i18n="stageHint">Bóleklerge tikkeley basıp boyań yamasa tómendegi animaciya pleyerin iske qosıń!</p>
+              <svg id="fractionSvg" viewBox="0 0 680 310" role="img" aria-label="Ápiwayı bólshek vizual modeli"></svg>
+            </div>
+
+            <!-- Media Timeline & Animation Player -->
+            <div class="media-bar" style="margin-top:0.75rem;">
+              <div class="media-top-row">
+                <div class="media-controls">
+                  <button type="button" class="btn btn-primary" id="playPauseBtn" data-i18n="playAnim">▶ Animaciya</button>
+                  <button type="button" class="btn" id="stepBackBtn" title="Aldıńǵı qádem">⏮</button>
+                  <button type="button" class="btn" id="stepFwdBtn" title="Keyingi qádem">⏭</button>
+                </div>
+                <span class="media-status" id="mediaStatusText">Qádem: 3 / 3 (Tolıq kórsetildi)</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--lab-muted);" data-i18n="timelineLabel">Qádem slayderi:</span>
+                <input type="range" id="animScrubber" class="range-amber" min="0" max="3" step="1" value="3" aria-label="Animaciya qádemi">
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytical Insight Cards -->
+          <div class="insights-grid">
+            <article class="insight-card">
+              <span class="insight-label" data-i18n="insightTypeLabel">Bólshek túri</span>
+              <span class="insight-value" id="insightTypeVal" style="color:var(--lab-blue)">Durıs bólshek (a &lt; b)</span>
+              <span class="insight-desc" id="insightTypeDesc">Alımı bóliminen kishi, mánisi 1 pútinnen kishi.</span>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-label" data-i18n="insightHalfLabel">1/2 ge salıstırıw</span>
+              <span class="insight-value" id="insightHalfVal" style="color:var(--lab-teal)">3/8 &lt; 1/2</span>
+              <span class="insight-desc" id="insightHalfDesc">Yarım pútinnen (4/8) 1 úleske kem.</span>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-label" data-i18n="insightEqLabel">Teń kúshli (Ekvivalent)</span>
+              <span class="insight-value" id="insightEqVal" style="color:var(--lab-amber)">3/8 = 6/16 = 9/24</span>
+              <span class="insight-desc" id="insightEqDesc">Onlıq / procent kórinisi: 0.375 (37.5%)</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <h2 class="section-heading" data-i18n="theoryHeading">Ápiwayı bólshekler teoriyası (5-klass)</h2>
+        <p data-i18n="theoryIntro">Pútin nárseni (mısalı, nan, torta, shokolad yamasa kesindini) teń bóleklerge bólip, sol bóleklerden bir neshewin alǵanda ápiwayı bólshek payda boladı.</p>
+
+        <div class="theory-grid">
+          <div class="formula-box">
+            <h3 data-i18n="thCard1Title">1. Bólshektiń jazılıwı: a / b</h3>
+            <p data-i18n="thCard1Body">Sızıqtıń astındaǵı san (b) — bólshek bólimi dep ataladı hám pútin neshe teń bólekke bólingenin kórsetedi (b ≠ 0). Sızıqtıń ústindegi san (a) — bólshek alımı dep ataladı hám neshe teń bólek alınǵanın bildiredi.</p>
+          </div>
+
+          <div class="formula-box teal">
+            <h3 data-i18n="thCard2Title">2. Birlik bólshek (Úles): 1 / b</h3>
+            <p data-i18n="thCard2Body">Pútinniń bir teń bólegi úles dep ataladı: 1/2 (yarım), 1/3 (úshten bir), 1/4 (sherek). Hár qanday a/b bólshek a dana 1/b úlesten quraladı: a/b = 1/b + 1/b + ... + 1/b.</p>
+          </div>
+
+          <div class="formula-box amber">
+            <h3 data-i18n="thCard3Title">3. 1 pútin menen baylanısı</h3>
+            <p data-i18n="thCard3Body">Eger a &lt; b bolsa — durıs bólshek (1 den kishi). Eger a = b bolsa — pútin birlikke teń (b/b = 1). Eger a &gt; b bolsa — nadurıs bólshek (1 den úlken yamasa teń).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+          <div>
+            <h2 class="section-heading" data-i18n="expHeading">Tájiriybe jurnalı</h2>
+            <p style="font-size:0.86rem;color:var(--lab-muted)" data-i18n="expDesc">Simulyaciyada hár túrli bólsheklerdi dúziń hám «Tájiriybege jazıw» arqalı kesteni toltırıń.</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            <button type="button" class="btn btn-teal" id="csvExportBtn">📥 CSV eksport</button>
+            <button type="button" class="btn" id="clearExpBtn" data-i18n="clearLog">Tazalaw</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="colFrac">Bólshek (a/b)</th>
+                <th data-i18n="colUnit">Úles (1/b)</th>
+                <th data-i18n="colType">Túri</th>
+                <th data-i18n="colPercent">Procent / Onlıq</th>
+              </tr>
+            </thead>
+            <tbody id="expTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS (INTERACTIVE MISSIONS) -->
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <div>
+            <h2 class="section-heading" data-i18n="tasksHeading">Interaktiv izertlew tapsırmaları</h2>
+            <p style="font-size:0.86rem;color:var(--lab-muted)" data-i18n="tasksDesc">Simulyaciya bóliminde slayderler yamasa bóleklerge basıw arqalı tómendegi bólsheklerdi jasań — sistema avtomat tekseredi!</p>
+          </div>
+          <span class="grade-pill" id="missionsCounter">0 / 4</span>
+        </div>
+        <div id="missionsList" class="content-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+          <div>
+            <h2 class="section-heading" data-i18n="quizHeading">Bilimdi tekseriw (5 soraw)</h2>
+            <output id="quizSummary" aria-live="polite" style="font-size:0.88rem;font-weight:700;color:var(--lab-blue)">0 / 5</output>
+          </div>
+          <button type="button" class="btn btn-amber" id="resetQuizBtn" data-i18n="retryQuiz">🔄 Qayta tapsırıw</button>
+        </div>
+        <progress id="quizProgress" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+        <div id="quizContainer" class="content-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <h2 class="section-heading" data-i18n="teacherHeading">Muǵallimge metodikalıq kórsetpe</h2>
+        <div class="theory-grid">
+          <div class="formula-box">
+            <h3 data-i18n="tGoalTitle">Oqıw maqseti (5-klass)</h3>
+            <p data-i18n="tGoalBody">Oqıwshılarǵa ápiwayı bólshektiń alımı hám bóliminiń mánisin, teń bóleklerge bóliw shártin hám birlik bólshek (1/b) túsinigin úsh túrli vizual modelde kórsetiw.</p>
+          </div>
+          <div class="formula-box teal">
+            <h3 data-i18n="tMistakeTitle">Keń tarqalǵan qátelik</h3>
+            <p data-i18n="tMistakeBody">Oqıwshılar kóbinese 1/8 bólshekti 1/4 ten úlken dep oylaydı (8 &gt; 4 bolǵanı ushın). Shokolad lentası yamasa dóńgelek modelinde b=4 hám b=8 di salıstırıp, bólimi úlkeygen sayın úles kishireyetuǵının kórsetiń.</p>
+          </div>
+          <div class="formula-box amber">
+            <h3 data-i18n="tScenarioTitle">Sabaq scenariyi (10 minut)</h3>
+            <p data-i18n="tScenarioBody">1) Dóńgelek modelde 3/8 di animaciya menen kórsetiw; 2) San kósherinde 1/4, 2/4, 3/4, 4/4 sekiriwlerin baqlaw; 3) Oqıwshılarǵa «Tapsırmalar» bólimindegi 4 missiyanı óz betinshe orınlatıw.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Return Button -->
+    <footer class="lab-footer">
+      <span>MathKAA · KAALab v1.1.0 — Bayniyazov Abdikadir</span>
+      <button type="button" class="btn btn-primary" id="returnLab" data-i18n="returnBtn">← Laboratorıyaǵa qaytıw</button>
+    </footer>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. LOCALIZATION DICTIONARY (KAA, UZ, RU — Zero Language Mixing)
+         ======================================================================== */
+      const I18N = {
+        kaa: {
+          gradeBadge: "5-klass · LAB-011",
+          title: "LAB-011: Ápiwayı bólshekler",
+          subtitle: "Kór. Analizle. Anıqla. — Bólshek alımı hám bólimi, úlesler, dóńgelek, lenta hám san kósheri modelleri",
+          soundOn: "Dawıs",
+          soundOff: "Únsiz",
+          themeLabel: "Tema",
+          fullscreen: "⛶ Tolıq ekran",
+          exitFullscreen: "⛶ Shıǵıw",
+          tabTheory: "Teoriya",
+          tabSimulation: "Simulyaciya",
+          tabExperiment: "Tájiriybe",
+          tabTasks: "Tapsırmalar",
+          tabAssessment: "Bilimdi tekseriw",
+          tabTeacher: "Muǵallimge",
+          undo: "↶ Artqa",
+          redo: "↷ Aldıǵa",
+          reset: "↺ Qayta tiklew",
+          random: "🎲 Tosınanlı",
+          recordExp: "➕ Tájiriybege jazıw",
+          paramsHeading: "Bólshek parametrleri",
+          numLabel: "Alımı (a) — alınǵan bólekler",
+          denLabel: "Bólimi (b) — barlıq teń bólekler",
+          presetsLabel: "Tez úlgiler:",
+          modelCircle: "🍕 Dóńgelek (Sektorlar)",
+          modelBar: "🍫 Shokolad lentası",
+          modelLine: "📏 San kósheri",
+          stageHint: "Bóleklerge tikkeley basıp boyań yamasa tómendegi animaciya pleyerin iske qosıń!",
+          playAnim: "▶ Animaciya",
+          pauseAnim: "⏸ Toqtatıw",
+          timelineLabel: "Qádem slayderi:",
+          insightTypeLabel: "Bólshek túri",
+          insightHalfLabel: "1/2 ge salıstırıw",
+          insightEqLabel: "Teń kúshli (Ekvivalent)",
+          theoryHeading: "Ápiwayı bólshekler teoriyası (5-klass)",
+          theoryIntro: "Pútin nárseni (mısalı, nan, torta, shokolad yamasa kesindini) teń bóleklerge bólip, sol bóleklerden bir neshewin alǵanda ápiwayı bólshek payda boladı.",
+          thCard1Title: "1. Bólshektiń jazılıwı: a / b",
+          thCard1Body: "Sızıqtıń astındaǵı san (b) — bólshek bólimi dep ataladı hám pútin neshe teń bólekke bólingenin kórsetedi (b ≠ 0). Sızıqtıń ústindegi san (a) — bólshek alımı dep ataladı hám neshe teń bólek alınǵanın bildiredi.",
+          thCard2Title: "2. Birlik bólshek (Úles): 1 / b",
+          thCard2Body: "Pútinniń bir teń bólegi úles dep ataladı: 1/2 (yarım), 1/3 (úshten bir), 1/4 (sherek). Hár qanday a/b bólshek a dana 1/b úlesten quraladı: a/b = 1/b + 1/b + ... + 1/b.",
+          thCard3Title: "3. 1 pútin menen baylanısı",
+          thCard3Body: "Eger a < b bolsa — durıs bólshek (1 den kishi). Eger a = b bolsa — pútin birlikke teń (b/b = 1). Eger a > b bolsa — nadurıs bólshek (1 den úlken yamasa teń).",
+          expHeading: "Tájiriybe jurnalı",
+          expDesc: "Simulyaciyada hár túrli bólsheklerdi dúziń hám «Tájiriybege jazıw» arqalı kesteni toltırıń.",
+          clearLog: "Tazalaw",
+          colFrac: "Bólshek (a/b)",
+          colUnit: "Úles (1/b)",
+          colType: "Túri",
+          colPercent: "Procent / Onlıq",
+          tasksHeading: "Interaktiv izertlew tapsırmaları",
+          tasksDesc: "Simulyaciya bóliminde slayderler yamasa bóleklerge basıw arqalı tómendegi bólsheklerdi jasań — sistema avtomat tekseredi!",
+          quizHeading: "Bilimdi tekseriw (5 soraw)",
+          retryQuiz: "🔄 Qayta tapsırıw",
+          teacherHeading: "Muǵallimge metodikalıq kórsetpe",
+          tGoalTitle: "Oqıw maqseti (5-klass)",
+          tGoalBody: "Oqıwshılarǵa ápiwayı bólshektiń alımı hám bóliminiń mánisin, teń bóleklerge bóliw shártin hám birlik bólshek (1/b) túsinigin úsh túrli vizual modelde kórsetiw.",
+          tMistakeTitle: "Keń tarqalǵan qátelik",
+          tMistakeBody: "Oqıwshılar kóbinese 1/8 bólshekti 1/4 ten úlken dep oylaydı (8 > 4 bolǵanı ushın). Shokolad lentası yamasa dóńgelek modelinde b=4 hám b=8 di salıstırıp, bólimi úlkeygen sayın úles kishireyetuǵının kórsetiń.",
+          tScenarioTitle: "Sabaq scenariyi (10 minut)",
+          tScenarioBody: "1) Dóńgelek modelde 3/8 di animaciya menen kórsetiw; 2) San kósherinde 1/4, 2/4, 3/4, 4/4 sekiriwlerin baqlaw; 3) Oqıwshılarǵa «Tapsırmalar» bólimindegi 4 missiyanı óz betinshe orınlatıw.",
+          returnBtn: "← Laboratorıyaǵa qaytıw",
+          partsInfo: (a, b) => `${a} teń bólek alındı (${b} bólekten)`,
+          unitInfo: (b) => `1 úles = 1/${b}`,
+          stepInfo: (cur, tot) => `Qádem: ${cur} / ${tot}`,
+          typeZero: "Nól bólshek (a = 0)",
+          typeZeroDesc: "Hesh bir bólek alınbaǵan, mánisi 0 ge teń.",
+          typeProper: "Durıs bólshek (a < b)",
+          typeProperDesc: "Alımı bóliminen kishi, mánisi 1 pútinnen kishi.",
+          typeWhole: "Pútin birlik (a = b = 1)",
+          typeWholeDesc: "Barlıq teń bólekler alındı — 1 pútin payda boldı!",
+          typeImproper: "Nadurıs bólshek (a > b)",
+          typeImproperDesc: "1 pútinnen artıq bólek alındı (1 pútin hám qaldıq).",
+          halfLess: (a, b) => `${a}/${b} < 1/2 (Yarımnan kishi)`,
+          halfEqual: (a, b) => `${a}/${b} = 1/2 (Dál yarım!)`,
+          halfGreater: (a, b) => `${a}/${b} > 1/2 (Yarımnan úlken)`,
+          halfLessDesc: "Pútinniń yarımına ele jetpedi.",
+          halfEqualDesc: "Alımı bóliminiń dál yarımına teń (2a = b).",
+          halfGreaterDesc: "Pútinniń yarımınan kóbirek bólegi boyaldı.",
+          decPercent: (dec, pct) => `Onlıq / procent kórinisi: ${dec} (${pct}%)`,
+          toastRecorded: "Tájiriybe kestesine qosıldı!",
+          toastMissionDone: "🎉 Tapsırma tabıslı orınlandı!",
+          toastReturn: "Tiykarǵı laboratorıya menyusına qaytıw signalı jiberildi.",
+          missions: [
+            { id: "m1", text: "1-missiya: Pútinniń dál 3/8 bólegin boyań (a = 3, b = 8).", check: (a, b) => a === 3 && b === 8 },
+            { id: "m2", text: "2-missiya: 1/2 (yarım) ge teń bolǵan, biraq bólimi 10 bolǵan bólshek jasań.", check: (a, b) => a === 5 && b === 10 },
+            { id: "m3", text: "3-missiya: Bólimi 6 bolǵan 1 pútin birlik dúziń (a = b = 6).", check: (a, b) => a === 6 && b === 6 },
+            { id: "m4", text: "4-missiya: Pútinniń 7/12 bólegin kórsetiń (a = 7, b = 12).", check: (a, b) => a === 7 && b === 12 }
+          ],
+          quiz: [
+            { q: "1. Bólshektiń bólimi (b) neni kórsetedi?", opts: ["Pútin neshe teń bólekke bólingenin", "Neshe bólek alınǵanın", "Bólshektiń 0 ge teńligin", "Tek pútin sanlardı"], ans: 0 },
+            { q: "2. Torta 8 teń bólekke bólindi hám 5 bólegi jelindi. Qansha bólegi jelindi?", opts: ["8/5", "5/8", "3/8", "1/5"], ans: 1 },
+            { q: "3. Qaysı bólshek dál 1 pútin birlikke teń?", opts: ["1/7", "6/7", "7/7", "0/7"], ans: 2 },
+            { q: "4. 1/4 hám 1/8 úlesleriniń qaysı biri úlken?", opts: ["1/8 úlken", "Eki úles teń", "1/4 úlken", "Salıstırıp bolmaydı"], ans: 2 },
+            { q: "5. 3/6 bólshegi qaysı ápiwayı bólshekke teń?", opts: ["1/3", "1/2", "2/3", "1/6"], ans: 1 }
+          ]
+        },
+        uz: {
+          gradeBadge: "5-sinf · LAB-011",
+          title: "LAB-011: Oddiy kasrlar",
+          subtitle: "Ko‘r. Tahlil qil. Aniqla. — Kasr surati va maxraji, ulushlar, doira, lenta va son o‘qi modellari",
+          soundOn: "Ovoz",
+          soundOff: "Ovozsiz",
+          themeLabel: "Mavzu",
+          fullscreen: "⛶ To‘liq ekran",
+          exitFullscreen: "⛶ Chiqish",
+          tabTheory: "Nazariya",
+          tabSimulation: "Simulyatsiya",
+          tabExperiment: "Tajriba",
+          tabTasks: "Topshiriqlar",
+          tabAssessment: "Bilimni tekshirish",
+          tabTeacher: "O‘qituvchiga",
+          undo: "↶ Orqaga",
+          redo: "↷ Oldinga",
+          reset: "↺ Qayta tiklash",
+          random: "🎲 Tasodifiy",
+          recordExp: "➕ Tajribaga yozish",
+          paramsHeading: "Kasr parametrlari",
+          numLabel: "Surati (a) — olingan bo‘laklar",
+          denLabel: "Maxraji (b) — jami teng bo‘laklar",
+          presetsLabel: "Tez namunalar:",
+          modelCircle: "🍕 Doira (Sektorlar)",
+          modelBar: "🍫 Shokolad lentasi",
+          modelLine: "📏 Son o‘qi",
+          stageHint: "Bo‘laklarga bevosita bosib bo‘yang yoki pastdagi animatsiya pleyerini ishga tushiring!",
+          playAnim: "▶ Animatsiya",
+          pauseAnim: "⏸ To‘xtatish",
+          timelineLabel: "Qadam slayderi:",
+          insightTypeLabel: "Kasr turi",
+          insightHalfLabel: "1/2 bilan taqqoslash",
+          insightEqLabel: "Teng kuchli (Ekvivalent)",
+          theoryHeading: "Oddiy kasrlar nazariyasi (5-sinf)",
+          theoryIntro: "Butun narsani (masalan, non, tort, shokolad yoki kesmani) teng bo‘laklarga bo‘lib, shu bo‘laklardan bir nechtasini olganda oddiy kasr hosil bo‘ladi.",
+          thCard1Title: "1. Kasrning yozilishi: a / b",
+          thCard1Body: "Chiziq ostidagi son (b) — kasr maxraji deyiladi va butun nechta teng bo‘lakka bo‘linganini ko‘rsatadi (b ≠ 0). Chiziq ustidagi son (a) — kasr surati deyiladi va nechta teng bo‘lak olinganini bildiradi.",
+          thCard2Title: "2. Birlik kasr (Ulush): 1 / b",
+          thCard2Body: "Butunning bitta teng bo‘lagi ulush deyiladi: 1/2 (yarim), 1/3 (uchdan bir), 1/4 (chorak). Har qanday a/b kasr a ta 1/b ulushdan tashkil topadi.",
+          thCard3Title: "3. 1 butun bilan bog‘liqligi",
+          thCard3Body: "Agar a < b bo‘lsa — to‘g‘ri kasr (1 dan kichik). Agar a = b bo‘lsa — butun birlikka teng (b/b = 1). Agar a > b bo‘lsa — noto‘g‘ri kasr (1 dan katta).",
+          expHeading: "Tajriba jurnali",
+          expDesc: "Simulyatsiyada turli kasrlarni tuzing va «Tajribaga yozish» tugmasi orqali jadvalni to‘ldiring.",
+          clearLog: "Tozalash",
+          colFrac: "Kasr (a/b)",
+          colUnit: "Ulush (1/b)",
+          colType: "Turi",
+          colPercent: "Foiz / O‘nli",
+          tasksHeading: "Interaktiv tadqiqot topshiriqlari",
+          tasksDesc: "Simulyatsiya bo‘limida slayderlar yoki bo‘laklarga bosish orqali quyidagi kasrlarni yasang — tizim avtomatik tekshiradi!",
+          quizHeading: "Bilimni tekshirish (5 savol)",
+          retryQuiz: "🔄 Qayta topshirish",
+          teacherHeading: "O‘qituvchiga metodik ko‘rsatma",
+          tGoalTitle: "O‘quv maqsadi (5-sinf)",
+          tGoalBody: "O‘quvchilarga oddiy kasrning surati va maxraji ma’nosini, teng bo‘laklarga bo‘lish shartini va birlik kasr (1/b) tushunchasini uch xil vizual modelda ko‘rsatish.",
+          tMistakeTitle: "Keng tarqalgan xatolik",
+          tMistakeBody: "O‘quvchilar ko‘pincha 1/8 kasrni 1/4 dan katta deb o‘ylaydi (8 > 4 bo‘lgani uchun). Shokolad lentasi yoki doira modelida b=4 va b=8 ni solishtirib, maxraj kattalashgan sari ulush kichiklashishini ko‘rsating.",
+          tScenarioTitle: "Dars ssenariysi (10 daqiqa)",
+          tScenarioBody: "1) Doira modelida 3/8 ni animatsiya bilan ko‘rsatish; 2) Son o‘qida 1/4, 2/4, 3/4, 4/4 sakrashlarini kuzatish; 3) O‘quvchilarga «Topshiriqlar» bo‘limidagi 4 missiyani mustaqil bajartirish.",
+          returnBtn: "← Laboratoriyaga qaytish",
+          partsInfo: (a, b) => `${a} ta teng bo‘lak olindi (${b} bo‘lakdan)`,
+          unitInfo: (b) => `1 ulush = 1/${b}`,
+          stepInfo: (cur, tot) => `Qadam: ${cur} / ${tot}`,
+          typeZero: "Nol kasr (a = 0)",
+          typeZeroDesc: "Hech bir bo‘lak olinmagan, qiymati 0 ga teng.",
+          typeProper: "To‘g‘ri kasr (a < b)",
+          typeProperDesc: "Surati maxrajidan kichik, qiymati 1 butundan kichik.",
+          typeWhole: "Butun birlik (a = b = 1)",
+          typeWholeDesc: "Barcha teng bo‘laklar olindi — 1 butun hosil bo‘ldi!",
+          typeImproper: "Noto‘g‘ri kasr (a > b)",
+          typeImproperDesc: "1 butundan ortiq bo‘lak olindi.",
+          halfLess: (a, b) => `${a}/${b} < 1/2 (Yarimdan kichik)`,
+          halfEqual: (a, b) => `${a}/${b} = 1/2 (Roppa-rosa yarim!)`,
+          halfGreater: (a, b) => `${a}/${b} > 1/2 (Yarimdan katta)`,
+          halfLessDesc: "Butunning yarmiga hali yetmadi.",
+          halfEqualDesc: "Surati maxrajining roppa-rosa yarmiga teng (2a = b).",
+          halfGreaterDesc: "Butunning yarmidan ko‘proq qismi bo‘yaldi.",
+          decPercent: (dec, pct) => `O‘nli / foiz ko‘rinishi: ${dec} (${pct}%)`,
+          toastRecorded: "Tajriba jadvaliga qo‘shildi!",
+          toastMissionDone: "🎉 Topshiriq muvaffaqiyatli bajarildi!",
+          toastReturn: "Asosiy laboratoriya menyusiga qaytish signali yuborildi.",
+          missions: [
+            { id: "m1", text: "1-missiya: Butunning roppa-rosa 3/8 qismini bo‘yang (a = 3, b = 8).", check: (a, b) => a === 3 && b === 8 },
+            { id: "m2", text: "2-missiya: 1/2 (yarim) ga teng bo‘lgan, lekin maxraji 10 bo‘lgan kasr yasang.", check: (a, b) => a === 5 && b === 10 },
+            { id: "m3", text: "3-missiya: Maxraji 6 bo‘lgan 1 butun birlik tuzing (a = b = 6).", check: (a, b) => a === 6 && b === 6 },
+            { id: "m4", text: "4-missiya: Butunning 7/12 qismini ko‘rsating (a = 7, b = 12).", check: (a, b) => a === 7 && b === 12 }
+          ],
+          quiz: [
+            { q: "1. Kasrning maxraji (b) nimani ko‘rsatadi?", opts: ["Butun nechta teng bo‘lakka bo‘linganini", "Nechta bo‘lak olinganini", "Kasrning 0 ga tengligini", "Faqat butun sonlarni"], ans: 0 },
+            { q: "2. Tort 8 ta teng bo‘lakka bo‘lindi va 5 bo‘lagi yeyildi. Qancha qismi yeyildi?", opts: ["8/5", "5/8", "3/8", "1/5"], ans: 1 },
+            { q: "3. Qaysi kasr roppa-rosa 1 butun birlikka teng?", opts: ["1/7", "6/7", "7/7", "0/7"], ans: 2 },
+            { q: "4. 1/4 va 1/8 ulushlarining qaysi biri katta?", opts: ["1/8 katta", "Ikkala ulush teng", "1/4 katta", "Taqqoslab bo‘lmaydi"], ans: 2 },
+            { q: "5. 3/6 kasri qaysi oddiy kasrga teng?", opts: ["1/3", "1/2", "2/3", "1/6"], ans: 1 }
+          ]
+        },
+        ru: {
+          gradeBadge: "5 класс · LAB-011",
+          title: "LAB-011: Обыкновенные дроби",
+          subtitle: "Смотри. Анализируй. Определяй. — Числитель и знаменатель, доли, круговая, ленточная модели и числовой луч",
+          soundOn: "Звук",
+          soundOff: "Без звука",
+          themeLabel: "Тема",
+          fullscreen: "⛶ Полный экран",
+          exitFullscreen: "⛶ Выход",
+          tabTheory: "Теория",
+          tabSimulation: "Симуляция",
+          tabExperiment: "Эксперимент",
+          tabTasks: "Задания",
+          tabAssessment: "Проверка знаний",
+          tabTeacher: "Учителю",
+          undo: "↶ Назад",
+          redo: "↷ Вперёд",
+          reset: "↺ Сброс",
+          random: "🎲 Случайно",
+          recordExp: "➕ Записать в журнал",
+          paramsHeading: "Параметры дроби",
+          numLabel: "Числитель (a) — взятые доли",
+          denLabel: "Знаменатель (b) — всего равных долей",
+          presetsLabel: "Быстрые примеры:",
+          modelCircle: "🍕 Круг (Секторы)",
+          modelBar: "🍫 Шоколадная лента",
+          modelLine: "📏 Числовой луч",
+          stageHint: "Нажимайте прямо на доли для закрашивания или запустите плеер анимации ниже!",
+          playAnim: "▶ Анимация",
+          pauseAnim: "⏸ Пауза",
+          timelineLabel: "Слайдер шагов:",
+          insightTypeLabel: "Вид дроби",
+          insightHalfLabel: "Сравнение с 1/2",
+          insightEqLabel: "Равные (эквивалентные)",
+          theoryHeading: "Теория обыкновенных дробей (5 класс)",
+          theoryIntro: "Когда целое (например, пирог, шоколадку или отрезок) делят на равные части и берут несколько таких частей, получают обыкновенную дробь.",
+          thCard1Title: "1. Запись дроби: a / b",
+          thCard1Body: "Число под чертой (b) — знаменатель дроби, показывает на сколько равных частей разделили целое (b ≠ 0). Число над чертой (a) — числитель, показывает сколько равных частей взяли.",
+          thCard2Title: "2. Единичная дробь (Доля): 1 / b",
+          thCard2Body: "Одна равная часть целого называется долей: 1/2 (половина), 1/3 (треть), 1/4 (четверть). Любая дробь a/b состоит из a долей 1/b.",
+          thCard3Title: "3. Сравнение с единицей",
+          thCard3Body: "Если a < b — правильная дробь (меньше 1). Если a = b — дробь равна 1 целому (b/b = 1). Если a > b — неправильная дробь (больше или равна 1).",
+          expHeading: "Журнал экспериментов",
+          expDesc: "Создавайте разные дроби в симуляции и нажимайте «Записать в журнал» для заполнения таблицы.",
+          clearLog: "Очистить",
+          colFrac: "Дробь (a/b)",
+          colUnit: "Доля (1/b)",
+          colType: "Вид",
+          colPercent: "Процент / Десятичная",
+          tasksHeading: "Интерактивные задания",
+          tasksDesc: "Соберите указанные дроби в симуляции с помощью слайдеров или кликов по долям — проверка сработает автоматически!",
+          quizHeading: "Проверка знаний (5 вопросов)",
+          retryQuiz: "🔄 Пройти заново",
+          teacherHeading: "Методические рекомендации учителю",
+          tGoalTitle: "Цель обучения (5 класс)",
+          tGoalBody: "Сформировать понимание смысла числителя и знаменателя, обязательности деления на равные части и понятия доли 1/b на трёх визуальных моделях.",
+          tMistakeTitle: "Типичная ошибка учеников",
+          tMistakeBody: "Ученики часто считают, что 1/8 больше 1/4 (так как 8 > 4). Сравните b=4 и b=8 на шоколадной ленте или круге, чтобы показать: чем больше знаменатель, тем меньше доля.",
+          tScenarioTitle: "Сценарий урока (10 минут)",
+          tScenarioBody: "1) Покажите 3/8 с анимацией на круговой модели; 2) Проследите шаги по 1/4 на числовом луче; 3) Предложите ученикам выполнить 4 миссии во вкладке «Задания».",
+          returnBtn: "← Вернуться в лабораторию",
+          partsInfo: (a, b) => `Взято ${a} равных долей из ${b}`,
+          unitInfo: (b) => `1 доля = 1/${b}`,
+          stepInfo: (cur, tot) => `Шаг: ${cur} / ${tot}`,
+          typeZero: "Нулевая дробь (a = 0)",
+          typeZeroDesc: "Ни одной доли не взято, значение равно 0.",
+          typeProper: "Правильная дробь (a < b)",
+          typeProperDesc: "Числитель меньше знаменателя, дробь меньше 1 целого.",
+          typeWhole: "Целая единица (a = b = 1)",
+          typeWholeDesc: "Взяты все равные доли — получилось 1 целое!",
+          typeImproper: "Неправильная дробь (a > b)",
+          typeImproperDesc: "Взято больше 1 целого.",
+          halfLess: (a, b) => `${a}/${b} < 1/2 (Меньше половины)`,
+          halfEqual: (a, b) => `${a}/${b} = 1/2 (Ровно половина!)`,
+          halfGreater: (a, b) => `${a}/${b} > 1/2 (Больше половины)`,
+          halfLessDesc: "Меньше половины целого.",
+          halfEqualDesc: "Числитель равен ровно половине знаменателя (2a = b).",
+          halfGreaterDesc: "Закрашено больше половины целого.",
+          decPercent: (dec, pct) => `Десятичная / проценты: ${dec} (${pct}%)`,
+          toastRecorded: "Добавлено в таблицу экспериментов!",
+          toastMissionDone: "🎉 Задание успешно выполнено!",
+          toastReturn: "Отправлен сигнал возврата в меню лаборатории.",
+          missions: [
+            { id: "m1", text: "Миссия 1: Закрасьте ровно 3/8 целого (a = 3, b = 8).", check: (a, b) => a === 3 && b === 8 },
+            { id: "m2", text: "Миссия 2: Создайте дробь, равную 1/2 (половине), со знаменателем 10.", check: (a, b) => a === 5 && b === 10 },
+            { id: "m3", text: "Миссия 3: Соберите 1 целую единицу со знаменателем 6 (a = b = 6).", check: (a, b) => a === 6 && b === 6 },
+            { id: "m4", text: "Миссия 4: Покажите дробь 7/12 на модели (a = 7, b = 12).", check: (a, b) => a === 7 && b === 12 }
+          ],
+          quiz: [
+            { q: "1. Что показывает знаменатель (b) обыкновенной дроби?", opts: ["На сколько равных частей разделили целое", "Сколько частей взяли", "Что дробь равна нулю", "Только целые числа"], ans: 0 },
+            { q: "2. Пирог разрезали на 8 равных кусков и съели 5 кусков. Какую часть пирога съели?", opts: ["8/5", "5/8", "3/8", "1/5"], ans: 1 },
+            { q: "3. Какая дробь равна ровно 1 целому?", opts: ["1/7", "6/7", "7/7", "0/7"], ans: 2 },
+            { q: "4. Какая из долей больше: 1/4 или 1/8?", opts: ["1/8 больше", "Доли равны", "1/4 больше", "Сравнить нельзя"], ans: 2 },
+            { q: "5. Какой дроби равна дробь 3/6?", opts: ["1/3", "1/2", "2/3", "1/6"], ans: 1 }
+          ]
+        }
+      };
+
+      /* ========================================================================
+         2. OFFLINE WEB AUDIO SYNTHESIZER (No External Audio URLs)
+         ======================================================================== */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let enabled = true;
+
+        function ensureCtx() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.12) {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ac.currentTime);
+            gain.gain.setValueAtTime(gainVal, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start();
+            osc.stop(ac.currentTime + duration);
+          } catch (_) {}
+        }
+
+        return {
+          isEnabled: () => enabled,
+          setEnabled: (v) => { enabled = Boolean(v); },
+          playSlice: (step, total) => {
+            const base = 320 + (step / Math.max(1, total)) * 340;
+            playTone(base, 0.12, "triangle", 0.11);
+          },
+          playChime: () => {
+            playTone(523.25, 0.14, "sine", 0.11);
+            setTimeout(() => playTone(659.25, 0.16, "sine", 0.11), 90);
+            setTimeout(() => playTone(783.99, 0.24, "sine", 0.12), 180);
+          },
+          playClick: () => playTone(440, 0.07, "sine", 0.07),
+          playError: () => playTone(210, 0.18, "sawtooth", 0.08)
+        };
+      })();
+
+      /* ========================================================================
+         3. STATE MANAGEMENT & URL / POSTMESSAGE HOOKS
+         ======================================================================== */
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialLang = ["kaa", "uz", "ru"].includes(urlParams.get("lang")) ? urlParams.get("lang") : "kaa";
+      const initialTheme = ["light", "dark"].includes(urlParams.get("theme")) ? urlParams.get("theme") : "light";
+
+      const state = {
+        lang: initialLang,
+        theme: initialTheme,
+        a: 3,
+        b: 8,
+        animStep: 3, // 0..a (how many shaded slices are currently revealed)
+        isPlaying: false,
+        animTimer: null,
+        model: "circle", // "circle" | "bar" | "line"
+        history: [{ a: 3, b: 8 }],
+        historyIdx: 0,
+        experiments: [],
+        solvedMissions: new Set(),
+        quizAnswers: {}
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $("toastBanner");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function gcd(x, y) {
+        x = Math.abs(x);
+        y = Math.abs(y);
+        while (y) {
+          const t = y;
+          y = x % y;
+          x = t;
+        }
+        return x || 1;
+      }
+
+      /* ========================================================================
+         4. FRACTION SVG VISUALIZATION ENGINE (Circle, Bar, Number Line)
+         ======================================================================== */
+      function renderSvgStage() {
+        const svg = $("fractionSvg");
+        const { a, b, animStep, model, theme } = state;
+        const shownA = Math.min(a, animStep);
+        const isDark = theme === "dark";
+        const emptyFill = isDark ? "#1E293B" : "#E2E8F0";
+        const strokeCol = isDark ? "#475569" : "#94A3B8";
+        const textCol = isDark ? "#F8FAFC" : "#0F172A";
+        const mutedCol = isDark ? "#94A3B8" : "#475569";
+
+        svg.innerHTML = "";
+        const ns = "http://www.w3.org/2000/svg";
+
+        function createEl(tag, attrs = {}) {
+          const el = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, v);
+          }
+          return el;
+        }
+
+        // Defs for crisp gradients
+        const defs = createEl("defs");
+        const gradBlue = createEl("linearGradient", { id: "gradFillBlue", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+        gradBlue.appendChild(createEl("stop", { offset: "0%", "stop-color": "#3B82F6" }));
+        gradBlue.appendChild(createEl("stop", { offset: "100%", "stop-color": "#2563EB" }));
+
+        const gradTeal = createEl("linearGradient", { id: "gradFillTeal", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+        gradTeal.appendChild(createEl("stop", { offset: "0%", "stop-color": "#14B8A6" }));
+        gradTeal.appendChild(createEl("stop", { offset: "100%", "stop-color": "#0D9488" }));
+
+        defs.appendChild(gradBlue);
+        defs.appendChild(gradTeal);
+        svg.appendChild(defs);
+
+        const wholesNeeded = a > b ? 2 : 1;
+
+        if (model === "circle") {
+          // Render 1 or 2 interactive fraction circles
+          const centers = wholesNeeded === 1 ? [{ cx: 340, cy: 155, r: 118, offsetIdx: 0 }] : [
+            { cx: 210, cy: 155, r: 102, offsetIdx: 0 },
+            { cx: 470, cy: 155, r: 102, offsetIdx: b }
+          ];
+
+          centers.forEach((cObj, wholeIdx) => {
+            const { cx, cy, r, offsetIdx } = cObj;
+            // Subtle outer shadow ring
+            svg.appendChild(createEl("circle", {
+              cx, cy, r: r + 4,
+              fill: "none",
+              stroke: isDark ? "rgba(148,163,184,0.18)" : "rgba(15,23,42,0.08)",
+              "stroke-width": 2
+            }));
+
+            for (let i = 0; i < b; i++) {
+              const globalIdx = offsetIdx + i;
+              const isFilled = globalIdx < shownA;
+              const startAngle = (i * 2 * Math.PI) / b - Math.PI / 2;
+              const endAngle = ((i + 1) * 2 * Math.PI) / b - Math.PI / 2;
+
+              const x1 = cx + r * Math.cos(startAngle);
+              const y1 = cy + r * Math.sin(startAngle);
+              const x2 = cx + r * Math.cos(endAngle);
+              const y2 = cy + r * Math.sin(endAngle);
+              const largeArc = (endAngle - startAngle) > Math.PI ? 1 : 0;
+
+              const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+
+              const slice = createEl("path", {
+                d,
+                fill: isFilled ? (wholeIdx === 0 ? "url(#gradFillBlue)" : "url(#gradFillTeal)") : emptyFill,
+                stroke: isDark ? "#0F172A" : "#FFFFFF",
+                "stroke-width": 2.5,
+                class: "interactive-piece" + (isFilled && globalIdx === shownA - 1 ? " anim-pop" : "")
+              });
+
+              slice.addEventListener("click", () => {
+                stopAnimation();
+                const targetA = (a === globalIdx + 1) ? globalIdx : globalIdx + 1;
+                setFraction(targetA, b, true, true);
+              });
+
+              svg.appendChild(slice);
+
+              // Unit fraction label inside slice when b <= 10
+              if (b <= 10) {
+                const midAngle = (startAngle + endAngle) / 2;
+                const lr = r * 0.64;
+                const lx = cx + lr * Math.cos(midAngle);
+                const ly = cy + lr * Math.sin(midAngle) + 4;
+                const lbl = createEl("text", {
+                  x: lx.toFixed(1),
+                  y: ly.toFixed(1),
+                  "text-anchor": "middle",
+                  fill: isFilled ? "#FFFFFF" : mutedCol,
+                  "font-size": b <= 6 ? "13" : "11",
+                  "font-weight": "700",
+                  "pointer-events": "none"
+                });
+                lbl.textContent = `1/${b}`;
+                svg.appendChild(lbl);
+              }
+            }
+
+            // Center cap
+            svg.appendChild(createEl("circle", {
+              cx, cy, r: 7,
+              fill: isDark ? "#0F172A" : "#FFFFFF",
+              stroke: strokeCol,
+              "stroke-width": 2
+            }));
+
+            // Caption below circle
+            const cap = createEl("text", {
+              x: cx,
+              y: cy + r + 24,
+              "text-anchor": "middle",
+              fill: textCol,
+              "font-size": "14",
+              "font-weight": "800"
+            });
+            const partCount = Math.max(0, Math.min(b, shownA - offsetIdx));
+            cap.textContent = `${partCount} / ${b}`;
+            svg.appendChild(cap);
+          });
+        } else if (model === "bar") {
+          // Chocolate Bar / Fraction Strip Model + Unit Whole Reference Bar
+          const marginX = 48;
+          const totalW = 584;
+
+          // 1. Reference Whole Bar (1 = b/b)
+          const refLabel = createEl("text", {
+            x: marginX,
+            y: 42,
+            fill: mutedCol,
+            "font-size": "13",
+            "font-weight": "700"
+          });
+          refLabel.textContent = `1 = ${b}/${b}`;
+          svg.appendChild(refLabel);
+
+          svg.appendChild(createEl("rect", {
+            x: marginX,
+            y: 50,
+            width: totalW,
+            height: 36,
+            rx: 8,
+            fill: isDark ? "rgba(13,148,136,0.18)" : "rgba(13,148,136,0.12)",
+            stroke: "#0D9488",
+            "stroke-width": 2
+          }));
+
+          const refCenter = createEl("text", {
+            x: marginX + totalW / 2,
+            y: 73,
+            "text-anchor": "middle",
+            fill: "#0D9488",
+            "font-size": "14",
+            "font-weight": "800"
+          });
+          refCenter.textContent = "1";
+          svg.appendChild(refCenter);
+
+          // 2. Partitioned Interactive Bar(s)
+          const rows = wholesNeeded;
+          const barW = rows === 1 ? totalW : (totalW - 24) / 2;
+
+          for (let rIdx = 0; rIdx < rows; rIdx++) {
+            const startX = marginX + rIdx * (barW + 24);
+            const barY = 128;
+            const barH = 92;
+            const cellW = barW / b;
+
+            for (let i = 0; i < b; i++) {
+              const globalIdx = rIdx * b + i;
+              const isFilled = globalIdx < shownA;
+              const cellX = startX + i * cellW;
+
+              const rect = createEl("rect", {
+                x: (cellX + 1.5).toFixed(1),
+                y: barY,
+                width: Math.max(4, cellW - 3).toFixed(1),
+                height: barH,
+                rx: 7,
+                fill: isFilled ? (rIdx === 0 ? "url(#gradFillBlue)" : "url(#gradFillTeal)") : emptyFill,
+                stroke: strokeCol,
+                "stroke-width": 1.5,
+                class: "interactive-piece"
+              });
+
+              rect.addEventListener("click", () => {
+                stopAnimation();
+                const targetA = (a === globalIdx + 1) ? globalIdx : globalIdx + 1;
+                setFraction(targetA, b, true, true);
+              });
+
+              svg.appendChild(rect);
+
+              const txt = createEl("text", {
+                x: (cellX + cellW / 2).toFixed(1),
+                y: barY + barH / 2 + 5,
+                "text-anchor": "middle",
+                fill: isFilled ? "#FFFFFF" : mutedCol,
+                "font-size": b <= 8 ? "14" : "11",
+                "font-weight": "800",
+                "pointer-events": "none"
+              });
+              txt.textContent = `1/${b}`;
+              svg.appendChild(txt);
+            }
+          }
+
+          // Bottom Formula Summary inside SVG
+          const sumTxt = createEl("text", {
+            x: 340,
+            y: 265,
+            "text-anchor": "middle",
+            fill: textCol,
+            "font-size": "17",
+            "font-weight": "800"
+          });
+          sumTxt.textContent = `${shownA}/${b} = ${shownA} × (1/${b})`;
+          svg.appendChild(sumTxt);
+        } else {
+          // Number Line Model [0..1] or [0..2]
+          const maxWhole = wholesNeeded;
+          const startX = 64;
+          const endX = 616;
+          const lineY = 185;
+          const totalTicks = b * maxWhole;
+          const stepPx = (endX - startX) / totalTicks;
+
+          // Main horizontal axis
+          svg.appendChild(createEl("line", {
+            x1: startX - 14,
+            y1: lineY,
+            x2: endX + 22,
+            y2: lineY,
+            stroke: textCol,
+            "stroke-width": 3,
+            "stroke-linecap": "round"
+          }));
+
+          // Arrowhead
+          svg.appendChild(createEl("polygon", {
+            points: `${endX + 26},${lineY} ${endX + 14},${lineY - 6} ${endX + 14},${lineY + 6}`,
+            fill: textCol
+          }));
+
+          // Highlighted progress segment from 0 to shownA/b
+          if (shownA > 0) {
+            svg.appendChild(createEl("line", {
+              x1: startX,
+              y1: lineY,
+              x2: startX + shownA * stepPx,
+              y2: lineY,
+              stroke: "#2563EB",
+              "stroke-width": 7,
+              "stroke-linecap": "round"
+            }));
+          }
+
+          // Animated Jumping Arcs for each unit fraction hop
+          for (let k = 0; k < shownA; k++) {
+            const xA = startX + k * stepPx;
+            const xB = startX + (k + 1) * stepPx;
+            const midX = (xA + xB) / 2;
+            const arcH = Math.min(48, Math.max(22, stepPx * 0.65));
+            const pathD = `M ${xA.toFixed(1)} ${lineY - 6} Q ${midX.toFixed(1)} ${(lineY - arcH).toFixed(1)} ${xB.toFixed(1)} ${lineY - 6}`;
+            svg.appendChild(createEl("path", {
+              d: pathD,
+              fill: "none",
+              stroke: k === shownA - 1 ? "#F59E0B" : "#0D9488",
+              "stroke-width": k === shownA - 1 ? 3 : 2,
+              "stroke-dasharray": k === shownA - 1 ? "none" : "4 3"
+            }));
+          }
+
+          // Ticks & Interactive Click Zones
+          for (let t = 0; t <= totalTicks; t++) {
+            const tx = startX + t * stepPx;
+            const isMajor = (t % b === 0);
+            const tickH = isMajor ? 18 : 11;
+
+            svg.appendChild(createEl("line", {
+              x1: tx.toFixed(1),
+              y1: lineY - tickH,
+              x2: tx.toFixed(1),
+              y2: lineY + tickH,
+              stroke: isMajor ? "#0D9488" : mutedCol,
+              "stroke-width": isMajor ? 3.5 : 2
+            }));
+
+            // Fraction label below tick
+            const lbl = createEl("text", {
+              x: tx.toFixed(1),
+              y: lineY + 38,
+              "text-anchor": "middle",
+              fill: t === shownA ? "#2563EB" : (isMajor ? "#0D9488" : mutedCol),
+              "font-size": isMajor ? "15" : (totalTicks <= 12 ? "12" : "10"),
+              "font-weight": (t === shownA || isMajor) ? "800" : "600"
+            });
+            lbl.textContent = isMajor ? `${t / b}` : `${t}/${b}`;
+            svg.appendChild(lbl);
+
+            // Invisible wide hit circle for easy touch/click selection
+            const hit = createEl("circle", {
+              cx: tx.toFixed(1),
+              cy: lineY,
+              r: Math.max(12, Math.min(20, stepPx * 0.45)),
+              fill: "transparent",
+              class: "interactive-piece"
+            });
+            hit.addEventListener("click", () => {
+              stopAnimation();
+              setFraction(t, b, true, true);
+            });
+            svg.appendChild(hit);
+          }
+
+          // Active Marker Dot at shownA / b
+          const markerX = startX + shownA * stepPx;
+          svg.appendChild(createEl("circle", {
+            cx: markerX.toFixed(1),
+            cy: lineY,
+            r: 9,
+            fill: "#F59E0B",
+            stroke: "#FFFFFF",
+            "stroke-width": 2.5
+          }));
+
+          // Floating Pill Callout above active marker
+          const pillW = 66;
+          svg.appendChild(createEl("rect", {
+            x: (markerX - pillW / 2).toFixed(1),
+            y: lineY - 78,
+            width: pillW,
+            height: 28,
+            rx: 14,
+            fill: "#2563EB"
+          }));
+
+          const pillTxt = createEl("text", {
+            x: markerX.toFixed(1),
+            y: lineY - 59,
+            "text-anchor": "middle",
+            fill: "#FFFFFF",
+            "font-size": "14",
+            "font-weight": "800"
+          });
+          pillTxt.textContent = `${shownA}/${b}`;
+          svg.appendChild(pillTxt);
+        }
+      }
+
+      /* ========================================================================
+         5. UI SYNCHRONIZATION, ANALYTICS & MISSIONS CHECK
+         ======================================================================== */
+      function updateAllUI() {
+        const dict = I18N[state.lang];
+        const { a, b, animStep } = state;
+
+        // Sliders & Pills
+        $("numRange").value = a;
+        $("denRange").value = b;
+        $("numValPill").textContent = a;
+        $("denValPill").textContent = b;
+        $("dispNum").textContent = a;
+        $("dispDen").textContent = b;
+
+        // Fraction description
+        $("fractionReadText").textContent = `${a} / ${b}`;
+        $("fractionPartsText").textContent = dict.partsInfo(a, b);
+        $("unitFractionBadge").textContent = dict.unitInfo(b);
+
+        // Animation scrubber
+        const scrubber = $("animScrubber");
+        scrubber.max = Math.max(1, a);
+        scrubber.value = Math.min(a, animStep);
+        $("mediaStatusText").textContent = dict.stepInfo(Math.min(a, animStep), a);
+        $("playPauseBtn").textContent = state.isPlaying ? dict.pauseAnim : dict.playAnim;
+
+        // Insight 1: Fraction Type
+        if (a === 0) {
+          $("insightTypeVal").textContent = dict.typeZero;
+          $("insightTypeDesc").textContent = dict.typeZeroDesc;
+        } else if (a < b) {
+          $("insightTypeVal").textContent = dict.typeProper;
+          $("insightTypeDesc").textContent = dict.typeProperDesc;
+        } else if (a === b) {
+          $("insightTypeVal").textContent = dict.typeWhole;
+          $("insightTypeDesc").textContent = dict.typeWholeDesc;
+        } else {
+          $("insightTypeVal").textContent = dict.typeImproper;
+          $("insightTypeDesc").textContent = dict.typeImproperDesc;
+        }
+
+        // Insight 2: Comparison with 1/2
+        if (2 * a < b) {
+          $("insightHalfVal").textContent = dict.halfLess(a, b);
+          $("insightHalfDesc").textContent = dict.halfLessDesc;
+        } else if (2 * a === b) {
+          $("insightHalfVal").textContent = dict.halfEqual(a, b);
+          $("insightHalfDesc").textContent = dict.halfEqualDesc;
+        } else {
+          $("insightHalfVal").textContent = dict.halfGreater(a, b);
+          $("insightHalfDesc").textContent = dict.halfGreaterDesc;
+        }
+
+        // Insight 3: Equivalent & Simplified Forms
+        const g = gcd(a, b);
+        const simpStr = (g > 1 && a > 0) ? `${a / g}/${b / g} = ` : "";
+        $("insightEqVal").textContent = `${simpStr}${a}/${b} = ${a * 2}/${b * 2} = ${a * 3}/${b * 3}`;
+        const dec = (a / b).toFixed(3).replace(/\.?0+$/, "") || "0";
+        const pct = ((a / b) * 100).toFixed(1).replace(/\.0$/, "");
+        $("insightEqDesc").textContent = dict.decPercent(dec, pct);
+
+        // Undo / Redo buttons
+        $("undoBtn").disabled = state.historyIdx <= 0;
+        $("redoBtn").disabled = state.historyIdx >= state.history.length - 1;
+
+        // Model active buttons
+        document.querySelectorAll(".model-tab").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.model === state.model));
+        });
+
+        renderSvgStage();
+        checkMissions();
+      }
+
+      function setFraction(newA, newB, pushHist = true, withSound = false) {
+        const clampedB = Math.max(2, Math.min(12, Math.round(newB)));
+        const clampedA = Math.max(0, Math.min(12, Math.round(newA)));
+        state.a = clampedA;
+        state.b = clampedB;
+        state.animStep = clampedA;
+
+        if (pushHist) {
+          const cur = state.history[state.historyIdx];
+          if (!cur || cur.a !== clampedA || cur.b !== clampedB) {
+            state.history = state.history.slice(0, state.historyIdx + 1);
+            state.history.push({ a: clampedA, b: clampedB });
+            state.historyIdx = state.history.length - 1;
+          }
+        }
+
+        if (withSound) {
+          if (clampedA === clampedB && clampedA > 0) {
+            SoundEngine.playChime();
+          } else {
+            SoundEngine.playSlice(clampedA, clampedB);
+          }
+        }
+
+        updateAllUI();
+      }
+
+      /* ========================================================================
+         6. ANIMATION PLAYER (Step-by-Step Media Playback)
+         ======================================================================== */
+      function stopAnimation() {
+        state.isPlaying = false;
+        if (state.animTimer) {
+          clearInterval(state.animTimer);
+          state.animTimer = null;
+        }
+        $("playPauseBtn").textContent = I18N[state.lang].playAnim;
+      }
+
+      function toggleAnimation() {
+        if (state.isPlaying) {
+          stopAnimation();
+          return;
+        }
+        if (state.a === 0) {
+          setFraction(3, state.b, true, false);
+        }
+        state.isPlaying = true;
+        state.animStep = 0;
+        updateAllUI();
+        SoundEngine.playSlice(0, state.b);
+
+        state.animTimer = setInterval(() => {
+          if (state.animStep < state.a) {
+            state.animStep += 1;
+            SoundEngine.playSlice(state.animStep, state.b);
+            updateAllUI();
+          } else {
+            if (state.a === state.b) SoundEngine.playChime();
+            stopAnimation();
+            updateAllUI();
+          }
+        }, 520);
+      }
+
+      /* ========================================================================
+         7. EXPERIMENT TABLE & CSV EXPORT
+         ======================================================================== */
+      function renderExperimentTable() {
+        const tbody = $("expTableBody");
+        tbody.innerHTML = "";
+        state.experiments.forEach((row, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td><strong>${row.a}/${row.b}</strong></td>
+            <td>1/${row.b}</td>
+            <td>${row.type}</td>
+            <td>${row.pct}% (${row.dec})</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function recordExperiment() {
+        const dict = I18N[state.lang];
+        const { a, b } = state;
+        const typeLabel = a === 0 ? dict.typeZero : (a < b ? dict.typeProper : (a === b ? dict.typeWhole : dict.typeImproper));
+        const dec = (a / b).toFixed(3).replace(/\.?0+$/, "") || "0";
+        const pct = ((a / b) * 100).toFixed(1).replace(/\.0$/, "");
+        state.experiments.push({ a, b, type: typeLabel, dec, pct });
+        renderExperimentTable();
+        SoundEngine.playChime();
+        showToast(dict.toastRecorded);
+      }
+
+      function exportCsv() {
+        const header = ["#", "Fraction", "Numerator_a", "Denominator_b", "UnitFraction", "Decimal", "Percent"];
+        const lines = [header.join(",")];
+        state.experiments.forEach((r, i) => {
+          lines.push([i + 1, `"${r.a}/${r.b}"`, r.a, r.b, `"1/${r.b}"`, r.dec, `${r.pct}%`].join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "LAB-011-experiment.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportPng() {
+        const svgEl = $("fractionSvg");
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svgEl);
+        const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = function () {
+          const surface = document.createElement("canvas");
+          surface.width = 1360;
+          surface.height = 620;
+          const ctx = surface.getContext("2d");
+          ctx.fillStyle = state.theme === "dark" ? "#0F172A" : "#FFFFFF";
+          ctx.fillRect(0, 0, surface.width, surface.height);
+          ctx.drawImage(img, 0, 0, surface.width, surface.height);
+          URL.revokeObjectURL(url);
+          const pngLink = document.createElement("a");
+          pngLink.download = `LAB-011-${state.a}-${state.b}.png`;
+          pngLink.href = surface.toDataURL("image/png");
+          pngLink.click();
+        };
+        img.src = url;
+      }
+
+      /* ========================================================================
+         8. EXPLORATION MISSIONS & ASSESSMENT QUIZ
+         ======================================================================== */
+      function renderMissions() {
+        const dict = I18N[state.lang];
+        const list = $("missionsList");
+        list.innerHTML = "";
+        dict.missions.forEach((m) => {
+          const solved = state.solvedMissions.has(m.id);
+          const card = document.createElement("div");
+          card.className = "mission-card" + (solved ? " solved" : "");
+          card.innerHTML = `
+            <span style="font-weight:700;font-size:0.9rem;">${m.text}</span>
+            <span class="mission-badge">${solved ? "✓ PASS" : "⏳"}</span>
+          `;
+          list.appendChild(card);
+        });
+        $("missionsCounter").textContent = `${state.solvedMissions.size} / ${dict.missions.length}`;
+      }
+
+      function checkMissions() {
+        const dict = I18N[state.lang];
+        let newlySolved = false;
+        dict.missions.forEach((m) => {
+          if (!state.solvedMissions.has(m.id) && m.check(state.a, state.b)) {
+            state.solvedMissions.add(m.id);
+            newlySolved = true;
+          }
+        });
+        if (newlySolved) {
+          SoundEngine.playChime();
+          showToast(dict.toastMissionDone);
+        }
+        renderMissions();
+      }
+
+      function renderQuiz() {
+        const dict = I18N[state.lang];
+        const container = $("quizContainer");
+        container.innerHTML = "";
+        let correctCount = 0;
+
+        dict.quiz.forEach((item, qIdx) => {
+          const chosen = state.quizAnswers[qIdx];
+          if (chosen === item.ans) correctCount++;
+
+          const card = document.createElement("div");
+          card.className = "quiz-item";
+          const qTitle = document.createElement("div");
+          qTitle.style.fontWeight = "800";
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optsGrid = document.createElement("div");
+          optsGrid.className = "quiz-options";
+
+          item.opts.forEach((optText, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-opt";
+            btn.textContent = optText;
+            if (chosen !== undefined) {
+              btn.disabled = true;
+              if (oIdx === item.ans) btn.classList.add("correct");
+              else if (oIdx === chosen) btn.classList.add("wrong");
+            }
+            btn.addEventListener("click", () => {
+              state.quizAnswers[qIdx] = oIdx;
+              if (oIdx === item.ans) SoundEngine.playChime();
+              else SoundEngine.playError();
+              renderQuiz();
+            });
+            optsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optsGrid);
+          container.appendChild(card);
+        });
+
+        $("quizProgress").value = correctCount;
+        $("quizSummary").textContent = `${correctCount} / ${dict.quiz.length}`;
+      }
+
+      /* ========================================================================
+         9. LANGUAGE, THEME & ACCESSIBLE TABS CONTROLLER
+         ======================================================================== */
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (typeof dict[key] === "string") {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+
+        const soundLbl = $("soundToggle").querySelector("[data-i18n]");
+        if (soundLbl) {
+          soundLbl.textContent = SoundEngine.isEnabled() ? dict.soundOn : dict.soundOff;
+        }
+
+        renderMissions();
+        renderQuiz();
+        updateAllUI();
+      }
+
+      function applyTheme(theme) {
+        if (!["light", "dark"].includes(theme)) return;
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        $("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+        renderSvgStage();
+      }
+
+      function initTabs() {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+        function activateTab(tab) {
+          tabs.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute("aria-selected", String(selected));
+            t.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach((p) => {
+            p.hidden = p.id !== tab.getAttribute("aria-controls");
+          });
+          SoundEngine.playClick();
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => activateTab(tab));
+          tab.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              const dir = e.key === "ArrowRight" ? 1 : -1;
+              const next = tabs[(idx + dir + tabs.length) % tabs.length];
+              next.focus();
+              activateTab(next);
+            }
+          });
+        });
+      }
+
+      /* ========================================================================
+         10. EVENT BINDINGS & PLATFORM POSTMESSAGE HOOKS
+         ======================================================================== */
+      function bindEvents() {
+        // Sliders
+        $("numRange").addEventListener("input", (e) => {
+          stopAnimation();
+          setFraction(Number(e.target.value), state.b, true, true);
+        });
+        $("denRange").addEventListener("input", (e) => {
+          stopAnimation();
+          setFraction(state.a, Number(e.target.value), true, true);
+        });
+
+        // Stepper buttons
+        $("numDec").addEventListener("click", () => { stopAnimation(); setFraction(state.a - 1, state.b, true, true); });
+        $("numInc").addEventListener("click", () => { stopAnimation(); setFraction(state.a + 1, state.b, true, true); });
+        $("numZero").addEventListener("click", () => { stopAnimation(); setFraction(0, state.b, true, true); });
+        $("numHalf").addEventListener("click", () => { stopAnimation(); setFraction(Math.floor(state.b / 2), state.b, true, true); });
+        $("numFull").addEventListener("click", () => { stopAnimation(); setFraction(state.b, state.b, true, true); });
+
+        $("denDec").addEventListener("click", () => { stopAnimation(); setFraction(state.a, state.b - 1, true, true); });
+        $("denInc").addEventListener("click", () => { stopAnimation(); setFraction(state.a, state.b + 1, true, true); });
+        document.querySelectorAll("[data-den]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopAnimation();
+            setFraction(state.a, Number(btn.dataset.den), true, true);
+          });
+        });
+
+        // Presets
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopAnimation();
+            setFraction(Number(btn.dataset.a), Number(btn.dataset.b), true, true);
+          });
+        });
+
+        // Model Switcher
+        document.querySelectorAll(".model-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.model = btn.dataset.model;
+            SoundEngine.playClick();
+            updateAllUI();
+          });
+        });
+
+        // Media Animation Controls
+        $("playPauseBtn").addEventListener("click", toggleAnimation);
+        $("stepBackBtn").addEventListener("click", () => {
+          stopAnimation();
+          if (state.animStep > 0) {
+            state.animStep -= 1;
+            SoundEngine.playSlice(state.animStep, state.b);
+            updateAllUI();
+          }
+        });
+        $("stepFwdBtn").addEventListener("click", () => {
+          stopAnimation();
+          if (state.animStep < state.a) {
+            state.animStep += 1;
+            SoundEngine.playSlice(state.animStep, state.b);
+            updateAllUI();
+          }
+        });
+        $("animScrubber").addEventListener("input", (e) => {
+          stopAnimation();
+          state.animStep = Number(e.target.value);
+          SoundEngine.playSlice(state.animStep, state.b);
+          updateAllUI();
+        });
+
+        // Studio Action Buttons
+        $("undoBtn").addEventListener("click", () => {
+          if (state.historyIdx > 0) {
+            stopAnimation();
+            state.historyIdx -= 1;
+            const prev = state.history[state.historyIdx];
+            setFraction(prev.a, prev.b, false, true);
+          }
+        });
+        $("redoBtn").addEventListener("click", () => {
+          if (state.historyIdx < state.history.length - 1) {
+            stopAnimation();
+            state.historyIdx += 1;
+            const next = state.history[state.historyIdx];
+            setFraction(next.a, next.b, false, true);
+          }
+        });
+        $("resetBtn").addEventListener("click", () => {
+          stopAnimation();
+          setFraction(3, 8, true, true);
+        });
+        $("randomBtn").addEventListener("click", () => {
+          stopAnimation();
+          const rb = Math.floor(Math.random() * 11) + 2; // 2..12
+          const ra = Math.floor(Math.random() * (rb + 1)); // 0..rb
+          setFraction(ra, rb, true, true);
+        });
+
+        $("recordExpBtn").addEventListener("click", recordExperiment);
+        $("csvExportBtn").addEventListener("click", exportCsv);
+        $("clearExpBtn").addEventListener("click", () => {
+          state.experiments = [];
+          renderExperimentTable();
+        });
+        $("pngBtn").addEventListener("click", exportPng);
+        $("resetQuizBtn").addEventListener("click", () => {
+          state.quizAnswers = {};
+          renderQuiz();
+        });
+
+        // Language, Theme, Sound, Fullscreen
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+        });
+
+        $("themeToggle").addEventListener("click", () => {
+          applyTheme(state.theme === "light" ? "dark" : "light");
+        });
+
+        $("soundToggle").addEventListener("click", () => {
+          const next = !SoundEngine.isEnabled();
+          SoundEngine.setEnabled(next);
+          $("soundIcon").textContent = next ? "🔊" : "🔇";
+          const dict = I18N[state.lang];
+          $("soundToggle").querySelector("[data-i18n]").textContent = next ? dict.soundOn : dict.soundOff;
+          if (next) SoundEngine.playClick();
+        });
+
+        $("fullscreenToggle").addEventListener("click", () => {
+          const dict = I18N[state.lang];
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().then(() => {
+              $("fullscreenToggle").textContent = dict.exitFullscreen;
+            }).catch(() => {});
+          } else {
+            document.exitFullscreen?.().then(() => {
+              $("fullscreenToggle").textContent = dict.fullscreen;
+            }).catch(() => {});
+          }
+        });
+
+        // Verified Return to Origin Hook
+        $("returnLab").addEventListener("click", () => {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-011" }, "*");
+            }
+          } catch (_) {}
+          showToast(I18N[state.lang].toastReturn);
+        });
+
+        // Origin-checked postMessage listener for setLang / setTheme
+        window.addEventListener("message", (event) => {
+          if (event.origin !== window.location.origin && event.origin !== "null" && window.location.protocol !== "file:") {
+            return;
+          }
+          const data = event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "setLang" && I18N[data.lang]) {
+            applyLanguage(data.lang);
+          } else if (data.type === "setTheme" && ["light", "dark"].includes(data.theme)) {
+            applyTheme(data.theme);
+          }
+        });
+      }
+
+      // Initialize Application
+      initTabs();
+      bindEvents();
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      recordExperiment(); // Seed initial 3/8 row in experiment journal
+    })();
+  </script>
+</body>
+</html>

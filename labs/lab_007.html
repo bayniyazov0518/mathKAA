@@ -1,0 +1,2466 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-007.html)
+  Catalog ID: LAB-007 · Category: 01-arithmetic
+  Title: Ápiwayı hám quramalı sanlar (5–6-klass)
+  Conforms to: MathKAA Standalone Laboratory Factory v1.1.0
+  Features:
+    - Single UTF-8 HTML file with embedded CSS & JS (0 external network dependencies)
+    - 3 interactive SVG visual engines: Sieve of Eratosthenes, Rectangular Divisor Grid, Prime Factor Tree
+    - Animated media step-player (Play/Pause/Step/Scrubber) & offline Web Audio API sound effects
+    - 6-tab accessible studio layout (Theory, Simulation, Experiment, Tasks, Assessment, Teacher)
+    - 3 languages (kaa, uz, ru), Light/Dark theme, Fullscreen, URL params & origin-checked postMessage
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-007">
+  <meta name="mathkaa-lab-category" content="01-arithmetic">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Ápiwayı hám quramalı sanlar · MathKAA</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & MathKAA Brand Palette
+       ========================================================================== */
+    :root {
+      --lab-bg: #f1f5f9;
+      --lab-surface: #ffffff;
+      --lab-surface-alt: #f8fafc;
+      --lab-text: #0f172a;
+      --lab-muted: #475569;
+      --lab-border: #cbd5e1;
+      --lab-blue: #2563eb;
+      --lab-blue-soft: rgba(37, 99, 235, 0.13);
+      --lab-teal: #0d9488;
+      --lab-teal-soft: rgba(13, 148, 136, 0.15);
+      --lab-amber: #f59e0b;
+      --lab-amber-soft: rgba(245, 158, 11, 0.17);
+      --lab-navy: #0f172a;
+      --lab-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --lab-bg: #0f172a;
+      --lab-surface: #1e293b;
+      --lab-surface-alt: #0b1220;
+      --lab-text: #f8fafc;
+      --lab-muted: #94a3b8;
+      --lab-border: #334155;
+      --lab-blue-soft: rgba(37, 99, 235, 0.25);
+      --lab-teal-soft: rgba(13, 148, 136, 0.25);
+      --lab-amber-soft: rgba(245, 158, 11, 0.24);
+      --lab-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.48);
+    }
+
+    /* ==========================================================================
+       2. Base Layout & Accessibility
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .kaalab-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .kaalab-shell.is-maximized {
+      max-width: 100%;
+      padding: 1.25rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lab-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. Header & Top Controls
+       ========================================================================== */
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.15rem;
+      box-shadow: var(--lab-shadow);
+    }
+
+    .brand-mark {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .brand-mark .k { color: var(--lab-blue); }
+    .brand-mark .a1 { color: var(--lab-teal); }
+    .brand-mark .a2 { color: var(--lab-amber); }
+
+    .studio-header h1 {
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-meta {
+      margin: 0.15rem 0 0;
+      font-size: 0.85rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    button.primary, button[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.teal-btn {
+      background: var(--lab-teal);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.amber-btn {
+      background: var(--lab-amber);
+      color: #0f172a;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       4. 6-Tab Navigation
+       ========================================================================== */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--lab-shadow);
+    }
+
+    .lab-tabs button {
+      flex: 1 1 auto;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .lab-tabs button[aria-selected="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* ==========================================================================
+       5. Main Grid & Cards
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(275px, 345px) minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--lab-shadow);
+      min-width: 0;
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sim-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       6. Parameters Form & Mode Switcher
+       ========================================================================== */
+    .params-form {
+      display: grid;
+      gap: 0.72rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .badge-val {
+      display: inline-block;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .badge-val.teal {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+
+    .badge-val.amber {
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+    [data-theme="dark"] .badge-val.amber {
+      color: var(--lab-amber);
+    }
+
+    .params-form select,
+    .params-form input[type="number"] {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 600;
+    }
+
+    .params-form input[type="range"] {
+      width: 100%;
+      accent-color: var(--lab-blue);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: 0 0.6rem;
+      font-size: 0.82rem;
+      background: var(--lab-surface-alt);
+    }
+
+    .factor-pairs-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pair-chip {
+      min-height: 36px;
+      padding: 0 0.6rem;
+      font-size: 0.83rem;
+      background: var(--lab-surface-alt);
+    }
+
+    .pair-chip.active {
+      background: var(--lab-teal);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .error-banner {
+      margin: 0;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--lab-amber-soft);
+      border-inline-start: 4px solid var(--lab-amber);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .error-banner:empty { display: none; }
+
+    /* ==========================================================================
+       7. Interactive Visual Stage & Media Controls
+       ========================================================================== */
+    .stage-column {
+      display: grid;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .status-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-inline-start: 5px solid var(--lab-blue);
+      margin-bottom: 0.65rem;
+    }
+
+    #mainHeadline {
+      font-size: clamp(1.02rem, 2.1vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .type-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .type-pill.prime {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+    .type-pill.composite {
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+    .type-pill.unit {
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+    [data-theme="dark"] .type-pill.unit {
+      color: var(--lab-amber);
+    }
+
+    /* Sieve Grid & SVG Stage */
+    .visual-stage {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .sieve-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(34px, 1fr));
+      gap: 0.35rem;
+      min-width: 340px;
+    }
+
+    @media (max-width: 520px) {
+      .sieve-grid {
+        grid-template-columns: repeat(5, minmax(42px, 1fr));
+        min-width: 0;
+      }
+    }
+
+    .sieve-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 40px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      position: relative;
+      transition: transform 0.16s ease, background-color 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+    }
+
+    .sieve-cell:hover {
+      transform: scale(1.06);
+      z-index: 2;
+    }
+
+    .sieve-cell.is-selected {
+      box-shadow: 0 0 0 3px var(--lab-amber);
+      z-index: 3;
+    }
+
+    .sieve-cell.is-unit {
+      background: var(--lab-amber-soft);
+      border-color: var(--lab-amber);
+      color: var(--lab-text);
+    }
+
+    .sieve-cell.is-prime {
+      background: var(--lab-teal);
+      border-color: var(--lab-teal);
+      color: #ffffff;
+    }
+
+    .sieve-cell.is-active-prime {
+      background: var(--lab-blue);
+      border-color: var(--lab-blue);
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
+    }
+
+    .sieve-cell.is-eliminated {
+      opacity: 0.42;
+      background: var(--lab-surface-alt);
+      text-decoration: line-through;
+    }
+
+    .sieve-cell.is-just-hit {
+      background: var(--lab-amber);
+      color: #0f172a;
+      border-color: var(--lab-amber);
+      opacity: 1;
+      transform: scale(1.07);
+    }
+
+    #svgStage {
+      display: block;
+      width: 100%;
+      height: 330px;
+      min-height: 290px;
+    }
+
+    @media (max-width: 560px) {
+      #svgStage {
+        height: 280px;
+        min-height: 250px;
+      }
+    }
+
+    .svg-tile {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-tile:hover {
+      opacity: 0.84;
+    }
+
+    @keyframes tilePopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.32);
+      }
+      72% {
+        opacity: 1;
+        transform: scale(1.07);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes branchDraw {
+      from {
+        stroke-dashoffset: var(--branch-len, 180);
+        opacity: 0.35;
+      }
+      to {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes primeRingPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.16);
+        opacity: 0.25;
+      }
+    }
+
+    @keyframes remainderDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.65);
+      }
+      68% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.08);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .anim-tile {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tilePopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-branch {
+      stroke-dasharray: var(--branch-len, 180);
+      stroke-dashoffset: var(--branch-len, 180);
+      animation: branchDraw 0.42s ease-out forwards;
+    }
+
+    .anim-prime-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: primeRingPulse 1.8s ease-in-out infinite;
+    }
+
+    .anim-remainder {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: remainderDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Media Player Bar */
+    .media-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 200px;
+    }
+
+    .scrubber-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--lab-teal);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .model-note {
+      margin: 0.55rem 0 0;
+      font-size: 0.92rem;
+      color: var(--lab-muted);
+    }
+
+    .steps-box {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .steps-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .stat-card.left .stat-value { color: var(--lab-blue); }
+    .stat-card.right .stat-value { color: var(--lab-teal); }
+
+    .stat-detail {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+    }
+
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .facts-row p {
+      margin: 0.15rem 0;
+    }
+
+    /* ==========================================================================
+       8. Theory, Experiment, Tasks, Quiz, Teacher & Footer
+       ========================================================================== */
+    .content-list {
+      margin: 0.5rem 0;
+      padding-inline-start: 1.3rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .quiz-card {
+      margin-top: 0.7rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .quiz-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .quiz-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .quiz-choices label:has(:checked) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+    }
+
+    .quiz-feedback {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .quiz-feedback:empty { display: none; }
+
+    #progressBar {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--lab-teal);
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    #experimentLog {
+      max-height: 20rem;
+      overflow-y: auto;
+      padding-inline-start: 1.3rem;
+      margin-top: 0.65rem;
+      display: grid;
+      gap: 0.3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+
+    .studio-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.5rem;
+    }
+
+    .footer-hint {
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+    }
+
+    #returnStatus {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--lab-teal);
+    }
+    #returnStatus:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main class="kaalab-shell" id="labRoot">
+    <!-- Header -->
+    <header class="studio-header">
+      <div>
+        <div class="brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 data-text="title">Ápiwayı hám quramalı sanlar</h1>
+        <p class="studio-meta"><span data-text="grade">5–6-klass</span> · LAB-007</p>
+      </div>
+      <div class="action-bar">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Accessible Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-text="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="card sim-toolbar">
+        <div class="action-bar">
+          <button type="button" id="undoBtn" data-text="undo">↶ Artqa</button>
+          <button type="button" id="redoBtn" data-text="redo">↷ Aldıǵa</button>
+          <button type="button" id="resetBtn" data-text="reset">Qayta</button>
+          <button type="button" id="randomBtn" data-text="random">Tosınanlı</button>
+        </div>
+        <div class="action-bar">
+          <button type="button" id="svgExportBtn" data-text="exportSvg">🖼️ Súwret saqlaw</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Controls Panel -->
+        <form id="controlsForm" class="card params-form">
+          <h2 data-text="parameters">Parametrler</h2>
+
+          <div class="field-group">
+            <label for="modeSelect" data-text="modeLabel">Vizual model túri</label>
+            <select id="modeSelect">
+              <option value="sieve" data-text="modeSieve">Eratosfen eligi (1…N)</option>
+              <option value="grid" data-text="modeGrid">Tuwrı tórtmúyeshli panjara (a × b = n)</option>
+              <option value="tree" data-text="modeTree">Ápiwayı kóbeytiwshiler teregi</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="groupLimit">
+            <div class="field-head">
+              <label for="inputLimit" id="labelLimit">Elik shegarası N (20…100)</label>
+              <span class="badge-val teal" id="badgeLimit">50</span>
+            </div>
+            <input id="inputLimit" type="number" required min="20" max="100" step="1" value="50">
+            <input id="rangeLimit" type="range" min="20" max="100" step="5" value="50" aria-labelledby="labelLimit">
+          </div>
+
+          <div class="field-group">
+            <div class="field-head">
+              <label for="inputN" id="labelN">Tańlanǵan san n (1…100)</label>
+              <span class="badge-val" id="badgeN">12</span>
+            </div>
+            <input id="inputN" type="number" required min="1" max="100" step="1" value="12">
+            <input id="rangeN" type="range" min="1" max="100" value="12" aria-labelledby="labelN">
+          </div>
+
+          <div class="field-group" id="groupPairs" hidden>
+            <span style="font-size:0.86rem;font-weight:600;" data-text="factorPairsLabel">Kóbeytiwshiler jupları (a × b):</span>
+            <div class="factor-pairs-box" id="factorPairsWrap"></div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" id="preset1">n = 1</button>
+            <button type="button" class="preset-chip" id="preset13">n = 13 (Ápiwayı)</button>
+            <button type="button" class="preset-chip" id="preset12">n = 12 (Quramalı)</button>
+            <button type="button" class="preset-chip" id="preset36">n = 36 (Kvadrat)</button>
+          </div>
+
+          <button class="primary" type="submit" id="applyBtn" data-text="apply">Kórsetiw hám tekseriw</button>
+          <p id="inputError" class="error-banner" role="status"></p>
+        </form>
+
+        <!-- Right Interactive Visual Stage -->
+        <div class="stage-column">
+          <article class="card">
+            <h2 data-text="visualStageTitle">Interaktiv vizual laboratoriya</h2>
+
+            <div class="status-banner">
+              <output id="mainHeadline" aria-live="polite"></output>
+              <span class="type-pill composite" id="typePill">Quramalı san</span>
+            </div>
+
+            <div class="visual-stage" id="visualStage">
+              <div class="sieve-grid" id="sieveGrid" role="group" aria-label="Sieve of Eratosthenes"></div>
+              <svg id="svgStage" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Interactive visual model" hidden></svg>
+            </div>
+
+            <!-- Interactive Media Player Bar -->
+            <div class="media-bar" id="mediaBar">
+              <div class="action-bar">
+                <button type="button" class="teal-btn" id="playAnimBtn" data-text="playAnim">▶ Animaciyanı baslaw</button>
+                <button type="button" id="stepAnimBtn" data-text="stepAnim">⏭ Keyingi qádem</button>
+              </div>
+              <div class="scrubber-wrap">
+                <span id="stepStatusLabel" style="font-size:0.84rem;font-weight:700;">0 / 0</span>
+                <input type="range" id="stepScrubber" min="0" max="4" value="4" aria-label="Animation step">
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#0d9488"></span><span id="legendPrime">Ápiwayı san (2 bóliwshi)</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span><span id="legendActive">Aktiv bóliwshi / tiykar</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span><span id="legendMark">1 yamasa eselik (shıǵarılǵan)</span></span>
+            </div>
+
+            <p class="model-note" id="visualNote"></p>
+
+            <div class="steps-box">
+              <p class="steps-title" id="stepsTitle">Basqıshpa-basqısh analiz</p>
+              <ol class="steps-list" id="stepsList"></ol>
+            </div>
+          </article>
+
+          <div class="compare-grid">
+            <article class="card stat-card left">
+              <h2 data-text="divisorsTitle">Barlıq bóliwshileri</h2>
+              <output class="stat-value" id="divisorsCount"></output>
+              <p class="stat-detail" id="divisorsList"></p>
+            </article>
+            <article class="card stat-card right">
+              <h2 data-text="primeFactorsTitle">Ápiwayı kóbeytiwshilerge ajıratıw</h2>
+              <output class="stat-value" id="canonicalForm"></output>
+              <p class="stat-detail" id="factorDetail"></p>
+            </article>
+          </div>
+
+          <article class="card facts-row">
+            <p id="factClass"></p>
+            <p id="factSieveCount"></p>
+            <p id="factSqrtBound"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="theory" class="card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 data-text="theory">Teoriya</h2>
+      <p data-text="theoryIntro"></p>
+      <ul class="content-list">
+        <li data-text="theory1"></li>
+        <li data-text="theory2"></li>
+        <li data-text="theory3"></li>
+        <li data-text="theory4"></li>
+      </ul>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 data-text="experiment">Tájiriybe</h2>
+      <p data-text="experimentText"></p>
+      <div class="action-bar">
+        <button type="button" id="csvBtn" class="teal-btn">📥 CSV eksport</button>
+      </div>
+      <ol id="experimentLog"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="tasks" class="card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 data-text="tasks">Tapsırmalar</h2>
+      <ol class="content-list">
+        <li data-text="task1"></li>
+        <li data-text="task2"></li>
+        <li data-text="task3"></li>
+        <li data-text="task4"></li>
+      </ol>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 data-text="assessment">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite" style="font-weight:700;"></output>
+      <progress id="progressBar" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questionsWrap"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 data-text="teacher">Muǵallimge</h2>
+      <ul class="content-list">
+        <li data-text="teacher1"></li>
+        <li data-text="teacher2"></li>
+        <li data-text="teacher3"></li>
+      </ul>
+    </section>
+
+    <!-- Footer with Return to Lab Button -->
+    <footer class="studio-footer">
+      <span class="footer-hint" data-text="stageHint">Másláhát: Elik ishindegi hár qanday sanǵa basıp, onıń bóliwshilerin hám dawıs effektin tekseriń!</span>
+      <div class="action-bar">
+        <span id="returnStatus" role="status"></span>
+        <button type="button" class="primary" id="returnLabBtn" data-text="return">← Laboratorıyaǵa qaytıw</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  /**
+   * ============================================================================
+   * MathKAA LAB-007: Ápiwayı hám quramalı sanlar
+   * Fully scoped offline IIFE — zero external dependencies.
+   * ============================================================================
+   */
+  (function () {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    /* ------------------------------------------------------------------------
+       1. Offline Web Audio Synthesizer (Media Sound Feedback)
+       ------------------------------------------------------------------------ */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur = 0.12, type = "sine", vol = 0.09) {
+        try {
+          const ac = ensureCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(vol, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + dur);
+        } catch (_) {
+          // Safe fallback if browser blocks audio before interaction
+        }
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          if (enabled) tone(523.25, 0.1, "triangle", 0.08);
+          return enabled;
+        },
+        click() { tone(440, 0.06, "triangle", 0.07); },
+        primeChime() {
+          tone(587.33, 0.12, "sine", 0.09);
+          setTimeout(() => tone(880, 0.16, "triangle", 0.09), 70);
+        },
+        compositeTap(n) { tone(280 + (n % 14) * 22, 0.09, "sine", 0.08); },
+        sieveSweep(stepIdx) { tone(330 + stepIdx * 55, 0.11, "triangle", 0.08); },
+        success() {
+          tone(523.25, 0.13, "triangle", 0.09);
+          setTimeout(() => tone(659.25, 0.13, "triangle", 0.09), 85);
+          setTimeout(() => tone(783.99, 0.2, "triangle", 0.1), 170);
+        },
+        wrong() { tone(210, 0.16, "sawtooth", 0.06); }
+      };
+    })();
+
+    /* ------------------------------------------------------------------------
+       2. Pure Mathematical Engine (Boundary-Checked)
+       ------------------------------------------------------------------------ */
+    function isPrime(n) {
+      if (!Number.isInteger(n) || n < 2) return false;
+      if (n === 2) return true;
+      if (n % 2 === 0) return false;
+      const limit = Math.floor(Math.sqrt(n));
+      for (let d = 3; d <= limit; d += 2) {
+        if (n % d === 0) return false;
+      }
+      return true;
+    }
+
+    function getDivisors(n) {
+      const divs = [];
+      for (let d = 1; d <= n; d++) {
+        if (n % d === 0) divs.push(d);
+      }
+      return divs;
+    }
+
+    function getFactorPairs(n) {
+      const pairs = [];
+      for (let a = 1; a <= n; a++) {
+        if (n % a === 0) {
+          pairs.push([a, n / a]);
+        }
+      }
+      return pairs;
+    }
+
+    function primeFactorization(n) {
+      if (n < 2) return [];
+      const factors = [];
+      let rem = n;
+      for (let p = 2; p * p <= rem; p++) {
+        let exp = 0;
+        while (rem % p === 0) {
+          exp++;
+          rem = Math.floor(rem / p);
+        }
+        if (exp > 0) factors.push({ prime: p, exp });
+      }
+      if (rem > 1) factors.push({ prime: rem, exp: 1 });
+      return factors;
+    }
+
+    function formatCanonical(factors, n) {
+      if (n === 1) return "1";
+      const supMap = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+      const toSup = k => String(k).split("").map(ch => supMap[ch] || ch).join("");
+      return factors.map(f => f.exp === 1 ? String(f.prime) : `${f.prime}${toSup(f.exp)}`).join(" × ");
+    }
+
+    function formatExpanded(factors, n) {
+      if (n === 1) return "1";
+      const list = [];
+      factors.forEach(f => {
+        for (let i = 0; i < f.exp; i++) list.push(f.prime);
+      });
+      return list.join(" × ");
+    }
+
+    function buildSieveSteps(limit) {
+      const steps = [];
+      const eliminated = new Set();
+      const maxP = Math.floor(Math.sqrt(limit));
+      for (let p = 2; p <= maxP; p++) {
+        if (!eliminated.has(p)) {
+          const hitNow = [];
+          for (let m = p * p; m <= limit; m += p) {
+            if (!eliminated.has(m)) {
+              eliminated.add(m);
+              hitNow.push(m);
+            }
+          }
+          steps.push({
+            prime: p,
+            newlyEliminated: hitNow,
+            allEliminated: new Set(eliminated)
+          });
+        }
+      }
+      const primes = [];
+      for (let k = 2; k <= limit; k++) {
+        if (!eliminated.has(k)) primes.push(k);
+      }
+      return { limit, maxP, steps, primes };
+    }
+
+    function buildFactorTree(n, firstSplitA = null) {
+      if (n < 2) return { val: n, prime: false, left: null, right: null };
+      if (isPrime(n)) return { val: n, prime: true, left: null, right: null };
+      let bestA = 2;
+      if (firstSplitA && firstSplitA > 1 && firstSplitA < n && n % firstSplitA === 0) {
+        bestA = firstSplitA;
+      } else {
+        for (let a = Math.floor(Math.sqrt(n)); a >= 2; a--) {
+          if (n % a === 0) {
+            bestA = a;
+            break;
+          }
+        }
+      }
+      const b = Math.floor(n / bestA);
+      return {
+        val: n,
+        prime: false,
+        left: buildFactorTree(bestA),
+        right: buildFactorTree(b)
+      };
+    }
+
+    function getDefaultBalancedPairIndex(pairs) {
+      if (pairs.length <= 2) return 0;
+      // Pick the balanced multi-row pair closest to sqrt(n) (e.g. 3x4 for 12)
+      return Math.floor((pairs.length - 1) / 2);
+    }
+
+    function analyzeNumber(mode, n, limit, pairIndex = 0, treeSplitA = null) {
+      if (!Number.isInteger(n) || n < 1 || n > 100) throw new RangeError("INVALID_N");
+      if (!Number.isInteger(limit) || limit < 20 || limit > 100) throw new RangeError("INVALID_LIMIT");
+
+      const kind = n === 1 ? "unit" : (isPrime(n) ? "prime" : "composite");
+      const divisors = getDivisors(n);
+      const pairs = getFactorPairs(n);
+      const safePairIdx = Math.min(Math.max(0, pairIndex), pairs.length - 1);
+      const factors = primeFactorization(n);
+      const sieve = buildSieveSteps(limit);
+      const tree = buildFactorTree(n, treeSplitA);
+
+      return {
+        mode, n, limit, kind,
+        divisors,
+        pairs,
+        activePair: pairs[safePairIdx],
+        pairIndex: safePairIdx,
+        factors,
+        canonical: formatCanonical(factors, n),
+        expanded: formatExpanded(factors, n),
+        sieve,
+        tree
+      };
+    }
+
+    /* ------------------------------------------------------------------------
+       3. Full 3-Language Localization (Natural Karakalpak Latin, Uzbek, Russian)
+       ------------------------------------------------------------------------ */
+    const i18n = {
+      kaa: {
+        title: "Ápiwayı hám quramalı sanlar",
+        grade: "5–6-klass",
+        theory: "Teoriya",
+        simulation: "Simulyaciya",
+        experiment: "Tájiriybe",
+        tasks: "Tapsırmalar",
+        assessment: "Bilimdi tekseriw",
+        teacher: "Muǵallimge",
+        undo: "↶ Artqa",
+        redo: "↷ Aldıǵa",
+        reset: "Qayta",
+        random: "Tosınanlı",
+        exportSvg: "🖼️ Súwret saqlaw",
+        parameters: "Parametrler",
+        modeLabel: "Vizual model túri",
+        modeSieve: "Eratosfen eligi (1…N)",
+        modeGrid: "Tuwrı tórtmúyeshli panjara (a × b = n)",
+        modeTree: "Ápiwayı kóbeytiwshiler teregi",
+        labelLimit: "Elik shegarası N (20…100)",
+        labelN: "Tańlanǵan san n (1…100)",
+        factorPairsLabel: "Kóbeytiwshiler jupları (a × b):",
+        treeSplitLabel: "Terekti ajıratıw usılı:",
+        primeGridProof: "2 qatarlı panjara sınaǵı (qaldıq = 1):",
+        rowsWord: "qatar",
+        colsWord: "baǵana",
+        apply: "Kórsetiw hám tekseriw",
+        visualStageTitle: "Interaktiv vizual laboratoriya",
+        playAnim: "▶ Animaciyanı baslaw",
+        pauseAnim: "⏸ Toqtatıw",
+        stepAnim: "⏭ Keyingi qádem",
+        legendPrime: "Ápiwayı san (2 bóliwshi)",
+        legendActive: "Aktiv bóliwshi / tiykar",
+        legendMark: "1 yamasa eselik (shıǵarılǵan)",
+        stepsTitle: "Basqıshpa-basqısh analiz",
+        divisorsTitle: "Barlıq bóliwshileri",
+        primeFactorsTitle: "Ápiwayı kóbeytiwshilerge ajıratıw",
+        return: "← Laboratorıyaǵa qaytıw",
+        returnDone: "Laboratoriyalar dizimine qaytıw signali jiberildi.",
+        stageHint: "Másláhát: Elik ishindegi hár qanday sanǵa basıp, onıń bóliwshilerin hám dawıs effektin tekseriń!",
+        errRange: "n ushın 1…100, al N ushın 20…100 aralıǵındaǵı pútin sanlardı kiritiń.",
+        pillPrime: "Ápiwayı san ✓",
+        pillComposite: "Quramalı san",
+        pillUnit: "1 — ayrıqsha san",
+        divCountWord: "bóliwshi",
+        factClass: "Klassifikaciya",
+        factSieveCount: "1…N aralıǵındaǵı ápiwayı sanlar",
+        factSqrtBound: "Elik tekseriw shegarası",
+        noteSieve: "Eratosfen eliginde 1 shıǵarıladı, soń p = 2, 3, 5, … ≤ √N ápiwayı sanlarınıń eselikleri basqıshpa-basqısh óshiriledi.",
+        noteGridPrime: "Ápiwayı san tek 1 × n hám n × 1 kórinisindegi bir qatarlı panjara payda etedi — kóp qatarlı tuwrı tórtmúyeshlik qurılmaydı.",
+        noteGridComp: "Quramalı san bir neshe túrli a × b tuwrı tórtmúyeshli panjaralarǵa jaylasadı. Joqarıdaǵı juplardı basıp ózgertiń!",
+        noteTree: "Arifmetikanıń tiykarǵı teoremasına muwapıq, 1 den úlken hár qanday pútin san ápiwayı kóbeytiwshilerge birden-bir usıl menen ajıraladı.",
+        theoryIntro: "Natural sanlar bóliwshileriniń sanına qarap úsh toparǵa bólinedi:",
+        theory1: "Ápiwayı san — tek eki natural bóliwshige (1 hám ózine) iye bolǵan 1 den úlken san: 2, 3, 5, 7, 11, 13, …",
+        theory2: "Quramalı san — ekiden kóp natural bóliwshige iye bolǵan san: 4, 6, 8, 9, 10, 12, …",
+        theory3: "1 sanı tek bir ǵana bóliwshige (1 ge) iye bolǵanı ushın ápiwayı da, quramalı da emes.",
+        theory4: "Eratosfen eligi: 1…N aralıǵındaǵı ápiwayı sanlardı tabıw ushın p ≤ √N bolǵan barlıq ápiwayı sanlardıń eseliklerin shıǵarıp taslaw jetkilikli.",
+        experimentText: "Hár túrli sanlardı izertleń hám Eratosfen eligin iske túsiriń. Barlıq gúzetimler jurnalǵa jazıladı hám CSV túrinde júklenedi.",
+        task1: "1. Eratosfen eliginde N = 50 qoyıp, «Animaciyanı baslaw» túymesin basıń hám 1…50 aralıǵında neshe ápiwayı san bar ekenin anıqlań (15 dana).",
+        task2: "2. «Tuwrı tórtmúyeshli panjara» rejimine ótip, n = 12 (quramalı) hám n = 13 (ápiwayı) sanlarınıń panjara formaların salıstırıń.",
+        task3: "3. n = 1 sanın tańlap, ne ushın ol ápiwayı da, quramalı da emes ekenin bóliwshiler sanı boyınsha tekseriń.",
+        task4: "4. «Ápiwayı kóbeytiwshiler teregi» rejiminde n = 36 hám n = 60 sanlarınıń kanonikalıq kórinisin jazıp alıń.",
+        teacher1: "2 sanınıń birden-bir jup ápiwayı san ekenin Eratosfen eliginiń birinshi qádeminde kórsetiń.",
+        teacher2: "Tuwrı tórtmúyeshli panjara modeli oqıwshılarǵa ápiwayı hám quramalı sanlardı geometriyalıq jaqtan ajıratıwǵa járdem beredi.",
+        teacher3: "Elik algoritminde tek p ≤ √N ǵana tekseriliwin túsindiriw arqalı esaplawdı tezletiw jolın kórsetiń."
+      },
+      uz: {
+        title: "Tub va murakkab sonlar",
+        grade: "5–6-sinf",
+        theory: "Nazariya",
+        simulation: "Simulyatsiya",
+        experiment: "Tajriba",
+        tasks: "Topshiriqlar",
+        assessment: "Bilimni tekshirish",
+        teacher: "O‘qituvchiga",
+        undo: "↶ Ortga",
+        redo: "↷ Oldinga",
+        reset: "Qayta",
+        random: "Tasodifiy",
+        exportSvg: "🖼️ Rasmni saqlash",
+        parameters: "Parametrlar",
+        modeLabel: "Vizual model turi",
+        modeSieve: "Eratosfen g‘alviri (1…N)",
+        modeGrid: "To‘g‘ri to‘rtburchak panjara (a × b = n)",
+        modeTree: "Tub ko‘paytuvchilar daraxti",
+        labelLimit: "G‘alvir chegarasi N (20…100)",
+        labelN: "Tanlangan son n (1…100)",
+        factorPairsLabel: "Ko‘paytuvchilar juftlari (a × b):",
+        treeSplitLabel: "Daraxtni ajratish usuli:",
+        primeGridProof: "2 qatorli panjara sinovi (qoldiq = 1):",
+        rowsWord: "qator",
+        colsWord: "ustun",
+        apply: "Ko‘rsatish va tekshirish",
+        visualStageTitle: "Interaktiv vizual laboratoriya",
+        playAnim: "▶ Animatsiyani boshlash",
+        pauseAnim: "⏸ To‘xtatish",
+        stepAnim: "⏭ Keyingi qadam",
+        legendPrime: "Tub son (2 ta bo‘luvchi)",
+        legendActive: "Faol bo‘luvchi / asos",
+        legendMark: "1 yoki karrali (o‘chirilgan)",
+        stepsTitle: "Bosqichma-bosqich tahlil",
+        divisorsTitle: "Barcha bo‘luvchilari",
+        primeFactorsTitle: "Tub ko‘paytuvchilarga ajratish",
+        return: "← Laboratoriyaga qaytish",
+        returnDone: "Laboratoriyalar ro‘yxatiga qaytish signali yuborildi.",
+        stageHint: "Maslahat: G‘alvir ichidagi istalgan songa bosib, uning bo‘luvchilari va tovush effektini tekshiring!",
+        errRange: "n uchun 1…100, N uchun 20…100 oralig‘idagi butun sonlarni kiriting.",
+        pillPrime: "Tub son ✓",
+        pillComposite: "Murakkab son",
+        pillUnit: "1 — maxsus son",
+        divCountWord: "bo‘luvchi",
+        factClass: "Tasnif",
+        factSieveCount: "1…N oralig‘idagi tub sonlar",
+        factSqrtBound: "G‘alvir tekshiruv chegarasi",
+        noteSieve: "Eratosfen g‘alvirida 1 chiqarib tashlanadi, so‘ng p = 2, 3, 5, … ≤ √N tub sonlarining karralilari bosqichma-bosqich o‘chiriladi.",
+        noteGridPrime: "Tub son faqat 1 × n va n × 1 ko‘rinishidagi bir qatorli panjara hosil qiladi — ko‘p qatorli to‘rtburchak qurilmaydi.",
+        noteGridComp: "Murakkab son bir nechta turli a × b to‘rtburchak panjaralarga joylashadi. Yuqoridagi juftlarni bosib almashtiring!",
+        noteTree: "Arifmetikaning asosiy teoremasiga ko‘ra, 1 dan katta har bir natural son tub ko‘paytuvchilarga yagona usulda ajraladi.",
+        theoryIntro: "Natural sonlar bo‘luvchilarining soniga ko‘ra uch guruhga bo‘linadi:",
+        theory1: "Tub son — faqat ikkita natural bo‘luvchiga (1 va o‘ziga) ega bo‘lgan 1 dan katta son: 2, 3, 5, 7, 11, 13, …",
+        theory2: "Murakkab son — ikkitadan ko‘p natural bo‘luvchiga ega bo‘lgan son: 4, 6, 8, 9, 10, 12, …",
+        theory3: "1 soni faqat bitta bo‘luvchiga (1 ga) ega bo‘lgani uchun tub ham, murakkab ham emas.",
+        theory4: "Eratosfen g‘alviri: 1…N oralig‘idagi tub sonlarni topish uchun p ≤ √N bo‘lgan barcha tub sonlarning karralilarini o‘chirish yetarli.",
+        experimentText: "Turli sonlarni tadqiq qiling va Eratosfen g‘alvirini ishga tushiring. Barcha kuzatuvlar jurnalga yoziladi va CSV ko‘rinishida yuklanadi.",
+        task1: "1. Eratosfen g‘alvirida N = 50 qo‘yib, «Animatsiyani boshlash» tugmasini bosing va 1…50 oralig‘ida nechta tub son borligini aniqlang (15 ta).",
+        task2: "2. «To‘g‘ri to‘rtburchak panjara» rejimiga o‘tib, n = 12 (murakkab) va n = 13 (tub) sonlarining panjara shakllarini taqqoslang.",
+        task3: "3. n = 1 sonini tanlab, nima uchun u tub ham, murakkab ham emasligini bo‘luvchilar soni bo‘yicha tekshiring.",
+        task4: "4. «Tub ko‘paytuvchilar daraxti» rejimida n = 36 va n = 60 sonlarining kanonik ko‘rinishini yozib oling.",
+        teacher1: "2 sonining yagona juft tub son ekanini Eratosfen g‘alvirining birinchi qadamida ko‘rsating.",
+        teacher2: "To‘rtburchak panjara modeli o‘quvchilarga tub va murakkab sonlarni geometrik jihatdan farqlashga yordam beradi.",
+        teacher3: "G‘alvir algoritmida faqat p ≤ √N tekshirilishini tushuntirish orqali hisoblashni tezlashtirish yo‘lini ko‘rsating."
+      },
+      ru: {
+        title: "Простые и составные числа",
+        grade: "5–6 класс",
+        theory: "Теория",
+        simulation: "Симуляция",
+        experiment: "Эксперимент",
+        tasks: "Задания",
+        assessment: "Проверка знаний",
+        teacher: "Учителю",
+        undo: "↶ Назад",
+        redo: "↷ Вперёд",
+        reset: "Сброс",
+        random: "Случайно",
+        exportSvg: "🖼️ Сохранить схему",
+        parameters: "Параметры",
+        modeLabel: "Вид визуальной модели",
+        modeSieve: "Решето Эратосфена (1…N)",
+        modeGrid: "Прямоугольная сетка (a × b = n)",
+        modeTree: "Дерево простых множителей",
+        labelLimit: "Граница решета N (20…100)",
+        labelN: "Выбранное число n (1…100)",
+        factorPairsLabel: "Пары множителей (a × b):",
+        treeSplitLabel: "Способ ветвления дерева:",
+        primeGridProof: "Проверка сетки в 2 ряда (остаток = 1):",
+        rowsWord: "строк",
+        colsWord: "столбцов",
+        apply: "Показать и проверить",
+        visualStageTitle: "Интерактивная визуальная лаборатория",
+        playAnim: "▶ Запустить анимацию",
+        pauseAnim: "⏸ Пауза",
+        stepAnim: "⏭ Следующий шаг",
+        legendPrime: "Простое число (2 делителя)",
+        legendActive: "Активный делитель / основание",
+        legendMark: "1 или кратное (вычеркнуто)",
+        stepsTitle: "Пошаговый анализ",
+        divisorsTitle: "Все делители числа",
+        primeFactorsTitle: "Разложение на простые множители",
+        return: "← Вернуться к лаборатории",
+        returnDone: "Сигнал возврата к списку лабораторий отправлен.",
+        stageHint: "Совет: нажимайте на любое число в решете, чтобы увидеть его делители и услышать звуковой отклик!",
+        errRange: "Введите целые числа: n от 1 до 100, N от 20 до 100.",
+        pillPrime: "Простое число ✓",
+        pillComposite: "Составное число",
+        pillUnit: "1 — особое число",
+        divCountWord: "делителей",
+        factClass: "Классификация",
+        factSieveCount: "Простых чисел в 1…N",
+        factSqrtBound: "Граница просеивания",
+        noteSieve: "В решете Эратосфена число 1 исключается, затем пошагово вычёркиваются кратные простых чисел p = 2, 3, 5, … ≤ √N.",
+        noteGridPrime: "Простое число образует только полоску 1 × n или n × 1 — сложить его в многорядный прямоугольник невозможно.",
+        noteGridComp: "Составное число раскладывается в несколько прямоугольных сеток a × b. Переключайте пары множителей выше!",
+        noteTree: "По основной теореме арифметики любое натуральное число больше 1 единственным образом раскладывается на простые множители.",
+        theoryIntro: "Натуральные числа по количеству делителей делятся на три группы:",
+        theory1: "Простое число — натуральное число больше 1, имеющее ровно два делителя (1 и само себя): 2, 3, 5, 7, 11, 13, …",
+        theory2: "Составное число — натуральное число, имеющее более двух делителей: 4, 6, 8, 9, 10, 12, …",
+        theory3: "Число 1 имеет только один делитель (само себя), поэтому оно не является ни простым, ни составным.",
+        theory4: "Решето Эратосфена: чтобы найти все простые числа до N, достаточно вычеркнуть кратные всех простых p ≤ √N.",
+        experimentText: "Исследуйте разные числа и запускайте решето Эратосфена. Все наблюдения записываются в журнал и экспортируются в CSV.",
+        task1: "1. В решете Эратосфена задайте N = 50, запустите анимацию и определите количество простых чисел от 1 до 50 (15 чисел).",
+        task2: "2. Перейдите в режим «Прямоугольная сетка» и сравните формы сеток для n = 12 (составное) и n = 13 (простое).",
+        task3: "3. Выберите n = 1 и проверьте по числу делителей, почему единица не относится ни к простым, ни к составным.",
+        task4: "4. В режиме «Дерево простых множителей» получите каноническое разложение чисел n = 36 и n = 60.",
+        teacher1: "На первом шаге решета Эратосфена подчеркните, что 2 — единственное чётное простое число.",
+        teacher2: "Прямоугольная сетка даёт наглядную геометрическую интерпретацию простоты и составности числа.",
+        teacher3: "Объясните, почему просеивание останавливается на p ≤ √N: любой составной делитель ≤ N имеет простой множитель ≤ √N."
+      }
+    };
+
+    const quizData = {
+      kaa: [
+        ["Tómendegi sanlardıń qaysısı ápiwayı san?", ["17", "15", "21"], 0, "17 sanınıń tek eki bóliwshisi bar: 1 hám 17."],
+        ["1 sanı qanday sanlar qatarına kiredi?", ["Ápiwayı da, quramalı da emes", "Eń kishi ápiwayı san", "Quramalı san"], 0, "1 sanınıń tek 1 bóliwshisi bar, sol ushın ol eki toparǵa da kirmeydi."],
+        ["Eń kishi hám birden-bir jup ápiwayı san qaysı?", ["2", "4", "1"], 0, "2 — tek 1 hám 2 ge bólinetuǵın birden-bir jup ápiwayı san."],
+        ["36 sanınıń ápiwayı kóbeytiwshilerge ajıratılǵan túrin tabıń.", ["2² × 3²", "4 × 9", "2 × 18"], 0, "36 = 4 × 9 = 2 × 2 × 3 × 3 = 2² × 3²."],
+        ["Eratosfen eliginde 1…100 aralıǵın tekseriw ushın neshege shekemgi ápiwayı sanlardıń eseliklerin shıǵarıw jetkilikli?", ["7 (sebebi √100 = 10)", "50", "97"], 0, "√100 = 10 bolǵanlıqtan, 10 nan kishi ápiwayı sanlar (2, 3, 5, 7) jetkilikli."]
+      ],
+      uz: [
+        ["Quyidagi sonlardan qaysi biri tub son?", ["17", "15", "21"], 0, "17 sonining faqat ikkita bo‘luvchisi bor: 1 va 17."],
+        ["1 soni qanday sonlar qatoriga kiradi?", ["Tub ham, murakkab ham emas", "Eng kichik tub son", "Murakkab son"], 0, "1 sonining faqat 1 ta bo‘luvchisi bor, shuning uchun u ikkala guruhga ham kirmaydi."],
+        ["Eng kichik va yagona juft tub son qaysi?", ["2", "4", "1"], 0, "2 — faqat 1 va 2 ga bo‘linadigan yagona juft tub son."],
+        ["36 sonining tub ko‘paytuvchilarga ajratilgan ko‘rinishini toping.", ["2² × 3²", "4 × 9", "2 × 18"], 0, "36 = 4 × 9 = 2 × 2 × 3 × 3 = 2² × 3²."],
+        ["Eratosfen g‘alvirida 1…100 oralig‘ini tekshirish uchun nechagacha bo‘lgan tub sonlar karralisini o‘chirish yetarli?", ["7 (chunki √100 = 10)", "50", "97"], 0, "√100 = 10 bo‘lgani uchun 10 dan kichik tub sonlar (2, 3, 5, 7) yetarli."]
+      ],
+      ru: [
+        ["Какое из следующих чисел является простым?", ["17", "15", "21"], 0, "У числа 17 ровно два натуральных делителя: 1 и 17."],
+        ["К какой группе относится число 1?", ["Ни к простым, ни к составным", "Наименьшее простое число", "Составное число"], 0, "У числа 1 всего один делитель, поэтому оно не является ни простым, ни составным."],
+        ["Назовите наименьшее и единственное чётное простое число.", ["2", "4", "1"], 0, "2 делится только на 1 и на 2; все остальные чётные числа делятся на 2 и являются составными."],
+        ["Укажите разложение числа 36 на простые множители.", ["2² × 3²", "4 × 9", "2 × 18"], 0, "36 = 4 × 9 = 2 × 2 × 3 × 3 = 2² × 3²."],
+        ["До какого простого числа достаточно просеивать в решете Эратосфена для 1…100?", ["До 7 (так как √100 = 10)", "До 50", "До 97"], 0, "Так как √100 = 10, достаточно вычеркнуть кратные простых чисел 2, 3, 5 и 7."]
+      ]
+    };
+
+    /* ------------------------------------------------------------------------
+       4. State Management & Media Player Controller
+       ------------------------------------------------------------------------ */
+    const initialState = { mode: "sieve", n: 12, limit: 50, pairIndex: 2, treeSplitA: null };
+    let state = { ...initialState };
+    let analysis = analyzeNumber(state.mode, state.n, state.limit, state.pairIndex, state.treeSplitA);
+    let lang = "kaa";
+    const history = [], future = [], expLog = [];
+    const quizAnswers = new Map();
+
+    // Media animation step state & interactive highlight state
+    let currentStep = analysis.sieve.steps.length;
+    let playTimer = null;
+    let highlightedTile = null;
+    let highlightedTreeVal = null;
+    let animEpoch = 0;
+
+    function stopPlayback() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      updatePlayBtn();
+    }
+
+    function updatePlayBtn() {
+      const t = i18n[lang];
+      $("playAnimBtn").textContent = playTimer ? t.pauseAnim : t.playAnim;
+    }
+
+    function getMaxSteps() {
+      if (state.mode === "sieve") return analysis.sieve.steps.length;
+      if (state.mode === "grid") return Math.max(1, analysis.pairs.length - 1);
+      return Math.max(1, getTreeDepth(analysis.tree));
+    }
+
+    function getTreeDepth(node) {
+      if (!node || (!node.left && !node.right)) return 0;
+      return 1 + Math.max(getTreeDepth(node.left), getTreeDepth(node.right));
+    }
+
+    function applyStepChange(nextStep, animateVisual = true) {
+      currentStep = nextStep;
+      if (animateVisual) animEpoch++;
+      if (state.mode === "grid") {
+        const clampedPair = Math.min(currentStep, analysis.pairs.length - 1);
+        state = { ...state, pairIndex: clampedPair };
+        highlightedTile = null;
+        renderUI(false);
+      } else {
+        renderVisualStage();
+      }
+    }
+
+    function startPlayback() {
+      stopPlayback();
+      const maxS = getMaxSteps();
+      if (currentStep >= maxS) {
+        applyStepChange(0, true);
+        SoundFX.sieveSweep(0);
+      } else {
+        animEpoch++;
+        renderVisualStage();
+      }
+      const intervalMs = state.mode === "grid" ? 1050 : 850;
+      playTimer = setInterval(() => {
+        if (currentStep < maxS) {
+          SoundFX.sieveSweep(currentStep + 1);
+          applyStepChange(currentStep + 1, true);
+        } else {
+          stopPlayback();
+          if (analysis.kind === "prime") SoundFX.primeChime();
+          else SoundFX.success();
+        }
+      }, intervalMs);
+      updatePlayBtn();
+    }
+
+    /* ------------------------------------------------------------------------
+       5. Visual Renderers (Sieve Grid, Rectangular SVG Grid, Prime Factor Tree)
+       ------------------------------------------------------------------------ */
+    function renderSieveGrid() {
+      const grid = $("sieveGrid");
+      const svg = $("svgStage");
+      grid.hidden = false;
+      svg.hidden = true;
+
+      const { limit, steps } = analysis.sieve;
+      const stepIdx = Math.min(currentStep, steps.length);
+      const activeStep = stepIdx > 0 ? steps[stepIdx - 1] : null;
+      const eliminatedSet = activeStep ? activeStep.allEliminated : new Set();
+      const justHitSet = activeStep ? new Set(activeStep.newlyEliminated) : new Set();
+
+      const cells = [];
+      for (let k = 1; k <= limit; k++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sieve-cell";
+        btn.textContent = String(k);
+        btn.setAttribute("aria-label", String(k));
+
+        if (k === 1) {
+          btn.classList.add("is-unit");
+        } else if (activeStep && k === activeStep.prime) {
+          btn.classList.add("is-active-prime");
+        } else if (justHitSet.has(k)) {
+          btn.classList.add("is-just-hit");
+        } else if (eliminatedSet.has(k)) {
+          btn.classList.add("is-eliminated");
+        } else if (stepIdx === steps.length && !eliminatedSet.has(k)) {
+          btn.classList.add("is-prime");
+        }
+
+        if (k === state.n) {
+          btn.classList.add("is-selected");
+        }
+
+        btn.onclick = () => {
+          stopPlayback();
+          if (isPrime(k)) SoundFX.primeChime();
+          else SoundFX.compositeTap(k);
+          tryApply(state.mode, k, state.limit, 0, false);
+        };
+
+        cells.push(btn);
+      }
+      grid.replaceChildren(...cells);
+
+      $("stepScrubber").max = steps.length;
+      $("stepScrubber").value = stepIdx;
+      $("stepStatusLabel").textContent = activeStep
+        ? `p = ${activeStep.prime} (${stepIdx}/${steps.length})`
+        : `${stepIdx} / ${steps.length}`;
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+      return el;
+    }
+
+    function renderRectangularGrid() {
+      $("sieveGrid").hidden = true;
+      const svg = $("svgStage");
+      svg.hidden = false;
+
+      const t = i18n[lang];
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const textCol = isDark ? "#f8fafc" : "#0f172a";
+      const mutedCol = isDark ? "#94a3b8" : "#475569";
+      const borderCol = isDark ? "#334155" : "#cbd5e1";
+      const [rows, cols] = analysis.activePair;
+      const tileColor = analysis.kind === "prime" ? "#0d9488" : (analysis.kind === "unit" ? "#f59e0b" : "#2563eb");
+      const shouldCascade = !highlightedTile;
+      const stepDelay = Math.min(26, Math.floor(460 / Math.max(1, analysis.n)));
+
+      const nodes = [];
+
+      // Header badge inside SVG
+      const topLabel = createSvgEl("text", {
+        x: 320, y: 26,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "16", "font-weight": "800"
+      });
+      topLabel.textContent = `${rows} ${t.rowsWord} × ${cols} ${t.colsWord} = ${analysis.n}`;
+      nodes.push(topLabel);
+
+      // Compute grid geometry
+      const isPrimeTest = analysis.kind === "prime" && analysis.n > 2;
+      const maxW = 500;
+      const maxH = isPrimeTest ? 110 : 215;
+      const gap = 4;
+      const cell = Math.max(8, Math.min(34, Math.floor(Math.min((maxW - (cols - 1) * gap) / cols, (maxH - (rows - 1) * gap) / rows))));
+      const totalW = cols * (cell + gap) - gap;
+      const totalH = rows * (cell + gap) - gap;
+      const x0 = (640 - totalW) / 2;
+      const y0 = isPrimeTest ? 56 : (48 + (maxH - totalH) / 2);
+
+      // Dimension bracket lines
+      nodes.push(createSvgEl("line", { x1: x0, y1: y0 - 8, x2: x0 + totalW, y2: y0 - 8, stroke: tileColor, "stroke-width": "2" }));
+      const colTxt = createSvgEl("text", { x: x0 + totalW / 2, y: y0 - 13, "text-anchor": "middle", fill: tileColor, "font-size": "12", "font-weight": "800" });
+      colTxt.textContent = `b = ${cols}`;
+      nodes.push(colTxt);
+
+      nodes.push(createSvgEl("line", { x1: x0 - 8, y1: y0, x2: x0 - 8, y2: y0 + totalH, stroke: tileColor, "stroke-width": "2" }));
+      const rowTxt = createSvgEl("text", { x: x0 - 14, y: y0 + totalH / 2 + 4, "text-anchor": "end", fill: tileColor, "font-size": "12", "font-weight": "800" });
+      rowTxt.textContent = `a = ${rows}`;
+      nodes.push(rowTxt);
+
+      let idx = 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const rx = x0 + c * (cell + gap);
+          const ry = y0 + r * (cell + gap);
+          const isHl = highlightedTile && (highlightedTile.r === r || highlightedTile.c === c);
+          const isExact = highlightedTile && highlightedTile.r === r && highlightedTile.c === c;
+          const delayMs = (idx - 1) * stepDelay;
+          const rect = createSvgEl("rect", {
+            x: rx, y: ry, width: cell, height: cell,
+            rx: Math.min(6, cell * 0.22),
+            fill: isExact ? "#f59e0b" : tileColor,
+            opacity: highlightedTile ? (isHl ? "1" : "0.45") : "1",
+            class: shouldCascade ? "svg-tile anim-tile" : "svg-tile",
+            style: shouldCascade ? `animation-delay:${delayMs}ms` : ""
+          });
+          const curR = r, curC = c, tileNum = idx;
+          rect.onclick = () => {
+            stopPlayback();
+            highlightedTile = (highlightedTile && highlightedTile.r === curR && highlightedTile.c === curC)
+              ? null
+              : { r: curR, c: curC, num: tileNum };
+            SoundFX.compositeTap(tileNum);
+            renderRectangularGrid();
+          };
+          nodes.push(rect);
+
+          if (cell >= 17) {
+            const lbl = createSvgEl("text", {
+              x: rx + cell / 2, y: ry + cell / 2 + 4,
+              "text-anchor": "middle",
+              fill: isExact ? "#0f172a" : "#ffffff",
+              "font-size": Math.min(12, Math.floor(cell * 0.44)),
+              "font-weight": "700",
+              "pointer-events": "none",
+              class: shouldCascade ? "anim-tile" : "",
+              style: shouldCascade ? `animation-delay:${delayMs}ms` : ""
+            });
+            lbl.textContent = String(idx);
+            nodes.push(lbl);
+          }
+          idx++;
+        }
+      }
+
+      // If prime (> 2), also draw the 2-row remainder test below to visually prove why it cannot form a rectangle!
+      if (isPrimeTest) {
+        const halfCols = Math.ceil(analysis.n / 2);
+        const pCell = Math.max(10, Math.min(26, Math.floor((maxW - (halfCols - 1) * gap) / halfCols)));
+        const pW = halfCols * (pCell + gap) - gap;
+        const px0 = (640 - pW) / 2;
+        const py0 = 165;
+        const baseDelay = Math.min(340, analysis.n * stepDelay);
+
+        nodes.push(createSvgEl("line", { x1: 80, y1: 132, x2: 560, y2: 132, stroke: borderCol, "stroke-dasharray": "5 5" }));
+        const proofLbl = createSvgEl("text", {
+          x: 320, y: 152,
+          "text-anchor": "middle", fill: mutedCol,
+          "font-size": "13", "font-weight": "700"
+        });
+        proofLbl.textContent = `${t.primeGridProof}  ${analysis.n} = 2 × ${Math.floor(analysis.n / 2)} + 1`;
+        nodes.push(proofLbl);
+
+        let pIdx = 1;
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < halfCols; c++) {
+            const isLeftover = (r === 1 && c === halfCols - 1);
+            const rx = px0 + c * (pCell + gap);
+            const ry = py0 + r * (pCell + gap);
+            const pDelay = baseDelay + (pIdx - 1) * 24 + (isLeftover ? 140 : 0);
+            const rect = createSvgEl("rect", {
+              x: rx, y: ry, width: pCell, height: pCell,
+              rx: Math.min(6, pCell * 0.22),
+              fill: isLeftover ? "#f59e0b" : "#2563eb",
+              opacity: isLeftover ? "1" : "0.72",
+              stroke: isLeftover ? "#b45309" : "none",
+              "stroke-width": isLeftover ? "2" : "0",
+              class: shouldCascade ? (isLeftover ? "anim-remainder" : "anim-tile") : "",
+              style: shouldCascade ? `animation-delay:${pDelay}ms` : ""
+            });
+            nodes.push(rect);
+
+            if (pCell >= 16) {
+              const lbl = createSvgEl("text", {
+                x: rx + pCell / 2, y: ry + pCell / 2 + 4,
+                "text-anchor": "middle",
+                fill: isLeftover ? "#0f172a" : "#ffffff",
+                "font-size": Math.min(11, Math.floor(pCell * 0.44)),
+                "font-weight": "800",
+                class: shouldCascade ? (isLeftover ? "anim-remainder" : "anim-tile") : "",
+                style: shouldCascade ? `animation-delay:${pDelay}ms` : ""
+              });
+              lbl.textContent = isLeftover ? "+1" : String(pIdx);
+              nodes.push(lbl);
+            }
+            pIdx++;
+          }
+        }
+      }
+
+      // Bottom coordinate status or summary
+      const bottomText = createSvgEl("text", {
+        x: 320, y: 312,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "13", "font-weight": "700"
+      });
+      bottomText.textContent = highlightedTile
+        ? `#${highlightedTile.num} · (${highlightedTile.r + 1}, ${highlightedTile.c + 1}) · ${rows} × ${cols} = ${analysis.n}`
+        : `${analysis.divisors.length} ${t.divCountWord}: { ${analysis.divisors.join(", ")} }`;
+      nodes.push(bottomText);
+
+      const maxS = getMaxSteps();
+      $("stepScrubber").max = maxS;
+      $("stepScrubber").value = Math.min(currentStep, maxS);
+      $("stepStatusLabel").textContent = `${rows}×${cols} (${analysis.pairIndex + 1}/${analysis.pairs.length})`;
+
+      // Group wrapper keyed by animEpoch ensures CSS keyframe animations restart cleanly on every step
+      const stageGroup = createSvgEl("g", { "data-epoch": String(animEpoch) });
+      stageGroup.replaceChildren(...nodes);
+      svg.replaceChildren(stageGroup);
+    }
+
+    function renderFactorTree() {
+      $("sieveGrid").hidden = true;
+      const svg = $("svgStage");
+      svg.hidden = false;
+
+      const t = i18n[lang];
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const textCol = isDark ? "#f8fafc" : "#0f172a";
+      const mutedCol = isDark ? "#94a3b8" : "#475569";
+      const branchCol = isDark ? "#64748b" : "#94a3b8";
+      const maxD = getTreeDepth(analysis.tree);
+      const maxS = getMaxSteps();
+      const visibleDepth = Math.min(currentStep, maxD);
+
+      const nodes = [];
+
+      // Header equation inside SVG
+      const headerTxt = createSvgEl("text", {
+        x: 320, y: 26,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "16", "font-weight": "800"
+      });
+      if (analysis.kind === "unit") {
+        headerTxt.textContent = `n = 1 — ${t.pillUnit}`;
+      } else if (analysis.kind === "prime") {
+        headerTxt.textContent = `n = ${analysis.n} — ${t.pillPrime}`;
+      } else {
+        headerTxt.textContent = `${analysis.n} = ${analysis.expanded}`;
+      }
+      nodes.push(headerTxt);
+
+      // Compute non-overlapping in-order leaf layout up to visibleDepth
+      let leafCount = 0;
+      function countLeaves(node, depth) {
+        if (!node) return;
+        if (!node.left || !node.right || depth >= visibleDepth) {
+          leafCount++;
+          return;
+        }
+        countLeaves(node.left, depth + 1);
+        countLeaves(node.right, depth + 1);
+      }
+      countLeaves(analysis.tree, 0);
+
+      const usableW = 520;
+      const colStep = leafCount > 1 ? usableW / (leafCount - 1) : 0;
+      const startX = leafCount > 1 ? (640 - usableW) / 2 : 320;
+      const y0 = maxD === 0 ? 158 : 66;
+      const levelStep = maxD > 0 ? Math.min(54, Math.floor(194 / maxD)) : 0;
+      const radius = maxD >= 5 ? 15 : (maxD >= 4 ? 17 : 20);
+
+      const positioned = [];
+      const edges = [];
+      let curLeaf = 0;
+
+      function layoutTree(node, depth) {
+        const isLeafAtStep = !node.left || !node.right || depth >= visibleDepth;
+        const y = y0 + depth * levelStep;
+        let x;
+        if (isLeafAtStep) {
+          x = startX + curLeaf * colStep;
+          curLeaf++;
+        } else {
+          const leftPos = layoutTree(node.left, depth + 1);
+          const rightPos = layoutTree(node.right, depth + 1);
+          x = (leftPos.x + rightPos.x) / 2;
+          edges.push({ x1: x, y1: y, x2: leftPos.x, y2: leftPos.y, childDepth: depth + 1 });
+          edges.push({ x1: x, y1: y, x2: rightPos.x, y2: rightPos.y, childDepth: depth + 1 });
+        }
+        const item = { node, x, y, depth, isLeafAtStep };
+        positioned.push(item);
+        return item;
+      }
+      layoutTree(analysis.tree, 0);
+
+      // Draw tree branches first (behind circles)
+      edges.forEach((e, idx) => {
+        const len = Math.hypot(e.x2 - e.x1, e.y2 - e.y1);
+        const isNewest = e.childDepth === visibleDepth && visibleDepth > 0;
+        const line = createSvgEl("line", {
+          x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2,
+          stroke: isNewest ? "#0d9488" : branchCol,
+          "stroke-width": isNewest ? "2.8" : "2.2",
+          "stroke-linecap": "round",
+          class: isNewest ? "anim-branch" : "",
+          style: isNewest ? `--branch-len:${Math.ceil(len)};animation-delay:${(idx % 2) * 80}ms` : ""
+        });
+        nodes.push(line);
+
+        // Multiplication dot at branch midpoint
+        const mx = (e.x1 + e.x2) / 2;
+        const my = (e.y1 + e.y2) / 2;
+        const mulTxt = createSvgEl("text", {
+          x: mx + (e.x2 < e.x1 ? -8 : 8),
+          y: my + 3,
+          "text-anchor": "middle",
+          fill: mutedCol,
+          "font-size": "11",
+          "font-weight": "800"
+        });
+        mulTxt.textContent = "×";
+        nodes.push(mulTxt);
+      });
+
+      // Draw tree nodes
+      positioned.forEach((p, idx) => {
+        const { node, x, y, depth, isLeafAtStep } = p;
+        const isPrimeLeaf = node.prime === true;
+        const isUnitNode = node.val === 1;
+        const hasMoreSplit = !isPrimeLeaf && !isUnitNode && isLeafAtStep;
+        const isNewest = depth === visibleDepth && visibleDepth > 0;
+        const isHl = highlightedTreeVal !== null && highlightedTreeVal === node.val;
+
+        const fillCol = isUnitNode ? "#f59e0b" : (isPrimeLeaf ? "#0d9488" : "#2563eb");
+
+        // Pulsing halo for prime leaves or animated prime check at step 1
+        if (isPrimeLeaf || (maxD === 0 && currentStep >= 1)) {
+          const halo = createSvgEl("circle", {
+            cx: x, cy: y, r: radius + 5,
+            fill: "none",
+            stroke: isUnitNode ? "#f59e0b" : "#0d9488",
+            "stroke-width": "2.2",
+            class: "anim-prime-ring"
+          });
+          nodes.push(halo);
+        }
+
+        // Dashed indicator if composite node will split on the next step
+        if (hasMoreSplit) {
+          const pendingRing = createSvgEl("circle", {
+            cx: x, cy: y, r: radius + 4,
+            fill: "none",
+            stroke: "#f59e0b",
+            "stroke-width": "2",
+            "stroke-dasharray": "4 3"
+          });
+          nodes.push(pendingRing);
+        }
+
+        const circle = createSvgEl("circle", {
+          cx: x, cy: y, r: radius,
+          fill: isHl ? "#f59e0b" : fillCol,
+          stroke: isHl ? "#ffffff" : "none",
+          "stroke-width": isHl ? "2.5" : "0",
+          class: isNewest ? "svg-tile anim-tile" : "svg-tile",
+          style: isNewest ? `animation-delay:${(idx % 4) * 65}ms` : ""
+        });
+
+        circle.onclick = () => {
+          stopPlayback();
+          highlightedTreeVal = highlightedTreeVal === node.val ? null : node.val;
+          if (node.prime) SoundFX.primeChime();
+          else SoundFX.compositeTap(node.val);
+          renderFactorTree();
+        };
+        nodes.push(circle);
+
+        const lbl = createSvgEl("text", {
+          x, y: y + 4.5,
+          "text-anchor": "middle",
+          fill: (isUnitNode || isHl) ? "#0f172a" : "#ffffff",
+          "font-size": radius <= 15 ? "12" : "14",
+          "font-weight": "800",
+          "pointer-events": "none",
+          class: isNewest ? "anim-tile" : "",
+          style: isNewest ? `animation-delay:${(idx % 4) * 65}ms` : ""
+        });
+        lbl.textContent = String(node.val);
+        nodes.push(lbl);
+      });
+
+      // Bottom canonical factorization summary
+      const footerTxt = createSvgEl("text", {
+        x: 320, y: 312,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "13.5", "font-weight": "700"
+      });
+      footerTxt.textContent = `${t.primeFactorsTitle}: ${analysis.n} = ${analysis.canonical}`;
+      nodes.push(footerTxt);
+
+      $("stepScrubber").max = maxS;
+      $("stepScrubber").value = Math.min(currentStep, maxS);
+      $("stepStatusLabel").textContent = `${Math.min(currentStep, maxS)} / ${maxS}`;
+
+      const stageGroup = createSvgEl("g", { "data-epoch": String(animEpoch) });
+      stageGroup.replaceChildren(...nodes);
+      svg.replaceChildren(stageGroup);
+    }
+
+    function renderVisualStage() {
+      if (state.mode === "sieve") renderSieveGrid();
+      else if (state.mode === "grid") renderRectangularGrid();
+      else renderFactorTree();
+    }
+
+    /* ------------------------------------------------------------------------
+       6. UI Synchronization
+       ------------------------------------------------------------------------ */
+    function buildStepsText(res) {
+      const t = i18n[lang];
+      if (res.mode === "sieve") {
+        const primeListSample = res.sieve.primes.slice(0, 12).join(", ") + (res.sieve.primes.length > 12 ? ", …" : "");
+        return [
+          `1…${res.limit} → √${res.limit} ≈ ${Math.sqrt(res.limit).toFixed(2)} (p ≤ ${res.sieve.maxP})`,
+          `${t.factSieveCount}: ${res.sieve.primes.length} (${primeListSample})`,
+          `n = ${res.n}: ${res.divisors.length} ${t.divCountWord} → {${res.divisors.join(", ")}}`
+        ];
+      }
+      if (res.mode === "grid") {
+        return [
+          `n = ${res.n} → ${res.pairs.map(([a, b]) => `${a}×${b}`).join(", ")}`,
+          `${res.activePair[0]} × ${res.activePair[1]} = ${res.n}`,
+          `${t.divisorsTitle}: ${res.divisors.length} ${t.divCountWord}`
+        ];
+      }
+      return [
+        `n = ${res.n} = ${res.expanded}`,
+        `${t.primeFactorsTitle}: ${res.canonical}`,
+        `${t.divisorsTitle}: {${res.divisors.join(", ")}} (${res.divisors.length})`
+      ];
+    }
+
+    function renderUI(syncInputs = true) {
+      const t = i18n[lang];
+      analysis = analyzeNumber(state.mode, state.n, state.limit, state.pairIndex, state.treeSplitA);
+
+      if (syncInputs) {
+        $("modeSelect").value = state.mode;
+        $("inputLimit").value = $("rangeLimit").value = state.limit;
+        $("badgeLimit").textContent = state.limit;
+        $("inputN").value = $("rangeN").value = state.n;
+        $("badgeN").textContent = state.n;
+        $("inputError").textContent = "";
+      }
+
+      const splitChoices = analysis.pairs.filter(([a, b]) => a > 1 && a <= b);
+      $("groupLimit").hidden = state.mode !== "sieve";
+      $("groupPairs").hidden = !(state.mode === "grid" || (state.mode === "tree" && splitChoices.length > 1));
+      $("undoBtn").disabled = history.length === 0;
+      $("redoBtn").disabled = future.length === 0;
+
+      // Factor pair chips for grid mode or first-split choices for tree mode
+      if (state.mode === "grid") {
+        $("groupPairs").querySelector("span").textContent = t.factorPairsLabel;
+        $("factorPairsWrap").replaceChildren(...analysis.pairs.map(([a, b], idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pair-chip" + (idx === analysis.pairIndex ? " active" : "");
+          btn.textContent = `${a} × ${b}`;
+          btn.onclick = () => {
+            SoundFX.click();
+            highlightedTile = null;
+            state = { ...state, pairIndex: idx };
+            currentStep = idx;
+            animEpoch++;
+            renderUI(false);
+          };
+          return btn;
+        }));
+      } else if (state.mode === "tree" && splitChoices.length > 1) {
+        $("groupPairs").querySelector("span").textContent = t.treeSplitLabel;
+        const activeLeft = analysis.tree.left ? analysis.tree.left.val : splitChoices[0][0];
+        $("factorPairsWrap").replaceChildren(...splitChoices.map(([a, b]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pair-chip" + (a === activeLeft ? " active" : "");
+          btn.textContent = `${a} × ${b}`;
+          btn.onclick = () => {
+            stopPlayback();
+            SoundFX.click();
+            state = { ...state, treeSplitA: a };
+            analysis = analyzeNumber(state.mode, state.n, state.limit, state.pairIndex, a);
+            currentStep = 1;
+            animEpoch++;
+            renderUI(false);
+            startPlayback();
+          };
+          return btn;
+        }));
+      }
+
+      // Headline & Classification Pill
+      const pill = $("typePill");
+      pill.className = "type-pill " + analysis.kind;
+      if (analysis.kind === "prime") {
+        pill.textContent = t.pillPrime;
+        $("mainHeadline").textContent = `n = ${analysis.n} — ${t.pillPrime} (1 × ${analysis.n})`;
+      } else if (analysis.kind === "unit") {
+        pill.textContent = t.pillUnit;
+        $("mainHeadline").textContent = `n = 1 — ${t.pillUnit}`;
+      } else {
+        pill.textContent = t.pillComposite;
+        $("mainHeadline").textContent = `n = ${analysis.n} = ${analysis.canonical}`;
+      }
+
+      // Note & Steps
+      if (state.mode === "sieve") $("visualNote").textContent = t.noteSieve;
+      else if (state.mode === "grid") $("visualNote").textContent = analysis.kind === "prime" ? t.noteGridPrime : t.noteGridComp;
+      else $("visualNote").textContent = t.noteTree;
+
+      $("stepsTitle").textContent = t.stepsTitle;
+      $("stepsList").replaceChildren(...buildStepsText(analysis).map(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        return li;
+      }));
+
+      // Comparison cards
+      $("divisorsCount").textContent = `${analysis.divisors.length} ${t.divCountWord}`;
+      $("divisorsList").textContent = `{ ${analysis.divisors.join(", ")} }`;
+      $("canonicalForm").textContent = analysis.canonical;
+      $("factorDetail").textContent = analysis.n > 1 ? `${analysis.n} = ${analysis.expanded}` : "1 = 1";
+
+      // Facts row
+      $("factClass").textContent = `${t.factClass}: ${pill.textContent}`;
+      $("factSieveCount").textContent = `${t.factSieveCount}: ${analysis.sieve.primes.length}`;
+      $("factSqrtBound").textContent = `${t.factSqrtBound}: p ≤ ${analysis.sieve.maxP}`;
+
+      // Experiment log
+      $("experimentLog").replaceChildren(...expLog.map(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.time} · [n=${item.n}] ${item.kind} · ${item.canonical} · divs=${item.divCount}`;
+        return li;
+      }));
+
+      renderVisualStage();
+    }
+
+    function commitState(next, animate = false) {
+      const check = analyzeNumber(next.mode, next.n, next.limit, next.pairIndex, next.treeSplitA ?? null);
+      history.push({ ...state });
+      if (history.length > 100) history.shift();
+      future.length = 0;
+      state = { ...next, treeSplitA: next.treeSplitA ?? null };
+      analysis = check;
+      highlightedTile = null;
+      highlightedTreeVal = null;
+
+      expLog.unshift({
+        time: new Date().toLocaleTimeString(),
+        n: state.n,
+        kind: check.kind,
+        canonical: check.canonical,
+        divCount: check.divisors.length
+      });
+      if (expLog.length > 100) expLog.pop();
+
+      currentStep = animate ? (state.mode === "tree" ? Math.min(1, getMaxSteps()) : 0) : getMaxSteps();
+      animEpoch++;
+      renderUI(true);
+      if (animate) startPlayback();
+    }
+
+    function tryApply(mode, n, limit, pairIndex = null, animate = false) {
+      stopPlayback();
+      try {
+        const pairs = getFactorPairs(n);
+        const resolvedPairIdx = pairIndex !== null ? pairIndex : getDefaultBalancedPairIndex(pairs);
+        commitState({ mode, n, limit, pairIndex: resolvedPairIdx, treeSplitA: null }, animate);
+      } catch (_) {
+        SoundFX.wrong();
+        $("inputError").textContent = i18n[lang].errRange;
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       7. Assessment Quiz Engine
+       ------------------------------------------------------------------------ */
+    function renderQuiz() {
+      const qs = quizData[lang];
+      const wrap = $("questionsWrap");
+      wrap.replaceChildren(...qs.map(([prompt, options, correct, explanation], i) => {
+        const card = document.createElement("section");
+        card.className = "quiz-card";
+        const h3 = document.createElement("h3");
+        h3.id = "q-" + i;
+        h3.textContent = `${i + 1}. ${prompt}`;
+        const group = document.createElement("div");
+        group.className = "quiz-choices";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", h3.id);
+        const fb = document.createElement("p");
+        fb.className = "quiz-feedback";
+        fb.setAttribute("role", "status");
+
+        const updateFb = sel => {
+          fb.textContent = sel === undefined ? "" : (sel === correct ? "✓ " : "✗ ") + explanation;
+          fb.style.color = sel === correct ? "var(--lab-teal)" : "var(--lab-amber)";
+        };
+
+        options.forEach((opt, idx) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = h3.id;
+          input.checked = quizAnswers.get(i) === idx;
+          input.onchange = () => {
+            quizAnswers.set(i, idx);
+            updateFb(idx);
+            if (idx === correct) SoundFX.success();
+            else SoundFX.wrong();
+            $("progressBar").value = quizAnswers.size;
+            $("quizProgress").textContent = `${quizAnswers.size} / ${qs.length}`;
+          };
+          label.append(input, document.createTextNode(opt));
+          group.append(label);
+        });
+
+        updateFb(quizAnswers.get(i));
+        card.append(h3, group, fb);
+        return card;
+      }));
+      $("progressBar").max = qs.length;
+      $("progressBar").value = quizAnswers.size;
+      $("quizProgress").textContent = `${quizAnswers.size} / ${qs.length}`;
+    }
+
+    /* ------------------------------------------------------------------------
+       8. Tabs, Localization, Theme & Origin-Checked postMessage
+       ------------------------------------------------------------------------ */
+    function setupTabs() {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      function activate(tab) {
+        tabs.forEach(btn => {
+          const active = btn === tab;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+          $(btn.getAttribute("aria-controls")).hidden = !active;
+        });
+        SoundFX.click();
+      }
+      tabs.forEach((tab, i) => {
+        tab.onclick = () => activate(tab);
+        tab.onkeydown = e => {
+          const next = {
+            ArrowRight: (i + 1) % tabs.length,
+            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+            Home: 0, End: tabs.length - 1
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          activate(tabs[next]);
+          tabs[next].focus();
+        };
+      });
+    }
+
+    const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+    const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+    function applyLangTheme(nextLang, nextTheme) {
+      if (ALLOWED_LANGS.has(nextLang)) {
+        lang = nextLang;
+        document.documentElement.lang = lang;
+      }
+      if (ALLOWED_THEMES.has(nextTheme)) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      const t = i18n[lang];
+      document.title = t.title + " · MathKAA";
+      document.querySelectorAll("[data-text]").forEach(el => {
+        if (t[el.dataset.text] !== undefined) el.textContent = t[el.dataset.text];
+      });
+      $("labelLimit").textContent = t.labelLimit;
+      $("labelN").textContent = t.labelN;
+      $("legendPrime").textContent = t.legendPrime;
+      $("legendActive").textContent = t.legendActive;
+      $("legendMark").textContent = t.legendMark;
+
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+      $("themeBtn").setAttribute("aria-pressed", String(isDark));
+      updatePlayBtn();
+      renderQuiz();
+      renderUI(false);
+    }
+
+    function downloadFile(name, type, content) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ------------------------------------------------------------------------
+       9. Event Bindings & Bootstrap
+       ------------------------------------------------------------------------ */
+    $("modeSelect").onchange = () => {
+      SoundFX.click();
+      const nextMode = $("modeSelect").value;
+      const curN = $("inputN").valueAsNumber || state.n;
+      const curLim = $("inputLimit").valueAsNumber || state.limit;
+      const defPair = getDefaultBalancedPairIndex(getFactorPairs(curN));
+      tryApply(nextMode, curN, curLim, defPair, nextMode === "sieve");
+    };
+
+    $("controlsForm").onsubmit = e => {
+      e.preventDefault();
+      SoundFX.click();
+      tryApply($("modeSelect").value, $("inputN").valueAsNumber, $("inputLimit").valueAsNumber, null, true);
+    };
+
+    $("rangeLimit").oninput = () => {
+      $("inputLimit").value = $("rangeLimit").value;
+      $("badgeLimit").textContent = $("rangeLimit").value;
+      tryApply($("modeSelect").value, $("inputN").valueAsNumber, $("inputLimit").valueAsNumber, state.pairIndex, false);
+    };
+
+    $("rangeN").oninput = () => {
+      $("inputN").value = $("rangeN").value;
+      $("badgeN").textContent = $("rangeN").value;
+      const val = $("inputN").valueAsNumber;
+      const nextLimit = val > state.limit ? Math.min(100, Math.ceil(val / 10) * 10) : state.limit;
+      tryApply($("modeSelect").value, val, nextLimit, null, false);
+    };
+
+    $("preset1").onclick = () => { SoundFX.click(); tryApply(state.mode, 1, state.limit, 0, false); };
+    $("preset13").onclick = () => { SoundFX.primeChime(); tryApply(state.mode, 13, state.limit, 0, state.mode === "sieve"); };
+    $("preset12").onclick = () => { SoundFX.click(); tryApply(state.mode, 12, state.limit, 2, true); };
+    $("preset36").onclick = () => { SoundFX.click(); tryApply(state.mode, 36, state.limit, 4, true); };
+
+    $("playAnimBtn").onclick = () => {
+      if (playTimer) stopPlayback();
+      else startPlayback();
+    };
+
+    $("stepAnimBtn").onclick = () => {
+      stopPlayback();
+      const maxS = getMaxSteps();
+      const nextS = currentStep < maxS ? currentStep + 1 : 0;
+      SoundFX.sieveSweep(nextS);
+      applyStepChange(nextS, true);
+    };
+
+    $("stepScrubber").oninput = () => {
+      stopPlayback();
+      applyStepChange(Number($("stepScrubber").value), true);
+    };
+
+    $("undoBtn").onclick = () => {
+      if (!history.length) return;
+      stopPlayback();
+      future.push({ ...state });
+      state = history.pop();
+      currentStep = getMaxSteps();
+      SoundFX.click();
+      renderUI(true);
+    };
+
+    $("redoBtn").onclick = () => {
+      if (!future.length) return;
+      stopPlayback();
+      history.push({ ...state });
+      state = future.pop();
+      currentStep = getMaxSteps();
+      SoundFX.click();
+      renderUI(true);
+    };
+
+    $("resetBtn").onclick = () => {
+      SoundFX.click();
+      commitState({ ...initialState }, false);
+    };
+
+    $("randomBtn").onclick = () => {
+      const rn = Math.floor(Math.random() * 60) + 2;
+      const nextLimit = rn > state.limit ? 100 : state.limit;
+      if (isPrime(rn)) SoundFX.primeChime();
+      else SoundFX.compositeTap(rn);
+      tryApply(state.mode, rn, nextLimit, 0, true);
+    };
+
+    $("svgExportBtn").onclick = () => {
+      SoundFX.click();
+      const svgMarkup = state.mode === "sieve"
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220"><rect width="640" height="220" fill="#f8fafc"/><text x="320" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="800" fill="#0f172a">LAB-007 · n = ${analysis.n} (${analysis.canonical})</text><text x="320" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" fill="#0d9488">1…${analysis.limit}: ${analysis.sieve.primes.length} primes</text><text x="320" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#475569">Divisors: {${analysis.divisors.join(", ")}}</text></svg>`
+        : new XMLSerializer().serializeToString($("svgStage"));
+      downloadFile(`lab-007-n${analysis.n}.svg`, "image/svg+xml;charset=utf-8", svgMarkup);
+    };
+
+    $("csvBtn").onclick = () => {
+      SoundFX.click();
+      const rows = expLog.map(r => [r.time, r.n, r.kind, `"${r.canonical}"`, r.divCount].join(","));
+      downloadFile("lab-007-experiments.csv", "text/csv;charset=utf-8", "time,n,classification,prime_factorization,divisor_count\n" + rows.join("\n"));
+    };
+
+    const targetOrigin = location.origin === "null" ? "*" : location.origin;
+
+    $("returnLabBtn").onclick = () => {
+      SoundFX.click();
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-007" }, targetOrigin);
+      }
+      $("returnStatus").textContent = i18n[lang].returnDone;
+    };
+
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => {
+        SoundFX.click();
+        applyLangTheme(btn.dataset.lang, document.documentElement.getAttribute("data-theme"));
+      };
+    });
+
+    $("soundBtn").onclick = () => {
+      const on = SoundFX.toggle();
+      $("soundBtn").textContent = on ? "🔊" : "🔇";
+      $("soundBtn").setAttribute("aria-pressed", String(on));
+    };
+
+    $("themeBtn").onclick = () => {
+      SoundFX.click();
+      const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyLangTheme(lang, nextTheme);
+    };
+
+    $("fullscreenBtn").onclick = () => {
+      SoundFX.click();
+      const root = $("labRoot");
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => root.classList.toggle("is-maximized"));
+      } else {
+        root.classList.toggle("is-maximized");
+      }
+    };
+
+    window.addEventListener("message", event => {
+      if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) return;
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+        applyLangTheme(data.lang, document.documentElement.getAttribute("data-theme"));
+      } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+        applyLangTheme(lang, data.theme);
+      }
+    });
+
+    window.onload = function () {
+      setupTabs();
+      const params = new URLSearchParams(window.location.search || "");
+      const qLang = ALLOWED_LANGS.has(params.get("lang")) ? params.get("lang") : "kaa";
+      const qTheme = ALLOWED_THEMES.has(params.get("theme")) ? params.get("theme") : "light";
+      applyLangTheme(qLang, qTheme);
+      currentStep = getMaxSteps();
+      renderUI(true);
+    };
+  })();
+  </script>
+</body>
+</html>

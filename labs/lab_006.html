@@ -1,0 +1,2212 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-006.html)
+  Catalog ID: LAB-006 · Category: 01-arithmetic
+  Title: Arifmetikalıq ámeller (5–6-klass)
+  Conforms to: MathKAA Standalone Reference Laboratory v1.1.0
+  Features:
+    - Offline single-file UTF-8 HTML (0 external network/CDN dependencies)
+    - Interactive HTML5 <canvas> with spring animations, click/hover inspection & particle effects
+    - Offline Web Audio API synthesized sound effects (toggleable)
+    - 6-tab accessible studio layout (Theory, Simulation, Experiment, Tasks, Assessment, Teacher)
+    - 3 languages (kaa, uz, ru), Light/Dark theme, Fullscreen
+    - Query params (?lang=kaa|uz|ru & ?theme=light|dark) & origin-checked postMessage hooks
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-006">
+  <meta name="mathkaa-lab-category" content="01-arithmetic">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Arifmetikalıq ámeller · MathKAA</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Theme Variables (MathKAA Brand Palette)
+       ========================================================================== */
+    :root {
+      --lab-bg: #f1f5f9;
+      --lab-surface: #ffffff;
+      --lab-surface-alt: #f8fafc;
+      --lab-text: #0f172a;
+      --lab-muted: #475569;
+      --lab-border: #cbd5e1;
+      --lab-blue: #2563eb;
+      --lab-blue-soft: rgba(37, 99, 235, 0.12);
+      --lab-teal: #0d9488;
+      --lab-teal-soft: rgba(13, 148, 136, 0.14);
+      --lab-amber: #f59e0b;
+      --lab-amber-soft: rgba(245, 158, 11, 0.16);
+      --lab-navy: #0f172a;
+      --lab-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --lab-bg: #0f172a;
+      --lab-surface: #1e293b;
+      --lab-surface-alt: #0b1220;
+      --lab-text: #f8fafc;
+      --lab-muted: #94a3b8;
+      --lab-border: #334155;
+      --lab-blue-soft: rgba(37, 99, 235, 0.24);
+      --lab-teal-soft: rgba(13, 148, 136, 0.24);
+      --lab-amber-soft: rgba(245, 158, 11, 0.22);
+      --lab-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. Base Layout & Accessibility
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .kaalab-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .kaalab-shell.is-maximized {
+      max-width: 100%;
+      padding: 1.25rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lab-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. Header & Top Controls
+       ========================================================================== */
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.15rem;
+      box-shadow: var(--lab-shadow);
+    }
+
+    .brand-mark {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .brand-mark .k { color: var(--lab-blue); }
+    .brand-mark .a1 { color: var(--lab-teal); }
+    .brand-mark .a2 { color: var(--lab-amber); }
+
+    .studio-header h1 {
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-meta {
+      margin: 0.15rem 0 0;
+      font-size: 0.85rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    button, .studio-btn, input, select {
+      font: inherit;
+    }
+
+    button, .studio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled), .studio-btn:hover {
+      border-color: var(--lab-blue);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    button.primary, button[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.teal-btn {
+      background: var(--lab-teal);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.amber-btn {
+      background: var(--lab-amber);
+      color: #0f172a;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       4. 6-Tab Navigation
+       ========================================================================== */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--lab-shadow);
+    }
+
+    .lab-tabs button {
+      flex: 1 1 auto;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .lab-tabs button[aria-selected="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* ==========================================================================
+       5. Main Grid & Cards
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--lab-shadow);
+      min-width: 0;
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Toolbar above simulation */
+    .sim-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       6. Parameters Form
+       ========================================================================== */
+    .params-form {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .badge-val {
+      display: inline-block;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .badge-val.teal {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+
+    .badge-val.amber {
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+    [data-theme="dark"] .badge-val.amber {
+      color: var(--lab-amber);
+    }
+
+    .params-form select,
+    .params-form input[type="number"] {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 600;
+    }
+
+    .params-form input[type="range"] {
+      width: 100%;
+      accent-color: var(--lab-blue);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: 0 0.6rem;
+      font-size: 0.82rem;
+      background: var(--lab-surface-alt);
+    }
+
+    .error-banner {
+      margin: 0;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--lab-amber-soft);
+      border-inline-start: 4px solid var(--lab-amber);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .error-banner:empty { display: none; }
+
+    /* ==========================================================================
+       7. Interactive Canvas Stage & Media Controls
+       ========================================================================== */
+    .stage-column {
+      display: grid;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .equation-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-inline-start: 5px solid var(--lab-blue);
+      margin-bottom: 0.65rem;
+    }
+
+    #equationOutput {
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .verify-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      touch-action: manipulation;
+    }
+
+    #labCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      #labCanvas {
+        height: 300px;
+      }
+    }
+
+    .canvas-media-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 200px;
+    }
+
+    .scrubber-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--lab-teal);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .model-note {
+      margin: 0.55rem 0 0;
+      font-size: 0.92rem;
+      color: var(--lab-muted);
+    }
+
+    .steps-box {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .steps-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    /* Comparison & Facts Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .stat-card.lhs .stat-value { color: var(--lab-blue); }
+    .stat-card.rhs .stat-value { color: var(--lab-teal); }
+
+    .stat-detail {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+    }
+
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .facts-row p {
+      margin: 0.15rem 0;
+    }
+
+    /* ==========================================================================
+       8. Theory, Experiment, Tasks, Quiz, Teacher & Footer
+       ========================================================================== */
+    .content-list {
+      margin: 0.5rem 0;
+      padding-inline-start: 1.3rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .quiz-card {
+      margin-top: 0.7rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .quiz-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .quiz-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .quiz-choices label:has(:checked) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+    }
+
+    .quiz-feedback {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .quiz-feedback:empty { display: none; }
+
+    #progressBar {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--lab-teal);
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    #experimentLog {
+      max-height: 20rem;
+      overflow-y: auto;
+      padding-inline-start: 1.3rem;
+      margin-top: 0.65rem;
+      display: grid;
+      gap: 0.3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+
+    .studio-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.5rem;
+    }
+
+    .footer-hint {
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+    }
+
+    #returnStatus {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--lab-teal);
+    }
+    #returnStatus:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main class="kaalab-shell" id="labRoot">
+    <!-- Header -->
+    <header class="studio-header">
+      <div>
+        <div class="brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 data-text="title">Arifmetikalıq ámeller</h1>
+        <p class="studio-meta"><span data-text="grade">5–6-klass</span> · LAB-006 · Canvas Studio</p>
+      </div>
+      <div class="action-bar">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Accessible Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-text="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="card sim-toolbar">
+        <div class="action-bar">
+          <button type="button" id="undoBtn" data-text="undo">↶ Artqa</button>
+          <button type="button" id="redoBtn" data-text="redo">↷ Aldıǵa</button>
+          <button type="button" id="resetBtn" data-text="reset">Qayta</button>
+          <button type="button" id="randomBtn" data-text="random">Tosınanlı</button>
+        </div>
+        <div class="action-bar">
+          <button type="button" id="pngBtn" data-text="exportPng">📷 PNG saqlaw</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Control Panel -->
+        <form id="controlsForm" class="card params-form">
+          <h2 data-text="parameters">Parametrler</h2>
+
+          <div class="field-group">
+            <label for="lawSelect" data-text="lawLabel">Nızam yamasa ámel</label>
+            <select id="lawSelect">
+              <option value="dist_add" data-text="lawDistAdd">Bólistiriw nızamı: qosıw (a(b + c) = ab + ac)</option>
+              <option value="dist_sub" data-text="lawDistSub">Bólistiriw nızamı: alıw (a(b − c) = ab − ac)</option>
+              <option value="div_part" data-text="lawDivPart">Qaldıqlı bóliw (a = b·q + r)</option>
+              <option value="comm_add" data-text="lawCommAdd">Qosıwdıń orın almastırıw nızamı (a + b = b + a)</option>
+              <option value="comm_mul" data-text="lawCommMul">Kóbeytiwdiń orın almastırıw nızamı (a × b = b × a)</option>
+              <option value="assoc_add" data-text="lawAssocAdd">Qosıwdıń toparlaw nızamı ((a + b) + c = a + (b + c))</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-head">
+              <label for="inputA" id="labelA">a (1…8)</label>
+              <span class="badge-val" id="badgeA">4</span>
+            </div>
+            <input id="inputA" type="number" required min="1" max="8" step="1" value="4">
+            <input id="rangeA" type="range" min="1" max="8" value="4" aria-labelledby="labelA">
+          </div>
+
+          <div class="field-group">
+            <div class="field-head">
+              <label for="inputB" id="labelB">b (1…8)</label>
+              <span class="badge-val teal" id="badgeB">5</span>
+            </div>
+            <input id="inputB" type="number" required min="1" max="8" step="1" value="5">
+            <input id="rangeB" type="range" min="1" max="8" value="5" aria-labelledby="labelB">
+          </div>
+
+          <div class="field-group" id="groupC">
+            <div class="field-head">
+              <label for="inputC" id="labelC">c (1…8)</label>
+              <span class="badge-val amber" id="badgeC">3</span>
+            </div>
+            <input id="inputC" type="number" required min="1" max="8" step="1" value="3">
+            <input id="rangeC" type="range" min="1" max="8" value="3" aria-labelledby="labelC">
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" id="presetDist" data-text="presetDist">4×(5+3)</button>
+            <button type="button" class="preset-chip" id="presetDivRem" data-text="presetDivRem">23 ÷ 5</button>
+            <button type="button" class="preset-chip" id="presetDivExact" data-text="presetDivExact">24 ÷ 6</button>
+            <button type="button" class="preset-chip" id="presetStepB" data-text="presetStepB">+1 b</button>
+          </div>
+
+          <button class="primary" type="submit" id="applyBtn" data-text="apply">Kórsetiw hám animaciya</button>
+          <p id="inputError" class="error-banner" role="status"></p>
+        </form>
+
+        <!-- Right Interactive Canvas Stage -->
+        <div class="stage-column">
+          <article class="card">
+            <h2 data-text="visualBlocks">Interaktiv Canvas bloklar modeli</h2>
+
+            <div class="equation-banner">
+              <output id="equationOutput" aria-live="polite"></output>
+              <span class="verify-pill" id="verifyPill">Teńlik orınlandı ✓</span>
+            </div>
+
+            <div class="canvas-wrapper" id="canvasWrapper">
+              <canvas id="labCanvas" aria-label="Arithmetic visual blocks canvas"></canvas>
+            </div>
+
+            <!-- Interactive Media Player Bar -->
+            <div class="canvas-media-bar">
+              <div class="action-bar">
+                <button type="button" class="teal-btn" id="playAnimBtn" data-text="playAnim">▶ Animaciyanı baslaw</button>
+                <button type="button" id="toggleSplitBtn" data-text="toggleSplit">Ajıratıw / Birlestiriw</button>
+              </div>
+              <div class="scrubber-wrap">
+                <span id="progressLabel" style="font-size:0.84rem;font-weight:700;">100%</span>
+                <input type="range" id="animScrubber" min="0" max="100" value="100" aria-label="Animation progress">
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span><span id="legendA">a / 1-topar</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#0d9488"></span><span id="legendB">b / 2-topar</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span><span id="legendC">c / qaldıq (r)</span></span>
+            </div>
+
+            <p class="model-note" id="visualNote"></p>
+
+            <div class="steps-box">
+              <p class="steps-title" id="stepsTitle">Basqıshpa-basqısh esaplaw</p>
+              <ol class="steps-list" id="stepsList"></ol>
+            </div>
+          </article>
+
+          <div class="compare-grid">
+            <article class="card stat-card lhs">
+              <h2 data-text="lhsTitle">Shep tárep (LHS)</h2>
+              <output class="stat-value" id="lhsValue"></output>
+              <p class="stat-detail" id="lhsDetail"></p>
+            </article>
+            <article class="card stat-card rhs">
+              <h2 data-text="rhsTitle">Oń tárep (RHS)</h2>
+              <output class="stat-value" id="rhsValue"></output>
+              <p class="stat-detail" id="rhsDetail"></p>
+            </article>
+          </div>
+
+          <article class="card facts-row">
+            <p id="factLaw"></p>
+            <p id="factTotal"></p>
+            <p id="factInverse"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="theory" class="card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 data-text="theory">Teoriya</h2>
+      <p data-text="theoryIntro"></p>
+      <ul class="content-list">
+        <li data-text="theoryLaw1"></li>
+        <li data-text="theoryLaw2"></li>
+        <li data-text="theoryLaw3"></li>
+        <li data-text="theoryLaw4"></li>
+      </ul>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 data-text="experiment">Tájiriybe</h2>
+      <p data-text="experimentText"></p>
+      <div class="action-bar">
+        <button type="button" id="csvBtn" class="teal-btn">📥 CSV eksport</button>
+      </div>
+      <ol id="experimentLog"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="tasks" class="card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 data-text="tasks">Tapsırmalar</h2>
+      <ol class="content-list">
+        <li data-text="task1"></li>
+        <li data-text="task2"></li>
+        <li data-text="task3"></li>
+        <li data-text="task4"></li>
+      </ol>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 data-text="assessment">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite" style="font-weight:700;"></output>
+      <progress id="progressBar" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questionsWrap"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 data-text="teacher">Muǵallimge</h2>
+      <ul class="content-list">
+        <li data-text="teacher1"></li>
+        <li data-text="teacher2"></li>
+        <li data-text="teacher3"></li>
+      </ul>
+    </section>
+
+    <!-- Footer with Return to Lab Button -->
+    <footer class="studio-footer">
+      <span class="footer-hint" data-text="canvasHint">Másláhát: Canvas ishindegi bloklarǵa basıp, olardıń toparın hám dawıs effektin tekseriń!</span>
+      <div class="action-bar">
+        <span id="returnStatus" role="status"></span>
+        <button type="button" class="primary" id="returnLabBtn" data-text="return">← Laboratorıyaǵa qaytıw</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  /**
+   * ============================================================================
+   * MathKAA LAB-006: Arifmetikalıq ámeller (Interactive Canvas & Media Edition)
+   * Fully scoped IIFE — zero external dependencies, offline-ready.
+   * ============================================================================
+   */
+  (function () {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    /* ------------------------------------------------------------------------
+       1. Offline Web Audio API Synthesizer (Media Sound Effects)
+       ------------------------------------------------------------------------ */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration = 0.12, type = "sine", gainVal = 0.1) {
+        try {
+          const ac = ensureCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(gainVal, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + duration);
+        } catch (_) {
+          // Ignore audio errors when blocked by browser autoplay policy
+        }
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() {
+          enabled = !enabled;
+          if (enabled) playTone(523.25, 0.1, "triangle", 0.08);
+          return enabled;
+        },
+        click() { playTone(440, 0.07, "triangle", 0.07); },
+        blockTap(idx) { playTone(330 + (idx % 12) * 35, 0.11, "sine", 0.09); },
+        success() {
+          playTone(523.25, 0.14, "triangle", 0.09);
+          setTimeout(() => playTone(659.25, 0.14, "triangle", 0.09), 90);
+          setTimeout(() => playTone(783.99, 0.22, "triangle", 0.1), 180);
+        },
+        wrong() {
+          playTone(220, 0.18, "sawtooth", 0.06);
+        }
+      };
+    })();
+
+    /* ------------------------------------------------------------------------
+       2. Pure Mathematical Model (Boundary-Checked)
+       ------------------------------------------------------------------------ */
+    const LAWS = Object.freeze({
+      dist_add: { aMin: 1, aMax: 8, bMin: 1, bMax: 8, cMin: 1, cMax: 8, hasC: true },
+      dist_sub: { aMin: 1, aMax: 8, bMin: 2, bMax: 10, cMin: 1, cMax: 10, hasC: true },
+      div_part: { aMin: 1, aMax: 60, bMin: 1, bMax: 12, hasC: false },
+      comm_add: { aMin: 1, aMax: 15, bMin: 1, bMax: 15, hasC: false },
+      comm_mul: { aMin: 1, aMax: 10, bMin: 1, bMax: 10, hasC: false },
+      assoc_add: { aMin: 1, aMax: 10, bMin: 1, bMax: 10, cMin: 1, cMax: 10, hasC: true }
+    });
+
+    function inRange(v, min, max) {
+      return Number.isInteger(v) && v >= min && v <= max;
+    }
+
+    function evaluateModel(law, a, b, c = 1) {
+      const cfg = LAWS[law];
+      if (!cfg) throw new RangeError("UNKNOWN_LAW");
+      if (!inRange(a, cfg.aMin, cfg.aMax)) throw new RangeError("INVALID_A");
+      if (!inRange(b, cfg.bMin, cfg.bMax)) throw new RangeError("INVALID_B");
+      if (cfg.hasC && !inRange(c, cfg.cMin, cfg.cMax)) throw new RangeError("INVALID_C");
+
+      if (law === "dist_add") {
+        const bc = b + c, ab = a * b, ac = a * c, lhs = a * bc, rhs = ab + ac;
+        return {
+          law, a, b, c, bc, ab, ac,
+          lhsExpr: `${a} × (${b} + ${c}) = ${a} × ${bc}`,
+          rhsExpr: `${a} × ${b} + ${a} × ${c} = ${ab} + ${ac}`,
+          lhsVal: lhs, rhsVal: rhs, verified: lhs === rhs, totalBlocks: lhs,
+          inverseExpr: `${lhs} ÷ ${a} = ${bc}`
+        };
+      }
+      if (law === "dist_sub") {
+        if (c > b) throw new RangeError("SUB_NEGATIVE");
+        const bc = b - c, ab = a * b, ac = a * c, lhs = a * bc, rhs = ab - ac;
+        return {
+          law, a, b, c, bc, ab, ac,
+          lhsExpr: `${a} × (${b} − ${c}) = ${a} × ${bc}`,
+          rhsExpr: `${a} × ${b} − ${a} × ${c} = ${ab} − ${ac}`,
+          lhsVal: lhs, rhsVal: rhs, verified: lhs === rhs, totalBlocks: lhs,
+          inverseExpr: `${lhs} + ${ac} = ${ab}`
+        };
+      }
+      if (law === "div_part") {
+        if (b === 0) throw new RangeError("DIV_ZERO");
+        const quotient = Math.floor(a / b);
+        const remainder = a % b;
+        const rhs = b * quotient + remainder;
+        return {
+          law, a, b, c: null, quotient, remainder,
+          lhsExpr: `${a} ÷ ${b}`,
+          rhsExpr: `${b} × ${quotient} + ${remainder}`,
+          lhsVal: a, rhsVal: rhs,
+          verified: rhs === a && remainder >= 0 && remainder < b,
+          totalBlocks: a,
+          inverseExpr: remainder === 0 ? `${b} × ${quotient} = ${a}` : `${a} − ${remainder} = ${b} × ${quotient}`
+        };
+      }
+      if (law === "comm_add") {
+        const lhs = a + b, rhs = b + a;
+        return {
+          law, a, b, c: null,
+          lhsExpr: `${a} + ${b}`, rhsExpr: `${b} + ${a}`,
+          lhsVal: lhs, rhsVal: rhs, verified: lhs === rhs, totalBlocks: lhs,
+          inverseExpr: `${lhs} − ${a} = ${b}`
+        };
+      }
+      if (law === "comm_mul") {
+        const lhs = a * b, rhs = b * a;
+        return {
+          law, a, b, c: null,
+          lhsExpr: `${a} × ${b}`, rhsExpr: `${b} × ${a}`,
+          lhsVal: lhs, rhsVal: rhs, verified: lhs === rhs, totalBlocks: lhs,
+          inverseExpr: `${lhs} ÷ ${a} = ${b}`
+        };
+      }
+      // assoc_add
+      const ab = a + b, bc = b + c, lhs = ab + c, rhs = a + bc;
+      return {
+        law, a, b, c, ab, bc,
+        lhsExpr: `(${a} + ${b}) + ${c} = ${ab} + ${c}`,
+        rhsExpr: `${a} + (${b} + ${c}) = ${a} + ${bc}`,
+        lhsVal: lhs, rhsVal: rhs, verified: lhs === rhs, totalBlocks: lhs,
+        inverseExpr: `${lhs} − ${c} = ${ab}`
+      };
+    }
+
+    /* ------------------------------------------------------------------------
+       3. Full 3-Language Localization (Natural Karakalpak Latin, Uzbek, Russian)
+       ------------------------------------------------------------------------ */
+    const i18n = {
+      kaa: {
+        title: "Arifmetikalıq ámeller",
+        grade: "5–6-klass",
+        theory: "Teoriya",
+        simulation: "Simulyaciya",
+        experiment: "Tájiriybe",
+        tasks: "Tapsırmalar",
+        assessment: "Bilimdi tekseriw",
+        teacher: "Muǵallimge",
+        undo: "↶ Artqa",
+        redo: "↷ Aldıǵa",
+        reset: "Qayta",
+        random: "Tosınanlı",
+        exportPng: "📷 PNG saqlaw",
+        parameters: "Parametrler",
+        lawLabel: "Nızam yamasa ámel",
+        lawDistAdd: "Bólistiriw nızamı: qosıw (a(b + c) = ab + ac)",
+        lawDistSub: "Bólistiriw nızamı: alıw (a(b − c) = ab − ac)",
+        lawDivPart: "Qaldıqlı bóliw (a = b·q + r)",
+        lawCommAdd: "Qosıwdıń orın almastırıw nızamı (a + b = b + a)",
+        lawCommMul: "Kóbeytiwdiń orın almastırıw nızamı (a × b = b × a)",
+        lawAssocAdd: "Qosıwdıń toparlaw nızamı ((a + b) + c = a + (b + c))",
+        presetDist: "4×(5+3)",
+        presetDivRem: "23 ÷ 5",
+        presetDivExact: "24 ÷ 6",
+        presetStepB: "+1 b",
+        apply: "Kórsetiw hám animaciya",
+        visualBlocks: "Interaktiv Canvas bloklar modeli",
+        playAnim: "▶ Animaciyanı baslaw",
+        pauseAnim: "⏸ Toqtatıw",
+        toggleSplit: "Ajıratıw / Birlestiriw",
+        stepsTitle: "Basqıshpa-basqısh esaplaw",
+        lhsTitle: "Shep tárep (LHS)",
+        rhsTitle: "Oń tárep (RHS)",
+        return: "← Laboratorıyaǵa qaytıw",
+        returnDone: "Laboratoriyalar dizimine qaytıw signali jiberildi.",
+        canvasHint: "Másláhát: Canvas ishindegi bloklarǵa basıp, olardıń toparın hám dawıs effektin tekseriń!",
+        errRange: "Berilgen aralıqtaǵı pútin sanlardı kiritiń (0 ge bóliwge bolmaydı).",
+        errSub: "Alıwǵa qarata bólistiriw nızamında c ≤ b bolıwı shárt.",
+        factLaw: "Nızam",
+        factTotal: "Ulıwma bloklar",
+        factInverse: "Keri ámel",
+        verifiedOk: "Teńlik orınlandı ✓",
+        quotientWord: "bólinindi",
+        remainderWord: "qaldıq",
+        blockWord: "Blok",
+        legendA: "a / 1-topar",
+        legendB: "b / 2-topar",
+        legendC: "c / qaldıq (r)",
+        noteDistAdd: "Bólistiriw nızamı boyınsha a × (b + c) blok torı a × b (kók) hám a × c (jasıl-kók) bóleklerine ajıraladı.",
+        noteDistSub: "Alıwǵa qarata bólistiriw nızamında a × b tolıq torınan a × c bólegi alınadı hám a × (b − c) blok qaladı.",
+        noteDivPart: "Qaldıqlı bóliwde a sanı b dan q tolıq toparǵa bólinedi hám r qaldıq (0 ≤ r < b) qaladı: a = b·q + r.",
+        noteCommAdd: "Eki reńli blok qatarınıń ornın almastırǵanda ulıwma bloklar sanı ózgermeydi.",
+        noteCommMul: "a × b torın 90° burǵanda b × a torı alınadı — ulıwma maydan hám bloklar sanı teń.",
+        noteAssocAdd: "Qawsılar járdeminde dáslep birinshi ekewin yamasa sońǵı ekewin toparlap qosıw birdey nátiyje beredi.",
+        theoryIntro: "Arifmetikalıq ámellerdiń tiykarǵı nızamları esaplawdı jeńillestiredi hám vizual bloklar arqalı anıq kórinedi:",
+        theoryLaw1: "Bólistiriw nızamı: a · (b + c) = a · b + a · c hám a · (b − c) = a · b − a · c (b ≥ c).",
+        theoryLaw2: "Qaldıqlı bóliw: a = b · q + r, bunda b ≠ 0 — bóliwshi, q — bólinindi, r — qaldıq (0 ≤ r < b).",
+        theoryLaw3: "Orın almastırıw nızamı: a + b = b + a hám a · b = b · a.",
+        theoryLaw4: "Toparlaw nızamı: (a + b) + c = a + (b + c) hám (a · b) · c = a · (b · c).",
+        experimentText: "Parametrlerdi ózgertip, animaciyanı iske túsiriń. Barlıq tájiriybeler jurnalǵa jazıladı hám CSV formatında júklenedi.",
+        task1: "1. Bólistiriw nızamında a = 4, b = 5, c = 3 qoyıp, «Animaciyanı baslaw» arqalı 4×(5+3) = 20 + 12 = 32 teńligin baqlań.",
+        task2: "2. Alıwǵa qarata bólistiriw nızamın tańlań: a = 5, b = 8, c = 3 ushın 5×(8−3) = 40 − 15 = 25 ekenin tekseriń.",
+        task3: "3. Qaldıqlı bóliwde 23 ÷ 5 úlgisin basıp, q = 4 tolıq topar hám r = 3 sarı qaldıq blokların sanap shıǵıń.",
+        task4: "4. Kóbeytiwdiń orın almastırıw nızamında animaciya slaydın jıljıtıp, torlardıń ornı almastırılǵanda bloklar sanı teń ekenin kóriń.",
+        teacher1: "Bólistiriw nızamın túsindirgende slayd (scrubber) arqalı bloklardıń áste ajıralıwın kórsetiń.",
+        teacher2: "Qaldıqlı bóliwde sarı qaldıq bloklarınıń (r) bárqulla bóliwshiden (b) kishi bolıwın (0 ≤ r < b) salıstırıń.",
+        teacher3: "Interaktiv bloklarǵa basıp sanaw hám dawıs effektleri oqıwshılardıń dıqqatın arttıradı."
+      },
+      uz: {
+        title: "Arifmetik amallar",
+        grade: "5–6-sinf",
+        theory: "Nazariya",
+        simulation: "Simulyatsiya",
+        experiment: "Tajriba",
+        tasks: "Topshiriqlar",
+        assessment: "Bilimni tekshirish",
+        teacher: "O‘qituvchiga",
+        undo: "↶ Ortga",
+        redo: "↷ Oldinga",
+        reset: "Qayta",
+        random: "Tasodifiy",
+        exportPng: "📷 PNG saqlash",
+        parameters: "Parametrlar",
+        lawLabel: "Qonun yoki amal",
+        lawDistAdd: "Taqsimot (bo‘lishtirish) qonuni: qo‘shish (a(b + c) = ab + ac)",
+        lawDistSub: "Taqsimot (bo‘lishtirish) qonuni: ayirish (a(b − c) = ab − ac)",
+        lawDivPart: "Qoldiqli bo‘lish (a = b·q + r)",
+        lawCommAdd: "Qo‘shishning o‘rin almashtirish qonuni (a + b = b + a)",
+        lawCommMul: "Ko‘paytirishning o‘rin almashtirish qonuni (a × b = b × a)",
+        lawAssocAdd: "Qo‘shishning guruhlash qonuni ((a + b) + c = a + (b + c))",
+        presetDist: "4×(5+3)",
+        presetDivRem: "23 ÷ 5",
+        presetDivExact: "24 ÷ 6",
+        presetStepB: "+1 b",
+        apply: "Ko‘rsatish va animatsiya",
+        visualBlocks: "Interaktiv Canvas bloklar modeli",
+        playAnim: "▶ Animatsiyani boshlash",
+        pauseAnim: "⏸ To‘xtatish",
+        toggleSplit: "Ajratish / Birlashtirish",
+        stepsTitle: "Bosqichma-bosqich hisoblash",
+        lhsTitle: "Chap tomon (LHS)",
+        rhsTitle: "O‘ng tomon (RHS)",
+        return: "← Laboratoriyaga qaytish",
+        returnDone: "Laboratoriyalar ro‘yxatiga qaytish signali yuborildi.",
+        canvasHint: "Maslahat: Canvas ichidagi bloklarga bosib, ularning guruhi va tovush effektini tekshiring!",
+        errRange: "Berilgan oraliqdagi butun sonlarni kiriting (0 ga bo‘lish mumkin emas).",
+        errSub: "Ayirishga nisbatan taqsimot qonunida c ≤ b bo‘lishi shart.",
+        factLaw: "Qonun",
+        factTotal: "Jami bloklar",
+        factInverse: "Teskari amal",
+        verifiedOk: "Tenglik bajarildi ✓",
+        quotientWord: "bo‘linma",
+        remainderWord: "qoldiq",
+        blockWord: "Blok",
+        legendA: "a / 1-guruh",
+        legendB: "b / 2-guruh",
+        legendC: "c / qoldiq (r)",
+        noteDistAdd: "Taqsimot qonuniga ko‘ra a × (b + c) blok to‘ri a × b (ko‘k) va a × c (yashil-ko‘k) qismlarga ajraladi.",
+        noteDistSub: "Ayirishga nisbatan taqsimot qonunida a × b to‘ridan a × c qismi olinadi va a × (b − c) blok qoladi.",
+        noteDivPart: "Qoldiqli bo‘lishda a soni b tadan q to‘liq guruhga bo‘linadi va r qoldiq (0 ≤ r < b) qoladi: a = b·q + r.",
+        noteCommAdd: "Ikki rangli blok qatorining o‘rnini almashtirganda jami bloklar soni o‘zgarmaydi.",
+        noteCommMul: "a × b to‘rini 90° burganda b × a to‘ri hosil bo‘ladi — umumiy bloklar soni teng.",
+        noteAssocAdd: "Qavslar yordamida avval birinchi ikkitasini yoki oxirgi ikkitasini guruhlash bir xil natija beradi.",
+        theoryIntro: "Arifmetik amallarning asosiy qonunlari hisoblashni osonlashtiradi va vizual bloklarda yaqqol ko‘rinadi:",
+        theoryLaw1: "Taqsimot (bo‘lishtirish) qonuni: a · (b + c) = a · b + a · c va a · (b − c) = a · b − a · c (b ≥ c).",
+        theoryLaw2: "Qoldiqli bo‘lish: a = b · q + r, bunda b ≠ 0 — bo‘luvchi, q — bo‘linma, r — qoldiq (0 ≤ r < b).",
+        theoryLaw3: "O‘rin almashtirish qonuni: a + b = b + a va a · b = b · a.",
+        theoryLaw4: "Guruhlash qonuni: (a + b) + c = a + (b + c) va (a · b) · c = a · (b · c).",
+        experimentText: "Parametrlarni o‘zgartirib, animatsiyani ishga tushiring. Barcha tajribalar jurnalga yoziladi va CSV formatida yuklanadi.",
+        task1: "1. Taqsimot qonunida a = 4, b = 5, c = 3 qo‘yib, «Animatsiyani boshlash» orqali 4×(5+3) = 20 + 12 = 32 tengligini kuzating.",
+        task2: "2. Ayirishga nisbatan taqsimot qonunini tanlang: a = 5, b = 8, c = 3 uchun 5×(8−3) = 40 − 15 = 25 ekanini tekshiring.",
+        task3: "3. Qoldiqli bo‘lishda 23 ÷ 5 namunasini bosib, q = 4 to‘liq guruh va r = 3 sariq qoldiq bloklarini sanang.",
+        task4: "4. Ko‘paytirishning o‘rin almashtirish qonunida animatsiya slayderini surib, bloklar soni o‘zgarmasligini ko‘ring.",
+        teacher1: "Taqsimot qonunini tushuntirishda slayder yordamida bloklarning asta ajralishini ko‘rsating.",
+        teacher2: "Qoldiqli bo‘lishda sariq qoldiq bloklari (r) doimo bo‘luvchidan (b) kichik bo‘lishini (0 ≤ r < b) taqqoslang.",
+        teacher3: "Bloklarga bosib sanash va tovush effektlari o‘quvchilar faolligini oshiradi."
+      },
+      ru: {
+        title: "Арифметические действия",
+        grade: "5–6 класс",
+        theory: "Теория",
+        simulation: "Симуляция",
+        experiment: "Эксперимент",
+        tasks: "Задания",
+        assessment: "Проверка знаний",
+        teacher: "Учителю",
+        undo: "↶ Назад",
+        redo: "↷ Вперёд",
+        reset: "Сброс",
+        random: "Случайно",
+        exportPng: "📷 Сохранить PNG",
+        parameters: "Параметры",
+        lawLabel: "Закон или действие",
+        lawDistAdd: "Распределительный закон: сложение (a(b + c) = ab + ac)",
+        lawDistSub: "Распределительный закон: вычитание (a(b − c) = ab − ac)",
+        lawDivPart: "Деление с остатком (a = b·q + r)",
+        lawCommAdd: "Переместительный закон сложения (a + b = b + a)",
+        lawCommMul: "Переместительный закон умножения (a × b = b × a)",
+        lawAssocAdd: "Сочетательный закон сложения ((a + b) + c = a + (b + c))",
+        presetDist: "4×(5+3)",
+        presetDivRem: "23 ÷ 5",
+        presetDivExact: "24 ÷ 6",
+        presetStepB: "+1 b",
+        apply: "Показать и анимировать",
+        visualBlocks: "Интерактивная Canvas-модель блоков",
+        playAnim: "▶ Запустить анимацию",
+        pauseAnim: "⏸ Пауза",
+        toggleSplit: "Разделить / Объединить",
+        stepsTitle: "Пошаговый расчёт",
+        lhsTitle: "Левая часть (LHS)",
+        rhsTitle: "Правая часть (RHS)",
+        return: "← Вернуться к лаборатории",
+        returnDone: "Сигнал возврата к списку лабораторий отправлен.",
+        canvasHint: "Совет: нажимайте на блоки внутри Canvas, чтобы увидеть их группу и услышать звуковой отклик!",
+        errRange: "Введите целые числа в допустимом диапазоне (деление на 0 запрещено).",
+        errSub: "Для распределительного закона вычитания необходимо c ≤ b.",
+        factLaw: "Закон",
+        factTotal: "Всего блоков",
+        factInverse: "Обратное действие",
+        verifiedOk: "Равенство верно ✓",
+        quotientWord: "частное",
+        remainderWord: "остаток",
+        blockWord: "Блок",
+        legendA: "a / 1-я группа",
+        legendB: "b / 2-я группа",
+        legendC: "c / остаток (r)",
+        noteDistAdd: "По распределительному закону прямоугольник a × (b + c) разделяется на части a × b (синяя) и a × c (бирюзовая).",
+        noteDistSub: "При вычитании части a × c из сетки a × b остаётся ровно a × (b − c) блоков.",
+        noteDivPart: "При делении с остатком число a раскладывается на q полных групп по b и остаток r (0 ≤ r < b): a = b·q + r.",
+        noteCommAdd: "При перестановке двух цветных рядов блоков общее количество блоков не меняется.",
+        noteCommMul: "Поворот сетки a × b на 90° даёт сетку b × a — число единичных блоков одинаково.",
+        noteAssocAdd: "Группировка первых двух или последних двух слагаемых скобками даёт одну и ту же сумму.",
+        theoryIntro: "Основные законы арифметических действий упрощают вычисления и наглядно видны на визуальных блоках:",
+        theoryLaw1: "Распределительный закон: a · (b + c) = a · b + a · c и a · (b − c) = a · b − a · c (b ≥ c).",
+        theoryLaw2: "Деление с остатком: a = b · q + r, где b ≠ 0 — делитель, q — частное, r — остаток (0 ≤ r < b).",
+        theoryLaw3: "Переместительный закон: a + b = b + a и a · b = b · a.",
+        theoryLaw4: "Сочетательный закон: (a + b) + c = a + (b + c) и (a · b) · c = a · (b · c).",
+        experimentText: "Меняйте параметры и запускайте анимацию. Все опыты сохраняются в журнале и экспортируются в CSV.",
+        task1: "1. В распределительном законе задайте a = 4, b = 5, c = 3 и запустите анимацию, чтобы увидеть 4×(5+3) = 20 + 12 = 32.",
+        task2: "2. Выберите вычитание: для a = 5, b = 8, c = 3 проверьте 5×(8−3) = 40 − 15 = 25.",
+        task3: "3. В делении с остатком нажмите «23 ÷ 5» и посчитайте q = 4 полные группы и r = 3 жёлтых блока остатка.",
+        task4: "4. В переместительном законе умножения подвигайте ползунок анимации, наблюдая сохранение числа блоков.",
+        teacher1: "При объяснении распределительного закона используйте ползунок прогресса для плавного разделения блоков.",
+        teacher2: "На жёлтых блоках покажите, что остаток r всегда строго меньше делителя b (0 ≤ r < b).",
+        teacher3: "Интерактивные клики по блокам со звуком повышают вовлечённость учеников."
+      }
+    };
+
+    const quizData = {
+      kaa: [
+        ["Bólistiriw nızamı (qosıwǵa qarata) qaysı formula menen jazıladı?", ["a · (b + c) = a · b + a · c", "a · (b + c) = a · b + c", "a + b = b + a"], 0, "Bólistiriw nızamı boyınsha kóbeytiwshi qawsı ishindegi hárbir qosılıwshıǵa kóbeytiledi: a(b + c) = ab + ac."],
+        ["8 · 15 kóbeymesin bólistiriw nızamı menen qalay qolaylı esaplawǵa boladı?", ["8 · 10 + 8 · 5 = 120", "8 · 10 + 5 = 85", "8 + 10 · 5 = 58"], 0, "8 · (10 + 5) = 8 · 10 + 8 · 5 = 80 + 40 = 120."],
+        ["23 sanın 5 ke qaldıqlı bólgende q (bólinindi) hám r (qaldıq) neshege teń?", ["q = 4, r = 3", "q = 5, r = 2", "q = 3, r = 8"], 0, "23 = 5 × 4 + 3, bunda 0 ≤ 3 < 5."],
+        ["(17 + 28) + 12 ańlatpasın toparlaw nızamı menen esaplań.", ["17 + (28 + 12) = 57", "17 + 28 − 12 = 33", "(17 + 12) + 28 = 56"], 0, "28 + 12 = 40, al 17 + 40 = 57."],
+        ["6 · (9 − 4) ańlatpasınıń mánisi qaysı ańlatpaǵa teń?", ["6 · 9 − 6 · 4 = 30", "6 · 9 − 4 = 50", "6 · 9 + 6 · 4 = 78"], 0, "6 · 9 − 6 · 4 = 54 − 24 = 30."]
+      ],
+      uz: [
+        ["Taqsimot (bo‘lishtirish) qonuni qaysi formula bilan yoziladi?", ["a · (b + c) = a · b + a · c", "a · (b + c) = a · b + c", "a + b = b + a"], 0, "Taqsimot qonuniga ko‘ra ko‘paytuvchi qavs ichidagi har bir qo‘shiluvchiga ko‘paytiriladi: a(b + c) = ab + ac."],
+        ["8 · 15 ko‘paytmasini taqsimot qonuni bilan qanday qulay hisoblash mumkin?", ["8 · 10 + 8 · 5 = 120", "8 · 10 + 5 = 85", "8 + 10 · 5 = 58"], 0, "8 · (10 + 5) = 8 · 10 + 8 · 5 = 80 + 40 = 120."],
+        ["23 sonini 5 ga qoldiqli bo‘lganda q (bo‘linma) va r (qoldiq) nechaga teng?", ["q = 4, r = 3", "q = 5, r = 2", "q = 3, r = 8"], 0, "23 = 5 × 4 + 3, bunda 0 ≤ 3 < 5."],
+        ["(17 + 28) + 12 ifodasini guruhlash qonuni bilan hisoblang.", ["17 + (28 + 12) = 57", "17 + 28 − 12 = 33", "(17 + 12) + 28 = 56"], 0, "28 + 12 = 40, va 17 + 40 = 57."],
+        ["6 · (9 − 4) ifodasining qiymati qaysi ifodaga teng?", ["6 · 9 − 6 · 4 = 30", "6 · 9 − 4 = 50", "6 · 9 + 6 · 4 = 78"], 0, "6 · 9 − 6 · 4 = 54 − 24 = 30."]
+      ],
+      ru: [
+        ["Какой формулой выражается распределительный закон умножения?", ["a · (b + c) = a · b + a · c", "a · (b + c) = a · b + c", "a + b = b + a"], 0, "По распределительному закону множитель умножается на каждое слагаемое в скобках: a(b + c) = ab + ac."],
+        ["Как удобнее вычислить произведение 8 · 15 по распределительному закону?", ["8 · 10 + 8 · 5 = 120", "8 · 10 + 5 = 85", "8 + 10 · 5 = 58"], 0, "8 · (10 + 5) = 8 · 10 + 8 · 5 = 80 + 40 = 120."],
+        ["Чему равны неполное частное q и остаток r при делении 23 на 5?", ["q = 4, r = 3", "q = 5, r = 2", "q = 3, r = 8"], 0, "23 = 5 × 4 + 3, где 0 ≤ 3 < 5."],
+        ["Вычислите (17 + 28) + 12 с помощью сочетательного закона.", ["17 + (28 + 12) = 57", "17 + 28 − 12 = 33", "(17 + 12) + 28 = 56"], 0, "28 + 12 = 40, а 17 + 40 = 57."],
+        ["Значение выражения 6 · (9 − 4) равно:", ["6 · 9 − 6 · 4 = 30", "6 · 9 − 4 = 50", "6 · 9 + 6 · 4 = 78"], 0, "6 · 9 − 6 · 4 = 54 − 24 = 30."]
+      ]
+    };
+
+    /* ------------------------------------------------------------------------
+       4. State Management
+       ------------------------------------------------------------------------ */
+    const initialState = { law: "dist_add", a: 4, b: 5, c: 3, split: true };
+    let state = { ...initialState };
+    let currentRes = evaluateModel(state.law, state.a, state.b, state.c);
+    let lang = "kaa";
+    const history = [], future = [], expLog = [];
+    const quizAnswers = new Map();
+
+    /* ------------------------------------------------------------------------
+       5. Interactive HTML5 Canvas Engine (Animations, Particles, Hit-Testing)
+       ------------------------------------------------------------------------ */
+    const canvas = $("labCanvas");
+    const ctx = canvas.getContext("2d");
+    let canvasW = 700, canvasH = 360;
+    let animProgress = 1;     // 0..1 interpolation between LHS and RHS / split state
+    let isPlaying = false;
+    let lastTime = 0;
+    let hitBoxes = [];        // Interactive clickable blocks
+    let hoveredIdx = -1;
+    let selectedIdx = -1;
+    let particles = [];
+
+    function resizeCanvas() {
+      const rect = $("canvasWrapper").getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasW = Math.max(300, Math.floor(rect.width));
+      canvasH = window.innerWidth <= 600 ? 300 : 360;
+      canvas.width = Math.floor(canvasW * dpr);
+      canvas.height = Math.floor(canvasH * dpr);
+      canvas.style.height = canvasH + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 1.4 + Math.random() * 2.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          r: 2.5 + Math.random() * 2.5,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function roundRectPath(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.arcTo(x + w, y, x + w, y + h, rad);
+      c.arcTo(x + w, y + h, x, y + h, rad);
+      c.arcTo(x, y + h, x, y, rad);
+      c.arcTo(x, y, x + w, y, rad);
+      c.closePath();
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function drawBlock(x, y, size, fill, stroke, label, idx, dashed = false, alpha = 1) {
+      const isHover = idx === hoveredIdx;
+      const isSel = idx === selectedIdx;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const pad = isHover || isSel ? -1.5 : 0;
+      const bx = x + pad, by = y + pad, bs = size - pad * 2;
+
+      roundRectPath(ctx, bx, by, bs, bs, Math.max(3, size * 0.2));
+      if (fill !== "transparent") {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (dashed) {
+        ctx.setLineDash([4, 3]);
+      }
+      ctx.lineWidth = isSel ? 2.5 : (isHover ? 2 : 1.2);
+      ctx.strokeStyle = isSel ? "#ffffff" : stroke;
+      ctx.stroke();
+
+      if (size >= 18) {
+        ctx.fillStyle = fill === "transparent" ? stroke : "#ffffff";
+        ctx.font = `700 ${Math.min(11, Math.floor(size * 0.44))}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(idx + 1), bx + bs / 2, by + bs / 2 + 0.5);
+      }
+      ctx.restore();
+
+      hitBoxes.push({ x: bx, y: by, w: bs, h: bs, idx, label, color: fill === "transparent" ? stroke : fill });
+    }
+
+    function renderCanvasFrame() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const bg = isDark ? "#0b1220" : "#f8fafc";
+      const textCol = isDark ? "#f8fafc" : "#0f172a";
+      const mutedCol = isDark ? "#94a3b8" : "#475569";
+      const gridCol = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.07)";
+      const blue = "#2563eb";
+      const teal = "#0d9488";
+      const amber = "#f59e0b";
+
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      // Subtle background dot grid
+      ctx.fillStyle = gridCol;
+      for (let gx = 20; gx < canvasW; gx += 24) {
+        for (let gy = 20; gy < canvasH; gy += 24) {
+          ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
+      }
+
+      const midX = canvasW / 2;
+      const t = easeOutCubic(animProgress);
+      hitBoxes = [];
+
+      // Center divider
+      ctx.save();
+      ctx.strokeStyle = mutedCol;
+      ctx.globalAlpha = 0.28;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(midX, 24);
+      ctx.lineTo(midX, canvasH - 24);
+      ctx.stroke();
+      ctx.restore();
+
+      // Panel titles
+      ctx.font = "800 13px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = blue;
+      ctx.fillText("LHS", midX * 0.5, 26);
+      ctx.fillStyle = teal;
+      ctx.fillText("RHS", midX * 1.5, 26);
+
+      const res = currentRes;
+      const halfW = midX - 36;
+      const availH = canvasH - 108;
+
+      if (res.law === "dist_add") {
+        const cols = res.b + res.c;
+        const cell = Math.max(12, Math.min(26, Math.floor(Math.min(halfW / (cols + 1.2), availH / res.a)) - 3));
+        const gap = 3;
+        const totalW = cols * (cell + gap) - gap;
+        const totalH = res.a * (cell + gap) - gap;
+        const y0 = 46 + (availH - totalH) / 2;
+
+        // LHS: Unified a x (b + c)
+        const lx0 = midX * 0.5 - totalW / 2;
+        let idx = 0;
+        for (let r = 0; r < res.a; r++) {
+          for (let c = 0; c < cols; c++) {
+            const isB = c < res.b;
+            drawBlock(lx0 + c * (cell + gap), y0 + r * (cell + gap), cell, isB ? blue : teal, bg, isB ? "a×b" : "a×c", idx++);
+          }
+        }
+        // Dashed cut line on LHS
+        const cutX = lx0 + res.b * (cell + gap) - gap / 2;
+        ctx.save();
+        ctx.strokeStyle = amber;
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(cutX, y0 - 8);
+        ctx.lineTo(cutX, y0 + totalH + 8);
+        ctx.stroke();
+        ctx.restore();
+
+        // RHS: Animated split into a*b and a*c
+        const splitGap = state.split ? lerp(0, Math.min(26, halfW * 0.14), t) : 0;
+        const rx0 = midX * 1.5 - (totalW + splitGap) / 2;
+        let rIdx = 0;
+        for (let r = 0; r < res.a; r++) {
+          for (let c = 0; c < res.b; c++) {
+            drawBlock(rx0 + c * (cell + gap), y0 + r * (cell + gap), cell, blue, bg, `a×b (${res.ab})`, rIdx++);
+          }
+          for (let c = 0; c < res.c; c++) {
+            const bx = rx0 + res.b * (cell + gap) + splitGap + c * (cell + gap);
+            drawBlock(bx, y0 + r * (cell + gap), cell, teal, bg, `a×c (${res.ac})`, rIdx++);
+          }
+        }
+
+        ctx.fillStyle = textCol;
+        ctx.font = "700 14px Inter, sans-serif";
+        ctx.fillText(`${res.a} × (${res.b} + ${res.c}) = ${res.lhsVal}`, midX * 0.5, canvasH - 22);
+        ctx.fillText(`${res.ab} + ${res.ac} = ${res.rhsVal}`, midX * 1.5, canvasH - 22);
+      } else if (res.law === "dist_sub") {
+        const cell = Math.max(12, Math.min(26, Math.floor(Math.min(halfW / (res.b + 0.5), availH / res.a)) - 3));
+        const gap = 3;
+        const fullW = res.b * (cell + gap) - gap;
+        const remW = Math.max(1, res.b - res.c) * (cell + gap) - gap;
+        const totalH = res.a * (cell + gap) - gap;
+        const y0 = 46 + (availH - totalH) / 2;
+
+        // LHS: Remaining a x (b - c)
+        const lx0 = midX * 0.5 - remW / 2;
+        let idx = 0;
+        for (let r = 0; r < res.a; r++) {
+          for (let c = 0; c < res.b - res.c; c++) {
+            drawBlock(lx0 + c * (cell + gap), y0 + r * (cell + gap), cell, blue, bg, `a×(b−c)`, idx++);
+          }
+        }
+
+        // RHS: Full a x b with animated removal of a x c
+        const rx0 = midX * 1.5 - fullW / 2;
+        const shiftX = state.split ? lerp(0, 14, t) : 0;
+        let rIdx = 0;
+        for (let r = 0; r < res.a; r++) {
+          for (let c = 0; c < res.b; c++) {
+            const isSub = c >= res.b - res.c;
+            const bx = rx0 + c * (cell + gap) + (isSub ? shiftX : 0);
+            const by = y0 + r * (cell + gap);
+            if (isSub) {
+              drawBlock(bx, by, cell, state.split ? "transparent" : amber, amber, `−(a×c)`, rIdx++, true, lerp(0.95, 0.55, t));
+            } else {
+              drawBlock(bx, by, cell, blue, bg, `a×(b−c)`, rIdx++);
+            }
+          }
+        }
+
+        ctx.fillStyle = textCol;
+        ctx.font = "700 14px Inter, sans-serif";
+        ctx.fillText(`${res.a} × (${res.b} − ${res.c}) = ${res.lhsVal}`, midX * 0.5, canvasH - 22);
+        ctx.fillText(`${res.ab} − ${res.ac} = ${res.rhsVal}`, midX * 1.5, canvasH - 22);
+      } else if (res.law === "div_part") {
+        // LHS: a blocks in rows of 10
+        const cols = 10;
+        const rows = Math.ceil(res.a / cols);
+        const cellL = Math.max(11, Math.min(22, Math.floor(Math.min(halfW / cols, availH / Math.max(rows, 1))) - 3));
+        const gap = 3;
+        const lw = Math.min(res.a, cols) * (cellL + gap) - gap;
+        const lh = rows * (cellL + gap) - gap;
+        const lx0 = midX * 0.5 - lw / 2;
+        const ly0 = 46 + (availH - lh) / 2;
+
+        for (let k = 0; k < res.a; k++) {
+          const r = Math.floor(k / cols), c = k % cols;
+          drawBlock(lx0 + c * (cellL + gap), ly0 + r * (cellL + gap), cellL, blue, bg, `a = ${res.a}`, k);
+        }
+
+        // RHS: q groups of b + r remainder, animated dealing
+        const totalRowsR = res.quotient + (res.remainder > 0 ? 1 : 0);
+        const cellR = Math.max(11, Math.min(22, Math.floor(Math.min(halfW / Math.max(res.b, 1), availH / Math.max(totalRowsR + 0.8, 1))) - 4));
+        const groupGap = state.split ? lerp(0, 7, t) : 0;
+        const rw = res.b * (cellR + gap) - gap;
+        const rh = totalRowsR * (cellR + gap + groupGap);
+        const rx0 = midX * 1.5 - rw / 2;
+        const ry0 = 46 + Math.max(0, (availH - rh) / 2);
+
+        const visibleCount = Math.max(1, Math.round(res.a * t));
+        let drawn = 0;
+        for (let qRow = 0; qRow < res.quotient; qRow++) {
+          for (let c = 0; c < res.b; c++) {
+            if (drawn >= visibleCount) break;
+            const bx = rx0 + c * (cellR + gap);
+            const by = ry0 + qRow * (cellR + gap + groupGap);
+            drawBlock(bx, by, cellR, teal, bg, `q#${qRow + 1}`, drawn);
+            drawn++;
+          }
+        }
+        const remY = ry0 + res.quotient * (cellR + gap + groupGap) + (state.split ? 6 : 2);
+        for (let rem = 0; rem < res.remainder; rem++) {
+          if (drawn >= visibleCount) break;
+          const bx = rx0 + rem * (cellR + gap);
+          drawBlock(bx, remY, cellR, amber, bg, `r = ${res.remainder}`, drawn);
+          drawn++;
+        }
+
+        ctx.fillStyle = textCol;
+        ctx.font = "700 14px Inter, sans-serif";
+        ctx.fillText(`${res.a} ÷ ${res.b}  (q=${res.quotient}, r=${res.remainder})`, midX * 0.5, canvasH - 22);
+        ctx.fillText(`${res.b} × ${res.quotient} + ${res.remainder} = ${res.rhsVal}`, midX * 1.5, canvasH - 22);
+      } else if (res.law === "comm_mul") {
+        const maxDim = Math.max(res.a, res.b);
+        const cell = Math.max(12, Math.min(24, Math.floor(Math.min(halfW, availH) / maxDim) - 3));
+        const gap = 3;
+
+        const lw = res.b * (cell + gap) - gap;
+        const lh = res.a * (cell + gap) - gap;
+        const lx0 = midX * 0.5 - lw / 2;
+        const ly0 = 46 + (availH - lh) / 2;
+        let idx = 0;
+        for (let r = 0; r < res.a; r++) {
+          for (let c = 0; c < res.b; c++) {
+            drawBlock(lx0 + c * (cell + gap), ly0 + r * (cell + gap), cell, blue, bg, `${res.a}×${res.b}`, idx++);
+          }
+        }
+
+        const rw = res.a * (cell + gap) - gap;
+        const rh = res.b * (cell + gap) - gap;
+        const rx0 = midX * 1.5 - rw / 2;
+        const ry0 = 46 + (availH - rh) / 2;
+        // Animate blocks morphing from (r, c) to transposed (c, r)
+        let rIdx = 0;
+        for (let r = 0; r < res.a; r++) {
+          for (let c = 0; c < res.b; c++) {
+            const startX = midX * 1.5 - lw / 2 + c * (cell + gap);
+            const startY = 46 + (availH - lh) / 2 + r * (cell + gap);
+            const endX = rx0 + r * (cell + gap);
+            const endY = ry0 + c * (cell + gap);
+            drawBlock(lerp(startX, endX, t), lerp(startY, endY, t), cell, teal, bg, `${res.b}×${res.a}`, rIdx++);
+          }
+        }
+
+        ctx.fillStyle = textCol;
+        ctx.font = "700 14px Inter, sans-serif";
+        ctx.fillText(`${res.a} × ${res.b} = ${res.lhsVal}`, midX * 0.5, canvasH - 22);
+        ctx.fillText(`${res.b} × ${res.a} = ${res.rhsVal}`, midX * 1.5, canvasH - 22);
+      } else {
+        // comm_add or assoc_add
+        const total = res.totalBlocks;
+        const maxCols = Math.min(12, total);
+        const rows = Math.ceil(total / maxCols);
+        const cell = Math.max(12, Math.min(24, Math.floor(Math.min(halfW / maxCols, availH / Math.max(rows, 1))) - 3));
+        const gap = 3;
+        const seqW = maxCols * (cell + gap) - gap;
+        const seqH = rows * (cell + gap) - gap;
+        const y0 = 54 + (availH - seqH) / 2;
+
+        function drawSeq(centerX, segments, bracketRange) {
+          const x0 = centerX - seqW / 2;
+          let idx = 0;
+          segments.forEach(seg => {
+            for (let k = 0; k < seg.count; k++) {
+              const col = idx % maxCols;
+              const row = Math.floor(idx / maxCols);
+              drawBlock(x0 + col * (cell + gap), y0 + row * (cell + gap), cell, seg.color, bg, seg.label, idx);
+              idx++;
+            }
+          });
+          if (bracketRange && total <= maxCols) {
+            const bx1 = x0 + bracketRange[0] * (cell + gap);
+            const bx2 = x0 + bracketRange[1] * (cell + gap) - gap;
+            ctx.save();
+            ctx.strokeStyle = textCol;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(bx1, y0 - 8);
+            ctx.lineTo(bx1, y0 - 16);
+            ctx.lineTo(bx2, y0 - 16);
+            ctx.lineTo(bx2, y0 - 8);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        if (res.law === "comm_add") {
+          drawSeq(midX * 0.5, [{ count: res.a, color: blue, label: "a" }, { count: res.b, color: teal, label: "b" }], null);
+          const swapOrder = t >= 0.5
+            ? [{ count: res.b, color: teal, label: "b" }, { count: res.a, color: blue, label: "a" }]
+            : [{ count: res.a, color: blue, label: "a" }, { count: res.b, color: teal, label: "b" }];
+          drawSeq(midX * 1.5, swapOrder, null);
+          ctx.fillStyle = textCol;
+          ctx.font = "700 14px Inter, sans-serif";
+          ctx.fillText(`${res.a} + ${res.b} = ${res.lhsVal}`, midX * 0.5, canvasH - 22);
+          ctx.fillText(`${res.b} + ${res.a} = ${res.rhsVal}`, midX * 1.5, canvasH - 22);
+        } else {
+          const segs = [
+            { count: res.a, color: blue, label: "a" },
+            { count: res.b, color: teal, label: "b" },
+            { count: res.c, color: amber, label: "c" }
+          ];
+          drawSeq(midX * 0.5, segs, [0, res.a + res.b]);
+          const bStart = lerp(0, res.a, t);
+          const bEnd = lerp(res.a + res.b, res.a + res.b + res.c, t);
+          drawSeq(midX * 1.5, segs, [bStart, bEnd]);
+          ctx.fillStyle = textCol;
+          ctx.font = "700 14px Inter, sans-serif";
+          ctx.fillText(`(${res.a} + ${res.b}) + ${res.c} = ${res.lhsVal}`, midX * 0.5, canvasH - 22);
+          ctx.fillText(`${res.a} + (${res.b} + ${res.c}) = ${res.rhsVal}`, midX * 1.5, canvasH - 22);
+        }
+      }
+
+      // Draw hover tooltip if hovering a block
+      if (hoveredIdx >= 0) {
+        const hb = hitBoxes.find(b => b.idx === hoveredIdx);
+        if (hb) {
+          const tipText = `${i18n[lang].blockWord} #${hb.idx + 1} · ${hb.label}`;
+          ctx.save();
+          ctx.font = "700 12px Inter, sans-serif";
+          const tw = ctx.measureText(tipText).width + 16;
+          const tx = Math.min(canvasW - tw - 8, Math.max(8, hb.x + hb.w / 2 - tw / 2));
+          const ty = Math.max(8, hb.y - 30);
+          roundRectPath(ctx, tx, ty, tw, 24, 6);
+          ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+          ctx.fill();
+          ctx.fillStyle = isDark ? "#0f172a" : "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(tipText, tx + tw / 2, ty + 12);
+          ctx.restore();
+        }
+      }
+
+      // Draw celebration particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.alpha -= 0.025;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function animationLoop(ts) {
+      if (!lastTime) lastTime = ts;
+      const dt = Math.min(0.05, (ts - lastTime) / 1000);
+      lastTime = ts;
+
+      if (isPlaying) {
+        animProgress = Math.min(1, animProgress + dt * 0.85);
+        $("animScrubber").value = Math.round(animProgress * 100);
+        $("progressLabel").textContent = Math.round(animProgress * 100) + "%";
+        if (animProgress >= 1) {
+          isPlaying = false;
+          updatePlayButton();
+          SoundFX.success();
+          spawnParticles(canvasW * 0.75, canvasH * 0.45, "#0d9488", 16);
+        }
+      }
+
+      renderCanvasFrame();
+      requestAnimationFrame(animationLoop);
+    }
+
+    function startAnimation() {
+      animProgress = 0;
+      isPlaying = true;
+      updatePlayButton();
+    }
+
+    function updatePlayButton() {
+      const t = i18n[lang];
+      $("playAnimBtn").textContent = isPlaying ? t.pauseAnim : t.playAnim;
+    }
+
+    /* ------------------------------------------------------------------------
+       6. Canvas Pointer Interactions (Mouse & Touch)
+       ------------------------------------------------------------------------ */
+    function getCanvasPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function findHit(x, y) {
+      for (let i = hitBoxes.length - 1; i >= 0; i--) {
+        const b = hitBoxes[i];
+        if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener("mousemove", evt => {
+      const pos = getCanvasPos(evt);
+      const hit = findHit(pos.x, pos.y);
+      hoveredIdx = hit ? hit.idx : -1;
+      canvas.style.cursor = hit ? "pointer" : "default";
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      hoveredIdx = -1;
+    });
+
+    canvas.addEventListener("click", evt => {
+      const pos = getCanvasPos(evt);
+      const hit = findHit(pos.x, pos.y);
+      if (hit) {
+        selectedIdx = hit.idx;
+        SoundFX.blockTap(hit.idx);
+        spawnParticles(hit.x + hit.w / 2, hit.y + hit.h / 2, hit.color, 10);
+      } else {
+        selectedIdx = -1;
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       7. UI Rendering & Synchronization
+       ------------------------------------------------------------------------ */
+    function syncBounds(law) {
+      const cfg = LAWS[law];
+      $("inputA").min = $("rangeA").min = cfg.aMin;
+      $("inputA").max = $("rangeA").max = cfg.aMax;
+      $("inputB").min = $("rangeB").min = cfg.bMin;
+      $("inputB").max = $("rangeB").max = cfg.bMax;
+      $("labelA").textContent = `a (${cfg.aMin}…${cfg.aMax})`;
+      $("labelB").textContent = `b (${cfg.bMin}…${cfg.bMax})`;
+      $("groupC").hidden = !cfg.hasC;
+      $("inputC").disabled = $("rangeC").disabled = !cfg.hasC;
+      if (cfg.hasC) {
+        $("inputC").min = $("rangeC").min = cfg.cMin;
+        $("inputC").max = $("rangeC").max = cfg.cMax;
+        $("labelC").textContent = `c (${cfg.cMin}…${cfg.cMax})`;
+      }
+    }
+
+    function buildSteps(res) {
+      if (res.law === "dist_add") {
+        return [
+          `${res.a} × (${res.b} + ${res.c}) = ${res.a} × ${res.bc} = ${res.lhsVal}`,
+          `${res.a} × ${res.b} + ${res.a} × ${res.c} = ${res.ab} + ${res.ac} = ${res.rhsVal}`
+        ];
+      }
+      if (res.law === "dist_sub") {
+        return [
+          `${res.a} × (${res.b} − ${res.c}) = ${res.a} × ${res.bc} = ${res.lhsVal}`,
+          `${res.a} × ${res.b} − ${res.a} × ${res.c} = ${res.ab} − ${res.ac} = ${res.rhsVal}`
+        ];
+      }
+      if (res.law === "div_part") {
+        return [
+          `${res.a} ÷ ${res.b} → ⌊${res.a} / ${res.b}⌋ = ${res.quotient}`,
+          `${res.a} − ${res.b} × ${res.quotient} = ${res.remainder} (0 ≤ ${res.remainder} < ${res.b})`,
+          `${res.b} × ${res.quotient} + ${res.remainder} = ${res.rhsVal}`
+        ];
+      }
+      if (res.law === "comm_add") return [`${res.a} + ${res.b} = ${res.lhsVal}`, `${res.b} + ${res.a} = ${res.rhsVal}`];
+      if (res.law === "comm_mul") return [`${res.a} × ${res.b} = ${res.lhsVal}`, `${res.b} × ${res.a} = ${res.rhsVal}`];
+      return [
+        `(${res.a} + ${res.b}) + ${res.c} = ${res.ab} + ${res.c} = ${res.lhsVal}`,
+        `${res.a} + (${res.b} + ${res.c}) = ${res.a} + ${res.bc} = ${res.rhsVal}`
+      ];
+    }
+
+    function renderUI(syncInputs = true) {
+      const t = i18n[lang];
+      syncBounds(state.law);
+      currentRes = evaluateModel(state.law, state.a, state.b, state.c);
+
+      if (syncInputs) {
+        $("lawSelect").value = state.law;
+        $("inputA").value = $("rangeA").value = state.a;
+        $("inputB").value = $("rangeB").value = state.b;
+        $("badgeA").textContent = state.a;
+        $("badgeB").textContent = state.b;
+        if (state.c !== null) {
+          $("inputC").value = $("rangeC").value = state.c;
+          $("badgeC").textContent = state.c;
+        }
+        $("inputError").textContent = "";
+      }
+
+      $("undoBtn").disabled = history.length === 0;
+      $("redoBtn").disabled = future.length === 0;
+      $("toggleSplitBtn").hidden = state.law === "comm_add" || state.law === "comm_mul" || state.law === "assoc_add";
+
+      const lawNames = {
+        dist_add: t.lawDistAdd, dist_sub: t.lawDistSub, div_part: t.lawDivPart,
+        comm_add: t.lawCommAdd, comm_mul: t.lawCommMul, assoc_add: t.lawAssocAdd
+      };
+      const lawNotes = {
+        dist_add: t.noteDistAdd, dist_sub: t.noteDistSub, div_part: t.noteDivPart,
+        comm_add: t.noteCommAdd, comm_mul: t.noteCommMul, assoc_add: t.noteAssocAdd
+      };
+
+      if (currentRes.law === "div_part") {
+        $("equationOutput").textContent = `${currentRes.a} = ${currentRes.b} × ${currentRes.quotient} + ${currentRes.remainder} (${t.quotientWord}: ${currentRes.quotient}, ${t.remainderWord}: ${currentRes.remainder})`;
+        $("lhsValue").textContent = String(currentRes.a);
+        $("lhsDetail").textContent = `${currentRes.lhsExpr} → q = ${currentRes.quotient}, r = ${currentRes.remainder}`;
+        $("rhsValue").textContent = String(currentRes.rhsVal);
+        $("rhsDetail").textContent = currentRes.rhsExpr;
+      } else {
+        $("equationOutput").textContent = `${currentRes.lhsExpr} = ${currentRes.rhsExpr} = ${currentRes.lhsVal}`;
+        $("lhsValue").textContent = String(currentRes.lhsVal);
+        $("lhsDetail").textContent = currentRes.lhsExpr;
+        $("rhsValue").textContent = String(currentRes.rhsVal);
+        $("rhsDetail").textContent = currentRes.rhsExpr;
+      }
+
+      $("verifyPill").textContent = t.verifiedOk;
+      $("visualNote").textContent = lawNotes[currentRes.law];
+      $("stepsTitle").textContent = t.stepsTitle;
+      $("stepsList").replaceChildren(...buildSteps(currentRes).map(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        return li;
+      }));
+
+      $("factLaw").textContent = `${t.factLaw}: ${lawNames[currentRes.law]}`;
+      $("factTotal").textContent = `${t.factTotal}: ${currentRes.totalBlocks}`;
+      $("factInverse").textContent = `${t.factInverse}: ${currentRes.inverseExpr}`;
+
+      $("experimentLog").replaceChildren(...expLog.map(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.time} · [${item.law}] ${item.summary}`;
+        return li;
+      }));
+    }
+
+    function commitState(next, animate = false) {
+      const res = evaluateModel(next.law, next.a, next.b, next.c);
+      history.push({ ...state });
+      if (history.length > 100) history.shift();
+      future.length = 0;
+      state = { ...next };
+      selectedIdx = -1;
+      expLog.unshift({
+        time: new Date().toLocaleTimeString(),
+        law: state.law, a: state.a, b: state.b, c: state.c ?? "",
+        lhs: res.lhsVal, rhs: res.rhsVal,
+        summary: `${res.lhsExpr} = ${res.rhsExpr} (${res.rhsVal})`
+      });
+      if (expLog.length > 100) expLog.pop();
+      renderUI(true);
+      if (animate) startAnimation();
+      else {
+        animProgress = 1;
+        $("animScrubber").value = 100;
+        $("progressLabel").textContent = "100%";
+      }
+    }
+
+    function tryApply(law, a, b, c, split = state.split, animate = false) {
+      const t = i18n[lang];
+      try {
+        commitState({ law, a, b, c, split }, animate);
+      } catch (err) {
+        SoundFX.wrong();
+        $("inputError").textContent = err && err.message === "SUB_NEGATIVE" ? t.errSub : t.errRange;
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       8. Assessment Quiz Engine
+       ------------------------------------------------------------------------ */
+    function renderQuiz() {
+      const qs = quizData[lang];
+      const wrap = $("questionsWrap");
+      wrap.replaceChildren(...qs.map(([prompt, options, correct, explanation], i) => {
+        const card = document.createElement("section");
+        card.className = "quiz-card";
+        const h3 = document.createElement("h3");
+        h3.id = "q-" + i;
+        h3.textContent = `${i + 1}. ${prompt}`;
+        const group = document.createElement("div");
+        group.className = "quiz-choices";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", h3.id);
+        const fb = document.createElement("p");
+        fb.className = "quiz-feedback";
+        fb.setAttribute("role", "status");
+
+        const updateFb = sel => {
+          fb.textContent = sel === undefined ? "" : (sel === correct ? "✓ " : "✗ ") + explanation;
+          fb.style.color = sel === correct ? "var(--lab-teal)" : "var(--lab-amber)";
+        };
+
+        options.forEach((opt, idx) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = h3.id;
+          input.checked = quizAnswers.get(i) === idx;
+          input.onchange = () => {
+            quizAnswers.set(i, idx);
+            updateFb(idx);
+            if (idx === correct) SoundFX.success();
+            else SoundFX.wrong();
+            $("progressBar").value = quizAnswers.size;
+            $("quizProgress").textContent = `${quizAnswers.size} / ${qs.length}`;
+          };
+          label.append(input, document.createTextNode(opt));
+          group.append(label);
+        });
+
+        updateFb(quizAnswers.get(i));
+        card.append(h3, group, fb);
+        return card;
+      }));
+      $("progressBar").max = qs.length;
+      $("progressBar").value = quizAnswers.size;
+      $("quizProgress").textContent = `${quizAnswers.size} / ${qs.length}`;
+    }
+
+    /* ------------------------------------------------------------------------
+       9. Tabs, Localization, Theme & Origin-Checked postMessage
+       ------------------------------------------------------------------------ */
+    function setupTabs() {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      function activate(tab) {
+        tabs.forEach(btn => {
+          const active = btn === tab;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+          $(btn.getAttribute("aria-controls")).hidden = !active;
+        });
+        if (tab.id === "simulationTab") {
+          setTimeout(resizeCanvas, 20);
+        }
+        SoundFX.click();
+      }
+      tabs.forEach((tab, i) => {
+        tab.onclick = () => activate(tab);
+        tab.onkeydown = e => {
+          const next = {
+            ArrowRight: (i + 1) % tabs.length,
+            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+            Home: 0, End: tabs.length - 1
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          activate(tabs[next]);
+          tabs[next].focus();
+        };
+      });
+    }
+
+    const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+    const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+    function applyLangTheme(nextLang, nextTheme) {
+      if (ALLOWED_LANGS.has(nextLang)) {
+        lang = nextLang;
+        document.documentElement.lang = lang;
+      }
+      if (ALLOWED_THEMES.has(nextTheme)) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      const t = i18n[lang];
+      document.title = t.title + " · MathKAA";
+      document.querySelectorAll("[data-text]").forEach(el => {
+        if (t[el.dataset.text] !== undefined) el.textContent = t[el.dataset.text];
+      });
+      $("legendA").textContent = t.legendA;
+      $("legendB").textContent = t.legendB;
+      $("legendC").textContent = t.legendC;
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+      $("themeBtn").setAttribute("aria-pressed", String(isDark));
+      updatePlayButton();
+      renderQuiz();
+      renderUI(false);
+    }
+
+    function downloadFile(name, type, content) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ------------------------------------------------------------------------
+       10. Event Bindings & Bootstrap
+       ------------------------------------------------------------------------ */
+    $("lawSelect").onchange = () => {
+      const nextLaw = $("lawSelect").value;
+      const cfg = LAWS[nextLaw];
+      const na = Math.min(cfg.aMax, Math.max(cfg.aMin, $("inputA").valueAsNumber || cfg.aMin));
+      const nb = Math.min(cfg.bMax, Math.max(cfg.bMin, $("inputB").valueAsNumber || cfg.bMin));
+      let nc = cfg.hasC ? Math.min(cfg.cMax, Math.max(cfg.cMin, $("inputC").valueAsNumber || cfg.cMin)) : 1;
+      if (nextLaw === "dist_sub" && nc > nb) nc = nb;
+      SoundFX.click();
+      tryApply(nextLaw, na, nb, nc, true, true);
+    };
+
+    $("controlsForm").onsubmit = e => {
+      e.preventDefault();
+      SoundFX.click();
+      tryApply($("lawSelect").value, $("inputA").valueAsNumber, $("inputB").valueAsNumber, $("inputC").valueAsNumber, state.split, true);
+    };
+
+    [["inputA", "rangeA", "badgeA"], ["inputB", "rangeB", "badgeB"], ["inputC", "rangeC", "badgeC"]].forEach(([inp, rng, bdg]) => {
+      $(rng).oninput = () => {
+        $(inp).value = $(rng).value;
+        $(bdg).textContent = $(rng).value;
+        tryApply($("lawSelect").value, $("inputA").valueAsNumber, $("inputB").valueAsNumber, $("inputC").valueAsNumber, state.split, false);
+      };
+    });
+
+    $("presetDist").onclick = () => { SoundFX.click(); tryApply("dist_add", 4, 5, 3, true, true); };
+    $("presetDivRem").onclick = () => { SoundFX.click(); tryApply("div_part", 23, 5, 1, true, true); };
+    $("presetDivExact").onclick = () => { SoundFX.click(); tryApply("div_part", 24, 6, 1, true, true); };
+    $("presetStepB").onclick = () => {
+      const cfg = LAWS[state.law];
+      const nb = state.b < cfg.bMax ? state.b + 1 : cfg.bMin;
+      let nc = state.c;
+      if (state.law === "dist_sub" && nc > nb) nc = nb;
+      SoundFX.click();
+      tryApply(state.law, state.a, nb, nc, state.split, true);
+    };
+
+    $("playAnimBtn").onclick = () => {
+      if (isPlaying) {
+        isPlaying = false;
+        updatePlayButton();
+      } else {
+        if (animProgress >= 0.99) animProgress = 0;
+        isPlaying = true;
+        updatePlayButton();
+      }
+      SoundFX.click();
+    };
+
+    $("animScrubber").oninput = () => {
+      isPlaying = false;
+      updatePlayButton();
+      animProgress = Number($("animScrubber").value) / 100;
+      $("progressLabel").textContent = $("animScrubber").value + "%";
+    };
+
+    $("toggleSplitBtn").onclick = () => {
+      state = { ...state, split: !state.split };
+      SoundFX.click();
+      startAnimation();
+    };
+
+    $("undoBtn").onclick = () => {
+      if (!history.length) return;
+      future.push({ ...state });
+      state = history.pop();
+      SoundFX.click();
+      renderUI(true);
+    };
+
+    $("redoBtn").onclick = () => {
+      if (!future.length) return;
+      history.push({ ...state });
+      state = future.pop();
+      SoundFX.click();
+      renderUI(true);
+    };
+
+    $("resetBtn").onclick = () => { SoundFX.click(); commitState({ ...initialState }, true); };
+
+    $("randomBtn").onclick = () => {
+      const keys = Object.keys(LAWS);
+      const pick = keys[Math.floor(Math.random() * keys.length)];
+      const cfg = LAWS[pick];
+      const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const ra = rnd(cfg.aMin, cfg.aMax);
+      const rb = rnd(cfg.bMin, cfg.bMax);
+      let rc = cfg.hasC ? rnd(cfg.cMin, cfg.cMax) : 1;
+      if (pick === "dist_sub" && rc > rb) rc = rnd(1, rb);
+      SoundFX.click();
+      tryApply(pick, ra, rb, rc, true, true);
+    };
+
+    $("pngBtn").onclick = () => {
+      SoundFX.click();
+      canvas.toBlob(blob => {
+        if (blob) downloadFile("lab-006-canvas.png", "image/png", blob);
+      }, "image/png");
+    };
+
+    $("csvBtn").onclick = () => {
+      SoundFX.click();
+      const rows = expLog.map(r => [r.time, r.law, r.a, r.b, r.c, r.lhs, r.rhs].join(","));
+      downloadFile("lab-006-experiments.csv", "text/csv", "time,law,a,b,c,lhs,rhs\n" + rows.join("\n"));
+    };
+
+    const targetOrigin = location.origin === "null" ? "*" : location.origin;
+
+    $("returnLabBtn").onclick = () => {
+      SoundFX.click();
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-006" }, targetOrigin);
+      }
+      $("returnStatus").textContent = i18n[lang].returnDone;
+    };
+
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => {
+        SoundFX.click();
+        applyLangTheme(btn.dataset.lang, document.documentElement.getAttribute("data-theme"));
+      };
+    });
+
+    $("soundBtn").onclick = () => {
+      const on = SoundFX.toggle();
+      $("soundBtn").textContent = on ? "🔊" : "🔇";
+      $("soundBtn").setAttribute("aria-pressed", String(on));
+    };
+
+    $("themeBtn").onclick = () => {
+      SoundFX.click();
+      const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyLangTheme(lang, nextTheme);
+    };
+
+    $("fullscreenBtn").onclick = () => {
+      SoundFX.click();
+      const root = $("labRoot");
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => root.classList.toggle("is-maximized"));
+      } else {
+        root.classList.toggle("is-maximized");
+      }
+    };
+
+    window.addEventListener("message", event => {
+      if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) return;
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+        applyLangTheme(data.lang, document.documentElement.getAttribute("data-theme"));
+      } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+        applyLangTheme(lang, data.theme);
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    window.onload = function () {
+      setupTabs();
+      const params = new URLSearchParams(window.location.search || "");
+      const qLang = ALLOWED_LANGS.has(params.get("lang")) ? params.get("lang") : "kaa";
+      const qTheme = ALLOWED_THEMES.has(params.get("theme")) ? params.get("theme") : "light";
+      applyLangTheme(qLang, qTheme);
+      resizeCanvas();
+      renderUI(true);
+      startAnimation();
+      requestAnimationFrame(animationLoop);
+    };
+  })();
+  </script>
+</body>
+</html>

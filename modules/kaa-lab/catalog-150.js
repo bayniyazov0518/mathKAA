@@ -852,13 +852,27 @@
   });
 
   const newStudios = [
-    ["LAB-003", "LAB-003-positive-negative.html"],
-    ["LAB-004", "LAB-004-absolute-value.html"],
-    ["LAB-005", "LAB-005-number-comparison.html"]
+    ["LAB-003", "modules/kaa-lab/01-arithmetic/LAB-003-positive-negative.html"],
+    ["LAB-004", "modules/kaa-lab/01-arithmetic/LAB-004-absolute-value.html"],
+    ["LAB-005", "modules/kaa-lab/01-arithmetic/LAB-005-number-comparison.html"],
+    ["LAB-006", "./labs/lab_006.html"],
+    ["LAB-007", "./labs/lab_007.html"],
+    ["LAB-008", "./labs/lab_008.html"],
+    ["LAB-009", "./labs/lab_009.html"],
+    ["LAB-010", "./labs/lab_010.html"],
+    ["LAB-011", "./labs/lab_011.html"],
+    ["LAB-012", "./labs/lab_012.html"],
+    ["LAB-013", "./labs/lab_013.html"],
+    ["LAB-014", "./labs/lab_014.html"],
+    ["LAB-015", "./labs/lab_015.html"],
+    ["LAB-016", "./labs/lab_016.html"],
+    ["LAB-017", "./labs/lab_017.html"],
+    ["LAB-018", "./labs/lab_018.html"],
+    ["LAB-019", "./labs/lab_019.html"],
+    ["LAB-020", "./labs/lab_020.html"]
   ];
-  for (const [id, name] of newStudios) {
+  for (const [id, file] of newStudios) {
     const lab = LABS_150.find(item => item.id === id);
-    const file = "modules/kaa-lab/01-arithmetic/" + name;
     Object.assign(lab, { status: "active", file, version: "1.0.0", componentReference: file });
   }
 

@@ -1,0 +1,2426 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-010.html)
+  Catalog ID: LAB-010 · Category: 01-arithmetic
+  Title: Dáreje hám koren (Kvadrat hám kub modelleri tiykarında dáreje ósiwi menen koren baylanısı)
+  Grade Levels: 5, 7, 8
+  Conforms to: MathKAA Standalone Laboratory Factory v1.1.0
+  Features:
+    - Single UTF-8 HTML file with embedded CSS & JS (0 external dependencies)
+    - 3 interactive 2D SVG visual models:
+        1. Square & Square Root Model (a² = S ⇔ √S = a, plus odd-number L-gnomon sum 1+3+...+(2a-1) = a²)
+        2. Isometric Cube & Cube Root Model (a³ = V ⇔ ∛V = a, layer-by-layer unit cube builder)
+        3. Power Growth & Square Root Bounds (a⁰..aⁿ multiplicative tower & k < √S < k+1 number-line bracket)
+    - Animated media step-player (Play/Pause/Step/Scrubber) & offline Web Audio sound effects
+    - 6-tab accessible studio layout (Theory, Simulation, Experiment, Tasks, Assessment, Teacher)
+    - 3 languages (kaa, uz, ru), Light/Dark theme, Fullscreen, URL params & origin-checked postMessage
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-010">
+  <meta name="mathkaa-lab-category" content="01-arithmetic">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Dáreje hám koren · MathKAA</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & MathKAA Brand Palette
+       ========================================================================== */
+    :root {
+      --lab-bg: #f1f5f9;
+      --lab-surface: #ffffff;
+      --lab-surface-alt: #f8fafc;
+      --lab-text: #0f172a;
+      --lab-muted: #475569;
+      --lab-border: #cbd5e1;
+      --lab-blue: #2563eb;
+      --lab-blue-soft: rgba(37, 99, 235, 0.13);
+      --lab-teal: #0d9488;
+      --lab-teal-soft: rgba(13, 148, 136, 0.15);
+      --lab-amber: #f59e0b;
+      --lab-amber-soft: rgba(245, 158, 11, 0.18);
+      --lab-navy: #0f172a;
+      --lab-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --lab-bg: #0f172a;
+      --lab-surface: #1e293b;
+      --lab-surface-alt: #0b1220;
+      --lab-text: #f8fafc;
+      --lab-muted: #94a3b8;
+      --lab-border: #334155;
+      --lab-blue-soft: rgba(37, 99, 235, 0.25);
+      --lab-teal-soft: rgba(13, 148, 136, 0.25);
+      --lab-amber-soft: rgba(245, 158, 11, 0.24);
+      --lab-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.48);
+    }
+
+    /* ==========================================================================
+       2. Base Layout & Accessibility
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .kaalab-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .kaalab-shell.is-maximized {
+      max-width: 100%;
+      padding: 1.25rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lab-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. Header & Top Action Bar
+       ========================================================================== */
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.15rem;
+      box-shadow: var(--lab-shadow);
+    }
+
+    .brand-mark {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .brand-mark .k { color: var(--lab-blue); }
+    .brand-mark .a1 { color: var(--lab-teal); }
+    .brand-mark .a2 { color: var(--lab-amber); }
+
+    .studio-header h1 {
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-meta {
+      margin: 0.15rem 0 0;
+      font-size: 0.85rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    button.primary, button[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.teal-btn {
+      background: var(--lab-teal);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.amber-btn {
+      background: var(--lab-amber);
+      color: #0f172a;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       4. 6-Tab Navigation
+       ========================================================================== */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--lab-shadow);
+    }
+
+    .lab-tabs button {
+      flex: 1 1 auto;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .lab-tabs button[aria-selected="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* ==========================================================================
+       5. Main Grid & Cards
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(275px, 345px) minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--lab-shadow);
+      min-width: 0;
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sim-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       6. Parameters Form & Chips
+       ========================================================================== */
+    .params-form {
+      display: grid;
+      gap: 0.72rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .badge-val {
+      display: inline-block;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .badge-val.teal {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+
+    .badge-val.amber {
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+    [data-theme="dark"] .badge-val.amber {
+      color: var(--lab-amber);
+    }
+
+    .params-form select,
+    .params-form input[type="number"] {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 600;
+    }
+
+    .params-form input[type="range"] {
+      width: 100%;
+      accent-color: var(--lab-blue);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: 0 0.6rem;
+      font-size: 0.82rem;
+      background: var(--lab-surface-alt);
+    }
+
+    .error-banner {
+      margin: 0;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--lab-amber-soft);
+      border-inline-start: 4px solid var(--lab-amber);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .error-banner:empty { display: none; }
+
+    /* ==========================================================================
+       7. Interactive Visual Stage & Media Player
+       ========================================================================== */
+    .stage-column {
+      display: grid;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .status-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-inline-start: 5px solid var(--lab-blue);
+      margin-bottom: 0.65rem;
+    }
+
+    #mainHeadline {
+      font-size: clamp(1rem, 2vw, 1.32rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .rel-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .rel-pill.exact {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+    .rel-pill.approx {
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+    [data-theme="dark"] .rel-pill.approx {
+      color: var(--lab-amber);
+    }
+    .rel-pill.power {
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .visual-stage {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      padding: 0.65rem;
+      overflow-x: auto;
+    }
+
+    #svgStage {
+      display: block;
+      width: 100%;
+      height: 350px;
+      min-height: 295px;
+    }
+
+    @media (max-width: 560px) {
+      #svgStage {
+        height: 295px;
+        min-height: 260px;
+      }
+    }
+
+    .svg-interactive {
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-interactive:hover {
+      opacity: 0.85;
+    }
+
+    @keyframes tilePopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.35);
+      }
+      72% {
+        opacity: 1;
+        transform: scale(1.07);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes cubeLayerDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes arcDraw {
+      from {
+        stroke-dashoffset: var(--arc-len, 220);
+        opacity: 0.35;
+      }
+      to {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.82;
+      }
+      50% {
+        transform: scale(1.16);
+        opacity: 0.28;
+      }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tilePopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-layer {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cubeLayerDrop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-arc {
+      stroke-dasharray: var(--arc-len, 220);
+      stroke-dashoffset: var(--arc-len, 220);
+      animation: arcDraw 0.44s ease-out forwards;
+    }
+
+    .anim-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: haloPulse 1.75s ease-in-out infinite;
+    }
+
+    /* Media Player Controls */
+    .media-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 200px;
+    }
+
+    .scrubber-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--lab-teal);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .model-note {
+      margin: 0.55rem 0 0;
+      font-size: 0.92rem;
+      color: var(--lab-muted);
+    }
+
+    .steps-box {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .steps-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .stat-value {
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .stat-card.pow .stat-value { color: var(--lab-blue); }
+    .stat-card.root .stat-value { color: var(--lab-teal); }
+
+    .stat-detail {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+    }
+
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .facts-row p {
+      margin: 0.15rem 0;
+    }
+
+    /* ==========================================================================
+       8. Theory, Experiment, Tasks, Assessment, Teacher & Footer
+       ========================================================================== */
+    .content-list {
+      margin: 0.5rem 0;
+      padding-inline-start: 1.3rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .quiz-card {
+      margin-top: 0.7rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .quiz-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .quiz-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .quiz-choices label:has(:checked) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+    }
+
+    .quiz-feedback {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .quiz-feedback:empty { display: none; }
+
+    #progressBar {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--lab-teal);
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    #experimentLog {
+      max-height: 20rem;
+      overflow-y: auto;
+      padding-inline-start: 1.3rem;
+      margin-top: 0.65rem;
+      display: grid;
+      gap: 0.3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+
+    .studio-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.5rem;
+    }
+
+    .footer-hint {
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+    }
+
+    #returnStatus {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--lab-teal);
+    }
+    #returnStatus:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main class="kaalab-shell" id="labRoot">
+    <!-- Header -->
+    <header class="studio-header">
+      <div>
+        <div class="brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 data-text="title">Dáreje hám koren</h1>
+        <p class="studio-meta"><span data-text="grade">5, 7, 8-klass</span> · LAB-010</p>
+      </div>
+      <div class="action-bar">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Accessible Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-text="theory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-text="simulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-text="experiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-text="tasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-text="assessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-text="teacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="card sim-toolbar">
+        <div class="action-bar">
+          <button type="button" id="undoBtn" data-text="undo">↶ Artqa</button>
+          <button type="button" id="redoBtn" data-text="redo">↷ Aldıǵa</button>
+          <button type="button" id="resetBtn" data-text="reset">Qayta</button>
+          <button type="button" id="randomBtn" data-text="random">Tosınanlı</button>
+        </div>
+        <div class="action-bar">
+          <button type="button" id="svgExportBtn" data-text="exportSvg">🖼️ Súwret saqlaw</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Controls Panel -->
+        <form id="controlsForm" class="card params-form">
+          <h2 data-text="parameters">Parametrler</h2>
+
+          <div class="field-group">
+            <label for="modeSelect" data-text="modeLabel">Vizual model túri</label>
+            <select id="modeSelect">
+              <option value="square" data-text="modeSquare">Kvadrat hám kvadrat koren (a² ⇔ √S)</option>
+              <option value="cube" data-text="modeCube">Kub hám kub koren (a³ ⇔ ∛V)</option>
+              <option value="growth" data-text="modeGrowth">Dáreje ósiwi (aⁿ) hám koren shegarası (√S)</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="groupBase">
+            <div class="field-head">
+              <label for="inputBase" id="labelBase">Tiykar / tárep a (1…12)</label>
+              <span class="badge-val" id="badgeBase">4</span>
+            </div>
+            <input id="inputBase" type="number" required min="1" max="12" step="1" value="4">
+            <input id="rangeBase" type="range" min="1" max="12" value="4" aria-labelledby="labelBase">
+          </div>
+
+          <div class="field-group" id="groupExp" hidden>
+            <div class="field-head">
+              <label for="inputExp" id="labelExp">Dáreje kórsetkishi n (0…5)</label>
+              <span class="badge-val teal" id="badgeExp">3</span>
+            </div>
+            <input id="inputExp" type="number" required min="0" max="5" step="1" value="3">
+            <input id="rangeExp" type="range" min="0" max="5" value="3" aria-labelledby="labelExp">
+          </div>
+
+          <div class="field-group" id="groupArea" hidden>
+            <div class="field-head">
+              <label for="inputArea" id="labelArea">Kvadrat maydanı S (1…100)</label>
+              <span class="badge-val amber" id="badgeArea">20</span>
+            </div>
+            <input id="inputArea" type="number" required min="1" max="100" step="1" value="20">
+            <input id="rangeArea" type="range" min="1" max="100" value="20" aria-labelledby="labelArea">
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" id="presetSq5">5² = 25 (√25 = 5)</button>
+            <button type="button" class="preset-chip" id="presetCube3">3³ = 27 (∛27 = 3)</button>
+            <button type="button" class="preset-chip" id="presetPow2">2⁵ = 32</button>
+            <button type="button" class="preset-chip" id="presetRoot20">√20 ≈ 4.47</button>
+          </div>
+
+          <button class="primary" type="submit" id="applyBtn" data-text="apply">Kórsetiw hám animaciya</button>
+          <p id="inputError" class="error-banner" role="status"></p>
+        </form>
+
+        <!-- Right Interactive Visual Stage -->
+        <div class="stage-column">
+          <article class="card">
+            <h2 data-text="visualStageTitle">Interaktiv vizual laboratoriya</h2>
+
+            <div class="status-banner">
+              <output id="mainHeadline" aria-live="polite"></output>
+              <span class="rel-pill exact" id="relPill">Anıq kvadrat: √16 = 4</span>
+            </div>
+
+            <div class="visual-stage" id="visualStage">
+              <svg id="svgStage" width="660" height="350" viewBox="0 0 660 350" role="img" aria-label="Interactive powers and roots visual stage"></svg>
+            </div>
+
+            <!-- Interactive Media Player Bar -->
+            <div class="media-bar" id="mediaBar">
+              <div class="action-bar">
+                <button type="button" class="teal-btn" id="playAnimBtn" data-text="playAnim">▶ Animaciyanı baslaw</button>
+                <button type="button" id="stepAnimBtn" data-text="stepAnim">⏭ Keyingi qádem</button>
+              </div>
+              <div class="scrubber-wrap">
+                <span id="stepStatusLabel" style="font-size:0.84rem;font-weight:700;">0 / 0</span>
+                <input type="range" id="stepScrubber" min="0" max="4" value="4" aria-label="Animation step">
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span><span id="legendBase">Tiykar / aldınǵı qatlam</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#0d9488"></span><span id="legendRoot">Koren (koren) tárepi / qırı</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span><span id="legendActive">Aktiv ósiw qabatı / mánis</span></span>
+            </div>
+
+            <p class="model-note" id="visualNote"></p>
+
+            <div class="steps-box">
+              <p class="steps-title" id="stepsTitle">Basqıshpa-basqısh analiz</p>
+              <ol class="steps-list" id="stepsList"></ol>
+            </div>
+          </article>
+
+          <div class="compare-grid">
+            <article class="card stat-card pow">
+              <h2 data-text="powTitle">Dárejege kóteriw</h2>
+              <output class="stat-value" id="powValue"></output>
+              <p class="stat-detail" id="powDetail"></p>
+            </article>
+            <article class="card stat-card root">
+              <h2 data-text="rootTitle">Koren (koren) shıǵarıw</h2>
+              <output class="stat-value" id="rootValue"></output>
+              <p class="stat-detail" id="rootDetail"></p>
+            </article>
+          </div>
+
+          <article class="card facts-row">
+            <p id="factInverse"></p>
+            <p id="factGrowth"></p>
+            <p id="factBounds"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="theory" class="card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 data-text="theory">Teoriya</h2>
+      <p data-text="theoryIntro"></p>
+      <ul class="content-list">
+        <li data-text="theory1"></li>
+        <li data-text="theory2"></li>
+        <li data-text="theory3"></li>
+        <li data-text="theory4"></li>
+      </ul>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 data-text="experiment">Tájiriybe</h2>
+      <p data-text="experimentText"></p>
+      <div class="action-bar">
+        <button type="button" id="csvBtn" class="teal-btn">📥 CSV eksport</button>
+      </div>
+      <ol id="experimentLog"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="tasks" class="card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 data-text="tasks">Tapsırmalar</h2>
+      <ol class="content-list">
+        <li data-text="task1"></li>
+        <li data-text="task2"></li>
+        <li data-text="task3"></li>
+        <li data-text="task4"></li>
+      </ol>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 data-text="assessment">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite" style="font-weight:700;"></output>
+      <progress id="progressBar" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questionsWrap"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 data-text="teacher">Muǵallimge</h2>
+      <ul class="content-list">
+        <li data-text="teacher1"></li>
+        <li data-text="teacher2"></li>
+        <li data-text="teacher3"></li>
+      </ul>
+    </section>
+
+    <!-- Footer with Return to Lab Button -->
+    <footer class="studio-footer">
+      <span class="footer-hint" data-text="stageHint">Másláhát: Diagrammadaǵı kvadrat birliklerge, kub qatlamlarına yamasa baǵanalarǵa basıp, olardıń mánisin tekseriń!</span>
+      <div class="action-bar">
+        <span id="returnStatus" role="status"></span>
+        <button type="button" class="primary" id="returnLabBtn" data-text="return">← Laboratorıyaǵa qaytıw</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  /**
+   * ============================================================================
+   * MathKAA LAB-010: Dáreje hám koren (Powers & Roots Interactive Media Lab)
+   * Fully scoped offline IIFE — zero external dependencies.
+   * ============================================================================
+   */
+  (function () {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    /* ------------------------------------------------------------------------
+       1. Offline Web Audio Synthesizer (Media Sound Effects)
+       ------------------------------------------------------------------------ */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur = 0.12, type = "sine", vol = 0.09) {
+        try {
+          const ac = ensureCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(vol, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + dur);
+        } catch (_) {
+          // Safe fallback if audio context is blocked before user gesture
+        }
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          if (enabled) tone(523.25, 0.1, "triangle", 0.08);
+          return enabled;
+        },
+        click() { tone(440, 0.06, "triangle", 0.07); },
+        stepTone(idx) { tone(310 + (idx % 12) * 36, 0.1, "triangle", 0.08); },
+        cellTap(val) { tone(340 + (val % 15) * 26, 0.12, "sine", 0.09); },
+        harmony() {
+          tone(523.25, 0.14, "triangle", 0.09);
+          setTimeout(() => tone(659.25, 0.14, "triangle", 0.09), 80);
+          setTimeout(() => tone(783.99, 0.22, "triangle", 0.1), 160);
+        },
+        wrong() { tone(210, 0.16, "sawtooth", 0.06); }
+      };
+    })();
+
+    /* ------------------------------------------------------------------------
+       2. Pure Mathematical Engine (Powers, Square Roots, Cube Roots & Bounds)
+       ------------------------------------------------------------------------ */
+    function formatSuperscript(n) {
+      const supMap = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+      return String(n).split("").map(ch => supMap[ch] || ch).join("");
+    }
+
+    function evaluateModel(mode, base, exp, areaS) {
+      if (mode === "square") {
+        if (!Number.isInteger(base) || base < 1 || base > 12) throw new RangeError("INVALID_BASE_SQ");
+        const sq = base * base;
+        const oddTerms = [];
+        for (let k = 1; k <= base; k++) oddTerms.push(2 * k - 1);
+        return {
+          mode,
+          base,
+          exp: 2,
+          areaS: sq,
+          powerVal: sq,
+          rootVal: base,
+          isExactRoot: true,
+          oddTerms,
+          lowerInt: base,
+          upperInt: base,
+          lowerSq: sq,
+          upperSq: sq
+        };
+      }
+
+      if (mode === "cube") {
+        if (!Number.isInteger(base) || base < 1 || base > 6) throw new RangeError("INVALID_BASE_CUBE");
+        const cb = base * base * base;
+        return {
+          mode,
+          base,
+          exp: 3,
+          areaS: base * base,
+          powerVal: cb,
+          rootVal: base,
+          isExactRoot: true,
+          layerCount: base,
+          layerArea: base * base,
+          lowerInt: base,
+          upperInt: base,
+          lowerSq: base * base,
+          upperSq: base * base
+        };
+      }
+
+      // mode === "growth" (Power growth a^n AND Square root √S bounding)
+      if (!Number.isInteger(base) || base < 1 || base > 6) throw new RangeError("INVALID_BASE_GROWTH");
+      if (!Number.isInteger(exp) || exp < 0 || exp > 5) throw new RangeError("INVALID_EXP");
+      if (!Number.isInteger(areaS) || areaS < 1 || areaS > 100) throw new RangeError("INVALID_AREA");
+
+      const powers = [];
+      let cur = 1;
+      for (let k = 0; k <= exp; k++) {
+        powers.push({ k, val: cur });
+        cur *= base;
+      }
+      const powerVal = powers[powers.length - 1].val;
+      const sqrtExact = Math.sqrt(areaS);
+      const lowerInt = Math.floor(sqrtExact);
+      const isExactRoot = lowerInt * lowerInt === areaS;
+      const upperInt = isExactRoot ? lowerInt : lowerInt + 1;
+
+      return {
+        mode,
+        base,
+        exp,
+        areaS,
+        powers,
+        powerVal,
+        rootVal: isExactRoot ? lowerInt : Number(sqrtExact.toFixed(4)),
+        isExactRoot,
+        lowerInt,
+        upperInt,
+        lowerSq: lowerInt * lowerInt,
+        upperSq: upperInt * upperInt
+      };
+    }
+
+    /* ------------------------------------------------------------------------
+       3. Full 3-Language Localization (Natural Karakalpak Latin, Uzbek, Russian)
+       ------------------------------------------------------------------------ */
+    const i18n = {
+      kaa: {
+        title: "Dáreje hám koren",
+        grade: "5, 7, 8-klass",
+        theory: "Teoriya",
+        simulation: "Simulyaciya",
+        experiment: "Tájiriybe",
+        tasks: "Tapsırmalar",
+        assessment: "Bilimdi tekseriw",
+        teacher: "Muǵallimge",
+        undo: "↶ Artqa",
+        redo: "↷ Aldıǵa",
+        reset: "Qayta",
+        random: "Tosınanlı",
+        exportSvg: "🖼️ Súwret saqlaw",
+        parameters: "Parametrler",
+        modeLabel: "Vizual model túri",
+        modeSquare: "Kvadrat hám kvadrat koren (a² ⇔ √S)",
+        modeCube: "Kub hám kub koren (a³ ⇔ ∛V)",
+        modeGrowth: "Dáreje ósiwi (aⁿ) hám koren shegarası (√S)",
+        labelSide: "Kvadrat tárepi a (1…12)",
+        labelEdge: "Kub qırı a (1…6)",
+        labelBase: "Dáreje tiykarı a (1…6)",
+        labelExp: "Dáreje kórsetkishi n (0…5)",
+        labelArea: "koren astındaǵı san S (1…100)",
+        apply: "Kórsetiw hám animaciya",
+        visualStageTitle: "Interaktiv vizual laboratoriya",
+        playAnim: "▶ Animaciyanı baslaw",
+        pauseAnim: "⏸ Toqtatıw",
+        stepAnim: "⏭ Keyingi qádem",
+        legendBase: "Tiykar / aldınǵı qatlam",
+        legendRoot: "Koren (koren) tárepi / qırı",
+        legendActive: "Aktiv ósiw qabatı / mánis",
+        stepsTitle: "Basqıshpa-basqısh analiz",
+        powTitle: "Dárejege kóteriw",
+        rootTitle: "Koren (koren) shıǵarıw",
+        return: "← Laboratorıyaǵa qaytıw",
+        returnDone: "Laboratoriyalar dizimine qaytıw signali jiberildi.",
+        stageHint: "Másláhát: Diagrammadaǵı kvadrat birliklerge, kub qatlamlarına yamasa baǵanalarǵa basıp, olardıń mánisin tekseriń!",
+        errRange: "Kiritilgen parametrler ruqsat etilgen aralıqtaǵı pútin sanlar bolıwı shárt.",
+        pillExactSq: "Anıq kvadrat: √S pútin san",
+        pillExactCube: "Anıq kub: ∛V pútin san",
+        pillApproxRoot: "Irracional koren: eki pútin san arasında",
+        factInverse: "Keri baylanıs",
+        factGrowth: "Ósiw nızamı",
+        factBounds: "koren shegarası",
+        layerWord: "qatlam",
+        unitSqWord: "birlik kvadrat",
+        unitCubeWord: "birlik kub",
+        noteSquare: "Tárepi a bolǵan kvadrat a × a = a² birlik kvadratlardan quraladı. Keri ámeli — maydanı S bolǵan kvadrat tárepi a = √S.",
+        noteCube: "Qırı a bolǵan kub hár biri a² birlik kubtan turatuǵın a qatlamnan ibarat: V = a · a² = a³ hám ∛V = a.",
+        noteGrowth: "Joqarıda a⁰, a¹, …, aⁿ dárejeleriniń kóbeymeli ósiwi, al tómende √S koreniniń qońsı pútin sanlar arasındaǵı ornı kórsetilgen.",
+        theoryIntro: "Dárejege kóteriw hám koren (koren) shıǵarıw óz-ara keri matematikalıq ámeller bolıp tabıladı:",
+        theory1: "Sannıń kvadratı hám kubı: a² = a · a (kvadrat maydanı) hám a³ = a · a · a (kub kólemi).",
+        theory2: "Natural kórsetkishli dáreje: aⁿ = a · a · … · a (n márte, n ≥ 1), al hár qanday a ≠ 0 ushın a⁰ = 1.",
+        theory3: "Arifmetikalıq kvadrat koren: S ≥ 0 sanınıń kvadrat koreni (√S) dep, kvadratı S qa teń bolǵan teris emes a sanına aytıladı (a² = S).",
+        theory4: "Kub koren hám koren bahalaw: ∛(a³) = a; eger k² < S < (k+1)² bolsa, onda k < √S < k + 1 teńsizligi orınlanadı.",
+        experimentText: "Tiykar a, kórsetkish n hám S mánislerin ózgertip, kvadrat, kub hám dáreje ósiwi modellerin sınap kóriń. Nátiyjeler CSV formatında júklenedi.",
+        task1: "1. «Kvadrat hám kvadrat koren» rejiminde a = 5 qoyıp, 1 + 3 + 5 + 7 + 9 = 25 taq sanlar qosındısı 5 × 5 kvadratın payda etiwin baqlań.",
+        task2: "2. «Kub hám kub koren» rejiminde a = 3 tańlań hám 3 qatlamnıń hár birinde 9 birlik kubtan jámi 3³ = 27 kub bar ekenin tekseriń.",
+        task3: "3. «Dáreje ósiwi hám koren shegarası» rejiminde a = 2, n = 5 qoyıp, 2⁰ = 1 den 2⁵ = 32 ge shekemgi eki eseleniw basqıshların kóriń.",
+        task4: "4. Sol rejimde S = 20 qoyıp, √20 sanınıń √16 = 4 hám √25 = 5 arasında (4 < √20 ≈ 4.472 < 5) jaylasqanın anıqlań.",
+        teacher1: "Kvadrat modelindegi L-tárizli reńli qatlamlar (1, 3, 5, 7, …) arqalı oqıwshılarǵa dáslepki n taq san qosındısı n² ekenin kórsetiń.",
+        teacher2: "8-klassta √20 sıyaqlı anıq emes korenlerdi eki qońsı kvadrat san (16 hám 25) arasında geometriyalıq jaqtan bahalawdı túsindiriń.",
+        teacher3: "2³ = 8 benen 2 · 3 = 6 ayırmashılıǵın kub qatlamları arqalı vizual salıstırıń."
+      },
+      uz: {
+        title: "Daraja va ildiz",
+        grade: "5, 7, 8-sinf",
+        theory: "Nazariya",
+        simulation: "Simulyatsiya",
+        experiment: "Tajriba",
+        tasks: "Topshiriqlar",
+        assessment: "Bilimni tekshirish",
+        teacher: "O‘qituvchiga",
+        undo: "↶ Ortga",
+        redo: "↷ Oldinga",
+        reset: "Qayta",
+        random: "Tasodifiy",
+        exportSvg: "🖼️ Rasmni saqlash",
+        parameters: "Parametrlar",
+        modeLabel: "Vizual model turi",
+        modeSquare: "Kvadrat va kvadrat ildiz (a² ⇔ √S)",
+        modeCube: "Kub va kub ildiz (a³ ⇔ ∛V)",
+        modeGrowth: "Daraja o‘sishi (aⁿ) va ildiz chegarasi (√S)",
+        labelSide: "Kvadrat tomoni a (1…12)",
+        labelEdge: "Kub qirrasi a (1…6)",
+        labelBase: "Daraja asosi a (1…6)",
+        labelExp: "Daraja ko‘rsatkichi n (0…5)",
+        labelArea: "Ildiz ostidagi son S (1…100)",
+        apply: "Ko‘rsatish va animatsiya",
+        visualStageTitle: "Interaktiv vizual laboratoriya",
+        playAnim: "▶ Animatsiyani boshlash",
+        pauseAnim: "⏸ To‘xtatish",
+        stepAnim: "⏭ Keyingi qadam",
+        legendBase: "Asos / oldingi qatlam",
+        legendRoot: "Ildiz tomoni / qirrasi",
+        legendActive: "Faol o‘sish qavati / qiymat",
+        stepsTitle: "Bosqichma-bosqich tahlil",
+        powTitle: "Darajaga ko‘tarish",
+        rootTitle: "Ildiz chiqarish",
+        return: "← Laboratoriyaga qaytish",
+        returnDone: "Laboratoriyalar ro‘yxatiga qaytish signali yuborildi.",
+        stageHint: "Maslahat: Diagrammadagi kvadrat birliklar, kub qatlamlari yoki ustunlarga bosib, ularning qiymatini tekshiring!",
+        errRange: "Kiritilgan parametrlar ruxsat etilgan oraliqdagi butun sonlar bo‘lishi shart.",
+        pillExactSq: "Aniq kvadrat: √S butun son",
+        pillExactCube: "Aniq kub: ∛V butun son",
+        pillApproxRoot: "Irratsional ildiz: ikki butun son orasida",
+        factInverse: "Teskari bog‘lanish",
+        factGrowth: "O‘sish qonuni",
+        factBounds: "Ildiz chegarasi",
+        layerWord: "qatlam",
+        unitSqWord: "birlik kvadrat",
+        unitCubeWord: "birlik kub",
+        noteSquare: "Tomoni a bo‘lgan kvadrat a × a = a² birlik kvadratlardan tuziladi. Teskari amali — yuzi S bo‘lgan kvadrat tomoni a = √S.",
+        noteCube: "Qirrasi a bo‘lgan kub har biri a² birlik kubdan iborat a qatlamdan tashkil topadi: V = a · a² = a³ va ∛V = a.",
+        noteGrowth: "Yuqorida a⁰, a¹, …, aⁿ darajalarining ko‘paytmali o‘sishi, pastda esa √S ildizining qo‘shni butun sonlar orasidagi o‘rni ko‘rsatilgan.",
+        theoryIntro: "Darajaga ko‘tarish va ildiz chiqarish o‘zaro teskari matematik amallar hisoblanadi:",
+        theory1: "Sonning kvadrati va kubi: a² = a · a (kvadrat yuzi) va a³ = a · a · a (kub hajmi).",
+        theory2: "Natural ko‘rsatkichli daraja: aⁿ = a · a · … · a (n marta, n ≥ 1), har qanday a ≠ 0 uchun esa a⁰ = 1.",
+        theory3: "Arifmetik kvadrat ildiz: S ≥ 0 sonining kvadrat ildizi (√S) deb, kvadrati S ga teng bo‘lgan nomanfiy a soniga aytiladi (a² = S).",
+        theory4: "Kub ildiz va ildizni baholash: ∛(a³) = a; agar k² < S < (k+1)² bo‘lsa, k < √S < k + 1 tengsizligi o‘rinli bo‘ladi.",
+        experimentText: "Asos a, ko‘rsatkich n va S qiymatlarini o‘zgartirib, kvadrat, kub va daraja o‘sishi modellarini sinab ko‘ring. Natijalar CSV formatida yuklanadi.",
+        task1: "1. «Kvadrat va kvadrat ildiz» rejimida a = 5 qo‘yib, 1 + 3 + 5 + 7 + 9 = 25 toq sonlar yig‘indisi 5 × 5 kvadratini hosil qilishini kuzating.",
+        task2: "2. «Kub va kub ildiz» rejimida a = 3 tanlang va 3 qatlamning har birida 9 birlik kubdan jami 3³ = 27 kub borligini tekshiring.",
+        task3: "3. «Daraja o‘sishi va ildiz chegarasi» rejimida a = 2, n = 5 qo‘yib, 2⁰ = 1 dan 2⁵ = 32 gacha ikkilanish bosqichlarini ko‘ring.",
+        task4: "4. Shu rejimda S = 20 qo‘yib, √20 sonining √16 = 4 va √25 = 5 orasida (4 < √20 ≈ 4.472 < 5) joylashganini aniqlang.",
+        teacher1: "Kvadrat modelidagi L-simon rangli qatlamlar (1, 3, 5, 7, …) orqali o‘quvchilarga dastlabki n ta toq son yig‘indisi n² ekanini ko‘rsating.",
+        teacher2: "8-sinfda √20 kabi aniq bo‘lmagan ildizlarni ikki qo‘shni kvadrat son (16 va 25) orasida geometrik baholashni tushuntiring.",
+        teacher3: "2³ = 8 bilan 2 · 3 = 6 farqini kub qatlamlari orqali vizual taqqoslang."
+      },
+      ru: {
+        title: "Степень и корень",
+        grade: "5, 7, 8 класс",
+        theory: "Теория",
+        simulation: "Симуляция",
+        experiment: "Эксперимент",
+        tasks: "Задания",
+        assessment: "Проверка знаний",
+        teacher: "Учителю",
+        undo: "↶ Назад",
+        redo: "↷ Вперёд",
+        reset: "Сброс",
+        random: "Случайно",
+        exportSvg: "🖼️ Сохранить схему",
+        parameters: "Параметры",
+        modeLabel: "Вид визуальной модели",
+        modeSquare: "Квадрат и квадратный корень (a² ⇔ √S)",
+        modeCube: "Куб и кубический корень (a³ ⇔ ∛V)",
+        modeGrowth: "Рост степени (aⁿ) и оценка корня (√S)",
+        labelSide: "Сторона квадрата a (1…12)",
+        labelEdge: "Ребро куба a (1…6)",
+        labelBase: "Основание степени a (1…6)",
+        labelExp: "Показатель степени n (0…5)",
+        labelArea: "Подкоренное число S (1…100)",
+        apply: "Показать и анимировать",
+        visualStageTitle: "Интерактивная визуальная лаборатория",
+        playAnim: "▶ Запустить анимацию",
+        pauseAnim: "⏸ Пауза",
+        stepAnim: "⏭ Следующий шаг",
+        legendBase: "Основание / предыдущий слой",
+        legendRoot: "Сторона / ребро корня",
+        legendActive: "Активный слой роста / значение",
+        stepsTitle: "Пошаговый анализ",
+        powTitle: "Возведение в степень",
+        rootTitle: "Извлечение корня",
+        return: "← Вернуться к лаборатории",
+        returnDone: "Сигнал возврата к списку лабораторий отправлен.",
+        stageHint: "Совет: нажимайте на единичные квадраты, слои куба или столбцы степеней, чтобы увидеть их значение!",
+        errRange: "Введённые параметры должны быть целыми числами в допустимом диапазоне.",
+        pillExactSq: "Точный квадрат: √S целое",
+        pillExactCube: "Точный куб: ∛V целое",
+        pillApproxRoot: "Иррациональный корень: между двумя целыми",
+        factInverse: "Обратная связь",
+        factGrowth: "Закон роста",
+        factBounds: "Границы корня",
+        layerWord: "слой",
+        unitSqWord: "ед. квадратов",
+        unitCubeWord: "ед. кубов",
+        noteSquare: "Квадрат со стороной a состоит из a × a = a² единичных квадратов. Обратное действие — сторона квадрата площадью S равна a = √S.",
+        noteCube: "Куб с ребром a состоит из a слоёв по a² единичных кубиков в каждом: V = a · a² = a³ и ∛V = a.",
+        noteGrowth: "Сверху показан мультипликативный рост степеней a⁰, a¹, …, aⁿ, а снизу — положение √S между соседними целыми числами.",
+        theoryIntro: "Возведение в степень и извлечение корня — взаимно обратные математические действия:",
+        theory1: "Квадрат и куб числа: a² = a · a (площадь квадрата) и a³ = a · a · a (объём куба).",
+        theory2: "Степень с натуральным показателем: aⁿ = a · a · … · a (n множителей, n ≥ 1), а для любого a ≠ 0 верно a⁰ = 1.",
+        theory3: "Арифметический квадратный корень: квадратным корнем из числа S ≥ 0 (√S) называется неотрицательное число a, квадрат которого равен S (a² = S).",
+        theory4: "Кубический корень и оценка корня: ∛(a³) = a; если k² < S < (k+1)², то выполняется неравенство k < √S < k + 1.",
+        experimentText: "Меняйте основание a, показатель n и число S, исследуя квадрат, куб и рост степеней. Результаты экспортируются в CSV.",
+        task1: "1. В режиме «Квадрат и квадратный корень» задайте a = 5 и проследите, как сумма нечётных чисел 1 + 3 + 5 + 7 + 9 = 25 образует квадрат 5 × 5.",
+        task2: "2. В режиме «Куб и кубический корень» выберите a = 3 и убедитесь, что 3 слоя по 9 кубиков дают объём 3³ = 27.",
+        task3: "3. В режиме «Рост степени и оценка корня» задайте a = 2, n = 5 и проследите удвоение от 2⁰ = 1 до 2⁵ = 32.",
+        task4: "4. В том же режиме задайте S = 20 и убедитесь, что √20 лежит между √16 = 4 и √25 = 5 (4 < √20 ≈ 4.472 < 5).",
+        teacher1: "На L-образных слоях квадрата (1, 3, 5, 7, …) наглядно покажите, что сумма первых n нечётных чисел равна n².",
+        teacher2: "В 8 классе используйте сравнение вложенных квадратов для оценки иррациональных корней (например, 4 < √20 < 5).",
+        teacher3: "С помощью слоёв куба наглядно разграничьте 2³ = 8 и произведение 2 · 3 = 6."
+      }
+    };
+
+    const quizData = {
+      kaa: [
+        ["Tárepi 7 sm bolǵan kvadrat maydanı neshe sm² ǵa teń?", ["49 sm²", "14 sm²", "28 sm²"], 0, "S = a² = 7² = 7 × 7 = 49 sm²."],
+        ["√64 ańlatpasınıń mánisi neshege teń?", ["8", "32", "16"], 0, "8² = 64 bolǵanlıqtan, √64 = 8."],
+        ["Qırı 4 sm bolǵan kubtıń kólemi neshe sm³?", ["64 sm³", "12 sm³", "16 sm³"], 0, "V = a³ = 4³ = 4 × 4 × 4 = 64 sm³."],
+        ["2⁵ dárejesiniń mánisin tabıń.", ["32", "10", "25"], 0, "2⁵ = 2 × 2 × 2 × 2 × 2 = 32."],
+        ["√20 sanı qaysı eki izbe-iz natural san arasında jaylasqan?", ["4 hám 5", "3 hám 4", "5 hám 6"], 0, "16 < 20 < 25 bolǵanlıqtan, √16 < √20 < √25, yaǵnıy 4 < √20 < 5."]
+      ],
+      uz: [
+        ["Tomoni 7 sm bo‘lgan kvadrat yuzi necha sm² ga teng?", ["49 sm²", "14 sm²", "28 sm²"], 0, "S = a² = 7² = 7 × 7 = 49 sm²."],
+        ["√64 ifodasining qiymati nechaga teng?", ["8", "32", "16"], 0, "8² = 64 bo‘lgani uchun √64 = 8."],
+        ["Qirrasi 4 sm bo‘lgan kubning hajmi necha sm³?", ["64 sm³", "12 sm³", "16 sm³"], 0, "V = a³ = 4³ = 4 × 4 × 4 = 64 sm³."],
+        ["2⁵ darajasining qiymatini toping.", ["32", "10", "25"], 0, "2⁵ = 2 × 2 × 2 × 2 × 2 = 32."],
+        ["√20 soni qaysi ikki ketma-ket natural son orasida joylashgan?", ["4 va 5", "3 va 4", "5 va 6"], 0, "16 < 20 < 25 bo‘lgani uchun √16 < √20 < √25, ya’ni 4 < √20 < 5."]
+      ],
+      ru: [
+        ["Чему равна площадь квадрата со стороной 7 см?", ["49 см²", "14 см²", "28 см²"], 0, "S = a² = 7² = 7 × 7 = 49 см²."],
+        ["Чему равно значение выражения √64?", ["8", "32", "16"], 0, "Так как 8² = 64 и 8 ≥ 0, то √64 = 8."],
+        ["Чему равен объём куба с ребром 4 см?", ["64 см³", "12 см³", "16 см³"], 0, "V = a³ = 4³ = 4 × 4 × 4 = 64 см³."],
+        ["Вычислите значение степени 2⁵.", ["32", "10", "25"], 0, "2⁵ = 2 × 2 × 2 × 2 × 2 = 32."],
+        ["Между какими двумя последовательными натуральными числами заключено число √20?", ["4 и 5", "3 и 4", "5 и 6"], 0, "Так как 16 < 20 < 25, то √16 < √20 < √25, то есть 4 < √20 < 5."]
+      ]
+    };
+
+    /* ------------------------------------------------------------------------
+       4. State & Media Animation Controller
+       ------------------------------------------------------------------------ */
+    const initialState = { mode: "square", base: 4, exp: 3, areaS: 20 };
+    let state = { ...initialState };
+    let analysis = evaluateModel(state.mode, state.base, state.exp, state.areaS);
+    let lang = "kaa";
+    const history = [], future = [], expLog = [];
+    const quizAnswers = new Map();
+
+    let currentStep = 0;
+    let playTimer = null;
+    let highlightedItem = null;
+    let animEpoch = 0;
+
+    function getMaxSteps() {
+      if (state.mode === "square") return Math.max(1, state.base);
+      if (state.mode === "cube") return Math.max(1, state.base);
+      return Math.max(1, state.exp);
+    }
+
+    function stopPlayback() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      updatePlayBtn();
+    }
+
+    function updatePlayBtn() {
+      const t = i18n[lang];
+      $("playAnimBtn").textContent = playTimer ? t.pauseAnim : t.playAnim;
+    }
+
+    function applyStep(nextStep) {
+      currentStep = nextStep;
+      animEpoch++;
+      renderVisualStage();
+    }
+
+    function startPlayback() {
+      stopPlayback();
+      const maxS = getMaxSteps();
+      if (currentStep >= maxS) {
+        applyStep(1);
+        SoundFX.stepTone(1);
+      } else {
+        animEpoch++;
+        renderVisualStage();
+      }
+      playTimer = setInterval(() => {
+        if (currentStep < maxS) {
+          SoundFX.stepTone(currentStep + 1);
+          applyStep(currentStep + 1);
+        } else {
+          stopPlayback();
+          SoundFX.harmony();
+        }
+      }, 650);
+      updatePlayBtn();
+    }
+
+    /* ------------------------------------------------------------------------
+       5. Interactive 2D SVG Visual Renderers (Square, Isometric Cube, Growth+Root)
+       ------------------------------------------------------------------------ */
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+      return el;
+    }
+
+    function renderSquareModel() {
+      const svg = $("svgStage");
+      const t = i18n[lang];
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const textCol = isDark ? "#f8fafc" : "#0f172a";
+      const mutedCol = isDark ? "#94a3b8" : "#475569";
+
+      const a = analysis.base;
+      const S = analysis.powerVal;
+      const maxS = getMaxSteps();
+      const visibleSide = Math.max(1, Math.min(currentStep, a));
+
+      const nodes = [];
+
+      // Top formula banner inside SVG
+      const topTxt = createSvgEl("text", {
+        x: 330, y: 25,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "15.5", "font-weight": "800"
+      });
+      topTxt.textContent = `${visibleSide}² = ${visibleSide} × ${visibleSide} = ${visibleSide * visibleSide}   ⇔   √${visibleSide * visibleSide} = ${visibleSide}`;
+      nodes.push(topTxt);
+
+      // Left-center: Interactive a x a Square Grid built by L-gnomon shells
+      const maxGridPx = 225;
+      const gap = 3;
+      const cell = Math.max(13, Math.min(34, Math.floor((maxGridPx - (a - 1) * gap) / a)));
+      const fullGridPx = a * (cell + gap) - gap;
+      const x0 = 155;
+      const y0 = 56 + (maxGridPx - fullGridPx) / 2;
+
+      // Full target square dashed outline
+      nodes.push(createSvgEl("rect", {
+        x: x0 - 4, y: y0 - 4, width: fullGridPx + 8, height: fullGridPx + 8,
+        rx: 8, fill: "none", stroke: "#cbd5e1", "stroke-width": "1.6", "stroke-dasharray": "5 4"
+      }));
+
+      // Side dimension rulers for active square
+      const curPx = visibleSide * (cell + gap) - gap;
+      const topRuler = createSvgEl("text", {
+        x: x0 + curPx / 2, y: y0 - 11,
+        "text-anchor": "middle", fill: "#0d9488",
+        "font-size": "12.5", "font-weight": "800"
+      });
+      topRuler.textContent = `√${visibleSide * visibleSide} = ${visibleSide}`;
+      nodes.push(topRuler);
+
+      const leftRuler = createSvgEl("text", {
+        x: x0 - 12, y: y0 + curPx / 2 + 4,
+        "text-anchor": "end", fill: "#2563eb",
+        "font-size": "12.5", "font-weight": "800"
+      });
+      leftRuler.textContent = `a = ${visibleSide}`;
+      nodes.push(leftRuler);
+
+      // Draw tiles up to visibleSide x visibleSide
+      for (let r = 0; r < visibleSide; r++) {
+        for (let c = 0; c < visibleSide; c++) {
+          const shell = Math.max(r, c) + 1;
+          const isOuterShell = shell === visibleSide && visibleSide > 1;
+          const isHl = highlightedItem && highlightedItem.r === r && highlightedItem.c === c;
+          const rx = x0 + c * (cell + gap);
+          const ry = y0 + r * (cell + gap);
+          const fill = isHl ? "#0d9488" : (isOuterShell ? "#f59e0b" : "#2563eb");
+          const tileNum = r * a + c + 1;
+
+          const sq = createSvgEl("rect", {
+            x: rx, y: ry, width: cell, height: cell,
+            rx: Math.min(6, cell * 0.2),
+            fill,
+            class: isOuterShell ? "svg-interactive anim-pop" : "svg-interactive"
+          });
+          const curR = r, curC = c;
+          sq.onclick = () => {
+            stopPlayback();
+            highlightedItem = isHl ? null : { r: curR, c: curC, num: tileNum };
+            SoundFX.cellTap(tileNum);
+            renderSquareModel();
+          };
+          nodes.push(sq);
+
+          if (cell >= 20) {
+            const lbl = createSvgEl("text", {
+              x: rx + cell / 2, y: ry + cell / 2 + 4,
+              "text-anchor": "middle",
+              fill: isOuterShell && !isHl ? "#0f172a" : "#ffffff",
+              "font-size": Math.min(11.5, Math.floor(cell * 0.38)),
+              "font-weight": "800",
+              "pointer-events": "none",
+              class: isOuterShell ? "anim-pop" : ""
+            });
+            lbl.textContent = String(shell);
+            nodes.push(lbl);
+          }
+        }
+      }
+
+      // Right side: Odd-number L-gnomon decomposition card (1 + 3 + 5 + ... + (2k-1) = k²)
+      const cardX = 425, cardY = 64, cardW = 205, cardH = 212;
+      nodes.push(createSvgEl("rect", {
+        x: cardX, y: cardY, width: cardW, height: cardH,
+        rx: 12,
+        fill: isDark ? "#1e293b" : "#ffffff",
+        stroke: isDark ? "#334155" : "#cbd5e1",
+        "stroke-width": "1.5"
+      }));
+
+      const boxTitle = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 26,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "13", "font-weight": "800"
+      });
+      boxTitle.textContent = `${visibleSide}² = ${visibleSide * visibleSide} ${t.unitSqWord}`;
+      nodes.push(boxTitle);
+
+      const shownOdds = analysis.oddTerms.slice(0, visibleSide);
+      const sumExpr = shownOdds.length <= 6
+        ? shownOdds.join(" + ")
+        : `${shownOdds.slice(0, 4).join(" + ")} + … + ${shownOdds[shownOdds.length - 1]}`;
+
+      const oddLine = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 56,
+        "text-anchor": "middle", fill: "#d97706",
+        "font-size": "12", "font-weight": "700"
+      });
+      oddLine.textContent = `${sumExpr} = ${visibleSide * visibleSide}`;
+      nodes.push(oddLine);
+
+      // Inverse root badge inside right card
+      nodes.push(createSvgEl("rect", {
+        x: cardX + 18, y: cardY + 78, width: cardW - 36, height: 52,
+        rx: 10,
+        fill: isDark ? "rgba(13,148,136,0.22)" : "rgba(13,148,136,0.13)",
+        stroke: "#0d9488", "stroke-width": "1.6"
+      }));
+
+      const rootBig = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 110,
+        "text-anchor": "middle", fill: "#0d9488",
+        "font-size": "20", "font-weight": "800"
+      });
+      rootBig.textContent = `√${visibleSide * visibleSide} = ${visibleSide}`;
+      nodes.push(rootBig);
+
+      // Step growth mini-bar inside right card
+      const prevSq = (visibleSide - 1) * (visibleSide - 1);
+      const addedTiles = 2 * visibleSide - 1;
+      const gnomonInfo = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 158,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "12", "font-weight": "700"
+      });
+      gnomonInfo.textContent = visibleSide === 1
+        ? `1 × 1 = 1`
+        : `${prevSq} + ${addedTiles} = ${visibleSide * visibleSide}`;
+      nodes.push(gnomonInfo);
+
+      const finalInfo = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 184,
+        "text-anchor": "middle", fill: "#2563eb",
+        "font-size": "12.5", "font-weight": "800"
+      });
+      finalInfo.textContent = `a = ${a} → a² = ${S}`;
+      nodes.push(finalInfo);
+
+      // Bottom status
+      const botTxt = createSvgEl("text", {
+        x: 330, y: 330,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "13.5", "font-weight": "700"
+      });
+      botTxt.textContent = highlightedItem
+        ? `(${highlightedItem.r + 1}, ${highlightedItem.c + 1}) · ${visibleSide} × ${visibleSide} = ${visibleSide * visibleSide}`
+        : `a² = ${a} × ${a} = ${S}   ·   √${S} = ${a}`;
+      nodes.push(botTxt);
+
+      $("stepScrubber").max = maxS;
+      $("stepScrubber").value = visibleSide;
+      $("stepStatusLabel").textContent = `${visibleSide} / ${maxS}`;
+
+      const gWrap = createSvgEl("g", { "data-epoch": String(animEpoch) });
+      gWrap.replaceChildren(...nodes);
+      svg.replaceChildren(gWrap);
+    }
+
+    function renderCubeModel() {
+      const svg = $("svgStage");
+      const t = i18n[lang];
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const textCol = isDark ? "#f8fafc" : "#0f172a";
+      const mutedCol = isDark ? "#94a3b8" : "#475569";
+
+      const a = analysis.base;
+      const V = analysis.powerVal;
+      const maxS = getMaxSteps();
+      const visibleLayers = Math.max(1, Math.min(currentStep, a));
+
+      const nodes = [];
+
+      const topTxt = createSvgEl("text", {
+        x: 330, y: 25,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "15.5", "font-weight": "800"
+      });
+      const curVol = visibleLayers * a * a;
+      topTxt.textContent = visibleLayers === a
+        ? `${a}³ = ${a} × ${a} × ${a} = ${V}   ⇔   ∛${V} = ${a}`
+        : `${visibleLayers} × ${a}² = ${curVol} / ${V} ${t.unitCubeWord}`;
+      nodes.push(topTxt);
+
+      // Isometric unit-cube projection parameters
+      const size = a <= 2 ? 32 : (a === 3 ? 25 : (a === 4 ? 20 : (a === 5 ? 16.5 : 14)));
+      const dx = size * 0.866;
+      const dy = size * 0.5;
+      const cx0 = 235;
+      const cy0 = 252 - (a - 1) * size * 0.35;
+
+      function isoProject(ix, iy, iz) {
+        return {
+          x: cx0 + (ix - iy) * dx,
+          y: cy0 + (ix + iy) * dy - iz * size
+        };
+      }
+
+      // Draw unit cubes back-to-front (z from 0..visibleLayers-1, x from 0..a-1, y from 0..a-1)
+      for (let z = 0; z < visibleLayers; z++) {
+        const isTopActiveLayer = z === visibleLayers - 1 && visibleLayers > 1;
+        const layerGroup = createSvgEl("g", {
+          class: isTopActiveLayer ? "anim-layer" : ""
+        });
+
+        for (let x = 0; x < a; x++) {
+          for (let y = 0; y < a; y++) {
+            const p000 = isoProject(x, y, z);
+            const p100 = isoProject(x + 1, y, z);
+            const p010 = isoProject(x, y + 1, z);
+            const p110 = isoProject(x + 1, y + 1, z);
+            const p001 = isoProject(x, y, z + 1);
+            const p101 = isoProject(x + 1, y, z + 1);
+            const p011 = isoProject(x, y + 1, z + 1);
+            const p111 = isoProject(x + 1, y + 1, z + 1);
+
+            const isHl = highlightedItem && highlightedItem.x === x && highlightedItem.y === y && highlightedItem.z === z;
+            const topFill = isHl ? "#0d9488" : (isTopActiveLayer ? "#fbbf24" : "#60a5fa");
+            const leftFill = isHl ? "#0f766e" : (isTopActiveLayer ? "#f59e0b" : "#2563eb");
+            const rightFill = isHl ? "#115e59" : (isTopActiveLayer ? "#d97706" : "#1d4ed8");
+            const strokeCol = isDark ? "#0f172a" : "#ffffff";
+
+            const cubeEl = createSvgEl("g", { class: "svg-interactive" });
+            const cxCoord = x, cyCoord = y, czCoord = z;
+            cubeEl.onclick = () => {
+              stopPlayback();
+              highlightedItem = isHl ? null : { x: cxCoord, y: cyCoord, z: czCoord };
+              SoundFX.cellTap(cxCoord + cyCoord + czCoord + 1);
+              renderCubeModel();
+            };
+
+            // Top face
+            cubeEl.appendChild(createSvgEl("polygon", {
+              points: `${p001.x},${p001.y} ${p101.x},${p101.y} ${p111.x},${p111.y} ${p011.x},${p011.y}`,
+              fill: topFill, stroke: strokeCol, "stroke-width": "1"
+            }));
+            // Left face (y = y+1 side)
+            cubeEl.appendChild(createSvgEl("polygon", {
+              points: `${p011.x},${p011.y} ${p111.x},${p111.y} ${p110.x},${p110.y} ${p010.x},${p010.y}`,
+              fill: leftFill, stroke: strokeCol, "stroke-width": "1"
+            }));
+            // Right face (x = x+1 side)
+            cubeEl.appendChild(createSvgEl("polygon", {
+              points: `${p111.x},${p111.y} ${p101.x},${p101.y} ${p100.x},${p100.y} ${p110.x},${p110.y}`,
+              fill: rightFill, stroke: strokeCol, "stroke-width": "1"
+            }));
+
+            layerGroup.appendChild(cubeEl);
+          }
+        }
+        nodes.push(layerGroup);
+      }
+
+      // Right summary card for Cube & Cube Root
+      const cardX = 435, cardY = 64, cardW = 198, cardH = 212;
+      nodes.push(createSvgEl("rect", {
+        x: cardX, y: cardY, width: cardW, height: cardH,
+        rx: 12,
+        fill: isDark ? "#1e293b" : "#ffffff",
+        stroke: isDark ? "#334155" : "#cbd5e1",
+        "stroke-width": "1.5"
+      }));
+
+      const layerTitle = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 28,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "13.5", "font-weight": "800"
+      });
+      layerTitle.textContent = `${visibleLayers} / ${a} ${t.layerWord}`;
+      nodes.push(layerTitle);
+
+      const perLayer = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 56,
+        "text-anchor": "middle", fill: "#2563eb",
+        "font-size": "12.5", "font-weight": "700"
+      });
+      perLayer.textContent = `1 ${t.layerWord} = ${a}² = ${a * a}`;
+      nodes.push(perLayer);
+
+      nodes.push(createSvgEl("rect", {
+        x: cardX + 16, y: cardY + 78, width: cardW - 32, height: 54,
+        rx: 10,
+        fill: isDark ? "rgba(13,148,136,0.22)" : "rgba(13,148,136,0.13)",
+        stroke: "#0d9488", "stroke-width": "1.6"
+      }));
+
+      const cubeRootTxt = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 111,
+        "text-anchor": "middle", fill: "#0d9488",
+        "font-size": "20", "font-weight": "800"
+      });
+      cubeRootTxt.textContent = `∛${V} = ${a}`;
+      nodes.push(cubeRootTxt);
+
+      const volFormula = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 160,
+        "text-anchor": "middle", fill: "#d97706",
+        "font-size": "13", "font-weight": "800"
+      });
+      volFormula.textContent = `V = ${a}³ = ${V}`;
+      nodes.push(volFormula);
+
+      const edgeInfo = createSvgEl("text", {
+        x: cardX + cardW / 2, y: cardY + 185,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "12", "font-weight": "700"
+      });
+      edgeInfo.textContent = `${a} × ${a} × ${a} = ${V}`;
+      nodes.push(edgeInfo);
+
+      const botTxt = createSvgEl("text", {
+        x: 330, y: 330,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "13.5", "font-weight": "700"
+      });
+      botTxt.textContent = highlightedItem
+        ? `(${highlightedItem.x + 1}, ${highlightedItem.y + 1}, ${highlightedItem.z + 1}) · ${a}³ = ${V}`
+        : `a³ = ${a} × ${a} × ${a} = ${V}   ·   ∛${V} = ${a}`;
+      nodes.push(botTxt);
+
+      $("stepScrubber").max = maxS;
+      $("stepScrubber").value = visibleLayers;
+      $("stepStatusLabel").textContent = `${visibleLayers} / ${maxS}`;
+
+      const gWrap = createSvgEl("g", { "data-epoch": String(animEpoch) });
+      gWrap.replaceChildren(...nodes);
+      svg.replaceChildren(gWrap);
+    }
+
+    function renderGrowthAndRootModel() {
+      const svg = $("svgStage");
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const textCol = isDark ? "#f8fafc" : "#0f172a";
+      const mutedCol = isDark ? "#94a3b8" : "#475569";
+      const axisCol = isDark ? "#64748b" : "#94a3b8";
+
+      const { base, exp, powers, powerVal, areaS, lowerInt, upperInt, lowerSq, upperSq, isExactRoot, rootVal } = analysis;
+      const maxS = getMaxSteps();
+      const shownExp = Math.min(currentStep, exp);
+      const visiblePowers = powers.slice(0, shownExp + 1);
+
+      const nodes = [];
+
+      // Top section: Exponential Growth Tower (a^0, a^1, ..., a^n)
+      const topTitle = createSvgEl("text", {
+        x: 330, y: 22,
+        "text-anchor": "middle", fill: textCol,
+        "font-size": "14.5", "font-weight": "800"
+      });
+      const curPowObj = visiblePowers[visiblePowers.length - 1];
+      topTitle.textContent = `${base}${formatSuperscript(curPowObj.k)} = ${curPowObj.val}   (a = ${base}, n = ${exp} → ${base}${formatSuperscript(exp)} = ${powerVal})`;
+      nodes.push(topTitle);
+
+      const barBaseY = 172;
+      const maxBarH = 112;
+      const maxVal = Math.max(1, powerVal);
+      const slotCount = exp + 1;
+      const areaLeft = 65, areaRight = 595;
+      const slotW = (areaRight - areaLeft) / slotCount;
+      const barW = Math.min(54, slotW * 0.56);
+
+      // Baseline for bars
+      nodes.push(createSvgEl("line", {
+        x1: areaLeft - 10, y1: barBaseY, x2: areaRight + 10, y2: barBaseY,
+        stroke: axisCol, "stroke-width": "2"
+      }));
+
+      visiblePowers.forEach((pItem, idx) => {
+        const cx = areaLeft + slotW * (idx + 0.5);
+        const h = Math.max(12, Math.round((pItem.val / maxVal) * maxBarH));
+        const by = barBaseY - h;
+        const isLatest = idx === visiblePowers.length - 1;
+        const isHl = highlightedItem && highlightedItem.k === pItem.k;
+
+        const rect = createSvgEl("rect", {
+          x: cx - barW / 2, y: by, width: barW, height: h,
+          rx: 6,
+          fill: isHl ? "#0d9488" : (isLatest ? "#f59e0b" : "#2563eb"),
+          class: isLatest ? "svg-interactive anim-pop" : "svg-interactive"
+        });
+        rect.onclick = () => {
+          stopPlayback();
+          highlightedItem = isHl ? null : { k: pItem.k, val: pItem.val };
+          SoundFX.cellTap(pItem.k + 2);
+          renderGrowthAndRootModel();
+        };
+        nodes.push(rect);
+
+        // Value label above bar
+        const valLbl = createSvgEl("text", {
+          x: cx, y: by - 6,
+          "text-anchor": "middle",
+          fill: isLatest ? "#d97706" : textCol,
+          "font-size": "12", "font-weight": "800"
+        });
+        valLbl.textContent = String(pItem.val);
+        nodes.push(valLbl);
+
+        // Exponent label below baseline
+        const expLbl = createSvgEl("text", {
+          x: cx, y: barBaseY + 16,
+          "text-anchor": "middle", fill: mutedCol,
+          "font-size": "12", "font-weight": "800"
+        });
+        expLbl.textContent = `${base}${formatSuperscript(pItem.k)}`;
+        nodes.push(expLbl);
+
+        // Multiplicative jump arc (×a) from previous bar
+        if (idx > 0) {
+          const prevCx = areaLeft + slotW * (idx - 0.5);
+          const midX = (prevCx + cx) / 2;
+          const arcY = 42;
+          nodes.push(createSvgEl("path", {
+            d: `M ${prevCx} ${arcY + 12} Q ${midX} ${arcY - 8} ${cx} ${arcY + 12}`,
+            fill: "none", stroke: "#0d9488", "stroke-width": "1.8",
+            class: isLatest ? "anim-arc" : ""
+          }));
+          const mulLbl = createSvgEl("text", {
+            x: midX, y: arcY - 2,
+            "text-anchor": "middle", fill: "#0d9488",
+            "font-size": "10.5", "font-weight": "800"
+          });
+          mulLbl.textContent = `×${base}`;
+          nodes.push(mulLbl);
+        }
+      });
+
+      // Divider line between Power Growth and Square Root Number-Line Bracket
+      nodes.push(createSvgEl("line", {
+        x1: 45, y1: 204, x2: 615, y2: 204,
+        stroke: axisCol, "stroke-width": "1.4", "stroke-dasharray": "5 4"
+      }));
+
+      // Bottom section: Square Root Number Line & Bounding Bracket (√lowerSq ≤ √S ≤ √upperSq)
+      const rootHeader = createSvgEl("text", {
+        x: 330, y: 226,
+        "text-anchor": "middle", fill: "#0d9488",
+        "font-size": "14", "font-weight": "800"
+      });
+      rootHeader.textContent = isExactRoot
+        ? `√${areaS} = ${rootVal}   (${rootVal}² = ${areaS})`
+        : `√${lowerSq} = ${lowerInt}  <  √${areaS} ≈ ${rootVal}  <  √${upperSq} = ${upperInt}`;
+      nodes.push(rootHeader);
+
+      const lineX1 = 80, lineX2 = 580, lineY = 272;
+      nodes.push(createSvgEl("line", {
+        x1: lineX1, y1: lineY, x2: lineX2, y2: lineY,
+        stroke: axisCol, "stroke-width": "2.6", "stroke-linecap": "round"
+      }));
+
+      // Integer ticks from 0 to 10
+      for (let k = 0; k <= 10; k++) {
+        const tx = lineX1 + (k / 10) * (lineX2 - lineX1);
+        const isBound = k === lowerInt || k === upperInt;
+        nodes.push(createSvgEl("line", {
+          x1: tx, y1: lineY - 7, x2: tx, y2: lineY + 7,
+          stroke: isBound ? "#0d9488" : textCol,
+          "stroke-width": isBound ? "2.8" : "1.8"
+        }));
+        const kLbl = createSvgEl("text", {
+          x: tx, y: lineY + 23,
+          "text-anchor": "middle",
+          fill: isBound ? "#0d9488" : mutedCol,
+          "font-size": isBound ? "13" : "11.5",
+          "font-weight": "800"
+        });
+        kLbl.textContent = String(k);
+        nodes.push(kLbl);
+      }
+
+      // Marker for √S on the 0..10 number line
+      const sqrtPos = Math.sqrt(areaS);
+      const sx = lineX1 + (sqrtPos / 10) * (lineX2 - lineX1);
+      nodes.push(createSvgEl("circle", {
+        cx: sx, cy: lineY, r: 13,
+        fill: "none", stroke: "#f59e0b", "stroke-width": "2.2",
+        class: "anim-halo"
+      }));
+      nodes.push(createSvgEl("circle", {
+        cx: sx, cy: lineY, r: 7.5,
+        fill: "#f59e0b",
+        class: "anim-pop"
+      }));
+
+      const pinLbl = createSvgEl("text", {
+        x: sx, y: lineY - 16,
+        "text-anchor": "middle", fill: isDark ? "#fbbf24" : "#b45309",
+        "font-size": "12", "font-weight": "800"
+      });
+      pinLbl.textContent = `√${areaS}`;
+      nodes.push(pinLbl);
+
+      const botTxt = createSvgEl("text", {
+        x: 330, y: 334,
+        "text-anchor": "middle", fill: mutedCol,
+        "font-size": "13", "font-weight": "700"
+      });
+      botTxt.textContent = highlightedItem
+        ? `${base}${formatSuperscript(highlightedItem.k)} = ${highlightedItem.val}`
+        : `${base}${formatSuperscript(exp)} = ${powerVal}   ·   ${lowerSq} ≤ ${areaS} ≤ ${upperSq}`;
+      nodes.push(botTxt);
+
+      $("stepScrubber").max = maxS;
+      $("stepScrubber").value = shownExp;
+      $("stepStatusLabel").textContent = `${shownExp} / ${maxS}`;
+
+      const gWrap = createSvgEl("g", { "data-epoch": String(animEpoch) });
+      gWrap.replaceChildren(...nodes);
+      svg.replaceChildren(gWrap);
+    }
+
+    function renderVisualStage() {
+      if (state.mode === "square") renderSquareModel();
+      else if (state.mode === "cube") renderCubeModel();
+      else renderGrowthAndRootModel();
+    }
+
+    /* ------------------------------------------------------------------------
+       6. UI Synchronization
+       ------------------------------------------------------------------------ */
+    function syncBoundsForMode(mode) {
+      if (mode === "square") {
+        $("inputBase").min = $("rangeBase").min = 1;
+        $("inputBase").max = $("rangeBase").max = 12;
+        $("labelBase").textContent = i18n[lang].labelSide;
+        $("groupExp").hidden = true;
+        $("groupArea").hidden = true;
+      } else if (mode === "cube") {
+        $("inputBase").min = $("rangeBase").min = 1;
+        $("inputBase").max = $("rangeBase").max = 6;
+        $("labelBase").textContent = i18n[lang].labelEdge;
+        $("groupExp").hidden = true;
+        $("groupArea").hidden = true;
+      } else {
+        $("inputBase").min = $("rangeBase").min = 1;
+        $("inputBase").max = $("rangeBase").max = 6;
+        $("labelBase").textContent = i18n[lang].labelBase;
+        $("groupExp").hidden = false;
+        $("groupArea").hidden = false;
+        $("labelExp").textContent = i18n[lang].labelExp;
+        $("labelArea").textContent = i18n[lang].labelArea;
+      }
+    }
+
+    function buildStepsText(res) {
+      if (res.mode === "square") {
+        return [
+          `a = ${res.base} → a² = ${res.base} × ${res.base} = ${res.powerVal}`,
+          `${res.oddTerms.join(" + ")} = ${res.powerVal}`,
+          `√${res.powerVal} = ${res.rootVal}`
+        ];
+      }
+      if (res.mode === "cube") {
+        return [
+          `a = ${res.base} → a² = ${res.layerArea}`,
+          `V = a³ = ${res.base} × ${res.layerArea} = ${res.powerVal}`,
+          `∛${res.powerVal} = ${res.rootVal}`
+        ];
+      }
+      const chain = res.powers.map(p => `${res.base}${formatSuperscript(p.k)}=${p.val}`).join(" → ");
+      const rootStep = res.isExactRoot
+        ? `√${res.areaS} = ${res.rootVal} (${res.rootVal}² = ${res.areaS})`
+        : `${res.lowerSq} < ${res.areaS} < ${res.upperSq}  ⇒  ${res.lowerInt} < √${res.areaS} ≈ ${res.rootVal} < ${res.upperInt}`;
+      return [
+        chain,
+        rootStep
+      ];
+    }
+
+    function renderUI(syncInputs = true) {
+      const t = i18n[lang];
+      syncBoundsForMode(state.mode);
+      analysis = evaluateModel(state.mode, state.base, state.exp, state.areaS);
+
+      if (syncInputs) {
+        $("modeSelect").value = state.mode;
+        $("inputBase").value = $("rangeBase").value = state.base;
+        $("badgeBase").textContent = state.base;
+        $("inputExp").value = $("rangeExp").value = state.exp;
+        $("badgeExp").textContent = state.exp;
+        $("inputArea").value = $("rangeArea").value = state.areaS;
+        $("badgeArea").textContent = state.areaS;
+        $("inputError").textContent = "";
+      }
+
+      $("undoBtn").disabled = history.length === 0;
+      $("redoBtn").disabled = future.length === 0;
+
+      // Headline & Classification Pill
+      const pill = $("relPill");
+      if (state.mode === "square") {
+        pill.className = "rel-pill exact";
+        pill.textContent = t.pillExactSq;
+        $("mainHeadline").textContent = `${analysis.base}² = ${analysis.powerVal}   ⇔   √${analysis.powerVal} = ${analysis.rootVal}`;
+        $("visualNote").textContent = t.noteSquare;
+        $("powValue").textContent = `${analysis.base}² = ${analysis.powerVal}`;
+        $("powDetail").textContent = `${analysis.base} × ${analysis.base} = ${analysis.powerVal}`;
+        $("rootValue").textContent = `√${analysis.powerVal} = ${analysis.rootVal}`;
+        $("rootDetail").textContent = `${analysis.rootVal}² = ${analysis.powerVal}`;
+        $("factInverse").textContent = `${t.factInverse}: √(${analysis.base}²) = ${analysis.base}`;
+        $("factGrowth").textContent = `${t.factGrowth}: 1 + 3 + … + ${2 * analysis.base - 1} = ${analysis.powerVal}`;
+        $("factBounds").textContent = `${t.factBounds}: √${analysis.powerVal} = ${analysis.base}`;
+      } else if (state.mode === "cube") {
+        pill.className = "rel-pill exact";
+        pill.textContent = t.pillExactCube;
+        $("mainHeadline").textContent = `${analysis.base}³ = ${analysis.powerVal}   ⇔   ∛${analysis.powerVal} = ${analysis.rootVal}`;
+        $("visualNote").textContent = t.noteCube;
+        $("powValue").textContent = `${analysis.base}³ = ${analysis.powerVal}`;
+        $("powDetail").textContent = `${analysis.base} × ${analysis.base} × ${analysis.base} = ${analysis.powerVal}`;
+        $("rootValue").textContent = `∛${analysis.powerVal} = ${analysis.rootVal}`;
+        $("rootDetail").textContent = `${analysis.rootVal}³ = ${analysis.powerVal}`;
+        $("factInverse").textContent = `${t.factInverse}: ∛(${analysis.base}³) = ${analysis.base}`;
+        $("factGrowth").textContent = `${t.factGrowth}: ${analysis.base} × ${analysis.base}² = ${analysis.powerVal}`;
+        $("factBounds").textContent = `${t.factBounds}: ∛${analysis.powerVal} = ${analysis.base}`;
+      } else {
+        pill.className = analysis.isExactRoot ? "rel-pill exact" : "rel-pill approx";
+        pill.textContent = analysis.isExactRoot ? t.pillExactSq : t.pillApproxRoot;
+        $("mainHeadline").textContent = `${analysis.base}${formatSuperscript(analysis.exp)} = ${analysis.powerVal}   |   √${analysis.areaS} ${analysis.isExactRoot ? "=" : "≈"} ${analysis.rootVal}`;
+        $("visualNote").textContent = t.noteGrowth;
+        $("powValue").textContent = `${analysis.base}${formatSuperscript(analysis.exp)} = ${analysis.powerVal}`;
+        $("powDetail").textContent = analysis.exp === 0
+          ? `${analysis.base}⁰ = 1`
+          : `${Array(analysis.exp).fill(analysis.base).join(" × ")} = ${analysis.powerVal}`;
+        $("rootValue").textContent = `√${analysis.areaS} ${analysis.isExactRoot ? "=" : "≈"} ${analysis.rootVal}`;
+        $("rootDetail").textContent = analysis.isExactRoot
+          ? `${analysis.rootVal}² = ${analysis.areaS}`
+          : `${analysis.lowerInt} < √${analysis.areaS} < ${analysis.upperInt}`;
+        $("factInverse").textContent = `${t.factInverse}: ${analysis.base}${formatSuperscript(analysis.exp)} = ${analysis.powerVal}`;
+        $("factGrowth").textContent = `${t.factGrowth}: ×${analysis.base}`;
+        $("factBounds").textContent = `${t.factBounds}: ${analysis.lowerSq} ≤ ${analysis.areaS} ≤ ${analysis.upperSq}`;
+      }
+
+      $("stepsTitle").textContent = t.stepsTitle;
+      $("stepsList").replaceChildren(...buildStepsText(analysis).map(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        return li;
+      }));
+
+      // Experiment log
+      $("experimentLog").replaceChildren(...expLog.map(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.time} · [${item.mode}] ${item.summary}`;
+        return li;
+      }));
+
+      renderVisualStage();
+    }
+
+    function commitState(next, animate = false) {
+      const check = evaluateModel(next.mode, next.base, next.exp, next.areaS);
+      history.push({ ...state });
+      if (history.length > 100) history.shift();
+      future.length = 0;
+      state = { ...next };
+      analysis = check;
+      highlightedItem = null;
+
+      const summary = state.mode === "square"
+        ? `${state.base}²=${check.powerVal}, √${check.powerVal}=${check.rootVal}`
+        : (state.mode === "cube"
+          ? `${state.base}³=${check.powerVal}, ∛${check.powerVal}=${check.rootVal}`
+          : `${state.base}^${state.exp}=${check.powerVal}, √${state.areaS}≈${check.rootVal}`);
+
+      expLog.unshift({
+        time: new Date().toLocaleTimeString(),
+        mode: state.mode,
+        base: state.base,
+        exp: state.exp,
+        areaS: state.areaS,
+        powerVal: check.powerVal,
+        rootVal: check.rootVal,
+        summary
+      });
+      if (expLog.length > 100) expLog.pop();
+
+      currentStep = animate ? 1 : getMaxSteps();
+      animEpoch++;
+      renderUI(true);
+      if (animate) startPlayback();
+    }
+
+    function tryApply(mode, base, exp, areaS, animate = false) {
+      stopPlayback();
+      try {
+        commitState({ mode, base, exp, areaS }, animate);
+      } catch (_) {
+        SoundFX.wrong();
+        $("inputError").textContent = i18n[lang].errRange;
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       7. Assessment Quiz Engine
+       ------------------------------------------------------------------------ */
+    function renderQuiz() {
+      const qs = quizData[lang];
+      const wrap = $("questionsWrap");
+      wrap.replaceChildren(...qs.map(([prompt, options, correct, explanation], i) => {
+        const card = document.createElement("section");
+        card.className = "quiz-card";
+        const h3 = document.createElement("h3");
+        h3.id = "q-" + i;
+        h3.textContent = `${i + 1}. ${prompt}`;
+        const group = document.createElement("div");
+        group.className = "quiz-choices";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", h3.id);
+        const fb = document.createElement("p");
+        fb.className = "quiz-feedback";
+        fb.setAttribute("role", "status");
+
+        const updateFb = sel => {
+          fb.textContent = sel === undefined ? "" : (sel === correct ? "✓ " : "✗ ") + explanation;
+          fb.style.color = sel === correct ? "var(--lab-teal)" : "var(--lab-amber)";
+        };
+
+        options.forEach((opt, idx) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = h3.id;
+          input.checked = quizAnswers.get(i) === idx;
+          input.onchange = () => {
+            quizAnswers.set(i, idx);
+            updateFb(idx);
+            if (idx === correct) SoundFX.harmony();
+            else SoundFX.wrong();
+            $("progressBar").value = quizAnswers.size;
+            $("quizProgress").textContent = `${quizAnswers.size} / ${qs.length}`;
+          };
+          label.append(input, document.createTextNode(opt));
+          group.append(label);
+        });
+
+        updateFb(quizAnswers.get(i));
+        card.append(h3, group, fb);
+        return card;
+      }));
+      $("progressBar").max = qs.length;
+      $("progressBar").value = quizAnswers.size;
+      $("quizProgress").textContent = `${quizAnswers.size} / ${qs.length}`;
+    }
+
+    /* ------------------------------------------------------------------------
+       8. Tabs, Localization, Theme & Origin-Checked postMessage
+       ------------------------------------------------------------------------ */
+    function setupTabs() {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      function activate(tab) {
+        tabs.forEach(btn => {
+          const active = btn === tab;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+          $(btn.getAttribute("aria-controls")).hidden = !active;
+        });
+        SoundFX.click();
+      }
+      tabs.forEach((tab, i) => {
+        tab.onclick = () => activate(tab);
+        tab.onkeydown = e => {
+          const next = {
+            ArrowRight: (i + 1) % tabs.length,
+            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+            Home: 0, End: tabs.length - 1
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          activate(tabs[next]);
+          tabs[next].focus();
+        };
+      });
+    }
+
+    const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+    const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+    function applyLangTheme(nextLang, nextTheme) {
+      if (ALLOWED_LANGS.has(nextLang)) {
+        lang = nextLang;
+        document.documentElement.lang = lang;
+      }
+      if (ALLOWED_THEMES.has(nextTheme)) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      const t = i18n[lang];
+      document.title = t.title + " · MathKAA";
+      document.querySelectorAll("[data-text]").forEach(el => {
+        if (t[el.dataset.text] !== undefined) el.textContent = t[el.dataset.text];
+      });
+      $("legendBase").textContent = t.legendBase;
+      $("legendRoot").textContent = t.legendRoot;
+      $("legendActive").textContent = t.legendActive;
+
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+      $("themeBtn").setAttribute("aria-pressed", String(isDark));
+      updatePlayBtn();
+      renderQuiz();
+      renderUI(false);
+    }
+
+    function downloadFile(name, type, content) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ------------------------------------------------------------------------
+       9. Event Bindings & Bootstrap
+       ------------------------------------------------------------------------ */
+    $("modeSelect").onchange = () => {
+      SoundFX.click();
+      const nextMode = $("modeSelect").value;
+      const maxB = nextMode === "square" ? 12 : 6;
+      const clampedBase = Math.min(maxB, Math.max(1, $("inputBase").valueAsNumber || state.base));
+      tryApply(nextMode, clampedBase, state.exp, state.areaS, true);
+    };
+
+    $("controlsForm").onsubmit = e => {
+      e.preventDefault();
+      SoundFX.click();
+      tryApply(
+        $("modeSelect").value,
+        $("inputBase").valueAsNumber,
+        $("inputExp").valueAsNumber,
+        $("inputArea").valueAsNumber,
+        true
+      );
+    };
+
+    $("rangeBase").oninput = () => {
+      $("inputBase").value = $("rangeBase").value;
+      $("badgeBase").textContent = $("rangeBase").value;
+      tryApply($("modeSelect").value, $("inputBase").valueAsNumber, $("inputExp").valueAsNumber, $("inputArea").valueAsNumber, false);
+    };
+
+    $("rangeExp").oninput = () => {
+      $("inputExp").value = $("rangeExp").value;
+      $("badgeExp").textContent = $("rangeExp").value;
+      tryApply($("modeSelect").value, $("inputBase").valueAsNumber, $("inputExp").valueAsNumber, $("inputArea").valueAsNumber, false);
+    };
+
+    $("rangeArea").oninput = () => {
+      $("inputArea").value = $("rangeArea").value;
+      $("badgeArea").textContent = $("rangeArea").value;
+      tryApply($("modeSelect").value, $("inputBase").valueAsNumber, $("inputExp").valueAsNumber, $("inputArea").valueAsNumber, false);
+    };
+
+    $("presetSq5").onclick = () => { SoundFX.click(); tryApply("square", 5, state.exp, 25, true); };
+    $("presetCube3").onclick = () => { SoundFX.click(); tryApply("cube", 3, state.exp, state.areaS, true); };
+    $("presetPow2").onclick = () => { SoundFX.click(); tryApply("growth", 2, 5, state.areaS, true); };
+    $("presetRoot20").onclick = () => { SoundFX.click(); tryApply("growth", 2, 4, 20, true); };
+
+    $("playAnimBtn").onclick = () => {
+      if (playTimer) stopPlayback();
+      else startPlayback();
+    };
+
+    $("stepAnimBtn").onclick = () => {
+      stopPlayback();
+      const maxS = getMaxSteps();
+      const nextS = currentStep < maxS ? currentStep + 1 : 1;
+      SoundFX.stepTone(nextS);
+      applyStep(nextS);
+    };
+
+    $("stepScrubber").oninput = () => {
+      stopPlayback();
+      applyStep(Number($("stepScrubber").value));
+    };
+
+    $("undoBtn").onclick = () => {
+      if (!history.length) return;
+      stopPlayback();
+      future.push({ ...state });
+      state = history.pop();
+      currentStep = getMaxSteps();
+      SoundFX.click();
+      renderUI(true);
+    };
+
+    $("redoBtn").onclick = () => {
+      if (!future.length) return;
+      stopPlayback();
+      history.push({ ...state });
+      state = future.pop();
+      currentStep = getMaxSteps();
+      SoundFX.click();
+      renderUI(true);
+    };
+
+    $("resetBtn").onclick = () => {
+      SoundFX.click();
+      commitState({ ...initialState }, false);
+    };
+
+    $("randomBtn").onclick = () => {
+      const maxB = state.mode === "square" ? 12 : 6;
+      const rb = Math.floor(Math.random() * maxB) + 1;
+      const re = Math.floor(Math.random() * 6);
+      const ra = Math.floor(Math.random() * 99) + 2;
+      SoundFX.click();
+      tryApply(state.mode, rb, re, ra, true);
+    };
+
+    $("svgExportBtn").onclick = () => {
+      SoundFX.click();
+      const svgMarkup = new XMLSerializer().serializeToString($("svgStage"));
+      downloadFile(`lab-010-${state.mode}-${state.base}.svg`, "image/svg+xml;charset=utf-8", svgMarkup);
+    };
+
+    $("csvBtn").onclick = () => {
+      SoundFX.click();
+      const rows = expLog.map(r => [r.time, r.mode, r.base, r.exp, r.areaS, r.powerVal, r.rootVal].join(","));
+      downloadFile("lab-010-experiments.csv", "text/csv;charset=utf-8", "time,mode,base,exp,area_S,power_value,root_value\n" + rows.join("\n"));
+    };
+
+    const targetOrigin = location.origin === "null" ? "*" : location.origin;
+
+    $("returnLabBtn").onclick = () => {
+      SoundFX.click();
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-010" }, targetOrigin);
+      }
+      $("returnStatus").textContent = i18n[lang].returnDone;
+    };
+
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => {
+        SoundFX.click();
+        applyLangTheme(btn.dataset.lang, document.documentElement.getAttribute("data-theme"));
+      };
+    });
+
+    $("soundBtn").onclick = () => {
+      const on = SoundFX.toggle();
+      $("soundBtn").textContent = on ? "🔊" : "🔇";
+      $("soundBtn").setAttribute("aria-pressed", String(on));
+    };
+
+    $("themeBtn").onclick = () => {
+      SoundFX.click();
+      const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyLangTheme(lang, nextTheme);
+    };
+
+    $("fullscreenBtn").onclick = () => {
+      SoundFX.click();
+      const root = $("labRoot");
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => root.classList.toggle("is-maximized"));
+      } else {
+        root.classList.toggle("is-maximized");
+      }
+    };
+
+    window.addEventListener("message", event => {
+      if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) return;
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+        applyLangTheme(data.lang, document.documentElement.getAttribute("data-theme"));
+      } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+        applyLangTheme(lang, data.theme);
+      }
+    });
+
+    window.onload = function () {
+      setupTabs();
+      const params = new URLSearchParams(window.location.search || "");
+      const qLang = ALLOWED_LANGS.has(params.get("lang")) ? params.get("lang") : "kaa";
+      const qTheme = ALLOWED_THEMES.has(params.get("theme")) ? params.get("theme") : "light";
+      applyLangTheme(qLang, qTheme);
+      currentStep = getMaxSteps();
+      renderUI(true);
+    };
+  })();
+  </script>
+</body>
+</html>

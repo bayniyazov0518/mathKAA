@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-014">
+  <meta name="mathkaa-lab-category" content="02-fractions">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>LAB-014: Bólsheklerdi qısqartıw hám keńeytiw — MathKAA</title>
+  <style>
+    /* ==========================================================================
+       MathKAA Standalone Laboratory v1.1.0 — Design Tokens & Theme System
+       Brand Palette: Blue #2563EB | Teal #0D9488 | Amber #F59E0B | Navy #0F172A
+       ========================================================================== */
+    :root {
+      --lab-blue: #2563EB;
+      --lab-blue-soft: rgba(37, 99, 235, 0.12);
+      --lab-teal: #0D9488;
+      --lab-teal-soft: rgba(13, 148, 136, 0.14);
+      --lab-amber: #F59E0B;
+      --lab-amber-soft: rgba(245, 158, 11, 0.16);
+      --lab-navy: #0F172A;
+
+      --lab-bg: #F1F5F9;
+      --lab-surface: #FFFFFF;
+      --lab-surface-alt: #F8FAFC;
+      --lab-border: #CBD5E1;
+      --lab-text: #0F172A;
+      --lab-muted: #475569;
+      --lab-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --lab-radius: 14px;
+      --lab-radius-sm: 10px;
+      --lab-slice-empty: #E2E8F0;
+      --lab-slice-stroke: #94A3B8;
+      --lab-danger: #DC2626;
+      --lab-success: #059669;
+    }
+
+    html[data-theme="dark"] {
+      --lab-bg: #090E1A;
+      --lab-surface: #0F172A;
+      --lab-surface-alt: #1E293B;
+      --lab-border: #334155;
+      --lab-text: #F8FAFC;
+      --lab-muted: #94A3B8;
+      --lab-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --lab-slice-empty: #1E293B;
+      --lab-slice-stroke: #475569;
+      --lab-blue-soft: rgba(37, 99, 235, 0.22);
+      --lab-teal-soft: rgba(13, 148, 136, 0.22);
+      --lab-amber-soft: rgba(245, 158, 11, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--lab-bg);
+      color: var(--lab-text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .kaalab-standalone-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem;
+    }
+
+    /* Header & Brand Strip */
+    .lab-header {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--lab-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lab-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--lab-blue) 0%, var(--lab-teal) 52%, var(--lab-amber) 100%);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand-eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--lab-blue);
+    }
+
+    .tri-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .tri-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .grade-pill {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .lab-title {
+      font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--lab-text);
+    }
+
+    .lab-subtitle {
+      font-size: 0.88rem;
+      color: var(--lab-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 2px;
+    }
+
+    .lang-btn, .icon-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--lab-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover, .icon-btn:hover {
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    .icon-btn {
+      background: var(--lab-surface-alt);
+      border-color: var(--lab-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* 6-Tab Navigation */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.85rem 0;
+      padding: 0.4rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      box-shadow: var(--lab-shadow);
+    }
+
+    .lab-tabs [role="tab"] {
+      flex: 1 1 auto;
+      min-width: 110px;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--lab-radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--lab-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .lab-tabs [role="tab"]:hover {
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .lab-tabs [role="tab"][aria-selected="true"] {
+      background: linear-gradient(135deg, var(--lab-blue), #1D4ED8);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    [role="tabpanel"][hidden], button[hidden] {
+      display: none !important;
+    }
+
+    /* Studio Cards & Grid */
+    .studio-card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 1rem;
+      box-shadow: var(--lab-shadow);
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+      padding: 0.7rem 0.95rem;
+    }
+
+    .action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--lab-radius-sm);
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lab-blue), #1D4ED8);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1D4ED8, #1E40AF);
+      color: #FFFFFF;
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--lab-teal), #0F766E);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0F766E, #115E59);
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: var(--lab-amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #B45309;
+    }
+
+    html[data-theme="dark"] .btn-amber {
+      color: #FBBF24;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(305px, 375px) minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Parameter Sliders Panel */
+    .param-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .section-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--lab-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Equivalent Fraction Hero Card */
+    .equiv-hero {
+      border-radius: var(--lab-radius);
+      padding: 0.85rem 0.75rem;
+      border: 1.5px solid var(--lab-blue);
+      background: linear-gradient(135deg, var(--lab-teal-soft), var(--lab-blue-soft));
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0.4rem;
+    }
+
+    .frac-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.65rem;
+      line-height: 1.08;
+      min-width: 44px;
+    }
+
+    .frac-stack .num-base {
+      color: var(--lab-teal);
+      padding: 0 0.25rem;
+    }
+
+    .frac-stack .den-base {
+      color: var(--lab-teal);
+      padding: 0 0.25rem;
+    }
+
+    .frac-stack .num-exp {
+      color: var(--lab-blue);
+      padding: 0 0.25rem;
+    }
+
+    .frac-stack .den-exp {
+      color: var(--lab-blue);
+      padding: 0 0.25rem;
+    }
+
+    .frac-stack .bar {
+      width: 100%;
+      height: 3.5px;
+      background: var(--lab-text);
+      border-radius: 999px;
+      margin: 4px 0;
+    }
+
+    .op-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .op-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+    }
+
+    .op-pill.expand {
+      color: var(--lab-blue);
+      border-color: var(--lab-blue);
+    }
+
+    .op-pill.simplify {
+      color: var(--lab-teal);
+      border-color: var(--lab-teal);
+    }
+
+    .slider-box {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.7rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .slider-val-pill {
+      padding: 0.14rem 0.58rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .pill-teal {
+      background: var(--lab-teal);
+      color: #FFFFFF;
+    }
+
+    .pill-blue {
+      background: var(--lab-blue);
+      color: #FFFFFF;
+    }
+
+    .pill-amber {
+      background: var(--lab-amber);
+      color: #0F172A;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--lab-slice-empty);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: var(--lab-blue);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].range-teal::-webkit-slider-thumb {
+      background: var(--lab-teal);
+    }
+
+    input[type="range"].range-amber::-webkit-slider-thumb {
+      background: var(--lab-amber);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--lab-blue);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].range-teal::-moz-range-thumb {
+      background: var(--lab-teal);
+    }
+
+    input[type="range"].range-amber::-moz-range-thumb {
+      background: var(--lab-amber);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .stepper-btn {
+      flex: 1;
+      padding: 0.32rem 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .stepper-btn:hover {
+      background: var(--lab-blue-soft);
+      border-color: var(--lab-blue);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.36rem;
+    }
+
+    .preset-btn {
+      padding: 0.42rem 0.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+      color: var(--lab-text);
+      font-weight: 700;
+      font-size: 0.81rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--lab-blue);
+      color: #FFFFFF;
+      border-color: var(--lab-blue);
+    }
+
+    /* Visual Stage & Model Switcher */
+    .visual-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .model-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      background: var(--lab-surface-alt);
+      padding: 0.35rem;
+      border-radius: var(--lab-radius-sm);
+      border: 1px solid var(--lab-border);
+    }
+
+    .model-tab {
+      padding: 0.55rem 0.45rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--lab-muted);
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .model-tab[aria-pressed="true"] {
+      background: var(--lab-surface);
+      color: var(--lab-blue);
+      border-color: var(--lab-blue);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+    }
+
+    .stage-wrapper {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.75rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stage-toolbar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .stage-hint {
+      font-size: 0.8rem;
+      color: var(--lab-muted);
+    }
+
+    #equivSvg {
+      width: 100%;
+      max-height: 335px;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .interactive-piece {
+      cursor: pointer;
+      transition: transform 0.2s ease, fill 0.2s ease;
+    }
+
+    .interactive-piece:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Media Animation Player Bar */
+    .media-bar {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .media-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .media-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .media-status {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--lab-teal);
+    }
+
+    /* Insight Cards Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .insight-card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .insight-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lab-muted);
+    }
+
+    .insight-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--lab-text);
+    }
+
+    .insight-desc {
+      font-size: 0.83rem;
+      color: var(--lab-muted);
+    }
+
+    /* Theory, Experiment, Tasks, Assessment, Teacher Panels */
+    .content-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .formula-box {
+      background: var(--lab-surface-alt);
+      border-left: 4px solid var(--lab-blue);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.85rem 1rem;
+    }
+
+    .formula-box.teal {
+      border-left-color: var(--lab-teal);
+    }
+
+    .formula-box.amber {
+      border-left-color: var(--lab-amber);
+    }
+
+    .formula-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: var(--lab-text);
+    }
+
+    .formula-box p {
+      font-size: 0.88rem;
+      color: var(--lab-muted);
+    }
+
+    /* Experiment Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--lab-border);
+    }
+
+    th {
+      background: var(--lab-surface-alt);
+      font-weight: 800;
+    }
+
+    /* Exploration Missions (Tasks) */
+    .mission-card {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mission-card.solved {
+      border-color: var(--lab-success);
+      background: rgba(5, 150, 105, 0.08);
+    }
+
+    .mission-badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--lab-amber-soft);
+      color: #B45309;
+    }
+
+    html[data-theme="dark"] .mission-badge {
+      color: #FBBF24;
+    }
+
+    .mission-card.solved .mission-badge {
+      background: var(--lab-success);
+      color: #FFFFFF;
+    }
+
+    /* Assessment Quiz */
+    .quiz-item {
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius-sm);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--lab-success);
+      color: #FFFFFF;
+      border-color: var(--lab-success);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--lab-danger);
+      color: #FFFFFF;
+      border-color: var(--lab-danger);
+    }
+
+    progress {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    /* Toast Message */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--lab-navy);
+      color: #FFFFFF;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--lab-radius-sm);
+      border-left: 4px solid var(--lab-amber);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .lab-footer {
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--lab-radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--lab-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="kaalab-standalone-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="lab-header">
+      <div class="brand-block">
+        <div class="brand-eyebrow">
+          <span class="tri-dots" aria-hidden="true">
+            <span style="background:#2563EB"></span>
+            <span style="background:#0D9488"></span>
+            <span style="background:#F59E0B"></span>
+          </span>
+          <span>KAALab · MathKAA</span>
+          <span class="grade-pill" data-i18n="gradeBadge">5–6-klass · LAB-014</span>
+        </div>
+        <h1 class="lab-title" data-i18n="title">LAB-014: Bólsheklerdi qısqartıw hám keńeytiw</h1>
+        <p class="lab-subtitle" data-i18n="subtitle">Kór. Analizle. Anıqla. — Ekvivalent bólsheklerdi bólekler sanın ózgertip maydan teńligi arqalı dálillew</p>
+      </div>
+
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="kaa" aria-pressed="true">KAA</button>
+          <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span data-i18n="soundOn">Dawıs</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+          <span data-i18n="themeLabel">Tema</span>
+        </button>
+        <button type="button" class="icon-btn" id="fullscreenToggle" data-i18n="fullscreen">⛶ Tolıq ekran</button>
+      </div>
+    </header>
+
+    <!-- 6-Tab Navigation -->
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1" data-i18n="tabTheory">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0" data-i18n="tabSimulation">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1" data-i18n="tabExperiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-i18n="tabTasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1" data-i18n="tabAssessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1" data-i18n="tabTeacher">Muǵallimge</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="studio-card studio-actions">
+        <div class="action-cluster">
+          <button type="button" class="btn" id="undoBtn" disabled data-i18n="undo">↶ Artqa</button>
+          <button type="button" class="btn" id="redoBtn" disabled data-i18n="redo">↷ Aldıǵa</button>
+          <button type="button" class="btn" id="resetBtn" data-i18n="reset">↺ Qayta tiklew</button>
+          <button type="button" class="btn btn-amber" id="randomBtn" data-i18n="random">🎲 Tosınanlı</button>
+        </div>
+        <div class="action-cluster">
+          <button type="button" class="btn btn-teal" id="recordExpBtn" data-i18n="recordExp">➕ Tájiriybege jazıw</button>
+          <button type="button" class="btn" id="pngBtn">🖼 PNG</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Controls: Sliders & Two-Way Scaling -->
+        <aside class="studio-card param-panel">
+          <div class="section-heading">
+            <span data-i18n="paramsHeading">Bólshek parametrleri</span>
+            <span style="font-size:0.8rem;color:var(--lab-muted)">a/b = (a·k)/(b·k)</span>
+          </div>
+
+          <!-- Live Bi-directional Equivalence Hero Card -->
+          <div class="equiv-hero" aria-live="polite">
+            <div class="frac-stack" title="Tiykarǵı bólshek">
+              <span class="num-base" id="dispBaseNum">2</span>
+              <span class="bar"></span>
+              <span class="den-base" id="dispBaseDen">3</span>
+            </div>
+
+            <div class="op-badges">
+              <span class="op-pill expand" id="dispExpandBadge">× 3 ⟶</span>
+              <span style="font-weight:900;font-size:1.15rem;">=</span>
+              <span class="op-pill simplify" id="dispSimplifyBadge">⟵ ÷ 3</span>
+            </div>
+
+            <div class="frac-stack" title="Keńeytilgen ekvivalent bólshek">
+              <span class="num-exp" id="dispExpNum">6</span>
+              <span class="bar"></span>
+              <span class="den-exp" id="dispExpDen">9</span>
+            </div>
+          </div>
+
+          <!-- Base Numerator Slider (a) -->
+          <div class="slider-box">
+            <div class="slider-header">
+              <label for="numRange" style="color:var(--lab-teal)" data-i18n="numLabel">Tiykarǵı alım (a)</label>
+              <span class="slider-val-pill pill-teal" id="numValPill">2</span>
+            </div>
+            <input type="range" id="numRange" class="range-teal" min="1" max="8" step="1" value="2">
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" id="numDec">−1</button>
+              <button type="button" class="stepper-btn" data-a="1">1</button>
+              <button type="button" class="stepper-btn" data-a="2">2</button>
+              <button type="button" class="stepper-btn" data-a="3">3</button>
+              <button type="button" class="stepper-btn" data-a="4">4</button>
+              <button type="button" class="stepper-btn" id="numInc">+1</button>
+            </div>
+          </div>
+
+          <!-- Base Denominator Slider (b) -->
+          <div class="slider-box">
+            <div class="slider-header">
+              <label for="denRange" style="color:var(--lab-teal)" data-i18n="denLabel">Tiykarǵı bólim (b)</label>
+              <span class="slider-val-pill pill-teal" id="denValPill">3</span>
+            </div>
+            <input type="range" id="denRange" class="range-teal" min="2" max="8" step="1" value="3">
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" id="denDec">−1</button>
+              <button type="button" class="stepper-btn" data-b="2">2</button>
+              <button type="button" class="stepper-btn" data-b="3">3</button>
+              <button type="button" class="stepper-btn" data-b="4">4</button>
+              <button type="button" class="stepper-btn" data-b="5">5</button>
+              <button type="button" class="stepper-btn" id="denInc">+1</button>
+            </div>
+          </div>
+
+          <!-- Scale / Subdivision Factor Slider (k) -->
+          <div class="slider-box">
+            <div class="slider-header">
+              <label for="factorRange" style="color:var(--lab-blue)" data-i18n="factorLabel">Keńeytiw / qısqartıw eseligi (k)</label>
+              <span class="slider-val-pill pill-blue" id="factorValPill">×3</span>
+            </div>
+            <input type="range" id="factorRange" min="1" max="6" step="1" value="3">
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" data-k="1">×1</button>
+              <button type="button" class="stepper-btn" data-k="2">×2</button>
+              <button type="button" class="stepper-btn" data-k="3">×3</button>
+              <button type="button" class="stepper-btn" data-k="4">×4</button>
+              <button type="button" class="stepper-btn" data-k="5">×5</button>
+              <button type="button" class="stepper-btn" data-k="6">×6</button>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--lab-muted);margin-bottom:0.35rem;" data-i18n="presetsLabel">Tez úlgiler (Qısqartıw ⇄ Keńeytiw):</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-a="1" data-b="2" data-k="4">1/2 = 4/8</button>
+              <button type="button" class="preset-btn" data-a="2" data-b="3" data-k="3">2/3 = 6/9</button>
+              <button type="button" class="preset-btn" data-a="3" data-b="4" data-k="3">3/4 = 9/12</button>
+              <button type="button" class="preset-btn" data-a="2" data-b="5" data-k="2">2/5 = 4/10</button>
+              <button type="button" class="preset-btn" data-a="3" data-b="5" data-k="3">3/5 = 9/15</button>
+              <button type="button" class="preset-btn" data-a="1" data-b="4" data-k="5">1/4 = 5/20</button>
+              <button type="button" class="preset-btn" data-a="5" data-b="6" data-k="2">5/6 = 10/12</button>
+              <button type="button" class="preset-btn" data-a="3" data-b="8" data-k="2">3/8 = 6/16</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Visual Stage & Media Player -->
+        <div class="visual-column">
+          <div class="studio-card">
+            <!-- Model Switcher -->
+            <div class="model-switcher" role="group" aria-label="Visual Model">
+              <button type="button" class="model-tab" data-model="circles" aria-pressed="true" data-i18n="modelCircles">🍕 Dóńgelek sektorlar</button>
+              <button type="button" class="model-tab" data-model="grid" aria-pressed="false" data-i18n="modelGrid">🟦 Maydan panjarası (k qatar)</button>
+              <button type="button" class="model-tab" data-model="line" aria-pressed="false" data-i18n="modelLine">📏 Qos san kósheri [0..1]</button>
+            </div>
+
+            <!-- Interactive SVG Stage -->
+            <div class="stage-wrapper" style="margin-top:0.7rem;">
+              <div class="stage-toolbar">
+                <p class="stage-hint" data-i18n="stageHint">Bóleklerge basıń yamasa «EÚUB penen qısqartıw» túymesi arqalı eń ápiwayı túrge keltiriń!</p>
+                <button type="button" class="btn btn-teal" id="simplifyBtn" data-i18n="btnSimplify">✂️ EÚUB penen qısqartıw</button>
+              </div>
+              <svg id="equivSvg" viewBox="0 0 680 315" role="img" aria-label="Bólsheklerdi qısqartıw hám keńeytiw modeli"></svg>
+            </div>
+
+            <!-- Media Timeline & Animation Player -->
+            <div class="media-bar" style="margin-top:0.75rem;">
+              <div class="media-top-row">
+                <div class="media-controls">
+                  <button type="button" class="btn btn-primary" id="playPauseBtn" data-i18n="playAnim">▶ Animaciya</button>
+                  <button type="button" class="btn" id="stepBackBtn" title="Aldıńǵı qádem">⏮</button>
+                  <button type="button" class="btn" id="stepFwdBtn" title="Keyingi qádem">⏭</button>
+                </div>
+                <span class="media-status" id="mediaStatusText">Qádem: ×3 / ×3</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--lab-muted);" data-i18n="timelineLabel">Maydalaw qádemi:</span>
+                <input type="range" id="animScrubber" class="range-amber" min="1" max="3" step="1" value="3" aria-label="Animaciya qádemi">
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytical Insight Cards -->
+          <div class="insights-grid">
+            <article class="insight-card">
+              <span class="insight-label" data-i18n="insightExpandLabel">Keńeytiw (× k)</span>
+              <span class="insight-value" id="insightExpandVal" style="color:var(--lab-blue)">2/3 = (2×3)/(3×3) = 6/9</span>
+              <span class="insight-desc" id="insightExpandDesc">Hár 1 úles 3 kishi bólekke bólingende ulıwma maydan ózgermeydi.</span>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-label" data-i18n="insightSimpLabel">Qısqartıw (÷ EÚUB)</span>
+              <span class="insight-value" id="insightSimpVal" style="color:var(--lab-teal)">EÚUB(6, 9) = 3 → 6/9 = 2/3</span>
+              <span class="insight-desc" id="insightSimpDesc">Alımı hám bólimin eń úlken ortaq bóliwshige bólip qısqartamız.</span>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-label" data-i18n="insightAreaLabel">Maydan teńligi hám onlıq</span>
+              <span class="insight-value" id="insightAreaVal" style="color:var(--lab-amber)">S(2/3) = S(6/9) ≈ 0.667</span>
+              <span class="insight-desc" id="insightAreaDesc">Boyalǵan maydan úlesi: 66.7% (ekvivalent bólshekler).</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <h2 class="section-heading" data-i18n="theoryHeading">Bólshektiń tiykarǵı qásiyeti teoriyası (5–6-klass)</h2>
+        <p data-i18n="theoryIntro">Bólshektiń alımın da, bólimin de nólge teń emes birdey natural sanǵa kóbeytsek yamasa bólsek, berilgen bólshekke teń (ekvivalent) bólshek payda boladı.</p>
+
+        <div class="theory-grid">
+          <div class="formula-box">
+            <h3 data-i18n="thCard1Title">1. Bólshekti keńeytiw: a/b = (a·k)/(b·k)</h3>
+            <p data-i18n="thCard1Body">Bólshekti jańa bólimge keltiriw ushın onıń alımın da, bólimin de qosımsha kóbeytiwshi k ǵa kóbeytemiz. Mısalı, k = 3 bolǵanda: 2/3 = (2·3)/(3·3) = 6/9.</p>
+          </div>
+
+          <div class="formula-box teal">
+            <h3 data-i18n="thCard2Title">2. Bólshekti qısqartıw: A/B = (A÷d)/(B÷d)</h3>
+            <p data-i18n="thCard2Body">Bólshektiń alımı menen bólimin olardıń 1 den ózgeshe ortaq bóliwshisine (d) bóliw bólshekti qısqartıw dep ataladı. Eń tez jol — EÚUB(A, B) ǵa bóliw.</p>
+          </div>
+
+          <div class="formula-box amber">
+            <h3 data-i18n="thCard3Title">3. Qısqarmaytuǵın bólshek</h3>
+            <p data-i18n="thCard3Body">Alımı menen bólimi óz-ara ápiwayı sanlar bolǵan (EÚUB(a, b) = 1) bólshek qısqarmaytuǵın bólshek dep ataladı. Mısalı: 2/3, 3/4, 5/8.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+          <div>
+            <h2 class="section-heading" data-i18n="expHeading">Tájiriybe jurnalı</h2>
+            <p style="font-size:0.86rem;color:var(--lab-muted)" data-i18n="expDesc">Hár túrli bólsheklerdi keńeytiń yamasa qısqartıń hám «Tájiriybege jazıw» túymesi arqalı ekvivalentlik kestesin toltırıń.</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            <button type="button" class="btn btn-teal" id="csvExportBtn">📥 CSV eksport</button>
+            <button type="button" class="btn" id="clearExpBtn" data-i18n="clearLog">Tazalaw</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="colIrr">Qısqarmaytuǵın túri</th>
+                <th data-i18n="colFactor">Eselik (k)</th>
+                <th data-i18n="colExp">Keńeytilgen bólshek</th>
+                <th data-i18n="colGcd">EÚUB(A, B) &amp; Procent</th>
+              </tr>
+            </thead>
+            <tbody id="expTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS (INTERACTIVE MISSIONS) -->
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <div>
+            <h2 class="section-heading" data-i18n="tasksHeading">Interaktiv izertlew tapsırmaları</h2>
+            <p style="font-size:0.86rem;color:var(--lab-muted)" data-i18n="tasksDesc">Simulyaciya bóliminde slayderler arqalı tómendegi ekvivalent bólsheklerdi dúziń — tekseriw avtomat isleydi!</p>
+          </div>
+          <span class="grade-pill" id="missionsCounter">0 / 4</span>
+        </div>
+        <div id="missionsList" class="content-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+          <div>
+            <h2 class="section-heading" data-i18n="quizHeading">Bilimdi tekseriw (5 soraw)</h2>
+            <output id="quizSummary" aria-live="polite" style="font-size:0.88rem;font-weight:700;color:var(--lab-blue)">0 / 5</output>
+          </div>
+          <button type="button" class="btn btn-amber" id="resetQuizBtn" data-i18n="retryQuiz">🔄 Qayta tapsırıw</button>
+        </div>
+        <progress id="quizProgress" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+        <div id="quizContainer" class="content-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <div class="content-stack">
+        <h2 class="section-heading" data-i18n="teacherHeading">Muǵallimge metodikalıq kórsetpe</h2>
+        <div class="theory-grid">
+          <div class="formula-box">
+            <h3 data-i18n="tGoalTitle">Oqıw maqseti (5–6-klass)</h3>
+            <p data-i18n="tGoalBody">Oqıwshılarǵa bólshektiń alımı hám bólimin birdey sanǵa kóbeytkende (yamasa bólgende) bólekler sanı ózgerse de, boyalǵan maydan hám bólshek mánisi ózgermeytuǵının geometriyalıq dálillew.</p>
+          </div>
+          <div class="formula-box amber">
+            <h3 data-i18n="tMistakeTitle">Keń tarqalǵan qátelik</h3>
+            <p data-i18n="tMistakeBody">Oqıwshılar bólshekti qısqartqanda kóbinese tek alımın bólip, bólimin bólmewi yamasa alım menen bólimge birdey san qosıp qoyıwı múmkin (2/3 ≠ (2+2)/(3+2)). Maydan panjarasında tek kóbeytiw hám bóliw maydandı saqlaytuǵının kórsetiń.</p>
+          </div>
+          <div class="formula-box teal">
+            <h3 data-i18n="tScenarioTitle">Sabaq scenariyi (10 minut)</h3>
+            <p data-i18n="tScenarioBody">1) Dóńgelek sektorlar modelinde 2/3 ti k=3 ke keńeytip (6/9) maydan teńligin kórsetiń; 2) Maydan panjarasında gorizontal sızıqlardı animaciya menen júrgiziń; 3) Qos san kósherinde 2/3 hám 6/9 bir noqatqa túsiwin tekseriń.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Return Button -->
+    <footer class="lab-footer">
+      <span>MathKAA · KAALab v1.1.0 — Bayniyazov Abdikadir</span>
+      <button type="button" class="btn btn-primary" id="returnLab" data-i18n="returnBtn">← Laboratorıyaǵa qaytıw</button>
+    </footer>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. LOCALIZATION DICTIONARY (KAA, UZ, RU — Zero Language Mixing)
+         ======================================================================== */
+      const I18N = {
+        kaa: {
+          gradeBadge: "5–6-klass · LAB-014",
+          title: "LAB-014: Bólsheklerdi qısqartıw hám keńeytiw",
+          subtitle: "Kór. Analizle. Anıqla. — Ekvivalent bólsheklerdi bólekler sanın ózgertip maydan teńligi arqalı dálillew",
+          soundOn: "Dawıs",
+          soundOff: "Únsiz",
+          themeLabel: "Tema",
+          fullscreen: "⛶ Tolıq ekran",
+          exitFullscreen: "⛶ Shıǵıw",
+          tabTheory: "Teoriya",
+          tabSimulation: "Simulyaciya",
+          tabExperiment: "Tájiriybe",
+          tabTasks: "Tapsırmalar",
+          tabAssessment: "Bilimdi tekseriw",
+          tabTeacher: "Muǵallimge",
+          undo: "↶ Artqa",
+          redo: "↷ Aldıǵa",
+          reset: "↺ Qayta tiklew",
+          random: "🎲 Tosınanlı",
+          recordExp: "➕ Tájiriybege jazıw",
+          paramsHeading: "Bólshek parametrleri",
+          numLabel: "Tiykarǵı alım (a)",
+          denLabel: "Tiykarǵı bólim (b)",
+          factorLabel: "Keńeytiw / qısqartıw eseligi (k)",
+          presetsLabel: "Tez úlgiler (Qısqartıw ⇄ Keńeytiw):",
+          modelCircles: "🍕 Dóńgelek sektorlar",
+          modelGrid: "🟦 Maydan panjarası (k qatar)",
+          modelLine: "📏 Qos san kósheri [0..1]",
+          stageHint: "Bóleklerge basıń yamasa «EÚUB penen qısqartıw» túymesi arqalı eń ápiwayı túrge keltiriń!",
+          btnSimplify: "✂️ EÚUB penen qısqartıw",
+          playAnim: "▶ Animaciya",
+          pauseAnim: "⏸ Toqtatıw",
+          timelineLabel: "Maydalaw qádemi:",
+          insightExpandLabel: "Keńeytiw (× k)",
+          insightSimpLabel: "Qısqartıw (÷ EÚUB)",
+          insightAreaLabel: "Maydan teńligi hám onlıq",
+          theoryHeading: "Bólshektiń tiykarǵı qásiyeti teoriyası (5–6-klass)",
+          theoryIntro: "Bólshektiń alımın da, bólimin de nólge teń emes birdey natural sanǵa kóbeytsek yamasa bólsek, berilgen bólshekke teń (ekvivalent) bólshek payda boladı.",
+          thCard1Title: "1. Bólshekti keńeytiw: a/b = (a·k)/(b·k)",
+          thCard1Body: "Bólshekti jańa bólimge keltiriw ushın onıń alımın da, bólimin de qosımsha kóbeytiwshi k ǵa kóbeytemiz. Mısalı, k = 3 bolǵanda: 2/3 = (2·3)/(3·3) = 6/9.",
+          thCard2Title: "2. Bólshekti qısqartıw: A/B = (A÷d)/(B÷d)",
+          thCard2Body: "Bólshektiń alımı menen bólimin olardıń 1 den ózgeshe ortaq bóliwshisine (d) bóliw bólshekti qısqartıw dep ataladı. Eń tez jol — EÚUB(A, B) ǵa bóliw.",
+          thCard3Title: "3. Qısqarmaytuǵın bólshek",
+          thCard3Body: "Alımı menen bólimi óz-ara ápiwayı sanlar bolǵan (EÚUB(a, b) = 1) bólshek qısqarmaytuǵın bólshek dep ataladı. Mısalı: 2/3, 3/4, 5/8.",
+          expHeading: "Tájiriybe jurnalı",
+          expDesc: "Hár túrli bólsheklerdi keńeytiń yamasa qısqartıń hám «Tájiriybege jazıw» túymesi arqalı ekvivalentlik kestesin toltırıń.",
+          clearLog: "Tazalaw",
+          colIrr: "Qısqarmaytuǵın túri",
+          colFactor: "Eselik (k)",
+          colExp: "Keńeytilgen bólshek",
+          colGcd: "EÚUB(A, B) & Procent",
+          tasksHeading: "Interaktiv izertlew tapsırmaları",
+          tasksDesc: "Simulyaciya bóliminde slayderler arqalı tómendegi ekvivalent bólsheklerdi dúziń — tekseriw avtomat isleydi!",
+          quizHeading: "Bilimdi tekseriw (5 soraw)",
+          retryQuiz: "🔄 Qayta tapsırıw",
+          teacherHeading: "Muǵallimge metodikalıq kórsetpe",
+          tGoalTitle: "Oqıw maqseti (5–6-klass)",
+          tGoalBody: "Oqıwshılarǵa bólshektiń alımı hám bólimin birdey sanǵa kóbeytkende (yamasa bólgende) bólekler sanı ózgerse de, boyalǵan maydan hám bólshek mánisi ózgermeytuǵının geometriyalıq dálillew.",
+          tMistakeTitle: "Keń tarqalǵan qátelik",
+          tMistakeBody: "Oqıwshılar bólshekti qısqartqanda kóbinese tek alımın bólip, bólimin bólmewi yamasa alım menen bólimge birdey san qosıp qoyıwı múmkin (2/3 ≠ (2+2)/(3+2)). Maydan panjarasında tek kóbeytiw hám bóliw maydandı saqlaytuǵının kórsetiń.",
+          tScenarioTitle: "Sabaq scenariyi (10 minut)",
+          tScenarioBody: "1) Dóńgelek sektorlar modelinde 2/3 ti k=3 ke keńeytip (6/9) maydan teńligin kórsetiń; 2) Maydan panjarasında gorizontal sızıqlardı animaciya menen júrgiziń; 3) Qos san kósherinde 2/3 hám 6/9 bir noqatqa túsiwin tekseriń.",
+          returnBtn: "← Laboratorıyaǵa qaytıw",
+          expandVal: (a, b, k, A, B) => `${a}/${b} = (${a}×${k})/(${b}×${k}) = ${A}/${B}`,
+          expandDesc: (k) => `Hár 1 úles ${k} kishi bólekke bólingende ulıwma maydan ózgermeydi.`,
+          simpVal: (A, B, g, aMin, bMin) => `EÚUB(${A}, ${B}) = ${g} → ${A}/${B} = ${aMin}/${bMin}`,
+          simpDesc: (g) => g > 1 ? `Alımı hám bólimin ${g} ge bólip qısqartamız.` : "Bul bólshek álleqashan qısqarmaytuǵın túrde (EÚUB = 1).",
+          areaVal: (aMin, bMin, A, B, dec) => `S(${aMin}/${bMin}) = S(${A}/${B}) = ${dec}`,
+          areaDesc: (pct) => `Boyalǵan maydan úlesi: ${pct}% (ekvivalent bólshekler).`,
+          stepInfo: (cur, tot) => `Qádem: ×${cur} / ×${tot}`,
+          svgAreaBefore: "Tiykarǵı",
+          svgAreaAfter: "Keńeytilgen",
+          toastRecorded: "Tájiriybe kestesine qosıldı!",
+          toastSimplified: "✂️ EÚUB arqalı qısqartıldı!",
+          toastMissionDone: "🎉 Tapsırma tabıslı orınlandı!",
+          toastReturn: "Tiykarǵı laboratorıya menyusına qaytıw signalı jiberildi.",
+          missions: [
+            { id: "m1", text: "1-missiya: 2/3 bólshegin 3 ese keńeytip 6/9 bólshegin alıń (A = 6, B = 9).", check: (A, B) => A === 6 && B === 9 },
+            { id: "m2", text: "2-missiya: 1/2 bólshegine teń hám bólimi 10 bolǵan bólshek dúziń (5/10).", check: (A, B) => A === 5 && B === 10 },
+            { id: "m3", text: "3-missiya: 9/12 bólshegin qısqartıp, eń ápiwayı túrin alıń (3/4).", check: (A, B) => A === 3 && B === 4 },
+            { id: "m4", text: "4-missiya: 3/5 bólshegin 4 ese keńeytiń (12/20).", check: (A, B) => A === 12 && B === 20 }
+          ],
+          quiz: [
+            { q: "1. 12/18 bólshegin qısqarmaytuǵın túrge keltiriń:", opts: ["6/9", "4/6", "2/3", "3/4"], ans: 2 },
+            { q: "2. 3/4 bólshegin bólimi 20 bolatuǵın etip keńeytiń:", opts: ["15/20", "12/20", "16/20", "3/20"], ans: 0 },
+            { q: "3. Qaysı bólshek 2/5 ke teń (ekvivalent) EMES?", opts: ["4/10", "6/15", "8/20", "5/8"], ans: 3 },
+            { q: "4. 24/36 bólshegin birden qısqartıw ushın alım hám bólimin neshege bóliw kerek?", opts: ["6 ǵa", "12 ge (EÚUB)", "4 ke", "8 ge"], ans: 1 },
+            { q: "5. Qaysı bólshek qısqarmaytuǵın bólshek bolıp esaplanadı?", opts: ["9/15", "14/21", "7/12", "10/25"], ans: 2 }
+          ]
+        },
+        uz: {
+          gradeBadge: "5–6-sinf · LAB-014",
+          title: "LAB-014: Kasrlarni qisqartirish va kengaytirish",
+          subtitle: "Ko‘r. Tahlil qil. Aniqla. — Ekvivalent kasrlarni bo‘laklar sonini o‘zgartirib yuza tengligi orqali isbotlash",
+          soundOn: "Ovoz",
+          soundOff: "Ovozsiz",
+          themeLabel: "Mavzu",
+          fullscreen: "⛶ To‘liq ekran",
+          exitFullscreen: "⛶ Chiqish",
+          tabTheory: "Nazariya",
+          tabSimulation: "Simulyatsiya",
+          tabExperiment: "Tajriba",
+          tabTasks: "Topshiriqlar",
+          tabAssessment: "Bilimni tekshirish",
+          tabTeacher: "O‘qituvchiga",
+          undo: "↶ Orqaga",
+          redo: "↷ Oldinga",
+          reset: "↺ Qayta tiklash",
+          random: "🎲 Tasodifiy",
+          recordExp: "➕ Tajribaga yozish",
+          paramsHeading: "Kasr parametrlari",
+          numLabel: "Asosiy surat (a)",
+          denLabel: "Asosiy maxraj (b)",
+          factorLabel: "Kengaytirish / qisqartirish karraligi (k)",
+          presetsLabel: "Tez namunalar (Qisqartirish ⇄ Kengaytirish):",
+          modelCircles: "🍕 Doira sektorlar",
+          modelGrid: "🟦 Yuza panjarasi (k qator)",
+          modelLine: "📏 Qo‘sh son o‘qi [0..1]",
+          stageHint: "Bo‘laklarga bosing yoki «EKUB bilan qisqartirish» tugmasi orqali eng sodda ko‘rinishga keltiring!",
+          btnSimplify: "✂️ EKUB bilan qisqartirish",
+          playAnim: "▶ Animatsiya",
+          pauseAnim: "⏸ To‘xtatish",
+          timelineLabel: "Maydalash qadami:",
+          insightExpandLabel: "Kengaytirish (× k)",
+          insightSimpLabel: "Qisqartirish (÷ EKUB)",
+          insightAreaLabel: "Yuza tengligi va o‘nli",
+          theoryHeading: "Kasrning asosiy xossasi nazariyasi (5–6-sinf)",
+          theoryIntro: "Kasrning suratini ham, maxrajini ham nolga teng bo‘lmagan bir xil natural songa ko‘paytirsak yoki bo‘lsak, berilgan kasrga teng (ekvivalent) kasr hosil bo‘ladi.",
+          thCard1Title: "1. Kasrni kengaytirish: a/b = (a·k)/(b·k)",
+          thCard1Body: "Kasrni yangi maxrajga keltirish uchun uning suratini ham, maxrajini ham qo‘shimcha ko‘paytuvchi k ga ko‘paytiramiz. Masalan, k = 3 bo‘lganda: 2/3 = (2·3)/(3·3) = 6/9.",
+          thCard2Title: "2. Kasrni qisqartirish: A/B = (A÷d)/(B÷d)",
+          thCard2Body: "Kasrning surati va maxrajini ularning 1 dan farqli umumiy bo‘luvchisiga (d) bo‘lish kasrni qisqartirish deyiladi. Eng tez yo‘l — EKUB(A, B) ga bo‘lish.",
+          thCard3Title: "3. Qisqarmas kasr",
+          thCard3Body: "Surati va maxraji o‘zaro tub sonlar bo‘lgan (EKUB(a, b) = 1) kasr qisqarmas kasr deyiladi. Masalan: 2/3, 3/4, 5/8.",
+          expHeading: "Tajriba jurnali",
+          expDesc: "Turli kasrlarni kengaytiring yoki qisqartiring va «Tajribaga yozish» tugmasi orqali ekvivalentlik jadvalini to‘ldiring.",
+          clearLog: "Tozalash",
+          colIrr: "Qisqarmas ko‘rinishi",
+          colFactor: "Karralik (k)",
+          colExp: "Kengaytirilgan kasr",
+          colGcd: "EKUB(A, B) & Foiz",
+          tasksHeading: "Interaktiv tadqiqot topshiriqlari",
+          tasksDesc: "Simulyatsiya bo‘limida slayderlar orqali quyidagi ekvivalent kasrlarni tuzing — tekshiruv avtomat ishlaydi!",
+          quizHeading: "Bilimni tekshirish (5 savol)",
+          retryQuiz: "🔄 Qayta topshirish",
+          teacherHeading: "O‘qituvchiga metodik ko‘rsatma",
+          tGoalTitle: "O‘quv maqsadi (5–6-sinf)",
+          tGoalBody: "O‘quvchilarga kasrning surati va maxrajini bir xil songa ko‘paytirganda (yoki bo‘lganda) bo‘laklar soni o‘zgarsa ham, bo‘yalgan yuza va kasr qiymati o‘zgarmasligini geometrik isbotlash.",
+          tMistakeTitle: "Keng tarqalgan xatolik",
+          tMistakeBody: "O‘quvchilar kasrni qisqartirganda ko‘pincha faqat suratni bo‘lib, maxrajni bo‘lmasligi yoki surat va maxrajga bir xil son qo‘shib qo‘yishi mumkin (2/3 ≠ (2+2)/(3+2)). Yuza panjarasida faqat ko‘paytirish va bo‘lish yuzani saqlashini ko‘rsating.",
+          tScenarioTitle: "Dars ssenariysi (10 daqiqa)",
+          tScenarioBody: "1) Doira sektorlar modelida 2/3 ni k=3 ga kengaytirib (6/9) yuza tengligini ko‘rsating; 2) Yuza panjarasida gorizontal chiziqlarni animatsiya bilan yurgizing; 3) Qo‘sh son o‘qida 2/3 va 6/9 bitta nuqtaga tushishini tekshiring.",
+          returnBtn: "← Laboratoriyaga qaytish",
+          expandVal: (a, b, k, A, B) => `${a}/${b} = (${a}×${k})/(${b}×${k}) = ${A}/${B}`,
+          expandDesc: (k) => `Har 1 ulush ${k} kichik bo‘lakka bo‘linganda umumiy yuza o‘zgarmaydi.`,
+          simpVal: (A, B, g, aMin, bMin) => `EKUB(${A}, ${B}) = ${g} → ${A}/${B} = ${aMin}/${bMin}`,
+          simpDesc: (g) => g > 1 ? `Surati va maxrajini ${g} ga bo‘lib qisqartiramiz.` : "Bu kasr allaqachon qisqarmas ko‘rinishda (EKUB = 1).",
+          areaVal: (aMin, bMin, A, B, dec) => `S(${aMin}/${bMin}) = S(${A}/${B}) = ${dec}`,
+          areaDesc: (pct) => `Bo‘yalgan yuza ulushi: ${pct}% (ekvivalent kasrlar).`,
+          stepInfo: (cur, tot) => `Qadam: ×${cur} / ×${tot}`,
+          svgAreaBefore: "Asosiy",
+          svgAreaAfter: "Kengaytirilgan",
+          toastRecorded: "Tajriba jadvaliga qo‘shildi!",
+          toastSimplified: "✂️ EKUB orqali qisqartirildi!",
+          toastMissionDone: "🎉 Topshiriq muvaffaqiyatli bajarildi!",
+          toastReturn: "Asosiy laboratoriya menyusiga qaytish signali yuborildi.",
+          missions: [
+            { id: "m1", text: "1-missiya: 2/3 kasrini 3 marta kengaytirib 6/9 kasrini oling (A = 6, B = 9).", check: (A, B) => A === 6 && B === 9 },
+            { id: "m2", text: "2-missiya: 1/2 kasriga teng va maxraji 10 bo‘lgan kasr tuzing (5/10).", check: (A, B) => A === 5 && B === 10 },
+            { id: "m3", text: "3-missiya: 9/12 kasrini qisqartirib, eng sodda ko‘rinishini oling (3/4).", check: (A, B) => A === 3 && B === 4 },
+            { id: "m4", text: "4-missiya: 3/5 kasrini 4 marta kengaytiring (12/20).", check: (A, B) => A === 12 && B === 20 }
+          ],
+          quiz: [
+            { q: "1. 12/18 kasrini qisqarmas ko‘rinishga keltiring:", opts: ["6/9", "4/6", "2/3", "3/4"], ans: 2 },
+            { q: "2. 3/4 kasrini maxraji 20 bo‘ladigan qilib kengaytiring:", opts: ["15/20", "12/20", "16/20", "3/20"], ans: 0 },
+            { q: "3. Qaysi kasr 2/5 ga teng (ekvivalent) EMAS?", opts: ["4/10", "6/15", "8/20", "5/8"], ans: 3 },
+            { q: "4. 24/36 kasrini birdaniga qisqartirish uchun surat va maxrajini nechaga bo‘lish kerak?", opts: ["6 ga", "12 ga (EKUB)", "4 ga", "8 ga"], ans: 1 },
+            { q: "5. Qaysi kasr qisqarmas kasr hisoblanadi?", opts: ["9/15", "14/21", "7/12", "10/25"], ans: 2 }
+          ]
+        },
+        ru: {
+          gradeBadge: "5–6 класс · LAB-014",
+          title: "LAB-014: Сокращение и расширение дробей",
+          subtitle: "Смотри. Анализируй. Определяй. — Наглядное доказательство основного свойства дроби через дробление долей",
+          soundOn: "Звук",
+          soundOff: "Без звука",
+          themeLabel: "Тема",
+          fullscreen: "⛶ Полный экран",
+          exitFullscreen: "⛶ Выход",
+          tabTheory: "Теория",
+          tabSimulation: "Симуляция",
+          tabExperiment: "Эксперимент",
+          tabTasks: "Задания",
+          tabAssessment: "Проверка знаний",
+          tabTeacher: "Учителю",
+          undo: "↶ Назад",
+          redo: "↷ Вперёд",
+          reset: "↺ Сброс",
+          random: "🎲 Случайно",
+          recordExp: "➕ Записать в журнал",
+          paramsHeading: "Параметры дроби",
+          numLabel: "Базовый числитель (a)",
+          denLabel: "Базовый знаменатель (b)",
+          factorLabel: "Множитель расширения / сокращения (k)",
+          presetsLabel: "Быстрые примеры (Сокращение ⇄ Расширение):",
+          modelCircles: "🍕 Круговые секторы",
+          modelGrid: "🟦 Сетка площади (k строк)",
+          modelLine: "📏 Двойной числовой луч [0..1]",
+          stageHint: "Нажимайте на доли или используйте кнопку «Сократить на НОД» для получения несократимой дроби!",
+          btnSimplify: "✂️ Сократить на НОД",
+          playAnim: "▶ Анимация",
+          pauseAnim: "⏸ Пауза",
+          timelineLabel: "Шаг дробления:",
+          insightExpandLabel: "Расширение (× k)",
+          insightSimpLabel: "Сокращение (÷ НОД)",
+          insightAreaLabel: "Равенство площадей и запись",
+          theoryHeading: "Теория основного свойства дроби (5–6 класс)",
+          theoryIntro: "Если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, получится равная (эквивалентная) ей дробь.",
+          thCard1Title: "1. Расширение дроби: a/b = (a·k)/(b·k)",
+          thCard1Body: "Чтобы привести дробь к новому знаменателю, умножим её числитель и знаменатель на дополнительный множитель k. Например, при k = 3: 2/3 = (2·3)/(3·3) = 6/9.",
+          thCard2Title: "2. Сокращение дроби: A/B = (A÷d)/(B÷d)",
+          thCard2Body: "Деление числителя и знаменателя на их общий делитель d > 1 называется сокращением дроби. Самый быстрый способ — разделить на НОД(A, B).",
+          thCard3Title: "3. Несократимая дробь",
+          thCard3Body: "Дробь, числитель и знаменатель которой являются взаимно простыми числами (НОД(a, b) = 1), называется несократимой. Например: 2/3, 3/4, 5/8.",
+          expHeading: "Журнал экспериментов",
+          expDesc: "Расширяйте и сокращайте различные дроби и записывайте пары эквивалентных дробей в таблицу.",
+          clearLog: "Очистить",
+          colIrr: "Несократимый вид",
+          colFactor: "Множитель (k)",
+          colExp: "Расширенная дробь",
+          colGcd: "НОД(A, B) и Процент",
+          tasksHeading: "Интерактивные задания",
+          tasksDesc: "Соберите указанные эквивалентные дроби в симуляции с помощью слайдеров — проверка сработает автоматически!",
+          quizHeading: "Проверка знаний (5 вопросов)",
+          retryQuiz: "🔄 Пройти заново",
+          teacherHeading: "Методические рекомендации учителю",
+          tGoalTitle: "Цель обучения (5–6 класс)",
+          tGoalBody: "Геометрически доказать, что при умножении или делении числителя и знаменателя на одно и то же число количество долей меняется, но закрашенная площадь и величина дроби остаются прежними.",
+          tMistakeTitle: "Типичная ошибка учеников",
+          tMistakeBody: "Ученики нередко пытаются «сокращать» слагаемые или прибавлять одно и то же число к числителю и знаменателю (2/3 ≠ (2+2)/(3+2)). На сетке площади покажите, что только умножение и деление сохраняют площадь.",
+          tScenarioTitle: "Сценарий урока (10 минут)",
+          tScenarioBody: "1) В модели круговых секторов расширьте 2/3 в k=3 раза (6/9) и сравните площади; 2) Запустите анимацию горизонтальных разрезов на сетке площади; 3) Проверьте совпадение точек 2/3 и 6/9 на двойном луче.",
+          returnBtn: "← Вернуться в лабораторию",
+          expandVal: (a, b, k, A, B) => `${a}/${b} = (${a}×${k})/(${b}×${k}) = ${A}/${B}`,
+          expandDesc: (k) => `При делении каждой доли на ${k} частей общая закрашенная площадь не меняется.`,
+          simpVal: (A, B, g, aMin, bMin) => `НОД(${A}, ${B}) = ${g} → ${A}/${B} = ${aMin}/${bMin}`,
+          simpDesc: (g) => g > 1 ? `Делим числитель и знаменатель на ${g} для сокращения.` : "Эта дробь уже несократима (НОД = 1).",
+          areaVal: (aMin, bMin, A, B, dec) => `S(${aMin}/${bMin}) = S(${A}/${B}) = ${dec}`,
+          areaDesc: (pct) => `Доля закрашенной площади: ${pct}% (эквивалентные дроби).`,
+          stepInfo: (cur, tot) => `Шаг: ×${cur} / ×${tot}`,
+          svgAreaBefore: "Базовая",
+          svgAreaAfter: "Расширенная",
+          toastRecorded: "Добавлено в таблицу экспериментов!",
+          toastSimplified: "✂️ Сокращено с помощью НОД!",
+          toastMissionDone: "🎉 Задание успешно выполнено!",
+          toastReturn: "Отправлен сигнал возврата в меню лаборатории.",
+          missions: [
+            { id: "m1", text: "Миссия 1: Расширьте дробь 2/3 в 3 раза, получив 6/9 (A = 6, B = 9).", check: (A, B) => A === 6 && B === 9 },
+            { id: "m2", text: "Миссия 2: Получите дробь, равную 1/2, со знаменателем 10 (5/10).", check: (A, B) => A === 5 && B === 10 },
+            { id: "m3", text: "Миссия 3: Сократите дробь 9/12 до несократимого вида (3/4).", check: (A, B) => A === 3 && B === 4 },
+            { id: "m4", text: "Миссия 4: Расширьте дробь 3/5 в 4 раза (12/20).", check: (A, B) => A === 12 && B === 20 }
+          ],
+          quiz: [
+            { q: "1. Приведите дробь 12/18 к несократимому виду:", opts: ["6/9", "4/6", "2/3", "3/4"], ans: 2 },
+            { q: "2. Расширьте дробь 3/4 до знаменателя 20:", opts: ["15/20", "12/20", "16/20", "3/20"], ans: 0 },
+            { q: "3. Какая из дробей НЕ равна (не эквивалентна) дроби 2/5?", opts: ["4/10", "6/15", "8/20", "5/8"], ans: 3 },
+            { q: "4. На какое число нужно разделить числитель и знаменатель дроби 24/36, чтобы сразу получить несократимую дробь?", opts: ["На 6", "На 12 (НОД)", "На 4", "На 8"], ans: 1 },
+            { q: "5. Какая из дробей является несократимой?", opts: ["9/15", "14/21", "7/12", "10/25"], ans: 2 }
+          ]
+        }
+      };
+
+      /* ========================================================================
+         2. OFFLINE WEB AUDIO SYNTHESIZER (Zero External Audio URLs)
+         ======================================================================== */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let enabled = true;
+
+        function ensureCtx() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.11) {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ac.currentTime);
+            gain.gain.setValueAtTime(gainVal, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start();
+            osc.stop(ac.currentTime + duration);
+          } catch (_) {}
+        }
+
+        return {
+          isEnabled: () => enabled,
+          setEnabled: (v) => { enabled = Boolean(v); },
+          playSlice: (step, total) => {
+            const base = 320 + (step / Math.max(1, total)) * 280;
+            playTone(base, 0.11, "triangle", 0.1);
+          },
+          playChime: () => {
+            playTone(523.25, 0.13, "sine", 0.11);
+            setTimeout(() => playTone(659.25, 0.15, "sine", 0.11), 85);
+            setTimeout(() => playTone(783.99, 0.22, "sine", 0.12), 170);
+          },
+          playClick: () => playTone(440, 0.07, "sine", 0.07),
+          playError: () => playTone(210, 0.18, "sawtooth", 0.08)
+        };
+      })();
+
+      /* ========================================================================
+         3. STATE MANAGEMENT & URL / POSTMESSAGE HOOKS
+         ======================================================================== */
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialLang = ["kaa", "uz", "ru"].includes(urlParams.get("lang")) ? urlParams.get("lang") : "kaa";
+      const initialTheme = ["light", "dark"].includes(urlParams.get("theme")) ? urlParams.get("theme") : "light";
+
+      const state = {
+        lang: initialLang,
+        theme: initialTheme,
+        a: 2, // Base numerator (1..8)
+        b: 3, // Base denominator (2..8)
+        k: 3, // Multiplier / subdivision factor (1..6)
+        animStep: 3, // 1..k (current visual subdivision level)
+        isPlaying: false,
+        animTimer: null,
+        model: "circles", // "circles" | "grid" | "line"
+        history: [{ a: 2, b: 3, k: 3 }],
+        historyIdx: 0,
+        experiments: [],
+        solvedMissions: new Set(),
+        quizAnswers: {}
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function gcd(x, y) {
+        x = Math.abs(Math.round(x));
+        y = Math.abs(Math.round(y));
+        while (y !== 0) {
+          const t = y;
+          y = x % y;
+          x = t;
+        }
+        return x || 1;
+      }
+
+      function showToast(msg) {
+        const el = $("toastBanner");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      /* ========================================================================
+         4. SVG VISUALIZATION ENGINE (Circles, Area Grid, Dual Number Line)
+         ======================================================================== */
+      function renderSvgStage() {
+        const svg = $("equivSvg");
+        const dict = I18N[state.lang];
+        const { a, b, k, animStep, model, theme } = state;
+        const shownK = Math.max(1, Math.min(k, animStep));
+        const A = a * shownK;
+        const B = b * shownK;
+
+        const isDark = theme === "dark";
+        const emptyFill = isDark ? "#1E293B" : "#E2E8F0";
+        const strokeCol = isDark ? "#475569" : "#94A3B8";
+        const textCol = isDark ? "#F8FAFC" : "#0F172A";
+        const mutedCol = isDark ? "#94A3B8" : "#475569";
+
+        svg.innerHTML = "";
+        const ns = "http://www.w3.org/2000/svg";
+
+        function createEl(tag, attrs = {}) {
+          const el = document.createElementNS(ns, tag);
+          for (const [key, val] of Object.entries(attrs)) {
+            el.setAttribute(key, val);
+          }
+          return el;
+        }
+
+        // Gradients
+        const defs = createEl("defs");
+        const gTeal = createEl("linearGradient", { id: "gBaseTeal", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+        gTeal.appendChild(createEl("stop", { offset: "0%", "stop-color": "#14B8A6" }));
+        gTeal.appendChild(createEl("stop", { offset: "100%", "stop-color": "#0D9488" }));
+
+        const gBlue = createEl("linearGradient", { id: "gExpBlue", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+        gBlue.appendChild(createEl("stop", { offset: "0%", "stop-color": "#3B82F6" }));
+        gBlue.appendChild(createEl("stop", { offset: "100%", "stop-color": "#2563EB" }));
+
+        defs.appendChild(gTeal);
+        defs.appendChild(gBlue);
+        svg.appendChild(defs);
+
+        if (model === "circles") {
+          // MODEL 1: Side-by-Side Equivalent Fraction Circles (Base a/b vs Expanded A/B)
+          const r = 104;
+          const leftCx = 185;
+          const rightCx = 495;
+          const cy = 148;
+
+          // --- Left Circle: Base Fraction a / b ---
+          for (let s = 0; s < b; s++) {
+            const isFilled = s < a;
+            const startA = (s * 2 * Math.PI) / b - Math.PI / 2;
+            const endA = ((s + 1) * 2 * Math.PI) / b - Math.PI / 2;
+            const x1 = leftCx + r * Math.cos(startA);
+            const y1 = cy + r * Math.sin(startA);
+            const x2 = leftCx + r * Math.cos(endA);
+            const y2 = cy + r * Math.sin(endA);
+            const largeArc = (endA - startA) > Math.PI ? 1 : 0;
+
+            const slice = createEl("path", {
+              d: `M ${leftCx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`,
+              fill: isFilled ? "url(#gBaseTeal)" : emptyFill,
+              stroke: isDark ? "#0F172A" : "#FFFFFF",
+              "stroke-width": 2.4,
+              class: "interactive-piece"
+            });
+            slice.addEventListener("click", () => {
+              stopAnimation();
+              const nextA = (a === s + 1 && a > 1) ? s : s + 1;
+              setParams(nextA, b, k, true, true);
+            });
+            svg.appendChild(slice);
+          }
+
+          svg.appendChild(createEl("circle", {
+            cx: leftCx, cy, r: 5,
+            fill: isDark ? "#0F172A" : "#FFFFFF",
+            stroke: strokeCol,
+            "stroke-width": 1.6
+          }));
+
+          const leftLbl = createEl("text", {
+            x: leftCx,
+            y: cy + r + 30,
+            "text-anchor": "middle",
+            fill: "#0D9488",
+            "font-size": "16",
+            "font-weight": "900"
+          });
+          leftLbl.textContent = `${dict.svgAreaBefore}: ${a}/${b}`;
+          svg.appendChild(leftLbl);
+
+          // Center Equivalence Sign (=)
+          const eqSign = createEl("text", {
+            x: 340,
+            y: cy + 10,
+            "text-anchor": "middle",
+            fill: textCol,
+            "font-size": "32",
+            "font-weight": "900"
+          });
+          eqSign.textContent = "=";
+          svg.appendChild(eqSign);
+
+          const multNote = createEl("text", {
+            x: 340,
+            y: cy - 22,
+            "text-anchor": "middle",
+            fill: "#2563EB",
+            "font-size": "13",
+            "font-weight": "800"
+          });
+          multNote.textContent = `×${shownK} / ÷${shownK}`;
+          svg.appendChild(multNote);
+
+          // --- Right Circle: Expanded Equivalent Fraction A / B ---
+          for (let s = 0; s < B; s++) {
+            const isFilled = s < A;
+            const startA = (s * 2 * Math.PI) / B - Math.PI / 2;
+            const endA = ((s + 1) * 2 * Math.PI) / B - Math.PI / 2;
+            const x1 = rightCx + r * Math.cos(startA);
+            const y1 = cy + r * Math.sin(startA);
+            const x2 = rightCx + r * Math.cos(endA);
+            const y2 = cy + r * Math.sin(endA);
+            const largeArc = (endA - startA) > Math.PI ? 1 : 0;
+
+            const isMajorBoundary = (s % shownK === 0);
+            const slice = createEl("path", {
+              d: `M ${rightCx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`,
+              fill: isFilled ? "url(#gExpBlue)" : emptyFill,
+              stroke: isDark ? "#0F172A" : "#FFFFFF",
+              "stroke-width": isMajorBoundary ? 2.4 : 1.1,
+              class: "interactive-piece"
+            });
+            slice.addEventListener("click", () => {
+              stopAnimation();
+              const nextK = k < 6 ? k + 1 : 1;
+              setParams(a, b, nextK, true, true);
+            });
+            svg.appendChild(slice);
+          }
+
+          // Re-draw thick major sector boundaries so student sees original 1/b grouping
+          if (shownK > 1) {
+            for (let m = 0; m < b; m++) {
+              const ang = (m * 2 * Math.PI) / b - Math.PI / 2;
+              svg.appendChild(createEl("line", {
+                x1: rightCx,
+                y1: cy,
+                x2: (rightCx + r * Math.cos(ang)).toFixed(2),
+                y2: (cy + r * Math.sin(ang)).toFixed(2),
+                stroke: "#F59E0B",
+                "stroke-width": 2.4
+              }));
+            }
+          }
+
+          svg.appendChild(createEl("circle", {
+            cx: rightCx, cy, r: 5,
+            fill: isDark ? "#0F172A" : "#FFFFFF",
+            stroke: strokeCol,
+            "stroke-width": 1.6
+          }));
+
+          const rightLbl = createEl("text", {
+            x: rightCx,
+            y: cy + r + 30,
+            "text-anchor": "middle",
+            fill: "#2563EB",
+            "font-size": "16",
+            "font-weight": "900"
+          });
+          rightLbl.textContent = `${dict.svgAreaAfter}: ${A}/${B}`;
+          svg.appendChild(rightLbl);
+        } else if (model === "grid") {
+          // MODEL 2: Rectangular Area Equality Grid (b columns × shownK rows)
+          const boxSize = 205;
+          const leftX = 82;
+          const rightX = 393;
+          const topY = 44;
+
+          // --- Left Square: Vertical Columns Only (a / b) ---
+          const colW = boxSize / b;
+          for (let c = 0; c < b; c++) {
+            const isFilled = c < a;
+            const rect = createEl("rect", {
+              x: (leftX + c * colW).toFixed(1),
+              y: topY,
+              width: colW.toFixed(1),
+              height: boxSize,
+              fill: isFilled ? "url(#gBaseTeal)" : emptyFill,
+              stroke: isDark ? "#0F172A" : "#FFFFFF",
+              "stroke-width": 2,
+              class: "interactive-piece"
+            });
+            rect.addEventListener("click", () => {
+              stopAnimation();
+              const nextA = (a === c + 1 && a > 1) ? c : c + 1;
+              setParams(nextA, b, k, true, true);
+            });
+            svg.appendChild(rect);
+          }
+          svg.appendChild(createEl("rect", {
+            x: leftX, y: topY, width: boxSize, height: boxSize,
+            fill: "none", stroke: "#0D9488", "stroke-width": 2.5, rx: 4
+          }));
+
+          const leftCap = createEl("text", {
+            x: leftX + boxSize / 2,
+            y: topY + boxSize + 30,
+            "text-anchor": "middle",
+            fill: "#0D9488",
+            "font-size": "16",
+            "font-weight": "900"
+          });
+          leftCap.textContent = `${a}/${b}`;
+          svg.appendChild(leftCap);
+
+          // Center Equal Sign
+          const eqMid = createEl("text", {
+            x: 340,
+            y: topY + boxSize / 2 + 10,
+            "text-anchor": "middle",
+            fill: textCol,
+            "font-size": "30",
+            "font-weight": "900"
+          });
+          eqMid.textContent = "=";
+          svg.appendChild(eqMid);
+
+          // --- Right Square: b Columns × shownK Horizontal Rows (A / B) ---
+          const rowH = boxSize / shownK;
+          for (let rIdx = 0; rIdx < shownK; rIdx++) {
+            for (let c = 0; c < b; c++) {
+              const isFilled = c < a;
+              const cell = createEl("rect", {
+                x: (rightX + c * colW).toFixed(1),
+                y: (topY + rIdx * rowH).toFixed(1),
+                width: colW.toFixed(1),
+                height: rowH.toFixed(1),
+                fill: isFilled ? "url(#gExpBlue)" : emptyFill,
+                stroke: isDark ? "#0F172A" : "#FFFFFF",
+                "stroke-width": 1.4,
+                class: "interactive-piece"
+              });
+              cell.addEventListener("click", () => {
+                stopAnimation();
+                const nextK = k < 6 ? k + 1 : 1;
+                setParams(a, b, nextK, true, true);
+              });
+              svg.appendChild(cell);
+            }
+          }
+
+          // Amber horizontal slice lines showing multiplication by shownK
+          if (shownK > 1) {
+            for (let rIdx = 1; rIdx < shownK; rIdx++) {
+              const ly = topY + rIdx * rowH;
+              svg.appendChild(createEl("line", {
+                x1: rightX,
+                y1: ly.toFixed(1),
+                x2: rightX + boxSize,
+                y2: ly.toFixed(1),
+                stroke: "#F59E0B",
+                "stroke-width": 2.2,
+                "stroke-dasharray": "5 3"
+              }));
+            }
+          }
+
+          svg.appendChild(createEl("rect", {
+            x: rightX, y: topY, width: boxSize, height: boxSize,
+            fill: "none", stroke: "#2563EB", "stroke-width": 2.5, rx: 4
+          }));
+
+          const rightCap = createEl("text", {
+            x: rightX + boxSize / 2,
+            y: topY + boxSize + 30,
+            "text-anchor": "middle",
+            fill: "#2563EB",
+            "font-size": "16",
+            "font-weight": "900"
+          });
+          rightCap.textContent = `${A}/${B} (${a}×${shownK} / ${b}×${shownK})`;
+          svg.appendChild(rightCap);
+        } else {
+          // MODEL 3: Dual Aligned Number Lines [0..1] (Top: b parts, Bottom: B = b*shownK parts)
+          const startX = 64;
+          const endX = 616;
+          const lineW = endX - startX;
+          const topY = 98;
+          const botY = 224;
+
+          const activeX = startX + (a / b) * lineW;
+
+          // Vertical Glowing Alignment Beam between a/b and A/B
+          svg.appendChild(createEl("line", {
+            x1: activeX.toFixed(1),
+            y1: topY - 24,
+            x2: activeX.toFixed(1),
+            y2: botY + 24,
+            stroke: "#F59E0B",
+            "stroke-width": 3.5,
+            "stroke-dasharray": "6 4"
+          }));
+
+          // --- Top Number Line (Denominator b) ---
+          svg.appendChild(createEl("line", {
+            x1: startX, y1: topY, x2: endX, y2: topY,
+            stroke: textCol, "stroke-width": 3, "stroke-linecap": "round"
+          }));
+          svg.appendChild(createEl("line", {
+            x1: startX, y1: topY, x2: activeX.toFixed(1), y2: topY,
+            stroke: "#0D9488", "stroke-width": 7, "stroke-linecap": "round"
+          }));
+
+          for (let i = 0; i <= b; i++) {
+            const tx = startX + (i / b) * lineW;
+            const isMajor = (i === 0 || i === b);
+            svg.appendChild(createEl("line", {
+              x1: tx.toFixed(1),
+              y1: topY - (isMajor ? 16 : 11),
+              x2: tx.toFixed(1),
+              y2: topY + (isMajor ? 16 : 11),
+              stroke: i === a ? "#0D9488" : mutedCol,
+              "stroke-width": (isMajor || i === a) ? 3.2 : 2
+            }));
+
+            const lbl = createEl("text", {
+              x: tx.toFixed(1),
+              y: topY - 22,
+              "text-anchor": "middle",
+              fill: i === a ? "#0D9488" : mutedCol,
+              "font-size": i === a ? "15" : "12",
+              "font-weight": i === a ? "900" : "700"
+            });
+            lbl.textContent = i === 0 ? "0" : (i === b ? "1" : `${i}/${b}`);
+            svg.appendChild(lbl);
+
+            const hit = createEl("circle", {
+              cx: tx.toFixed(1), cy: topY, r: 15, fill: "transparent", class: "interactive-piece"
+            });
+            hit.addEventListener("click", () => {
+              if (i >= 1) {
+                stopAnimation();
+                setParams(i, b, k, true, true);
+              }
+            });
+            svg.appendChild(hit);
+          }
+
+          svg.appendChild(createEl("circle", {
+            cx: activeX.toFixed(1), cy: topY, r: 8,
+            fill: "#0D9488", stroke: "#FFFFFF", "stroke-width": 2.4
+          }));
+
+          // --- Bottom Number Line (Denominator B = b * shownK) ---
+          svg.appendChild(createEl("line", {
+            x1: startX, y1: botY, x2: endX, y2: botY,
+            stroke: textCol, "stroke-width": 3, "stroke-linecap": "round"
+          }));
+          svg.appendChild(createEl("line", {
+            x1: startX, y1: botY, x2: activeX.toFixed(1), y2: botY,
+            stroke: "#2563EB", "stroke-width": 7, "stroke-linecap": "round"
+          }));
+
+          for (let j = 0; j <= B; j++) {
+            const tx = startX + (j / B) * lineW;
+            const isMajor = (j === 0 || j === B);
+            const isParentTick = (j % shownK === 0);
+            svg.appendChild(createEl("line", {
+              x1: tx.toFixed(1),
+              y1: botY - (isMajor ? 16 : (isParentTick ? 12 : 8)),
+              x2: tx.toFixed(1),
+              y2: botY + (isMajor ? 16 : (isParentTick ? 12 : 8)),
+              stroke: j === A ? "#2563EB" : (isParentTick ? "#0D9488" : mutedCol),
+              "stroke-width": (isMajor || j === A) ? 3.2 : 1.6
+            }));
+
+            if (B <= 16 || j === 0 || j === B || j === A) {
+              const lbl = createEl("text", {
+                x: tx.toFixed(1),
+                y: botY + 34,
+                "text-anchor": "middle",
+                fill: j === A ? "#2563EB" : mutedCol,
+                "font-size": j === A ? "15" : "11",
+                "font-weight": j === A ? "900" : "600"
+              });
+              lbl.textContent = j === 0 ? "0" : (j === B ? "1" : `${j}/${B}`);
+              svg.appendChild(lbl);
+            }
+          }
+
+          svg.appendChild(createEl("circle", {
+            cx: activeX.toFixed(1), cy: botY, r: 8,
+            fill: "#2563EB", stroke: "#FFFFFF", "stroke-width": 2.4
+          }));
+        }
+      }
+
+      /* ========================================================================
+         5. UI SYNCHRONIZATION, ANALYTICS & MISSIONS CHECK
+         ======================================================================== */
+      function updateAllUI() {
+        const dict = I18N[state.lang];
+        const { a, b, k, animStep } = state;
+        const A = a * k;
+        const B = b * k;
+        const g = gcd(A, B);
+        const aMin = A / g;
+        const bMin = B / g;
+
+        // Sliders & Pills
+        $("numRange").max = b;
+        $("numRange").value = a;
+        $("denRange").value = b;
+        $("factorRange").value = k;
+
+        $("numValPill").textContent = a;
+        $("denValPill").textContent = b;
+        $("factorValPill").textContent = `×${k}`;
+
+        // Equivalence Hero Card
+        $("dispBaseNum").textContent = a;
+        $("dispBaseDen").textContent = b;
+        $("dispExpNum").textContent = A;
+        $("dispExpDen").textContent = B;
+        $("dispExpandBadge").textContent = `× ${k} ⟶`;
+        $("dispSimplifyBadge").textContent = `⟵ ÷ ${g}`;
+
+        // Animation Scrubber
+        const scrubber = $("animScrubber");
+        scrubber.max = Math.max(1, k);
+        scrubber.value = Math.min(k, animStep);
+        $("mediaStatusText").textContent = dict.stepInfo(Math.min(k, animStep), k);
+        $("playPauseBtn").textContent = state.isPlaying ? dict.pauseAnim : dict.playAnim;
+
+        // Insights
+        $("insightExpandVal").textContent = dict.expandVal(a, b, k, A, B);
+        $("insightExpandDesc").textContent = dict.expandDesc(k);
+        $("insightSimpVal").textContent = dict.simpVal(A, B, g, aMin, bMin);
+        $("insightSimpDesc").textContent = dict.simpDesc(g);
+
+        const dec = (A / B).toFixed(3).replace(/\.?0+$/, "") || "0";
+        const pct = ((A / B) * 100).toFixed(1).replace(/\.0$/, "");
+        $("insightAreaVal").textContent = dict.areaVal(aMin, bMin, A, B, dec);
+        $("insightAreaDesc").textContent = dict.areaDesc(pct);
+
+        // Undo / Redo
+        $("undoBtn").disabled = state.historyIdx <= 0;
+        $("redoBtn").disabled = state.historyIdx >= state.history.length - 1;
+
+        // Model tabs
+        document.querySelectorAll(".model-tab").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.model === state.model));
+        });
+
+        renderSvgStage();
+        checkMissions();
+      }
+
+      function setParams(newA, newB, newK, pushHist = true, withSound = false) {
+        const clampedB = Math.max(2, Math.min(8, Math.round(newB)));
+        const clampedA = Math.max(1, Math.min(clampedB, Math.round(newA)));
+        const clampedK = Math.max(1, Math.min(6, Math.round(newK)));
+
+        state.a = clampedA;
+        state.b = clampedB;
+        state.k = clampedK;
+        state.animStep = clampedK;
+
+        if (pushHist) {
+          const cur = state.history[state.historyIdx];
+          if (!cur || cur.a !== clampedA || cur.b !== clampedB || cur.k !== clampedK) {
+            state.history = state.history.slice(0, state.historyIdx + 1);
+            state.history.push({ a: clampedA, b: clampedB, k: clampedK });
+            state.historyIdx = state.history.length - 1;
+          }
+        }
+
+        if (withSound) {
+          if (clampedK === 1) SoundEngine.playChime();
+          else SoundEngine.playSlice(clampedK, 6);
+        }
+
+        updateAllUI();
+      }
+
+      /* ========================================================================
+         6. ANIMATION PLAYER (Step-by-Step Media Playback)
+         ======================================================================== */
+      function stopAnimation() {
+        state.isPlaying = false;
+        if (state.animTimer) {
+          clearInterval(state.animTimer);
+          state.animTimer = null;
+        }
+        $("playPauseBtn").textContent = I18N[state.lang].playAnim;
+      }
+
+      function toggleAnimation() {
+        if (state.isPlaying) {
+          stopAnimation();
+          return;
+        }
+        if (state.k === 1) {
+          setParams(state.a, state.b, 4, true, false);
+        }
+        state.isPlaying = true;
+        state.animStep = 1;
+        updateAllUI();
+        SoundEngine.playSlice(1, state.k);
+
+        state.animTimer = setInterval(() => {
+          if (state.animStep < state.k) {
+            state.animStep += 1;
+            if (state.animStep === state.k) SoundEngine.playChime();
+            else SoundEngine.playSlice(state.animStep, state.k);
+            updateAllUI();
+          } else {
+            stopAnimation();
+            updateAllUI();
+          }
+        }, 550);
+      }
+
+      /* ========================================================================
+         7. EXPERIMENT TABLE & CSV / PNG EXPORT
+         ======================================================================== */
+      function renderExperimentTable() {
+        const tbody = $("expTableBody");
+        tbody.innerHTML = "";
+        state.experiments.forEach((row, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td><strong>${row.aMin}/${row.bMin}</strong></td>
+            <td>×${row.k}</td>
+            <td><strong>${row.A}/${row.B}</strong></td>
+            <td>${row.g} (${row.pct}%)</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function recordExperiment() {
+        const dict = I18N[state.lang];
+        const { a, b, k } = state;
+        const A = a * k;
+        const B = b * k;
+        const g = gcd(A, B);
+        const aMin = A / g;
+        const bMin = B / g;
+        const pct = ((A / B) * 100).toFixed(1).replace(/\.0$/, "");
+        state.experiments.push({ aMin, bMin, k, A, B, g, pct });
+        renderExperimentTable();
+        SoundEngine.playChime();
+        showToast(dict.toastRecorded);
+      }
+
+      function exportCsv() {
+        const header = ["#", "Irreducible", "Factor_k", "ExpandedFraction", "GCD", "Percent"];
+        const lines = [header.join(",")];
+        state.experiments.forEach((r, i) => {
+          lines.push([i + 1, `"${r.aMin}/${r.bMin}"`, r.k, `"${r.A}/${r.B}"`, r.g, `${r.pct}%`].join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "LAB-014-experiment.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportPng() {
+        const svgEl = $("equivSvg");
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svgEl);
+        const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = function () {
+          const surface = document.createElement("canvas");
+          surface.width = 1360;
+          surface.height = 630;
+          const ctx = surface.getContext("2d");
+          ctx.fillStyle = state.theme === "dark" ? "#0F172A" : "#FFFFFF";
+          ctx.fillRect(0, 0, surface.width, surface.height);
+          ctx.drawImage(img, 0, 0, surface.width, surface.height);
+          URL.revokeObjectURL(url);
+          const pngLink = document.createElement("a");
+          pngLink.download = `LAB-014-${state.a * state.k}-${state.b * state.k}.png`;
+          pngLink.href = surface.toDataURL("image/png");
+          pngLink.click();
+        };
+        img.src = url;
+      }
+
+      /* ========================================================================
+         8. EXPLORATION MISSIONS & ASSESSMENT QUIZ
+         ======================================================================== */
+      function renderMissions() {
+        const dict = I18N[state.lang];
+        const list = $("missionsList");
+        list.innerHTML = "";
+        dict.missions.forEach((m) => {
+          const solved = state.solvedMissions.has(m.id);
+          const card = document.createElement("div");
+          card.className = "mission-card" + (solved ? " solved" : "");
+          card.innerHTML = `
+            <span style="font-weight:700;font-size:0.9rem;">${m.text}</span>
+            <span class="mission-badge">${solved ? "✓ PASS" : "⏳"}</span>
+          `;
+          list.appendChild(card);
+        });
+        $("missionsCounter").textContent = `${state.solvedMissions.size} / ${dict.missions.length}`;
+      }
+
+      function checkMissions() {
+        const dict = I18N[state.lang];
+        const A = state.a * state.k;
+        const B = state.b * state.k;
+        let newlySolved = false;
+        dict.missions.forEach((m) => {
+          if (!state.solvedMissions.has(m.id) && m.check(A, B)) {
+            state.solvedMissions.add(m.id);
+            newlySolved = true;
+          }
+        });
+        if (newlySolved) {
+          SoundEngine.playChime();
+          showToast(dict.toastMissionDone);
+        }
+        renderMissions();
+      }
+
+      function renderQuiz() {
+        const dict = I18N[state.lang];
+        const container = $("quizContainer");
+        container.innerHTML = "";
+        let correctCount = 0;
+
+        dict.quiz.forEach((item, qIdx) => {
+          const chosen = state.quizAnswers[qIdx];
+          if (chosen === item.ans) correctCount++;
+
+          const card = document.createElement("div");
+          card.className = "quiz-item";
+          const qTitle = document.createElement("div");
+          qTitle.style.fontWeight = "800";
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optsGrid = document.createElement("div");
+          optsGrid.className = "quiz-options";
+
+          item.opts.forEach((optText, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-opt";
+            btn.textContent = optText;
+            if (chosen !== undefined) {
+              btn.disabled = true;
+              if (oIdx === item.ans) btn.classList.add("correct");
+              else if (oIdx === chosen) btn.classList.add("wrong");
+            }
+            btn.addEventListener("click", () => {
+              state.quizAnswers[qIdx] = oIdx;
+              if (oIdx === item.ans) SoundEngine.playChime();
+              else SoundEngine.playError();
+              renderQuiz();
+            });
+            optsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optsGrid);
+          container.appendChild(card);
+        });
+
+        $("quizProgress").value = correctCount;
+        $("quizSummary").textContent = `${correctCount} / ${dict.quiz.length}`;
+      }
+
+      /* ========================================================================
+         9. LANGUAGE, THEME & ACCESSIBLE TABS CONTROLLER
+         ======================================================================== */
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (typeof dict[key] === "string") {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+
+        const soundLbl = $("soundToggle").querySelector("[data-i18n]");
+        if (soundLbl) {
+          soundLbl.textContent = SoundEngine.isEnabled() ? dict.soundOn : dict.soundOff;
+        }
+
+        renderMissions();
+        renderQuiz();
+        updateAllUI();
+      }
+
+      function applyTheme(theme) {
+        if (!["light", "dark"].includes(theme)) return;
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        $("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+        renderSvgStage();
+      }
+
+      function initTabs() {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+        function activateTab(tab) {
+          tabs.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute("aria-selected", String(selected));
+            t.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach((p) => {
+            p.hidden = p.id !== tab.getAttribute("aria-controls");
+          });
+          SoundEngine.playClick();
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => activateTab(tab));
+          tab.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              const dir = e.key === "ArrowRight" ? 1 : -1;
+              const next = tabs[(idx + dir + tabs.length) % tabs.length];
+              next.focus();
+              activateTab(next);
+            }
+          });
+        });
+      }
+
+      /* ========================================================================
+         10. EVENT BINDINGS & PLATFORM POSTMESSAGE HOOKS
+         ======================================================================== */
+      function bindEvents() {
+        // Sliders
+        $("numRange").addEventListener("input", (e) => {
+          stopAnimation();
+          setParams(Number(e.target.value), state.b, state.k, true, true);
+        });
+        $("denRange").addEventListener("input", (e) => {
+          stopAnimation();
+          setParams(state.a, Number(e.target.value), state.k, true, true);
+        });
+        $("factorRange").addEventListener("input", (e) => {
+          stopAnimation();
+          setParams(state.a, state.b, Number(e.target.value), true, true);
+        });
+
+        // Steppers
+        $("numDec").addEventListener("click", () => { stopAnimation(); setParams(state.a - 1, state.b, state.k, true, true); });
+        $("numInc").addEventListener("click", () => { stopAnimation(); setParams(state.a + 1, state.b, state.k, true, true); });
+        document.querySelectorAll("[data-a]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopAnimation();
+            setParams(Number(btn.dataset.a), state.b, state.k, true, true);
+          });
+        });
+
+        $("denDec").addEventListener("click", () => { stopAnimation(); setParams(state.a, state.b - 1, state.k, true, true); });
+        $("denInc").addEventListener("click", () => { stopAnimation(); setParams(state.a, state.b + 1, state.k, true, true); });
+        document.querySelectorAll("[data-b]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopAnimation();
+            setParams(state.a, Number(btn.dataset.b), state.k, true, true);
+          });
+        });
+
+        document.querySelectorAll("[data-k]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopAnimation();
+            setParams(state.a, state.b, Number(btn.dataset.k), true, true);
+          });
+        });
+
+        // Presets
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopAnimation();
+            setParams(Number(btn.dataset.a), Number(btn.dataset.b), Number(btn.dataset.k), true, true);
+          });
+        });
+
+        // Simplify by GCD Button
+        $("simplifyBtn").addEventListener("click", () => {
+          stopAnimation();
+          const A = state.a * state.k;
+          const B = state.b * state.k;
+          const g = gcd(A, B);
+          setParams(A / g, B / g, 1, true, true);
+          showToast(I18N[state.lang].toastSimplified);
+        });
+
+        // Model Switcher
+        document.querySelectorAll(".model-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.model = btn.dataset.model;
+            SoundEngine.playClick();
+            updateAllUI();
+          });
+        });
+
+        // Media Animation Controls
+        $("playPauseBtn").addEventListener("click", toggleAnimation);
+        $("stepBackBtn").addEventListener("click", () => {
+          stopAnimation();
+          if (state.animStep > 1) {
+            state.animStep -= 1;
+            SoundEngine.playSlice(state.animStep, state.k);
+            updateAllUI();
+          }
+        });
+        $("stepFwdBtn").addEventListener("click", () => {
+          stopAnimation();
+          if (state.animStep < state.k) {
+            state.animStep += 1;
+            SoundEngine.playSlice(state.animStep, state.k);
+            updateAllUI();
+          }
+        });
+        $("animScrubber").addEventListener("input", (e) => {
+          stopAnimation();
+          state.animStep = Number(e.target.value);
+          SoundEngine.playSlice(state.animStep, state.k);
+          updateAllUI();
+        });
+
+        // Studio Action Buttons
+        $("undoBtn").addEventListener("click", () => {
+          if (state.historyIdx > 0) {
+            stopAnimation();
+            state.historyIdx -= 1;
+            const prev = state.history[state.historyIdx];
+            setParams(prev.a, prev.b, prev.k, false, true);
+          }
+        });
+        $("redoBtn").addEventListener("click", () => {
+          if (state.historyIdx < state.history.length - 1) {
+            stopAnimation();
+            state.historyIdx += 1;
+            const next = state.history[state.historyIdx];
+            setParams(next.a, next.b, next.k, false, true);
+          }
+        });
+        $("resetBtn").addEventListener("click", () => {
+          stopAnimation();
+          setParams(2, 3, 3, true, true);
+        });
+        $("randomBtn").addEventListener("click", () => {
+          stopAnimation();
+          const rb = Math.floor(Math.random() * 6) + 2; // 2..7
+          const ra = Math.floor(Math.random() * (rb - 1)) + 1; // 1..rb-1
+          const rk = Math.floor(Math.random() * 5) + 2; // 2..6
+          setParams(ra, rb, rk, true, true);
+        });
+
+        $("recordExpBtn").addEventListener("click", recordExperiment);
+        $("csvExportBtn").addEventListener("click", exportCsv);
+        $("clearExpBtn").addEventListener("click", () => {
+          state.experiments = [];
+          renderExperimentTable();
+        });
+        $("pngBtn").addEventListener("click", exportPng);
+        $("resetQuizBtn").addEventListener("click", () => {
+          state.quizAnswers = {};
+          renderQuiz();
+        });
+
+        // Language, Theme, Sound, Fullscreen
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+        });
+
+        $("themeToggle").addEventListener("click", () => {
+          applyTheme(state.theme === "light" ? "dark" : "light");
+        });
+
+        $("soundToggle").addEventListener("click", () => {
+          const next = !SoundEngine.isEnabled();
+          SoundEngine.setEnabled(next);
+          $("soundIcon").textContent = next ? "🔊" : "🔇";
+          const dict = I18N[state.lang];
+          $("soundToggle").querySelector("[data-i18n]").textContent = next ? dict.soundOn : dict.soundOff;
+          if (next) SoundEngine.playClick();
+        });
+
+        $("fullscreenToggle").addEventListener("click", () => {
+          const dict = I18N[state.lang];
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().then(() => {
+              $("fullscreenToggle").textContent = dict.exitFullscreen;
+            }).catch(() => {});
+          } else {
+            document.exitFullscreen?.().then(() => {
+              $("fullscreenToggle").textContent = dict.fullscreen;
+            }).catch(() => {});
+          }
+        });
+
+        // Verified Return to Origin Hook
+        $("returnLab").addEventListener("click", () => {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-014" }, "*");
+            }
+          } catch (_) {}
+          showToast(I18N[state.lang].toastReturn);
+        });
+
+        // Origin-checked postMessage listener for setLang / setTheme
+        window.addEventListener("message", (event) => {
+          if (event.origin !== window.location.origin && event.origin !== "null" && window.location.protocol !== "file:") {
+            return;
+          }
+          const data = event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "setLang" && I18N[data.lang]) {
+            applyLanguage(data.lang);
+          } else if (data.type === "setTheme" && ["light", "dark"].includes(data.theme)) {
+            applyTheme(data.theme);
+          }
+        });
+      }
+
+      // Initialize Application
+      initTabs();
+      bindEvents();
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      recordExperiment(); // Seed initial 2/3 = 6/9 row
+    })();
+  </script>
+</body>
+</html>
