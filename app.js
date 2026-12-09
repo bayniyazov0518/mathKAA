@@ -354,6 +354,8 @@
       btn.setAttribute("data-tooltip", state.theme === "dark" ? t("theme.lightLabel") : t("theme.darkLabel"));
     }
     if (window.KAALabCatalogUI) window.KAALabCatalogUI.syncViewerContext();
+    if (window.KAAQuralHost) window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
+    if (window.KAAQuralCatalog) window.KAAQuralCatalog.syncContext();
   }
 
   function toggleTheme() {
@@ -456,6 +458,14 @@
 
     if (window.EBoard && state.activeSection === "eboard") {
       window.EBoard.init(t);
+    }
+
+    if (window.KAAQuralHost) {
+      window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
+    }
+    if (window.KAAQuralCatalog) {
+      if (state.activeSection === "tools") window.KAAQuralCatalog.render();
+      window.KAAQuralCatalog.syncContext();
     }
   }
 
@@ -604,6 +614,19 @@
         });
       }
     });
+    // 5. KAAQural Classroom Tools
+    (Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS : []).forEach((tl) => {
+      const tt = (tl.title && (tl.title[state.lang] || tl.title.kaa)) || "";
+      if (`${tl.id} ${tl.name} ${tt} ${tl.title?.kaa || ""} ${tl.title?.uz || ""} ${tl.title?.ru || ""}`.toLowerCase().includes(q)) {
+        hits.push({
+          type: "tool",
+          id: tl.id,
+          status: tl.status,
+          title: `${tl.id} — ${tl.name}`,
+          meta: `KAAQural • ${tt}${tl.status !== "active" ? ` • ${t("visuals.catalog.statusSoon") || "Tez arada"}` : ""}`
+        });
+      }
+    });
 
     const top = hits.slice(0, 10);
     if (!top.length) {
@@ -641,6 +664,11 @@
           if (window.KAALabCatalogUI) window.KAALabCatalogUI.openByKey(h.id);
         } else if (h.type === "game") {
           openIframeGameById(h.id);
+        } else if (h.type === "tool") {
+          switchSection("tools");
+          if (h.status === "active" && window.KAAQuralCatalog) {
+            requestAnimationFrame(() => window.KAAQuralCatalog.openToolModal(h.id));
+          }
         }
       });
     });
@@ -677,6 +705,8 @@
       if (window.KAALabCatalogUI) {
         requestAnimationFrame(() => window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast }));
       }
+    } else if (state.activeSection === "tools" && window.KAAQuralCatalog) {
+      requestAnimationFrame(() => window.KAAQuralCatalog.init());
     } else if (state.activeSection === "eboard" && window.EBoard) {
       requestAnimationFrame(() => window.EBoard.init(t));
     }
@@ -692,6 +722,7 @@
         counts: {
           lessons: allLessons.length,
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
+          tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
           diagnostics: window.APP_DATA.questions.length,
           practice: (state.practiceGames ? state.practiceGames.length : 0) + state.customLessons.length
         },
@@ -4911,6 +4942,12 @@
         window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast });
       }
     });
+    document.getElementById("eboardOpenQuralBtn")?.addEventListener("click", () => {
+      if (window.KAAQuralHost) {
+        window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
+        window.KAAQuralHost.open("");
+      }
+    });
     document.getElementById("btnIframeOpenLab")?.addEventListener("click", () => {
       const originLessonId = state.openIframeLessonId;
       const lesson = getAllLessons().find((l) => l.id === originLessonId);
@@ -4919,6 +4956,12 @@
       switchSection("visuals");
       if (window.KAALabCatalogUI) {
         window.KAALabCatalogUI.openByKey(envKey, { type: "iframeLesson", lessonId: originLessonId });
+      }
+    });
+    document.getElementById("btnIframeOpenQural")?.addEventListener("click", () => {
+      if (window.KAAQuralHost) {
+        window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
+        window.KAAQuralHost.open("");
       }
     });
     document.getElementById("btnSendVisualToEboard")?.addEventListener("click", sendVisualToEboard);
@@ -5105,6 +5148,12 @@
         }
       });
     }
+    document.getElementById("boardOpenQuralBtn")?.addEventListener("click", () => {
+      if (window.KAAQuralHost) {
+        window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
+        window.KAAQuralHost.open("");
+      }
+    });
     document.getElementById("boardFullscreenBtn").addEventListener("click", toggleBoardFullscreen);
     document.getElementById("boardCloseBtn").addEventListener("click", closeLessonBoard);
     document.getElementById("boardPrevQBtn").addEventListener("click", () => {

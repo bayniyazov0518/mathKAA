@@ -157,18 +157,18 @@
       id: "tools",
       brandSuffix: "Qural",
       brandName: "KAAQural",
-      group: "future",
-      status: "soon",
-      route: "soon:tools",
+      group: "core",
+      status: "active",
+      route: "tools",
       icon: "tools",
       color: "#0284C7",
       permissions: ["teacher"],
-      componentReference: null,
-      version: "planned",
+      componentReference: "section-tools",
+      version: "2.0.0",
       translations: {
-        kaa: { label: "Muǵallim quralları", desc: "Taymer, toparǵa bóliw hám tez shınıǵıw quralları" },
-        uz: { label: "O‘qituvchi vositalari", desc: "Taymer, guruhga bo‘lish va tezkor mashq vositalari" },
-        ru: { label: "Инструменты учителя", desc: "Таймер, деление на группы и экспресс-инструменты" }
+        kaa: { label: "Muǵallim quralları", desc: "Taymer, toparǵa bóliw, matematika hám tez bahalaw quralları" },
+        uz: { label: "O‘qituvchi vositalari", desc: "Taymer, guruhga bo‘lish, matematika va tezkor baholash vositalari" },
+        ru: { label: "Инструменты учителя", desc: "Таймер, деление на группы, математика и экспресс-оценивание" }
       }
     },
     {

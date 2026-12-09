@@ -33,3 +33,16 @@ All future AI agents and contributors working in `D:\Visual math\` must adhere s
 - Never store secrets, API keys, `.env` files, or credentials in the repository (`.gitignore` enforced).
 - Sanitize or validate user-provided external embed URLs (`http://` / `https://` only).
 - Never push or deploy externally without explicit user permission.
+
+## 7. Unified AI Workspace & Collaboration Protocol (`v1.0`)
+Shared engineering workflow across **ChatGPT**, **Gemini**, **Codex**, **Antigravity**, and **GitHub**:
+
+- **Session Entry Order (Token Efficiency):** Read `AGENTS.md`, `docs/ai/PROJECT_STATE.md`, and `docs/ai/HANDOFF.md` first. Never run full-repo dumps or re-read large data/locale bundles (`data.js`, `curriculum.json`, `locales/*.json`, `modules/kaa-lab/catalog-150.js`, `Sabaqlıq/`, `.git/`) unless directly editing them.
+- **Role Separation:**
+  - *ChatGPT / Architect:* Specs, pedagogical design, topic prioritization.
+  - *Gemini Lab Factory:* Isolated single-lab HTML authoring using exported `LAB_REGISTRY.json` + approved `REFERENCE_LAB.html` (no access to main repo or core integration files).
+  - *Codex / Antigravity:* Batch validation, core registry/runtime integration, localization sync, deterministic checks, and headless browser QA.
+- **Deterministic Tooling First:** Run `node scripts/validate-workspace.mjs`, `node scripts/sync-locales.mjs`, and `node scripts/export-lab-registry.mjs` instead of ad-hoc manual scanning or manual `locales/*.json` edits.
+- **Laboratory Import Boundary:** Stage external/Gemini labs in `imports/batch-XXX/`, validate with `--batch`, ensure `modules/kaa-lab/shared/lab-common.{css,js}` integration (`setLang` + `setTheme`), then promote to `modules/kaa-lab/<categoryId>/LAB-XXX-<slug>.html` and update `modules/kaa-lab/catalog-150.js`.
+- **State Handoff Discipline:** Update `docs/ai/HANDOFF.md` concisely at task completion; update `docs/ai/PROJECT_STATE.md` only when architecture, routes, counts, or integration contracts change.
+- **Git Discipline:** Never commit, push, merge, or revert unrelated local changes without explicit user approval.

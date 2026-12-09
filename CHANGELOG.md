@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.3.0 — KAAQural Digital Classroom Tools Integration (2026-12-07)
+
+### Added
+- Integrated the `KAAQural` classroom tools module into `modules/kaa-qural/` with `6` categories and `48` entries (`41` interactive standalone `.html` tools across `01/`–`06/` + `7` planned overlay tools `QR-033`, `QR-034`, `QR-036`–`QR-040` honestly marked `Tez arada` / `Tez orada` / `Скоро`).
+- Created native MathKAA catalog UI `modules/kaa-qural/catalog-host.js` (`#section-tools` & `#kaaquralToolModalBackdrop`) with category pills, status/favorite filters, search, and live theme/language `postMessage` sync.
+- Integrated persistent floating toolbar `KAAQuralHost` (`modules/kaa-qural/shared/host-bridge.js`) with an iframe pool that keeps active timers/state alive across tool switches, fullscreen re-parenting, and quick-launch shortcuts in `KAADoska`, `KAASabaq` slides, and Classroom Board.
+- Activated `tools` (`KAAQural`) in `core/module-registry.js`, global `Ctrl+K` search & `app.js` hooks, `core/dashboard.js` (`41`), `translations.js`, and regenerated `locales/{kaa,uz,ru}.json`.
+
+### Fixed
+- Fixed `KAAEsap` (`QR-009`) unary ops (`√a`, `sin(a°)`, `cos(a°)`, `ln(a)`), zero-division guard, and floating-point precision (`cos(90°) = 0`), plus `KAAKonvertor` (`QR-014`) floating-point rounding.
+- Fixed Wheel of Fortune (`QR-002`, `QR-006`, `QR-041`) spin reflow after resetting selections and `KAAAsh` (`QR-035`) progressive step reveal (`1..revealedCount`).
+- Fixed standalone `modules/kaa-qural/shared/catalog.js` live `KAAQURAL_THEME`/`KAAQURAL_SET_LANG` listener, `shared/style.css` `360px` mobile responsiveness, and Karakalpak terminology (`tool-registry.js`).
+
 ## v3.2.0 — KAALab 150 Virtual Mathematics Laboratories Catalog (2026-12-07)
 
 ### Added

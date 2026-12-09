@@ -679,6 +679,10 @@ window.TRANSLATIONS = {
       statusTextHint: "Doskada jaylastırılatuǵın noqattı basıń",
       statusProtractorOn: "Transportir qosıldı (burıw: Q/E yamasa slayder)",
       protAngleLabel: "Burıw (°):"
+    },
+    tools: {
+      openShortcut: "🧰 KAAQural",
+      title: "KAAQural — Muǵallimniń cifrlı quralları"
     }
   },
 
@@ -1358,6 +1362,10 @@ window.TRANSLATIONS = {
       statusTextHint: "Doskada joylashtiriladigan nuqtani bosing",
       statusProtractorOn: "Transportir yoqildi (burish: Q/E yoki slayder)",
       protAngleLabel: "Burish (°):"
+    },
+    tools: {
+      openShortcut: "🧰 KAAQural",
+      title: "KAAQural — O‘qituvchining raqamli vositalari"
     }
   },
 
@@ -2037,6 +2045,10 @@ window.TRANSLATIONS = {
       statusTextHint: "Нажмите на доску, чтобы разместить текст",
       statusProtractorOn: "Транспортир включён (поворот: Q/E или ползунок)",
       protAngleLabel: "Поворот (°):"
+    },
+    tools: {
+      openShortcut: "🧰 KAAQural",
+      title: "KAAQural — Цифровые инструменты учителя"
     }
   }
 };

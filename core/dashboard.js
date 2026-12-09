@@ -211,6 +211,7 @@
       const countLookup = {
         lessons: counts.lessons,
         visuals: counts.labs,
+        tools: counts.tools,
         diagnostics: counts.diagnostics,
         constructor: counts.practice
       };

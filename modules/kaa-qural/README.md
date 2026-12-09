@@ -1,12 +1,9 @@
-# KAAQural
+# KAAQural — Muǵallimniń cifrlı quralları (Digital Classroom Tools)
 
-- **ID:** `tools`
-- **Status:** `soon`
-- **Group:** `future`
-- **Component:** ``
-- **KAA:** Muǵallim quralları — Taymer, toparǵa bóliw hám tez shınıǵıw quralları
-- **UZ:** O‘qituvchi vositalari — Taymer, guruhga bo‘lish va tezkor mashq vositalari
-- **RU:** Инструменты учителя — Таймер, деление на группы и экспресс-инструменты
+MathKAA (`KAAQural`) modullik katalogı hám kóshpeli qural páneli (`host-bridge.js`).
 
-## Architecture
-Planned module (`status: soon`) registered in `core/module-registry.js`.
+- **Versiya:** `2.0.0`
+- **Status:** `active` (`section-tools` + kóshpeli `KAAQuralHost`)
+- **Qamtıwı:** 6 baǵdar, 48 qural (`41` tayar interaktiv qural + `7` `Tez arada` overlay quralı)
+- **Tiller:** `KAA` (Qaraqalpaqsha), `UZ` (O‘zbekcha), `RU` (Русский)
+- **Integraciya:** `KAASabaq`, `KAADoska`, `KAALab` hám tolıq ekran rejimleri menen sinxronlanadı.

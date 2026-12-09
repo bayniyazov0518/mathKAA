@@ -301,6 +301,11 @@
         <div class="lab-cat-items-panel" id="labCategoryItemsPanel" style="display:none;"></div>
       </section>
 
+      <!-- SECTION 3A-TOOLS: KAAQural (Muǵallimniń cifrlı quralları) -->
+      <section id="section-tools" class="view-section">
+        <div id="kaaquralHostRoot" class="kq-host-root" role="region" aria-label="KAAQural Catalog"></div>
+      </section>
+
       <!-- SECTION 3B: KAADoska (Elektron mektep doskası) -->
       <section id="section-eboard" class="view-section">
         <div class="section-head">
@@ -328,6 +333,7 @@
                 <input type="range" id="eboardProtAngle" min="-180" max="180" value="0" style="width:95px;" />
               </div>
               <button type="button" class="btn btn-sm btn-outline" id="eboardOpenLabBtn" data-i18n="visuals.engine.openLabShortcut">🧪 KAALab</button>
+              <button type="button" class="btn btn-sm btn-outline" id="eboardOpenQuralBtn" data-i18n="tools.openShortcut">🧰 KAAQural</button>
               <button type="button" class="btn btn-sm btn-emerald" id="eboardPngBtn" data-i18n="eboard.exportPngBtn">📷 PNG Júklew</button>
               <button type="button" class="btn btn-sm btn-primary" id="eboardFullscreenBtn" data-i18n="eboard.fullscreenBtn">⛶ Tolıq ekran</button>
             </div>
@@ -505,6 +511,7 @@
           <button type="button" class="btn btn-sm btn-emerald" id="boardTimerToggleBtn" data-i18n="board.timerStart">Baslaw</button>
           <button type="button" class="btn btn-sm btn-outline" id="boardTimerResetBtn" data-i18n="board.timerReset">45:00 tiklew</button>
           <button type="button" class="btn btn-sm btn-outline" id="boardExportWordBtn" data-i18n="common.wordBtn">Word (.doc)</button>
+          <button type="button" class="btn btn-sm btn-outline" id="boardOpenQuralBtn" data-i18n="tools.openShortcut">🧰 KAAQural</button>
           <button type="button" class="btn btn-sm btn-outline" id="boardFullscreenBtn" data-i18n="board.fullscreenBtn">Tolıq ekran</button>
           <button type="button" class="btn btn-sm btn-danger-ghost" id="boardCloseBtn" data-i18n="board.exitBtn">Shıǵıw</button>
         </div>
@@ -622,11 +629,31 @@
         <div class="iframe-lesson-meta">
           <button type="button" class="btn btn-sm btn-emerald" id="btnCloseIframeLesson" data-i18n="lessons.returnToPlatform">← Platformaǵa qaytıw</button>
           <button type="button" class="btn btn-sm btn-outline" id="btnIframeOpenLab" style="display:none;" data-i18n="visuals.engine.openLabShortcut">🧪 KAALab</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btnIframeOpenQural" data-i18n="tools.openShortcut">🧰 KAAQural</button>
           <span class="iframe-lesson-title" id="iframeLessonTitle"></span>
         </div>
         <span class="badge badge-blue" id="iframeLessonLangBadge">KAA</span>
       </div>
       <iframe id="lessonIframe" class="iframe-lesson-frame" title="Interactive Lesson" allowfullscreen></iframe>
+    </div>
+
+    <!-- KAAQural Interactive Tool Modal -->
+    <div class="modal-backdrop kaaqural-modal-backdrop" id="kaaquralToolModalBackdrop" aria-hidden="true">
+      <div class="modal-dialog kaaqural-modal-card" role="dialog" aria-modal="true" aria-labelledby="kaaquralModalTitle">
+        <div class="kaaqural-modal-header">
+          <div class="kaaqural-modal-meta">
+            <span class="badge badge-blue" id="kaaquralModalIdBadge">QR-001</span>
+            <h3 id="kaaquralModalTitle">KAAQural</h3>
+          </div>
+          <div class="kaaqural-modal-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="kaaquralModalDockBtn">◫ Pánelge</button>
+            <button type="button" class="btn btn-sm btn-outline" id="kaaquralModalFsBtn">⛶ Tolıq ekran</button>
+            <a class="btn btn-sm btn-outline" id="kaaquralModalNewTabBtn" href="#" target="_blank" rel="noopener noreferrer">↗ Jańa bette</a>
+            <button type="button" class="btn btn-sm btn-danger-ghost" id="kaaquralModalCloseBtn">✕ Jabıw</button>
+          </div>
+        </div>
+        <iframe id="kaaquralToolIframe" class="kaaqural-modal-iframe" title="KAAQural Tool Workspace" allowfullscreen></iframe>
+      </div>
     </div>
 
     <!-- Toast Notification -->
@@ -765,6 +792,9 @@
   <script defer src="core/lab-registry.js"></script>
   <script defer src="modules/kaa-lab/universal-lab-engine.js"></script>
   <script defer src="modules/kaa-lab/catalog-ui.js"></script>
+  <script defer src="modules/kaa-qural/tool-registry.js"></script>
+  <script defer src="modules/kaa-qural/shared/host-bridge.js"></script>
+  <script defer src="modules/kaa-qural/catalog-host.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="app.js"></script>
 </body>
