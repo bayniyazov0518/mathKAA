@@ -88,3 +88,23 @@ Clear preserves the active page's background and viewport and remains undoable.
 
 Final readiness passed on `de4bb704` against fetched `origin/main` at `84e9fa7`.
 See the [release notes](CHANGELOG.md) and [verification results](docs/ai/HANDOFF.md).
+
+## KAAQural v3.0 Professional Phase 1 (2026-12-10)
+
+Codex audited main at `09677b1`. Only audit documentation changed.
+See the [Phase 1 handoff](docs/ai/HANDOFF.md#kaaqural-v30-professional-phase-1-2026-12-10) for baseline results, confirmed defects and the approval gate.
+
+## KAAQural v3.0 Professional Phase 2 (2026-12-10)
+
+Codex integrated and locally validated the five-tool pilot from `4ba5677`.
+See the [Phase 2 handoff](docs/ai/HANDOFF.md#kaaqural-v30-professional-phase-2-2026-12-10) for verification and rollback.
+
+## KAAQural v3.0 Professional Phase 3 (2026-12-10)
+
+Codex integrated QR-006–010 from the supplied package on the current pilot branch at `4ba5677`.
+See the [Phase 3 handoff](docs/ai/HANDOFF.md#kaaqural-v30-professional-phase-3-2026-12-10) for results and rollback.
+
+## KAAQural Professional Package 03 (2026-12-10)
+
+QR-009–020 use the new KAADoska receiver on the existing pilot branch.
+See the [Package 03 handoff](docs/ai/HANDOFF.md#kaaqural-professional-package-03-2026-12-10) for the protocol and test commands.

@@ -647,7 +647,7 @@ async function runScenarios(browser, origin, width) {
       await id('LibraryOpen').click();
       await id('LibrarySearch').fill('QR-001');
       await id('LibraryResults').locator('[data-eb-resource="tool:QR-001"]').click();
-      await child.locator('#app > *').first().waitFor();
+      await child.locator('#mins').waitFor();
       await id('LibrarySearch').fill('');
       await id('LibraryFilter').selectOption('lesson');
       await id('LibraryResults').locator('[data-eb-resource^="lesson:"]').first().click();

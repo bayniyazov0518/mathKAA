@@ -48,6 +48,46 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 - Clear, page deletion, and storage recovery use a shared confirmation dialog mounted in the board shell. Clear removes only the active page’s drawing objects. Undo restores the objects while the background, viewport, other pages and recorder retain their state. Browser coverage exercises both native fullscreen and the CSS fallback.
 - Final release check on `de4bb70457b61e2080e142024a0beccf3ece188e` passed 18 regression tests, 9 static checks, 5 workspace checks and all 105 Chromium checks across 360–1920px. Version 4.0.0 matches the registry and manifest. KAA, UZ and RU have 749 matching keys. Fetched `origin/main` at `84e9fa7` is an ancestor of the release commit. The starting tree was clean, and only release documentation changed.
 
+## KAAQural v3.0 Professional Phase 1 (2026-12-10)
+
+- Codex audited local main at `09677b1`. GitHub main `4ba5677` is one commit ahead with KAALab-only changes. Revalidate the KAALab launch path on that base before promotion.
+- All 41 active tools use the same v2 wrapper dependencies. Seven registered IDs are planned. Keep all 48 IDs and existing numbered HTML paths through migration.
+- Workspace/static checks, 15 board tests, LAB-001–005 math and 41 direct tool launches passed. Browser suite had one 1920px navigation timeout that passed on isolated retry.
+- Confirmed failures: timer controls remain in the original locale after a live switch, and native board fullscreen reloads the docked tool. Catalog-modal and board CSS fullscreen checks passed.
+- Await approval. Start with a timer, an SVG math tool and a storage-backed tool. Keep legacy HTML and runtimes active for every other ID.
+## KAAQural v3.0 Professional Phase 2 (2026-12-10)
+
+- Pilot branch `feature/kaaqural-v3-pilot-001-005` starts at `4ba5677`. Preserved the three uncommitted Phase 1 documentation edits. Local main also points to the fetched base.
+- Integrated the supplied standalone `QR-001`–`QR-005` files (KAABall v3.0.1). Registry, IDs, URLs, the 43 non-pilot entries and both legacy runtimes are unchanged.
+- The dock preserves its live frames in native and CSS fullscreen. QR-005 stops on switch, minimize or close, including in the nested catalog. QR-002 can load the active locale’s legacy list without rewriting legacy keys.
+- PASS: workspace/static, LAB-001–005 math, 15 board regressions, all 105 platform Chrome cases and 15 focused pilot checks. Run the pilot with `node tests/kaaqural-browser.mjs` using the browser test environment.
+- NOT TESTED: physical microphone and touch hardware, Firefox/Safari, deployed permissions and GitHub CI. Chrome verified actual capture and cleanup with a synthetic input device.
+- Rollback restores only the five canonical HTML files and the two host scripts from `4ba5677`, plus the matching browser check. Legacy storage and new pilot data use separate keys and survive file rollback. No commit, push or merge.
+
+## KAAQural v3.0 Professional Phase 3 (2026-12-10)
+
+- Integrated the five supplied canonical HTML pages QR-006–010 on the existing branch at `4ba5677`. Preserved all QR-001–005 production changes, shared host code, registry order and legacy runtimes.
+- The packaged pages use self-contained rendering and language/theme handling. Applied focused fixes for queue roster migration, fullscreen-safe confirmations, seat keyboard focus and state/label retention.
+- QR-006 reads the launch locale’s v2 roster when no v3 draft exists. Its previous-roster button loads the selected locale without overwriting the v2 key or replacing an active queue.
+- Reproduced all 58 KAAEsap checks and 26 KAAFormula checks. Ten-tool browser coverage includes offline launches, host state, localized preference messages, board-library previews, clipboard and native and CSS fullscreen.
+- Workspace, static, LAB-001–005 math and 15 KAADoska regressions passed. The 1024px LAB-001 browser case timed out in the full suite and passed on an isolated retry.
+- Rollback only QR-006–010 from `4ba5677` and remove the accompanying Phase 3 test additions if needed. Keep QR-001–005 and existing host edits. Leave storage keys intact. Hardware, OS print output, Firefox/Safari and deployed permissions were not tested.
+
+## KAAQural Professional Package 03 (2026-12-10)
+
+- Preserved the working branch and earlier uncommitted edits at `4ba5677`. Installed QR-011–020 and merged QR-009–010 senders without changing the 48-entry registry order.
+- Added one KAADoska receiver and a floating-catalog relay. Bridge v1 authenticates the tool window and origin, validates SVG and inserts one selectable PNG on the intended active page.
+- QR-011 plots and analyzes discontinuities and tangent roots with sampling and residual checks. QR-012 comparison tolerates floating-point roundoff. QR-020 rejects invalid polygons and reports an invalid area when vertices are moved into a self-intersection.
+- PASS: 42 focused Chromium groups (20 Package 03 groups), 105 platform cases, 15 KAADoska regressions, LAB-001–005 math, workspace and static checks. All twelve real senders delivered SVG. Reproduced the earlier 58 calculator and 26 formula cases. Run `node tests/kaaqural-browser.mjs` or set `QA_QURAL_PACKAGE_ONLY=1` for the new package.
+- Keep the receiver and overlay registration in sync with bridge v1. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md). Physical hardware and GitHub CI remain untested.
+
+## KAAQural v3 Professional — Release handoff
+
+- Release candidate uses `feature/kaaqural-v3-pilot-001-005` over `2625c6c`. The newer upstream commit activates LAB-021–030 and had no overlapping local edits.
+- QR-001–020 and Bridge v1 are covered by the [release QA report](../../TEST_REPORT.md#kaaqural-v3-professional--package-03). The workflow runs the platform and focused KAAQural Chrome suites.
+- Maintain canonical tool IDs and URLs and keep existing workspace/localStorage schemas. Bridge imports remain one raster image on the active page. See [receiver integration](../../modules/kaa-doska/INTEGRATION.md).
+- The release run on `2625c6c` passed 42 focused Chromium groups, 105 platform cases, and workspace, static, LAB-001–005 math and KAADoska checks. PR approval and merge are separate. Real hardware and non-Chromium browsers require separate verification.
+
 ## Handoff Template (Copy for Next Session)
 
 ```markdown

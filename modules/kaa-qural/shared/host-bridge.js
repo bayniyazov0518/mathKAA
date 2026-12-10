@@ -1,7 +1,7 @@
 /**
  * KAAQural Persistent Floating Toolbar & Iframe Pool (Host Bridge)
  * - Preserves live tool state (timers, scores, wheels) across tool switches using a persistent iframe pool.
- * - Remounts seamlessly inside document.fullscreenElement so tools work over Fullscreen lessons & boards.
+ * - Keeps live frames connected when entering and leaving fullscreen.
  * - Syncs Global KAA/UZ/RU language and Light/Dark theme safely across open tools.
  */
 (function () {
@@ -17,6 +17,7 @@
   let stageEl = null;
   let selectEl = null;
   let closeBtnEl = null;
+  let minBtn = null;
   let activeToolId = "";
   let hasCustomPos = false;
   let isMinimized = false;
@@ -52,9 +53,23 @@
 
   function ensureHostParent() {
     if (!pane) return;
-    const hostTarget = document.fullscreenElement || document.body;
-    if (pane.parentElement !== hostTarget) {
-      hostTarget.appendChild(pane);
+    const fullscreen = document.fullscreenElement;
+    const hostTarget = fullscreen && !pane.contains(fullscreen) ? fullscreen : document.body;
+    if (!pane.isConnected) {
+      document.body.appendChild(pane);
+    }
+    if (fullscreen && pane.contains(fullscreen)) return;
+    if (pane.parentElement !== hostTarget && hostTarget.tagName !== "IFRAME" && typeof hostTarget.moveBefore === "function") {
+      hostTarget.moveBefore(pane, null);
+    }
+    // A manual popover can share the fullscreen top layer without moving its iframes.
+    if (fullscreen && pane.parentElement !== hostTarget && !pane.hidden
+        && typeof pane.showPopover === "function") {
+      pane.popover = "manual";
+      if (!pane.matches(":popover-open")) pane.showPopover();
+    } else if (pane.hasAttribute("popover")) {
+      pane.hidePopover();
+      pane.removeAttribute("popover");
     }
     clampPaneToViewport();
   }
@@ -77,6 +92,14 @@
       });
     selectEl.value = prev || activeToolId || "";
     if (pane) pane.setAttribute("aria-label", getHostLabel());
+    if (barEl) barEl.title = getHostLabel();
+    selectEl.setAttribute("aria-label", getHostLabel());
+    if (minBtn) {
+      minBtn.setAttribute("aria-label", isMinimized
+        ? tr("Ashıw", "Ochish", "Развернуть")
+        : tr("Jıynaw", "Yig‘ish", "Свернуть"));
+      minBtn.setAttribute("aria-expanded", String(!isMinimized));
+    }
     if (closeBtnEl) closeBtnEl.setAttribute("aria-label", tr("Jabıw", "Yopish", "Закрыть"));
   }
 
@@ -150,7 +173,7 @@
     pane.setAttribute("role", "dialog");
     pane.setAttribute("aria-label", getHostLabel());
     pane.style.cssText =
-      "position:fixed;right:16px;bottom:16px;z-index:10050;width:min(740px,calc(100vw - 24px));min-width:300px;max-width:calc(100vw - 16px);height:min(660px,84vh);max-height:calc(100vh - 16px);border:1px solid #94a3b8;border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,0.35);overflow:hidden;display:none;flex-direction:column;resize:both;";
+      "position:fixed;inset:auto 16px 16px auto;margin:0;z-index:10050;width:min(740px,calc(100vw - 24px));min-width:300px;max-width:calc(100vw - 16px);height:min(660px,84vh);max-height:calc(100vh - 16px);border:1px solid #94a3b8;border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,0.35);overflow:hidden;display:none;flex-direction:column;resize:both;";
 
     barEl = document.createElement("div");
     barEl.id = "kaaquralHostBar";
@@ -174,7 +197,7 @@
       "flex:1;min-width:0;padding:6px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font:inherit;cursor:pointer;";
     barEl.append(selectEl);
 
-    const minBtn = document.createElement("button");
+    minBtn = document.createElement("button");
     minBtn.type = "button";
     minBtn.textContent = "—";
     minBtn.style.cssText =
@@ -193,6 +216,8 @@
         pane.style.height = savedHeight;
         pane.style.resize = "both";
       }
+      fillSelect();
+      syncFrameActivity();
       clampPaneToViewport();
     };
     barEl.append(minBtn);
@@ -234,6 +259,10 @@
     url.searchParams.set("lang", lang);
     url.searchParams.set("theme", theme);
     frame.src = url.href;
+    frame.addEventListener("load", () => {
+      postStateToFrame(frame);
+      syncFrameActivity();
+    });
     stageEl.appendChild(frame);
     iframePool.set(toolKey, frame);
     return frame;
@@ -259,6 +288,7 @@
       frm.style.display = k === key ? "block" : "none";
     });
     postStateToFrame(targetFrame);
+    syncFrameActivity();
     return true;
   }
 
@@ -266,14 +296,28 @@
     if (!pane) return;
     pane.hidden = true;
     pane.style.display = "none";
+    syncFrameActivity();
+    ensureHostParent();
+  }
+
+  function syncFrameActivity() {
+    const activeKey = activeToolId || "__index__";
+    const active = !pane.hidden && !isMinimized;
+    for (const key of ["QR-005", "__index__"]) {
+      const frame = iframePool.get(key);
+      frame?.contentWindow?.postMessage({ type: "KAAQURAL_ACTIVE", active: active && key === activeKey }, targetOrigin());
+    }
+  }
+
+  function targetOrigin() {
+    return window.location.protocol === "file:" || window.location.origin === "null" ? "*" : window.location.origin;
   }
 
   function postStateToFrame(frame) {
     if (!frame || !frame.contentWindow) return;
-    const targetOrigin = window.location.protocol === "file:" || window.location.origin === "null" ? "*" : window.location.origin;
     try {
-      frame.contentWindow.postMessage({ type: "KAAQURAL_THEME", theme }, targetOrigin);
-      frame.contentWindow.postMessage({ type: "KAAQURAL_SET_LANG", lang }, targetOrigin);
+      frame.contentWindow.postMessage({ type: "KAAQURAL_THEME", theme }, targetOrigin());
+      frame.contentWindow.postMessage({ type: "KAAQURAL_SET_LANG", lang }, targetOrigin());
     } catch (_) {}
   }
 

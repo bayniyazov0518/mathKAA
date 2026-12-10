@@ -58,5 +58,20 @@ KAALab continues to send snapshots through `EBoard.loadSnapshot(dataUrl, title)`
   lockable object controls. No file or recording is uploaded automatically.
 - Maintain messages in `translations.js` and the KAA, UZ and RU JSON exports.
 
+## KAAQural export to KAADoska
+
+Package 03 (sender revision 3.0.1) sends bridge v1 exports from QR-009–020 over same-origin HTTP(S).
+Open KAADoska once to initialize its workspace. The active page is captured when the request begins.
+The board accepts the visible floating frame, the site tool modal, or the active tool in the floating catalog.
+Standalone files and sandboxed board-library previews retain their local controls. Send exports from the floating tool or tool modal.
+
+The receiver validates the registered frame, origin, canonical URL and request ID. It limits and validates inert SVG, then embeds
+a bounded PNG on the active page in a single undoable operation. The PNG survives autosave and project export/import.
+Move, rotate and scale apply to the whole image. The individual SVG paths are rasterized.
+Concurrent page navigation or closing the sending frame before insertion cancels the transaction.
+Positive acknowledgments follow insertion. Repeated IDs from the same tool document replay the original acknowledgment.
+
+Run `node tests/kaaqural-browser.mjs` using the browser QA environment. Set `QA_QURAL_PACKAGE_ONLY=1` for the Package 03 cases.
+
 Run `node --test tests/kaadoska.mjs`, `node tests/static.mjs`, and
 `node tests/browser.mjs` with Playwright and Chromium installed.
