@@ -18,4 +18,12 @@
 | KAADoska v3.4.0 | In review | Codex / `feature/kaadoska-3.4.0` | Board recording, exports, project import and embedded images validated. |
 | KAADoska v4.0.0 | In review | Codex / `feature/kaadoska-4.0.0` | Library, classroom tools, storage, accessibility and media regressions validated. |
 
+| KAAQural v3.0 Professional Phase 1 audit | Done | Codex / main (`09677b1`) | Preserve 48 IDs and launch paths. Add failing locale and native fullscreen coverage before pilot migration. |
+
+| KAAQural v3.0 Professional Phase 2 pilot | Validated locally | Codex / `feature/kaaqural-v3-pilot-001-005` | Five standalone tools, live KAA/UZ/RU, fullscreen state, microphone cleanup, CSV and regression suites validated. |
+
+| KAAQural v3.0 Professional Phase 3 | Validated locally | Codex / `feature/kaaqural-v3-pilot-001-005` | Integrate QR-006–010, retain QR-001–005, and reproduce the supplied calculator and formula QA. |
+
+| KAAQural Professional Package 03 | Release QA passed locally | Codex / `feature/kaaqural-v3-pilot-001-005` | QR-009–020 offline and same-origin bridge delivery, image transforms, persistence and regression QA. |
+
 Before starting, record the assigned agent, branch, scope and acceptance checks. Move the task to review when the diff and verification results are ready. Record blockers and unfinished work in [HANDOVER.md](HANDOVER.md).

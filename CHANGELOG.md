@@ -1,5 +1,14 @@
 # Changelog
 
+## KAAQural v3 Professional — Package 03 (2026-12-10)
+
+- QR-001–020 run as standalone tools with Karakalpak as the default and Uzbek and Russian available. Canonical IDs, URLs, the 48-entry registry order, and the legacy runtime are preserved.
+- The floating tool panel retains iframe state across native and CSS fullscreen. The noise meter stops capture when the tool is hidden, minimized or closed.
+- QR-009–020 can send SVG to an initialized KAADoska workspace over same-origin HTTP(S). The receiver verifies the sending frame, origin and request ID, validates the SVG and inserts one undoable image on the active page.
+- The board rasterizes incoming SVG to an embedded PNG. Move, scale and rotation apply to the whole image, and board projects retain it after export and reopening.
+- Graph analysis checks discontinuities and tangent roots. Number comparisons tolerate floating-point roundoff, and geometry validates polygon construction.
+- See the [QA report](TEST_REPORT.md#kaaqural-v3-professional--package-03) and [Antigravity handoff](docs/ai/HANDOFF.md#kaaqural-v3-professional--release-handoff).
+
 ## KAADoska v4.0.0 Professional (2026-12-09)
 
 - The board library pins packaged KAASabaq, KAALab, and KAAQural resources to individual pages. Teachers can place lesson excerpts directly on the board.

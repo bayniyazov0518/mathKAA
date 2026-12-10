@@ -25,6 +25,8 @@
 | KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
 | QA & AI Workspace | `AGENTS.md`, `HANDOVER.md`, `TASKS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, `tests/*`, `imports/` | Shared Codex/Antigravity/Gemini workflow, CI tests, batch import & validation scripts |
 
+> Package 03 adds the same-origin KAAQural QR-009–020 → KAADoska bridge. It inserts one undoable image on the active board page over HTTP(S). See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
+
 ## 3. Module Registry (`core/module-registry.js`)
 
 Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `group: "future"`):

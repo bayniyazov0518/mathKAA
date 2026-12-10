@@ -1,5 +1,20 @@
 # Test Report — MathKAA V3.3 (KAAQural Integrated & Full QA)
 
+## KAAQural v3 Professional — Package 03
+
+Candidate branch: `feature/kaaqural-v3-pilot-001-005`. Verified base: `2625c6c`. All browser checks use the real MathKAA platform over local HTTP unless explicitly exercising offline direct-file launch.
+
+| Command | Result | Coverage |
+| --- | --- | --- |
+| `node scripts/validate-workspace.mjs` | PASS | 48 registry entries, 41 active tools, 30 active labs, 749 matching KAA/UZ/RU localization keys. |
+| `node tests/static.mjs` | PASS | Syntax, reference integrity, module registration and localization. |
+| `node tests/lab-001.mjs`, `node tests/lab-002.mjs`, `node tests/labs-003-005.mjs` | PASS | LAB-001–005 mathematical regressions. |
+| `node tests/kaadoska.mjs` | PASS | 15 board cases covering math, undo, data, exports and recording lifecycle. |
+| `node tests/kaaqural-browser.mjs` | PASS | 42 Chromium groups. Offline QR-001–020, 58 calculator cases, 26 formula cases, twelve sender transfers, rejection/ACK lifecycle, transforms and project reopening. |
+| `node tests/browser.mjs` | PASS | 105 Chromium cases across 360, 768, 1024, 1440 and 1920 px. KAADoska v4 and LAB-001–005 browser workflows passed. |
+
+Physical microphone and touch hardware, Firefox/Safari, and deployed microphone permissions were not tested. Chrome uses a synthetic microphone and emulated touch. Bridge transfer requires an initialized board and a supported same-origin tool frame. Graph root finding samples a finite interval.
+
 ## LAB-001 verification — 2026-12-08
 
 - Focused math tests: PASS. Verified 1, 9, 10, 99, 100, 109, 909, 999, invalid values, regrouping and reverse regrouping.

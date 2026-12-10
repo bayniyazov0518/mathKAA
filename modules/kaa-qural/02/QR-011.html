@@ -1,1 +1,193 @@
-<!doctype html><html lang="kaa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAAGrafik</title><link rel="stylesheet" href="../shared/style.css"><body><main id="app"></main><script src="../tool-registry.js"></script><script src="../shared/upgrade.js"></script><script src="../shared/engine.js"></script><script>startTool(11)</script></body></html>
+<!doctype html><html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAAGrafik · MathKAA</title><style>
+:root{color-scheme:light;--bg:#f4f7fb;--surface:#fff;--ink:#0f172a;--muted:#475569;--border:#e2e8f0;--blue:#2563eb;--teal:#0d9488;--amber:#f59e0b;--soft:#eff6ff;--shadow:0 10px 25px -5px #0f172a14}
+html[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--surface:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--border:#334155;--soft:#172554;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px "Segoe UI",system-ui,sans-serif}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button,input,textarea,select{border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--ink);padding:10px 13px}button{font-weight:700;min-height:42px}button:hover:not(:disabled){border-color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.ghost{background:var(--soft)}
+.top{background:var(--surface);border-bottom:1px solid var(--border)}.top-inner{max-width:1380px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:19px;font-weight:850;letter-spacing:-.7px}.brand b{color:var(--blue)}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600}.actions,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.langs{display:flex;padding:3px;border:1px solid var(--border);border-radius:12px}.langs button{border:0;padding:6px 10px;min-height:34px;font-size:12px}.langs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.shell{max-width:1380px;margin:auto;padding:22px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.eyebrow{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:1px}h1{font-size:clamp(26px,3vw,38px);margin:5px 0 4px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}p{margin:0;color:var(--muted);line-height:1.5}.tag{background:var(--soft);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:7px}.stack{display:grid;gap:12px}.status{font-size:13px;color:var(--teal);min-height:20px;overflow-wrap:anywhere}.hint{font-size:12px;color:var(--muted)}
+.func{border:1px solid var(--border);border-radius:14px;padding:12px;background:linear-gradient(180deg,var(--surface),var(--bg))}.func-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.func-title{display:flex;align-items:center;gap:8px;font-weight:800}.swatch{width:14px;height:14px;border-radius:999px;display:inline-block;box-shadow:0 0 0 2px #fff3}.func input[type=text]{width:100%}.mini{font-size:12px;color:var(--muted)}.func-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}.func-tools label{display:flex;align-items:center;gap:6px;font-size:13px}.func-tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.settings{border-top:1px solid var(--border);padding-top:14px;margin-top:15px}.range-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.range-row input[type=range]{width:100%;padding:0;accent-color:var(--blue)}.range-row output{font-weight:800;min-width:54px;text-align:right}.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.small-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.small-grid input{width:100%;text-align:center;padding:9px 8px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.stat{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px;text-align:center}.stat strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:12px}.canvas-wrap{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:10px;position:relative}.canvas-toolbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.canvas-toolbar .line{gap:6px}.canvas-wrap canvas{display:block;width:100%;height:auto;border-radius:12px;background:var(--surface);touch-action:none}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.legend span{display:flex;align-items:center;gap:6px;font-size:13px}.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12px}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:14px}.table-wrap table{width:100%;border-collapse:collapse;font-size:14px}.table-wrap th,.table-wrap td{padding:10px;border-bottom:1px solid var(--border);text-align:center}.table-wrap th{position:sticky;top:0;background:var(--surface)}
+.presentation .controls{display:none}.presentation .grid{grid-template-columns:1fr}.presentation .canvas-wrap{padding:14px}.presentation .canvas-wrap canvas{min-height:72vh}.toggle{display:flex;gap:10px;flex-wrap:wrap}.toggle label{display:flex;align-items:center;gap:6px;font-size:13px}.toggle input{width:18px;height:18px;accent-color:var(--blue)}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.shell{padding:12px}.top-inner{padding:10px 12px}.intro{align-items:start;flex-wrap:wrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.small-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.actions{gap:4px}.tag{display:none}.stats{grid-template-columns:1fr 1fr}.panel{padding:13px}.func{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="top-inner"><div class="brand">Math<b>KAA</b><small>KAAQural · QR-011</small></div><div class="actions"><div class="langs"><button data-lang="kaa">KAA</button><button data-lang="uz">UZ</button><button data-lang="ru">RU</button></div><button id="theme" data-t="theme"></button><button id="full" data-t="full"></button></div></div></header>
+<main class="shell"><div class="intro"><div><div class="eyebrow">KAAQURAL / 011</div><h1>KAAGrafik</h1><p data-t="sub"></p></div><span class="tag">Professional · v3.0.0</span></div>
+<div class="grid">
+<section class="panel controls"><h2 data-t="funcs"></h2><div id="functions" class="stack"></div><p class="hint" data-t="exprHint"></p>
+<div class="settings"><h2 data-t="params"></h2><div id="paramBox" class="stack"></div></div>
+<div class="settings"><h2 data-t="view"></h2><div class="small-grid"><div><label class="label" for="xmin">x min</label><input id="xmin" type="number" step="0.5" value="-10"></div><div><label class="label" for="xmax">x max</label><input id="xmax" type="number" step="0.5" value="10"></div><div><label class="label" for="ymin">y min</label><input id="ymin" type="number" step="0.5" value="-8"></div><div><label class="label" for="ymax">y max</label><input id="ymax" type="number" step="0.5" value="8"></div></div><div class="line" style="margin-top:10px"><button id="applyView" class="primary" data-t="apply"></button><button id="resetView" data-t="reset"></button></div></div>
+<div class="settings"><h2 data-t="options"></h2><div class="toggle"><label><input id="showGrid" type="checkbox" checked><span data-t="showGrid"></span></label><label><input id="showRoots" type="checkbox" checked><span data-t="showRoots"></span></label><label><input id="showIntersections" type="checkbox" checked><span data-t="showInts"></span></label><label><input id="showTable" type="checkbox" checked><span data-t="showTable"></span></label></div></div>
+<div class="settings"><div class="line"><button id="saveState" data-t="save"></button><button id="loadDemo" class="ghost" data-t="demo"></button></div><p class="status" id="status" role="status"></p></div></section>
+<section class="panel visual"><div class="stats"><div class="stat"><strong id="activeCount">0</strong><small data-t="active"></small></div><div class="stat"><strong id="rootCount">0</strong><small data-t="roots"></small></div><div class="stat"><strong id="intCount">0</strong><small data-t="ints"></small></div><div class="stat"><strong id="viewScale">20×16</strong><small data-t="window"></small></div></div>
+<div class="canvas-wrap"><div class="canvas-toolbar"><div class="line"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="home" data-t="home"></button></div><div class="line"><button id="png" class="primary">PNG ↓</button><button id="svg" class="primary">SVG ↓</button></div></div><canvas id="plot" width="900" height="560" aria-label="Graph canvas"></canvas></div><div id="legend" class="legend"></div><div class="line" style="margin-top:10px;justify-content:space-between;flex-wrap:wrap"><div class="pill"><span data-t="moveHint"></span></div><div class="pill"><span id="hoverReadout">x = 0, y = 0</span></div></div></section>
+</div>
+<section id="tablePanel" class="panel" style="margin-top:16px"><div class="line" style="justify-content:space-between"><h2 data-t="table"></h2><span class="tag">x ∈ [min,max]</span></div><div class="table-wrap"><table id="valueTable"></table></div></section>
+<footer><span>MathKAA · Bayniyazov Abdikadir</span><span>KAAGrafik · 3.0.0</span></footer></main>
+<script>
+'use strict'; const $=id=>document.getElementById(id);
+const L={
+kaa:{sub:'Birneshe funkciyanı bir koordinata sistemasında kórsetiw, analizlew hám eksport qılıw.',theme:'Tema',full:'Tolıq ekran',funcs:'Funkciyalar',exprHint:'Mısal: sin(x), x^2-4, a*x+b, abs(x), sqrt(9-x^2). Trigonometriyalıq funkciyalar radian menen esaplanadı.',params:'Parametrler',view:'Kórinis aymaǵı',apply:'Qollanıw',reset:'Qayta baslaw',options:'Sazlamalar',showGrid:'Koordinatalar torı',showRoots:'Funkciya nolleri',showInts:'Kesilisiw noqatları',showTable:'Mánisler kestesi',save:'Saqlaw',demo:'Demo',active:'Aktiv grafik',roots:'Noller',ints:'Kesilisiwler',window:'Kórinis',home:'Ortası',moveHint:'Súyrep pan etiw · túyin menen zoom',table:'Mánisler kestesi',statusSaved:'Saqlanǵan',statusLoaded:'Demo júklendi',statusBad:'Formula qátesi',statusView:'Kórinis qátesi',statusExport:'Eksport tayar',statusCopy:'Koordinata',enabled:'Qosılǵan',func:'Funkciya',color:'Reń',sample:'Úlgi',tableX:'x',undef:'—',qa:'QA',line:'Sızıq',example1:'Sızıqlı',example2:'Parabola',example3:'Trigonometrik'},
+uz:{sub:'Bir nechta funksiyani bitta koordinata sistemasida ko‘rsatish, tahlil qilish va eksport qilish.',theme:'Mavzu',full:'To‘liq ekran',funcs:'Funksiyalar',exprHint:'Misol: sin(x), x^2-4, a*x+b, abs(x), sqrt(9-x^2). Trigonometrik funksiyalar radian bilan hisoblanadi.',params:'Parametrlar',view:'Ko‘rish oynasi',apply:'Qo‘llash',reset:'Qayta boshlash',options:'Sozlamalar',showGrid:'Koordinata to‘ri',showRoots:'Funksiya nollari',showInts:'Kesishish nuqtalari',showTable:'Qiymatlar jadvali',save:'Saqlash',demo:'Demo',active:'Faol grafik',roots:'Nollar',ints:'Kesishishlar',window:'Oyna',home:'Markaz',moveHint:'Sudrab pan qilish · tugmalar bilan zoom',table:'Qiymatlar jadvali',statusSaved:'Saqlandi',statusLoaded:'Demo yuklandi',statusBad:'Formula xatosi',statusView:'Oyna xatosi',statusExport:'Eksport tayyor',statusCopy:'Koordinata',enabled:'Yoqilgan',func:'Funksiya',color:'Rang',sample:'Namuna',tableX:'x',undef:'—',qa:'QA',line:'Chiziq',example1:'Chiziqli',example2:'Parabola',example3:'Trigonometrik'},
+ru:{sub:'Построение, анализ и экспорт нескольких функций в одной координатной системе.',theme:'Тема',full:'Полный экран',funcs:'Функции',exprHint:'Пример: sin(x), x^2-4, a*x+b, abs(x), sqrt(9-x^2). Тригонометрические функции вычисляются в радианах.',params:'Параметры',view:'Область просмотра',apply:'Применить',reset:'Сброс',options:'Настройки',showGrid:'Координатная сетка',showRoots:'Нули функции',showInts:'Точки пересечения',showTable:'Таблица значений',save:'Сохранить',demo:'Демо',active:'Активные графики',roots:'Нули',ints:'Пересечения',window:'Окно',home:'Центр',moveHint:'Перетаскивайте для панорамирования · кнопками меняйте масштаб',table:'Таблица значений',statusSaved:'Сохранено',statusLoaded:'Демо загружено',statusBad:'Ошибка формулы',statusView:'Ошибка диапазона',statusExport:'Экспорт готов',statusCopy:'Координата',enabled:'Включено',func:'Функция',color:'Цвет',sample:'Шаблон',tableX:'x',undef:'—',qa:'QA',line:'Линия',example1:'Линейная',example2:'Парабола',example3:'Тригонометрическая'}
+};
+const state={lang:'kaa',theme:'light',view:{xmin:-10,xmax:10,ymin:-8,ymax:8},params:{a:1,b:0,c:0,d:1},funcs:[
+ {on:true,expr:'x^2-4',color:'#2563eb'},
+ {on:true,expr:'sin(x)',color:'#0d9488'},
+ {on:false,expr:'a*x+b',color:'#f59e0b'}],showGrid:true,showRoots:true,showIntersections:true,showTable:true};
+const examples=['x^2-4','sin(x)','a*x+b'];
+const canvas=$('plot'),ctx=canvas.getContext('2d'); let plotData=[],roots=[],ints=[],drag=null,lastHover={x:0,y:0};
+function t(k){return L[state.lang][k]||k}
+function loadInitial(){try{const q=new URLSearchParams(location.search); if(L[q.get('lang')]) state.lang=q.get('lang'); if(['light','dark'].includes(q.get('theme'))) state.theme=q.get('theme'); const saved=JSON.parse(localStorage.getItem('kaaqural-v3-011')||'null'); if(saved){Object.assign(state,saved); state.view={...state.view,...saved.view}; state.params={...state.params,...saved.params}; state.funcs=(saved.funcs||state.funcs).slice(0,3).map((f,i)=>({on:!!f.on,expr:String(f.expr||examples[i]).slice(0,120),color:f.color||state.funcs[i].color})); }}catch{} }
+function persist(){try{localStorage.setItem('kaaqural-v3-011',JSON.stringify(state));}catch{}}
+function buildUI(){const box=$('functions'); box.innerHTML=''; state.funcs.forEach((f,i)=>{const div=document.createElement('div'); div.className='func'; div.innerHTML=`<div class="func-head"><div class="func-title"><span class="swatch" style="background:${f.color}"></span><span>${t('func')} ${i+1}</span></div><label class="mini"><input type="checkbox" data-on="${i}" ${f.on?'checked':''}> ${t('enabled')}</label></div><label class="label" for="expr-${i}">${t('func')} ${i+1}</label><input id="expr-${i}" data-expr="${i}" type="text" value="${escapeAttr(f.expr)}" maxlength="120" spellcheck="false"><div class="func-tools"><span class="mini">${t('color')}: <b>${f.color}</b></span><button type="button" data-sample="${i}">${[t('example2'),t('example3'),t('example1')][i]}</button></div>`; box.append(div);});
+ const pBox=$('paramBox'); pBox.innerHTML=''; ['a','b','c','d'].forEach(k=>{const row=document.createElement('div'); row.className='range-row'; row.innerHTML=`<div><label class="label" for="param-${k}">${k}</label><input id="param-${k}" data-param="${k}" type="range" min="-10" max="10" step="0.1" value="${state.params[k]}"></div><output id="out-${k}">${fmt(state.params[k])}</output>`; pBox.append(row);});
+ document.querySelectorAll('[data-expr]').forEach(i=>i.addEventListener('input',e=>{state.funcs[+e.target.dataset.expr].expr=e.target.value; redraw(); persist();}));
+ document.querySelectorAll('[data-on]').forEach(i=>i.addEventListener('change',e=>{state.funcs[+e.target.dataset.on].on=e.target.checked; redraw(); persist();}));
+ document.querySelectorAll('[data-sample]').forEach(i=>i.addEventListener('click',e=>{const idx=+e.target.dataset.sample; state.funcs[idx].expr=examples[idx]; $('expr-'+idx).value=examples[idx]; redraw(); persist();}));
+ document.querySelectorAll('[data-param]').forEach(i=>i.addEventListener('input',e=>{const k=e.target.dataset.param; state.params[k]=+e.target.value; $('out-'+k).value=fmt(state.params[k]); redraw(); persist();}));
+}
+function escapeAttr(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function locale(){document.documentElement.lang=state.lang; document.documentElement.dataset.theme=state.theme; document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===state.lang)); document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t)); $('xmin').value=state.view.xmin; $('xmax').value=state.view.xmax; $('ymin').value=state.view.ymin; $('ymax').value=state.view.ymax; $('showGrid').checked=state.showGrid; $('showRoots').checked=state.showRoots; $('showIntersections').checked=state.showIntersections; $('showTable').checked=state.showTable; buildUI(); redraw();}
+function sanitize(expr){let s=String(expr||'').trim().replace(/π/g,'pi').replace(/−/g,'-'); if(!s) throw Error('empty');
+ if(/[^0-9a-zA-Z_+\-*/^().,\s]/.test(s)) throw Error('chars');
+ s=s.replace(/\^/g,'**');
+ s=s.replace(/(\d)([a-zA-Z(])/g,'$1*$2').replace(/([a-zA-Z)])(\d)/g,'$1*$2').replace(/([xabcdpie])\(/g,'$1*(').replace(/\)([xabcda-zA-Z])/g,')*$1');
+ const tokens=s.match(/[A-Za-z_]+/g)||[]; const allow=new Set(['x','a','b','c','d','pi','e','sin','cos','tan','asin','acos','atan','sqrt','abs','log','ln','exp','floor','ceil','round','min','max','pow']);
+ if(tokens.some(tok=>!allow.has(tok))) throw Error('token');
+ s=s.replace(/\bpi\b/g,'Math.PI').replace(/\be\b/g,'Math.E');
+ [['sin','Math.sin'],['cos','Math.cos'],['tan','Math.tan'],['asin','Math.asin'],['acos','Math.acos'],['atan','Math.atan'],['sqrt','Math.sqrt'],['abs','Math.abs'],['log','Math.log10'],['ln','Math.log'],['exp','Math.exp'],['floor','Math.floor'],['ceil','Math.ceil'],['round','Math.round'],['min','Math.min'],['max','Math.max'],['pow','Math.pow']].forEach(([a,b])=>{s=s.replace(new RegExp('\\b'+a+'\\b','g'),b)});
+ return s;
+}
+function compile(expr){const body='const {a,b,c,d}=p; return ('+sanitize(expr)+');'; const fn=new Function('x','p',body); return x=>{let y=fn(x,state.params); return Number.isFinite(y)?+y:NaN;};}
+function worldToScreen(x,y){const {xmin,xmax,ymin,ymax}=state.view; const px=(x-xmin)/(xmax-xmin)*canvas.width; const py=canvas.height-(y-ymin)/(ymax-ymin)*canvas.height; return [px,py];}
+function screenToWorld(px,py){const {xmin,xmax,ymin,ymax}=state.view; const x=xmin+px/canvas.width*(xmax-xmin); const y=ymin+(canvas.height-py)/canvas.height*(ymax-ymin); return {x,y};}
+function pickStep(span){const raw=span/10; const p=Math.pow(10,Math.floor(Math.log10(raw))); const n=raw/p; return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawGrid(){const {xmin,xmax,ymin,ymax}=state.view; ctx.save(); ctx.lineWidth=1; const majorX=pickStep(xmax-xmin), majorY=pickStep(ymax-ymin); ctx.strokeStyle=state.theme==='dark'?'#29425f':'#dbeafe'; ctx.fillStyle=state.theme==='dark'?'#94a3b8':'#475569'; ctx.font='12px Segoe UI';
+ for(let x=Math.ceil(xmin/majorX)*majorX; x<=xmax; x+=majorX){const [px]=worldToScreen(x,0); ctx.beginPath(); ctx.moveTo(px,0); ctx.lineTo(px,canvas.height); ctx.stroke(); ctx.fillText(trimNum(x),px+3,14);} for(let y=Math.ceil(ymin/majorY)*majorY; y<=ymax; y+=majorY){const [,py]=worldToScreen(0,y); ctx.beginPath(); ctx.moveTo(0,py); ctx.lineTo(canvas.width,py); ctx.stroke(); if(Math.abs(y)>1e-9) ctx.fillText(trimNum(y),4,py-4);} ctx.strokeStyle=state.theme==='dark'?'#f8fafc':'#0f172a'; ctx.lineWidth=1.5; const [x0,axisY]=worldToScreen(0,0), [axisX,y0]=worldToScreen(0,0); ctx.beginPath(); ctx.moveTo(0,axisY); ctx.lineTo(canvas.width,axisY); ctx.moveTo(axisX,0); ctx.lineTo(axisX,canvas.height); ctx.stroke(); ctx.restore(); }
+function tracePoints(fn, steps){
+  const {xmin,xmax,ymin,ymax}=state.view, span=ymax-ymin;
+  const output=[];
+  let previous;
+  for(let i=0;i<=steps;i++){
+    const x=xmin+(xmax-xmin)*i/steps, y=fn(x);
+    if(!Number.isFinite(y)||Math.abs(y)>1e6){previous=undefined;continue}
+    const middle=previous&&fn((previous.x+x)/2);
+    const start=!previous||!Number.isFinite(middle)||
+      Math.abs(middle-(previous.y+y)/2)>Math.max(span*.18,Math.abs(previous.y-y)*.45);
+    output.push({x,y,start});
+    previous={x,y};
+  }
+  return output;
+}
+function traceFunc(fn,color){
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.4;
+  for(const {x,y,start} of tracePoints(fn,canvas.width)){
+    const [px,py]=worldToScreen(x,y);
+    if(start)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+}
+function findRoots(fn){
+  const {xmin,xmax}=state.view;
+  const samples=Array.from({length:421},(_,i)=>{
+    const x=xmin+(xmax-xmin)*i/420;
+    return {x,y:fn(x)};
+  });
+  if(samples.every(point=>point.y===0))return [];
+  const roots=[];
+  for(let i=0;i<samples.length;i++){
+    const a=samples[i],b=samples[i+1],c=samples[i+2];
+    if(a.y===0){roots.push(a.x);continue}
+    if(!b||![a.y,b.y].every(Number.isFinite))continue;
+    if(Math.sign(a.y)!==Math.sign(b.y)&&b.y!==0){
+      let left=a.x,right=b.x;
+      for(let step=0;step<42;step++){
+        const middle=(left+right)/2, value=fn(middle);
+        if(!Number.isFinite(value)){left=right=NaN;break}
+        if(value===0){left=right=middle;break}
+        if(Math.sign(value)===Math.sign(a.y))left=middle;else right=middle;
+      }
+      const x=(left+right)/2;
+      if(Math.abs(fn(x))<=Math.min(Math.abs(a.y),Math.abs(b.y))*1e-5)roots.push(x);
+    }
+    if(!c||!Number.isFinite(c.y)||b.y===0||Math.sign(a.y)!==Math.sign(c.y)||
+      Math.abs(b.y)>=Math.min(Math.abs(a.y),Math.abs(c.y)))continue;
+    let left=a.x,right=c.x;
+    for(let step=0;step<36;step++){
+      const p=(2*left+right)/3,q=(left+2*right)/3;
+      if(Math.abs(fn(p))<=Math.abs(fn(q)))right=q;else left=p;
+    }
+    const x=(left+right)/2;
+    if(Math.abs(fn(x))<=Math.min(Math.abs(a.y),Math.abs(c.y))*1e-7)roots.push(x);
+  }
+  return uniqNums(roots,(xmax-xmin)*1e-7);
+}
+function findIntersections(items){
+  const output=[];
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+    const f=items[i].fn,g=items[j].fn;
+    for(const x of findRoots(value=>f(value)-g(value)))output.push({x,y:f(x),a:i,b:j});
+  }
+  return uniqPoints(output,1e-6);
+}
+function uniqNums(arr,eps){const out=[]; arr.forEach(v=>{if(!out.some(x=>Math.abs(x-v)<eps)) out.push(v)}); return out.sort((a,b)=>a-b)}
+function uniqPoints(arr,eps){const out=[]; arr.forEach(p=>{if(!out.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<eps)) out.push(p)}); return out}
+function drawMarkers(){ctx.save(); ctx.font='12px Segoe UI'; if(state.showRoots){ctx.fillStyle=state.theme==='dark'?'#fbbf24':'#92400e'; roots.forEach(r=>{const [px,py]=worldToScreen(r.x,r.y); ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill(); ctx.fillText(`(${trimNum(r.x)}, 0)`,px+6,py-6);}); } if(state.showIntersections){ctx.fillStyle=state.theme==='dark'?'#34d399':'#065f46'; ints.forEach(p=>{const [px,py]=worldToScreen(p.x,p.y); ctx.beginPath(); ctx.rect(px-4,py-4,8,8); ctx.fill(); ctx.fillText(`(${trimNum(p.x)}, ${trimNum(p.y)})`,px+7,py+13);}); } ctx.restore(); }
+function redraw(){ctx.clearRect(0,0,canvas.width,canvas.height); const active=[]; plotData=[]; roots=[]; ints=[]; let ok=true; if(state.showGrid) drawGrid(); try{ state.funcs.forEach((f,i)=>{ if(!f.on) return; const fn=compile(f.expr); active.push({idx:i,fn,color:f.color,expr:f.expr}); plotData.push({expr:f.expr,color:f.color,pts:traceFunc(fn,f.color)}); findRoots(fn).forEach(x=>roots.push({x,y:0,color:f.color,idx:i})); }); ints=findIntersections(active); }catch(e){ ok=false; $('status').textContent=t('statusBad'); }
+ roots=uniqPoints(roots.map(r=>({x:r.x,y:0})),1e-2); if(ok) $('status').textContent=''; drawMarkers(); updateLegend(active); updateStats(active); renderTable(active); persist(); }
+function updateLegend(active){$('legend').innerHTML=''; active.forEach(f=>{const s=document.createElement('span'); s.innerHTML=`<span class="swatch" style="background:${f.color}"></span>${escapeHtml(f.expr)}`; $('legend').append(s);}); if(!active.length) $('legend').innerHTML=`<span class="mini">0 ${t('active')}</span>`; }
+function escapeHtml(s){return String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}
+function updateStats(active){$('activeCount').textContent=active.length; $('rootCount').textContent=roots.length; $('intCount').textContent=ints.length; const {xmin,xmax,ymin,ymax}=state.view; $('viewScale').textContent=`${trimNum(xmax-xmin)}×${trimNum(ymax-ymin)}`; }
+function renderTable(active){$('tablePanel').style.display=state.showTable?'block':'none'; const table=$('valueTable'); if(!state.showTable) return; const rows=7; const xs=[]; const {xmin,xmax}=state.view; const step=(xmax-xmin)/(rows-1); for(let i=0;i<rows;i++) xs.push(xmin+i*step); let html=`<thead><tr><th>${t('tableX')}</th>`; active.forEach((f,i)=>html+=`<th>${t('func')} ${i+1}</th>`); html+='</tr></thead><tbody>'; xs.forEach(x=>{html+=`<tr><td>${trimNum(x)}</td>`; active.forEach(f=>{const y=f.fn(x); html+=`<td>${Number.isFinite(y)?trimNum(y):t('undef')}</td>`}); html+='</tr>';}); html+='</tbody>'; table.innerHTML=html; }
+function trimNum(n){ if(!Number.isFinite(n)) return '—'; const a=Math.abs(n); const d=a>=100?2:a>=10?3:4; let s=(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString(); return s.replace(/\.0+$/,'').replace(/(\.\d*?)0+$/,'$1'); }
+function fmt(v){return trimNum(+v)}
+function setView(v){ if(!(v.xmin<v.xmax&&v.ymin<v.ymax)) throw Error(); state.view=v; $('xmin').value=v.xmin; $('xmax').value=v.xmax; $('ymin').value=v.ymin; $('ymax').value=v.ymax; redraw(); }
+function applyView(){ try{setView({xmin:+$('xmin').value,xmax:+$('xmax').value,ymin:+$('ymin').value,ymax:+$('ymax').value}); $('status').textContent='';}catch{$('status').textContent=t('statusView')} }
+function zoom(factor,cx=canvas.width/2,cy=canvas.height/2){const p=screenToWorld(cx,cy),{xmin,xmax,ymin,ymax}=state.view,w=(xmax-xmin)*factor,h=(ymax-ymin)*factor,rx=(p.x-xmin)/(xmax-xmin),ry=(p.y-ymin)/(ymax-ymin); setView({xmin:p.x-rx*w,xmax:p.x+(1-rx)*w,ymin:p.y-ry*h,ymax:p.y+(1-ry)*h});}
+function pan(dx,dy){const {xmin,xmax,ymin,ymax}=state.view,wx=(xmax-xmin)*dx/canvas.width,wy=(ymax-ymin)*dy/canvas.height; setView({xmin:xmin-wx,xmax:xmax-wx,ymin:ymin+wy,ymax:ymax+wy});}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); $('status').textContent=t('statusExport');}
+function makeSVG(){const W=1200,H=760; const old={w:canvas.width,h:canvas.height}; const v=state.view; const sx=x=> (x-v.xmin)/(v.xmax-v.xmin)*W; const sy=y=> H-(y-v.ymin)/(v.ymax-v.ymin)*H; let parts=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="${state.theme==='dark'?'#1e293b':'#ffffff'}"/>`]; if(state.showGrid){const stepx=pickStep(v.xmax-v.xmin), stepy=pickStep(v.ymax-v.ymin); for(let x=Math.ceil(v.xmin/stepx)*stepx;x<=v.xmax;x+=stepx) parts.push(`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}" stroke="${state.theme==='dark'?'#29425f':'#dbeafe'}" stroke-width="1"/>`); for(let y=Math.ceil(v.ymin/stepy)*stepy;y<=v.ymax;y+=stepy) parts.push(`<line x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}" stroke="${state.theme==='dark'?'#29425f':'#dbeafe'}" stroke-width="1"/>`);} parts.push(`<line x1="0" y1="${sy(0)}" x2="${W}" y2="${sy(0)}" stroke="${state.theme==='dark'?'#f8fafc':'#0f172a'}" stroke-width="1.5"/>`); parts.push(`<line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${H}" stroke="${state.theme==='dark'?'#f8fafc':'#0f172a'}" stroke-width="1.5"/>`);
+ state.funcs.forEach(f=>{if(!f.on) return; let path='',fn; try{fn=compile(f.expr)}catch{return;} for(const {x,y,start} of tracePoints(fn,W/2)){path+=(start?'M':'L')+sx(x).toFixed(2)+' '+sy(y).toFixed(2)+' ';} if(!path)return; parts.push(`<path d="${path}" fill="none" stroke="${f.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`);}); if(state.showRoots) roots.forEach(r=>parts.push(`<circle cx="${sx(r.x)}" cy="${sy(0)}" r="5" fill="${state.theme==='dark'?'#fbbf24':'#92400e'}"/>`)); if(state.showIntersections) ints.forEach(p=>parts.push(`<rect x="${sx(p.x)-4}" y="${sy(p.y)-4}" width="8" height="8" fill="${state.theme==='dark'?'#34d399':'#065f46'}"/>`)); parts.push('</svg>'); return parts.join(''); }
+$('png').onclick=()=>canvas.toBlob(b=>b&&download(b,'KAAGrafik.png'),'image/png'); $('svg').onclick=()=>download(new Blob([makeSVG()],{type:'image/svg+xml;charset=utf-8'}),'KAAGrafik.svg');
+$('theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark'; locale();}; $('full').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen(); document.body.classList.remove('presentation');} else {document.body.classList.add('presentation'); try{await document.documentElement.requestFullscreen()}catch{}}}; document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement) document.body.classList.remove('presentation')});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang; locale();}); $('applyView').onclick=applyView; $('resetView').onclick=() => setView({xmin:-10,xmax:10,ymin:-8,ymax:8}); $('home').onclick=() => setView({xmin:-10,xmax:10,ymin:-8,ymax:8}); $('zoomIn').onclick=()=>zoom(.8); $('zoomOut').onclick=()=>zoom(1.25); $('saveState').onclick=()=>{persist(); $('status').textContent=t('statusSaved')}; $('loadDemo').onclick=()=>{state.funcs[0].expr='x^2-4'; state.funcs[0].on=true; state.funcs[1].expr='sin(x)'; state.funcs[1].on=true; state.funcs[2].expr='a*x+b'; state.funcs[2].on=true; state.params={a:1,b:2,c:0,d:1}; locale(); $('status').textContent=t('statusLoaded')}; $('showGrid').onchange=e=>{state.showGrid=e.target.checked; redraw()}; $('showRoots').onchange=e=>{state.showRoots=e.target.checked; redraw()}; $('showIntersections').onchange=e=>{state.showIntersections=e.target.checked; redraw()}; $('showTable').onchange=e=>{state.showTable=e.target.checked; redraw()};
+canvas.addEventListener('wheel',e=>{e.preventDefault(); zoom(e.deltaY<0?.9:1.1,e.offsetX,e.offsetY);},{passive:false}); canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId)}); canvas.addEventListener('pointermove',e=>{const world=screenToWorld(e.offsetX,e.offsetY); $('hoverReadout').textContent=`x = ${trimNum(world.x)}, y = ${trimNum(world.y)}`; if(drag){pan(e.clientX-drag.x,e.clientY-drag.y); drag={x:e.clientX,y:e.clientY};}}); ['pointerup','pointercancel','pointerleave'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));
+window.addEventListener('message',e=>{if(e.source!==parent||!e.data||location.origin!=='null'&&e.origin!==location.origin) return; if(e.data.type==='KAAQURAL_SET_LANG'&&L[e.data.lang]){state.lang=e.data.lang; locale();} if(e.data.type==='KAAQURAL_THEME'&&['light','dark'].includes(e.data.theme)){state.theme=e.data.theme; locale();}});
+loadInitial(); locale();
+</script>
+<script>
+(()=>{'use strict';const id='QR-011', get=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+const labels={kaa:['KAADoskaǵa jiberiw','KAADoska ashıq emes. Eksporttan paydalanıń.','Jiberildi, tastıyıqlaw kútilmekte…','Doskaǵa qosıldı.','Qabıl etilmedi yamasa juwap kelmedi.','Tayar nátiyje joq.'],uz:['KAADoskaga yuborish','KAADoska ochiq emas. Eksportdan foydalaning.','Yuborildi, tasdiq kutilmoqda…','Doskaga qo‘shildi.','Qabul qilinmadi yoki javob kelmadi.','Tayyor natija yo‘q.'],ru:['Отправить в KAADoska','KAADoska не открыта. Используйте экспорт.','Отправлено, ожидается подтверждение…','Добавлено на доску.','Не принято или нет ответа.','Нет готового результата.']};
+const words=()=>labels[document.documentElement.lang]||labels.kaa;
+function accessibleControls(){
+  const lang=document.documentElement.lang;
+  const [language,theme,full,exit]=({
+    kaa:['Til','Tema','Tolıq ekran','Tolıq ekrannan shıǵıw'],
+    uz:['Til','Mavzu','To‘liq ekran','To‘liq ekrandan chiqish'],
+    ru:['Язык','Тема','Полный экран','Выйти из полноэкранного режима']
+  })[lang]||['Til','Tema','Tolıq ekran','Tolıq ekrannan shıǵıw'];
+  const group=document.querySelector('.langs');
+  if(group){group.setAttribute('role','group');group.setAttribute('aria-label',language)}
+  get('theme').setAttribute('aria-label',theme);
+  const presenting=Boolean(document.fullscreenElement)||document.body.classList.contains('presentation');
+  get('full').setAttribute('aria-label',presenting?exit:full);
+  get('full').setAttribute('aria-pressed',String(presenting));
+}
+new MutationObserver(accessibleControls).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});
+new MutationObserver(accessibleControls).observe(document.body,{attributes:true,attributeFilter:['class']});
+document.addEventListener('fullscreenchange',accessibleControls);
+accessibleControls();
+
+const button=(()=>{let b=document.createElement('button');get('svg').after(b);return b})();button.type='button';button.classList.add('primary');button.removeAttribute('data-t');button.id='kaaBoardSend';const note=document.createElement('span');note.id='kaaBoardStatus';note.setAttribute('role','status');note.style.cssText='display:block;font-size:13px;overflow-wrap:anywhere';button.after(note);let pending=null,timer,code=null;function sync(){button.textContent=words()[0];note.textContent=code===null?'':words()[code]}function say(n){code=n;sync()}new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();
+function cloneSVG(el){const copy=el.cloneNode(true);copy.setAttribute('color','#0f172a');return new XMLSerializer().serializeToString(copy)}
+function textCard(lines){let e=document.createElementNS(ns,'svg');let max=Math.max(...lines.map(x=>x.length));e.setAttribute('width',Math.min(2200,Math.max(400,max*15+48)));e.setAttribute('height',lines.length*42+32);lines.forEach((x,i)=>{let t=document.createElementNS(ns,'text');t.setAttribute('x','24');t.setAttribute('y',36+i*42);t.setAttribute('font-size',Math.min(28,2100/Math.max(1,max)*1.6));t.setAttribute('fill','#0f172a');t.textContent=x;e.append(t)});return new XMLSerializer().serializeToString(e)}
+function source(){if(!state.funcs.some(f=>f.on)) throw Error(); state.funcs.filter(f=>f.on).forEach(f=>compile(f.expr)); return makeSVG();}
+function payload(){let doc=new DOMParser().parseFromString(source(),'image/svg+xml'),root=doc.documentElement;if(root.localName!=='svg'||doc.querySelector('parsererror'))throw Error();let v=(root.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number),w=v.length===4?v[2]:Number(root.getAttribute('width')),h=v.length===4?v[3]:Number(root.getAttribute('height'));if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>12000||h>5000)throw Error();root.setAttribute('width',w);root.setAttribute('height',h);root.setAttribute('color','#0f172a');if(!root.hasAttribute('viewBox'))root.setAttribute('viewBox',`0 0 ${w} ${h}`);let svg=new XMLSerializer().serializeToString(root);if(new Blob([svg]).size>2000000)throw Error();return {svg,width:w,height:h}}
+button.onclick=()=>{if(pending)return;let data;try{data=payload()}catch{return say(5)}if(parent===window||window.origin==='null'||location.origin==='null')return say(1);pending=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`;button.disabled=true;say(2);parent.postMessage({type:'KAAQURAL_EXPORT_TO_BOARD',version:1,requestId:pending,toolId:id,mimeType:'image/svg+xml',...data},location.origin);timer=setTimeout(()=>{pending=null;button.disabled=false;say(4)},4000)};
+window.addEventListener('message',e=>{let d=e.data;if(e.source!==parent||e.origin!==location.origin||!pending||!d||d.type!=='KAAQURAL_EXPORT_ACK'||d.requestId!==pending||typeof d.ok!=='boolean')return;clearTimeout(timer);pending=null;button.disabled=false;say(d.ok?3:4)});
+})();
+</script>
+</body></html>

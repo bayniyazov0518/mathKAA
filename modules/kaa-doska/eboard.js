@@ -1026,6 +1026,23 @@
     board.patch(next, page);
   }
 
+  async function insertImage(image, page, current = () => board.pages.includes(page)) {
+    if (!current()) throw new Error("Target page is unavailable");
+    await imageAsset(image.src).promise;
+    if (!current()) {
+      trimImages();
+      throw new Error("Target page is unavailable");
+    }
+    const factor = Math.min(1, view.w * 0.55 / (image.width * page.viewport.zoom),
+      view.h * 0.55 / (image.height * page.viewport.zoom));
+    const width = image.width * factor, height = image.height * factor;
+    const object = { ...image, id: data.id(), type: "image", color: state.color, size: 3,
+      x: page.viewport.x - width / 2, y: page.viewport.y - height / 2, width, height };
+    changeBoard({ objects: [...page.objects, object] }, page);
+    setTool("select");
+    selectObject(object);
+  }
+
   function resetSession() {
     cancelGesture();
     pendingSnapshot = null;
@@ -1509,19 +1526,7 @@
         resetSession();
         board.changePages(project.pages, project.activeId);
       },
-      async insert(image, page) {
-        if (!board.pages.includes(page)) throw new Error("Target page is unavailable");
-        await imageAsset(image.src).promise;
-        if (!board.pages.includes(page)) throw new Error("Target page is unavailable");
-        const factor = Math.min(1, view.w * 0.55 / (image.width * page.viewport.zoom),
-          view.h * 0.55 / (image.height * page.viewport.zoom));
-        const width = image.width * factor, height = image.height * factor;
-        const object = { ...image, id: data.id(), type: "image", color: state.color, size: 3,
-          x: page.viewport.x - width / 2, y: page.viewport.y - height / 2, width, height };
-        changeBoard({ objects: [...page.objects, object] }, page);
-        setTool("select");
-        selectObject(object);
-      }
+      insert: insertImage
     });
     library = window.KAADoskaLibrary.create(tr, {
       page: () => board.page,
@@ -1729,4 +1734,13 @@
       selectedId: selectedObject()?.id ?? null
     })
   };
+
+  window.KAADoskaQuralBridge?.start(async (loadImage, isCurrent) => {
+    if (!state.initialized || !isCurrent()) return false;
+    const page = board.page;
+    const current = () => board.page === page && isCurrent();
+    const image = await loadImage();
+    await insertImage(image, page, current);
+    return true;
+  });
 })();
