@@ -1,0 +1,2626 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-070.html)
+  Catalog ID: LAB-070 · Category: Geometry & Measurement
+  Title: Geron formulası hám úshmúyeshliktiń maydanı (Grades 5, 7–8)
+  Author: Bayniyazov Abdikadir · MathKAA (Kór. Analizle. Anıqla.)
+  Conforms to: MathKAA Standalone Reference Laboratory Conventions
+  Integration Contract:
+    - Offline single-file UTF-8 HTML (0 external network/CDN dependencies)
+    - Query params: ?lang=kaa|uz|ru & ?theme=light|dark (default: lang=kaa, theme=light)
+    - Inbound postMessage: { type: "setLang", lang } and { type: "setTheme", theme } (origin-checked)
+    - Outbound postMessage (when embedded in KAALab viewer): { type: "returnToOrigin", labId: "LAB-070" }
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mathkaa-lab-id" content="LAB-070">
+  <meta name="mathkaa-lab-category" content="geometry-area">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Geron formulası hám úshmúyeshliktiń maydanı · MathKAA</title>
+  <style>
+    :root {
+      --lab-bg: #f4f7fb;
+      --lab-surface: #ffffff;
+      --lab-surface-alt: #eef3fa;
+      --lab-text: #0f172a;
+      --lab-muted: #475569;
+      --lab-border: #dbe3ef;
+      --lab-blue: #2563eb;
+      --lab-blue-soft: rgba(37, 99, 235, 0.12);
+      --lab-teal: #0d9488;
+      --lab-teal-soft: rgba(13, 148, 136, 0.14);
+      --lab-amber: #f59e0b;
+      --lab-amber-soft: rgba(245, 158, 11, 0.16);
+      --lab-danger: #dc2626;
+      --lab-danger-soft: rgba(220, 38, 38, 0.12);
+      --lab-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius-lg: 0.9rem;
+      --radius-md: 0.6rem;
+    }
+
+    [data-theme="dark"] {
+      --lab-bg: #0f172a;
+      --lab-surface: #1e293b;
+      --lab-surface-alt: #162033;
+      --lab-text: #f8fafc;
+      --lab-muted: #94a3b8;
+      --lab-border: #334155;
+      --lab-blue-soft: rgba(37, 99, 235, 0.22);
+      --lab-teal-soft: rgba(13, 148, 136, 0.22);
+      --lab-amber-soft: rgba(245, 158, 11, 0.22);
+      --lab-danger-soft: rgba(239, 68, 68, 0.22);
+      --lab-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .kaalab-standalone-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] .kaalab-standalone-shell {
+      color-scheme: dark;
+    }
+
+    .kaalab-standalone-shell.is-maximized {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 1.25rem;
+    }
+
+    .kaalab-standalone-shell [role="tabpanel"][hidden],
+    .kaalab-standalone-shell button[hidden],
+    .kaalab-standalone-shell [hidden] {
+      display: none !important;
+    }
+
+    /* Stacked Fraction Box (.frac-box: numerator over denominator) */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.1;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frac-box .num {
+      display: block;
+      padding: 0 0.28em 0.14em;
+      border-bottom: 2px solid currentColor;
+      text-align: center;
+    }
+
+    .frac-box .den {
+      display: block;
+      padding: 0.14em 0.28em 0;
+      text-align: center;
+    }
+
+    .frac-box.sm {
+      font-size: 0.88em;
+    }
+
+    .frac-box.sm .num {
+      border-bottom-width: 1.5px;
+    }
+
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+    }
+
+    .sqrt-rad {
+      font-size: 1.2em;
+      font-weight: 800;
+      line-height: 1;
+      padding-right: 1px;
+    }
+
+    .sqrt-body {
+      border-top: 2px solid currentColor;
+      padding: 0.08em 0.25em 0;
+      display: inline-block;
+    }
+
+    /* Header & Navigation */
+    .studio-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .studio-brand-mark {
+      font-weight: 850;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-brand-mark .k { color: var(--lab-blue); }
+    .studio-brand-mark .a1 { color: var(--lab-teal); }
+    .studio-brand-mark .a2 { color: var(--lab-amber); }
+
+    .studio-heading h1 {
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .studio-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      color: var(--lab-muted);
+      font-weight: 600;
+    }
+
+    .studio-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    button, .studio-button, input, select {
+      font: inherit;
+    }
+
+    button, .studio-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.8rem;
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-md);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled), .studio-button:hover {
+      border-color: var(--lab-blue);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lab-blue);
+      outline-offset: 2px;
+    }
+
+    button.primary, button[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    button.teal-btn[aria-pressed="true"] {
+      background: var(--lab-teal);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.75rem 0;
+      padding: 0.35rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--lab-shadow);
+    }
+
+    .lab-tabs [aria-selected="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Cards & Layout */
+    .studio-card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem;
+      box-shadow: var(--lab-shadow);
+      min-width: 0;
+    }
+
+    .studio-card h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(17.5rem, 21.5rem) minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Controls Sidebar */
+    .parameters {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      background: var(--lab-surface-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--lab-border);
+    }
+
+    .mode-switch button {
+      min-height: 38px;
+      font-size: 0.86rem;
+      padding: 0 0.45rem;
+    }
+
+    .param-group {
+      display: grid;
+      gap: 0.25rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .param-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .param-head input[type="number"] {
+      width: 4.6rem;
+      min-height: 34px;
+      padding: 0 0.45rem;
+      border: 1px solid var(--lab-border);
+      border-radius: 0.45rem;
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 32px;
+      accent-color: var(--lab-blue);
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .preset-btn {
+      min-height: 36px;
+      font-size: 0.82rem;
+      padding: 0 0.45rem;
+      background: var(--lab-surface-alt);
+    }
+
+    .overlay-checks {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+    }
+
+    .overlay-checks label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    .overlay-checks input[type="checkbox"] {
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--lab-teal);
+    }
+
+    .guard-banner {
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-danger-soft);
+      border-inline-start: 4px solid var(--lab-danger);
+      color: var(--lab-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .guard-banner.ok {
+      background: var(--lab-teal-soft);
+      border-inline-start-color: var(--lab-teal);
+    }
+
+    /* Visual Models Area */
+    .models-stack {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .canvas-header-badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--lab-blue-soft);
+      color: var(--lab-blue);
+    }
+
+    .badge.teal {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+
+    .badge.amber {
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .badge.amber {
+      color: #fbbf24;
+    }
+
+    .badge.danger {
+      background: var(--lab-danger-soft);
+      color: var(--lab-danger);
+    }
+
+    .svg-frame {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-alt);
+    }
+
+    #geoCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.2rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-swatch {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 0.22rem;
+      display: inline-block;
+    }
+
+    /* Step-by-Step Animation Player */
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      margin-top: 0.65rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .player-controls button {
+      min-height: 36px;
+      padding: 0 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    .player-controls select {
+      min-height: 36px;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-weight: 600;
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      min-height: 32px;
+      min-width: 32px;
+      padding: 0 0.55rem;
+      font-size: 0.82rem;
+      border-radius: 999px;
+    }
+
+    .step-pill.active {
+      background: var(--lab-teal);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Dual Formula & Inspector Grid */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .inspector-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .formula-box {
+      padding: 0.7rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .formula-box.blue-accent {
+      border-inline-start: 4px solid var(--lab-blue);
+    }
+
+    .formula-box.teal-accent {
+      border-inline-start: 4px solid var(--lab-teal);
+    }
+
+    .formula-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--lab-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .formula-main {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .formula-sub {
+      font-size: 0.9rem;
+      color: var(--lab-muted);
+    }
+
+    /* Step-by-Step Proof & Calculation Cards */
+    .proof-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+      gap: 0.65rem;
+    }
+
+    .proof-step-card {
+      padding: 0.7rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .proof-step-card.is-current {
+      border-color: var(--lab-teal);
+      box-shadow: 0 0 0 2px var(--lab-teal-soft);
+    }
+
+    .proof-step-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--lab-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .proof-step-body {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Inequality Bars */
+    .ineq-list {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+    }
+
+    .ineq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.35rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+    }
+
+    .ineq-row.fail {
+      border-color: var(--lab-danger);
+      background: var(--lab-danger-soft);
+    }
+
+    /* Theory, Tasks, Quiz, Experiment, Teacher */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.65rem;
+    }
+
+    .theory-card {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .theory-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--lab-blue);
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      margin-bottom: 0.55rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .task-status {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--lab-amber-soft);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .task-status {
+      color: #fbbf24;
+    }
+
+    .task-status.done {
+      background: var(--lab-teal-soft);
+      color: var(--lab-teal);
+    }
+
+    .studio-quiz-card {
+      margin-top: 0.65rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface-alt);
+      border: 1px solid var(--lab-border);
+    }
+
+    .studio-quiz-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    .studio-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .studio-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-md);
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .studio-choices label:has(:checked) {
+      border-color: var(--lab-blue);
+      background: var(--lab-blue-soft);
+    }
+
+    .quiz-feedback {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .quiz-feedback:empty {
+      display: none;
+    }
+
+    #progress {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--lab-teal);
+      margin-top: 0.35rem;
+    }
+
+    #log {
+      max-height: 19rem;
+      overflow-y: auto;
+      padding-inline-start: 1.25rem;
+      margin: 0.6rem 0 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .teacher-list {
+      display: grid;
+      gap: 0.55rem;
+      padding-inline-start: 1.25rem;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--lab-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="kaalab-standalone-shell" id="labRoot">
+    <header class="studio-heading">
+      <div>
+        <div class="studio-brand-mark"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab · MathKAA</div>
+        <h1 id="labTitle">Geron formulası hám úshmúyeshliktiń maydanı</h1>
+        <p class="studio-sub"><span id="labGrade">5, 7–8-klasslar</span> · <span>LAB-070</span> · <span>Kór. Analizle. Anıqla.</span></p>
+      </div>
+      <div class="studio-actions">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="true" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <nav class="lab-tabs" role="tablist" aria-label="KAALab">
+      <button type="button" role="tab" id="theoryTab" aria-controls="theory" aria-selected="false" tabindex="-1">Teoriya</button>
+      <button type="button" role="tab" id="simulationTab" aria-controls="simulation" aria-selected="true" tabindex="0">Simulyaciya</button>
+      <button type="button" role="tab" id="experimentTab" aria-controls="experiment" aria-selected="false" tabindex="-1">Tájiriybe</button>
+      <button type="button" role="tab" id="tasksTab" aria-controls="tasks" aria-selected="false" tabindex="-1">Tapsırmalar</button>
+      <button type="button" role="tab" id="assessmentTab" aria-controls="assessment" aria-selected="false" tabindex="-1">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="teacherTab" aria-controls="teacher" aria-selected="false" tabindex="-1">Muǵallimge</button>
+    </nav>
+
+    <!-- SIMULATION TAB -->
+    <section id="simulation" role="tabpanel" aria-labelledby="simulationTab" tabindex="0">
+      <div class="studio-card toolbar-bar">
+        <div class="studio-actions">
+          <button type="button" id="undoBtn">↶ Artqa</button>
+          <button type="button" id="redoBtn">↷ Aldıǵa</button>
+          <button type="button" id="resetBtn">Qayta</button>
+          <button type="button" id="randomBtn">Tosınanlı</button>
+          <button type="button" id="pngBtn">PNG</button>
+        </div>
+        <div class="canvas-header-badges" id="headerBadges"></div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Controls Panel -->
+        <aside class="studio-card parameters" aria-label="Parametrler">
+          <h2 id="paramsHeading">Parametrler</h2>
+
+          <div class="mode-switch" role="group" aria-label="Input Mode">
+            <button type="button" id="modeSidesBtn" aria-pressed="true">3 tárep (a, b, c)</button>
+            <button type="button" id="modeBaseHeightBtn" aria-pressed="false">Ultan hám h</button>
+          </div>
+
+          <!-- Mode 1: Three Sides (Heron Mode) -->
+          <div id="sidesControls" class="parameters">
+            <div class="param-group">
+              <div class="param-head">
+                <label for="sideAInput" id="sideALabel">a = BC (2…15)</label>
+                <input id="sideAInput" type="number" min="2" max="15" step="0.5" value="7">
+              </div>
+              <input id="sideARange" type="range" min="2" max="15" step="0.5" value="7" aria-labelledby="sideALabel">
+            </div>
+
+            <div class="param-group">
+              <div class="param-head">
+                <label for="sideBInput" id="sideBLabel">b = AC (2…15)</label>
+                <input id="sideBInput" type="number" min="2" max="15" step="0.5" value="8">
+              </div>
+              <input id="sideBRange" type="range" min="2" max="15" step="0.5" value="8" aria-labelledby="sideBLabel">
+            </div>
+
+            <div class="param-group">
+              <div class="param-head">
+                <label for="sideCInput" id="sideCLabel">c = AB (2…15)</label>
+                <input id="sideCInput" type="number" min="2" max="15" step="0.5" value="9">
+              </div>
+              <input id="sideCRange" type="range" min="2" max="15" step="0.5" value="9" aria-labelledby="sideCLabel">
+            </div>
+          </div>
+
+          <!-- Mode 2: Base & Altitude Mode (Grades 5 & 7 Dissection / Shear Mode) -->
+          <div id="baseHeightControls" class="parameters" hidden>
+            <div class="param-group">
+              <div class="param-head">
+                <label for="baseInput" id="baseLabel">Ultanc = AB (2…14)</label>
+                <input id="baseInput" type="number" min="2" max="14" step="0.5" value="8">
+              </div>
+              <input id="baseRange" type="range" min="2" max="14" step="0.5" value="8" aria-labelledby="baseLabel">
+            </div>
+
+            <div class="param-group">
+              <div class="param-head">
+                <label for="heightInput" id="heightLabel">Biyiklik h (1…10)</label>
+                <input id="heightInput" type="number" min="1" max="10" step="0.5" value="5">
+              </div>
+              <input id="heightRange" type="range" min="1" max="10" step="0.5" value="5" aria-labelledby="heightLabel">
+            </div>
+
+            <div class="param-group">
+              <div class="param-head">
+                <label for="shiftInput" id="shiftLabel">Tóbe C jılısıwı x ( −4…14 )</label>
+                <input id="shiftInput" type="number" min="-4" max="14" step="0.5" value="3">
+              </div>
+              <input id="shiftRange" type="range" min="-4" max="14" step="0.5" value="3" aria-labelledby="shiftLabel">
+            </div>
+          </div>
+
+          <!-- Classic Heronian Presets -->
+          <div>
+            <div class="formula-title" id="presetsTitle" style="margin-bottom:0.35rem;">Klassik Geron úshmúyeshlikleri</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-preset="3,4,5">3–4–5 (S = 6)</button>
+              <button type="button" class="preset-btn" data-preset="5,12,13">5–12–13 (S = 30)</button>
+              <button type="button" class="preset-btn" data-preset="6,8,10">6–8–10 (S = 24)</button>
+              <button type="button" class="preset-btn" data-preset="7,8,9">7–8–9 (S ≈ 26.83)</button>
+              <button type="button" class="preset-btn" data-preset="13,14,15">13–14–15 (S = 84)</button>
+              <button type="button" class="preset-btn" data-preset="4,13,15">4–13–15 (Doǵal, S = 24)</button>
+            </div>
+          </div>
+
+          <!-- Visual Layers Toggles -->
+          <div class="overlay-checks">
+            <div class="formula-title" id="layersTitle">Vizual qatlamlar</div>
+            <label><input type="checkbox" id="chkGrid" checked> <span id="lblGrid">Birlik maydan torı (1×1)</span></label>
+            <label><input type="checkbox" id="chkAltitude" checked> <span id="lblAltitude">Biyiklik h hám tik múyesh</span></label>
+            <label><input type="checkbox" id="chkDissection" checked> <span id="lblDissection">Tuwrı tórtmúyeshlik / parallelogramm (2S)</span></label>
+            <label><input type="checkbox" id="chkAngles" checked> <span id="lblAngles">Ishki múyeshler (α, β, γ)</span></label>
+          </div>
+
+          <div id="guardStatusBox" class="guard-banner ok" role="status" aria-live="polite"></div>
+        </aside>
+
+        <!-- Right Visual Models Stack -->
+        <div class="models-stack">
+          <!-- Model 1: Interactive 2D GeoGebra-style Triangle & Area Dissection Canvas -->
+          <article class="studio-card">
+            <h2>
+              <span id="canvasTitle">1. Vizual geometriya hám maydan bólistiriw modeli (GeoGebra stili)</span>
+              <span class="badge teal" id="dragHintBadge">C tóbesin tıshqansha menen jıljıtıń</span>
+            </h2>
+            <div class="svg-frame">
+              <svg id="geoCanvas" viewBox="0 0 760 400" role="img" aria-label="Triangle area and Heron formula visualization"></svg>
+            </div>
+            <div class="legend-row" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span><span id="legTri">△ABC maydanı (S)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span><span id="legAlt">Biyiklik h</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span><span id="legBox">2S tuwrı tórtmúyeshlik / ekilik</span></span>
+            </div>
+
+            <!-- Step-by-Step Animation Player -->
+            <div class="player-bar" role="region" aria-label="Step player">
+              <div class="player-controls">
+                <button type="button" id="stepBackBtn" title="Prev">⏮</button>
+                <button type="button" id="playPauseBtn" class="primary" title="Play/Pause">▶</button>
+                <button type="button" id="stepForwardBtn" title="Next">⏭</button>
+                <select id="speedSelect" aria-label="Speed">
+                  <option value="2200">0.5×</option>
+                  <option value="1400" selected>1×</option>
+                  <option value="900">1.5×</option>
+                  <option value="550">2×</option>
+                </select>
+              </div>
+              <div class="step-pills" id="stepPills">
+                <button type="button" class="step-pill active" data-step="1">1</button>
+                <button type="button" class="step-pill" data-step="2">2</button>
+                <button type="button" class="step-pill" data-step="3">3</button>
+                <button type="button" class="step-pill" data-step="4">4</button>
+                <button type="button" class="step-pill" data-step="5">5</button>
+              </div>
+              <div id="playerCaption" style="font-size:0.86rem;font-weight:600;color:var(--lab-muted);"></div>
+            </div>
+          </article>
+
+          <!-- Model 2: Formula & Boundary-Condition Inspector -->
+          <article class="studio-card">
+            <h2 id="inspectorTitle">2. Maydan formulaları hám úshmúyeshlik teńsizligi inspektori</h2>
+            <div class="inspector-grid">
+              <div class="formula-box blue-accent">
+                <div class="formula-title" id="bhFormulaTitle">Ultanhám biyiklik formulası (5 hám 7-klass)</div>
+                <div class="formula-main" id="bhFormulaExpr"></div>
+                <div class="formula-sub" id="bhFormulaCalc"></div>
+              </div>
+
+              <div class="formula-box teal-accent">
+                <div class="formula-title" id="heronFormulaTitle">Geron formulası (8-klass)</div>
+                <div class="formula-main" id="heronFormulaExpr"></div>
+                <div class="formula-sub" id="heronFormulaCalc"></div>
+              </div>
+
+              <div class="formula-box">
+                <div class="formula-title" id="ineqBoxTitle">Úshmúyeshlik teńsizligi tekseriliwi</div>
+                <div class="ineq-list" id="ineqList"></div>
+              </div>
+
+              <div class="formula-box">
+                <div class="formula-title" id="trigBoxTitle">Trigonometriyalıq maydan hám salıstırıw</div>
+                <div class="formula-main" id="trigFormulaExpr"></div>
+                <div class="formula-sub" id="trigFormulaCalc"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Model 3: Step-by-Step Calculation & Proof Cards -->
+          <article class="studio-card">
+            <h2 id="proofTitle">3. Qádembe-qádem esaplaw hám dálillew kartochkaları</h2>
+            <div class="proof-cards" id="proofCards"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEORY TAB -->
+    <section id="theory" class="studio-card" role="tabpanel" aria-labelledby="theoryTab" tabindex="0" hidden>
+      <h2 id="theoryHeading">Teoriya: Úshmúyeshliktiń maydanı hám Geron formulası</h2>
+      <div id="theoryContent"></div>
+    </section>
+
+    <!-- EXPERIMENT TAB -->
+    <section id="experiment" class="studio-card" role="tabpanel" aria-labelledby="experimentTab" tabindex="0" hidden>
+      <h2 id="expHeading">Tájiriybe jurnalı</h2>
+      <p id="expIntro"></p>
+      <div class="studio-actions">
+        <button type="button" id="csvBtn">CSV</button>
+        <button type="button" id="clearLogBtn">Jurnaldı tazalaw</button>
+      </div>
+      <ol id="log"></ol>
+    </section>
+
+    <!-- TASKS TAB -->
+    <section id="tasks" class="studio-card" role="tabpanel" aria-labelledby="tasksTab" tabindex="0" hidden>
+      <h2 id="tasksHeading">Interaktiv izertlew tapsırmaları</h2>
+      <div id="tasksContainer"></div>
+    </section>
+
+    <!-- ASSESSMENT TAB -->
+    <section id="assessment" class="studio-card" role="tabpanel" aria-labelledby="assessmentTab" tabindex="0" hidden>
+      <h2 id="assessHeading">Bilimdi tekseriw</h2>
+      <output id="quizProgress" aria-live="polite"></output>
+      <progress id="progress" max="5" value="0" aria-labelledby="assessmentTab"></progress>
+      <div id="questions"></div>
+    </section>
+
+    <!-- TEACHER TAB -->
+    <section id="teacher" class="studio-card" role="tabpanel" aria-labelledby="teacherTab" tabindex="0" hidden>
+      <h2 id="teacherHeading">Muǵallim ushın metodikalıq kórsetpeler</h2>
+      <ul class="teacher-list" id="teacherList"></ul>
+    </section>
+
+    <footer>
+      <span>MathKAA · Bayniyazov Abdikadir · LAB-070</span>
+      <button type="button" class="studio-button" id="returnLab" hidden>Laboratoriyalarǵa qaytıw</button>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * MathKAA Standalone Runtime & Localization (LAB-070)
+     */
+    (function () {
+      "use strict";
+
+      const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+      const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+      function parseQuery() {
+        const params = new URLSearchParams(window.location.search || "");
+        const lang = params.get("lang");
+        const theme = params.get("theme");
+        return {
+          lang: ALLOWED_LANGS.has(lang) ? lang : "kaa",
+          theme: ALLOWED_THEMES.has(theme) ? theme : "light"
+        };
+      }
+
+      function applyState(nextLang, nextTheme, onSync) {
+        if (ALLOWED_LANGS.has(nextLang)) {
+          document.documentElement.lang = nextLang;
+        }
+        if (ALLOWED_THEMES.has(nextTheme)) {
+          document.documentElement.setAttribute("data-theme", nextTheme);
+        }
+        if (typeof onSync === "function") {
+          onSync({
+            lang: document.documentElement.lang || "kaa",
+            theme: document.documentElement.getAttribute("data-theme") || "light"
+          });
+        }
+      }
+
+      function init(onSync) {
+        const initial = parseQuery();
+        applyState(initial.lang, initial.theme, onSync);
+
+        window.addEventListener("message", (event) => {
+          if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+            return;
+          }
+          const data = event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+            applyState(data.lang, document.documentElement.getAttribute("data-theme"), onSync);
+          } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+            applyState(document.documentElement.lang, data.theme, onSync);
+          }
+        });
+      }
+
+      window.KAALabShared = { init, parseQuery };
+    })();
+
+    /**
+     * Offline Web Audio API Synthesizer (zero external audio URLs)
+     */
+    const LabAudio = (function () {
+      "use strict";
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            ctx = new AudioCtx();
+          }
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, duration = 0.09, type = "sine", gainVal = 0.08, delay = 0) {
+        const audio = ensureCtx();
+        if (!audio) return;
+        const now = audio.currentTime + delay;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() {
+          enabled = !enabled;
+          if (enabled) tone(520, 0.08, "triangle", 0.08);
+          return enabled;
+        },
+        tick() {
+          tone(460, 0.045, "sine", 0.045);
+        },
+        step(stepNum) {
+          const scale = [392, 440, 493.88, 523.25, 659.25];
+          tone(scale[(stepNum - 1) % scale.length], 0.11, "triangle", 0.07);
+        },
+        success() {
+          tone(523.25, 0.12, "triangle", 0.08, 0);
+          tone(659.25, 0.12, "triangle", 0.08, 0.09);
+          tone(783.99, 0.18, "triangle", 0.09, 0.18);
+        },
+        warn() {
+          tone(185, 0.14, "sawtooth", 0.055, 0);
+          tone(155, 0.18, "sawtooth", 0.055, 0.12);
+        }
+      };
+    })();
+
+    /**
+     * Pure Mathematical Engine for Triangle Area & Heron's Formula
+     */
+    const TriangleMath = (function () {
+      "use strict";
+
+      function round(val, digits = 4) {
+        const p = Math.pow(10, digits);
+        return Math.round(val * p) / p;
+      }
+
+      function fmt(val, maxDec = 2) {
+        if (!Number.isFinite(val)) return "—";
+        const r = Math.round(val * Math.pow(10, maxDec)) / Math.pow(10, maxDec);
+        return Number.isInteger(r) ? String(r) : r.toFixed(maxDec).replace(/\.?0+$/, "");
+      }
+
+      /**
+       * Evaluates triangle given side lengths a = BC, b = AC, c = AB
+       */
+      function fromSides(a, b, c) {
+        const cond1 = a + b > c + 1e-9;
+        const cond2 = a + c > b + 1e-9;
+        const cond3 = b + c > a + 1e-9;
+        const isDegenerate = !cond1 || !cond2 || !cond3
+          ? (Math.abs(a + b - c) < 1e-6 || Math.abs(a + c - b) < 1e-6 || Math.abs(b + c - a) < 1e-6)
+          : false;
+        const valid = cond1 && cond2 && cond3;
+
+        const perimeter = a + b + c;
+        const p = perimeter / 2;
+        const pa = p - a;
+        const pb = p - b;
+        const pc = p - c;
+        const radicand = p * pa * pb * pc;
+
+        if (!valid || radicand <= 0) {
+          return {
+            valid: false,
+            isDegenerate,
+            a, b, c,
+            cond1, cond2, cond3,
+            perimeter,
+            p, pa, pb, pc,
+            radicand: Math.min(0, radicand),
+            area: NaN,
+            heightC: NaN,
+            footX: NaN,
+            A: { x: 0, y: 0 },
+            B: { x: c, y: 0 },
+            C: null,
+            anglesDeg: null,
+            triType: "invalid"
+          };
+        }
+
+        const area = Math.sqrt(radicand);
+        const heightC = (2 * area) / c;
+        // Law of cosines at vertex A: a^2 = b^2 + c^2 - 2*b*c*cos(A) => b*cos(A) = (b^2 + c^2 - a^2)/(2c)
+        const footX = (b * b + c * c - a * a) / (2 * c);
+        const cy = Math.sqrt(Math.max(0, b * b - footX * footX));
+
+        const cosA = Math.max(-1, Math.min(1, (b * b + c * c - a * a) / (2 * b * c)));
+        const cosB = Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c)));
+        const cosC = Math.max(-1, Math.min(1, (a * a + b * b - c * c) / (2 * a * b)));
+
+        const degA = (Math.acos(cosA) * 180) / Math.PI;
+        const degB = (Math.acos(cosB) * 180) / Math.PI;
+        const degC = (Math.acos(cosC) * 180) / Math.PI;
+        const maxDeg = Math.max(degA, degB, degC);
+
+        let triType = "acute";
+        if (Math.abs(maxDeg - 90) < 0.08) triType = "right";
+        else if (maxDeg > 90) triType = "obtuse";
+
+        return {
+          valid: true,
+          isDegenerate: false,
+          a, b, c,
+          cond1, cond2, cond3,
+          perimeter,
+          p, pa, pb, pc,
+          radicand,
+          area,
+          heightC,
+          footX,
+          A: { x: 0, y: 0 },
+          B: { x: c, y: 0 },
+          C: { x: footX, y: cy },
+          anglesDeg: { A: degA, B: degB, C: degC },
+          triType
+        };
+      }
+
+      /**
+       * Evaluates triangle given base c = AB, altitude h, and horizontal apex position footX
+       */
+      function fromBaseHeight(base, height, footX) {
+        const c = Math.max(1, base);
+        const h = Math.max(0.5, height);
+        const b = Math.hypot(footX, h);
+        const a = Math.hypot(c - footX, h);
+        return fromSides(a, b, c);
+      }
+
+      return { fromSides, fromBaseHeight, fmt, round };
+    })();
+
+    /**
+     * Main Application Controller
+     */
+    (function () {
+      "use strict";
+      const $ = id => document.getElementById(id);
+
+      // Stacked Fraction Helper (never inline a/b)
+      function fracHTML(num, den, small = false) {
+        return `<span class="frac-box${small ? " sm" : ""}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+      }
+
+      function sqrtHTML(inner) {
+        return `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${inner}</span></span>`;
+      }
+
+      const i18n = {
+        kaa: {
+          title: "Geron formulası hám úshmúyeshliktiń maydanı",
+          grade: "5, 7–8-klasslar",
+          theory: "Teoriya",
+          simulation: "Simulyaciya",
+          experiment: "Tájiriybe",
+          tasks: "Tapsırmalar",
+          assessment: "Bilimdi tekseriw",
+          teacher: "Muǵallimge",
+          undo: "↶ Artqa",
+          redo: "↷ Aldıǵa",
+          reset: "Qayta",
+          random: "Tosınanlı",
+          paramsHeading: "Parametrler",
+          modeSides: "3 tárep (a, b, c)",
+          modeBaseHeight: "Ultanhám h",
+          presetsTitle: "Klassik Geron úshmúyeshlikleri",
+          layersTitle: "Vizual qatlamlar",
+          lblGrid: "Birlik maydan torı (1×1)",
+          lblAltitude: "Biyiklik h hám tik múyesh",
+          lblDissection: "Tuwrı tórtmúyeshlik / parallelogramm (2S)",
+          lblAngles: "Ishki múyeshler (α, β, γ)",
+          canvasTitle: "1. Vizual geometriya hám maydan bólistiriw modeli (GeoGebra stili)",
+          dragHint: "C tóbesin tıshqansha menen jıljıtıń",
+          legTri: "△ABC maydanı (S)",
+          legAlt: "Biyiklik h",
+          legBox: "2S tuwrı tórtmúyeshlik / ekilik",
+          inspectorTitle: "2. Maydan formulaları hám úshmúyeshlik teńsizligi inspektori",
+          bhFormulaTitle: "Ultanhám biyiklik formulası (5 hám 7-klass)",
+          heronFormulaTitle: "Geron formulası (8-klass)",
+          ineqBoxTitle: "Úshmúyeshlik teńsizligi tekseriliwi",
+          trigBoxTitle: "Trigonometriyalıq maydan hám salıstırıw",
+          proofTitle: "3. Qádembe-qádem esaplaw hám dálillew kartochkaları",
+          returnBtn: "Laboratoriyalarǵa qaytıw",
+          fullscreen: "Tolıq ekran",
+          typeAcute: "Súyir múyeshli",
+          typeRight: "Tuwrı múyeshli",
+          typeObtuse: "Doǵal múyeshli",
+          typeInvalid: "Úshmúyeshlik payda bolmaydı!",
+          guardOk: "Úshmúyeshlik teńsizligi orınlandı (a + b > c, a + c > b, b + c > a).",
+          guardFail: "Qáwipsizlik sheklewi: Berilgen kesindilerden úshmúyeshlik jasaw múmkin emes!",
+          guardDegenerate: "Buzılǵan jaǵday: Eki tárep qosındısı úshinshi tárepke teń (maydan S = 0).",
+          exteriorAltNote: "Doǵal múyeshli: biyiklik h tiykardıń dawamına túsirilgen",
+          interiorAltNote: "Biyiklik h tiykardıń ishine túsirilgen",
+          rightAltNote: "Tuwrı múyeshli: katet biyiklik wazıypasın atqaradı",
+          stepCaptions: [
+            "1-qádem: Táreplerdi tekseriw hám úshmúyeshlik túrin anıqlaw",
+            "2-qádem: Ultanc hám biyiklik h arqalı tuwrı tórtmúyeshliktiń yarımı (5–7-klass)",
+            "3-qádem: Yarım perimetr p hám (p − a), (p − b), (p − c) ayırmaların tabıw",
+            "4-qádem: Geron kóbeymesi hám kvadrat túbirdi shıǵarıw",
+            "5-qádem: Barlıq úsh maydan formulasınıń teńligin tastıyıqlaw"
+          ],
+          proofTitles: [
+            "1-qádem. Úshmúyeshlik teńsizligi",
+            "2-qádem. Ultanhám biyiklik",
+            "3-qádem. Yarım perimetr p",
+            "4-qádem. Geron kóbeymesi",
+            "5-qádem. Nátiyje salıstırıw"
+          ],
+          expHeading: "Tájiriybe jurnalı",
+          expIntro: "Simulyaciyada jasalǵan barlıq úshmúyeshlikler hám maydan ólshewleri tómende jazılıp baradı. CSV fayl retinde júklep alıw múmkin.",
+          clearLog: "Jurnaldı tazalaw",
+          tasksHeading: "Interaktiv izertlew tapsırmaları",
+          taskDone: "Orınlandı ✓",
+          taskPending: "Tekserilmekte…",
+          assessHeading: "Bilimdi tekseriw",
+          teacherHeading: "Muǵallim ushın metodikalıq kórsetpeler",
+          theoryHeading: "Teoriya: Úshmúyeshliktiń maydanı hám Geron formulası"
+        },
+        uz: {
+          title: "Geron formulasi va uchburchakning yuzi",
+          grade: "5, 7–8-sinflar",
+          theory: "Nazariya",
+          simulation: "Simulyatsiya",
+          experiment: "Tajriba",
+          tasks: "Topshiriqlar",
+          assessment: "Bilimni tekshirish",
+          teacher: "O‘qituvchiga",
+          undo: "↶ Ortga",
+          redo: "↷ Oldinga",
+          reset: "Qayta",
+          random: "Tasodifiy",
+          paramsHeading: "Parametrlar",
+          modeSides: "3 tomon (a, b, c)",
+          modeBaseHeight: "Asos va h",
+          presetsTitle: "Klassik Geron uchburchaklari",
+          layersTitle: "Vizual qatlamlar",
+          lblGrid: "Birlik yuza to‘ri (1×1)",
+          lblAltitude: "Balandlik h va to‘g‘ri burchak",
+          lblDissection: "To‘g‘ri to‘rtburchak / parallelogramm (2S)",
+          lblAngles: "Ichki burchaklar (α, β, γ)",
+          canvasTitle: "1. Vizual geometriya va yuza bo‘lish modeli (GeoGebra uslubi)",
+          dragHint: "C uchini sichqoncha bilan suring",
+          legTri: "△ABC yuzi (S)",
+          legAlt: "Balandlik h",
+          legBox: "2S to‘g‘ri to‘rtburchak / ikkilik",
+          inspectorTitle: "2. Yuza formulalari va uchburchak tengsizligi inspektori",
+          bhFormulaTitle: "Asos va balandlik formulasi (5 va 7-sinf)",
+          heronFormulaTitle: "Geron formulasi (8-sinf)",
+          ineqBoxTitle: "Uchburchak tengsizligi tekshiruvi",
+          trigBoxTitle: "Trigonometrik yuza va solishtirish",
+          proofTitle: "3. Qadamma-qadam hisoblash va isbot kartochkalari",
+          returnBtn: "Laboratoriyalarga qaytish",
+          fullscreen: "To‘liq ekran",
+          typeAcute: "O‘tkir burchakli",
+          typeRight: "To‘g‘ri burchakli",
+          typeObtuse: "O‘tmas burchakli",
+          typeInvalid: "Uchburchak hosil bo‘lmaydi!",
+          guardOk: "Uchburchak tengsizligi bajarildi (a + b > c, a + c > b, b + c > a).",
+          guardFail: "Xavfsizlik chegarasi: Berilgan kesmalardan uchburchak yasab bo‘lmaydi!",
+          guardDegenerate: "Aynigan holat: Ikki tomon yig‘indisi uchinchi tomonga teng (yuza S = 0).",
+          exteriorAltNote: "O‘tmas burchakli: balandlik h asosning davomiga tushirilgan",
+          interiorAltNote: "Balandlik h asosning ichiga tushirilgan",
+          rightAltNote: "To‘g‘ri burchakli: katet balandlik vazifasini bajaradi",
+          stepCaptions: [
+            "1-qadam: Tomonlarni tekshirish va uchburchak turini aniqlash",
+            "2-qadam: Asos c va balandlik h orqali to‘g‘ri to‘rtburchakning yarmi (5–7-sinf)",
+            "3-qadam: Yarim perimetr p va (p − a), (p − b), (p − c) ayirmalarni topish",
+            "4-qadam: Geron ko‘paytmasi va kvadrat ildizni chiqarish",
+            "5-qadam: Barcha uchta yuza formulasining tengligini tasdiqlash"
+          ],
+          proofTitles: [
+            "1-qadam. Uchburchak tengsizligi",
+            "2-qadam. Asos va balandlik",
+            "3-qadam. Yarim perimetr p",
+            "4-qadam. Geron ko‘paytmasi",
+            "5-qadam. Natija solishtirish"
+          ],
+          expHeading: "Tajriba jurnali",
+          expIntro: "Simulyatsiyada yasalgan barcha uchburchaklar va yuza o‘lchovlari quyida yozib boriladi. CSV fayl sifatida yuklab olish mumkin.",
+          clearLog: "Jurnalni tozalash",
+          tasksHeading: "Interaktiv tadqiqot topshiriqlari",
+          taskDone: "Bajarildi ✓",
+          taskPending: "Tekshirilmoqda…",
+          assessHeading: "Bilimni tekshirish",
+          teacherHeading: "O‘qituvchi uchun metodik ko‘rsatmalar",
+          theoryHeading: "Nazariya: Uchburchakning yuzi va Geron formulasi"
+        },
+        ru: {
+          title: "Формула Герона и площадь треугольника",
+          grade: "5, 7–8 классы",
+          theory: "Теория",
+          simulation: "Симуляция",
+          experiment: "Эксперимент",
+          tasks: "Задания",
+          assessment: "Проверка знаний",
+          teacher: "Учителю",
+          undo: "↶ Назад",
+          redo: "↷ Вперёд",
+          reset: "Сбросить",
+          random: "Случайно",
+          paramsHeading: "Параметры",
+          modeSides: "3 стороны (a, b, c)",
+          modeBaseHeight: "Основание и h",
+          presetsTitle: "Классические треугольники Герона",
+          layersTitle: "Визуальные слои",
+          lblGrid: "Сетка единичных квадратов (1×1)",
+          lblAltitude: "Высота h и прямой угол",
+          lblDissection: "Прямоугольник / параллелограмм (2S)",
+          lblAngles: "Внутренние углы (α, β, γ)",
+          canvasTitle: "1. Визуальная геометрия и разбиение площади (стиль GeoGebra)",
+          dragHint: "Перетаскивайте вершину C мышью",
+          legTri: "Площадь △ABC (S)",
+          legAlt: "Высота h",
+          legBox: "Прямоугольник / удвоение 2S",
+          inspectorTitle: "2. Инспектор формул площади и неравенства треугольника",
+          bhFormulaTitle: "Формула основания и высоты (5 и 7 класс)",
+          heronFormulaTitle: "Формула Герона (8 класс)",
+          ineqBoxTitle: "Проверка неравенства треугольника",
+          trigBoxTitle: "Тригонометрическая площадь и сравнение",
+          proofTitle: "3. Пошаговые карточки вычислений и доказательства",
+          returnBtn: "Вернуться к лабораториям",
+          fullscreen: "Полный экран",
+          typeAcute: "Остроугольный",
+          typeRight: "Прямоугольный",
+          typeObtuse: "Тупоугольный",
+          typeInvalid: "Треугольник не существует!",
+          guardOk: "Неравенство треугольника выполнено (a + b > c, a + c > b, b + c > a).",
+          guardFail: "Защита границ: Из данных отрезков невозможно построить треугольник!",
+          guardDegenerate: "Вырожденный случай: сумма двух сторон равна третьей (площадь S = 0).",
+          exteriorAltNote: "Тупоугольный: высота h опущена на продолжение основания",
+          interiorAltNote: "Высота h падает внутрь основания",
+          rightAltNote: "Прямоугольный: катет является высотой",
+          stepCaptions: [
+            "Шаг 1: Проверка неравенства треугольника и определение вида углов",
+            "Шаг 2: Половина прямоугольника через основание c и высоту h (5–7 класс)",
+            "Шаг 3: Вычисление полупериметра p и разностей (p − a), (p − b), (p − c)",
+            "Шаг 4: Произведение Герона и извлечение квадратного корня",
+            "Шаг 5: Проверка совпадения всех трёх формул площади"
+          ],
+          proofTitles: [
+            "Шаг 1. Неравенство треугольника",
+            "Шаг 2. Основание и высота",
+            "Шаг 3. Полупериметр p",
+            "Шаг 4. Произведение Герона",
+            "Шаг 5. Сверка результатов"
+          ],
+          expHeading: "Журнал экспериментов",
+          expIntro: "Все построенные в симуляции треугольники и измерения площади записываются ниже и доступны для экспорта в CSV.",
+          clearLog: "Очистить журнал",
+          tasksHeading: "Интерактивные исследовательские задания",
+          taskDone: "Выполнено ✓",
+          taskPending: "Ожидает выполнения…",
+          assessHeading: "Проверка знаний",
+          teacherHeading: "Методические рекомендации учителю",
+          theoryHeading: "Теория: Площадь треугольника и формула Герона"
+        }
+      };
+
+      // State
+      const INITIAL_STATE = {
+        mode: "sides", // "sides" | "bh"
+        a: 7,
+        b: 8,
+        c: 9,
+        base: 8,
+        height: 5,
+        shift: 3,
+        showGrid: true,
+        showAltitude: true,
+        showDissection: true,
+        showAngles: true,
+        step: 5
+      };
+
+      let state = { ...INITIAL_STATE };
+      let lang = "kaa";
+      const history = [];
+      const future = [];
+      const expLog = [];
+      const completedTasks = new Set();
+      let playTimer = null;
+      let lastValidWarning = false;
+
+      // Setup Tabs
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      function selectTab(tab) {
+        tabs.forEach(btn => {
+          const active = btn === tab;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+          document.getElementById(btn.getAttribute("aria-controls")).hidden = !active;
+        });
+      }
+      tabs.forEach((tab, idx) => {
+        tab.onclick = () => {
+          LabAudio.tick();
+          selectTab(tab);
+        };
+        tab.onkeydown = e => {
+          const next = {
+            ArrowRight: (idx + 1) % tabs.length,
+            ArrowLeft: (idx + tabs.length - 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          selectTab(tabs[next]);
+          tabs[next].focus();
+        };
+      });
+
+      function getEvaluatedModel() {
+        if (state.mode === "sides") {
+          return TriangleMath.fromSides(state.a, state.b, state.c);
+        }
+        return TriangleMath.fromBaseHeight(state.base, state.height, state.shift);
+      }
+
+      function pushHistory() {
+        history.push({ ...state });
+        if (history.length > 80) history.shift();
+        future.length = 0;
+      }
+
+      function recordLog(res) {
+        if (!res.valid) return;
+        const summary = `a=${TriangleMath.fmt(res.a)}, b=${TriangleMath.fmt(res.b)}, c=${TriangleMath.fmt(res.c)} | p=${TriangleMath.fmt(res.p)} | h=${TriangleMath.fmt(res.heightC)} | S=${TriangleMath.fmt(res.area, 3)}`;
+        if (expLog.length && expLog[0].summary === summary) return;
+        expLog.unshift({
+          time: new Date().toLocaleTimeString(),
+          a: TriangleMath.fmt(res.a),
+          b: TriangleMath.fmt(res.b),
+          c: TriangleMath.fmt(res.c),
+          p: TriangleMath.fmt(res.p),
+          h: TriangleMath.fmt(res.heightC),
+          s: TriangleMath.fmt(res.area, 3),
+          summary
+        });
+        if (expLog.length > 80) expLog.pop();
+      }
+
+      /**
+       * Render 2D GeoGebra/Desmos-style Interactive Triangle & Area Dissection SVG
+       */
+      function renderSVG(res) {
+        const svg = $("geoCanvas");
+        const cs = getComputedStyle(svg);
+        const bg = cs.getPropertyValue("--lab-surface-alt").trim() || "#eef3fa";
+        const textCol = cs.getPropertyValue("--lab-text").trim() || "#0f172a";
+        const mutedCol = cs.getPropertyValue("--lab-muted").trim() || "#475569";
+        const blue = "#2563eb";
+        const teal = "#0d9488";
+        const amber = "#f59e0b";
+        const danger = "#dc2626";
+
+        const W = 760, H = 400;
+        const parts = [`<rect width="${W}" height="${H}" fill="${bg}"/>`];
+
+        // Coordinate mapping: fit triangle + altitude foot + bounding box nicely
+        const cLen = res.valid ? res.c : state.c;
+        const minX = res.valid ? Math.min(0, res.footX, res.C.x) - 1.5 : -2;
+        const maxX = res.valid ? Math.max(cLen, res.footX, res.C.x) + 1.5 : Math.max(cLen + 2, 12);
+        const maxY = res.valid ? Math.max(res.heightC + 1.8, 6) : Math.max(state.a, state.b, 6) + 1.5;
+        const minY = -1.4;
+
+        const spanX = Math.max(6, maxX - minX);
+        const spanY = Math.max(5, maxY - minY);
+        const scale = Math.min((W - 80) / spanX, (H - 60) / spanY);
+        const padLeft = (W - spanX * scale) / 2;
+        const padBottom = (H - spanY * scale) / 2;
+
+        const toPxX = x => padLeft + (x - minX) * scale;
+        const toPxY = y => H - padBottom - (y - minY) * scale;
+
+        // 1. Unit Grid Overlay (1x1 area squares)
+        if (state.showGrid) {
+          const gxStart = Math.floor(minX);
+          const gxEnd = Math.ceil(maxX);
+          const gyStart = Math.floor(minY);
+          const gyEnd = Math.ceil(maxY);
+
+          for (let gx = gxStart; gx <= gxEnd; gx++) {
+            const px = toPxX(gx);
+            const isAxis = gx === 0;
+            parts.push(`<line x1="${px.toFixed(1)}" y1="0" x2="${px.toFixed(1)}" y2="${H}" stroke="${mutedCol}" stroke-opacity="${isAxis ? 0.42 : 0.16}" stroke-width="${isAxis ? 1.5 : 1}"/>`);
+          }
+          for (let gy = gyStart; gy <= gyEnd; gy++) {
+            const py = toPxY(gy);
+            const isAxis = gy === 0;
+            parts.push(`<line x1="0" y1="${py.toFixed(1)}" x2="${W}" y2="${py.toFixed(1)}" stroke="${mutedCol}" stroke-opacity="${isAxis ? 0.42 : 0.16}" stroke-width="${isAxis ? 1.5 : 1}"/>`);
+          }
+        }
+
+        // If Triangle Inequality Fails: Draw Broken Open Arms & Warning Visual
+        if (!res.valid) {
+          const ax = toPxX(0), ay = toPxY(0);
+          const bx = toPxX(state.c), by = toPxY(0);
+          // Base AB
+          parts.push(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${blue}" stroke-width="4" stroke-linecap="round"/>`);
+          // Open left arm (length b) tilted up at 35 deg
+          const angL = (35 * Math.PI) / 180;
+          const lx = ax + state.b * scale * Math.cos(angL);
+          const ly = ay - state.b * scale * Math.sin(angL);
+          parts.push(`<line x1="${ax}" y1="${ay}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${teal}" stroke-width="3.5" stroke-dasharray="6 4"/>`);
+          // Open right arm (length a) tilted up at 145 deg
+          const angR = (145 * Math.PI) / 180;
+          const rx = bx + state.a * scale * Math.cos(angR);
+          const ry = by - state.a * scale * Math.sin(angR);
+          parts.push(`<line x1="${bx}" y1="${by}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${amber}" stroke-width="3.5" stroke-dasharray="6 4"/>`);
+
+          // Dotted circles showing non-intersection when a + b < c
+          if (state.a + state.b < state.c) {
+            parts.push(`<circle cx="${ax}" cy="${ay}" r="${(state.b * scale).toFixed(1)}" fill="none" stroke="${teal}" stroke-opacity="0.35" stroke-dasharray="4 4"/>`);
+            parts.push(`<circle cx="${bx}" cy="${by}" r="${(state.a * scale).toFixed(1)}" fill="none" stroke="${amber}" stroke-opacity="0.35" stroke-dasharray="4 4"/>`);
+          }
+
+          parts.push(`<circle cx="${ax}" cy="${ay}" r="5.5" fill="${blue}"/>`);
+          parts.push(`<circle cx="${bx}" cy="${by}" r="5.5" fill="${blue}"/>`);
+          parts.push(`<text x="${ax}" y="${ay + 20}" fill="${textCol}" font-size="13" font-weight="700" text-anchor="middle">A</text>`);
+          parts.push(`<text x="${bx}" y="${by + 20}" fill="${textCol}" font-size="13" font-weight="700" text-anchor="middle">B</text>`);
+          parts.push(`<text x="${(ax + bx) / 2}" y="${ay + 20}" fill="${blue}" font-size="13" font-weight="700" text-anchor="middle">c = ${TriangleMath.fmt(state.c)}</text>`);
+          parts.push(`<text x="${lx.toFixed(1)}" y="${ly - 10}" fill="${teal}" font-size="13" font-weight="700" text-anchor="middle">b = ${TriangleMath.fmt(state.b)}</text>`);
+          parts.push(`<text x="${rx.toFixed(1)}" y="${ry - 10}" fill="${amber}" font-size="13" font-weight="700" text-anchor="middle">a = ${TriangleMath.fmt(state.a)}</text>`);
+
+          const t = i18n[lang];
+          parts.push(`<rect x="140" y="24" width="480" height="44" rx="10" fill="${danger}" fill-opacity="0.14" stroke="${danger}" stroke-width="1.5"/>`);
+          parts.push(`<text x="380" y="51" fill="${danger}" font-size="14" font-weight="800" text-anchor="middle">⚠ ${res.isDegenerate ? t.guardDegenerate : t.guardFail}</text>`);
+
+          svg.innerHTML = parts.join("");
+          return;
+        }
+
+        const ax = toPxX(res.A.x), ay = toPxY(res.A.y);
+        const bx = toPxX(res.B.x), by = toPxY(res.B.y);
+        const cx = toPxX(res.C.x), cy = toPxY(res.C.y);
+        const hx = toPxX(res.footX), hy = toPxY(0);
+
+        // 2. Bounding Rectangle / Twin-Triangle Parallelogram (2S = c * h) for Grades 5 & 7
+        if (state.showDissection && state.step >= 2) {
+          // Bounding rectangle [0, c] x [0, h] showing S = 1/2 (c * h)
+          const rectTopY = toPxY(res.heightC);
+          parts.push(`<rect x="${ax.toFixed(1)}" y="${rectTopY.toFixed(1)}" width="${(bx - ax).toFixed(1)}" height="${(ay - rectTopY).toFixed(1)}" fill="${amber}" fill-opacity="0.10" stroke="${amber}" stroke-width="2" stroke-dasharray="6 4"/>`);
+
+          // Also show congruent twin triangle rotated to form parallelogram of area 2S
+          const dx = toPxX(res.B.x + res.C.x);
+          const dy = cy;
+          parts.push(`<polygon points="${bx.toFixed(1)},${by.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)} ${dx.toFixed(1)},${dy.toFixed(1)}" fill="${teal}" fill-opacity="0.09" stroke="${teal}" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+          parts.push(`<text x="${((bx + cx + dx) / 3).toFixed(1)}" y="${((by + cy + dy) / 3).toFixed(1)}" fill="${teal}" font-size="12" font-weight="700" text-anchor="middle">+S (2S = c·h)</text>`);
+        }
+
+        // 3. Main Triangle △ABC Polygon
+        parts.push(`<polygon points="${ax.toFixed(1)},${ay.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}" fill="${blue}" fill-opacity="0.18" stroke="${blue}" stroke-width="3" stroke-linejoin="round"/>`);
+
+        // 4. Angles arcs
+        if (state.showAngles && res.anglesDeg) {
+          parts.push(`<text x="${ax + 16}" y="${ay - 8}" fill="${mutedCol}" font-size="11.5" font-weight="700">α=${TriangleMath.fmt(res.anglesDeg.A, 1)}°</text>`);
+          parts.push(`<text x="${bx - 44}" y="${by - 8}" fill="${mutedCol}" font-size="11.5" font-weight="700">β=${TriangleMath.fmt(res.anglesDeg.B, 1)}°</text>`);
+          parts.push(`<text x="${cx}" y="${cy - 18}" fill="${mutedCol}" font-size="11.5" font-weight="700" text-anchor="middle">γ=${TriangleMath.fmt(res.anglesDeg.C, 1)}°</text>`);
+        }
+
+        // 5. Altitude h & Base Extension (for obtuse triangles!)
+        if (state.showAltitude && state.step >= 2) {
+          // If foot H falls outside segment AB, draw dashed extension along y=0
+          if (res.footX < -0.02) {
+            parts.push(`<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${teal}" stroke-width="2" stroke-dasharray="5 4"/>`);
+          } else if (res.footX > res.c + 0.02) {
+            parts.push(`<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${teal}" stroke-width="2" stroke-dasharray="5 4"/>`);
+          }
+
+          // Altitude vertical segment CH
+          parts.push(`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${teal}" stroke-width="2.6" stroke-dasharray="6 3"/>`);
+
+          // Right angle square marker at H
+          const sq = 11;
+          const dirX = res.footX > res.c ? -1 : 1;
+          parts.push(`<polyline points="${(hx + dirX * sq).toFixed(1)},${hy.toFixed(1)} ${(hx + dirX * sq).toFixed(1)},${(hy - sq).toFixed(1)} ${hx.toFixed(1)},${(hy - sq).toFixed(1)}" fill="none" stroke="${teal}" stroke-width="2"/>`);
+
+          // Altitude label
+          parts.push(`<text x="${(hx + (dirX > 0 ? 8 : -8)).toFixed(1)}" y="${((cy + hy) / 2).toFixed(1)}" fill="${teal}" font-size="13" font-weight="800" text-anchor="${dirX > 0 ? "start" : "end"}">h = ${TriangleMath.fmt(res.heightC, 2)}</text>`);
+          parts.push(`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4" fill="${teal}"/>`);
+          parts.push(`<text x="${hx.toFixed(1)}" y="${(hy + 18).toFixed(1)}" fill="${teal}" font-size="12" font-weight="700" text-anchor="middle">H</text>`);
+        }
+
+        // 6. Side Labels (a, b, c)
+        parts.push(`<text x="${((ax + bx) / 2).toFixed(1)}" y="${(ay + 22).toFixed(1)}" fill="${blue}" font-size="13.5" font-weight="800" text-anchor="middle">c = ${TriangleMath.fmt(res.c)}</text>`);
+        parts.push(`<text x="${((ax + cx) / 2 - 12).toFixed(1)}" y="${((ay + cy) / 2 - 4).toFixed(1)}" fill="${textCol}" font-size="13" font-weight="700" text-anchor="end">b = ${TriangleMath.fmt(res.b)}</text>`);
+        parts.push(`<text x="${((bx + cx) / 2 + 12).toFixed(1)}" y="${((by + cy) / 2 - 4).toFixed(1)}" fill="${textCol}" font-size="13" font-weight="700" text-anchor="start">a = ${TriangleMath.fmt(res.a)}</text>`);
+
+        // 7. Area Label Inside Centroid
+        const centX = (ax + bx + cx) / 3;
+        const centY = (ay + by + cy) / 3 + 4;
+        parts.push(`<text x="${centX.toFixed(1)}" y="${centY.toFixed(1)}" fill="${blue}" font-size="15" font-weight="800" text-anchor="middle">S = ${TriangleMath.fmt(res.area, 2)}</text>`);
+
+        // 8. Vertices A, B, and Draggable C
+        parts.push(`<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5.5" fill="${blue}"/>`);
+        parts.push(`<text x="${(ax - 12).toFixed(1)}" y="${(ay + 18).toFixed(1)}" fill="${textCol}" font-size="13.5" font-weight="800">A</text>`);
+
+        parts.push(`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5.5" fill="${blue}"/>`);
+        parts.push(`<text x="${(bx + 8).toFixed(1)}" y="${(by + 18).toFixed(1)}" fill="${textCol}" font-size="13.5" font-weight="800">B</text>`);
+
+        // Draggable Apex C handle
+        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="${amber}" fill-opacity="0.28"/>`);
+        parts.push(`<circle id="vertexCHandle" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="${amber}" stroke="#ffffff" stroke-width="2" style="cursor:grab"/>`);
+        parts.push(`<text x="${cx.toFixed(1)}" y="${(cy - 32).toFixed(1)}" fill="${textCol}" font-size="13.5" font-weight="800" text-anchor="middle">C</text>`);
+
+        // Store transform metadata on SVG for interactive pointer dragging of vertex C
+        svg.dataset.minX = String(minX);
+        svg.dataset.minY = String(minY);
+        svg.dataset.scale = String(scale);
+        svg.dataset.padLeft = String(padLeft);
+        svg.dataset.padBottom = String(padBottom);
+
+        svg.innerHTML = parts.join("");
+      }
+
+      /**
+       * Render Formula Inspector, Inequality Checker, and Step-by-Step Cards
+       */
+      function renderFormulasAndCards(res) {
+        const t = i18n[lang];
+
+        // Header badges
+        const typeMap = {
+          acute: { label: t.typeAcute, cls: "teal" },
+          right: { label: t.typeRight, cls: "" },
+          obtuse: { label: t.typeObtuse, cls: "amber" },
+          invalid: { label: t.typeInvalid, cls: "danger" }
+        };
+        const badgeInfo = typeMap[res.triType];
+        const badgesHTML = [
+          `<span class="badge ${badgeInfo.cls}">${badgeInfo.label}</span>`,
+          res.valid ? `<span class="badge">P = ${TriangleMath.fmt(res.perimeter)}</span>` : "",
+          res.valid ? `<span class="badge teal">p = ${TriangleMath.fmt(res.p)}</span>` : "",
+          res.valid ? `<span class="badge amber">S = ${TriangleMath.fmt(res.area, 3)}</span>` : ""
+        ].join("");
+        $("headerBadges").innerHTML = badgesHTML;
+
+        // Guard Status Banner
+        const guardBox = $("guardStatusBox");
+        if (!res.valid) {
+          guardBox.className = "guard-banner";
+          guardBox.textContent = "⚠ " + (res.isDegenerate ? t.guardDegenerate : t.guardFail);
+        } else {
+          guardBox.className = "guard-banner ok";
+          const altNote = res.triType === "obtuse" && (res.footX < 0 || res.footX > res.c)
+            ? t.exteriorAltNote
+            : (res.triType === "right" ? t.rightAltNote : t.interiorAltNote);
+          guardBox.textContent = `✓ ${t.guardOk} (${altNote})`;
+        }
+
+        // Triangle Inequality List
+        const c1Str = `${TriangleMath.fmt(res.a)} + ${TriangleMath.fmt(res.b)} ${res.cond1 ? ">" : "≤"} ${TriangleMath.fmt(res.c)}`;
+        const c2Str = `${TriangleMath.fmt(res.a)} + ${TriangleMath.fmt(res.c)} ${res.cond2 ? ">" : "≤"} ${TriangleMath.fmt(res.b)}`;
+        const c3Str = `${TriangleMath.fmt(res.b)} + ${TriangleMath.fmt(res.c)} ${res.cond3 ? ">" : "≤"} ${TriangleMath.fmt(res.a)}`;
+
+        $("ineqList").innerHTML = `
+          <div class="ineq-row ${res.cond1 ? "" : "fail"}"><span>a + b > c</span><strong>${c1Str} ${res.cond1 ? "✓" : "✗"}</strong></div>
+          <div class="ineq-row ${res.cond2 ? "" : "fail"}"><span>a + c > b</span><strong>${c2Str} ${res.cond2 ? "✓" : "✗"}</strong></div>
+          <div class="ineq-row ${res.cond3 ? "" : "fail"}"><span>b + c > a</span><strong>${c3Str} ${res.cond3 ? "✓" : "✗"}</strong></div>
+        `;
+
+        // Base & Height Formula Box (Stacked Fraction 1/2!)
+        $("bhFormulaExpr").innerHTML = `S = ${fracHTML("1", "2")} · c · h<sub>c</sub> = ${fracHTML("c · h<sub>c</sub>", "2")}`;
+        if (res.valid) {
+          $("bhFormulaCalc").innerHTML = `S = ${fracHTML("1", "2", true)} · ${TriangleMath.fmt(res.c)} · ${TriangleMath.fmt(res.heightC, 3)} = ${fracHTML(TriangleMath.fmt(res.c * res.heightC, 3), "2", true)} = <strong>${TriangleMath.fmt(res.area, 3)}</strong>`;
+        } else {
+          $("bhFormulaCalc").textContent = "S = — (h anıqlanbaǵan)";
+        }
+
+        // Heron's Formula Box (Stacked Fraction for p = (a+b+c)/2!)
+        $("heronFormulaExpr").innerHTML = `p = ${fracHTML("a + b + c", "2")}, &nbsp; S = ${sqrtHTML("p(p − a)(p − b)(p − c)")}`;
+        if (res.valid) {
+          $("heronFormulaCalc").innerHTML = `p = ${fracHTML(`${TriangleMath.fmt(res.a)} + ${TriangleMath.fmt(res.b)} + ${TriangleMath.fmt(res.c)}`, "2", true)} = <strong>${TriangleMath.fmt(res.p)}</strong> &nbsp;→&nbsp; S = ${sqrtHTML(TriangleMath.fmt(res.radicand, 2))} = <strong>${TriangleMath.fmt(res.area, 3)}</strong>`;
+        } else {
+          $("heronFormulaCalc").innerHTML = `p = ${fracHTML(TriangleMath.fmt(res.perimeter), "2", true)} = ${TriangleMath.fmt(res.p)} &nbsp;→&nbsp; p(p−a)(p−b)(p−c) = ${TriangleMath.fmt(res.radicand, 2)} ≤ 0 ✗`;
+        }
+
+        // Trigonometric Area Formula Box (Stacked Fraction 1/2!)
+        $("trigFormulaExpr").innerHTML = `S = ${fracHTML("1", "2")} · a · b · sin(γ)`;
+        if (res.valid) {
+          const sinC = Math.sin((res.anglesDeg.C * Math.PI) / 180);
+          $("trigFormulaCalc").innerHTML = `S = ${fracHTML("1", "2", true)} · ${TriangleMath.fmt(res.a)} · ${TriangleMath.fmt(res.b)} · sin(${TriangleMath.fmt(res.anglesDeg.C, 1)}°) ≈ ${fracHTML("1", "2", true)} · ${TriangleMath.fmt(res.a * res.b * sinC, 3)} = <strong>${TriangleMath.fmt(res.area, 3)}</strong>`;
+        } else {
+          $("trigFormulaCalc").textContent = "—";
+        }
+
+        // Step-by-Step Proof & Calculation Cards (5 Cards)
+        const cardsData = [
+          {
+            title: t.proofTitles[0],
+            body: res.valid
+              ? `${c1Str} ✓<br>${c2Str} ✓<br>${c3Str} ✓`
+              : `<span style="color:var(--lab-danger)">${c1Str}<br>${c2Str}<br>${c3Str}</span>`
+          },
+          {
+            title: t.proofTitles[1],
+            body: res.valid
+              ? `2S = c · h = ${TriangleMath.fmt(res.c)} · ${TriangleMath.fmt(res.heightC, 2)} = ${TriangleMath.fmt(2 * res.area, 2)}<br>S = ${fracHTML(TriangleMath.fmt(2 * res.area, 2), "2", true)} = <strong>${TriangleMath.fmt(res.area, 3)}</strong>`
+              : "S = —"
+          },
+          {
+            title: t.proofTitles[2],
+            body: `p = ${fracHTML(`${TriangleMath.fmt(res.a)} + ${TriangleMath.fmt(res.b)} + ${TriangleMath.fmt(res.c)}`, "2", true)} = <strong>${TriangleMath.fmt(res.p)}</strong><br>p − a = ${TriangleMath.fmt(res.pa)}, &nbsp; p − b = ${TriangleMath.fmt(res.pb)}, &nbsp; p − c = ${TriangleMath.fmt(res.pc)}`
+          },
+          {
+            title: t.proofTitles[3],
+            body: res.valid
+              ? `p(p−a)(p−b)(p−c) = ${TriangleMath.fmt(res.p)} · ${TriangleMath.fmt(res.pa)} · ${TriangleMath.fmt(res.pb)} · ${TriangleMath.fmt(res.pc)} = <strong>${TriangleMath.fmt(res.radicand, 2)}</strong>`
+              : `<span style="color:var(--lab-danger)">${TriangleMath.fmt(res.p)} · (${TriangleMath.fmt(res.pa)}) · (${TriangleMath.fmt(res.pb)}) · (${TriangleMath.fmt(res.pc)}) ≤ 0</span>`
+          },
+          {
+            title: t.proofTitles[4],
+            body: res.valid
+              ? `S<sub>Geron</sub> = ${sqrtHTML(TriangleMath.fmt(res.radicand, 2))} = <strong>${TriangleMath.fmt(res.area, 3)}</strong><br>S<sub>(c·h)/2</sub> = ${fracHTML(`${TriangleMath.fmt(res.c)}·${TriangleMath.fmt(res.heightC, 2)}`, "2", true)} = <strong>${TriangleMath.fmt(res.area, 3)}</strong> ✓`
+              : "S = —"
+          }
+        ];
+
+        $("proofCards").innerHTML = cardsData.map((card, i) => `
+          <div class="proof-step-card ${state.step === i + 1 ? "is-current" : ""}">
+            <div class="proof-step-num">${card.title}</div>
+            <div class="proof-step-body">${card.body}</div>
+          </div>
+        `).join("");
+
+        // Player caption & pills
+        $("playerCaption").textContent = t.stepCaptions[state.step - 1];
+        document.querySelectorAll(".step-pill").forEach(pill => {
+          pill.classList.toggle("active", Number(pill.dataset.step) === state.step);
+        });
+      }
+
+      /**
+       * Check Auto-Verified Pedagogical Tasks
+       */
+      function checkTasks(res) {
+        if (!res.valid) return;
+        // Task 1: Right triangle 3-4-5 or 6-8-10 or 5-12-13 (S = 6, 24, or 30 with right angle)
+        if (res.triType === "right" && (Math.abs(res.area - 6) < 0.05 || Math.abs(res.area - 24) < 0.05 || Math.abs(res.area - 30) < 0.05)) {
+          completedTasks.add(1);
+        }
+        // Task 2: Obtuse triangle where altitude falls outside base (footX < 0 or footX > c)
+        if (res.triType === "obtuse" && (res.footX < -0.1 || res.footX > res.c + 0.1)) {
+          completedTasks.add(2);
+        }
+        // Task 3: Classic 13-14-15 triangle (S = 84, p = 21)
+        const sortedSides = [res.a, res.b, res.c].map(v => Math.round(v * 10) / 10).sort((x, y) => x - y);
+        if (sortedSides[0] === 13 && sortedSides[1] === 14 && sortedSides[2] === 15) {
+          completedTasks.add(3);
+        }
+        // Task 4: Base & Height mode shear invariance test (base = 8, height = 5 => S = 20)
+        if (state.mode === "bh" && Math.abs(res.c - 8) < 0.05 && Math.abs(res.heightC - 5) < 0.05) {
+          completedTasks.add(4);
+        }
+      }
+
+      function renderTasksTab() {
+        const t = i18n[lang];
+        const taskTexts = {
+          kaa: [
+            `1. Pifagor úshligi (mısalı, 3–4–5 yamasa 5–12–13) táreplerin ornatıp, maydannıń S = ${fracHTML("1", "2", true)} · a · b hám Geron formulası boyınsha birdey shıǵıwın tastıyıqlań.`,
+            "2. Doǵal múyeshli úshmúyeshlik (mısalı, 4–13–15 yamasa C tóbesin shepke/ońǵa jıljıtıw arqalı) jasap, biyiklik h tiykardıń dawamına túsatuǵının baqlań.",
+            "3. Klassik 13–14–15 Geron úshmúyeshligin tańlap, p = 21 hám S = 84 pútin maydanın tekseriń.",
+            "4. «Ultanhám h» rejimine ótip, Ultanc = 8, biyiklik h = 5 qoyıń hám C tóbesin gorizontal jıljıtqanda maydan S = 20 ózgermey qalıwın kóriń."
+          ],
+          uz: [
+            `1. Pifagor uchligi (masalan, 3–4–5 yoki 5–12–13) tomonlarini o‘rnatib, yuzaning S = ${fracHTML("1", "2", true)} · a · b va Geron formulasi bo‘yicha bir xil chiqishini tasdiqlang.`,
+            "2. O‘tmas burchakli uchburchak (masalan, 4–13–15 yoki C uchini chapga/o‘ngga surish orqali) yasab, balandlik h asosning davomiga tushishini kuzating.",
+            "3. Klassik 13–14–15 Geron uchburchagini tanlab, p = 21 va S = 84 butun yuzani tekshiring.",
+            "4. «Asos va h» rejimiga o‘tib, asos c = 8, balandlik h = 5 qo‘ying va C uchini gorizontal surganda yuza S = 20 o‘zgarmay qolishini ko‘ring."
+          ],
+          ru: [
+            `1. Задайте пифагорову тройку сторон (например, 3–4–5 или 5–12–13) и убедитесь, что площадь по формуле S = ${fracHTML("1", "2", true)} · a · b и по формуле Герона совпадает.`,
+            "2. Постройте тупоугольный треугольник (например, 4–13–15 или сдвинув вершину C в сторону) и проследите, как высота h опускается на продолжение основания.",
+            "3. Выберите классический треугольник Герона 13–14–15 и проверьте полупериметр p = 21 и целую площадь S = 84.",
+            "4. Переключитесь в режим «Основание и h», задайте c = 8, h = 5 и сдвигайте вершину C по горизонтали, наблюдая неизменность площади S = 20."
+          ]
+        };
+
+        $("tasksContainer").innerHTML = taskTexts[lang].map((txt, idx) => {
+          const done = completedTasks.has(idx + 1);
+          return `
+            <div class="task-item">
+              <div>${txt}</div>
+              <span class="task-status ${done ? "done" : ""}">${done ? t.taskDone : t.taskPending}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /**
+       * Render Localized Theory & Teacher Content (with stacked fractions!)
+       */
+      function renderTheoryAndTeacher() {
+        const theoryHTML = {
+          kaa: `
+            <div class="theory-grid">
+              <div class="theory-card">
+                <h3>5-klass: Tuwrı tórtmúyeshliktiń yarımı</h3>
+                <p>Tuwrı múyeshli úshmúyeshliktiń maydanı onı tolıqtırıwshı tuwrı tórtmúyeshlik maydanınıń yarımına teń:</p>
+                <p><strong>S = ${fracHTML("1", "2")} · a · b = ${fracHTML("a · b", "2")}</strong></p>
+                <p>Birlik kvadratlar (1×1) torı járdeminde tolıq hám yarım kvadratlardı sanap maydandı tabıw múmkin.</p>
+              </div>
+              <div class="theory-card">
+                <h3>7-klass: Ultanhám biyiklik formulası</h3>
+                <p>Qálegen úshmúyeshliktiń maydanı onıń tiykarı menen usı tiykarǵa túsirilgen biyiklik kóbeymesiniń yarımına teń:</p>
+                <p><strong>S = ${fracHTML("1", "2")} · c · h<sub>c</sub> = ${fracHTML("c · h<sub>c</sub>", "2")}</strong></p>
+                <p>Doǵal múyeshli úshmúyeshlikte biyiklik tiykardıń dawamına túsiriledi, biraq formula ózgermeydi.</p>
+              </div>
+              <div class="theory-card">
+                <h3>8-klass: Geron formulası</h3>
+                <p>Úshmúyeshliktiń úsh tárepi <em>a, b, c</em> belgili bolsa, dáslep yarım perimetr tabıladı:</p>
+                <p><strong>p = ${fracHTML("a + b + c", "2")}</strong></p>
+                <p>Sońınan Geron formulası boyınsha maydan esaplanadı:</p>
+                <p><strong>S = ${sqrtHTML("p(p − a)(p − b)(p − c)")}</strong></p>
+              </div>
+              <div class="theory-card">
+                <h3>Úshmúyeshlik teńsizligi</h3>
+                <p>Úshmúyeshlik bar bolıwı ushın qálegen eki tárepiniń qosındısı úshinshi tárepten úlken bolıwı shárt:</p>
+                <p><strong>a + b > c, &nbsp; a + c > b, &nbsp; b + c > a</strong></p>
+                <p>Eger bul shárt buzılsa, <em>p − a ≤ 0</em> yamasa <em>p − c ≤ 0</em> bolıp, úshmúyeshlik payda bolmaydı.</p>
+              </div>
+            </div>
+          `,
+          uz: `
+            <div class="theory-grid">
+              <div class="theory-card">
+                <h3>5-sinf: To‘g‘ri to‘rtburchakning yarmi</h3>
+                <p>To‘g‘ri burchakli uchburchakning yuzi uni to‘ldiruvchi to‘g‘ri to‘rtburchak yuzining yarmiga teng:</p>
+                <p><strong>S = ${fracHTML("1", "2")} · a · b = ${fracHTML("a · b", "2")}</strong></p>
+                <p>Birlik kvadratlar (1×1) to‘ri yordamida butun va yarim kataklarni sanab yuzani topish mumkin.</p>
+              </div>
+              <div class="theory-card">
+                <h3>7-sinf: Asos va balandlik formulasi</h3>
+                <p>Ixtiyoriy uchburchakning yuzi uning asosi bilan shu asosga tushirilgan balandlik ko‘paytmasining yarmiga teng:</p>
+                <p><strong>S = ${fracHTML("1", "2")} · c · h<sub>c</sub> = ${fracHTML("c · h<sub>c</sub>", "2")}</strong></p>
+                <p>O‘tmas burchakli uchburchakda balandlik asosning davomiga tushiriladi, ammo formula o‘zgarmaydi.</p>
+              </div>
+              <div class="theory-card">
+                <h3>8-sinf: Geron formulasi</h3>
+                <p>Uchburchakning uch tomoni <em>a, b, c</em> ma’lum bo‘lsa, avval yarim perimetr topiladi:</p>
+                <p><strong>p = ${fracHTML("a + b + c", "2")}</strong></p>
+                <p>So‘ngra Geron formulasi bo‘yicha yuza hisoblanadi:</p>
+                <p><strong>S = ${sqrtHTML("p(p − a)(p − b)(p − c)")}</strong></p>
+              </div>
+              <div class="theory-card">
+                <h3>Uchburchak tengsizligi</h3>
+                <p>Uchburchak mavjud bo‘lishi uchun har qanday ikki tomon yig‘indisi uchinchi tomondan katta bo‘lishi shart:</p>
+                <p><strong>a + b > c, &nbsp; a + c > b, &nbsp; b + c > a</strong></p>
+                <p>Agar bu shart buzilsa, <em>p − a ≤ 0</em> yoki <em>p − c ≤ 0</em> bo‘lib, uchburchak hosil bo‘lmaydi.</p>
+              </div>
+            </div>
+          `,
+          ru: `
+            <div class="theory-grid">
+              <div class="theory-card">
+                <h3>5 класс: Половина прямоугольника</h3>
+                <p>Площадь прямоугольного треугольника равна половине площади достраивающего его прямоугольника:</p>
+                <p><strong>S = ${fracHTML("1", "2")} · a · b = ${fracHTML("a · b", "2")}</strong></p>
+                <p>По сетке единичных квадратов (1×1) площадь можно найти подсчётом целых и половинных клеток.</p>
+              </div>
+              <div class="theory-card">
+                <h3>7 класс: Основание и высота</h3>
+                <p>Площадь произвольного треугольника равна половине произведения основания на проведённую к нему высоту:</p>
+                <p><strong>S = ${fracHTML("1", "2")} · c · h<sub>c</sub> = ${fracHTML("c · h<sub>c</sub>", "2")}</strong></p>
+                <p>В тупоугольном треугольнике высота опускается на продолжение основания, но формула сохраняется.</p>
+              </div>
+              <div class="theory-card">
+                <h3>8 класс: Формула Герона</h3>
+                <p>Если известны три стороны треугольника <em>a, b, c</em>, сначала вычисляется полупериметр:</p>
+                <p><strong>p = ${fracHTML("a + b + c", "2")}</strong></p>
+                <p>Затем площадь находится по формуле Герона:</p>
+                <p><strong>S = ${sqrtHTML("p(p − a)(p − b)(p − c)")}</strong></p>
+              </div>
+              <div class="theory-card">
+                <h3>Неравенство треугольника</h3>
+                <p>Треугольник существует тогда и только тогда, когда сумма любых двух сторон строго больше третьей:</p>
+                <p><strong>a + b > c, &nbsp; a + c > b, &nbsp; b + c > a</strong></p>
+                <p>При нарушении условия хотя бы одна разность <em>(p − a)</em>, <em>(p − b)</em> или <em>(p − c)</em> становится ≤ 0.</p>
+              </div>
+            </div>
+          `
+        };
+
+        const teacherNotes = {
+          kaa: [
+            "5-klassta «Tuwrı tórtmúyeshlik / parallelogramm (2S)» qatlamın qosıp, úshmúyeshliktiń tuwrı tórtmúyeshliktiń teń yarımı ekenin vizual kórsetiń.",
+            "7-klassta «Ultanhám h» rejiminde C tóbesin gorizontal jıljıtıw arqalı Ultanhám biyiklik ózgermegende maydannıń turaqlı qalıwın (Kavalyeri principi) talqılań.",
+            "8-klassta 3–4–5, 5–12–13 hám 13–14–15 Geron úshmúyeshliklerin izertlep, úshmúyeshlik teńsizligi buzılǵanda (mısalı, 3, 4, 9) ne ushın teris kóbeyme payda bolıwın túsindiriń."
+          ],
+          uz: [
+            "5-sinfda «To‘g‘ri to‘rtburchak / parallelogramm (2S)» qatlamini yoqib, uchburchak to‘g‘ri to‘rtburchakning teng yarmi ekanini vizual ko‘rsating.",
+            "7-sinfda «Asos va h» rejimida C uchini gorizontal surish orqali asos va balandlik o‘zgarmaganda yuzaning o‘zgarmas qolishini (Kavaleri prinsipi) muhokama qiling.",
+            "8-sinfda 3–4–5, 5–12–13 va 13–14–15 Geron uchburchaklarini tadqiq etib, uchburchak tengsizligi buzilganda (masalan, 3, 4, 9) nima uchun manfiy ko‘paytma hosil bo‘lishini tushuntiring."
+          ],
+          ru: [
+            "В 5 классе включите слой «Прямоугольник / параллелограмм (2S)», чтобы наглядно показать, что площадь треугольника равна половине прямоугольника.",
+            "В 7 классе в режиме «Основание и h» сдвигайте вершину C горизонтально, демонстрируя сохранение площади при неизменных основании и высоте.",
+            "В 8 классе разберите целочисленные треугольники Герона (3–4–5, 5–12–13, 13–14–15) и покажите, как нарушение неравенства треугольника (например, 3, 4, 9) делает подкоренное выражение отрицательным."
+          ]
+        };
+
+        $("theoryContent").innerHTML = theoryHTML[lang];
+        $("teacherList").innerHTML = teacherNotes[lang].map(item => `<li>${item}</li>`).join("");
+      }
+
+      /**
+       * Interactive Assessment Quiz (with stacked fractions!)
+       */
+      const quizAnswers = new Map();
+      const quizData = {
+        kaa: [
+          {
+            q: `Tárepleri a, b, c bolǵan úshmúyeshliktiń yarım perimetri qaysı formula menen tabıladı?`,
+            opts: [`p = ${fracHTML("a + b + c", "2", true)}`, `p = a + b + c`, `p = ${fracHTML("a · b · c", "2", true)}`],
+            ans: 0,
+            exp: `Yarım perimetr — úsh tárep qosındısınıń yarımı: p = ${fracHTML("a + b + c", "2", true)}.`
+          },
+          {
+            q: `Tárepleri 3, 4 hám 5 bolǵan úshmúyeshliktiń maydanı neshege teń?`,
+            opts: ["6", "12", "15"],
+            ans: 0,
+            exp: `p = ${fracHTML("3 + 4 + 5", "2", true)} = 6, S = ${sqrtHTML("6·(6−3)·(6−4)·(6−5)")} = ${sqrtHTML("36")} = 6.`
+          },
+          {
+            q: `Tiykarı c = 10, biyikligi h = 7 bolǵan úshmúyeshliktiń maydanın tabıń.`,
+            opts: ["35", "70", "17"],
+            ans: 0,
+            exp: `S = ${fracHTML("1", "2", true)} · 10 · 7 = ${fracHTML("70", "2", true)} = 35.`
+          },
+          {
+            q: `Tómendegi kesindilerdiń qaysı birinen úshmúyeshlik jasaw múmkin EMES?`,
+            opts: ["a = 3, b = 4, c = 8", "a = 5, b = 12, c = 13", "a = 7, b = 8, c = 9"],
+            ans: 0,
+            exp: `3 + 4 = 7 < 8 bolǵanlıqtan úshmúyeshlik teńsizligi (a + b > c) buzıladı.`
+          },
+          {
+            q: `Doǵal múyeshli úshmúyeshlikte doǵal múyesh qaptalındaǵı tárepke túsirilgen biyiklik qay jerde jatadı?`,
+            opts: ["Tińkardıń dawamında (sırtında)", "Tińkardıń teń ortasında", "Biyiklik túsiriw múmkin emes"],
+            ans: 0,
+            exp: `Doǵal múyeshli úshmúyeshlikte biyiklik tiykardıń sırtqı dawamına túsiriledi.`
+          }
+        ],
+        uz: [
+          {
+            q: `Tomonlari a, b, c bo‘lgan uchburchakning yarim perimetri qaysi formula bilan topiladi?`,
+            opts: [`p = ${fracHTML("a + b + c", "2", true)}`, `p = a + b + c`, `p = ${fracHTML("a · b · c", "2", true)}`],
+            ans: 0,
+            exp: `Yarim perimetr — uch tomon yig‘indisining yarmi: p = ${fracHTML("a + b + c", "2", true)}.`
+          },
+          {
+            q: `Tomonlari 3, 4 va 5 bo‘lgan uchburchakning yuzi nechaga teng?`,
+            opts: ["6", "12", "15"],
+            ans: 0,
+            exp: `p = ${fracHTML("3 + 4 + 5", "2", true)} = 6, S = ${sqrtHTML("6·(6−3)·(6−4)·(6−5)")} = ${sqrtHTML("36")} = 6.`
+          },
+          {
+            q: `Asosi c = 10, balandligi h = 7 bo‘lgan uchburchakning yuzini toping.`,
+            opts: ["35", "70", "17"],
+            ans: 0,
+            exp: `S = ${fracHTML("1", "2", true)} · 10 · 7 = ${fracHTML("70", "2", true)} = 35.`
+          },
+          {
+            q: `Quyidagi kesmalarning qaysi biridan uchburchak yasab BO‘LMAYDI?`,
+            opts: ["a = 3, b = 4, c = 8", "a = 5, b = 12, c = 13", "a = 7, b = 8, c = 9"],
+            ans: 0,
+            exp: `3 + 4 = 7 < 8 bo‘lgani uchun uchburchak tengsizligi (a + b > c) buziladi.`
+          },
+          {
+            q: `O‘tmas burchakli uchburchakda o‘tmas burchak yonidagi tomonga tushirilgan balandlik qayerda yotadi?`,
+            opts: ["Asosning davomida (tashqarisida)", "Asosning teng o‘rtasida", "Balandlik tushirib bo‘lmaydi"],
+            ans: 0,
+            exp: `O‘tmas burchakli uchburchakda balandlik asosning tashqi davomiga tushiriladi.`
+          }
+        ],
+        ru: [
+          {
+            q: `По какой формуле вычисляется полупериметр треугольника со сторонами a, b, c?`,
+            opts: [`p = ${fracHTML("a + b + c", "2", true)}`, `p = a + b + c`, `p = ${fracHTML("a · b · c", "2", true)}`],
+            ans: 0,
+            exp: `Полупериметр — половина суммы трёх сторон: p = ${fracHTML("a + b + c", "2", true)}.`
+          },
+          {
+            q: `Чему равна площадь треугольника со сторонами 3, 4 и 5?`,
+            opts: ["6", "12", "15"],
+            ans: 0,
+            exp: `p = ${fracHTML("3 + 4 + 5", "2", true)} = 6, S = ${sqrtHTML("6·(6−3)·(6−4)·(6−5)")} = ${sqrtHTML("36")} = 6.`
+          },
+          {
+            q: `Найдите площадь треугольника с основанием c = 10 и высотой h = 7.`,
+            opts: ["35", "70", "17"],
+            ans: 0,
+            exp: `S = ${fracHTML("1", "2", true)} · 10 · 7 = ${fracHTML("70", "2", true)} = 35.`
+          },
+          {
+            q: `Из какого набора отрезков НЕЛЬЗЯ построить треугольник?`,
+            opts: ["a = 3, b = 4, c = 8", "a = 5, b = 12, c = 13", "a = 7, b = 8, c = 9"],
+            ans: 0,
+            exp: `Так как 3 + 4 = 7 < 8, нарушается неравенство треугольника (a + b > c).`
+          },
+          {
+            q: `Где лежит основание высоты тупоугольного треугольника, проведённой к стороне, прилежащей к тупому углу?`,
+            opts: ["На продолжении основания (вне отрезка)", "Строго в середине основания", "Такую высоту провести нельзя"],
+            ans: 0,
+            exp: `В тупоугольном треугольнике высота опускается на продолжение основания.`
+          }
+        ]
+      };
+
+      function renderQuiz() {
+        const list = quizData[lang];
+        $("progress").max = list.length;
+        $("progress").value = quizAnswers.size;
+        $("quizProgress").textContent = `${quizAnswers.size} / ${list.length}`;
+
+        $("questions").innerHTML = list.map((item, idx) => {
+          const chosen = quizAnswers.get(idx);
+          const feedback = chosen === undefined
+            ? ""
+            : (chosen === item.ans ? "✓ " : "✗ ") + item.exp;
+          return `
+            <section class="studio-quiz-card">
+              <h3>${idx + 1}. ${item.q}</h3>
+              <div class="studio-choices" role="radiogroup">
+                ${item.opts.map((opt, oIdx) => `
+                  <label>
+                    <input type="radio" name="q_${idx}" value="${oIdx}" ${chosen === oIdx ? "checked" : ""}>
+                    <span>${opt}</span>
+                  </label>
+                `).join("")}
+              </div>
+              <p class="quiz-feedback" role="status">${feedback}</p>
+            </section>
+          `;
+        }).join("");
+
+        $("questions").querySelectorAll('input[type="radio"]').forEach(radio => {
+          radio.onchange = () => {
+            const qIdx = Number(radio.name.split("_")[1]);
+            const oIdx = Number(radio.value);
+            quizAnswers.set(qIdx, oIdx);
+            if (oIdx === quizData[lang][qIdx].ans) LabAudio.success();
+            else LabAudio.warn();
+            renderQuiz();
+          };
+        });
+      }
+
+      /**
+       * Main UI Sync & Render Loop
+       */
+      function renderAll(syncInputs = true) {
+        const res = getEvaluatedModel();
+
+        // Sync mode buttons & panels
+        const isSides = state.mode === "sides";
+        $("modeSidesBtn").setAttribute("aria-pressed", String(isSides));
+        $("modeBaseHeightBtn").setAttribute("aria-pressed", String(!isSides));
+        $("sidesControls").hidden = !isSides;
+        $("baseHeightControls").hidden = isSides;
+
+        if (syncInputs) {
+          $("sideAInput").value = $("sideARange").value = state.a;
+          $("sideBInput").value = $("sideBRange").value = state.b;
+          $("sideCInput").value = $("sideCRange").value = state.c;
+          $("baseInput").value = $("baseRange").value = state.base;
+          $("heightInput").value = $("heightRange").value = state.height;
+          $("shiftInput").value = $("shiftRange").value = state.shift;
+          $("chkGrid").checked = state.showGrid;
+          $("chkAltitude").checked = state.showAltitude;
+          $("chkDissection").checked = state.showDissection;
+          $("chkAngles").checked = state.showAngles;
+        }
+
+        $("undoBtn").disabled = history.length === 0;
+        $("redoBtn").disabled = future.length === 0;
+
+        // Audio warning once when entering invalid triangle inequality zone
+        if (!res.valid && !lastValidWarning) {
+          LabAudio.warn();
+          lastValidWarning = true;
+        } else if (res.valid) {
+          lastValidWarning = false;
+        }
+
+        renderSVG(res);
+        renderFormulasAndCards(res);
+        checkTasks(res);
+        renderTasksTab();
+        recordLog(res);
+
+        // Render experiment log
+        $("log").replaceChildren(...expLog.map(item => {
+          const li = document.createElement("li");
+          li.textContent = `[${item.time}] ${item.summary}`;
+          return li;
+        }));
+      }
+
+      function updateState(patch, recordHistory = true) {
+        if (recordHistory) pushHistory();
+        state = { ...state, ...patch };
+        renderAll(true);
+      }
+
+      // Bind Slider & Number Inputs
+      function bindDualInput(numId, rangeId, key, min, max) {
+        const numEl = $(numId);
+        const rngEl = $(rangeId);
+        const clamp = v => Math.max(min, Math.min(max, Math.round(v * 2) / 2));
+
+        rngEl.oninput = () => {
+          const val = clamp(parseFloat(rngEl.value));
+          numEl.value = val;
+          LabAudio.tick();
+          updateState({ [key]: val }, false);
+        };
+        rngEl.onchange = () => {
+          pushHistory();
+        };
+        numEl.onchange = () => {
+          const raw = parseFloat(numEl.value);
+          const val = Number.isFinite(raw) ? clamp(raw) : state[key];
+          LabAudio.tick();
+          updateState({ [key]: val }, true);
+        };
+      }
+
+      bindDualInput("sideAInput", "sideARange", "a", 2, 15);
+      bindDualInput("sideBInput", "sideBRange", "b", 2, 15);
+      bindDualInput("sideCInput", "sideCRange", "c", 2, 15);
+      bindDualInput("baseInput", "baseRange", "base", 2, 14);
+      bindDualInput("heightInput", "heightRange", "height", 1, 10);
+      bindDualInput("shiftInput", "shiftRange", "shift", -4, 14);
+
+      // Mode Switchers
+      $("modeSidesBtn").onclick = () => {
+        if (state.mode === "sides") return;
+        LabAudio.tick();
+        const res = getEvaluatedModel();
+        updateState({
+          mode: "sides",
+          a: Math.max(2, Math.min(15, TriangleMath.round(res.a, 1))),
+          b: Math.max(2, Math.min(15, TriangleMath.round(res.b, 1))),
+          c: Math.max(2, Math.min(15, TriangleMath.round(res.c, 1)))
+        }, true);
+      };
+
+      $("modeBaseHeightBtn").onclick = () => {
+        if (state.mode === "bh") return;
+        LabAudio.tick();
+        const res = getEvaluatedModel();
+        if (res.valid) {
+          updateState({
+            mode: "bh",
+            base: Math.max(2, Math.min(14, TriangleMath.round(res.c, 1))),
+            height: Math.max(1, Math.min(10, TriangleMath.round(res.heightC, 1))),
+            shift: Math.max(-4, Math.min(14, TriangleMath.round(res.footX, 1)))
+          }, true);
+        } else {
+          updateState({ mode: "bh", base: 8, height: 5, shift: 3 }, true);
+        }
+      };
+
+      // Presets
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.onclick = () => {
+          const [pa, pb, pc] = btn.dataset.preset.split(",").map(Number);
+          LabAudio.success();
+          updateState({ mode: "sides", a: pa, b: pb, c: pc, step: 5 }, true);
+        };
+      });
+
+      // Layer Checkboxes
+      $("chkGrid").onchange = () => { LabAudio.tick(); updateState({ showGrid: $("chkGrid").checked }, false); };
+      $("chkAltitude").onchange = () => { LabAudio.tick(); updateState({ showAltitude: $("chkAltitude").checked }, false); };
+      $("chkDissection").onchange = () => { LabAudio.tick(); updateState({ showDissection: $("chkDissection").checked }, false); };
+      $("chkAngles").onchange = () => { LabAudio.tick(); updateState({ showAngles: $("chkAngles").checked }, false); };
+
+      // Interactive Pointer Dragging for Vertex C on SVG Canvas
+      let draggingC = false;
+      const svgEl = $("geoCanvas");
+
+      function updateVertexCFromPointer(clientX, clientY) {
+        const rect = svgEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const svgX = ((clientX - rect.left) / rect.width) * 760;
+        const svgY = ((clientY - rect.top) / rect.height) * 400;
+
+        const minX = parseFloat(svgEl.dataset.minX || "0");
+        const minY = parseFloat(svgEl.dataset.minY || "0");
+        const scale = parseFloat(svgEl.dataset.scale || "30");
+        const padLeft = parseFloat(svgEl.dataset.padLeft || "40");
+        const padBottom = parseFloat(svgEl.dataset.padBottom || "30");
+
+        const worldX = minX + (svgX - padLeft) / scale;
+        const worldY = Math.max(1, minY + (400 - padBottom - svgY) / scale);
+
+        const snapX = Math.round(worldX * 2) / 2;
+        const snapY = Math.round(worldY * 2) / 2;
+
+        if (state.mode === "bh") {
+          const nextShift = Math.max(-4, Math.min(14, snapX));
+          const nextHeight = Math.max(1, Math.min(10, snapY));
+          state = { ...state, shift: nextShift, height: nextHeight };
+          renderAll(true);
+        } else {
+          // Convert dragged C(snapX, snapY) back to valid side lengths a, b within slider bounds
+          const c = state.c;
+          const newB = Math.max(2, Math.min(15, Math.round(Math.hypot(snapX, snapY) * 2) / 2));
+          const newA = Math.max(2, Math.min(15, Math.round(Math.hypot(c - snapX, snapY) * 2) / 2));
+          state = { ...state, a: newA, b: newB };
+          renderAll(true);
+        }
+      }
+
+      svgEl.addEventListener("pointerdown", e => {
+        const res = getEvaluatedModel();
+        if (!res.valid) return;
+        const rect = svgEl.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * 760;
+        const svgY = ((e.clientY - rect.top) / rect.height) * 400;
+
+        const minX = parseFloat(svgEl.dataset.minX || "0");
+        const minY = parseFloat(svgEl.dataset.minY || "0");
+        const scale = parseFloat(svgEl.dataset.scale || "30");
+        const padLeft = parseFloat(svgEl.dataset.padLeft || "40");
+        const padBottom = parseFloat(svgEl.dataset.padBottom || "30");
+
+        const cxPx = padLeft + (res.C.x - minX) * scale;
+        const cyPx = 400 - padBottom - (res.C.y - minY) * scale;
+
+        if (Math.hypot(svgX - cxPx, svgY - cyPx) <= 28) {
+          draggingC = true;
+          pushHistory();
+          svgEl.setPointerCapture?.(e.pointerId);
+          LabAudio.tick();
+        }
+      });
+
+      svgEl.addEventListener("pointermove", e => {
+        if (!draggingC) return;
+        updateVertexCFromPointer(e.clientX, e.clientY);
+      });
+
+      svgEl.addEventListener("pointerup", () => {
+        draggingC = false;
+      });
+
+      // Step-by-Step Animation Player Controls
+      function stopPlayer() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        $("playPauseBtn").textContent = "▶";
+      }
+
+      function setStep(nextStep) {
+        const clamped = Math.max(1, Math.min(5, nextStep));
+        state = { ...state, step: clamped };
+        LabAudio.step(clamped);
+        renderAll(false);
+      }
+
+      $("playPauseBtn").onclick = () => {
+        if (playTimer) {
+          stopPlayer();
+          return;
+        }
+        if (state.step >= 5) setStep(1);
+        else setStep(state.step + 1);
+        $("playPauseBtn").textContent = "⏸";
+        const delay = Number($("speedSelect").value) || 1400;
+        playTimer = setInterval(() => {
+          if (state.step >= 5) {
+            stopPlayer();
+          } else {
+            setStep(state.step + 1);
+          }
+        }, delay);
+      };
+
+      $("speedSelect").onchange = () => {
+        if (playTimer) {
+          stopPlayer();
+          $("playPauseBtn").click();
+        }
+      };
+
+      $("stepBackBtn").onclick = () => {
+        stopPlayer();
+        setStep(state.step > 1 ? state.step - 1 : 5);
+      };
+
+      $("stepForwardBtn").onclick = () => {
+        stopPlayer();
+        setStep(state.step < 5 ? state.step + 1 : 1);
+      };
+
+      document.querySelectorAll(".step-pill").forEach(pill => {
+        pill.onclick = () => {
+          stopPlayer();
+          setStep(Number(pill.dataset.step));
+        };
+      });
+
+      // Toolbar Actions: Undo, Redo, Reset, Random, PNG, CSV
+      $("undoBtn").onclick = () => {
+        if (!history.length) return;
+        stopPlayer();
+        future.push({ ...state });
+        state = history.pop();
+        LabAudio.tick();
+        renderAll(true);
+      };
+
+      $("redoBtn").onclick = () => {
+        if (!future.length) return;
+        stopPlayer();
+        history.push({ ...state });
+        state = future.pop();
+        LabAudio.tick();
+        renderAll(true);
+      };
+
+      $("resetBtn").onclick = () => {
+        stopPlayer();
+        LabAudio.tick();
+        updateState({ ...INITIAL_STATE }, true);
+      };
+
+      $("randomBtn").onclick = () => {
+        stopPlayer();
+        // Generate guaranteed valid random triangle sides in [3..14]
+        let ra, rb, rc;
+        do {
+          ra = Math.floor(Math.random() * 11) + 3;
+          rb = Math.floor(Math.random() * 11) + 3;
+          rc = Math.floor(Math.random() * 11) + 3;
+        } while (!(ra + rb > rc && ra + rc > rb && rb + rc > ra));
+        LabAudio.success();
+        updateState({ mode: "sides", a: ra, b: rb, c: rc, step: 5 }, true);
+      };
+
+      function downloadBlob(name, type, content) {
+        const blob = content instanceof Blob ? content : new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      $("pngBtn").onclick = async () => {
+        const clone = $("geoCanvas").cloneNode(true);
+        clone.setAttribute("width", "1520");
+        clone.setAttribute("height", "800");
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = 1520;
+          canvas.height = 800;
+          canvas.getContext("2d").drawImage(img, 0, 0);
+          canvas.toBlob(blob => {
+            if (blob) downloadBlob("lab-070-triangle-area.png", "image/png", blob);
+          });
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+
+      $("csvBtn").onclick = () => {
+        const rows = expLog.map(r => [r.time, r.a, r.b, r.c, r.p, r.h, r.s].join(","));
+        downloadBlob("lab-070-experiments.csv", "text/csv", "time,a,b,c,semi_perimeter_p,height_hc,area_S\n" + rows.join("\n"));
+      };
+
+      $("clearLogBtn").onclick = () => {
+        expLog.length = 0;
+        LabAudio.tick();
+        renderAll(false);
+      };
+
+      // Header Language, Sound, Theme, Fullscreen, Return hooks
+      const targetOrigin = location.origin === "null" ? "*" : location.origin;
+      const embedded = window.parent !== window;
+      $("returnLab").hidden = !embedded;
+      $("returnLab").onclick = () => {
+        if (embedded) {
+          window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-070" }, targetOrigin);
+        }
+      };
+
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.onclick = () => {
+          LabAudio.tick();
+          window.postMessage({ type: "setLang", lang: btn.dataset.lang }, targetOrigin);
+        };
+      });
+
+      $("soundBtn").onclick = () => {
+        const on = LabAudio.toggle();
+        $("soundBtn").textContent = on ? "🔊" : "🔇";
+        $("soundBtn").setAttribute("aria-pressed", String(on));
+      };
+
+      $("themeBtn").onclick = () => {
+        LabAudio.tick();
+        const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        window.postMessage({ type: "setTheme", theme: nextTheme }, targetOrigin);
+      };
+
+      $("fullscreenBtn").onclick = () => {
+        const root = $("labRoot");
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
+        } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {
+            root.classList.toggle("is-maximized");
+          });
+        } else {
+          root.classList.toggle("is-maximized");
+        }
+      };
+
+      // Localization Sync
+      window.KAALabShared.init(({ lang: nextLang, theme }) => {
+        lang = nextLang;
+        const t = i18n[lang];
+        document.title = `${t.title} · MathKAA`;
+        $("labTitle").textContent = t.title;
+        $("labGrade").textContent = t.grade;
+        $("theoryTab").textContent = t.theory;
+        $("simulationTab").textContent = t.simulation;
+        $("experimentTab").textContent = t.experiment;
+        $("tasksTab").textContent = t.tasks;
+        $("assessmentTab").textContent = t.assessment;
+        $("teacherTab").textContent = t.teacher;
+
+        $("undoBtn").textContent = t.undo;
+        $("redoBtn").textContent = t.redo;
+        $("resetBtn").textContent = t.reset;
+        $("randomBtn").textContent = t.random;
+        $("paramsHeading").textContent = t.paramsHeading;
+        $("modeSidesBtn").textContent = t.modeSides;
+        $("modeBaseHeightBtn").textContent = t.modeBaseHeight;
+        $("presetsTitle").textContent = t.presetsTitle;
+        $("layersTitle").textContent = t.layersTitle;
+        $("lblGrid").textContent = t.lblGrid;
+        $("lblAltitude").textContent = t.lblAltitude;
+        $("lblDissection").textContent = t.lblDissection;
+        $("lblAngles").textContent = t.lblAngles;
+        $("canvasTitle").textContent = t.canvasTitle;
+        $("dragHintBadge").textContent = t.dragHint;
+        $("legTri").textContent = t.legTri;
+        $("legAlt").textContent = t.legAlt;
+        $("legBox").textContent = t.legBox;
+        $("inspectorTitle").textContent = t.inspectorTitle;
+        $("bhFormulaTitle").textContent = t.bhFormulaTitle;
+        $("heronFormulaTitle").textContent = t.heronFormulaTitle;
+        $("ineqBoxTitle").textContent = t.ineqBoxTitle;
+        $("trigBoxTitle").textContent = t.trigBoxTitle;
+        $("proofTitle").textContent = t.proofTitle;
+        $("expHeading").textContent = t.expHeading;
+        $("expIntro").textContent = t.expIntro;
+        $("clearLogBtn").textContent = t.clearLog;
+        $("tasksHeading").textContent = t.tasksHeading;
+        $("assessHeading").textContent = t.assessHeading;
+        $("teacherHeading").textContent = t.teacherHeading;
+        $("theoryHeading").textContent = t.theoryHeading;
+        $("returnLab").textContent = t.returnBtn;
+        $("fullscreenBtn").setAttribute("aria-label", t.fullscreen);
+        $("fullscreenBtn").title = t.fullscreen;
+
+        document.querySelectorAll("[data-lang]").forEach(el => {
+          el.setAttribute("aria-pressed", String(el.dataset.lang === lang));
+        });
+
+        const isDark = theme === "dark";
+        $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+        $("themeBtn").setAttribute("aria-pressed", String(isDark));
+
+        renderTheoryAndTeacher();
+        renderQuiz();
+        renderAll(false);
+      });
+
+      renderAll(true);
+    })();
+  </script>
+</body>
+</html>

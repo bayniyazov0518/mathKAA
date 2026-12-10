@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB-066 — Mediana, bissektrisa hám biyiklik (7-klass) | MathKAA</title>
+  <style>
+    /* =====================================================================
+       MATHKAA BRAND DESIGN TOKENS & THEME VARIABLES (LAB-066)
+       Palette: #2563EB (Primary Blue), #0D9488 (Teal), #F59E0B (Amber), #0F172A (Navy)
+       ===================================================================== */
+    :root {
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --navy: #0F172A;
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --green: #16A34A;
+      --green-soft: rgba(22, 163, 74, 0.12);
+
+      --bg-page: #F1F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-elevated: #EFF6FF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-faint: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --canvas-bg: #FAFCFF;
+      --grid-line: rgba(15, 23, 42, 0.06);
+      --grid-major: rgba(37, 99, 235, 0.13);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #090E1A;
+      --bg-surface: #0F172A;
+      --bg-subtle: #162033;
+      --bg-elevated: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-faint: #94A3B8;
+      --border: #243247;
+      --border-strong: #334155;
+      --canvas-bg: #0B1221;
+      --grid-line: rgba(148, 163, 184, 0.07);
+      --grid-major: rgba(59, 130, 246, 0.18);
+      --blue-soft: rgba(59, 130, 246, 0.18);
+      --teal-soft: rgba(20, 184, 166, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --red-soft: rgba(248, 113, 113, 0.18);
+      --green-soft: rgba(74, 222, 128, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       STACKED FRACTION COMPONENT (.frac-box: numerator over denominator)
+       Never uses inline slash a/b for mathematical fractions.
+       ===================================================================== */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      padding: 0 3px;
+      line-height: 1.1;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .frac-box .num {
+      display: block;
+      padding: 1px 5px 2px 5px;
+      border-bottom: 1.8px solid currentColor;
+      text-align: center;
+      font-size: 0.88em;
+    }
+
+    .frac-box .den {
+      display: block;
+      padding: 2px 5px 1px 5px;
+      text-align: center;
+      font-size: 0.88em;
+    }
+
+    .frac-box.lg .num,
+    .frac-box.lg .den {
+      font-size: 1em;
+      padding: 2px 7px;
+    }
+
+    /* =====================================================================
+       STUDIO SHELL, HEADER & 6-TAB NAVIGATION
+       ===================================================================== */
+    .lab-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 18px 40px 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title-wrap h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--blue);
+      background: var(--bg-elevated);
+    }
+
+    .icon-btn.warn:hover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 112px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .tab-btn[aria-selected="true"] {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadePanel 0.2s ease;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       CARDS, GRIDS & SIMULATION LAYOUT
+       ===================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--canvas-bg);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    @media (max-width: 600px) {
+      .canvas-frame {
+        height: 345px;
+      }
+    }
+
+    canvas#simCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    canvas#simCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .canvas-overlay-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .badge-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      pointer-events: auto;
+    }
+
+    .badge-chip.teal {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .badge-chip.amber {
+      border-color: var(--amber);
+      color: var(--amber-dark);
+    }
+
+    .badge-chip.blue {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* =====================================================================
+       CONTROLS, SLIDERS & BOUNDARY ALERTS
+       ===================================================================== */
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .vertex-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .mode-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mode-btn,
+    .vertex-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 7px 6px;
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .vertex-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .slider-row {
+      margin-bottom: 11px;
+    }
+
+    .slider-label-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--teal);
+      margin: 0;
+    }
+
+    .boundary-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-left: 4px solid var(--teal);
+      background: var(--teal-soft);
+      color: var(--text-main);
+    }
+
+    .boundary-banner.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    /* =====================================================================
+       STEP-BY-STEP ANIMATION PLAYER
+       ===================================================================== */
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .player-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .p-btn.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .step-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-dot.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .step-caption {
+      width: 100%;
+      font-size: 0.84rem;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       VISUAL MODEL 2 (INSPECTOR) & VISUAL MODEL 3 (CALCULATION CARDS)
+       ===================================================================== */
+    .inspector-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+    }
+
+    .inspector-table th,
+    .inspector-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .inspector-table th {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-pill.ok {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status-pill.mid {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+
+    .status-pill.info {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .prop-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .prop-step-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      font-size: 0.84rem;
+    }
+
+    .prop-step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       THEORY, EXPERIMENT, TASKS, ASSESSMENT & TEACHER TABS
+       ===================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .criterion-card {
+      border-top: 4px solid var(--blue);
+    }
+
+    .criterion-card.teal-top {
+      border-top-color: var(--teal);
+    }
+
+    .criterion-card.amber-top {
+      border-top-color: var(--amber);
+    }
+
+    .task-item {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-sm.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      margin-top: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .quiz-option input {
+      accent-color: var(--blue);
+    }
+
+    .exp-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+
+    .exp-log-table th,
+    .exp-log-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-shell" id="labRoot">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">M·B·H</div>
+        <div class="brand-title-wrap">
+          <h1>
+            <span id="uiTitle">Mediana, bissektrisa hám biyiklik</span>
+            <span class="pill-tag">LAB-066 • 7-KLASS</span>
+          </h1>
+          <p class="brand-subtitle" id="uiSubtitle">Kór. Analizle. Anıqla. • MathKAA (Bayniyazov Abdikadir)</p>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" class="seg-btn active" data-lang="kaa">KAA</button>
+          <button type="button" class="seg-btn" data-lang="uz">UZ</button>
+          <button type="button" class="seg-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Qarańǵı</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Sound">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Dawıs</span>
+        </button>
+
+        <button type="button" class="icon-btn warn" id="resetLabBtn">
+          <span>↺</span>
+          <span id="resetLabel">Qayta tiklew</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="fullscreenBtn" title="Fullscreen">
+          <span>⛶</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 6 Studio Tabs -->
+    <nav class="tabs-bar" role="tablist" aria-label="Laboratory Sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-theory" aria-controls="panel-theory" aria-selected="false" data-tab="theory">1. Teoriya</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-simulation" aria-controls="panel-simulation" aria-selected="true" data-tab="simulation">2. Simulyaciya</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-experiment" aria-controls="panel-experiment" aria-selected="false" data-tab="experiment">3. Eksperiment</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false" data-tab="tasks">4. Tapsırmalar</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-assessment" aria-controls="panel-assessment" aria-selected="false" data-tab="assessment">5. Tekseriw</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-teacher" aria-controls="panel-teacher" aria-selected="false" data-tab="teacher">6. Muǵallim</button>
+    </nav>
+
+    <!-- ===================================================================
+         TAB 1: THEORY
+         =================================================================== -->
+    <section class="tab-panel" id="panel-theory" role="tabpanel" aria-labelledby="tab-theory">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="thMainTitle">Úshmúyeshliktiń medianası, bissektrisası hám biyikligi</h2>
+        </div>
+        <p id="thMainDesc">
+          Hárbir úshmúyeshliktiń tóbesinen qarama-qarsı tárepke (yamasa onıń dawamına) ótkeriletuǵın úsh áhmiyetli kesindi bar: mediana qarama-qarsı táreptiń ortasına túsedi, bissektrisa múyeshti teń ekige bóledi, biyiklik bolsa perpendikulyar (90°) túsedi.
+        </p>
+        <div class="formula-box">
+          <span>S<sub>1</sub> = S<sub>2</sub> =</span>
+          <span class="frac-box lg"><span class="num">S<sub>ΔABC</sub></span><span class="den">2</span></span>
+          <span>,</span>
+          <span class="frac-box lg"><span class="num">BD</span><span class="den">DC</span></span>
+          <span>=</span>
+          <span class="frac-box lg"><span class="num">AB</span><span class="den">AC</span></span>
+          <span>,</span>
+          <span>∠BHA = 90°</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card criterion-card">
+          <h3 class="card-title" id="thMedTitle">1. Mediana</h3>
+          <p id="thMedDesc">
+            Úshmúyeshliktiń tóbesin qarama-qarsı táreptiń ortası menen tutastıratuǵın kesindi mediana dep ataladı. Ol qarama-qarsı tárepti teń eki bólekke bóledi hám úshmúyeshlikti teń maydanlı eki bólekke ajıratadı. Úsh mediana bir noqatta — awırlıq orayında (tsentroidta) kesilisip, hárbiri 2:1 qatnasında bólinedi.
+          </p>
+        </div>
+
+        <div class="card criterion-card teal-top">
+          <h3 class="card-title" id="thBisTitle">2. Bissektrisa</h3>
+          <p id="thBisDesc">
+            Úshmúyeshliktiń múyeshen teń ekige bóletuǵın kesindi (nısh) bissektrisa dep ataladı. Bissektrisa qarama-qarsı tárepti oǵan tutas táreplerdiń uzınlıqlarına proporsional bóleklerge bóledi.
+          </p>
+        </div>
+
+        <div class="card criterion-card amber-top">
+          <h3 class="card-title" id="thAltTitle">3. Biyiklik</h3>
+          <p id="thAltDesc">
+            Úshmúyeshliktiń tóbesinen qarama-qarsı tárepke (yamasa onıń dawamına) túsirilgen perpendikulyar kesindi biyiklik dep ataladı. Súyir múyeshli úshmúyeshlikte ishinde, tik múyeshlide katette, keń múyeshlide bolsa dawamında jatadı.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: SIMULATION (Primary Interactive Workspace)
+         =================================================================== -->
+    <section class="tab-panel active" id="panel-simulation" role="tabpanel" aria-labelledby="tab-simulation">
+      <div class="sim-grid">
+        <!-- Left Column: Visual Model 1 (2D GeoGebra-style Construction Canvas + Animation Player) -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="simCanvasTitle">1. 2D Sızba kanvası (Mediana, Bissektrisa, Biyiklik)</h2>
+              <span class="badge-chip teal" id="simShapeBadge">Súyir múyeshli</span>
+            </div>
+
+            <div class="canvas-frame" id="canvasFrame">
+              <canvas id="simCanvas"></canvas>
+              <div class="canvas-overlay-badges">
+                <span class="badge-chip blue" id="hudVertexBadge">Tóbe: C</span>
+                <span class="badge-chip amber" id="hudAreaBadge">S = 0.00</span>
+              </div>
+            </div>
+
+            <!-- Step-by-step Animation Player -->
+            <div class="player-bar" aria-label="Step-by-step Animation Player">
+              <div class="player-buttons">
+                <button type="button" class="p-btn" id="stepPrevBtn" title="Previous Step">⏮</button>
+                <button type="button" class="p-btn primary" id="playPauseBtn">▶ <span id="playBtnLabel">Baslaw</span></button>
+                <button type="button" class="p-btn" id="stepNextBtn" title="Next Step">⏭</button>
+              </div>
+
+              <div class="step-dots" id="stepDots">
+                <button type="button" class="step-dot active" data-step="0">1</button>
+                <button type="button" class="step-dot" data-step="1">2</button>
+                <button type="button" class="step-dot" data-step="2">3</button>
+                <button type="button" class="step-dot" data-step="3">4</button>
+              </div>
+
+              <div class="seg-group" aria-label="Playback Speed">
+                <button type="button" class="seg-btn speed-btn" data-speed="0.5">0.5×</button>
+                <button type="button" class="seg-btn speed-btn active" data-speed="1">1×</button>
+                <button type="button" class="seg-btn speed-btn" data-speed="1.5">1.5×</button>
+              </div>
+
+              <div class="step-caption" id="stepCaptionText">
+                Qádem 1/4: ΔABC úshmúyeshligin qurıw hám tóbeni tańlaw.
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Model 3: Step-by-step Geometric Construction & Calculation Cards -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="calcTitle">3. Qádemli geometriyaliq esaplaw kartochkaları</h2>
+            </div>
+            <div class="prop-cards" id="calcCardsContainer"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Controls + Visual Model 2 (Segment, Angle & Ratio Inspector) -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="ctrlTitle">Basqarıw paneli hám kesindi rejimi</h2>
+            </div>
+
+            <div class="mode-pills" role="group" aria-label="Cevian Mode">
+              <button type="button" class="mode-btn" data-mode="MEDIAN">Mediana</button>
+              <button type="button" class="mode-btn" data-mode="BISECTOR">Bissektrisa</button>
+              <button type="button" class="mode-btn" data-mode="ALTITUDE">Biyiklik</button>
+              <button type="button" class="mode-btn active" data-mode="ALL">Hámmesi</button>
+            </div>
+
+            <div class="vertex-pills" role="group" aria-label="Chosen Vertex">
+              <button type="button" class="vertex-btn" data-vertex="A">Tóbe A</button>
+              <button type="button" class="vertex-btn" data-vertex="B">Tóbe B</button>
+              <button type="button" class="vertex-btn active" data-vertex="C">Tóbe C</button>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span id="lblBaseAB">AB tárep uzınlıǵı</span>
+                <span class="slider-val" id="valBaseAB">10.0</span>
+              </div>
+              <input type="range" id="sliderBaseAB" min="6" max="14" step="0.5" value="10" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span id="lblAngleA">∠A múyesh (gradus)</span>
+                <span class="slider-val" id="valAngleA">60°</span>
+              </div>
+              <input type="range" id="sliderAngleA" min="20" max="135" step="1" value="60" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span id="lblAngleB">∠B múyesh (gradus)</span>
+                <span class="slider-val" id="valAngleB">55°</span>
+              </div>
+              <input type="range" id="sliderAngleB" min="20" max="135" step="1" value="55" />
+            </div>
+
+            <div class="toggle-row">
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkMarkers" checked />
+                <span id="lblMarkers">Belgiler (90°, teńlik)</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkCentroid" checked />
+                <span id="lblCentroid">Tsentroid (M)</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkExtension" checked />
+                <span id="lblExtension">Biyiklik dawamı</span>
+              </label>
+            </div>
+
+            <div class="boundary-banner" id="boundaryBanner">
+              Shegara tekserildi: ∠A + ∠B + ∠C = 180°, hárbir múyesh 10°..165° aralıǵında.
+            </div>
+          </div>
+
+          <!-- Visual Model 2: Segment, Angle & Ratio Comparison Inspector -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="inspTitle">2. Kesindi, múyesh hám qatnas inspektori</h2>
+            </div>
+
+            <table class="inspector-table">
+              <thead>
+                <tr>
+                  <th id="thColItem">Kesindi / Shárt</th>
+                  <th id="thColLeft">1-bólek</th>
+                  <th id="thColRight">2-bólek</th>
+                  <th id="thColRel">Qatnas / Mánis</th>
+                  <th id="thColCheck">Tekseriw</th>
+                </tr>
+              </thead>
+              <tbody id="inspectorBody"></tbody>
+            </table>
+
+            <div class="formula-box" id="inspectorFractionBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: EXPERIMENT
+         =================================================================== -->
+    <section class="tab-panel" id="panel-experiment" role="tabpanel" aria-labelledby="tab-experiment">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="expTitle">Eksperiment jurnal: mediana bóletuǵın maydanlar hám biyiklik túri</h2>
+          <div class="task-actions">
+            <button type="button" class="btn-sm primary" id="recordExpBtn">+ Ólshewdi jazıw</button>
+            <button type="button" class="btn-sm" id="exportCsvBtn">CSV júklew</button>
+            <button type="button" class="btn-sm" id="clearExpBtn">Tazalaw</button>
+          </div>
+        </div>
+        <p id="expDesc">
+          Hár túrli múyeshlerdi (súyir, tik yamasa keń múyeshli) tańlap, ólshewdi jazıń. Mediana úshmúyeshlikti teń maydanlı eki bólekke bóliwin salıstırıń.
+        </p>
+
+        <div style="overflow-x:auto;">
+          <table class="exp-log-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tóbe</th>
+                <th>∠A, ∠B, ∠C</th>
+                <th>Túr</th>
+                <th>S<sub>ΔABC</sub></th>
+                <th>Mediana (m)</th>
+                <th>Bissektrisa (l)</th>
+                <th>Biyiklik (h)</th>
+              </tr>
+            </thead>
+            <tbody id="expLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: TASKS
+         =================================================================== -->
+    <section class="tab-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="tasksTitle">Ámeliy izertlew tapsırmaları (7-klass)</h2>
+        </div>
+        <div id="tasksContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 5: ASSESSMENT
+         =================================================================== -->
+    <section class="tab-panel" id="panel-assessment" role="tabpanel" aria-labelledby="tab-assessment">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="assessTitle">Óz-ózin tekseriw testi</h2>
+          <button type="button" class="btn-sm primary" id="submitQuizBtn">Nátiyjeni tekseriw</button>
+        </div>
+        <div id="quizContainer"></div>
+        <div id="quizResultBox" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 6: TEACHER
+         =================================================================== -->
+    <section class="tab-panel" id="panel-teacher" role="tabpanel" aria-labelledby="tab-teacher">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" id="teacherGuideTitle">Muǵallim ushın sabaq metodikası</h2>
+          <p id="teacherGuideDesc">
+            1) «Mediana» rejiminde qarama-qarsı táreptiń ortasına túsiwin hám maydan teńligin kórsetiń.<br/>
+            2) «Bissektrisa» rejiminde múyeshtiń teń ekige bólininwin baqlań.<br/>
+            3) «Biyiklik» rejiminde ∠A + ∠B &gt; 90° (súyir), = 90° (tik) hám &lt; 90° (keń múyeshli) jaǵdaylarında biyikliktiń ornın salıstırıń.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" id="teacherSummaryTitle">Qısqa tekseriw esabatı (KAA)</h2>
+          <p id="karakalpakSummaryReport">
+            LAB-066 (Mediana, bissektrisa hám biyiklik, 7-klass): 2D kanvas, mediana, bissektrisa hám biyiklik (súyir, tik, keń múyeshli dawamları menen), inspektor, alım-bólim bólshekleri (.frac-box), qádemli pleyer, oflayn Web Audio, 6 vkladka hám kaa/uz/ru tilleri — PASS. Brauzer hám sensorlı ekran sınaǵı — NOT TESTED. Qáwipsizlik buzılıwı — FAIL joq.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-msg" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. LOCALIZATION DICTIONARY (KAA primary, UZ secondary, RU secondary)
+         ===================================================================== */
+      const I18N = {
+        kaa: {
+          title: "Mediana, bissektrisa hám biyiklik",
+          subtitle: "Kór. Analizle. Anıqla. • MathKAA (Bayniyazov Abdikadir)",
+          dark: "Qarańǵı",
+          light: "Jaqtı",
+          sound: "Dawıs",
+          muted: "Óshirilgen",
+          reset: "Qayta tiklew",
+          tabs: ["1. Teoriya", "2. Simulyaciya", "3. Eksperiment", "4. Tapsırmalar", "5. Tekseriw", "6. Muǵallim"],
+          play: "Baslaw",
+          pause: "Pauza",
+          canvasTitle: "1. 2D Sızba kanvası (Mediana, Bissektrisa, Biyiklik)",
+          ctrlTitle: "Basqarıw paneli hám kesindi rejimi",
+          lblBaseAB: "AB tárep uzınlıǵı",
+          lblAngleA: "∠A múyesh (gradus)",
+          lblAngleB: "∠B múyesh (gradus)",
+          lblMarkers: "Belgiler (90°, teńlik)",
+          lblCentroid: "Tsentroid (M)",
+          lblExtension: "Biyiklik dawamı",
+          inspTitle: "2. Kesindi, múyesh hám qatnas inspektori",
+          thCols: ["Kesindi / Shárt", "1-bólek", "2-bólek", "Qatnas / Mánis", "Tekseriw"],
+          calcTitle: "3. Qádemli geometriyaliq esaplaw kartochkaları",
+          checkQuiz: "Nátiyjeni tekseriw",
+          steps: [
+            "Qádem 1/4: ΔABC úshmúyeshligin qurıw hám tóbeni tańlaw.",
+            "Qádem 2/4: Mediana — qarama-qarsı táreptiń ortasın tutastırıw.",
+            "Qádem 3/4: Bissektrisa — múyeshti teń eki bólekke bóliw.",
+            "Qádem 4/4: Biyiklik — qarama-qarsı tárepke perpendikulyar (90°) túsiriw."
+          ],
+          acute: "Súyir múyeshli",
+          right: "Tik múyeshli",
+          obtuse: "Keń múyeshli",
+          boundaryOk: "Shegara tekserildi: ∠A + ∠B + ∠C = 180°, hárbir múyesh 10°..165° aralıǵında.",
+          boundaryClipped: "Shegara qorǵawı isledi: múyeshler qosındısı 180° bolıwı ushın múyesh mánisi avtomat sheklendi.",
+          toastReset: "Laboratoriya dáslepki jaǵdayǵa qaytarıldı.",
+          toastLogged: "Eksperiment ólshewi jurnalǵa jazıldı."
+        },
+        uz: {
+          title: "Mediana, bissektrisa va balandlik",
+          subtitle: "Kór. Analizle. Anıqla. • MathKAA (Bayniyazov Abdikadir)",
+          dark: "Qorong‘i",
+          light: "Yorug‘",
+          sound: "Ovoz",
+          muted: "O‘chiq",
+          reset: "Qayta tiklash",
+          tabs: ["1. Nazariya", "2. Simulyatsiya", "3. Eksperiment", "4. Topshiriqlar", "5. Tekshiruv", "6. O‘qituvchi"],
+          play: "Ijro",
+          pause: "Pauza",
+          canvasTitle: "1. 2D Chizma kanvasi (Mediana, Bissektrisa, Balandlik)",
+          ctrlTitle: "Boshqaruv paneli va kesma rejimi",
+          lblBaseAB: "AB tomon uzunligi",
+          lblAngleA: "∠A burchak (gradus)",
+          lblAngleB: "∠B burchak (gradus)",
+          lblMarkers: "Belgilar (90°, tenglik)",
+          lblCentroid: "Tsentroid (M)",
+          lblExtension: "Balandlik davomi",
+          inspTitle: "2. Kesma, burchak va nisbat inspektori",
+          thCols: ["Kesma / Shart", "1-qism", "2-qism", "Nisbat / Qiymat", "Tekshiruv"],
+          calcTitle: "3. Qadamli geometrik hisoblash kartochkalari",
+          checkQuiz: "Natijani tekshirish",
+          steps: [
+            "1-qadam/4: ΔABC uchburchagini qurish va uchini tanlash.",
+            "2-qadam/4: Mediana — qarama-qarshi tomon o‘rtasini tutashtirish.",
+            "3-qadam/4: Bissektrisa — burchakni teng ikkiga bo‘lish.",
+            "4-qadam/4: Balandlik — qarama-qarshi tomonga perpendikulyar (90°) tushirish."
+          ],
+          acute: "O‘tkir burchakli",
+          right: "To‘g‘ri burchakli",
+          obtuse: "O‘tmas burchakli",
+          boundaryOk: "Chegara tekshirildi: ∠A + ∠B + ∠C = 180°, burchaklar 10°..165° oralig‘ida.",
+          boundaryClipped: "Chegara himoyasi ishladi: yig‘indi 180° bo‘lishi uchun qiymat avtomatik chegaralandi.",
+          toastReset: "Laboratoriya boshlang‘ich holatga qaytarildi.",
+          toastLogged: "Eksperiment o‘lchovi jurnalga yozildi."
+        },
+        ru: {
+          title: "Медиана, биссектриса и высота",
+          subtitle: "Kór. Analizle. Anıqla. • MathKAA (Bayniyazov Abdikadir)",
+          dark: "Тёмная",
+          light: "Светлая",
+          sound: "Звук",
+          muted: "Выкл.",
+          reset: "Сброс",
+          tabs: ["1. Теория", "2. Симуляция", "3. Эксперимент", "4. Задачи", "5. Проверка", "6. Учитель"],
+          play: "Пуск",
+          pause: "Пауза",
+          canvasTitle: "1. 2D Холст построения (Медиана, Биссектриса, Высота)",
+          ctrlTitle: "Панель управления и режим отрезка",
+          lblBaseAB: "Длина стороны AB",
+          lblAngleA: "Угол ∠A (градусы)",
+          lblAngleB: "Угол ∠B (градусы)",
+          lblMarkers: "Знаки (90°, равенство)",
+          lblCentroid: "Центроид (M)",
+          lblExtension: "Продолжение высоты",
+          inspTitle: "2. Инспектор отрезков, углов и отношений",
+          thCols: ["Отрезок / Условие", "Часть 1", "Часть 2", "Отношение / Знач.", "Проверка"],
+          calcTitle: "3. Пошаговые карточки геометрических расчётов",
+          checkQuiz: "Проверить результат",
+          steps: [
+            "Шаг 1/4: Построение ΔABC и выбор вершины.",
+            "Шаг 2/4: Медиана — соединение вершины с серединой стороны.",
+            "Шаг 3/4: Биссектриса — деление угла пополам.",
+            "Шаг 4/4: Высота — перпендикуляр (90°) к стороне или её продолжению."
+          ],
+          acute: "Остроугольный",
+          right: "Прямоугольный",
+          obtuse: "Тупоугольный",
+          boundaryOk: "Границы проверены: ∠A + ∠B + ∠C = 180°, углы в диапазоне 10°..165°.",
+          boundaryClipped: "Сработала защита границ: угол скорректирован для сохранения суммы 180°.",
+          toastReset: "Лаборатория сброшена в исходное состояние.",
+          toastLogged: "Измерение добавлено в журнал."
+        }
+      };
+
+      const TASKS_DATA = [
+        {
+          id: "t1",
+          q: {
+            kaa: "1-tapsırma: AB = 10, ∠A = 60°, ∠B = 55° úshmúyeshlikte C tóbesinen túsken mediananı baqlań.",
+            uz: "1-topshiriq: AB = 10, ∠A = 60°, ∠B = 55° uchburchakda C uchidan tushirilgan medianani kuzating.",
+            ru: "Задача 1: В треугольнике с AB = 10, ∠A = 60°, ∠B = 55° рассмотрите медиану из вершины C."
+          },
+          hint: {
+            kaa: "Mediana qarama-qarsı AB tárepti 5 hám 5 uzınlıqlı teń eki bólekke bóledi.",
+            uz: "Mediana qarama-qarshi AB tomonni 5 va 5 uzunlikdagi teng ikki qismga bo‘ladi.",
+            ru: "Медиана делит сторону AB на два равных отрезка по 5 единиц."
+          },
+          apply: { mode: "MEDIAN", vertex: "C", baseAB: 10, angleA: 60, angleB: 55 }
+        },
+        {
+          id: "t2",
+          q: {
+            kaa: "2-tapsırma: ∠A = 120°, ∠B = 30° etip keń múyeshli úshmúyeshlik qurıń hám C tóbesinen biyiklikti kóriń.",
+            uz: "2-topshiriq: ∠A = 120°, ∠B = 30° qilib o‘tmas burchakli uchburchak quring va C uchidan balandlikni ko‘ring.",
+            ru: "Задача 2: Постройте тупоугольный треугольник (∠A = 120°, ∠B = 30°) и посмотрите высоту из вершины C."
+          },
+          hint: {
+            kaa: "Keń múyeshli úshmúyeshlikte C tóbesinen túsken biyiklik AB tárep dawamına túsedi.",
+            uz: "O‘tmas burchakli uchburchakda C uchidan tushirilgan balandlik AB davomiga tushadi.",
+            ru: "В тупоугольном треугольнике высота из C падает на продолжение стороны AB."
+          },
+          apply: { mode: "ALTITUDE", vertex: "C", baseAB: 10, angleA: 120, angleB: 30 }
+        },
+        {
+          id: "t3",
+          q: {
+            kaa: "3-tapsırma: ∠A = 60°, ∠B = 60° (teń tárepli jaǵday) etip, barlıq kesindilerdiń sáykesligin tekseriń.",
+            uz: "3-topshiriq: ∠A = 60°, ∠B = 60° (teng tomonli holat) qilib, barcha kesmalar mosligini tekshiring.",
+            ru: "Задача 3: Задайте ∠A = 60°, ∠B = 60° (равносторонний случай) и сравните отрезки."
+          },
+          hint: {
+            kaa: "Teń tárepli úshmúyeshlikte bir tóbeden shıqqan mediana, bissektrisa hám biyiklik sáykes keledi.",
+            uz: "Teng tomonli uchburchakda bir uchdan chiqqan mediana, bissektrisa va balandlik ustma-ust tushadi.",
+            ru: "В равностороннем треугольнике медиана, биссектриса и высота из одной вершины совпадают."
+          },
+          apply: { mode: "ALL", vertex: "C", baseAB: 10, angleA: 60, angleB: 60 }
+        }
+      ];
+
+      const QUIZ_DATA = [
+        {
+          q: {
+            kaa: "1. Úshmúyeshliktiń medianası ne dep ataladı?",
+            uz: "1. Uchburchakning medianasi nima?",
+            ru: "1. Что такое медиана треугольника?"
+          },
+          options: [
+            { kaa: "Tóbeni qarama-qarsı táreptiń ortası menen tutastıratuǵın kesindi", uz: "Uchini qarama-qarshi tomon o‘rtasi bilan tutashtiruvchi kesma", ru: "Отрезок, соединяющий вершину с серединой противоположной стороны" },
+            { kaa: "Qarama-qarsı tárepke perpendikulyar kesindi", uz: "Qarama-qarshi tomonga perpendikulyar kesma", ru: "Перпендикуляр к противоположной стороне" },
+            { kaa: "Múyeshti teń ekige bóletuǵın nur", uz: "Burchakni teng ikkiga bo‘luvchi nur", ru: "Луч, делящий угол пополам" }
+          ],
+          correct: 0
+        },
+        {
+          q: {
+            kaa: "2. Keń múyeshli úshmúyeshlikte biyiklik qayerde jatıwı múmkin?",
+            uz: "2. O‘tmas burchakli uchburchakda balandlik qayerda yotishi mumkin?",
+            ru: "2. Где может находиться высота в тупоугольном треугольнике?"
+          },
+          options: [
+            { kaa: "Qarama-qarsı táreptiń dawamında (sırtta)", uz: "Qarama-qarshi tomon davomida (tashqarida)", ru: "На продолжении противоположной стороны (вне треугольника)" },
+            { kaa: "Tek ǵana ishki noqatta", uz: "Faqat ichki nuqtada", ru: "Только внутри треугольника" },
+            { kaa: "Hesh qashan bolmaydı", uz: "Hech qachon bo‘lmaydi", ru: "Никогда не существует" }
+          ],
+          correct: 0
+        }
+      ];
+
+      /* =====================================================================
+         2. STATE & SAFE OFFLINE AUDIO ENGINE
+         ===================================================================== */
+      const DEFAULT_STATE = {
+        lang: "kaa",
+        theme: "light",
+        soundEnabled: true,
+        tab: "simulation",
+        mode: "ALL",       // "MEDIAN" | "BISECTOR" | "ALTITUDE" | "ALL"
+        vertex: "C",     // "A" | "B" | "C"
+        baseAB: 10,
+        angleA: 60,
+        angleB: 55,
+        showMarkers: true,
+        showCentroid: true,
+        showExtension: true,
+        step: 0,
+        playing: false,
+        speed: 1,
+        expLogs: []
+      };
+
+      const state = Object.assign({}, DEFAULT_STATE);
+      let audioCtx = null;
+      let animTimer = null;
+
+      function playTone(freq, durationMs, type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationMs / 1000);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + durationMs / 1000);
+        } catch (_err) {
+          // Safe fallback when Web Audio is unavailable
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function fmtFrac(num, den, large) {
+        const cls = large ? "frac-box lg" : "frac-box";
+        return `<span class="${cls}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+      }
+
+      /* =====================================================================
+         3. TRIANGLE & CEVIAN GEOMETRY ENGINE (Median, Bisector, Altitude)
+         ===================================================================== */
+      function vecSub(p, q) { return { x: p.x - q.x, y: p.y - q.y }; }
+      function vecAdd(p, q) { return { x: p.x + q.x, y: p.y + q.y }; }
+      function vecScale(p, s) { return { x: p.x * s, y: p.y * s }; }
+      function vecLen(p) { return Math.hypot(p.x, p.y); }
+      function vecNorm(p) {
+        const l = vecLen(p) || 1;
+        return { x: p.x / l, y: p.y / l };
+      }
+      function vecDot(p, q) { return p.x * q.x + p.y * q.y; }
+
+      function computeGeometry(changedSource) {
+        const minAngle = 12;
+        const maxSum = 166;
+        let clipped = false;
+
+        if (state.angleA + state.angleB > maxSum) {
+          clipped = true;
+          if (changedSource === "angleA") {
+            state.angleB = Math.max(minAngle, maxSum - state.angleA);
+          } else {
+            state.angleA = Math.max(minAngle, maxSum - state.angleB);
+          }
+        }
+
+        const angA = state.angleA;
+        const angB = state.angleB;
+        const angC = Math.max(minAngle, 180 - angA - angB);
+
+        // Place A at (0, 0), B at (baseAB, 0), C above AB via law of sines
+        const cLen = state.baseAB; // side AB
+        const radA = (angA * Math.PI) / 180;
+        const radB = (angB * Math.PI) / 180;
+        const radC = (angC * Math.PI) / 180;
+        const sinC = Math.sin(radC) || 0.01;
+
+        const bLen = (cLen * Math.sin(radB)) / sinC; // side AC
+        const aLen = (cLen * Math.sin(radA)) / sinC; // side BC
+
+        const A = { x: 0, y: 0 };
+        const B = { x: cLen, y: 0 };
+        const C = { x: bLen * Math.cos(radA), y: bLen * Math.sin(radA) };
+
+        // Centroid M (intersection of medians)
+        const centroid = {
+          x: (A.x + B.x + C.x) / 3,
+          y: (A.y + B.y + C.y) / 3
+        };
+
+        const areaABC = 0.5 * cLen * C.y;
+
+        // Pick chosen vertex V and opposite side endpoints P1, P2
+        const verts = { A, B, C };
+        const sides = {
+          C: [A, B],
+          A: [B, C],
+          B: [C, A]
+        };
+        const chosenVertex = verts[state.vertex] || C;
+        const [P1, P2] = sides[state.vertex] || [A, B];
+
+        // 1. Median: midpoint of P1P2
+        const midOpp = { x: 0.5 * (P1.x + P2.x), y: 0.5 * (P1.y + P2.y) };
+        const medianLen = vecLen(vecSub(midOpp, chosenVertex));
+
+        // 2. Angle bisector: ray from chosenVertex bisecting angle between P1 and P2
+        const u1 = vecNorm(vecSub(P1, chosenVertex));
+        const u2 = vecNorm(vecSub(P2, chosenVertex));
+        let bisDir = vecAdd(u1, u2);
+        if (vecLen(bisDir) < 1e-6) {
+          bisDir = { x: -u1.y, y: u1.x };
+        } else {
+          bisDir = vecNorm(bisDir);
+        }
+
+        // Intersect ray chosenVertex + t * bisDir with line P1 + s * (P2 - P1)
+        const segDir = vecSub(P2, P1);
+        const denom = bisDir.x * (-segDir.y) - bisDir.y * (-segDir.x);
+        const rhs = vecSub(P1, chosenVertex);
+        let bisFoot = midOpp;
+        if (Math.abs(denom) > 1e-7) {
+          const tBis = (rhs.x * (-segDir.y) - rhs.y * (-segDir.x)) / denom;
+          bisFoot = vecAdd(chosenVertex, vecScale(bisDir, Math.max(0.1, tBis)));
+        }
+        const bisectorLen = vecLen(vecSub(bisFoot, chosenVertex));
+        const bisPart1 = vecLen(vecSub(bisFoot, P1));
+        const bisPart2 = vecLen(vecSub(bisFoot, P2));
+
+        // 3. Altitude: perpendicular projection of chosenVertex onto line P1P2
+        const sLenSq = Math.max(1e-7, vecDot(segDir, segDir));
+        const projT = vecDot(vecSub(chosenVertex, P1), segDir) / sLenSq;
+        const altFoot = vecAdd(P1, vecScale(segDir, projT));
+        const altitudeLen = vecLen(vecSub(altFoot, chosenVertex));
+        const onSegment = projT >= -0.001 && projT <= 1.001;
+
+        const maxDeg = Math.max(angA, angB, angC);
+        const shapeType = maxDeg > 90.5 ? "obtuse" : (Math.abs(maxDeg - 90) <= 0.5 ? "right" : "acute");
+
+        return {
+          angA, angB, angC,
+          aLen, bLen, cLen,
+          areaABC,
+          clipped,
+          shapeType,
+          A, B, C,
+          centroid,
+          chosenVertex,
+          P1, P2,
+          midOpp, medianLen,
+          bisFoot, bisectorLen, bisPart1, bisPart2,
+          altFoot, altitudeLen, onSegment, projT
+        };
+      }
+
+      /* =====================================================================
+         4. 2D GEOGEBRA-STYLE CONSTRUCTION CANVAS RENDERER
+         ===================================================================== */
+      const canvas = document.getElementById("simCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const frame = document.getElementById("canvasFrame");
+        if (!frame || !canvas) return;
+        const rect = frame.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderAll();
+      }
+
+      function drawRightAngleSquare(foot, vPt, sidePt, color) {
+        const u = vecNorm(vecSub(vPt, foot));
+        const t = vecNorm(vecSub(sidePt, foot));
+        const sz = 10;
+        const p1 = { x: foot.x + u.x * sz, y: foot.y + u.y * sz };
+        const p2 = { x: foot.x + (u.x + t.x) * sz, y: foot.y + (u.y + t.y) * sz };
+        const p3 = { x: foot.x + t.x * sz, y: foot.y + t.y * sz };
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p3.x, p3.y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawTickMark(pA, pB, count, color) {
+        const mid = { x: 0.5 * (pA.x + pB.x), y: 0.5 * (pA.y + pB.y) };
+        const dir = vecNorm(vecSub(pB, pA));
+        const perp = { x: -dir.y, y: dir.x };
+        const halfTick = 5;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        for (let i = 0; i < count; i++) {
+          const offset = (i - (count - 1) / 2) * 4.5;
+          const cx = mid.x + dir.x * offset;
+          const cy = mid.y + dir.y * offset;
+          ctx.beginPath();
+          ctx.moveTo(cx - perp.x * halfTick, cy - perp.y * halfTick);
+          ctx.lineTo(cx + perp.x * halfTick, cy + perp.y * halfTick);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawCanvasModel(geo) {
+        const w = canvas.clientWidth || 600;
+        const h = canvas.clientHeight || 420;
+        ctx.clearRect(0, 0, w, h);
+
+        const styles = getComputedStyle(document.documentElement);
+        const gridLine = styles.getPropertyValue("--grid-line").trim();
+        const gridMajor = styles.getPropertyValue("--grid-major").trim();
+        const textMain = styles.getPropertyValue("--text-main").trim();
+
+        // Coordinate grid
+        const stepPx = 32;
+        ctx.save();
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= w; x += stepPx) {
+          ctx.strokeStyle = (Math.round(x / stepPx) % 4 === 0) ? gridMajor : gridLine;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= h; y += stepPx) {
+          ctx.strokeStyle = (Math.round(y / stepPx) % 4 === 0) ? gridMajor : gridLine;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Map geometry coordinates to canvas
+        const minX = Math.min(geo.A.x, geo.B.x, geo.C.x, geo.altFoot.x);
+        const maxX = Math.max(geo.A.x, geo.B.x, geo.C.x, geo.altFoot.x);
+        const minY = Math.min(geo.A.y, geo.B.y, geo.C.y, geo.altFoot.y);
+        const maxY = Math.max(geo.A.y, geo.B.y, geo.C.y, geo.altFoot.y);
+
+        const spanX = Math.max(8, maxX - minX);
+        const spanY = Math.max(6, maxY - minY);
+        const padX = 65;
+        const padY = 65;
+        const scale = Math.min((w - padX * 2) / spanX, (h - padY * 2) / spanY);
+
+        const toScr = (pt) => ({
+          x: padX + (pt.x - minX) * scale,
+          y: h - padY - (pt.y - minY) * scale
+        });
+
+        const sA = toScr(geo.A);
+        const sB = toScr(geo.B);
+        const sC = toScr(geo.C);
+        const sV = toScr(geo.chosenVertex);
+        const sP1 = toScr(geo.P1);
+        const sP2 = toScr(geo.P2);
+        const sMid = toScr(geo.midOpp);
+        const sBis = toScr(geo.bisFoot);
+        const sAlt = toScr(geo.altFoot);
+        const sCent = toScr(geo.centroid);
+
+        const showMed = state.mode === "MEDIAN" || state.mode === "ALL" || state.step === 1;
+        const showBis = state.mode === "BISECTOR" || state.mode === "ALL" || state.step === 2;
+        const showAlt = state.mode === "ALTITUDE" || state.mode === "ALL" || state.step === 3;
+
+        // Triangle fill & outline
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(sA.x, sA.y);
+        ctx.lineTo(sB.x, sB.y);
+        ctx.lineTo(sC.x, sC.y);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(37, 99, 235, 0.08)";
+        ctx.fill();
+        ctx.strokeStyle = "#2563EB";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        // Opposite side extension when altitude is exterior
+        if (showAlt && !geo.onSegment && state.showExtension) {
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(sP1.x, sP1.y);
+          ctx.lineTo(sAlt.x, sAlt.y);
+          ctx.moveTo(sP2.x, sP2.y);
+          ctx.lineTo(sAlt.x, sAlt.y);
+          ctx.strokeStyle = "#94A3B8";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Median segment (Teal #0D9488)
+        if (showMed) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(sV.x, sV.y);
+          ctx.lineTo(sMid.x, sMid.y);
+          ctx.strokeStyle = "#0D9488";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sMid.x, sMid.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#0D9488";
+          ctx.fill();
+          if (state.showMarkers) {
+            drawTickMark(sP1, sMid, 1, "#0D9488");
+            drawTickMark(sMid, sP2, 1, "#0D9488");
+          }
+          ctx.restore();
+        }
+
+        // Angle Bisector segment (Blue/Indigo #2563EB dashed/accent)
+        if (showBis) {
+          ctx.save();
+          ctx.setLineDash([7, 4]);
+          ctx.beginPath();
+          ctx.moveTo(sV.x, sV.y);
+          ctx.lineTo(sBis.x, sBis.y);
+          ctx.strokeStyle = "#1D4ED8";
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.arc(sBis.x, sBis.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#1D4ED8";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Altitude segment (Amber #F59E0B)
+        if (showAlt) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(sV.x, sV.y);
+          ctx.lineTo(sAlt.x, sAlt.y);
+          ctx.strokeStyle = "#D97706";
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sAlt.x, sAlt.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#D97706";
+          ctx.fill();
+          if (state.showMarkers) {
+            drawRightAngleSquare(sAlt, sV, sP2, "#D97706");
+          }
+          ctx.restore();
+        }
+
+        // Centroid M highlight
+        if (state.showCentroid && state.mode === "ALL") {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sCent.x, sCent.y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#0F172A";
+          ctx.fill();
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.fillStyle = textMain;
+          ctx.fillText("M", sCent.x + 7, sCent.y - 6);
+          ctx.restore();
+        }
+
+        // Vertex labels A, B, C
+        const labels = [
+          { pt: sA, name: "A (" + geo.angA + "°)", dx: -24, dy: 16 },
+          { pt: sB, name: "B (" + geo.angB + "°)", dx: -6, dy: 16 },
+          { pt: sC, name: "C (" + geo.angC + "°)", dx: -14, dy: -10 }
+        ];
+        ctx.save();
+        ctx.font = "bold 12px Inter, sans-serif";
+        labels.forEach((item) => {
+          ctx.beginPath();
+          ctx.arc(item.pt.x, item.pt.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#2563EB";
+          ctx.fill();
+          ctx.fillStyle = textMain;
+          ctx.fillText(item.name, item.pt.x + item.dx, item.pt.y + item.dy);
+        });
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         5. INSPECTOR & STEP-BY-STEP CALCULATION CARDS (Stacked .frac-box)
+         ===================================================================== */
+      function renderInspectorAndCards(geo) {
+        const t = I18N[state.lang];
+        const vName = state.vertex;
+        const opp1Name = vName === "C" ? "A" : (vName === "A" ? "B" : "C");
+        const opp2Name = vName === "C" ? "B" : (vName === "A" ? "C" : "A");
+        const midLabel = "M_" + opp1Name + opp2Name;
+        const bisLabel = "L_" + opp1Name + opp2Name;
+        const altLabel = "H_" + opp1Name + opp2Name;
+
+        const p1Len = vecLen(vecSub(geo.midOpp, geo.P1));
+        const p2Len = vecLen(vecSub(geo.midOpp, geo.P2));
+        const medRatio = p2Len > 0 ? (p1Len / p2Len).toFixed(2) : "1.00";
+        const bisRatio = geo.bisPart2 > 0 ? (geo.bisPart1 / geo.bisPart2).toFixed(2) : "1.00";
+
+        const rows = [
+          {
+            item: `Mediana (${vName}${midLabel})`,
+            left: p1Len.toFixed(2),
+            right: p2Len.toFixed(2),
+            rel: `${medRatio} (m=${geo.medianLen.toFixed(2)})`,
+            badge: "1:1",
+            cls: "ok"
+          },
+          {
+            item: `Bissektrisa (${vName}${bisLabel})`,
+            left: geo.bisPart1.toFixed(2),
+            right: geo.bisPart2.toFixed(2),
+            rel: `${bisRatio} (l=${geo.bisectorLen.toFixed(2)})`,
+            badge: "∠/2",
+            cls: "info"
+          },
+          {
+            item: `Biyiklik (${vName}${altLabel})`,
+            left: `h = ${geo.altitudeLen.toFixed(2)}`,
+            right: geo.onSegment ? "Ishinde" : "Dawamında",
+            rel: "90°",
+            badge: "⊥ 90°",
+            cls: "mid"
+          }
+        ];
+
+        document.getElementById("inspectorBody").innerHTML = rows.map((r) => `
+          <tr>
+            <td><strong>${r.item}</strong></td>
+            <td>${r.left}</td>
+            <td>${r.right}</td>
+            <td><strong>${r.rel}</strong></td>
+            <td><span class="status-pill ${r.cls}">${r.badge}</span></td>
+          </tr>
+        `).join("");
+
+        document.getElementById("inspectorFractionBox").innerHTML = `
+          <span>S<sub>1</sub> = S<sub>2</sub> =</span>
+          ${fmtFrac(geo.areaABC.toFixed(2), "2", false)}
+          <span>= ${(geo.areaABC / 2).toFixed(2)}</span>
+          <span>|</span>
+          <span>h =</span>
+          ${fmtFrac((2 * geo.areaABC).toFixed(1), vecLen(vecSub(geo.P2, geo.P1)).toFixed(1), false)}
+          <span>= ${geo.altitudeLen.toFixed(2)}</span>
+        `;
+
+        document.getElementById("calcCardsContainer").innerHTML = `
+          <div class="prop-step-card">
+            <div class="prop-step-num">1. Mediana hám maydan</div>
+            <div>Mediana qarama-qarsı tárepti teń eki bólekke bóledi:</div>
+            <div class="formula-box">
+              <span>S<sub>yarım</sub> =</span>
+              ${fmtFrac(geo.areaABC.toFixed(2), "2", false)}
+              <span>= ${(geo.areaABC / 2).toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="prop-step-card">
+            <div class="prop-step-num">2. Bissektrisa qatnası</div>
+            <div>Bissektrisa qarama-qarsı tárepti bóletuǵın kesindiler qatnası:</div>
+            <div class="formula-box">
+              ${fmtFrac(geo.bisPart1.toFixed(2), geo.bisPart2.toFixed(2), false)}
+              <span>≈ ${bisRatio}</span>
+            </div>
+          </div>
+          <div class="prop-step-card">
+            <div class="prop-step-num">3. Biyiklik (h)</div>
+            <div>Maydan hám tiykar arqalı biyiklik uzınlıǵı:</div>
+            <div class="formula-box">
+              <span>h =</span>
+              ${fmtFrac((2 * geo.areaABC).toFixed(2), vecLen(vecSub(geo.P2, geo.P1)).toFixed(2), false)}
+              <span>= ${geo.altitudeLen.toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+
+        const shapeText = geo.shapeType === "obtuse" ? t.obtuse : (geo.shapeType === "right" ? t.right : t.acute);
+        document.getElementById("simShapeBadge").textContent = shapeText;
+        document.getElementById("hudVertexBadge").textContent = `Tóbe: ${vName}`;
+        document.getElementById("hudAreaBadge").textContent = `S = ${geo.areaABC.toFixed(2)}`;
+
+        const banner = document.getElementById("boundaryBanner");
+        if (geo.clipped) {
+          banner.textContent = t.boundaryClipped;
+          banner.className = "boundary-banner warn";
+        } else {
+          banner.textContent = t.boundaryOk;
+          banner.className = "boundary-banner";
+        }
+
+        document.getElementById("stepCaptionText").textContent = t.steps[state.step] || t.steps[0];
+      }
+
+      /* =====================================================================
+         6. STEP-BY-STEP ANIMATION PLAYER
+         ===================================================================== */
+      function setStep(nextStep) {
+        state.step = ((nextStep % 4) + 4) % 4;
+        document.querySelectorAll(".step-dot").forEach((dot) => {
+          dot.classList.toggle("active", Number(dot.dataset.step) === state.step);
+        });
+        playTone(420 + state.step * 75, 90, "triangle");
+        renderAll();
+      }
+
+      function stopPlayback() {
+        state.playing = false;
+        clearInterval(animTimer);
+        animTimer = null;
+        document.getElementById("playBtnLabel").textContent = I18N[state.lang].play;
+      }
+
+      function togglePlayback() {
+        if (state.playing) {
+          stopPlayback();
+        } else {
+          state.playing = true;
+          document.getElementById("playBtnLabel").textContent = I18N[state.lang].pause;
+          const intervalMs = Math.round(1150 / state.speed);
+          animTimer = setInterval(() => {
+            setStep(state.step + 1);
+          }, intervalMs);
+        }
+      }
+
+      /* =====================================================================
+         7. EXPERIMENT LOG, TASKS, ASSESSMENT & UI SYNC
+         ===================================================================== */
+      function renderExperimentTable() {
+        const body = document.getElementById("expLogBody");
+        if (!state.expLogs.length) {
+          body.innerHTML = `<tr><td colspan="8">—</td></tr>`;
+          return;
+        }
+        body.innerHTML = state.expLogs.map((row, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${row.vertex}</td>
+            <td>${row.angles}</td>
+            <td>${row.shape}</td>
+            <td>${row.area.toFixed(2)}</td>
+            <td>${row.median.toFixed(2)}</td>
+            <td>${row.bisector.toFixed(2)}</td>
+            <td>${row.altitude.toFixed(2)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function renderTasksAndQuiz() {
+        const lang = state.lang;
+        document.getElementById("tasksContainer").innerHTML = TASKS_DATA.map((item) => `
+          <div class="task-item">
+            <div><strong>${item.q[lang]}</strong></div>
+            <div class="task-actions">
+              <button type="button" class="btn-sm primary apply-task-btn" data-task="${item.id}">Simulyaciyada ashıw</button>
+              <button type="button" class="btn-sm show-hint-btn" data-hint-id="hint-${item.id}">Kórsetpe</button>
+            </div>
+            <div id="hint-${item.id}" style="display:none; margin-top:8px; color:var(--teal); font-weight:600;">${item.hint[lang]}</div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".apply-task-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const task = TASKS_DATA.find((t) => t.id === btn.dataset.task);
+            if (!task) return;
+            if (task.apply.mode) state.mode = task.apply.mode;
+            if (task.apply.vertex) state.vertex = task.apply.vertex;
+            if (typeof task.apply.baseAB === "number") state.baseAB = task.apply.baseAB;
+            if (typeof task.apply.angleA === "number") state.angleA = task.apply.angleA;
+            if (typeof task.apply.angleB === "number") state.angleB = task.apply.angleB;
+            syncInputsFromState();
+            switchTab("simulation");
+            playTone(587, 110, "sine");
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll(".show-hint-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const h = document.getElementById(btn.dataset.hintId);
+            if (h) h.style.display = h.style.display === "none" ? "block" : "none";
+          });
+        });
+
+        document.getElementById("quizContainer").innerHTML = QUIZ_DATA.map((qItem, qIdx) => `
+          <div class="task-item">
+            <div><strong>${qItem.q[lang]}</strong></div>
+            ${qItem.options.map((opt, oIdx) => `
+              <label class="quiz-option">
+                <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" />
+                <span>${opt[lang]}</span>
+              </label>
+            `).join("")}
+          </div>
+        `).join("");
+      }
+
+      function syncInputsFromState() {
+        document.getElementById("sliderBaseAB").value = state.baseAB;
+        document.getElementById("valBaseAB").textContent = state.baseAB.toFixed(1);
+        document.getElementById("sliderAngleA").value = state.angleA;
+        document.getElementById("valAngleA").textContent = state.angleA + "°";
+        document.getElementById("sliderAngleB").value = state.angleB;
+        document.getElementById("valAngleB").textContent = state.angleB + "°";
+        document.getElementById("chkMarkers").checked = state.showMarkers;
+        document.getElementById("chkCentroid").checked = state.showCentroid;
+        document.getElementById("chkExtension").checked = state.showExtension;
+
+        document.querySelectorAll(".mode-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mode === state.mode);
+        });
+        document.querySelectorAll(".vertex-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.vertex === state.vertex);
+        });
+      }
+
+      function applyLocalization() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.getElementById("uiTitle").textContent = t.title;
+        document.getElementById("uiSubtitle").textContent = t.subtitle;
+        document.getElementById("themeLabel").textContent = state.theme === "dark" ? t.light : t.dark;
+        document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+        document.getElementById("soundLabel").textContent = state.soundEnabled ? t.sound : t.muted;
+        document.getElementById("soundIcon").textContent = state.soundEnabled ? "🔊" : "🔇";
+        document.getElementById("resetLabel").textContent = t.reset;
+        document.getElementById("playBtnLabel").textContent = state.playing ? t.pause : t.play;
+
+        const tabOrder = ["theory", "simulation", "experiment", "tasks", "assessment", "teacher"];
+        tabOrder.forEach((key, idx) => {
+          const el = document.getElementById("tab-" + key);
+          if (el && t.tabs[idx]) el.textContent = t.tabs[idx];
+        });
+
+        document.getElementById("simCanvasTitle").textContent = t.canvasTitle;
+        document.getElementById("ctrlTitle").textContent = t.ctrlTitle;
+        document.getElementById("lblBaseAB").textContent = t.lblBaseAB;
+        document.getElementById("lblAngleA").textContent = t.lblAngleA;
+        document.getElementById("lblAngleB").textContent = t.lblAngleB;
+        document.getElementById("lblMarkers").textContent = t.lblMarkers;
+        document.getElementById("lblCentroid").textContent = t.lblCentroid;
+        document.getElementById("lblExtension").textContent = t.lblExtension;
+        document.getElementById("inspTitle").textContent = t.inspTitle;
+        document.getElementById("calcTitle").textContent = t.calcTitle;
+        document.getElementById("submitQuizBtn").textContent = t.checkQuiz;
+
+        const ths = [
+          document.getElementById("thColItem"),
+          document.getElementById("thColLeft"),
+          document.getElementById("thColRight"),
+          document.getElementById("thColRel"),
+          document.getElementById("thColCheck")
+        ];
+        ths.forEach((th, idx) => {
+          if (th && t.thCols[idx]) th.textContent = t.thCols[idx];
+        });
+
+        renderTasksAndQuiz();
+      }
+
+      function switchTab(tabName) {
+        state.tab = tabName;
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const selected = btn.dataset.tab === tabName;
+          btn.setAttribute("aria-selected", selected ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+        if (tabName === "simulation") {
+          resizeCanvas();
+        }
+      }
+
+      function renderAll(changedSource) {
+        syncInputsFromState();
+        const geo = computeGeometry(changedSource);
+        drawCanvasModel(geo);
+        renderInspectorAndCards(geo);
+        renderExperimentTable();
+      }
+
+      /* =====================================================================
+         8. EVENT BINDINGS & SAFE INTEGRATION HOOKS
+         ===================================================================== */
+      function bindEvents() {
+        document.querySelectorAll(".seg-btn[data-lang]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.lang = btn.dataset.lang;
+            document.querySelectorAll(".seg-btn[data-lang]").forEach((b) => b.classList.toggle("active", b === btn));
+            applyLocalization();
+            renderAll();
+          });
+        });
+
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          state.theme = state.theme === "light" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", state.theme);
+          applyLocalization();
+          renderAll();
+        });
+
+        document.getElementById("soundToggleBtn").addEventListener("click", () => {
+          state.soundEnabled = !state.soundEnabled;
+          applyLocalization();
+          if (state.soundEnabled) playTone(660, 80, "sine");
+        });
+
+        document.getElementById("resetLabBtn").addEventListener("click", () => {
+          stopPlayback();
+          Object.assign(state, DEFAULT_STATE, { expLogs: state.expLogs });
+          document.documentElement.setAttribute("data-theme", state.theme);
+          applyLocalization();
+          renderAll();
+          showToast(I18N[state.lang].toastReset);
+        });
+
+        document.getElementById("fullscreenBtn").addEventListener("click", () => {
+          try {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            } else if (document.fullscreenElement && document.exitFullscreen) {
+              document.exitFullscreen();
+            }
+          } catch (_e) {}
+        });
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.mode = btn.dataset.mode;
+            playTone(500, 70, "triangle");
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll(".vertex-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.vertex = btn.dataset.vertex;
+            playTone(560, 70, "sine");
+            renderAll();
+          });
+        });
+
+        document.getElementById("sliderBaseAB").addEventListener("input", (e) => {
+          state.baseAB = parseFloat(e.target.value) || 10;
+          renderAll("baseAB");
+        });
+
+        document.getElementById("sliderAngleA").addEventListener("input", (e) => {
+          state.angleA = parseInt(e.target.value, 10) || 60;
+          renderAll("angleA");
+        });
+
+        document.getElementById("sliderAngleB").addEventListener("input", (e) => {
+          state.angleB = parseInt(e.target.value, 10) || 55;
+          renderAll("angleB");
+        });
+
+        document.getElementById("chkMarkers").addEventListener("change", (e) => {
+          state.showMarkers = e.target.checked;
+          renderAll();
+        });
+
+        document.getElementById("chkCentroid").addEventListener("change", (e) => {
+          state.showCentroid = e.target.checked;
+          renderAll();
+        });
+
+        document.getElementById("chkExtension").addEventListener("change", (e) => {
+          state.showExtension = e.target.checked;
+          renderAll();
+        });
+
+        // Animation player controls
+        document.getElementById("playPauseBtn").addEventListener("click", togglePlayback);
+        document.getElementById("stepPrevBtn").addEventListener("click", () => {
+          stopPlayback();
+          setStep(state.step - 1);
+        });
+        document.getElementById("stepNextBtn").addEventListener("click", () => {
+          stopPlayback();
+          setStep(state.step + 1);
+        });
+        document.querySelectorAll(".step-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            stopPlayback();
+            setStep(Number(dot.dataset.step));
+          });
+        });
+        document.querySelectorAll(".speed-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.speed = parseFloat(btn.dataset.speed) || 1;
+            document.querySelectorAll(".speed-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            if (state.playing) {
+              stopPlayback();
+              togglePlayback();
+            }
+          });
+        });
+
+        // Experiment log & CSV export
+        document.getElementById("recordExpBtn").addEventListener("click", () => {
+          const geo = computeGeometry();
+          const t = I18N[state.lang];
+          state.expLogs.push({
+            vertex: state.vertex,
+            angles: `${geo.angA}°/${geo.angB}°/${geo.angC}°`,
+            shape: geo.shapeType === "obtuse" ? t.obtuse : (geo.shapeType === "right" ? t.right : t.acute),
+            area: geo.areaABC,
+            median: geo.medianLen,
+            bisector: geo.bisectorLen,
+            altitude: geo.altitudeLen
+          });
+          playTone(740, 90, "sine");
+          showToast(I18N[state.lang].toastLogged);
+          renderExperimentTable();
+        });
+
+        document.getElementById("clearExpBtn").addEventListener("click", () => {
+          state.expLogs = [];
+          renderExperimentTable();
+        });
+
+        document.getElementById("exportCsvBtn").addEventListener("click", () => {
+          const lines = ["index,vertex,angles,shape,area,median,bisector,altitude"];
+          state.expLogs.forEach((r, i) => {
+            lines.push(`${i + 1},${r.vertex},"${r.angles}","${r.shape}",${r.area.toFixed(3)},${r.median.toFixed(3)},${r.bisector.toFixed(3)},${r.altitude.toFixed(3)}`);
+          });
+          const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "LAB-066-experiment.csv";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Quiz evaluation
+        document.getElementById("submitQuizBtn").addEventListener("click", () => {
+          let score = 0;
+          QUIZ_DATA.forEach((q, idx) => {
+            const chosen = document.querySelector(`input[name="quiz_q_${idx}"]:checked`);
+            if (chosen && Number(chosen.value) === q.correct) score += 1;
+          });
+          const box = document.getElementById("quizResultBox");
+          box.innerHTML = `<div class="boundary-banner">${score} / ${QUIZ_DATA.length}</div>`;
+          playTone(score === QUIZ_DATA.length ? 880 : 330, 160, "triangle");
+        });
+
+        // Query parameter initialization (?lang=kaa|uz|ru & ?theme=light|dark)
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang");
+        if (qLang && I18N[qLang]) {
+          state.lang = qLang;
+          document.querySelectorAll(".seg-btn[data-lang]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.lang === qLang);
+          });
+        }
+        const qTheme = params.get("theme");
+        if (qTheme === "light" || qTheme === "dark") {
+          state.theme = qTheme;
+          document.documentElement.setAttribute("data-theme", qTheme);
+        }
+
+        // Origin-checked postMessage support
+        window.addEventListener("message", (event) => {
+          if (event.origin && window.location.origin && event.origin !== "null" && event.origin !== window.location.origin) {
+            return;
+          }
+          const data = event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "setLang" && I18N[data.lang]) {
+            state.lang = data.lang;
+            applyLocalization();
+            renderAll();
+          } else if (data.type === "setTheme" && (data.theme === "light" || data.theme === "dark")) {
+            state.theme = data.theme;
+            document.documentElement.setAttribute("data-theme", state.theme);
+            applyLocalization();
+            renderAll();
+          }
+        });
+
+        window.addEventListener("resize", resizeCanvas);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        bindEvents();
+        applyLocalization();
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>

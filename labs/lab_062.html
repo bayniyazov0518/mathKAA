@@ -1,0 +1,1885 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-062.html)
+  Catalog ID: LAB-062 · Category: 07-triangles
+  Title: Úshmúyeshliktiń ishki múyeshleri (Grades 5, 7)
+  Author: Bayniyazov Abdikadir · Platform: MathKAA (KAALab)
+  Requirements:
+    - Single-file offline UTF-8 HTML with embedded CSS & JS (zero external network/CDN calls)
+    - Brand palette (#2563EB, #0D9488, #F59E0B, #0F172A), Light/Dark theme support
+    - 6 studio tabs (Theory, Simulation, Experiment, Tasks, Assessment, Teacher)
+    - Primary language Karakalpak Latin (Á, Ǵ, Í, Ń, Ó, Ú) with Uzbek and Russian translations
+    - Stacked fractions (.frac-box: numerator over horizontal bar over denominator)
+    - Step-by-step animation player + offline Web Audio API sound effects
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mathkaa-lab-id" content="LAB-062">
+  <meta name="mathkaa-lab-category" content="07-triangles">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Úshmúyeshliktiń ishki múyeshleri · MathKAA</title>
+  <style>
+    :root {
+      --lab-bg: #f4f7fb;
+      --lab-surface: #ffffff;
+      --lab-surface-2: #eef3f9;
+      --lab-text: #0f172a;
+      --lab-muted: #475569;
+      --lab-border: #dbe3ef;
+      --lab-blue: #2563eb;
+      --lab-teal: #0d9488;
+      --lab-amber: #f59e0b;
+      --lab-danger: #dc2626;
+      --lab-ok: #059669;
+    }
+
+    [data-theme="dark"] {
+      --lab-bg: #0f172a;
+      --lab-surface: #1e293b;
+      --lab-surface-2: #0f172a;
+      --lab-text: #f8fafc;
+      --lab-muted: #94a3b8;
+      --lab-border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      font-family: "Inter", "Manrope", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .kaalab-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .kaalab-shell.is-maximized {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 1.25rem;
+    }
+
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-mark {
+      font-weight: 850;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark .b1 { color: var(--lab-blue); }
+    .brand-mark .b2 { color: var(--lab-teal); }
+    .brand-mark .b3 { color: var(--lab-amber); }
+
+    .studio-header h1 {
+      margin: 0.2rem 0 0;
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      line-height: 1.2;
+    }
+
+    .studio-sub {
+      margin: 0.2rem 0 0;
+      color: var(--lab-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    button, select, input {
+      font: inherit;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--lab-border);
+      border-radius: 0.6rem;
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--lab-blue);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    button.primary, button[aria-pressed="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lab-blue);
+      outline-offset: 2px;
+    }
+
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      margin-bottom: 0.85rem;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: 0.85rem;
+    }
+
+    .lab-tabs [role="tab"][aria-selected="true"] {
+      background: var(--lab-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: none;
+    }
+
+    .card {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: 0.85rem;
+      padding: 0.9rem;
+      min-width: 0;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .action-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(18rem, 1fr) minmax(0, 2.5fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .controls-stack {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .param-box {
+      background: var(--lab-surface-2);
+      border: 1px solid var(--lab-border);
+      border-radius: 0.65rem;
+      padding: 0.55rem 0.65rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .param-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .param-val {
+      color: var(--lab-blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .param-val.teal-txt {
+      color: var(--lab-teal);
+    }
+
+    .param-val.amber-txt {
+      color: var(--lab-amber);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--lab-blue);
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .preset-grid button {
+      min-height: 38px;
+      font-size: 0.82rem;
+      padding: 0 0.5rem;
+    }
+
+    .visual-column {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface-2);
+    }
+
+    canvas#angleCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    canvas#angleCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .canvas-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--lab-surface-2);
+      border-top: 1px solid var(--lab-border);
+      font-size: 0.88rem;
+      color: var(--lab-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .status-ok {
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--lab-ok);
+    }
+
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--lab-surface-2);
+      border: 1px solid var(--lab-border);
+      border-radius: 0.7rem;
+    }
+
+    .step-readout {
+      flex: 1 1 220px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .speed-group button {
+      min-height: 36px;
+      padding: 0 0.5rem;
+      font-size: 0.82rem;
+    }
+
+    /* Straight-line 180° protractor / tear-and-reassemble bar */
+    .straight-bar-box {
+      background: var(--lab-surface-2);
+      border: 1px solid var(--lab-border);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+    }
+
+    .straight-track {
+      display: flex;
+      width: 100%;
+      height: 44px;
+      border-radius: 0.55rem;
+      overflow: hidden;
+      border: 2px solid var(--lab-border);
+      margin-top: 0.45rem;
+    }
+
+    .angle-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.2s ease;
+    }
+
+    .seg-alpha { background: var(--lab-blue); }
+    .seg-beta { background: var(--lab-teal); }
+    .seg-gamma { background: var(--lab-amber); color: #0f172a; }
+
+    .straight-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--lab-muted);
+      margin-top: 0.3rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stacked fraction element (.frac-box: numerator over horizontal bar over denominator) */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 0.18rem;
+      font-size: 0.88em;
+      font-weight: 700;
+    }
+    .frac-box .num {
+      padding: 0 0.25rem 0.12rem;
+      border-bottom: 1.5px solid currentColor;
+    }
+    .frac-box .den {
+      padding: 0.12rem 0.25rem 0;
+    }
+
+    .split-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 720px) {
+      .split-cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .angle-card {
+      border: 1px solid var(--lab-border);
+      border-radius: 0.75rem;
+      padding: 0.7rem;
+      background: var(--lab-surface-2);
+    }
+
+    .angle-card.c-alpha { border-top: 4px solid var(--lab-blue); }
+    .angle-card.c-beta { border-top: 4px solid var(--lab-teal); }
+    .angle-card.c-gamma { border-top: 4px solid var(--lab-amber); }
+
+    .angle-big {
+      font-size: 1.3rem;
+      font-weight: 850;
+      margin: 0.2rem 0;
+    }
+
+    .solve-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .solve-card {
+      border: 1px solid var(--lab-border);
+      border-radius: 0.7rem;
+      padding: 0.7rem;
+      background: var(--lab-surface-2);
+      font-size: 0.9rem;
+    }
+
+    .solve-card.active-step {
+      border-color: var(--lab-amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 0.35rem;
+      background: var(--lab-blue);
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+    }
+
+    .theory-list, .task-list, .teacher-list {
+      margin: 0.4rem 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .quiz-card {
+      margin-top: 0.6rem;
+      padding: 0.75rem;
+      border-radius: 0.7rem;
+      background: var(--lab-surface-2);
+      border: 1px solid var(--lab-border);
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .quiz-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.65rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      cursor: pointer;
+    }
+
+    .quiz-choices label:has(:checked) {
+      border-color: var(--lab-blue);
+      font-weight: 600;
+    }
+
+    #quizProgressBar {
+      width: 100%;
+      accent-color: var(--lab-blue);
+      margin-top: 0.35rem;
+    }
+
+    #expLog {
+      max-height: 18rem;
+      overflow: auto;
+      padding-inline-start: 1.25rem;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      color: var(--lab-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="kaalab-shell" id="labRoot">
+    <header class="studio-header">
+      <div>
+        <div class="brand-mark"><span class="b1">K</span><span class="b2">A</span><span class="b3">A</span>Lab · MathKAA</div>
+        <h1 id="labTitle">Úshmúyeshliktiń ishki múyeshleri</h1>
+        <p class="studio-sub" id="labSubtitle">5, 7-klasslar · LAB-062 · α + β + γ = 180°</p>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" id="soundBtn" aria-pressed="false" title="Sound">🔊</button>
+        <button type="button" id="themeBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" id="fullscreenBtn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <nav class="lab-tabs" role="tablist" aria-label="LAB-062 Sections">
+      <button type="button" role="tab" id="tabTheory" aria-controls="panelTheory" aria-selected="false" tabindex="-1" data-i18n="tabTheory">Teoriya</button>
+      <button type="button" role="tab" id="tabSimulation" aria-controls="panelSimulation" aria-selected="true" tabindex="0" data-i18n="tabSimulation">Simulyaciya</button>
+      <button type="button" role="tab" id="tabExperiment" aria-controls="panelExperiment" aria-selected="false" tabindex="-1" data-i18n="tabExperiment">Tájiriybe</button>
+      <button type="button" role="tab" id="tabTasks" aria-controls="panelTasks" aria-selected="false" tabindex="-1" data-i18n="tabTasks">Tapsırmalar</button>
+      <button type="button" role="tab" id="tabAssessment" aria-controls="panelAssessment" aria-selected="false" tabindex="-1" data-i18n="tabAssessment">Bilimdi tekseriw</button>
+      <button type="button" role="tab" id="tabTeacher" aria-controls="panelTeacher" aria-selected="false" tabindex="-1" data-i18n="tabTeacher">Muǵallimge</button>
+    </nav>
+
+    <!-- SIMULATION TAB -->
+    <section id="panelSimulation" role="tabpanel" aria-labelledby="tabSimulation" tabindex="0">
+      <div class="action-strip">
+        <button type="button" id="undoBtn" data-i18n="undo">↶ Artqa</button>
+        <button type="button" id="redoBtn" data-i18n="redo">↷ Aldıǵa</button>
+        <button type="button" id="resetBtn" data-i18n="reset">Qayta</button>
+        <button type="button" id="randomBtn" data-i18n="random">Tosınanlı</button>
+        <button type="button" id="parallelBtn" aria-pressed="true" data-i18n="toggleParallel">Parallel tuwrı dálili</button>
+        <button type="button" id="saveExpBtn" data-i18n="recordExp">Jurnalǵa jazıw</button>
+      </div>
+
+      <div class="studio-grid">
+        <aside class="card controls-stack">
+          <h2 data-i18n="controlsTitle">Múyeshlerdi basqarıw</h2>
+
+          <div class="mode-switch" role="group" aria-label="Primary angle control">
+            <button type="button" id="lockAlphaBtn" class="primary" aria-pressed="true" data-i18n="lockAlpha">α tiykarǵı</button>
+            <button type="button" id="lockBetaBtn" aria-pressed="false" data-i18n="lockBeta">β tiykarǵı</button>
+          </div>
+
+          <div class="param-box">
+            <div class="param-head">
+              <label for="alphaSlider">α <span data-i18n="angleA">múyeshi</span></label>
+              <span class="param-val" id="alphaVal">60°</span>
+            </div>
+            <input id="alphaSlider" type="range" min="15" max="140" step="1" value="60">
+          </div>
+
+          <div class="param-box">
+            <div class="param-head">
+              <label for="betaSlider">β <span data-i18n="angleB">múyeshi</span></label>
+              <span class="param-val teal-txt" id="betaVal">60°</span>
+            </div>
+            <input id="betaSlider" type="range" min="15" max="140" step="1" value="60">
+          </div>
+
+          <div class="param-box">
+            <div class="param-head">
+              <span>γ = 180° − α − β</span>
+              <span class="param-val amber-txt" id="gammaVal">60°</span>
+            </div>
+            <small id="gammaBoundsNote" style="color: var(--lab-muted);"></small>
+          </div>
+
+          <div>
+            <h3 data-i18n="presetsTitle">Tayın úlgiler</h3>
+            <div class="preset-grid">
+              <button type="button" data-preset="equilateral" data-i18n="presetEq">Teń tárepli (60°)</button>
+              <button type="button" data-preset="right3060" data-i18n="presetRight">Tuwrı múyeshli (90°)</button>
+              <button type="button" data-preset="isosceles" data-i18n="presetIso">Teń qaptallı</button>
+              <button type="button" data-preset="obtuse" data-i18n="presetObtuse">Dóńbes múyeshli</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="visual-column">
+          <div class="card">
+            <div class="canvas-wrap">
+              <canvas id="angleCanvas" aria-label="Interactive 2D Triangle Interior Angles Canvas"></canvas>
+              <div class="canvas-caption">
+                <span id="dragHint">Tóbe noqatların súyriń yamasa α, β slayderlerin ózgertiń — γ avtomat túrde esaplanadı.</span>
+                <span id="sumBadge" class="status-badge status-ok">α + β + γ = 180° ✓</span>
+              </div>
+            </div>
+
+            <div class="player-bar" style="margin-top: 0.7rem;">
+              <button type="button" id="playPauseBtn" class="primary">▶</button>
+              <button type="button" id="stepBackBtn" title="Step back">⏮</button>
+              <button type="button" id="stepFwdBtn" title="Step forward">⏭</button>
+              <div class="step-readout" id="playerStepText"></div>
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <button type="button" data-speed="0.5">0.5×</button>
+                <button type="button" data-speed="1" class="primary" aria-pressed="true">1×</button>
+                <button type="button" data-speed="2">2×</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 180° Straight-line tear & reassemble bar -->
+          <div class="card straight-bar-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+              <h2 style="margin:0;" data-i18n="straightLineTitle">180° jayıq múyesh (bóleklerdi biriktiriw)</h2>
+              <span id="straightFormula" style="font-weight:700; font-size:0.9rem;"></span>
+            </div>
+            <div class="straight-track" aria-label="180 degree angle bar">
+              <div id="segAlpha" class="angle-seg seg-alpha" style="width:33.33%;">α</div>
+              <div id="segBeta" class="angle-seg seg-beta" style="width:33.33%;">β</div>
+              <div id="segGamma" class="angle-seg seg-gamma" style="width:33.34%;">γ</div>
+            </div>
+            <div class="straight-ticks">
+              <span>0°</span>
+              <span>45°</span>
+              <span>90° (Tuwrı múyesh)</span>
+              <span>135°</span>
+              <span>180° (jayıq múyesh)</span>
+            </div>
+          </div>
+
+          <!-- Degree & fraction angle breakdown cards -->
+          <div class="split-cards">
+            <article class="angle-card c-alpha">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--lab-blue);">α · <span id="alphaKind"></span></div>
+              <div class="angle-big" id="alphaCardVal">60°</div>
+              <div id="alphaFracRow" style="font-size:0.88rem; color:var(--lab-muted);"></div>
+            </article>
+
+            <article class="angle-card c-beta">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--lab-teal);">β · <span id="betaKind"></span></div>
+              <div class="angle-big" id="betaCardVal">60°</div>
+              <div id="betaFracRow" style="font-size:0.88rem; color:var(--lab-muted);"></div>
+            </article>
+
+            <article class="angle-card c-gamma">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--lab-amber);">γ · <span id="gammaKind"></span></div>
+              <div class="angle-big" id="gammaCardVal">60°</div>
+              <div id="gammaFracRow" style="font-size:0.88rem; color:var(--lab-muted);"></div>
+            </article>
+          </div>
+
+          <!-- Step-by-step angle solving & exterior angle cards -->
+          <div class="card">
+            <h2 data-i18n="solvingTitle">Qádembe-qádem esaplaw hám sırtqı múyesh</h2>
+            <div class="solve-grid" id="solveCardsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEORY TAB -->
+    <section id="panelTheory" class="card" role="tabpanel" aria-labelledby="tabTheory" tabindex="0" hidden>
+      <h2 data-i18n="tabTheory">Teoriya</h2>
+      <p id="theoryIntro"></p>
+      <ul class="theory-list" id="theoryList"></ul>
+      <div class="card" style="margin-top: 0.75rem; background: var(--lab-surface-2);">
+        <h3 data-i18n="fracHeading">Bólshekler kórinisi (alım / bólim)</h3>
+        <p id="fracText" style="margin: 0;"></p>
+      </div>
+    </section>
+
+    <!-- EXPERIMENT TAB -->
+    <section id="panelExperiment" class="card" role="tabpanel" aria-labelledby="tabExperiment" tabindex="0" hidden>
+      <h2 data-i18n="tabExperiment">Tájiriybe</h2>
+      <p id="expIntro"></p>
+      <div class="action-strip">
+        <button type="button" id="expRecordNow" class="primary" data-i18n="recordExp">Jurnalǵa jazıw</button>
+        <button type="button" id="expCsvBtn">CSV</button>
+        <button type="button" id="expClearBtn" data-i18n="clearLog">Jurnaldı tazalaw</button>
+      </div>
+      <ol id="expLog"></ol>
+    </section>
+
+    <!-- TASKS TAB -->
+    <section id="panelTasks" class="card" role="tabpanel" aria-labelledby="tabTasks" tabindex="0" hidden>
+      <h2 data-i18n="tabTasks">Tapsırmalar</h2>
+      <ol class="task-list" id="taskList"></ol>
+    </section>
+
+    <!-- ASSESSMENT TAB -->
+    <section id="panelAssessment" class="card" role="tabpanel" aria-labelledby="tabAssessment" tabindex="0" hidden>
+      <h2 data-i18n="tabAssessment">Bilimdi tekseriw</h2>
+      <output id="quizSummaryText" aria-live="polite"></output>
+      <progress id="quizProgressBar" max="5" value="0"></progress>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TEACHER TAB -->
+    <section id="panelTeacher" class="card" role="tabpanel" aria-labelledby="tabTeacher" tabindex="0" hidden>
+      <h2 data-i18n="tabTeacher">Muǵallimge</h2>
+      <ul class="teacher-list" id="teacherList"></ul>
+    </section>
+
+    <footer>
+      <span>LAB-062 · Úshmúyeshliktiń ishki múyeshleri · MathKAA</span>
+      <button type="button" id="returnOriginBtn" hidden data-i18n="returnOrigin">Laboratoriyalarǵa qaytıw</button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+
+      // Pure mathematical & geometric helpers for LAB-062
+      const AngleSumMath = {
+        MIN_ANGLE: 15,
+        MAX_ANGLE: 145,
+
+        gcd(a, b) {
+          let x = Math.abs(Math.round(a));
+          let y = Math.abs(Math.round(b));
+          while (y !== 0) {
+            const t = y;
+            y = x % y;
+            x = t;
+          }
+          return Math.max(1, x);
+        },
+
+        // Express angle deg out of 180° as reduced numerator / denominator
+        fractionOf180(deg) {
+          const numRaw = Math.max(1, Math.min(179, Math.round(deg)));
+          const denRaw = 180;
+          const d = this.gcd(numRaw, denRaw);
+          return {
+            num: numRaw / d,
+            den: denRaw / d
+          };
+        },
+
+        // Compute third angle gamma = 180 - alpha - beta within geometric bounds
+        computeAngles(alphaDeg, betaDeg) {
+          const alpha = Math.max(this.MIN_ANGLE, Math.min(this.MAX_ANGLE, Math.round(alphaDeg)));
+          const maxBeta = Math.max(this.MIN_ANGLE, 180 - alpha - this.MIN_ANGLE);
+          const beta = Math.max(this.MIN_ANGLE, Math.min(maxBeta, Math.round(betaDeg)));
+          const gamma = 180 - alpha - beta;
+          // Exterior angle at C (adjacent to gamma): 180 - gamma = alpha + beta
+          const extGamma = alpha + beta;
+          return {
+            alpha,
+            beta,
+            gamma,
+            extGamma,
+            sum: alpha + beta + gamma
+          };
+        },
+
+        // Build triangle vertices A, B, C from interior angles alpha (at A), beta (at B), gamma (at C)
+        triangleFromAngles(alphaDeg, betaDeg, gammaDeg) {
+          const toRad = (d) => (d * Math.PI) / 180;
+          const aRad = toRad(alphaDeg);
+          const bRad = toRad(betaDeg);
+          // Place B at (0, 0), C at (baseLen, 0), A computed via law of sines
+          // In triangle ABC: angle at B is beta, angle at C is gamma, angle at A is alpha.
+          // Let AB = c, BC = a, AC = b. Using law of sines: c / sin(gamma) = b / sin(beta) = a / sin(alpha)
+          const baseA = 8.0;
+          const lenC = baseA * (Math.sin(toRad(gammaDeg)) / Math.max(0.08, Math.sin(aRad)));
+          const ax = lenC * Math.cos(bRad);
+          const ay = lenC * Math.sin(bRad);
+          return {
+            A: { x: ax, y: ay },
+            B: { x: 0, y: 0 },
+            C: { x: baseA, y: 0 }
+          };
+        },
+
+        angleKind(deg) {
+          if (deg < 90) return "acute";
+          if (deg === 90) return "right";
+          return "obtuse";
+        }
+      };
+
+      // Offline Web Audio API sound effects
+      const OfflineSound = (() => {
+        let ctx = null;
+        let muted = false;
+
+        function ensureCtx() {
+          if (muted) return null;
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!ctx) ctx = new AC();
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function playTone(freq, dur = 0.08, type = "sine", vol = 0.05) {
+          const ac = ensureCtx();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        return {
+          setMuted(m) { muted = Boolean(m); },
+          isMuted() { return muted; },
+          click() { playTone(540, 0.06, "triangle", 0.05); },
+          step() { playTone(680, 0.08, "sine", 0.055); },
+          chime180() {
+            playTone(587.33, 0.08, "triangle", 0.05);
+            setTimeout(() => playTone(880, 0.12, "triangle", 0.05), 80);
+          }
+        };
+      })();
+
+      const i18n = {
+        kaa: {
+          title: "Úshmúyeshliktiń ishki múyeshleri",
+          subtitle: "5, 7-klasslar · LAB-062 · α + β + γ = 180°",
+          tabTheory: "Teoriya",
+          tabSimulation: "Simulyaciya",
+          tabExperiment: "Tájiriybe",
+          tabTasks: "Tapsırmalar",
+          tabAssessment: "Bilimdi tekseriw",
+          tabTeacher: "Muǵallimge",
+          undo: "↶ Artqa",
+          redo: "↷ Aldıǵa",
+          reset: "Qayta",
+          random: "Tosınanlı",
+          toggleParallel: "Parallel tuwrı dálili",
+          recordExp: "Jurnalǵa jazıw",
+          clearLog: "Jurnaldı tazalaw",
+          returnOrigin: "Laboratoriyalarǵa qaytıw",
+          controlsTitle: "Múyeshlerdi basqarıw",
+          lockAlpha: "α tiykarǵı",
+          lockBeta: "β tiykarǵı",
+          angleA: "múyeshi",
+          angleB: "múyeshi",
+          gammaBounds: "γ múyeshi 180° qa tolıqtıradı (keminde 15°).",
+          presetsTitle: "Tayın úlgiler",
+          presetEq: "Teń tárepli (60°)",
+          presetRight: "Tuwrı múyeshli (90°)",
+          presetIso: "Teń qaptallı",
+          presetObtuse: "Dóńbes múyeshli",
+          dragHint: "α, β slayderlerin ózgertiń — γ múyeshi 180° qa sáykes avtomat túrde ózgeredi.",
+          sumBadgeOk: "α + β + γ = 180° ✓",
+          straightLineTitle: "180° jayıq múyesh (bóleklerdi biriktiriw)",
+          solvingTitle: "Qádembe-qádem esaplaw hám sırtqı múyesh",
+          kinds: {
+            acute: "Súyir múyesh (< 90°)",
+            right: "Tuwrı múyesh (= 90°)",
+            obtuse: "Dóńbes múyesh (> 90°)"
+          },
+          steps: [
+            "1-qádem: Berilgen α hám β ishki múyeshlerdi anıqlaw.",
+            "2-qádem: A tóbesinen BC tárepke parallel tuwrı sızıw (ishki almashınıwshı múyeshler).",
+            "3-qádem: γ = 180° − (α + β) formulası menen úshinshi múyeshti tabıw.",
+            "4-qádem: Sırtqı múyesh hám 180° jayıq múyesh teńligin tekseriw."
+          ],
+          solveCards: [
+            "Úshinshi múyesh (γ)",
+            "Qosındı teńligi",
+            "Sırtqı múyesh qásiyeti",
+            "Bólshek úlesi (180°)"
+          ],
+          theoryIntro: "Hár qanday úshmúyeshliktiń ishki múyeshleriniń qosındısı bárqulla 180° qa teń boladı:",
+          theoryList: [
+            "Tiykarǵı teorema: úshmúyeshliktiń ishki múyeshleriniń qosındısı 180° qa teń: α + β + γ = 180°.",
+            "Parallel tuwrı dálili: úshmúyeshliktiń bir tóbesinen qarsı tárepke parallel tuwrı ótkergende, ishki almashınıwshı múyeshler teńligi arqalı úsh múyesh bir jayıq múyesh (180°) qúraydı.",
+            "Úshinshi múyeshti tabıw: eger eki múyesh belgili bolsa, úshinshi múyesh γ = 180° − (α + β) dep tabıladı.",
+            "Sırtqı múyesh teoremasi: úshmúyeshliktiń sırtqı múyeshi oǵan qońsı bolmaǵan eki ishki múyeshiniń qosındısına teń."
+          ],
+          fracHeading: "Bólshekler kórinisi (alım / bólim)",
+          fracText: 'Mısalı, 60° múyesh jayıq múyeshtiń <span class="frac-box"><span class="num">1</span><span class="den">3</span></span> bólegin, al 90° tuwrı múyesh <span class="frac-box"><span class="num">1</span><span class="den">2</span></span> bólegin quraydı.',
+          expIntro: "α hám β múyeshlerin hár túrli mánislerge qoyıp, γ múyeshi qalay ózgeretuǵının baqlań hám natiyjelerdi CSV túrinde saqlań.",
+          taskList: [
+            "1. «Teń tárepli (60°)» úlgisin basıń: úsh ishki múyeshtiń de 60° qa teńligin tekseriń.",
+            "2. «Tuwrı múyeshli (90°)» úlgisinde bir múyesh 90° bolǵanda qalǵan ekewiniń qosındısı 90° bolıwın baqlań.",
+            "3. «Parallel tuwrı dálili» túymesin qosıp, kanvasttaǵı ishki almashınıwshı múyeshlerdi salıstırıń.",
+            "4. «Dóńbes múyeshli» úlgisinde bir múyesh 90° tan úlken bolǵanda ekinshi múyeshtiń qanday shekte bolıwın tekseriń."
+          ],
+          teacherList: [
+            "5-klass oquwshıları menen múyeshlerdi qosıw hám 180° tan alıw arqalı belgisiz múyeshti tabıwdı shınıqtırıń.",
+            "7-klass oquwshıları menen parallel tuwrı hám kesiwshi arqalı ishki almashınıwshı múyeshler dálilin talqılań.",
+            "180° jayıq múyesh sızıǵında α, β hám γ bólekleriniń biriktirilip kórsetiliwinen paydalanıń."
+          ],
+          quiz: [
+            ["Úshmúyeshliktiń eki múyeshi 55° hám 65° bolsa, úshinshi múyeshi neshe gradus?", ["60°", "120°", "70°"], 0, "180° − (55° + 65°) = 180° − 120° = 60°."],
+            ["Tuwrı múyeshli úshmúyeshliktiń bir súyir múyeshi 32° bolsa, ekinshi súyir múyeshi neshe gradus?", ["58°", "148°", "68°"], 0, "90° − 32° = 58° (sebebi 180° − 90° − 32° = 58°)."],
+            ["Teń tárepli úshmúyeshliktiń hárbir ishki múyeshi neshe gradus?", ["60°", "90°", "45°"], 0, "180° ÷ 3 = 60°."],
+            ["Úshmúyeshliktiń ishki múyeshleri 100°, 85° hám 10° bola ala ma?", ["Yaq, qosındısı 195°", "Awa, boladı", "Tek teń qaptallıda"], 0, "Ishki múyeshler qosındısı bárqulla 180° bolıwı kerek."],
+            ["Sırtqı múyesh oǵan qońsı bolmaǵan eki ishki múyeshke qalay baylanıslı?", ["Olarǵa teń", "Olarǵa qaraǵanda kishi", "180° tan úlken"], 0, "Sırtqı múyesh oǵan qońsı bolmaǵan eki ishki múyeshtiń qosındısına teń."]
+          ]
+        },
+        uz: {
+          title: "Uchburchakning ichki burchaklari",
+          subtitle: "5, 7-sinflar · LAB-062 · α + β + γ = 180°",
+          tabTheory: "Nazariya",
+          tabSimulation: "Simulyatsiya",
+          tabExperiment: "Tajriba",
+          tabTasks: "Topshiriqlar",
+          tabAssessment: "Bilimni tekshirish",
+          tabTeacher: "O‘qituvchiga",
+          undo: "↶ Ortga",
+          redo: "↷ Oldinga",
+          reset: "Qayta",
+          random: "Tasodifiy",
+          toggleParallel: "Parallel to‘g‘ri isboti",
+          recordExp: "Jurnalga yozish",
+          clearLog: "Jurnalni tozalash",
+          returnOrigin: "Laboratoriyalarga qaytish",
+          controlsTitle: "Burchaklarni boshqarish",
+          lockAlpha: "α asosiy",
+          lockBeta: "β asosiy",
+          angleA: "burchagi",
+          angleB: "burchagi",
+          gammaBounds: "γ burchagi 180° ga to‘ldiradi (kamida 15°).",
+          presetsTitle: "Tayyor namunalar",
+          presetEq: "Teng tomonli (60°)",
+          presetRight: "To‘g‘ri burchakli (90°)",
+          presetIso: "Teng yonli",
+          presetObtuse: "O‘tmas burchakli",
+          dragHint: "α, β slayderlarini o‘zgartiring — γ burchagi 180° ga mos avtomatik o‘zgaradi.",
+          sumBadgeOk: "α + β + γ = 180° ✓",
+          straightLineTitle: "180° yoyiq burchak (qismlarni birlashtirish)",
+          solvingTitle: "Bosqichma-bosqich hisoblash va tashqi burchak",
+          kinds: {
+            acute: "O‘tkir burchak (< 90°)",
+            right: "To‘g‘ri burchak (= 90°)",
+            obtuse: "O‘tmas burchak (> 90°)"
+          },
+          steps: [
+            "1-qadam: Berilgan α va β ichki burchaklarni aniqlash.",
+            "2-qadam: A uchidan BC tomonga parallel to‘g‘ri chizish (ichki almashinuvchi burchaklar).",
+            "3-qadam: γ = 180° − (α + β) formula bilan uchinchi burchakni topish.",
+            "4-qadam: Tashqi burchak va 180° yoyiq burchak tengligini tekshirish."
+          ],
+          solveCards: [
+            "Uchinchi burchak (γ)",
+            "Yig‘indi tengligi",
+            "Tashqi burchak xossasi",
+            "Kasr ulushi (180°)"
+          ],
+          theoryIntro: "Har qanday uchburchakning ichki burchaklari yig‘indisi doimo 180° ga teng bo‘ladi:",
+          theoryList: [
+            "Asosiy teorema: uchburchakning ichki burchaklari yig‘indisi 180° ga teng: α + β + γ = 180°.",
+            "Parallel to‘g‘ri isboti: uchburchak uchidan qarama-qarshi tomonga parallel to‘g‘ri o‘tkazilganda, ichki almashinuvchi burchaklar tengligi orqali uch burchak bir yoyiq burchak (180°) hosil qiladi.",
+            "Uchinchi burchakni topish: ikki burchak ma’lum bo‘lsa, uchinchisi γ = 180° − (α + β) ko‘rinishida topiladi.",
+            "Tashqi burchak teoremasi: uchburchakning tashqi burchagi unga qo‘shni bo‘lmagan ikki ichki burchagi yig‘indisiga teng."
+          ],
+          fracHeading: "Kasrlar ko‘rinishi (surat / maxraj)",
+          fracText: 'Masalan, 60° burchak yoyiq burchakning <span class="frac-box"><span class="num">1</span><span class="den">3</span></span> qismini, 90° to‘g‘ri burchak esa <span class="frac-box"><span class="num">1</span><span class="den">2</span></span> qismini tashkil etadi.',
+          expIntro: "α va β burchaklarini turli qiymatlarga o‘rnatib, γ burchagi qanday o‘zgarishini kuzating va natijalarni CSV ko‘rinishida saqlang.",
+          taskList: [
+            "1. «Teng tomonli (60°)» namunasini bosing: uchala ichki burchakning 60° ga tengligini tekshiring.",
+            "2. «To‘g‘ri burchakli (90°)» namunasida bir burchak 90° bo‘lganda qolgan ikkisining yig‘indisi 90° bo‘lishini kuzating.",
+            "3. «Parallel to‘g‘ri isboti» tugmasini yoqib, chizmadagi ichki almashinuvchi burchaklarni solishtiring.",
+            "4. «O‘tmas burchakli» namunasida bir burchak 90° dan katta bo‘lganda ikkinchi burchak qanday chegarada bo‘lishini tekshiring."
+          ],
+          teacherList: [
+            "5-sinf o‘quvchilari bilan burchaklarni qo‘shish va 180° dan ayirish orqali noma’lum burchakni topishni mashq qiling.",
+            "7-sinf o‘quvchilari bilan parallel to‘g‘ri va kesuvchi orqali ichki almashinuvchi burchaklar isbotini muhokama qiling.",
+            "180° yoyiq burchak chizig‘ida α, β va γ qismlarining yonma-yon joylashishidan foydalaning."
+          ],
+          quiz: [
+            ["Uchburchakning ikki burchagi 55° va 65° bo‘lsa, uchinchi burchagi necha gradus?", ["60°", "120°", "70°"], 0, "180° − (55° + 65°) = 180° − 120° = 60°."],
+            ["To‘g‘ri burchakli uchburchakning bir o‘tkir burchagi 32° bo‘lsa, ikkinchi o‘tkir burchagi necha gradus?", ["58°", "148°", "68°"], 0, "90° − 32° = 58° (chunki 180° − 90° − 32° = 58°)."],
+            ["Teng tomonli uchburchakning har bir ichki burchagi necha gradus?", ["60°", "90°", "45°"], 0, "180° ÷ 3 = 60°."],
+            ["Uchburchakning ichki burchaklari 100°, 85° va 10° bo‘la oladimi?", ["Yo‘q, yig‘indisi 195°", "Ha, bo‘ladi", "Faqat teng yonlida"], 0, "Ichki burchaklar yig‘indisi doimo 180° bo‘lishi kerak."],
+            ["Tashqi burchak unga qo‘shni bo‘lmagan ikki ichki burchakka qanday bog‘liq?", ["Ularga teng", "Ulardan kichik", "180° dan katta"], 0, "Tashqi burchak unga qo‘shni bo‘lmagan ikki ichki burchak yig‘indisiga teng."]
+          ]
+        },
+        ru: {
+          title: "Внутренние углы треугольника",
+          subtitle: "5, 7 классы · LAB-062 · α + β + γ = 180°",
+          tabTheory: "Теория",
+          tabSimulation: "Симуляция",
+          tabExperiment: "Эксперимент",
+          tabTasks: "Задания",
+          tabAssessment: "Проверка знаний",
+          tabTeacher: "Учителю",
+          undo: "↶ Назад",
+          redo: "↷ Вперёд",
+          reset: "Сбросить",
+          random: "Случайно",
+          toggleParallel: "Доказательство параллельной",
+          recordExp: "Записать в журнал",
+          clearLog: "Очистить журнал",
+          returnOrigin: "Вернуться к лабораториям",
+          controlsTitle: "Управление углами",
+          lockAlpha: "α основной",
+          lockBeta: "β основной",
+          angleA: "угол",
+          angleB: "угол",
+          gammaBounds: "Угол γ дополняет до 180° (не менее 15°).",
+          presetsTitle: "Готовые образцы",
+          presetEq: "Равносторонний (60°)",
+          presetRight: "Прямоугольный (90°)",
+          presetIso: "Равнобедренный",
+          presetObtuse: "Тупоугольный",
+          dragHint: "Меняйте ползунки α, β — угол γ автоматически пересчитывается до суммы 180°.",
+          sumBadgeOk: "α + β + γ = 180° ✓",
+          straightLineTitle: "Развёрнутый угол 180° (сборка углов)",
+          solvingTitle: "Пошаговый расчёт и внешний угол",
+          kinds: {
+            acute: "Острый угол (< 90°)",
+            right: "Прямой угол (= 90°)",
+            obtuse: "Тупой угол (> 90°)"
+          },
+          steps: [
+            "Шаг 1: Фиксация внутренних углов α и β.",
+            "Шаг 2: Проведение прямой через вершину A параллельно BC (накрест лежащие углы).",
+            "Шаг 3: Нахождение третьего угла по формуле γ = 180° − (α + β).",
+            "Шаг 4: Проверка внешнего угла и развёрнутого угла 180°."
+          ],
+          solveCards: [
+            "Третий угол (γ)",
+            "Равенство суммы",
+            "Свойство внешнего угла",
+            "Доля от 180°"
+          ],
+          theoryIntro: "Сумма внутренних углов любого треугольника всегда равна 180°:",
+          theoryList: [
+            "Основная теорема: сумма внутренних углов треугольника равна 180°: α + β + γ = 180°.",
+            "Доказательство через параллельную прямую: при проведении прямой через вершину параллельно противоположной стороне накрест лежащие углы образуют развёрнутый угол 180°.",
+            "Нахождение третьего угла: если известны два угла, третий равен γ = 180° − (α + β).",
+            "Теорема о внешнем угле: внешний угол треугольника равен сумме двух внутренних углов, не смежных с ним."
+          ],
+          fracHeading: "Оформление дробей (числитель / знаменатель)",
+          fracText: 'Например, угол 60° составляет <span class="frac-box"><span class="num">1</span><span class="den">3</span></span> развёрнутого угла, а прямой угол 90° — <span class="frac-box"><span class="num">1</span><span class="den">2</span></span> развёрнутого угла.',
+          expIntro: "Задавайте значения углов α и β, наблюдайте изменение угла γ и сохраняйте наблюдения в CSV.",
+          taskList: [
+            "1. Нажмите «Равносторонний (60°)»: проверьте, что все три угла равны 60°.",
+            "2. В образце «Прямоугольный (90°)» убедитесь, что сумма двух острых углов равна 90°.",
+            "3. Включите «Доказательство параллельной» и сравните накрест лежащие углы на чертеже.",
+            "4. В образце «Тупоугольный» проверьте границы второго угла при тупом угле > 90°."
+          ],
+          teacherList: [
+            "В 5 классе отрабатывайте нахождение неизвестного угла сложением и вычитанием из 180°.",
+            "В 7 классе обсуждайте доказательство суммы углов через накрест лежащие углы при параллельных прямых.",
+            "Используйте полосу 180° для наглядного объединения углов α, β и γ."
+          ],
+          quiz: [
+            ["Два угла треугольника равны 55° и 65°. Чему равен третий угол?", ["60°", "120°", "70°"], 0, "180° − (55° + 65°) = 180° − 120° = 60°."],
+            ["Один острый угол прямоугольного треугольника равен 32°. Чему равен второй острый угол?", ["58°", "148°", "68°"], 0, "90° − 32° = 58° (так как 180° − 90° − 32° = 58°)."],
+            ["Чему равен каждый внутренний угол равностороннего треугольника?", ["60°", "90°", "45°"], 0, "180° ÷ 3 = 60°."],
+            ["Могут ли внутренние углы треугольника быть равны 100°, 85° и 10°?", ["Нет, сумма равна 195°", "Да, могут", "Только в равнобедренном"], 0, "Сумма внутренних углов всегда должна равняться 180°."],
+            ["Как связан внешний угол треугольника с двумя не смежными с ним внутренними?", ["Равен их сумме", "Меньше их суммы", "Больше 180°"], 0, "Внешний угол равен сумме двух внутренних углов, не смежных с ним."]
+          ]
+        }
+      };
+
+      const ALLOWED_LANGS = new Set(["kaa", "uz", "ru"]);
+      const ALLOWED_THEMES = new Set(["light", "dark"]);
+
+      let state = {
+        lang: "kaa",
+        theme: "light",
+        alpha: 60,
+        beta: 60,
+        primary: "alpha",
+        showParallel: true,
+        step: 3,
+        playing: false,
+        speed: 1
+      };
+
+      const history = [];
+      const future = [];
+      const expLog = [];
+      const quizAnswers = new Map();
+      let playTimer = null;
+      let draggingVertex = null;
+      let lastCanvasGeom = null;
+
+      function cloneState() {
+        return {
+          lang: state.lang,
+          theme: state.theme,
+          alpha: state.alpha,
+          beta: state.beta,
+          primary: state.primary,
+          showParallel: state.showParallel,
+          step: state.step,
+          playing: false,
+          speed: state.speed
+        };
+      }
+
+      function pushHistory() {
+        history.push(cloneState());
+        if (history.length > 80) history.shift();
+        future.length = 0;
+      }
+
+      function applyPreset(presetKey) {
+        pushHistory();
+        if (presetKey === "equilateral") {
+          state.alpha = 60; state.beta = 60;
+        } else if (presetKey === "right3060") {
+          state.alpha = 30; state.beta = 90;
+        } else if (presetKey === "isosceles") {
+          state.alpha = 70; state.beta = 70;
+        } else if (presetKey === "obtuse") {
+          state.alpha = 35; state.beta = 110;
+        }
+        const computed = AngleSumMath.computeAngles(state.alpha, state.beta);
+        state.alpha = computed.alpha;
+        state.beta = computed.beta;
+        OfflineSound.chime180();
+        renderAll();
+      }
+
+      function randomizeAngles() {
+        pushHistory();
+        const a = Math.floor(Math.random() * 90) + 20; // 20..109
+        const maxB = Math.max(20, 180 - a - 20);
+        const b = Math.floor(Math.random() * (maxB - 20 + 1)) + 20;
+        const computed = AngleSumMath.computeAngles(a, b);
+        state.alpha = computed.alpha;
+        state.beta = computed.beta;
+        OfflineSound.chime180();
+        renderAll();
+      }
+
+      function stopPlayback() {
+        state.playing = false;
+        if (playTimer !== null) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        $("playPauseBtn").textContent = "▶";
+      }
+
+      function startPlayback() {
+        stopPlayback();
+        state.playing = true;
+        $("playPauseBtn").textContent = "⏸";
+        const intervalMs = Math.round(1300 / state.speed);
+        playTimer = setInterval(() => {
+          if (state.step < 3) {
+            state.step += 1;
+            OfflineSound.step();
+            renderSimulation();
+          } else {
+            stopPlayback();
+          }
+        }, intervalMs);
+      }
+
+      function togglePlayback() {
+        if (state.playing) {
+          stopPlayback();
+        } else {
+          if (state.step >= 3) state.step = 0;
+          startPlayback();
+        }
+      }
+
+      function drawAngleCanvas(ang) {
+        const canvas = $("angleCanvas");
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(320, Math.round(rect.width));
+        const h = Math.max(250, Math.round(rect.height));
+
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        const isDark = state.theme === "dark";
+        const bgCol = isDark ? "#0f172a" : "#f8fafc";
+        const gridCol = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.06)";
+        const textCol = isDark ? "#f8fafc" : "#0f172a";
+        const mutedCol = isDark ? "#94a3b8" : "#475569";
+        const blue = "#2563eb";
+        const teal = "#0d9488";
+        const amber = "#f59e0b";
+
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, w, h);
+
+        // Grid
+        ctx.strokeStyle = gridCol;
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx <= w; gx += 28) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy <= h; gy += 28) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        const rawV = AngleSumMath.triangleFromAngles(ang.alpha, ang.beta, ang.gamma);
+        const padX = 72;
+        const padTop = 64;
+        const padBottom = 56;
+        const minX = Math.min(rawV.A.x, rawV.B.x, rawV.C.x);
+        const maxX = Math.max(rawV.A.x, rawV.B.x, rawV.C.x);
+        const minY = Math.min(rawV.A.y, rawV.B.y, rawV.C.y);
+        const maxY = Math.max(rawV.A.y, rawV.B.y, rawV.C.y);
+
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+        const availW = Math.max(120, w - padX * 2);
+        const availH = Math.max(90, h - padTop - padBottom);
+        const scale = Math.min(availW / spanX, availH / spanY, 36);
+
+        const offsetX = (w - spanX * scale) / 2 - minX * scale;
+        const offsetY = h - padBottom + minY * scale;
+
+        const toScreen = (pt) => ({
+          x: offsetX + pt.x * scale,
+          y: offsetY - pt.y * scale
+        });
+
+        const sA = toScreen(rawV.A);
+        const sB = toScreen(rawV.B);
+        const sC = toScreen(rawV.C);
+        lastCanvasGeom = { A: sA, B: sB, C: sC, scale, offsetX, offsetY };
+
+        // Optional parallel line through A parallel to BC (horizontal in screen space)
+        if (state.showParallel && state.step >= 1) {
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.strokeStyle = isDark ? "rgba(245, 158, 11, 0.7)" : "rgba(37, 99, 235, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(24, sA.y);
+          ctx.lineTo(w - 24, sA.y);
+          ctx.stroke();
+          ctx.restore();
+
+          // Alternate interior angle arcs along the parallel line through A
+          // Left of A: angle equals beta; right of A: angle equals gamma
+          ctx.beginPath();
+          ctx.arc(sA.x, sA.y, 26, Math.PI - (ang.beta * Math.PI) / 180, Math.PI, false);
+          ctx.strokeStyle = teal;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(sA.x, sA.y, 26, 0, (ang.gamma * Math.PI) / 180, false);
+          ctx.strokeStyle = amber;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = "700 12px Inter, system-ui, sans-serif";
+          ctx.fillStyle = teal;
+          ctx.textAlign = "right";
+          ctx.fillText(`β'=${ang.beta}°`, sA.x - 32, sA.y - 6);
+          ctx.fillStyle = amber;
+          ctx.textAlign = "left";
+          ctx.fillText(`γ'=${ang.gamma}°`, sA.x + 32, sA.y - 6);
+        }
+
+        // Fill & outline triangle ABC
+        ctx.beginPath();
+        ctx.moveTo(sB.x, sB.y);
+        ctx.lineTo(sC.x, sC.y);
+        ctx.lineTo(sA.x, sA.y);
+        ctx.closePath();
+        ctx.fillStyle = isDark ? "rgba(37, 99, 235, 0.16)" : "rgba(37, 99, 235, 0.09)";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = blue;
+        ctx.stroke();
+
+        // Draw colored interior angle sectors
+        function drawSector(vertex, p1, p2, color) {
+          const a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+          const a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+          let diff = a2 - a1;
+          while (diff <= -Math.PI) diff += Math.PI * 2;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          const r = 24;
+          ctx.beginPath();
+          ctx.moveTo(vertex.x, vertex.y);
+          ctx.arc(vertex.x, vertex.y, r, a1, a2, diff < 0);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.globalAlpha = 0.28;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        drawSector(sA, sB, sC, blue);
+        drawSector(sB, sC, sA, teal);
+        drawSector(sC, sA, sB, amber);
+
+        // Angle degree labels
+        ctx.font = "800 13px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = blue;
+        ctx.fillText(`α = ${ang.alpha}°`, sA.x, sA.y + 38);
+
+        ctx.fillStyle = teal;
+        ctx.fillText(`β = ${ang.beta}°`, sB.x + 14, sB.y - 26);
+
+        ctx.fillStyle = amber;
+        ctx.fillText(`γ = ${ang.gamma}°`, sC.x - 14, sC.y - 26);
+
+        // Vertex handles A, B, C
+        [
+          { label: "A", pt: sA, col: blue },
+          { label: "B", pt: sB, col: teal },
+          { label: "C", pt: sC, col: amber }
+        ].forEach((v) => {
+          ctx.beginPath();
+          ctx.arc(v.pt.x, v.pt.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = v.col;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          ctx.fillStyle = textCol;
+          ctx.font = "800 13px Inter, system-ui, sans-serif";
+          ctx.fillText(v.label, v.pt.x, v.pt.y - 12);
+        });
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = mutedCol;
+        ctx.font = "600 12px Inter, system-ui, sans-serif";
+        ctx.fillText(`α + β + γ = ${ang.alpha}° + ${ang.beta}° + ${ang.gamma}° = 180°`, 12, 22);
+
+        ctx.restore();
+      }
+
+      function getCanvasPoint(evt) {
+        const rect = $("angleCanvas").getBoundingClientRect();
+        const cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      function onPointerDown(evt) {
+        if (!lastCanvasGeom) return;
+        const pt = getCanvasPoint(evt);
+        const dA = Math.hypot(pt.x - lastCanvasGeom.A.x, pt.y - lastCanvasGeom.A.y);
+        if (dA <= 26) {
+          pushHistory();
+          draggingVertex = "A";
+          $("angleCanvas").classList.add("dragging");
+        }
+      }
+
+      function onPointerMove(evt) {
+        if (!draggingVertex || !lastCanvasGeom) return;
+        if (evt.touches) evt.preventDefault();
+        const pt = getCanvasPoint(evt);
+        const { B, C } = lastCanvasGeom;
+        // Angle at B from vector BC to BA
+        const angB = Math.abs((Math.atan2(B.y - pt.y, pt.x - B.x) * 180) / Math.PI);
+        // Angle at C from vector CB to CA
+        const angC = Math.abs((Math.atan2(C.y - pt.y, C.x - pt.x) * 180) / Math.PI);
+
+        const nextBeta = Math.max(15, Math.min(135, Math.round(angB)));
+        const nextGamma = Math.max(15, Math.min(135, Math.round(angC)));
+        const nextAlpha = Math.max(15, Math.min(145, 180 - nextBeta - nextGamma));
+        const computed = AngleSumMath.computeAngles(nextAlpha, nextBeta);
+        state.alpha = computed.alpha;
+        state.beta = computed.beta;
+        renderSimulation();
+      }
+
+      function onPointerUp() {
+        if (draggingVertex) {
+          draggingVertex = null;
+          $("angleCanvas").classList.remove("dragging");
+          OfflineSound.click();
+        }
+      }
+
+      function fracHtml(deg) {
+        const f = AngleSumMath.fractionOf180(deg);
+        return `<span class="frac-box"><span class="num">${f.num}</span><span class="den">${f.den}</span></span> × 180°`;
+      }
+
+      function renderSimulation() {
+        const t = i18n[state.lang];
+        const ang = AngleSumMath.computeAngles(state.alpha, state.beta);
+        state.alpha = ang.alpha;
+        state.beta = ang.beta;
+
+        const maxBeta = Math.max(AngleSumMath.MIN_ANGLE, 180 - ang.alpha - AngleSumMath.MIN_ANGLE);
+        $("betaSlider").max = String(maxBeta);
+        $("alphaSlider").value = String(ang.alpha);
+        $("betaSlider").value = String(ang.beta);
+
+        $("alphaVal").textContent = `${ang.alpha}°`;
+        $("betaVal").textContent = `${ang.beta}°`;
+        $("gammaVal").textContent = `${ang.gamma}°`;
+        $("gammaBoundsNote").textContent = t.gammaBounds;
+
+        $("lockAlphaBtn").classList.toggle("primary", state.primary === "alpha");
+        $("lockAlphaBtn").setAttribute("aria-pressed", String(state.primary === "alpha"));
+        $("lockBetaBtn").classList.toggle("primary", state.primary === "beta");
+        $("lockBetaBtn").setAttribute("aria-pressed", String(state.primary === "beta"));
+        $("parallelBtn").setAttribute("aria-pressed", String(state.showParallel));
+
+        $("sumBadge").textContent = t.sumBadgeOk;
+        $("playerStepText").textContent = t.steps[state.step];
+
+        // 180° bar widths
+        $("segAlpha").style.width = `${(ang.alpha / 180) * 100}%`;
+        $("segBeta").style.width = `${(ang.beta / 180) * 100}%`;
+        $("segGamma").style.width = `${(ang.gamma / 180) * 100}%`;
+        $("segAlpha").textContent = ang.alpha >= 18 ? `${ang.alpha}°` : "";
+        $("segBeta").textContent = ang.beta >= 18 ? `${ang.beta}°` : "";
+        $("segGamma").textContent = ang.gamma >= 18 ? `${ang.gamma}°` : "";
+        $("straightFormula").textContent = `${ang.alpha}° + ${ang.beta}° + ${ang.gamma}° = 180°`;
+
+        // Three angle cards
+        $("alphaKind").textContent = t.kinds[AngleSumMath.angleKind(ang.alpha)];
+        $("betaKind").textContent = t.kinds[AngleSumMath.angleKind(ang.beta)];
+        $("gammaKind").textContent = t.kinds[AngleSumMath.angleKind(ang.gamma)];
+
+        $("alphaCardVal").textContent = `${ang.alpha}°`;
+        $("betaCardVal").textContent = `${ang.beta}°`;
+        $("gammaCardVal").textContent = `${ang.gamma}°`;
+
+        $("alphaFracRow").innerHTML = fracHtml(ang.alpha);
+        $("betaFracRow").innerHTML = fracHtml(ang.beta);
+        $("gammaFracRow").innerHTML = fracHtml(ang.gamma);
+
+        // Step-by-step solving & exterior angle cards
+        const cardData = [
+          `γ = 180° − (${ang.alpha}° + ${ang.beta}°) = ${ang.gamma}°`,
+          `${ang.alpha}° + ${ang.beta}° + ${ang.gamma}° = ${ang.sum}°`,
+          `γ<sub>sırtqı</sub> = α + β = ${ang.alpha}° + ${ang.beta}° = ${ang.extGamma}°`,
+          `γ / 180° → ${fracHtml(ang.gamma)}`
+        ];
+
+        const cards = t.solveCards.map((titleText, idx) => {
+          const div = document.createElement("div");
+          div.className = "solve-card" + (idx === state.step ? " active-step" : "");
+          const badge = document.createElement("div");
+          badge.className = "step-badge";
+          badge.textContent = titleText;
+          const body = document.createElement("div");
+          body.style.marginTop = "0.25rem";
+          body.style.fontWeight = "700";
+          body.innerHTML = cardData[idx];
+          div.append(badge, body);
+          return div;
+        });
+        $("solveCardsContainer").replaceChildren(...cards);
+
+        $("undoBtn").disabled = history.length === 0;
+        $("redoBtn").disabled = future.length === 0;
+
+        drawAngleCanvas(ang);
+      }
+
+      function renderExperimentLog() {
+        const items = expLog.map((row) => {
+          const li = document.createElement("li");
+          li.textContent = `${row.time} · α=${row.alpha}°, β=${row.beta}°, γ=${row.gamma}° (Sum = 180°)`;
+          return li;
+        });
+        $("expLog").replaceChildren(...items);
+      }
+
+      function recordExperiment() {
+        const ang = AngleSumMath.computeAngles(state.alpha, state.beta);
+        expLog.unshift({
+          time: new Date().toLocaleTimeString(),
+          alpha: ang.alpha,
+          beta: ang.beta,
+          gamma: ang.gamma
+        });
+        if (expLog.length > 50) expLog.pop();
+        OfflineSound.chime180();
+        renderExperimentLog();
+      }
+
+      function renderQuiz() {
+        const t = i18n[state.lang];
+        const qs = t.quiz;
+        const nodes = qs.map(([prompt, options, correctIdx, explanation], qIdx) => {
+          const card = document.createElement("div");
+          card.className = "quiz-card";
+          const h3 = document.createElement("h3");
+          h3.textContent = `${qIdx + 1}. ${prompt}`;
+          card.appendChild(h3);
+
+          const choices = document.createElement("div");
+          choices.className = "quiz-choices";
+
+          const fb = document.createElement("p");
+          fb.style.margin = "0.45rem 0 0";
+          fb.style.fontWeight = "600";
+
+          const picked = quizAnswers.get(qIdx);
+          if (picked !== undefined) {
+            fb.textContent = (picked === correctIdx ? "✓ " : "✗ ") + explanation;
+          }
+
+          options.forEach((optText, optIdx) => {
+            const label = document.createElement("label");
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `lab062_q_${qIdx}`;
+            radio.checked = picked === optIdx;
+            radio.onchange = () => {
+              quizAnswers.set(qIdx, optIdx);
+              if (optIdx === correctIdx) OfflineSound.chime180();
+              else OfflineSound.click();
+              renderQuiz();
+            };
+            label.append(radio, document.createTextNode(optText));
+            choices.appendChild(label);
+          });
+
+          card.append(choices, fb);
+          return card;
+        });
+
+        $("quizContainer").replaceChildren(...nodes);
+        $("quizProgressBar").value = quizAnswers.size;
+        let correctCount = 0;
+        quizAnswers.forEach((v, k) => {
+          if (qs[k] && v === qs[k][2]) correctCount += 1;
+        });
+        $("quizSummaryText").textContent = `${quizAnswers.size} / ${qs.length} · ✓ ${correctCount}`;
+      }
+
+      function renderStaticTexts() {
+        const t = i18n[state.lang];
+        document.documentElement.lang = state.lang;
+        document.title = `${t.title} · MathKAA`;
+        $("labTitle").textContent = t.title;
+        $("labSubtitle").textContent = t.subtitle;
+        $("dragHint").textContent = t.dragHint;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (t[key] !== undefined) el.textContent = t[key];
+        });
+
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
+        });
+
+        $("theoryIntro").textContent = t.theoryIntro;
+        $("theoryList").replaceChildren(...t.theoryList.map((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          return li;
+        }));
+        $("fracText").innerHTML = t.fracText;
+
+        $("expIntro").textContent = t.expIntro;
+        $("taskList").replaceChildren(...t.taskList.map((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          return li;
+        }));
+        $("teacherList").replaceChildren(...t.teacherList.map((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          return li;
+        }));
+
+        renderQuiz();
+      }
+
+      function renderAll() {
+        renderStaticTexts();
+        renderSimulation();
+      }
+
+      function initTabs() {
+        const tabs = [...document.querySelectorAll('[role="tab"]')];
+        function activate(tab) {
+          tabs.forEach((btn) => {
+            const active = btn === tab;
+            btn.setAttribute("aria-selected", String(active));
+            btn.tabIndex = active ? 0 : -1;
+            const panel = $(btn.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !active;
+          });
+          if (tab.id === "tabSimulation") renderSimulation();
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => {
+            OfflineSound.click();
+            activate(tab);
+          });
+          tab.addEventListener("keydown", (e) => {
+            const map = {
+              ArrowRight: (idx + 1) % tabs.length,
+              ArrowLeft: (idx - 1 + tabs.length) % tabs.length,
+              Home: 0,
+              End: tabs.length - 1
+            };
+            if (map[e.key] === undefined) return;
+            e.preventDefault();
+            activate(tabs[map[e.key]]);
+            tabs[map[e.key]].focus();
+          });
+        });
+      }
+
+      function setTheme(nextTheme) {
+        if (!ALLOWED_THEMES.has(nextTheme)) return;
+        state.theme = nextTheme;
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        const isDark = nextTheme === "dark";
+        $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+        $("themeBtn").setAttribute("aria-pressed", String(isDark));
+        renderSimulation();
+      }
+
+      function setLanguage(nextLang) {
+        if (!ALLOWED_LANGS.has(nextLang)) return;
+        state.lang = nextLang;
+        renderAll();
+      }
+
+      function initControls() {
+        initTabs();
+
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setLanguage(btn.dataset.lang);
+            OfflineSound.click();
+          });
+        });
+
+        $("soundBtn").addEventListener("click", () => {
+          const nextMute = !OfflineSound.isMuted();
+          OfflineSound.setMuted(nextMute);
+          $("soundBtn").textContent = nextMute ? "🔇" : "🔊";
+          $("soundBtn").setAttribute("aria-pressed", String(nextMute));
+          if (!nextMute) OfflineSound.click();
+        });
+
+        $("themeBtn").addEventListener("click", () => {
+          setTheme(state.theme === "dark" ? "light" : "dark");
+          OfflineSound.click();
+        });
+
+        $("fullscreenBtn").addEventListener("click", () => {
+          const root = $("labRoot");
+          if (document.fullscreenElement) {
+            document.exitFullscreen?.().catch(() => {});
+          } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              root.classList.toggle("is-maximized");
+            });
+          } else {
+            root.classList.toggle("is-maximized");
+          }
+          setTimeout(renderSimulation, 120);
+        });
+
+        $("lockAlphaBtn").addEventListener("click", () => {
+          state.primary = "alpha";
+          OfflineSound.click();
+          renderSimulation();
+        });
+
+        $("lockBetaBtn").addEventListener("click", () => {
+          state.primary = "beta";
+          OfflineSound.click();
+          renderSimulation();
+        });
+
+        $("alphaSlider").addEventListener("input", () => {
+          state.alpha = parseInt($("alphaSlider").value, 10);
+          const computed = AngleSumMath.computeAngles(state.alpha, state.beta);
+          state.alpha = computed.alpha;
+          state.beta = computed.beta;
+          renderSimulation();
+        });
+
+        $("betaSlider").addEventListener("input", () => {
+          state.beta = parseInt($("betaSlider").value, 10);
+          const computed = AngleSumMath.computeAngles(state.alpha, state.beta);
+          state.alpha = computed.alpha;
+          state.beta = computed.beta;
+          renderSimulation();
+        });
+
+        $("parallelBtn").addEventListener("click", () => {
+          state.showParallel = !state.showParallel;
+          OfflineSound.click();
+          renderSimulation();
+        });
+
+        document.querySelectorAll("[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+        });
+
+        $("undoBtn").addEventListener("click", () => {
+          if (!history.length) return;
+          stopPlayback();
+          future.push(cloneState());
+          state = history.pop();
+          setTheme(state.theme);
+          renderAll();
+          OfflineSound.click();
+        });
+
+        $("redoBtn").addEventListener("click", () => {
+          if (!future.length) return;
+          stopPlayback();
+          history.push(cloneState());
+          state = future.pop();
+          setTheme(state.theme);
+          renderAll();
+          OfflineSound.click();
+        });
+
+        $("resetBtn").addEventListener("click", () => {
+          pushHistory();
+          stopPlayback();
+          state.alpha = 60;
+          state.beta = 60;
+          state.showParallel = true;
+          state.step = 3;
+          OfflineSound.click();
+          renderSimulation();
+        });
+
+        $("randomBtn").addEventListener("click", randomizeAngles);
+
+        $("playPauseBtn").addEventListener("click", () => {
+          togglePlayback();
+          OfflineSound.step();
+        });
+
+        $("stepBackBtn").addEventListener("click", () => {
+          stopPlayback();
+          state.step = Math.max(0, state.step - 1);
+          OfflineSound.step();
+          renderSimulation();
+        });
+
+        $("stepFwdBtn").addEventListener("click", () => {
+          stopPlayback();
+          state.step = Math.min(3, state.step + 1);
+          OfflineSound.step();
+          renderSimulation();
+        });
+
+        document.querySelectorAll("[data-speed]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.speed = parseFloat(btn.dataset.speed);
+            document.querySelectorAll("[data-speed]").forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("primary", active);
+              b.setAttribute("aria-pressed", String(active));
+            });
+            if (state.playing) startPlayback();
+            OfflineSound.click();
+          });
+        });
+
+        $("saveExpBtn").addEventListener("click", recordExperiment);
+        $("expRecordNow").addEventListener("click", recordExperiment);
+        $("expClearBtn").addEventListener("click", () => {
+          expLog.length = 0;
+          renderExperimentLog();
+        });
+
+        $("expCsvBtn").addEventListener("click", () => {
+          const header = "time,alpha,beta,gamma,sum\n";
+          const body = expLog.map((r) => [r.time, r.alpha, r.beta, r.gamma, 180].join(",")).join("\n");
+          const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "LAB-062-experiment.csv";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        const canvas = $("angleCanvas");
+        canvas.addEventListener("mousedown", onPointerDown);
+        window.addEventListener("mousemove", onPointerMove);
+        window.addEventListener("mouseup", onPointerUp);
+        canvas.addEventListener("touchstart", onPointerDown, { passive: true });
+        window.addEventListener("touchmove", onPointerMove, { passive: false });
+        window.addEventListener("touchend", onPointerUp);
+
+        window.addEventListener("resize", renderSimulation);
+
+        const params = new URLSearchParams(window.location.search || "");
+        const qLang = params.get("lang");
+        const qTheme = params.get("theme");
+        if (ALLOWED_LANGS.has(qLang)) state.lang = qLang;
+        if (ALLOWED_THEMES.has(qTheme)) state.theme = qTheme;
+
+        const targetOrigin = window.location.origin === "null" ? "*" : window.location.origin;
+        const isEmbedded = window.parent !== window;
+        $("returnOriginBtn").hidden = !isEmbedded;
+        $("returnOriginBtn").addEventListener("click", () => {
+          if (isEmbedded) {
+            window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-062" }, targetOrigin);
+          }
+        });
+
+        window.addEventListener("message", (event) => {
+          if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+            return;
+          }
+          const data = event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "setLang" && ALLOWED_LANGS.has(data.lang)) {
+            setLanguage(data.lang);
+          } else if (data.type === "setTheme" && ALLOWED_THEMES.has(data.theme)) {
+            setTheme(data.theme);
+          }
+        });
+
+        setTheme(state.theme);
+        renderAll();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initControls);
+      } else {
+        initControls();
+      }
+    })();
+  </script>
+</body>
+</html>

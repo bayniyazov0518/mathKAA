@@ -879,7 +879,17 @@
     ["LAB-027", "./labs/lab_027.html"],
     ["LAB-028", "./labs/lab_028.html"],
     ["LAB-029", "./labs/lab_029.html"],
-    ["LAB-030", "./labs/lab_030.html"]
+    ["LAB-030", "./labs/lab_030.html"],
+    ["LAB-061", "./labs/lab_061.html"],
+    ["LAB-062", "./labs/lab_062.html"],
+    ["LAB-063", "./labs/lab_063.html"],
+    ["LAB-064", "./labs/lab_064.html"],
+    ["LAB-065", "./labs/lab_065.html"],
+    ["LAB-066", "./labs/lab_066.html"],
+    ["LAB-067", "./labs/lab_067.html"],
+    ["LAB-068", "./labs/lab_068.html"],
+    ["LAB-069", "./labs/lab_069.html"],
+    ["LAB-070", "./labs/lab_070.html"]
   ];
   for (const [id, file] of newStudios) {
     const lab = LABS_150.find(item => item.id === id);
