@@ -2,9 +2,47 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — ASM-001 Stage E
+
+- Codex, 2026-12-11. Stage E has owner approval for the ASM-001 release. Base `7fc101bbc377245967246e43ddf9e8f3d5c1cb68`, branch `codex/asm-001-assessment-professional`, worktree `C:/Users/user/.codex/worktrees/asm-001-assessment-professional/mathKAA`. The release pull request records the published head, review state and merge outcome.
+- See the [final QA and inventory](ASM-001_FINAL_QA.md), [release notes](ASM-001_RELEASE_NOTES.md) and [Antigravity handoff](ANTIGRAVITY_HANDOFF.md).
+- The final focused Chrome suites passed. The 1024 px LAB-003 test passed on an isolated retry after one timeout in the full suite. Both release workflows, deduplication, recovery, all 17 navigation entries and Bridge v1 were verified.
+- FND-003 owns the known shell `SecurityError` when all storage is denied. Independent linguistic sign-off, other browser engines, hosted CI and live migration were not tested.
+- Preserve both browser storage keys and the existing worktree. Keep the release scoped to ASM-001 and use GitHub’s PR checks and review status for its merge gate.
+
+## Historical handoff — ASM-001 Stage D
+
+- Codex, 2026-12-11. Stage D adds KAABaha Professional to the existing `diagnostics` route. Verified local and live baseline `7fc101bbc377245967246e43ddf9e8f3d5c1cb68`, branch `codex/asm-001-assessment-professional`, worktree `C:/Users/user/.codex/worktrees/asm-001-assessment-professional/mathKAA`. The work remains uncommitted.
+- Scope and exact paths are in [Stage D changed files](ASM-001.md#stage-d-changed-files). The workspace uses the shared assessment engine for quick grading, scale thresholds and rounding, rubric partial credit, written tasks and teacher review.
+- The new gradebook key is `mathkaa.kaabaha.v1`. Validated package import merges new IDs. Earlier gradebook scores keep their original scale and rubric snapshots. Existing assessment storage retains its format. Teacher reviews write a revision-checked update to the existing submitted attempt and preserve automatic scores.
+- Evidence is in [Stage D QA](ASM-001.md#stage-d-qa). The rubric lifecycle and actual KAASınaw-to-KAABaha route were exercised in Chrome. Legacy diagnostics retain all six questions, Bloom and old history. No persisted legacy data was migrated.
+- FND-003 remains pending. The shared shell throws a baseline `SecurityError` under complete storage denial. Scoped gradebook denial and quota failures show a warning and leave the current session usable.
+- Antigravity: follow [Stage D continuation](ASM-001.md#antigravity-continuation-after-stage-d) on local HTTP with isolated profiles. Reload KAASınaw to read shared updates. Await owner review before further implementation or Git operations.
+
+## Historical handoff — ASM-001 Stage C
+
+- Codex, 2026-12-11. Stage C integrates the KAASınaw Professional MVP on the preserved `constructor` route. Verified base `7fc101bbc377245967246e43ddf9e8f3d5c1cb68`, branch `codex/asm-001-assessment-professional`, worktree `C:/Users/user/.codex/worktrees/asm-001-assessment-professional/mathKAA`. The diff is uncommitted and FND-002 stays in its separate worktree.
+- Stage C files are `index.html`, `translations.js`, `locales/{kaa,uz,ru}.json`, `modules/kaa-sinaw/{professional.mjs,professional-views.mjs,professional.css}`, `tests/{kaasinaw-browser,kaaqural-browser}.mjs`, `TASKS.md`, `HANDOVER.md`, this handoff and [ASM-001.md](ASM-001.md).
+- The MVP saves editable test drafts, previews, manages the question bank, delivers eight question types, runs practice and timed exams, saves/resumes attempts, scores automatically and marks open work for review. The launch is lazy and the old games and KAABaha diagnostic routes and records are preserved. No live migration was performed.
+- PASS: focused Chrome workflows, all 17 navigation entries, the four game launches, legacy Bloom/history, all five widths in KAA/UZ/RU and Light/Dark, plus assessment-only storage denial. Read [Stage C QA](ASM-001.md#stage-c-qa) for the final regression results.
+- FAIL on baseline: denying the shell's browser storage getter reproduces `SecurityError` on startup. FND-003 remains pending. When only assessment storage is denied, the MVP warns and keeps changes in memory.
+- NOT TESTED in this stage: Stage D manual grading interface, symbolic/geometry controls, persisted legacy migration and other browser engines.
+- Antigravity: follow [Stage C continuation](ASM-001.md#antigravity-continuation-after-stage-c). Review on local HTTP and verify the legacy entry points. Await owner approval for Stage D and separate permission to migrate existing browser data.
+
+## Historical handoff — ASM-001 Stages A and B
+
+- Codex, 2026-12-10. Stage A legacy audit and Stage B standalone engine are ready for review. Base `7fc101bbc377245967246e43ddf9e8f3d5c1cb68`, verified against local and live `main`.
+- Branch `codex/asm-001-assessment-professional`. Worktree `C:/Users/user/.codex/worktrees/asm-001-assessment-professional/mathKAA`. FND-002 remains separate. ASM-001 edits are uncommitted.
+- Changed `modules/shared/assessment/{answers,attempt,grading,model,storage}.mjs`, `tests/assessment.mjs`, `tests/assessment-browser.mjs`, `TASKS.md`, `HANDOVER.md`, this handoff and [ASM-001 inventory and schema](ASM-001.md).
+- Engine covers validated definitions, stable-ID question conversion, ten answer types including manual open responses, deterministic ordering, timed attempts, weighted grading, rubrics, versioned JSON and an injected storage adapter. It is not mounted in the shared shell.
+- PASS: 11 engine test groups, focused Chromium persistence and storage-denial checks, workspace/static validation, LAB-001–005, 15 KAADoska unit regressions, all 17 navigation entries and KAAQural Bridge. See the [QA report](ASM-001.md#qa-results).
+- FAIL on baseline: existing shared shell startup throws SecurityError with browser storage denied. FND-003 owns shell fallback. The assessment adapter reports denial and stays usable independently.
+- NOT TESTED: future UI authoring, delivery, accessibility, printing and class workflows, direct-file route integration, symbolic/geometry validators and persisted-history migration. The two baseline routes are untouched and no legacy data was changed.
+- Antigravity: use [the continuation notes](ASM-001.md#antigravity-continuation) to extend the engine and coordinate shell ownership. Await explicit route/shell approval before Stage C. Keep KAASınaw games and KAABaha history available and handle migration under separate explicit approval.
+
 ---
 
-## Active Handoff
+## Previous Antigravity workspace snapshot
 
 - **Date:** 2026-12-09
 - **Last Agent:** Antigravity
@@ -91,7 +129,7 @@ Keep active handoffs compact (<40 lines). Update at the end of every coding sess
 ## Handoff Template (Copy for Next Session)
 
 ```markdown
-## Active Handoff
+## Previous Antigravity workspace snapshot
 - **Date:** YYYY-MM-DD
 - **Last Agent:** Codex | Antigravity
 - **Goal Completed:** <1–2 concise lines>

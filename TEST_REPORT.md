@@ -1,5 +1,9 @@
 # Test Report — MathKAA V3.3 (KAAQural Integrated & Full QA)
 
+## ASM-001 Stage E final QA
+
+See the [release candidate QA report](docs/ai/ASM-001_FINAL_QA.md) for both professional modules, final regression results, storage and locale verification, screenshots and the FND-003 baseline failure.
+
 ## KAAQural v3 Professional — Package 03
 
 Candidate branch: `feature/kaaqural-v3-pilot-001-005`. Verified base: `2625c6c`. All browser checks use the real MathKAA platform over local HTTP unless explicitly exercising offline direct-file launch.
