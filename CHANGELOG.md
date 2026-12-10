@@ -1,5 +1,12 @@
 # Changelog
 
+## ASM-001 / KAASınaw and KAABaha Professional (2026-12-11)
+
+- Added KAASınaw assessment authoring, timed delivery and automatic scoring, plus KAABaha rubric, written-work and manual review workflows.
+- Made repeated assessment and gradebook imports idempotent for equivalent tests and the same graded attempt revision. KAASınaw refreshes saved results after a teacher review.
+- Preserved existing routes, games, diagnostic history and Bridge v1. The shared shell storage-denial baseline is tracked in FND-003.
+- See the [release notes](docs/ai/ASM-001_RELEASE_NOTES.md), [final QA report](docs/ai/ASM-001_FINAL_QA.md) and [Antigravity handoff](docs/ai/ANTIGRAVITY_HANDOFF.md).
+
 ## KAAQural v3 Professional — Package 03 (2026-12-10)
 
 - QR-001–020 run as standalone tools with Karakalpak as the default and Uzbek and Russian available. Canonical IDs, URLs, the 48-entry registry order, and the legacy runtime are preserved.

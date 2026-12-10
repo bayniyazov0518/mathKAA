@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="styles/components.css" />
   <link rel="stylesheet" href="styles/animations.css" />
   <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
+  <link rel="stylesheet" href="modules/kaa-baha/professional.css" />
 </head>
 <body>
   <div class="mk-app">
@@ -591,13 +593,15 @@
 
       <!-- SECTION 4: Diagnostika va baholash -->
       <section id="section-diagnostics" class="view-section">
+        <div id="baha-professional" hidden></div>
+        <p id="baha-launch-notice" data-i18n="bahaMvp.localServer" hidden></p>
         <div class="section-head">
           <div class="section-title-wrap">
             <div class="section-logo-badge logo-diag" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/></svg>
             </div>
             <div>
-              <h1 data-i18n="diagnostics.title">Diagnostika va baholash</h1>
+              <h1 id="baha-legacy-diagnostics" tabindex="-1" data-i18n="diagnostics.title">Diagnostika va baholash</h1>
               <p class="section-desc" data-i18n="diagnostics.subtitle">
                 O‘quvchilarning vizual-grafik tushunish darajasini tezkor tekshirish va metodik tahlil olish
               </p>
@@ -625,13 +629,15 @@
 
       <!-- SECTION 5: Ámeliy Sınaw (Interaktiv Oyınlar & Metodik Konstruktor) -->
       <section id="section-constructor" class="view-section">
+        <div id="sinaw-professional"></div>
+        <p id="sinaw-launch-notice" data-i18n="sinawMvp.localServer" hidden></p>
         <div class="section-head">
           <div class="section-title-wrap">
             <div class="section-logo-badge section-logo-practice" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="18" cy="13" r="1.1" fill="currentColor"/></svg>
             </div>
             <div>
-              <h1 data-i18n="constructor.title">Ámeliy Sınaw</h1>
+              <h1 id="sinaw-legacy-games" tabindex="-1" data-i18n="constructor.title">Ámeliy Sınaw</h1>
               <p class="section-desc" data-i18n="constructor.subtitle">
                 Interaktiv matematikalıq oyınlar (.html fayllar), 45 minutlıq sabaq generatorı hám sabaq konstruktorı maydanı
               </p>
@@ -988,5 +994,51 @@
   <script defer src="modules/kaa-qural/catalog-host.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="app.js"></script>
+  <script type="module">
+    const notice = document.getElementById("sinaw-launch-notice");
+    if (location.protocol === "file:") {
+      notice.hidden = false;
+    } else {
+      const section = document.getElementById("section-constructor");
+      const launch = () => {
+        if (!section.classList.contains("active")) return;
+        observer.disconnect();
+        import("./modules/kaa-sinaw/professional.mjs").catch(error => {
+          notice.dataset.i18n = "sinawMvp.loadError";
+          const language = window.TRANSLATIONS[document.documentElement.lang] || window.TRANSLATIONS.kaa;
+          notice.textContent = language.sinawMvp.loadError;
+          notice.hidden = false;
+          console.error(error);
+        });
+      };
+      const observer = new MutationObserver(launch);
+      observer.observe(section, { attributes: true, attributeFilter: ["class"] });
+      launch();
+    }
+  </script>
+  <script type="module">
+    const notice = document.getElementById("baha-launch-notice");
+    if (location.protocol === "file:") {
+      notice.hidden = false;
+    } else {
+      const section = document.getElementById("section-diagnostics");
+      const launch = () => {
+        if (!section.classList.contains("active")) return;
+        observer.disconnect();
+        import("./modules/kaa-baha/professional.mjs").then(() => {
+          document.getElementById("baha-professional").hidden = false;
+        }).catch(error => {
+          notice.dataset.i18n = "bahaMvp.loadError";
+          const language = window.TRANSLATIONS[document.documentElement.lang] || window.TRANSLATIONS.kaa;
+          notice.textContent = language.bahaMvp.loadError;
+          notice.hidden = false;
+          console.error(error);
+        });
+      };
+      const observer = new MutationObserver(launch);
+      observer.observe(section, { attributes: true, attributeFilter: ["class"] });
+      launch();
+    }
+  </script>
 </body>
 </html>

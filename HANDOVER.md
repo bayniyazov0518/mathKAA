@@ -1,6 +1,10 @@
 # MathKAA handover
 
-## Current work
+## Current handoff — ASM-001 Stage E
+
+See [active ASM-001 handoff](docs/ai/HANDOFF.md#active-handoff--asm-001-stage-e) for the worktree, test evidence and owner-approved ASM-001 release scope. The [legacy inventory and schema](docs/ai/ASM-001.md) records how to continue the assessment work.
+
+## Historical LAB-001 work
 
 - Date: 2026-12-08
 - Agent: Codex
