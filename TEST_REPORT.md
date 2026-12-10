@@ -13,6 +13,8 @@ Candidate branch: `feature/kaaqural-v3-pilot-001-005`. Verified base: `2625c6c`.
 | `node tests/kaaqural-browser.mjs` | PASS | 42 Chromium groups. Offline QR-001–020, 58 calculator cases, 26 formula cases, twelve sender transfers, rejection/ACK lifecycle, transforms and project reopening. |
 | `node tests/browser.mjs` | PASS | 105 Chromium cases across 360, 768, 1024, 1440 and 1920 px. KAADoska v4 and LAB-001–005 browser workflows passed. |
 
+On the first Ubuntu CI run, the platform suite passed and the focused suite flagged synthetic microphone capture, QR-007 confirmation timing, and a download timeout. The follow-up scopes microphone permission to the loopback origin, uses the fake-device prompt, waits for the QR-007 roster to apply, and checks each export in a fresh browser page with tool-specific error output.
+
 Physical microphone and touch hardware, Firefox/Safari, and deployed microphone permissions were not tested. Chrome uses a synthetic microphone and emulated touch. Bridge transfer requires an initialized board and a supported same-origin tool frame. Graph root finding samples a finite interval.
 
 ## LAB-001 verification — 2026-12-08

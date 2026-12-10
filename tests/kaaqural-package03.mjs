@@ -126,15 +126,25 @@ export async function runPackage03({ page, origin, check, screenshot, context })
         continue;
       }
       for(const ext of ['svg','png']){
-        const [download]=await Promise.all([
-          page.waitForEvent('download',{timeout:5000}),page.locator('#'+ext).click()
-        ]);
-        const bytes=await readFile(await download.path());
-        if(ext==='png')assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',p(tool));
-        else assert(await page.evaluate(source=>{
-          const doc=new DOMParser().parseFromString(source,'image/svg+xml');
-          return doc.documentElement.localName==='svg'&&!doc.querySelector('parsererror');
-        },bytes.toString()),p(tool));
+        const exportPage=await context.newPage();
+        try {
+          await exportPage.goto(url(tool));
+          if(setup[tool])await exportPage.evaluate(setup[tool]);
+          const [download]=await Promise.all([
+            exportPage.waitForEvent('download',{timeout:8000}),exportPage.locator('#'+ext).click()
+          ]);
+          const bytes=await readFile(await download.path());
+          if(ext==='png')assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',p(tool));
+          else assert(await exportPage.evaluate(source=>{
+            const doc=new DOMParser().parseFromString(source,'image/svg+xml');
+            return doc.documentElement.localName==='svg'&&!doc.querySelector('parsererror');
+          },bytes.toString()),p(tool));
+        } catch (error) {
+          const status=await exportPage.locator('#status').textContent({timeout:500}).catch(()=> '');
+          throw new Error(p(tool)+' '+ext.toUpperCase()+' download '+status,{cause:error});
+        } finally {
+          await exportPage.close();
+        }
       }
       if(tool===12){
         await page.locator('#new').click();

@@ -370,14 +370,20 @@ async function run(browser, origin) {
   });
 
   await check('QR-005 granted Chromium media stream ends when the dock closes', async () => {
-    const media = await browser.newContext({ permissions: ['microphone'] });
+    const media = await browser.newContext();
     try {
+      await media.grantPermissions(['microphone'], { origin });
       await media.addInitScript(() => {
         if (!navigator.mediaDevices) return;
         const request = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
         navigator.mediaDevices.getUserMedia = async options => {
-          window.pilotMediaStream = await request(options);
-          return window.pilotMediaStream;
+          try {
+            window.pilotMediaStream = await request(options);
+            return window.pilotMediaStream;
+          } catch (error) {
+            window.pilotMediaError = error.name + ': ' + error.message;
+            throw error;
+          }
         };
       });
       const parent = await media.newPage();
@@ -390,7 +396,9 @@ async function run(browser, origin) {
       const resource = await iframe.contentFrame();
       assert(await resource.evaluate(() => isSecureContext));
       await resource.locator('#mic').click();
-      await resource.waitForFunction(() => window.pilotMediaStream?.getAudioTracks()[0]?.readyState === 'live');
+      await resource.waitForFunction(() => window.pilotMediaStream || window.pilotMediaError);
+      assert.equal(await resource.evaluate(() => window.pilotMediaError), undefined, 'Synthetic microphone permission');
+      assert.equal(await resource.evaluate(() => pilotMediaStream.getAudioTracks()[0].readyState), 'live');
       assert.equal(await resource.evaluate(() => pilotMediaStream.getVideoTracks().length), 0);
       await parent.evaluate(() => KAAQuralHost.close());
       await resource.waitForFunction(() => pilotMediaStream.getAudioTracks()[0].readyState === 'ended');
@@ -425,7 +433,7 @@ try {
   browser = await chromium.launch({
     headless: true,
     executablePath: process.env.QA_BROWSER_EXECUTABLE,
-    args: ['--use-fake-device-for-media-stream']
+    args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
   });
   await run(browser, 'http://127.0.0.1:' + server.address().port);
 } finally {

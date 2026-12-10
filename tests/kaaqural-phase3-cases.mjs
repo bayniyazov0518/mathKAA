@@ -54,6 +54,7 @@ export async function runPhase3({ browser, context, origin, page, id, openDirect
     await id('names').fill('Ada\nAli\nAynur');
     await id('apply').click();
     await id('confirmAccept').click();
+    await id('total').filter({ hasText: /^3$/ }).waitFor();
     await id('rows').fill('1');
     await id('cols').fill('2');
     await id('resize').click();
