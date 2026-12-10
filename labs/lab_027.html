@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Bayniyazov Abdikadir — MathKAA">
+<meta name="description" content="LAB-027: Qısqa kóbeytiw formulaları (7-klass) — MathKAA interaktiv matematika laboratoriyası">
+<meta name="mathkaa-lab-id" content="LAB-027">
+<meta name="mathkaa-lab-grade" content="7">
+<title>LAB-027 — Qısqasha kóbeytiw formulaları | MathKAA</title>
+<style>
+/* ==================== MathKAA Design Tokens (LAB-027) ==================== */
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-soft: rgba(37, 99, 235, 0.12);
+  --teal: #0D9488;
+  --teal-soft: rgba(13, 148, 136, 0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.14);
+  --slate: #0F172A;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --shadow: 0 8px 26px rgba(15, 23, 42, 0.07);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #070E1A;
+  --surface: #0F172A;
+  --surface-alt: #1E293B;
+  --border: #334155;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --primary-soft: rgba(37, 99, 235, 0.24);
+  --teal-soft: rgba(13, 148, 136, 0.24);
+  --amber-soft: rgba(245, 158, 11, 0.24);
+  --danger-soft: rgba(220, 38, 38, 0.24);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Stacked Numerator / Denominator Fraction Blocks (.frac-box) */
+.frac-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.22em;
+  line-height: 1.12;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.frac-box .num {
+  padding: 0.04em 0.34em 0.14em;
+  border-bottom: 2px solid currentColor;
+  text-align: center;
+  min-width: 1.5em;
+}
+.frac-box .den {
+  padding: 0.14em 0.34em 0.04em;
+  text-align: center;
+  min-width: 1.5em;
+}
+.frac-sign {
+  display: inline-block;
+  vertical-align: middle;
+  font-weight: 800;
+  margin-right: 0.08em;
+}
+.math-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.28em;
+  vertical-align: middle;
+}
+
+/* Header & Navigation */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+.topbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.brand-title h1 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.brand-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.grade-pill {
+  background: var(--amber-soft);
+  color: #B45309;
+  font-weight: 700;
+  padding: 0.08rem 0.52rem;
+  border-radius: 999px;
+}
+[data-theme="dark"] .grade-pill {
+  color: #FCD34D;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.lang-group {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.36rem 0.6rem;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.lang-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.68rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  transition: 0.15s ease;
+}
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.icon-btn.active-sound {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+/* 6-Tab Accessible Navigation */
+.tabs-wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.68rem 1rem;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: 0.15s ease;
+}
+.tab-btn:hover { color: var(--primary); }
+.tab-btn[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Layout & Cards */
+.main-wrap {
+  max-width: 1380px;
+  margin: 1.15rem auto 2.5rem;
+  padding: 0 1rem;
+}
+.tab-panel { display: none; }
+.tab-panel.active {
+  display: block;
+  animation: fadeUp 0.2s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.04rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.sim-grid {
+  display: grid;
+  grid-template-columns: 365px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
+/* Formula Mode Selector */
+.formula-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+  background: var(--surface-alt);
+  padding: 0.35rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 0.95rem;
+}
+.f-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+  min-height: 42px;
+  transition: 0.15s ease;
+}
+.f-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.f-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+
+/* Sliders & Presets */
+.ctrl-group {
+  margin-bottom: 0.9rem;
+  padding: 0.72rem 0.82rem;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ctrl-val {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+.preset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.48rem 0.58rem;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 40px;
+  transition: 0.15s ease;
+}
+.preset-btn:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 780px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 460px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 0.75rem 0.85rem;
+  border-top: 4px solid var(--primary);
+}
+.kpi-card.teal { border-top-color: var(--teal); }
+.kpi-card.amber { border-top-color: var(--amber); }
+.kpi-card.slate { border-top-color: var(--slate); }
+[data-theme="dark"] .kpi-card.slate { border-top-color: #60A5FA; }
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.kpi-val {
+  font-size: 1.16rem;
+  font-weight: 800;
+  margin-top: 0.28rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.22rem;
+}
+
+/* Visual Models Stack & Step Player */
+.models-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.model-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.model-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.model-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+.player-box {
+  background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.p-btn {
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9px;
+  cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.p-btn.alt {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+@media (max-width: 860px) {
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .steps-grid { grid-template-columns: 1fr; }
+}
+.step-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 11px;
+  padding: 0.68rem 0.75rem;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: 0.18s ease;
+}
+.step-card.active {
+  border-color: var(--primary);
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.18);
+}
+.step-card.done {
+  opacity: 0.96;
+  border-color: var(--teal);
+}
+.step-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+.step-text {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+/* Theory, Tasks, Quiz, Teacher */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.formula-box {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  padding: 0.8rem 1rem;
+  border-radius: 0 10px 10px 0;
+  margin: 0.6rem 0;
+  font-weight: 700;
+}
+.formula-box.teal { border-left-color: var(--teal); }
+.formula-box.amber { border-left-color: var(--amber); }
+
+table.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+}
+table.lab-table th, table.lab-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+table.lab-table th {
+  background: var(--surface-alt);
+  font-weight: 800;
+}
+
+.task-item, .quiz-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow);
+}
+.quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+@media (max-width: 600px) {
+  .quiz-opts { grid-template-columns: 1fr; }
+}
+.opt-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 0.58rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.opt-btn:hover { border-color: var(--primary); }
+.opt-btn.correct {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.opt-btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.msg-box {
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-top: 0.45rem;
+}
+.msg-box.ok { color: var(--teal); }
+.msg-box.err { color: var(--danger); }
+
+.num-inp {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0.48rem 0.68rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 140px;
+  min-height: 40px;
+}
+.act-btn {
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  min-height: 40px;
+}
+.act-btn.teal { background: var(--teal); }
+.act-btn.amber { background: var(--amber); color: #0F172A; }
+
+.lab-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <div class="brand-badge">MathKAA · LAB-027</div>
+      <div class="brand-title">
+        <h1 id="labTitle">Qısqasha kóbeytiw formulaları</h1>
+        <div class="brand-meta">
+          <span id="labSlogan">Kór. Analizle. Anıqla.</span>
+          <span>·</span>
+          <span class="grade-pill" id="labGrade">7-klass</span>
+          <span>·</span>
+          <span id="labCat">04 · Algebra hám kóp aǵzalılar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+      <button type="button" class="icon-btn active-sound" id="soundBtn" aria-pressed="true">
+        <span id="soundIcon">🔊</span> <span id="soundTxt">Dawıs</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn">
+        <span id="themeIcon">🌙</span> <span id="themeTxt">Tema</span>
+      </button>
+      <button type="button" class="icon-btn" id="resetBtn">
+        <span>↺</span> <span id="resetTxt">Tazalaw</span>
+      </button>
+      <button type="button" class="icon-btn" id="fsBtn">
+        <span>⛶</span> <span id="fsTxt">Tolıq ekran</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="tabs-wrap" role="tablist" aria-label="Studio tabs">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sim" id="tabSim">Simulyaciya</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="theory" id="tabTheory">Teoriya</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exp" id="tabExp">Tájiriybe</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tasks" id="tabTasks">Tapsırmalar</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz" id="tabQuiz">Bahalaw</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="teacher" id="tabTeacher">Muǵallim</button>
+  </nav>
+</header>
+
+<main class="main-wrap">
+  <!-- TAB 1: SIMULATION -->
+  <section class="tab-panel active" id="panel-sim" role="tabpanel">
+    <div class="kpi-grid" id="kpiStrip"></div>
+
+    <div class="sim-grid">
+      <!-- Left Controls -->
+      <aside class="card">
+        <div class="card-title">
+          <span id="ctrlTitle">Basqarıw paneli</span>
+        </div>
+
+        <div class="formula-tabs" role="group" id="formulaGroup">
+          <button type="button" class="f-btn active" data-f="sumSq">(a + b)²</button>
+          <button type="button" class="f-btn" data-f="diffSq">(a − b)²</button>
+          <button type="button" class="f-btn" data-f="sqDiff">a² − b²</button>
+          <button type="button" class="f-btn" data-f="sumCube">(a + b)³</button>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="aSlider" id="lblA">a ózgeriwshisi</label>
+            <span class="ctrl-val" id="valA">5</span>
+          </div>
+          <input type="range" id="aSlider" min="1" max="9" step="1" value="5">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="bSlider" id="lblB">b ózgeriwshisi</label>
+            <span class="ctrl-val" id="valB">2</span>
+          </div>
+          <input type="range" id="bSlider" min="1" max="8" step="1" value="2">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="denSlider" id="lblDen">Bólim (m) qısqartıw ushın</label>
+            <span class="ctrl-val" id="valDen">a + b</span>
+          </div>
+          <input type="range" id="denSlider" min="0" max="3" step="1" value="0">
+        </div>
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--text-muted);margin-bottom:0.35rem;" id="lblPresets">
+          Tez sınaw jaǵdayları:
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </aside>
+
+      <!-- Right Models & Animation Player -->
+      <div class="models-stack">
+        <!-- Step-by-Step Animation Player -->
+        <div class="player-box">
+          <div class="card-title" style="margin-bottom:0.5rem;">
+            <span id="playerTitle">🎬 Qádemli animaciya pleyeri (4 basqısh)</span>
+            <span id="stepCounter" style="font-size:0.84rem;font-weight:800;color:var(--primary);">4 / 4</span>
+          </div>
+          <div class="player-bar">
+            <button type="button" class="p-btn alt" id="prevStepBtn">⏮</button>
+            <button type="button" class="p-btn" id="playBtn">▶ <span id="playTxt">Baslaw</span></button>
+            <button type="button" class="p-btn alt" id="nextStepBtn">⏭</button>
+            <input type="range" id="stepRange" min="1" max="4" step="1" value="4" style="max-width:160px;margin-left:auto;" aria-label="Step slider">
+          </div>
+          <div class="steps-grid" id="stepsGrid"></div>
+        </div>
+
+        <!-- Model 1: Geometric Area / Square Dissection Model -->
+        <div class="model-card">
+          <div class="model-head">
+            <strong id="m1Title">1-model: Geometriyalıq maydan hám kvadrat bólimleri</strong>
+            <span class="model-badge" id="m1Badge">a hám b kesindileri</span>
+          </div>
+          <div class="svg-wrap" id="svgGeoStage"></div>
+        </div>
+
+        <!-- Model 2: Algebraic Expansion & Fraction Simplification -->
+        <div class="model-card">
+          <div class="model-head">
+            <strong id="m2Title">2-model: Kóp aǵzalıge ashıw hám alım/bólim qısqartıwı</strong>
+            <span class="model-badge" id="m2Badge">Alım / Bólim</span>
+          </div>
+          <div class="svg-wrap" id="svgAlgStage"></div>
+        </div>
+
+        <!-- Model 3: Identity Balance & Term Bar Comparison -->
+        <div class="model-card">
+          <div class="model-head">
+            <strong id="m3Title">3-model: Shep hám oń tárep teńbe-teńlik tárezisı</strong>
+            <span class="model-badge" id="m3Badge">LHS = RHS</span>
+          </div>
+          <div class="svg-wrap" id="svgBalStage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: THEORY -->
+  <section class="tab-panel" id="panel-theory" role="tabpanel">
+    <div class="two-col" id="theoryGrid"></div>
+  </section>
+
+  <!-- TAB 3: EXPERIMENT -->
+  <section class="tab-panel" id="panel-exp" role="tabpanel">
+    <div class="card">
+      <div class="card-title">
+        <span id="expTitle">Laboratoriyalıq tájiriybe kestesi</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="act-btn teal" id="addTrialBtn">+ Házirgi mánisti jazıw</button>
+          <button type="button" class="act-btn" id="csvTrialBtn">CSV júklew</button>
+          <button type="button" class="act-btn amber" id="clearTrialBtn">Tazalaw</button>
+        </div>
+      </div>
+      <p id="expDesc" style="margin-top:0;color:var(--text-muted);font-size:0.9rem;"></p>
+      <div style="overflow-x:auto;">
+        <table class="lab-table">
+          <thead><tr id="expHead"></tr></thead>
+          <tbody id="expBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TASKS -->
+  <section class="tab-panel" id="panel-tasks" role="tabpanel">
+    <div id="tasksList"></div>
+  </section>
+
+  <!-- TAB 5: ASSESSMENT -->
+  <section class="tab-panel" id="panel-quiz" role="tabpanel">
+    <div class="card" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+      <div>
+        <strong id="quizTitle">Bilimdi tekseriw testi (6 soraw)</strong>
+        <div id="quizScore" style="font-size:0.88rem;color:var(--text-muted);">Nátiyje: 0 / 6</div>
+      </div>
+      <button type="button" class="act-btn" id="quizResetBtn">Testti qayta baslaw</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 6: TEACHER -->
+  <section class="tab-panel" id="panel-teacher" role="tabpanel">
+    <div class="two-col" id="teacherGrid"></div>
+  </section>
+
+  <footer class="lab-footer">
+    MathKAA · KAALab v1.1.0 · Bayniyazov Abdikadir · LAB-027: Qısqasha kóbeytiw formulaları (7-klass)
+  </footer>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==================== Math & Fraction Utilities ==================== */
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function fracHTML(num, den, signStr) {
+    const s = signStr ? `<span class="frac-sign">${signStr}</span>` : '';
+    return `${s}<span class="frac-box" aria-label="${signStr || ''}${num} / ${den}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  /* ==================== Offline Web Audio Sound Engine ==================== */
+  const SoundFX = {
+    enabled: true,
+    ctx: null,
+    getCtx() {
+      if (!this.enabled) return null;
+      if (!this.ctx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) this.ctx = new Ctx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    },
+    play(freq, dur = 0.1, type = 'sine', vol = 0.075, delay = 0) {
+      const ctx = this.getCtx();
+      if (!ctx) return;
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    },
+    tick(n = 5) {
+      this.play(300 + (n % 12) * 35, 0.055, 'triangle', 0.045);
+    },
+    step(s) {
+      const scale = [392, 440, 523.25, 659.25];
+      this.play(scale[(s - 1) % 4], 0.14, 'sine', 0.075);
+    },
+    ok() {
+      this.play(523.25, 0.11, 'triangle', 0.08, 0);
+      this.play(659.25, 0.11, 'triangle', 0.08, 0.09);
+      this.play(783.99, 0.18, 'triangle', 0.09, 0.18);
+    },
+    err() {
+      this.play(230, 0.16, 'sawtooth', 0.055, 0);
+      this.play(185, 0.22, 'sawtooth', 0.055, 0.12);
+    }
+  };
+
+  /* ==================== Localization (kaa / uz / ru) ==================== */
+  const DICT = {
+    kaa: {
+      title: 'Qısqasha kóbeytiw formulaları',
+      slogan: 'Kór. Analizle. Anıqla.',
+      grade: '7-klass',
+      cat: '04 · Algebra hám kóp aǵzalılar',
+      sound: 'Dawıs',
+      theme: 'Tema',
+      reset: 'Tazalaw',
+      fs: 'Tolıq ekran',
+      tabs: {
+        sim: 'Simulyaciya',
+        theory: 'Teoriya',
+        exp: 'Tájiriybe',
+        tasks: 'Tapsırmalar',
+        quiz: 'Bahalaw',
+        teacher: 'Muǵallim'
+      },
+      ctrlTitle: 'Basqarıw paneli',
+      lblA: 'a ózgeriwshisi',
+      lblB: 'b ózgeriwshisi',
+      lblDen: 'Bólim (m) qısqartıw ushın',
+      denOptions: ['a + b', 'a − b', 'a² + ab + b²', '1'],
+      lblPresets: 'Tez sınaw jaǵdayları:',
+      presets: [
+        { name: '📐 (5 + 2)² Kvadrat qosındı', f: 'sumSq', a: 5, b: 2, dIdx: 0 },
+        { name: '✂️ (6 − 2)² Kvadrat ayırması', f: 'diffSq', a: 6, b: 2, dIdx: 1 },
+        { name: '⚖️ 7² − 3² Kvadratlar ayırması', f: 'sqDiff', a: 7, b: 3, dIdx: 1 },
+        { name: '🧊 (3 + 2)³ Kóptiń kubı', f: 'sumCube', a: 3, b: 2, dIdx: 2 }
+      ],
+      kpiFormula: 'Formula túri',
+      kpiLhs: 'Shep tárep (LHS)',
+      kpiRhs: 'Oń tárep (RHS)',
+      kpiFrac: 'Bólshek kórinisi',
+      playerTitle: '🎬 Qádemli animaciya pleyeri (4 basqısh)',
+      play: 'Baslaw',
+      pause: 'Toqtatıw',
+      m1Title: '1-model: Geometriyalıq maydan hám kvadrat bólimleri',
+      m1Badge: 'a hám b kesindileri',
+      m2Title: '2-model: Kóp aǵzalıge ashıw hám alım/bólim qısqartıwı',
+      m2Badge: 'Alım / Bólim',
+      m3Title: '3-model: Shep hám oń tárep teńbe-teńlik tárezisı',
+      m3Badge: 'LHS = RHS',
+      expTitle: 'Laboratoriyalıq tájiriybe kestesi',
+      expDesc: 'a, b hám formulalardı ózgertip, LHS, RHS hám bólshek qısqartıwların kestege jazıp barıń.',
+      addTrial: '+ Házirgi mánisti jazıw',
+      csvTrial: 'CSV júklew',
+      clearTrial: 'Tazalaw',
+      expHead: ['#', 'Formula', 'a', 'b', 'LHS', 'RHS', 'Bólshek (Alım/Bólim)'],
+      quizTitle: 'Bilimdi tekseriw testi (6 soraw)',
+      quizReset: 'Testti qayta baslaw',
+      quizScore: 'Nátiyje:',
+      check: 'Tekseriw',
+      okMsg: 'Durıs! Barakalla!',
+      errMsg: 'Qáte. Simulyatorda tekserip kóriń.'
+    },
+    uz: {
+      title: 'Qisqa ko‘paytirish formulalari',
+      slogan: 'Ko‘r. Tahlil qil. Aniqlа.',
+      grade: '7-sinf',
+      cat: '04 · Algebra va ko‘phadlar',
+      sound: 'Ovoz',
+      theme: 'Mavzu',
+      reset: 'Tozalash',
+      fs: 'To‘liq ekran',
+      tabs: {
+        sim: 'Simulyatsiya',
+        theory: 'Nazariya',
+        exp: 'Tajriba',
+        tasks: 'Topshiriqlar',
+        quiz: 'Baholash',
+        teacher: 'O‘qituvchi'
+      },
+      ctrlTitle: 'Boshqaruv paneli',
+      lblA: 'a o‘zgaruvchi',
+      lblB: 'b o‘zgaruvchi',
+      lblDen: 'Maxraj (m) qisqartirish uchun',
+      denOptions: ['a + b', 'a − b', 'a² + ab + b²', '1'],
+      lblPresets: 'Tezkor sinov holatlari:',
+      presets: [
+        { name: '📐 (5 + 2)² Yig‘indi kvadrati', f: 'sumSq', a: 5, b: 2, dIdx: 0 },
+        { name: '✂️ (6 − 2)² Ayirma kvadrati', f: 'diffSq', a: 6, b: 2, dIdx: 1 },
+        { name: '⚖️ 7² − 3² Kvadratlar ayirmasi', f: 'sqDiff', a: 7, b: 3, dIdx: 1 },
+        { name: '🧊 (3 + 2)³ Yig‘indi kubi', f: 'sumCube', a: 3, b: 2, dIdx: 2 }
+      ],
+      kpiFormula: 'Formula turi',
+      kpiLhs: 'Chap tomon (LHS)',
+      kpiRhs: 'O‘ng tomon (RHS)',
+      kpiFrac: 'Kasr ko‘rinishi',
+      playerTitle: '🎬 Qadamma-qadam animatsiya pleyeri (4 bosqich)',
+      play: 'Boshlash',
+      pause: 'To‘xtatish',
+      m1Title: '1-model: Geometrik yuza va kvadrat bo‘laklari',
+      m1Badge: 'a va b kesmalar',
+      m2Title: '2-model: Ko‘phadga yoyish va kasrni qisqartirish',
+      m2Badge: 'Surat / Maxraj',
+      m3Title: '3-model: Chap va o‘ng tomon ayniyat tarozisi',
+      m3Badge: 'LHS = RHS',
+      expTitle: 'Laboratoriya tajriba jadvali',
+      expDesc: 'a, b va formulalarni o‘zgartirib, LHS, RHS va kasr qisqarishlarini jadvalga yozib boring.',
+      addTrial: '+ Joriy qiymatni yozish',
+      csvTrial: 'CSV yuklash',
+      clearTrial: 'Tozalash',
+      expHead: ['#', 'Formula', 'a', 'b', 'LHS', 'RHS', 'Kasr (Surat/Maxraj)'],
+      quizTitle: 'Bilimni tekshirish testi (6 savol)',
+      quizReset: 'Testni qayta boshlash',
+      quizScore: 'Natija:',
+      check: 'Tekshirish',
+      okMsg: 'To‘g‘ri! Barakalla!',
+      errMsg: 'Xato. Simulyatorda tekshirib ko‘ring.'
+    },
+    ru: {
+      title: 'Формулы сокращённого умножения',
+      slogan: 'Смотри. Анализируй. Определяй.',
+      grade: '7 класс',
+      cat: '04 · Алгебра и многочлены',
+      sound: 'Звук',
+      theme: 'Тема',
+      reset: 'Сброс',
+      fs: 'Полный экран',
+      tabs: {
+        sim: 'Симуляция',
+        theory: 'Теория',
+        exp: 'Эксперимент',
+        tasks: 'Задания',
+        quiz: 'Оценка',
+        teacher: 'Учителю'
+      },
+      ctrlTitle: 'Панель управления',
+      lblA: 'Переменная a',
+      lblB: 'Переменная b',
+      lblDen: 'Знаменатель (m) для сокращения',
+      denOptions: ['a + b', 'a − b', 'a² + ab + b²', '1'],
+      lblPresets: 'Быстрые сценарии:',
+      presets: [
+        { name: '📐 (5 + 2)² Квадрат суммы', f: 'sumSq', a: 5, b: 2, dIdx: 0 },
+        { name: '✂️ (6 − 2)² Квадрат разности', f: 'diffSq', a: 6, b: 2, dIdx: 1 },
+        { name: '⚖️ 7² − 3² Разность квадратов', f: 'sqDiff', a: 7, b: 3, dIdx: 1 },
+        { name: '🧊 (3 + 2)³ Куб суммы', f: 'sumCube', a: 3, b: 2, dIdx: 2 }
+      ],
+      kpiFormula: 'Тип формулы',
+      kpiLhs: 'Левая часть (LHS)',
+      kpiRhs: 'Правая часть (RHS)',
+      kpiFrac: 'Вид дроби',
+      playerTitle: '🎬 Пошаговый плеер анимации (4 шага)',
+      play: 'Старт',
+      pause: 'Пауза',
+      m1Title: 'Модель 1: Геометрическая площадь и доли квадрата',
+      m1Badge: 'Отрезки a и b',
+      m2Title: 'Модель 2: Раскрытие скобок и сокращение дроби',
+      m2Badge: 'Числитель / Знаменатель',
+      m3Title: 'Модель 3: Весы тождества левой и правой частей',
+      m3Badge: 'LHS = RHS',
+      expTitle: 'Таблица лабораторного эксперимента',
+      expDesc: 'Меняйте a, b и формулы, записывая значения LHS, RHS и сокращение дробей.',
+      addTrial: '+ Записать значение',
+      csvTrial: 'Скачать CSV',
+      clearTrial: 'Очистить',
+      expHead: ['#', 'Формула', 'a', 'b', 'LHS', 'RHS', 'Дробь (Числ./Знам.)'],
+      quizTitle: 'Проверочный тест (6 вопросов)',
+      quizReset: 'Начать заново',
+      quizScore: 'Результат:',
+      check: 'Проверить',
+      okMsg: 'Верно! Отлично!',
+      errMsg: 'Неверно. Проверьте на симуляторе.'
+    }
+  };
+
+  /* ==================== State ==================== */
+  const state = {
+    lang: 'kaa',
+    theme: 'light',
+    tab: 'sim',
+    formula: 'sumSq', // 'sumSq' | 'diffSq' | 'sqDiff' | 'sumCube'
+    a: 5,
+    b: 2,
+    denIdx: 0, // 0: a+b, 1: a-b, 2: a^2+ab+b^2, 3: 1
+    step: 4,
+    playing: false,
+    timer: null,
+    trials: [],
+    quiz: {}
+  };
+
+  /* ==================== Algebraic Model Evaluation ==================== */
+  function evalFormula() {
+    const a = state.a;
+    const b = state.b;
+    const f = state.formula;
+    const g = gcd(a, b);
+    const sa = a / g;
+    const sb = b / g;
+
+    if (f === 'sumSq') {
+      const lhsExpr = `(a + b)²`;
+      const rhsExpr = `a² + 2ab + b²`;
+      const lhsVal = (a + b) * (a + b);
+      const rhsVal = a * a + 2 * a * b + b * b;
+      return {
+        f, a, b, lhsExpr, rhsExpr, lhsVal, rhsVal,
+        t1: a * a, t2: 2 * a * b, t3: b * b,
+        t1Sym: 'a²', t2Sym: '+ 2ab', t3Sym: '+ b²',
+        numSym: '(a + b)²', denSym: 'a + b',
+        simpSym: 'a + b',
+        numVal: lhsVal, denVal: Math.max(1, a + b),
+        simpVal: a + b,
+        g, sa, sb
+      };
+    }
+
+    if (f === 'diffSq') {
+      const lhsExpr = `(a − b)²`;
+      const rhsExpr = `a² − 2ab + b²`;
+      const lhsVal = (a - b) * (a - b);
+      const rhsVal = a * a - 2 * a * b + b * b;
+      return {
+        f, a, b, lhsExpr, rhsExpr, lhsVal, rhsVal,
+        t1: a * a, t2: -2 * a * b, t3: b * b,
+        t1Sym: 'a²', t2Sym: '− 2ab', t3Sym: '+ b²',
+        numSym: '(a − b)²', denSym: 'a − b',
+        simpSym: 'a − b',
+        numVal: lhsVal, denVal: Math.max(1, Math.abs(a - b)),
+        simpVal: Math.abs(a - b),
+        g, sa, sb
+      };
+    }
+
+    if (f === 'sqDiff') {
+      const lhsExpr = `a² − b²`;
+      const rhsExpr = `(a − b)(a + b)`;
+      const lhsVal = a * a - b * b;
+      const rhsVal = (a - b) * (a + b);
+      return {
+        f, a, b, lhsExpr, rhsExpr, lhsVal, rhsVal,
+        t1: a * a, t2: 0, t3: -b * b,
+        t1Sym: 'a²', t2Sym: '', t3Sym: '− b²',
+        numSym: 'a² − b²', denSym: 'a − b',
+        simpSym: 'a + b',
+        numVal: lhsVal, denVal: Math.max(1, Math.abs(a - b)),
+        simpVal: a + b,
+        g, sa, sb
+      };
+    }
+
+    // sumCube: (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3
+    const lhsExpr = `(a + b)³`;
+    const rhsExpr = `a³ + 3a²b + 3ab² + b³`;
+    const lhsVal = Math.pow(a + b, 3);
+    const rhsVal = a * a * a + 3 * a * a * b + 3 * a * b * b + b * b * b;
+    return {
+      f, a, b, lhsExpr, rhsExpr, lhsVal, rhsVal,
+      t1: a * a * a, t2: 3 * a * a * b, t3: 3 * a * b * b + b * b * b,
+      t1Sym: 'a³', t2Sym: '+ 3a²b', t3Sym: '+ 3ab² + b³',
+      numSym: 'a³ + b³', denSym: 'a² − ab + b²',
+      simpSym: 'a + b',
+      numVal: a * a * a + b * b * b,
+      denVal: Math.max(1, a * a - a * b + b * b),
+      simpVal: a + b,
+      g, sa, sb
+    };
+  }
+
+  /* ==================== Render KPI Strip ==================== */
+  function renderKPIs(m) {
+    const t = DICT[state.lang];
+    const formulaLabels = {
+      sumSq: '(a + b)²',
+      diffSq: '(a − b)²',
+      sqDiff: 'a² − b²',
+      sumCube: '(a + b)³'
+    };
+    const isZeroDen = (m.f === 'diffSq' || m.f === 'sqDiff') && m.a === m.b;
+    const fracBlock = isZeroDen
+      ? `<span style="color:var(--danger);font-size:0.9rem;">0 ≠ 0 (a ≠ b)</span>`
+      : fracHTML(m.numSym, m.denSym);
+
+    document.getElementById('kpiStrip').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">${t.kpiFormula}</div>
+        <div class="kpi-val">${formulaLabels[m.f]}</div>
+        <div class="kpi-sub">a = ${m.a}, b = ${m.b}</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">${t.kpiLhs}</div>
+        <div class="kpi-val">${m.lhsExpr} = ${m.lhsVal}</div>
+        <div class="kpi-sub">${fracHTML(m.a, m.b)} → ${fracHTML(m.sa, m.sb)}</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">${t.kpiRhs}</div>
+        <div class="kpi-val">${m.rhsExpr} = ${m.rhsVal}</div>
+        <div class="kpi-sub">LHS − RHS = ${m.lhsVal - m.rhsVal}</div>
+      </div>
+      <div class="kpi-card slate">
+        <div class="kpi-label">${t.kpiFrac}</div>
+        <div class="kpi-val">${fracBlock} = ${m.simpSym}</div>
+        <div class="kpi-sub">${isZeroDen ? '—' : `${fracHTML(m.numVal, m.denVal)} = ${m.simpVal}`}</div>
+      </div>
+    `;
+  }
+
+  /* ==================== Render 4-Step Animation Player ==================== */
+  function renderSteps(m) {
+    const lang = state.lang;
+    const steps = {
+      sumSq: [
+        {
+          kaa: `1-qádem: a = ${m.a}, b = ${m.b} kesindilerinen (a + b)² kvadrat quramız.`,
+          uz: `1-qadam: a = ${m.a}, b = ${m.b} kesmalardan (a + b)² kvadrat tuzamiz.`,
+          ru: `Шаг 1: Строим квадрат (a + b)² из отрезков a = ${m.a} и b = ${m.b}.`
+        },
+        {
+          kaa: `2-qádem: Maydan 4 bólekke bólinedi: a² = ${m.a * m.a} hám b² = ${m.b * m.b} kvadratları.`,
+          uz: `2-qadam: Yuza 4 qismga bo‘linadi: a² = ${m.a * m.a} va b² = ${m.b * m.b} kvadratlar.`,
+          ru: `Шаг 2: Площадь делится на квадраты a² = ${m.a * m.a} и b² = ${m.b * m.b}.`
+        },
+        {
+          kaa: `3-qádem: Eki tuwrı tórtmúyeshlik ab + ab = 2ab = ${2 * m.a * m.b} qosıladı.`,
+          uz: `3-qadam: Ikki to‘g‘ri to‘rtburchak ab + ab = 2ab = ${2 * m.a * m.b} qo‘shiladi.`,
+          ru: `Шаг 3: Добавляем два прямоугольника ab + ab = 2ab = ${2 * m.a * m.b}.`
+        },
+        {
+          kaa: `4-qádem: (${m.a} + ${m.b})² = ${m.a * m.a} + ${2 * m.a * m.b} + ${m.b * m.b} = ${m.lhsVal}.`,
+          uz: `4-qadam: (${m.a} + ${m.b})² = ${m.a * m.a} + ${2 * m.a * m.b} + ${m.b * m.b} = ${m.lhsVal}.`,
+          ru: `Шаг 4: (${m.a} + ${m.b})² = ${m.a * m.a} + ${2 * m.a * m.b} + ${m.b * m.b} = ${m.lhsVal}.`
+        }
+      ],
+      diffSq: [
+        {
+          kaa: `1-qádem: Úlken a² = ${m.a * m.a} kvadratınan b = ${m.b} bólegin ajıratamız.`,
+          uz: `1-qadam: Katta a² = ${m.a * m.a} kvadratdan b = ${m.b} qismni ajratamiz.`,
+          ru: `Шаг 1: От большого квадрата a² = ${m.a * m.a} отсекаем отрезок b = ${m.b}.`
+        },
+        {
+          kaa: `2-qádem: Eki ab bólegi eki márte alınǵanlıqtan, bir b² = ${m.b * m.b} qaytarıladı.`,
+          uz: `2-qadam: Ikki ab qism ikki marta olingani uchun bitta b² = ${m.b * m.b} qaytariladi.`,
+          ru: `Шаг 2: Так как полосы ab вычтены дважды, один квадрат b² = ${m.b * m.b} возвращается.`
+        },
+        {
+          kaa: `3-qádem: Formula: (a − b)² = a² − 2ab + b²`,
+          uz: `3-qadam: Formula: (a − b)² = a² − 2ab + b²`,
+          ru: `Шаг 3: Формула: (a − b)² = a² − 2ab + b²`
+        },
+        {
+          kaa: `4-qádem: (${m.a} − ${m.b})² = ${m.a * m.a} − ${2 * m.a * m.b} + ${m.b * m.b} = ${m.lhsVal}.`,
+          uz: `4-qadam: (${m.a} − ${m.b})² = ${m.a * m.a} − ${2 * m.a * m.b} + ${m.b * m.b} = ${m.lhsVal}.`,
+          ru: `Шаг 4: (${m.a} − ${m.b})² = ${m.a * m.a} − ${2 * m.a * m.b} + ${m.b * m.b} = ${m.lhsVal}.`
+        }
+      ],
+      sqDiff: [
+        {
+          kaa: `1-qádem: a² = ${m.a * m.a} kvadratınan b² = ${m.b * m.b} kishi kvadrat kesip alınadı.`,
+          uz: `1-qadam: a² = ${m.a * m.a} kvadratdan b² = ${m.b * m.b} kichik kvadrat kesib olinadi.`,
+          ru: `Шаг 1: Из квадрата a² = ${m.a * m.a} вырезается квадрат b² = ${m.b * m.b}.`
+        },
+        {
+          kaa: `2-qádem: Qalǵan bólek (a − b) enine hám (a + b) uzınlıǵına jıynaladı.`,
+          uz: `2-qadam: Qolgan qism (a − b) eniga va (a + b) uzunligiga yig‘iladi.`,
+          ru: `Шаг 2: Оставшаяся часть собирается в прямоугольник (a − b) на (a + b).`
+        },
+        {
+          kaa: `3-qádem: Kóbeytiwshilerge ajıratıw: a² − b² = (a − b)(a + b).`,
+          uz: `3-qadam: Ko‘paytuvchilarga ajratish: a² − b² = (a − b)(a + b).`,
+          ru: `Шаг 3: Разложение на множители: a² − b² = (a − b)(a + b).`
+        },
+        {
+          kaa: `4-qádem: ${m.a}² − ${m.b}² = (${m.a} − ${m.b})(${m.a} + ${m.b}) = ${m.lhsVal}.`,
+          uz: `4-qadam: ${m.a}² − ${m.b}² = (${m.a} − ${m.b})(${m.a} + ${m.b}) = ${m.lhsVal}.`,
+          ru: `Шаг 4: ${m.a}² − ${m.b}² = (${m.a} − ${m.b})(${m.a} + ${m.b}) = ${m.lhsVal}.`
+        }
+      ],
+      sumCube: [
+        {
+          kaa: `1-qádem: (a + b)³ kubtıń kólemi a³ = ${m.a ** 3} hám b³ = ${m.b ** 3} kubların óz ishine aladı.`,
+          uz: `1-qadam: (a + b)³ kub hajmi a³ = ${m.a ** 3} va b³ = ${m.b ** 3} kublarni o‘z ichiga oladi.`,
+          ru: `Шаг 1: Объём (a + b)³ включает кубы a³ = ${m.a ** 3} и b³ = ${m.b ** 3}.`
+        },
+        {
+          kaa: `2-qádem: Úsh parallel qatlam 3a²b = ${3 * m.a * m.a * m.b} kólem beredi.`,
+          uz: `2-qadam: Uch parallel qatlam 3a²b = ${3 * m.a * m.a * m.b} hajm beradi.`,
+          ru: `Шаг 2: Три слоя дают объём 3a²b = ${3 * m.a * m.a * m.b}.`
+        },
+        {
+          kaa: `3-qádem: Jáne úsh qatlam 3ab² = ${3 * m.a * m.b * m.b} kólem beredi.`,
+          uz: `3-qadam: Yana uch qatlam 3ab² = ${3 * m.a * m.b * m.b} hajm beradi.`,
+          ru: `Шаг 3: Ещё три слоя дают объём 3ab² = ${3 * m.a * m.b * m.b}.`
+        },
+        {
+          kaa: `4-qádem: (${m.a} + ${m.b})³ = ${m.a ** 3} + ${3 * m.a * m.a * m.b} + ${3 * m.a * m.b * m.b} + ${m.b ** 3} = ${m.lhsVal}.`,
+          uz: `4-qadam: (${m.a} + ${m.b})³ = ${m.a ** 3} + ${3 * m.a * m.a * m.b} + ${3 * m.a * m.b * m.b} + ${m.b ** 3} = ${m.lhsVal}.`,
+          ru: `Шаг 4: (${m.a} + ${m.b})³ = ${m.a ** 3} + ${3 * m.a * m.a * m.b} + ${3 * m.a * m.b * m.b} + ${m.b ** 3} = ${m.lhsVal}.`
+        }
+      ]
+    };
+
+    document.getElementById('stepCounter').textContent = `${state.step} / 4`;
+    document.getElementById('stepRange').value = state.step;
+
+    const list = steps[m.f];
+    const grid = document.getElementById('stepsGrid');
+    grid.innerHTML = list.map((item, idx) => {
+      const s = idx + 1;
+      const cls = s === state.step ? 'step-card active' : (s < state.step ? 'step-card done' : 'step-card');
+      return `
+        <div class="${cls}" data-s="${s}">
+          <div class="step-tag">STEP ${s}</div>
+          <div class="step-text">${item[lang]}</div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.step-card').forEach(el => {
+      el.addEventListener('click', () => {
+        stopPlay();
+        state.step = Number(el.dataset.s);
+        SoundFX.step(state.step);
+        updateSim();
+      });
+    });
+  }
+
+  /* ==================== Visual Model 1: SVG Geometry ==================== */
+  function renderGeoModel(m) {
+    const aPx = 105;
+    const bPx = Math.max(36, Math.round((m.b / Math.max(m.a, 1)) * 72));
+    const x0 = 55;
+    const y0 = 28;
+    const showExtra = state.step >= 2;
+    const showTerms = state.step >= 3;
+
+    let svg = '';
+    if (m.f === 'sumSq' || m.f === 'sumCube') {
+      const tot = aPx + bPx;
+      svg = `
+        <svg viewBox="0 0 720 220" role="img" aria-label="Geometric square model">
+          <rect x="${x0}" y="${y0}" width="${aPx}" height="${aPx}" rx="4" fill="#2563EB"/>
+          <text x="${x0 + aPx / 2}" y="${y0 + aPx / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">a² (${m.a * m.a})</text>
+
+          <rect x="${x0 + aPx}" y="${y0}" width="${bPx}" height="${aPx}" rx="4" fill="#0D9488" opacity="${showExtra ? 0.92 : 0.35}"/>
+          <text x="${x0 + aPx + bPx / 2}" y="${y0 + aPx / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">ab</text>
+
+          <rect x="${x0}" y="${y0 + aPx}" width="${aPx}" height="${bPx}" rx="4" fill="#0D9488" opacity="${showExtra ? 0.8 : 0.35}"/>
+          <text x="${x0 + aPx / 2}" y="${y0 + aPx + bPx / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">ab</text>
+
+          <rect x="${x0 + aPx}" y="${y0 + aPx}" width="${bPx}" height="${bPx}" rx="4" fill="#F59E0B" opacity="${showExtra ? 0.95 : 0.35}"/>
+          <text x="${x0 + aPx + bPx / 2}" y="${y0 + aPx + bPx / 2 + 5}" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="800">b²</text>
+
+          <rect x="${x0}" y="${y0}" width="${tot}" height="${tot}" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+
+          <g transform="translate(310, 32)">
+            <rect x="0" y="0" width="385" height="162" rx="12" fill="rgba(37,99,235,0.08)" stroke="#94A3B8" stroke-opacity="0.4"/>
+            <text x="16" y="30" fill="currentColor" font-size="14" font-weight="800">${m.lhsExpr} = ${m.rhsExpr}</text>
+            <text x="16" y="60" fill="#2563EB" font-size="13" font-weight="700">• a = ${m.a}, b = ${m.b} → a + b = ${m.a + m.b}</text>
+            <text x="16" y="88" fill="#0D9488" font-size="13" font-weight="700">• ${showTerms ? `a²=${m.a * m.a}, 2ab=${2 * m.a * m.b}, b²=${m.b * m.b}` : '2-3-qádemlerdi kórsetiń'}</text>
+            <text x="16" y="118" fill="currentColor" font-size="14" font-weight="800">• Sanlı mánis: ${m.lhsVal}</text>
+            <text x="16" y="144" fill="#B45309" font-size="12.5" font-weight="700">• Qısqaratuǵın bólshek: (a + b)² / (a + b) = ${m.a + m.b}</text>
+          </g>
+        </svg>
+      `;
+    } else if (m.f === 'diffSq') {
+      const rem = Math.max(24, aPx - bPx);
+      svg = `
+        <svg viewBox="0 0 720 220" role="img" aria-label="Difference square model">
+          <rect x="${x0}" y="${y0}" width="${aPx}" height="${aPx}" rx="5" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="2"/>
+          <rect x="${x0}" y="${y0}" width="${rem}" height="${rem}" rx="4" fill="#2563EB"/>
+          <text x="${x0 + rem / 2}" y="${y0 + rem / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">(a−b)²</text>
+          <rect x="${x0 + rem}" y="${y0 + rem}" width="${bPx}" height="${bPx}" rx="3" fill="#F59E0B" opacity="${showExtra ? 0.9 : 0.3}"/>
+          <text x="${x0 + rem + bPx / 2}" y="${y0 + rem + bPx / 2 + 4}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">b²</text>
+
+          <g transform="translate(310, 32)">
+            <rect x="0" y="0" width="385" height="162" rx="12" fill="rgba(245,158,11,0.1)" stroke="#F59E0B" stroke-opacity="0.5"/>
+            <text x="16" y="30" fill="currentColor" font-size="14" font-weight="800">(a − b)² = a² − 2ab + b²</text>
+            <text x="16" y="60" fill="currentColor" font-size="13" font-weight="700">• a − b = ${m.a - m.b}, (a − b)² = ${Math.pow(m.a - m.b, 2)}</text>
+            <text x="16" y="88" fill="currentColor" font-size="13" font-weight="700">• a² − 2ab + b² = ${m.a * m.a} − ${2 * m.a * m.b} + ${m.b * m.b} = ${m.rhsVal}</text>
+            <text x="16" y="122" fill="#0D9488" font-size="13.5" font-weight="800">• Teńbe-teńlik orınlandı: ${m.lhsVal} = ${m.rhsVal}</text>
+          </g>
+        </svg>
+      `;
+    } else {
+      // sqDiff: a^2 - b^2 = (a - b)(a + b)
+      const wRect = Math.max(40, (aPx - bPx) * 1.4);
+      const hRect = Math.min(125, aPx + bPx * 0.6);
+      svg = `
+        <svg viewBox="0 0 720 220" role="img" aria-label="Difference of squares model">
+          <rect x="${x0}" y="${y0}" width="${aPx}" height="${aPx}" rx="5" fill="#2563EB"/>
+          <text x="${x0 + aPx / 2}" y="${y0 + aPx / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">a² (${m.a * m.a})</text>
+          <rect x="${x0 + aPx - bPx}" y="${y0}" width="${bPx}" height="${bPx}" rx="3" fill="#F59E0B"/>
+          <text x="${x0 + aPx - bPx / 2}" y="${y0 + bPx / 2 + 4}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">−b²</text>
+
+          <rect x="275" y="45" width="${wRect}" height="${hRect}" rx="6" fill="#0D9488"/>
+          <text x="${275 + wRect / 2}" y="${45 + hRect / 2 - 4}" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">(a−b)(a+b)</text>
+          <text x="${275 + wRect / 2}" y="${45 + hRect / 2 + 16}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">= ${m.rhsVal}</text>
+
+          <g transform="translate(455, 32)">
+            <rect x="0" y="0" width="245" height="162" rx="12" fill="rgba(13,148,136,0.1)" stroke="#0D9488" stroke-opacity="0.5"/>
+            <text x="14" y="30" fill="currentColor" font-size="13.5" font-weight="800">a² − b² = (a−b)(a+b)</text>
+            <text x="14" y="62" fill="currentColor" font-size="12.5" font-weight="700">a − b = ${m.a - m.b}</text>
+            <text x="14" y="88" fill="currentColor" font-size="12.5" font-weight="700">a + b = ${m.a + m.b}</text>
+            <text x="14" y="122" fill="#0D9488" font-size="14" font-weight="800">Nátiyje: ${m.lhsVal}</text>
+          </g>
+        </svg>
+      `;
+    }
+    document.getElementById('svgGeoStage').innerHTML = svg;
+  }
+
+  /* ==================== Visual Model 2: Polynomial & Fraction Simplification ==================== */
+  function renderAlgModel(m) {
+    const denLabels = DICT[state.lang].denOptions;
+    const chosenDen = denLabels[state.denIdx] || 'a + b';
+    const isSqDiffOverDiff = m.f === 'sqDiff' && state.denIdx === 1 && m.a !== m.b;
+    const isSumSqOverSum = m.f === 'sumSq' && state.denIdx === 0 && (m.a + m.b) !== 0;
+
+    let simpText = `${m.numSym} / (${chosenDen})`;
+    if (isSqDiffOverDiff) simpText = `(a² − b²) / (a − b) = a + b = ${m.a + m.b}`;
+    else if (isSumSqOverSum) simpText = `(a + b)² / (a + b) = a + b = ${m.a + m.b}`;
+
+    const svg = `
+      <svg viewBox="0 0 720 150" role="img" aria-label="Algebraic expansion and fraction view">
+        <rect x="16" y="16" width="330" height="118" rx="12" fill="rgba(37,99,235,0.08)" stroke="#2563EB" stroke-opacity="0.35"/>
+        <text x="32" y="44" fill="#2563EB" font-size="12" font-weight="800">KÓP aǵzalıGE ASHIW</text>
+        <text x="32" y="74" fill="currentColor" font-size="15" font-weight="800">${m.lhsExpr} = ${m.rhsExpr}</text>
+        <text x="32" y="106" fill="currentColor" font-size="13.5" font-weight="700">Mánisi: ${m.t1} ${m.t2 >= 0 && m.f !== 'sqDiff' ? '+ ' + m.t2 : (m.t2 < 0 ? '− ' + Math.abs(m.t2) : '')} ${m.t3 >= 0 ? '+ ' + m.t3 : '− ' + Math.abs(m.t3)} = ${m.rhsVal}</text>
+
+        <rect x="364" y="16" width="340" height="118" rx="12" fill="rgba(13,148,136,0.09)" stroke="#0D9488" stroke-opacity="0.4"/>
+        <text x="380" y="44" fill="#0D9488" font-size="12" font-weight="800">ALIM HÁM BÓLIM BÓLSHEGI</text>
+        <text x="380" y="74" fill="currentColor" font-size="14" font-weight="800">Alım: ${m.numSym} · Bólim: ${chosenDen}</text>
+        <text x="380" y="106" fill="currentColor" font-size="13" font-weight="700">${simpText}</text>
+      </svg>
+    `;
+    document.getElementById('svgAlgStage').innerHTML = svg;
+  }
+
+  /* ==================== Visual Model 3: LHS = RHS Balance ==================== */
+  function renderBalModel(m) {
+    const maxVal = Math.max(Math.abs(m.lhsVal), Math.abs(m.rhsVal), 1);
+    const barW = 240;
+    const lW = Math.max(24, Math.round((Math.abs(m.lhsVal) / maxVal) * barW));
+    const rW = Math.max(24, Math.round((Math.abs(m.rhsVal) / maxVal) * barW));
+
+    const svg = `
+      <svg viewBox="0 0 720 130" role="img" aria-label="LHS and RHS balance">
+        <text x="20" y="42" fill="currentColor" font-size="13" font-weight="800">LHS (${m.lhsExpr})</text>
+        <rect x="155" y="24" width="${lW}" height="26" rx="6" fill="#2563EB"/>
+        <text x="${165 + lW}" y="42" fill="currentColor" font-size="13" font-weight="800">${m.lhsVal}</text>
+
+        <text x="20" y="88" fill="currentColor" font-size="13" font-weight="800">RHS (${m.rhsExpr})</text>
+        <rect x="155" y="70" width="${rW}" height="26" rx="6" fill="#0D9488"/>
+        <text x="${165 + rW}" y="88" fill="currentColor" font-size="13" font-weight="800">${m.rhsVal}</text>
+
+        <rect x="485" y="26" width="215" height="72" rx="12" fill="rgba(13,148,136,0.12)" stroke="#0D9488"/>
+        <text x="592" y="56" text-anchor="middle" fill="#0D9488" font-size="14" font-weight="800">LHS = RHS ✓</text>
+        <text x="592" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Teńbe-teńlik tastıyıqlandı</text>
+      </svg>
+    `;
+    document.getElementById('svgBalStage').innerHTML = svg;
+  }
+
+  /* ==================== Theory, Tasks, Quiz, Teacher ==================== */
+  function renderStaticSections() {
+    const lang = state.lang;
+    const t = DICT[lang];
+
+    const theoryCards = {
+      kaa: `
+        <div class="card">
+          <div class="card-title">1. Qosındınıń hám ayırmanıń kvadratı</div>
+          <div class="formula-box teal">(a + b)² = a² + 2ab + b²</div>
+          <div class="formula-box amber">(a − b)² = a² − 2ab + b²</div>
+          <p>Eki aǵzanıń qosındısınıń kvadratı birinshi aǵzanıń kvadratına, qosılǵan olardıń kóbeymesinıń ekelengenine hám ekinshi aǵzanıń kvadratına teń.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Kvadratlar ayırması hám bólshek qısqartıw</div>
+          <div class="formula-box">a² − b² = (a − b)(a + b)</div>
+          <p>Bul formula arqalı esaplawdı ańsatlastırıw hám bólsheklerdi qısqartıw múmkin: ${fracHTML('a² − b²', 'a − b')} = a + b (bunda a ≠ b).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Qosındınıń kubı</div>
+          <div class="formula-box teal">(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+          <p>Geometriyalıq jaqtan bul (a + b) qabırǵalı kubtıń kólemin 8 bólekke ajıratıwǵa sáykes keledi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Sanlı mısal kestesi (Alım hám Bólim)</div>
+          <table class="lab-table">
+            <thead><tr><th>Formula</th><th>a, b</th><th>Bólshek</th><th>Mánisi</th></tr></thead>
+            <tbody>
+              <tr><td>(a + b)²</td><td>a=4, b=1</td><td>${fracHTML('(4+1)²', '4+1')}</td><td>5</td></tr>
+              <tr><td>a² − b²</td><td>a=6, b=4</td><td>${fracHTML('6² − 4²', '6 − 4')}</td><td>10</td></tr>
+              <tr><td>(a − b)²</td><td>a=5, b=2</td><td>${fracHTML('(5−2)²', '1')}</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      uz: `
+        <div class="card">
+          <div class="card-title">1. Yig‘indi va ayirmaning kvadrati</div>
+          <div class="formula-box teal">(a + b)² = a² + 2ab + b²</div>
+          <div class="formula-box amber">(a − b)² = a² − 2ab + b²</div>
+          <p>Ikki ifoda yig‘indisining kvadrati birinchi had kvadratiga, ular ko‘paytmasining ikkilanganiga va ikkinchi had kvadratiga teng.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Kvadratlar ayirmasi va kasr qisqartirish</div>
+          <div class="formula-box">a² − b² = (a − b)(a + b)</div>
+          <p>Kasrni qisqartirish: ${fracHTML('a² − b²', 'a − b')} = a + b (a ≠ b).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Yig‘indi kubi</div>
+          <div class="formula-box teal">(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+          <p>Kub hajmining qismlarga ajralishini ifodalaydi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Namuna jadvali</div>
+          <table class="lab-table">
+            <thead><tr><th>Formula</th><th>a, b</th><th>Kasr</th><th>Qiymati</th></tr></thead>
+            <tbody>
+              <tr><td>(a + b)²</td><td>a=4, b=1</td><td>${fracHTML('(4+1)²', '4+1')}</td><td>5</td></tr>
+              <tr><td>a² − b²</td><td>a=6, b=4</td><td>${fracHTML('6² − 4²', '6 − 4')}</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      ru: `
+        <div class="card">
+          <div class="card-title">1. Квадрат суммы и квадрат разности</div>
+          <div class="formula-box teal">(a + b)² = a² + 2ab + b²</div>
+          <div class="formula-box amber">(a − b)² = a² − 2ab + b²</div>
+          <p>Квадрат суммы равен квадрату первого слагаемого плюс удвоенное произведение плюс квадрат второго.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Разность квадратов и сокращение дробей</div>
+          <div class="formula-box">a² − b² = (a − b)(a + b)</div>
+          <p>Сокращение: ${fracHTML('a² − b²', 'a − b')} = a + b (при a ≠ b).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Куб суммы</div>
+          <div class="formula-box teal">(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+          <p>Описывает разбиение объёма куба со стороной a + b.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Таблица примеров</div>
+          <table class="lab-table">
+            <thead><tr><th>Формула</th><th>a, b</th><th>Дробь</th><th>Значение</th></tr></thead>
+            <tbody>
+              <tr><td>(a + b)²</td><td>a=4, b=1</td><td>${fracHTML('(4+1)²', '4+1')}</td><td>5</td></tr>
+              <tr><td>a² − b²</td><td>a=6, b=4</td><td>${fracHTML('6² − 4²', '6 − 4')}</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    };
+    document.getElementById('theoryGrid').innerHTML = theoryCards[lang];
+
+    const tasks = [
+      {
+        id: 'tk1',
+        kaa: `1-tapsırma: (7 + 3)² ańlatpasınıń mánisin formula arqalı tabıń.`,
+        uz: `1-topshiriq: (7 + 3)² ifodasining qiymatini formula orqali toping.`,
+        ru: `Задание 1: Найдите значение выражения (7 + 3)² по формуле.`,
+        ans: 100
+      },
+      {
+        id: 'tk2',
+        kaa: `2-tapsırma: 8² − 2² ańlatpasınıń mánisi neshege teń?`,
+        uz: `2-topshiriq: 8² − 2² ifodasining qiymati nechaga teng?`,
+        ru: `Задание 2: Чему равно значение выражения 8² − 2²?`,
+        ans: 60
+      },
+      {
+        id: 'tk3',
+        kaa: `3-tapsırma: (5 − 2)² kvadrat ayırmasın esaplań.`,
+        uz: `3-topshiriq: (5 − 2)² ayirma kvadratini hisoblang.`,
+        ru: `Задание 3: Вычислите квадрат разности (5 − 2)².`,
+        ans: 9
+      },
+      {
+        id: 'tk4',
+        kaa: `4-tapsırma: (2 + 1)³ kubın esaplań.`,
+        uz: `4-topshiriq: (2 + 1)³ kubini hisoblang.`,
+        ru: `Задание 4: Вычислите куб суммы (2 + 1)³.`,
+        ans: 27
+      }
+    ];
+
+    document.getElementById('tasksList').innerHTML = tasks.map(item => `
+      <div class="task-item">
+        <div style="font-weight:700;margin-bottom:0.55rem;">${item[lang]}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <input type="number" class="num-inp" id="t-inp-${item.id}" placeholder="?">
+          <button type="button" class="act-btn" data-tid="${item.id}" data-tans="${item.ans}">${t.check}</button>
+          <span class="msg-box" id="t-msg-${item.id}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('#tasksList button[data-tid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tid;
+        const ans = Number(btn.dataset.tans);
+        const val = Number(document.getElementById('t-inp-' + id).value);
+        const msg = document.getElementById('t-msg-' + id);
+        if (!Number.isNaN(val) && val === ans) {
+          msg.textContent = '✓ ' + t.okMsg;
+          msg.className = 'msg-box ok';
+          SoundFX.ok();
+        } else {
+          msg.textContent = '✗ ' + t.errMsg;
+          msg.className = 'msg-box err';
+          SoundFX.err();
+        }
+      });
+    });
+
+    const quiz = [
+      {
+        q: {
+          kaa: '1. (x + y)² formulası qaysı kóriniste jazıladı?',
+          uz: '1. (x + y)² formulasi qaysi ko‘rinishda yoziladi?',
+          ru: '1. В каком виде записывается формула (x + y)²?'
+        },
+        opts: ['x² + y²', 'x² + 2xy + y²', 'x² − 2xy + y²', '2x + 2y'],
+        ok: 1
+      },
+      {
+        q: {
+          kaa: '2. (m − n)² ańlatpasında ortańǵı aǵza qanday?',
+          uz: '2. (m − n)² ifodasida o‘rta had qanday?',
+          ru: '2. Каков средний член в разложении (m − n)²?'
+        },
+        opts: ['+2mn', '−2mn', '+mn', '−n²'],
+        ok: 1
+      },
+      {
+        q: {
+          kaa: '3. a² − b² kóp aǵzalıgi qalay ajıratıladı?',
+          uz: '3. a² − b² ko‘phadi qanday ko‘paytuvchilarga ajraladi?',
+          ru: '3. Как раскладывается разность квадратов a² − b²?'
+        },
+        opts: ['(a − b)²', '(a + b)²', '(a − b)(a + b)', 'a(a − b)'],
+        ok: 2
+      },
+      {
+        q: {
+          kaa: `4. ${fracHTML('a² − b²', 'a + b')} bólshegin qısqartqanda ne qaladı?`,
+          uz: `4. ${fracHTML('a² − b²', 'a + b')} kasrni qisqartirganda nima qoladi?`,
+          ru: `4. Что останется после сокращения дроби ${fracHTML('a² − b²', 'a + b')}?`
+        },
+        opts: ['a + b', 'a − b', 'a²', 'b²'],
+        ok: 1
+      },
+      {
+        q: {
+          kaa: '5. 101² sanın (100 + 1)² arqalı esaplasak, nátiyje neshe?',
+          uz: '5. 101² sonini (100 + 1)² orqali hisoblasak, natija necha?',
+          ru: '5. Чему равно 101² при вычислении через (100 + 1)²?'
+        },
+        opts: ['10201', '10101', '10001', '11001'],
+        ok: 0
+      },
+      {
+        q: {
+          kaa: '6. (a + b)³ ashılǵanda nechta qosılıwshı payda boladı?',
+          uz: '6. (a + b)³ yoyilganda nechta qo‘shiluvchi hosil bo‘ladi?',
+          ru: '6. Сколько слагаемых получается при раскрытии (a + b)³?'
+        },
+        opts: ['2', '3', '4', '6'],
+        ok: 2
+      }
+    ];
+
+    const qList = document.getElementById('quizList');
+    qList.innerHTML = quiz.map((item, qi) => {
+      const picked = state.quiz[qi];
+      return `
+        <div class="quiz-item">
+          <div style="font-weight:800;">${item.q[lang]}</div>
+          <div class="quiz-opts">
+            ${item.opts.map((opt, oi) => {
+              let cls = 'opt-btn';
+              if (picked !== undefined) {
+                if (oi === item.ok) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65 + oi)}) ${opt}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    let pts = 0;
+    Object.keys(state.quiz).forEach(k => {
+      if (state.quiz[k] === quiz[k].ok) pts++;
+    });
+    document.getElementById('quizScore').textContent = `${t.quizScore} ${pts} / ${quiz.length}`;
+
+    qList.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        const oi = Number(btn.dataset.oi);
+        if (state.quiz[qi] !== undefined) return;
+        state.quiz[qi] = oi;
+        if (oi === quiz[qi].ok) SoundFX.ok();
+        else SoundFX.err();
+        renderStaticSections();
+      });
+    });
+
+    const teacherCards = {
+      kaa: `
+        <div class="card">
+          <div class="card-title">Sabaq ótiw metodikası (7-klass)</div>
+          <p><strong>Maqset:</strong> Oqıwshılarǵa qısqasha kóbeytiw formulaların tek yadlaw emes, al geometriyalıq maydan hám algebra túrlendiriwler arqalı túsiniwdi qáliplestiriw.</p>
+          <p>1-modelde (a + b)² kvadratınıń 4 bólekke bólinisin kórsetip, 2ab ne ushın eki márte alınatuǵının túsindiriń.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Tipik qátelerdiń aldın alıw</div>
+          <p>• Kóp oqıwshılar (a + b)² = a² + b² dep jazadı. 3-modelde LHS hám RHS mánislerin salıstırıp, 2ab ayırmasın kórsetiń.</p>
+          <p>• Bólshekti qısqartqanda bólimniń 0 ge teń bolmawın esletip barıń.</p>
+        </div>
+      `,
+      uz: `
+        <div class="card">
+          <div class="card-title">Dars metodikasi (7-sinf)</div>
+          <p>Qisqa ko‘paytirish formulalarini geometrik maydon va kasr qisqartirish bilan bog‘lab o‘rgatish.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Tipik xatolar</div>
+          <p>(a + b)² = a² + b² xatosini 2ab hadni ko‘rsatish orqali bartaraf eting.</p>
+        </div>
+      `,
+      ru: `
+        <div class="card">
+          <div class="card-title">Методика проведения урока (7 класс)</div>
+          <p>Связь формул сокращённого умножения с геометрической площадью и сокращением дробей.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Типичные ошибки</div>
+          <p>Наглядно покажите слагаемое 2ab, чтобы избежать ошибки (a + b)² = a² + b².</p>
+        </div>
+      `
+    };
+    document.getElementById('teacherGrid').innerHTML = teacherCards[lang];
+  }
+
+  /* ==================== Experiment Table ==================== */
+  function renderTrials() {
+    const t = DICT[state.lang];
+    document.getElementById('expHead').innerHTML = t.expHead.map(h => `<th>${h}</th>`).join('');
+    const body = document.getElementById('expBody');
+    if (!state.trials.length) {
+      body.innerHTML = `<tr><td colspan="7" style="color:var(--text-muted);padding:1rem;">—</td></tr>`;
+      return;
+    }
+    body.innerHTML = state.trials.map((tr, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${tr.fLabel}</td>
+        <td>${tr.a}</td>
+        <td>${tr.b}</td>
+        <td>${tr.lhs}</td>
+        <td>${tr.rhs}</td>
+        <td>${fracHTML(tr.numSym, tr.denSym)} = ${tr.simpSym}</td>
+      </tr>
+    `).join('');
+  }
+
+  /* ==================== Playback & Sync ==================== */
+  function stopPlay() {
+    state.playing = false;
+    if (state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+    document.getElementById('playTxt').textContent = DICT[state.lang].play;
+  }
+
+  function startPlay() {
+    stopPlay();
+    state.playing = true;
+    state.step = 1;
+    SoundFX.step(1);
+    updateSim();
+    document.getElementById('playTxt').textContent = DICT[state.lang].pause;
+    state.timer = setInterval(() => {
+      if (state.step < 4) {
+        state.step++;
+        SoundFX.step(state.step);
+        updateSim();
+      } else {
+        stopPlay();
+      }
+    }, 1150);
+  }
+
+  function applyUI() {
+    const t = DICT[state.lang];
+    document.documentElement.lang = state.lang;
+    document.getElementById('labTitle').textContent = t.title;
+    document.getElementById('labSlogan').textContent = t.slogan;
+    document.getElementById('labGrade').textContent = t.grade;
+    document.getElementById('labCat').textContent = t.cat;
+    document.getElementById('soundTxt').textContent = t.sound;
+    document.getElementById('themeTxt').textContent = t.theme;
+    document.getElementById('resetTxt').textContent = t.reset;
+    document.getElementById('fsTxt').textContent = t.fs;
+
+    document.getElementById('tabSim').textContent = t.tabs.sim;
+    document.getElementById('tabTheory').textContent = t.tabs.theory;
+    document.getElementById('tabExp').textContent = t.tabs.exp;
+    document.getElementById('tabTasks').textContent = t.tabs.tasks;
+    document.getElementById('tabQuiz').textContent = t.tabs.quiz;
+    document.getElementById('tabTeacher').textContent = t.tabs.teacher;
+
+    document.getElementById('ctrlTitle').textContent = t.ctrlTitle;
+    document.getElementById('lblA').textContent = t.lblA;
+    document.getElementById('lblB').textContent = t.lblB;
+    document.getElementById('lblDen').textContent = t.lblDen;
+    document.getElementById('lblPresets').textContent = t.lblPresets;
+
+    document.getElementById('playerTitle').textContent = t.playerTitle;
+    document.getElementById('playTxt').textContent = state.playing ? t.pause : t.play;
+    document.getElementById('m1Title').textContent = t.m1Title;
+    document.getElementById('m1Badge').textContent = t.m1Badge;
+    document.getElementById('m2Title').textContent = t.m2Title;
+    document.getElementById('m2Badge').textContent = t.m2Badge;
+    document.getElementById('m3Title').textContent = t.m3Title;
+    document.getElementById('m3Badge').textContent = t.m3Badge;
+
+    document.getElementById('expTitle').textContent = t.expTitle;
+    document.getElementById('expDesc').textContent = t.expDesc;
+    document.getElementById('addTrialBtn').textContent = t.addTrial;
+    document.getElementById('csvTrialBtn').textContent = t.csvTrial;
+    document.getElementById('clearTrialBtn').textContent = t.clearTrial;
+    document.getElementById('quizTitle').textContent = t.quizTitle;
+    document.getElementById('quizResetBtn').textContent = t.quizReset;
+
+    const pGrid = document.getElementById('presetGrid');
+    pGrid.innerHTML = t.presets.map((pr, idx) =>
+      `<button type="button" class="preset-btn" data-pi="${idx}">${pr.name}</button>`
+    ).join('');
+    pGrid.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pr = t.presets[Number(btn.dataset.pi)];
+        stopPlay();
+        state.formula = pr.f;
+        state.a = pr.a;
+        state.b = pr.b;
+        state.denIdx = pr.dIdx;
+        state.step = 4;
+        SoundFX.ok();
+        updateSim();
+      });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === state.lang);
+    });
+  }
+
+  function updateSim() {
+    document.querySelectorAll('.f-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.f === state.formula);
+    });
+    document.getElementById('aSlider').value = state.a;
+    document.getElementById('bSlider').value = state.b;
+    document.getElementById('denSlider').value = state.denIdx;
+    document.getElementById('valA').textContent = state.a;
+    document.getElementById('valB').textContent = state.b;
+    document.getElementById('valDen').textContent = DICT[state.lang].denOptions[state.denIdx];
+
+    const model = evalFormula();
+    renderKPIs(model);
+    renderSteps(model);
+    renderGeoModel(model);
+    renderAlgModel(model);
+    renderBalModel(model);
+    renderTrials();
+  }
+
+  function setLang(lang) {
+    if (!DICT[lang]) return;
+    state.lang = lang;
+    applyUI();
+    renderStaticSections();
+    updateSim();
+  }
+
+  function setTheme(theme) {
+    if (theme !== 'light' && theme !== 'dark') return;
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  /* ==================== Listeners ==================== */
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      SoundFX.tick(4);
+      setLang(b.dataset.lang);
+    });
+  });
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    SoundFX.tick(7);
+    setTheme(state.theme === 'light' ? 'dark' : 'light');
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', () => {
+    SoundFX.enabled = !SoundFX.enabled;
+    const btn = document.getElementById('soundBtn');
+    btn.classList.toggle('active-sound', SoundFX.enabled);
+    btn.setAttribute('aria-pressed', String(SoundFX.enabled));
+    document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+    if (SoundFX.enabled) SoundFX.tick(6);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    stopPlay();
+    state.formula = 'sumSq';
+    state.a = 5;
+    state.b = 2;
+    state.denIdx = 0;
+    state.step = 4;
+    SoundFX.tick(3);
+    updateSim();
+  });
+
+  document.getElementById('fsBtn').addEventListener('click', () => {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + tab);
+      });
+      SoundFX.tick(5);
+    });
+  });
+
+  document.querySelectorAll('.f-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlay();
+      state.formula = btn.dataset.f;
+      SoundFX.step(2);
+      updateSim();
+    });
+  });
+
+  document.getElementById('aSlider').addEventListener('input', e => {
+    state.a = Number(e.target.value);
+    SoundFX.tick(state.a);
+    updateSim();
+  });
+
+  document.getElementById('bSlider').addEventListener('input', e => {
+    state.b = Number(e.target.value);
+    SoundFX.tick(state.b);
+    updateSim();
+  });
+
+  document.getElementById('denSlider').addEventListener('input', e => {
+    state.denIdx = Number(e.target.value);
+    SoundFX.tick(state.denIdx + 2);
+    updateSim();
+  });
+
+  document.getElementById('playBtn').addEventListener('click', () => {
+    if (state.playing) stopPlay();
+    else startPlay();
+  });
+
+  document.getElementById('prevStepBtn').addEventListener('click', () => {
+    stopPlay();
+    state.step = Math.max(1, state.step - 1);
+    SoundFX.step(state.step);
+    updateSim();
+  });
+
+  document.getElementById('nextStepBtn').addEventListener('click', () => {
+    stopPlay();
+    state.step = Math.min(4, state.step + 1);
+    SoundFX.step(state.step);
+    updateSim();
+  });
+
+  document.getElementById('stepRange').addEventListener('input', e => {
+    stopPlay();
+    state.step = Number(e.target.value);
+    SoundFX.step(state.step);
+    updateSim();
+  });
+
+  document.getElementById('addTrialBtn').addEventListener('click', () => {
+    const m = evalFormula();
+    const mapNames = {
+      sumSq: '(a + b)²',
+      diffSq: '(a − b)²',
+      sqDiff: 'a² − b²',
+      sumCube: '(a + b)³'
+    };
+    state.trials.push({
+      fLabel: mapNames[m.f],
+      a: m.a,
+      b: m.b,
+      lhs: m.lhsVal,
+      rhs: m.rhsVal,
+      numSym: m.numSym,
+      denSym: m.denSym,
+      simpSym: m.simpSym
+    });
+    SoundFX.ok();
+    renderTrials();
+  });
+
+  document.getElementById('clearTrialBtn').addEventListener('click', () => {
+    state.trials = [];
+    SoundFX.tick(2);
+    renderTrials();
+  });
+
+  document.getElementById('csvTrialBtn').addEventListener('click', () => {
+    const rows = [['Index', 'Formula', 'a', 'b', 'LHS', 'RHS', 'Numerator', 'Denominator', 'Simplified']];
+    state.trials.forEach((tr, i) => {
+      rows.push([i + 1, tr.fLabel, tr.a, tr.b, tr.lhs, tr.rhs, tr.numSym, tr.denSym, tr.simpSym]);
+    });
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'LAB-027-experiment.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+    SoundFX.ok();
+  });
+
+  document.getElementById('quizResetBtn').addEventListener('click', () => {
+    state.quiz = {};
+    SoundFX.tick(4);
+    renderStaticSections();
+  });
+
+  /* ==================== Query & Origin-Checked Messaging ==================== */
+  const qParams = new URLSearchParams(window.location.search);
+  const urlLang = qParams.get('lang');
+  const urlTheme = qParams.get('theme');
+  if (urlLang && DICT[urlLang]) state.lang = urlLang;
+  if (urlTheme === 'light' || urlTheme === 'dark') state.theme = urlTheme;
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin && window.location.origin !== 'null') return;
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'setLang' && typeof msg.lang === 'string') setLang(msg.lang);
+    else if (msg.type === 'setTheme' && typeof msg.theme === 'string') setTheme(msg.theme);
+    else if (msg.type === 'returnToOrigin' && window.parent !== window) {
+      window.parent.postMessage({ type: 'labReady', labId: 'LAB-027' }, event.origin);
+    }
+  });
+
+  /* ==================== Init ==================== */
+  setTheme(state.theme);
+  applyUI();
+  renderStaticSections();
+  updateSim();
+})();
+</script>
+</body>
+</html>

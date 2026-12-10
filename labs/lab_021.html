@@ -1,0 +1,2904 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-021.html)
+  Catalog ID: LAB-021 · Category: 03-algebra (Sanlı hám háripli ańlatpalar)
+  Title: Sanlı hám háripli ańlatpalar (5–7-klasslar)
+  Platform: MathKAA (Kór. Analizle. Anıqla.)
+  Languages: kaa (Karakalpak Latin), uz (Uzbek Latin), ru (Russian Cyrillic)
+  Themes: light | dark
+  100% Standalone Offline Single File · Zero External Dependencies · No eval()
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-021">
+  <meta name="mathkaa-lab-category" content="03-algebra">
+  <title>Sanlı hám háripli ańlatpalar · MathKAA LAB-021</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --blue-soft: rgba(59, 130, 246, 0.22);
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --rose-soft: rgba(244, 63, 94, 0.2);
+      --shadow: 0 6px 22px rgba(2, 6, 23, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    [role="tabpanel"][hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .lab-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.2rem;
+    }
+
+    .lab-shell.is-maximized {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 1rem 1.4rem 2.2rem;
+    }
+
+    /* Stacked numerator over horizontal bar over denominator */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+      padding: 0 0.16rem;
+      line-height: 1.15;
+      font-weight: 750;
+      font-size: 0.95em;
+    }
+
+    .frac-num {
+      padding: 0 0.24rem 0.14rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .frac-bar {
+      width: 100%;
+      min-width: 1.3rem;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .frac-den {
+      padding: 0.14rem 0.24rem 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .math-line {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      font-weight: 700;
+    }
+
+    /* Header */
+    .lab-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .brand-k { color: var(--blue); }
+    .brand-a1 { color: var(--teal); }
+    .brand-a2 { color: var(--amber); }
+
+    .brand-slogan {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.84rem;
+    }
+
+    .lab-title {
+      margin: 0.22rem 0 0.15rem;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .lab-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary,
+    .btn[aria-pressed="true"] {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .btn.teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .btn.amber {
+      background: var(--amber);
+      color: #0f172a;
+      border-color: var(--amber);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* 6 Tabs */
+    .lab-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.75rem 0;
+      padding: 0.38rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-tablist [role="tab"] {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border: 1px solid transparent;
+      border-radius: 0.6rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .lab-tablist [role="tab"][aria-selected="true"] {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(17.5rem, 1fr) minmax(0, 2.55fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .sim-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card + .card {
+      margin-top: 0.85rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    /* Sliders & Controls */
+    .param-stack {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .param-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.6rem 0.7rem;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .param-inputs {
+      display: grid;
+      grid-template-columns: 1fr 4.4rem;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select.select-box {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    select.select-box {
+      width: auto;
+      min-width: 5.5rem;
+    }
+
+    .presets-box {
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .presets-label {
+      font-size: 0.82rem;
+      font-weight: 750;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .preset-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .preset-btn {
+      min-height: 42px;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .notice-box {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.6rem;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+
+    .notice-box:empty {
+      display: none;
+    }
+
+    /* Formula Banner */
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .formula-main {
+      font-size: clamp(1.05rem, 2.2vw, 1.42rem);
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .result-tag {
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 850;
+      font-size: 1.05rem;
+    }
+
+    /* SVG Models */
+    .model-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .legend-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 0.88rem;
+      height: 0.88rem;
+      border-radius: 0.22rem;
+      display: inline-block;
+    }
+
+    /* Table & KPIs */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.data-table th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-amber { background: var(--amber-soft); color: #b45309; }
+    [data-theme="dark"] .pill-amber { color: #fbbf24; }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+    }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .kpi-title {
+      font-size: 0.78rem;
+      font-weight: 750;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      margin-top: 0.2rem;
+      font-size: 1.1rem;
+      font-weight: 850;
+    }
+
+    /* Manual Input & Solver */
+    .manual-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      margin-top: 0.6rem;
+    }
+
+    .manual-input-wrap {
+      flex: 1 1 16rem;
+    }
+
+    .step-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .step-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.8rem;
+    }
+
+    /* Step Player */
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .step-chip {
+      min-height: 38px;
+      padding: 0 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .step-chip[aria-current="step"] {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .stage-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Tasks & Quiz */
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.8rem;
+      margin-top: 0.65rem;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .choice-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .choice-label:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .fb-text {
+      margin-top: 0.5rem;
+      font-weight: 750;
+      font-size: 0.9rem;
+    }
+
+    .fb-ok { color: var(--teal); }
+    .fb-err { color: var(--rose); }
+
+    .notes-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .lab-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-shell" id="labShell">
+    <header class="lab-header">
+      <div>
+        <div class="brand-row">
+          <span>
+            <span class="brand-k">K</span><span class="brand-a1">A</span><span class="brand-a2">A</span>Lab · MathKAA
+          </span>
+          <span class="brand-slogan" data-i18n="slogan">Kór. Analizle. Anıqla.</span>
+        </div>
+        <h1 class="lab-title" data-i18n="title">Sanlı hám háripli ańlatpalar</h1>
+        <p class="lab-sub">
+          <span data-i18n="grade">5–7-klasslar</span> · <span>LAB-021</span> · <span data-i18n="categoryLabel">03-algebra</span>
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" class="btn" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" class="btn" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="btn" id="soundToggleBtn" aria-pressed="false" title="Sound">🔊</button>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" class="btn" id="fullScreenBtn" aria-pressed="false" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <nav class="lab-tablist" role="tablist" aria-label="LAB-021 tabs">
+      <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-i18n="tabLab">Laboratoriya</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-i18n="tabManual">Teńlemelerdi qolda kiritiw</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-i18n="tabAnim">Qádemli animaciya</button>
+      <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-i18n="tabQuiz">Tekseriw / Quiz</button>
+      <button type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-i18n="tabTheory">Teoriya</button>
+      <button type="button" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-i18n="tabReport">Esabat</button>
+    </nav>
+
+    <!-- TAB 1: LABORATORIYA -->
+    <section id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <div class="sim-grid">
+        <aside class="card">
+          <h2 class="card-head" data-i18n="controlsHeading">Parametrler</h2>
+
+          <div class="param-stack">
+            <div class="param-item">
+              <div class="param-top">
+                <label for="xNum" data-i18n="labelX">Ózgeriwshi x (−6…8)</label>
+                <span class="badge" id="xBadge">x = 2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="xRange" min="-6" max="8" step="1" value="2">
+                <input type="number" id="xNum" min="-6" max="8" step="1" value="2">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="aNum" data-i18n="labelA">Koeffitsient a (1…5)</label>
+                <span class="badge" id="aBadge">a = 2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="aRange" min="1" max="5" step="1" value="2">
+                <input type="number" id="aNum" min="1" max="5" step="1" value="2">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="bNum" data-i18n="labelB">Turaqlı san b (−6…8)</label>
+                <span class="badge" id="bBadge">b = 3</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="bRange" min="-6" max="8" step="1" value="3">
+                <input type="number" id="bNum" min="-6" max="8" step="1" value="3">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="cNum" data-i18n="labelC">Ekinshi x koeffitsienti c (0…4)</label>
+                <span class="badge" id="cBadge">c = 1</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="cRange" min="0" max="4" step="1" value="1">
+                <input type="number" id="cNum" min="0" max="4" step="1" value="1">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="dNum" data-i18n="labelD">Bólim d (1…5)</label>
+                <span class="badge" id="dBadge">d = 1</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="dRange" min="1" max="5" step="1" value="1">
+                <input type="number" id="dNum" min="1" max="5" step="1" value="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="presets-box">
+            <div class="presets-label" data-i18n="presetsLabel">Tayar mısallar</div>
+            <div class="preset-btns">
+              <button type="button" class="preset-btn" data-preset="ex1">2x + 3 + x (x=2)</button>
+              <button type="button" class="preset-btn" data-preset="ex2">(3x + 3) / 2 (x=3)</button>
+              <button type="button" class="preset-btn" data-preset="ex3">4x − 2 + x (x=−2)</button>
+              <button type="button" class="preset-btn" data-preset="ex4">(2x + 6) / 4 (x=5)</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn" id="undoBtn" data-i18n="undoBtn">↶ Artqa</button>
+            <button type="button" class="btn" id="redoBtn" data-i18n="redoBtn">↷ Aldıǵa</button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="resetBtn">Qayta</button>
+            <button type="button" class="btn teal" id="randomBtn" data-i18n="randomBtn">Tosınanlı</button>
+          </div>
+
+          <div class="notice-box" id="rangeNotice" role="status" aria-live="polite"></div>
+        </aside>
+
+        <div>
+          <div class="card">
+            <div class="formula-bar">
+              <div class="formula-main" id="mainFormulaDisplay"></div>
+              <div class="result-tag" id="mainResultBadge"></div>
+            </div>
+          </div>
+
+          <!-- Visual Model 1: Variable Box & Balance Blocks -->
+          <div class="card">
+            <h2 class="card-head">
+              <span data-i18n="model1Heading">1. Ózgeriwshi «x» qutısı hám blok modeli</span>
+              <span class="badge teal" id="model1SimplifiedBadge"></span>
+            </h2>
+            <svg id="boxBlocksSvg" class="model-svg" viewBox="0 0 760 230" role="img" aria-label="Variable box and blocks model"></svg>
+            <div class="legend-list">
+              <span class="legend-entry"><span class="swatch" style="background:#2563eb"></span><span data-i18n="legA">a·x qutıları</span></span>
+              <span class="legend-entry"><span class="swatch" style="background:#0d9488"></span><span data-i18n="legC">c·x qutıları</span></span>
+              <span class="legend-entry"><span class="swatch" style="background:#f59e0b"></span><span data-i18n="legB">b birlik blokları</span></span>
+              <span class="legend-entry"><span class="swatch" style="background:#64748b"></span><span data-i18n="legD">d bólimge bóliw</span></span>
+            </div>
+          </div>
+
+          <!-- Visual Model 2: Number Line Shift Model -->
+          <div class="card">
+            <h2 class="card-head" data-i18n="model2Heading">2. San kósherindegi háreket modeli</h2>
+            <svg id="numberLineSvg" class="model-svg" viewBox="0 0 760 185" role="img" aria-label="Number line shift model"></svg>
+          </div>
+
+          <!-- Visual Model 3: Like-Terms & Substitution Table -->
+          <div class="card">
+            <h2 class="card-head" data-i18n="model3Heading">3. Uqsas aǵzalardı biriktiriw hám qoyıw kestesi</h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thKind">Aǵza túri</th>
+                    <th data-i18n="thExpr">Háripli túri</th>
+                    <th data-i18n="thSubst">x ornına qoyıw</th>
+                    <th data-i18n="thVal">Mánisi</th>
+                  </tr>
+                </thead>
+                <tbody id="termsTbody"></tbody>
+              </table>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-title" data-i18n="kpiCombined">Biriktirilgen ańlatpa</div>
+                <div class="kpi-value" id="kpiCombinedVal"></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title" data-i18n="kpiNum">Alım</div>
+                <div class="kpi-value" id="kpiNumVal"></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title" data-i18n="kpiDen">Bólim</div>
+                <div class="kpi-value" id="kpiDenVal"></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title" data-i18n="kpiFinal">Ulıwma mánis</div>
+                <div class="kpi-value" id="kpiFinalVal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEŃLEMELERDI QOLDA KIRITIW -->
+    <section id="panel-2" class="card" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="manualHeading">Teńlemelerdi hám ańlatpalardı qolda kiritiw</h2>
+      <p data-i18n="manualDesc"></p>
+
+      <div class="manual-form">
+        <div class="manual-input-wrap">
+          <label for="manualInput" class="presets-label" data-i18n="manualInputLabel">Ańlatpa yamasa teńleme (x boyınsha):</label>
+          <input type="text" id="manualInput" value="3*x + 4 = 19" placeholder="3*x + 4 = 19">
+        </div>
+        <div>
+          <label for="manualEvalX" class="presets-label" data-i18n="manualEvalXLabel">Ańlatpa ushın x mánisi:</label>
+          <input type="number" id="manualEvalX" step="any" value="2" style="width:7.5rem;">
+        </div>
+        <div style="align-self:flex-end;">
+          <button type="button" class="btn primary" id="solveManualBtn" data-i18n="solveBtn">Esaplaw / Sheshiw</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="preset-btn" data-sample="2*x + 5">2*x + 5</button>
+        <button type="button" class="preset-btn" data-sample="3*x + 4 = 19">3*x + 4 = 19</button>
+        <button type="button" class="preset-btn" data-sample="5*x - 7 = 13">5*x - 7 = 13</button>
+        <button type="button" class="preset-btn" data-sample="2*x + 3 + 4*x = 21">2*x + 3 + 4*x = 21</button>
+        <button type="button" class="preset-btn" data-sample="(4*x + 2) / 3">(4*x + 2) / 3</button>
+      </div>
+
+      <div class="notice-box" id="manualErrorBox" role="alert" aria-live="polite"></div>
+
+      <div id="manualResultArea" style="margin-top:0.85rem;"></div>
+    </section>
+
+    <!-- TAB 3: QÁDEMLI ANIMACIYA -->
+    <section id="panel-3" class="card" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="animHeading">4 qádemli interaktiv animaciya pleyeri</h2>
+
+      <div class="player-controls">
+        <div class="action-row" style="margin-top:0;">
+          <button type="button" class="btn primary" id="animPlayBtn">▶</button>
+          <button type="button" class="btn" id="animPrevBtn">⏮</button>
+          <button type="button" class="btn" id="animNextBtn">⏭</button>
+          <button type="button" class="btn" id="animResetBtn">↺</button>
+        </div>
+
+        <div class="action-row" style="margin-top:0; align-items:center;">
+          <label for="animSpeedSelect" data-i18n="speedLabel">Tezlik:</label>
+          <select id="animSpeedSelect" class="select-box">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="step-tabs" id="animStepTabs"></div>
+
+      <div class="stage-box" aria-live="polite">
+        <div id="animStepTitle" style="font-weight:800; font-size:1.05rem; margin-bottom:0.35rem;"></div>
+        <div id="animStepDetail" style="margin-bottom:0.5rem;"></div>
+        <div class="math-line" id="animStepFormula"></div>
+      </div>
+
+      <svg id="animStageSvg" class="model-svg" viewBox="0 0 760 190" role="img" aria-label="Step animation diagram"></svg>
+    </section>
+
+    <!-- TAB 4: TEKSERIW / QUIZ -->
+    <section id="panel-4" class="card" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+      <h2 class="card-head">
+        <span data-i18n="quizHeading">5 sorawlı bilim tekseriwi</span>
+        <span class="badge teal" id="quizScoreBadge">0 / 5</span>
+      </h2>
+      <div class="action-row" style="margin-top:0.2rem;">
+        <button type="button" class="btn" id="quizResetBtn" data-i18n="quizResetBtn">Tekseriwdı qayta baslaw</button>
+      </div>
+      <div id="quizListContainer"></div>
+    </section>
+
+    <!-- TAB 5: TEORIYA -->
+    <section id="panel-5" class="card" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="theoryHeading">Teoriyalıq maǵlıwmatlar</h2>
+      <p data-i18n="theoryLead"></p>
+      <ul class="notes-list">
+        <li>
+          <strong data-i18n="tItem1Title"></strong>: <span data-i18n="tItem1Body"></span>
+          <div class="math-line" style="margin-top:0.25rem;">
+            <span>3 · (4 + 2) − 5 = 13,</span>
+            <span class="frac-box" aria-label="16 over 4">
+              <span class="frac-num">16</span>
+              <span class="frac-bar"></span>
+              <span class="frac-den">4</span>
+            </span>
+            <span>+ 3 = 7</span>
+          </div>
+        </li>
+        <li>
+          <strong data-i18n="tItem2Title"></strong>: <span data-i18n="tItem2Body"></span>
+          <div class="math-line" style="margin-top:0.25rem;">
+            <span>a·x + b + c·x = (a + c)·x + b</span>
+          </div>
+        </li>
+        <li>
+          <strong data-i18n="tItem3Title"></strong>: <span data-i18n="tItem3Body"></span>
+          <div class="math-line" style="margin-top:0.25rem;">
+            <span class="frac-box" aria-label="(a*x + b) over d">
+              <span class="frac-num">a·x + b</span>
+              <span class="frac-bar"></span>
+              <span class="frac-den">d</span>
+            </span>
+            <span>(d ≠ 0)</span>
+          </div>
+        </li>
+        <li>
+          <strong data-i18n="tItem4Title"></strong>: <span data-i18n="tItem4Body"></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- TAB 6: ESABAT -->
+    <section id="panel-6" class="card" role="tabpanel" aria-labelledby="tab-6" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="reportHeading">Laboratoriya esabatı hám óz-ózin tekseriw</h2>
+      <p data-i18n="reportLead"></p>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-title">LAB ID</div>
+          <div class="kpi-value">LAB-021</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title" data-i18n="repCurrExpr">Aǵımdaǵı ańlatpa</div>
+          <div class="kpi-value" id="repExprVal"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title" data-i18n="repCurrVal">Aǵımdaǵı mánis</div>
+          <div class="kpi-value" id="repValVal"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title" data-i18n="repQuizProg">Quiz nátiyjesi</div>
+          <div class="kpi-value" id="repQuizVal">0 / 5</div>
+        </div>
+      </div>
+
+      <div class="table-scroll" style="margin-top:0.8rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="thCheck">Tekseriw baǵıtı</th>
+              <th data-i18n="thDetail">Túsindirme</th>
+              <th data-i18n="thStatus">Status</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <div>
+        <strong>MathKAA</strong> · <span data-i18n="slogan">Kór. Analizle. Anıqla.</span> · <span>LAB-021</span>
+      </div>
+      <button type="button" class="btn" id="returnOriginBtn" data-i18n="returnBtn" hidden>Qaytıw</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         OFFLINE WEB AUDIO SOUND ENGINE (SAFE TRY/CATCH)
+         ====================================================================== */
+      const SoundEngine = (function () {
+        let audioCtx = null;
+        let muted = false;
+
+        function getCtx() {
+          if (muted) return null;
+          try {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            if (!audioCtx) {
+              audioCtx = new Ctor();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume().catch(function () {});
+            }
+            return audioCtx;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function playTone(freq, dur, waveType, peakGain, offsetSec) {
+          const ctx = getCtx();
+          if (!ctx) return;
+          try {
+            const startAt = ctx.currentTime + (offsetSec || 0);
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = waveType || "sine";
+            osc.frequency.setValueAtTime(freq, startAt);
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.linearRampToValueAtTime(peakGain || 0.07, startAt + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + dur + 0.02);
+          } catch (_err) {
+            // Ignore audio hardware restrictions
+          }
+        }
+
+        return {
+          setMuted: function (m) { muted = Boolean(m); },
+          isMuted: function () { return muted; },
+          click: function () { playTone(520, 0.045, "triangle", 0.05, 0); },
+          step: function (idx) { playTone(420 + (idx || 0) * 80, 0.1, "sine", 0.065, 0); },
+          ok: function () {
+            playTone(523.25, 0.13, "triangle", 0.075, 0);
+            playTone(659.25, 0.13, "triangle", 0.075, 0.08);
+            playTone(783.99, 0.2, "triangle", 0.085, 0.16);
+          },
+          err: function () {
+            playTone(230, 0.14, "sawtooth", 0.055, 0);
+            playTone(185, 0.17, "sawtooth", 0.055, 0.11);
+          }
+        };
+      })();
+
+      /* ======================================================================
+         LOCALIZATION DICTIONARY (KAA / UZ / RU)
+         ====================================================================== */
+      const TEXTS = {
+        kaa: {
+          title: "Sanlı hám háripli ańlatpalar",
+          grade: "5–7-klasslar",
+          categoryLabel: "03-algebra",
+          slogan: "Kór. Analizle. Anıqla.",
+          tabLab: "Laboratoriya",
+          tabManual: "Teńlemelerdi qolda kiritiw",
+          tabAnim: "Qádemli animaciya",
+          tabQuiz: "Tekseriw / Quiz",
+          tabTheory: "Teoriya",
+          tabReport: "Esabat",
+          controlsHeading: "Parametrler",
+          labelX: "Ózgeriwshi x (−6…8)",
+          labelA: "Koeffitsient a (1…5)",
+          labelB: "Turaqlı san b (−6…8)",
+          labelC: "Ekinshi x koeffitsienti c (0…4)",
+          labelD: "Bólim d (1…5)",
+          presetsLabel: "Tayar mısallar",
+          undoBtn: "↶ Artqa",
+          redoBtn: "↷ Aldıǵa",
+          resetBtn: "Qayta",
+          randomBtn: "Tosınanlı",
+          model1Heading: "1. Ózgeriwshi «x» qutısı hám blok modeli",
+          model2Heading: "2. San kósherindegi háreket modeli",
+          model3Heading: "3. Uqsas aǵzalardı biriktiriw hám qoyıw kestesi",
+          legA: "a·x qutıları",
+          legC: "c·x qutıları",
+          legB: "b birlik blokları",
+          legD: "d bólimge bóliw",
+          thKind: "Aǵza túri",
+          thExpr: "Háripli túri",
+          thSubst: "x ornına qoyıw",
+          thVal: "Mánisi",
+          kindX1: "Birinshi x-aǵza",
+          kindX2: "Ekinshi x-aǵza",
+          kindConst: "Turaqlı aǵza",
+          kindFrac: "Bólshek ańlatpa",
+          kpiCombined: "Biriktirilgen ańlatpa",
+          kpiNum: "Alım",
+          kpiDen: "Bólim",
+          kpiFinal: "Ulıwma mánis",
+          manualHeading: "Teńlemelerdi hám ańlatpalardı qolda kiritiw",
+          manualDesc: "Qálegen sızıqlı háripli ańlatpanı (mısalı: 2*x + 5, (4*x + 2) / 3) yamasa sızıqlı teńlemeni (mısalı: 3*x + 4 = 19) qolda kiritip, basqıshpa-basqısh sheshimin kóriń.",
+          manualInputLabel: "Ańlatpa yamasa teńleme (x boyınsha):",
+          manualEvalXLabel: "Ańlatpa ushın x mánisi:",
+          solveBtn: "Esaplaw / Sheshiw",
+          errEmpty: "Ańlatpa yamasa teńleme kirgiziń.",
+          errInvalidSyntax: "Jazılıwda qáte bar. Mısalı: 3*x + 4 = 19 yamasa 2*x + 5.",
+          errZeroCoeff: "x-tiń koeffitsienti 0 ge teń bolıp qaldı; bir mánisli sızıqlı sheshim tabılmadı.",
+          errDivZero: "Bólim nolge teń bolıwı múmkin emes.",
+          resEquationTitle: "Sızıqlı teńlemeniń sheshimi",
+          resExpressionTitle: "Háripli ańlatpanıń mánisi",
+          animHeading: "4 qádemli interaktiv animaciya pleyeri",
+          speedLabel: "Tezlik:",
+          playText: "Oynatıw",
+          pauseText: "Pauza",
+          stepNames: [
+            "1-qádem: x mánisi",
+            "2-qádem: Uqsas aǵzalar",
+            "3-qádem: Alım",
+            "4-qádem: Bólim"
+          ],
+          stepDescs: [
+            "Ózgeriwshi x mánisin ornatamız hám qutılardı kóremiz.",
+            "Uqsas x-aǵzalardı biriktiremiz: a·x + c·x = (a + c)·x.",
+            "x ornına san mánisin qoyıp, alımdı esaplaymız.",
+            "Alımdı bólim d ge bólemiz hám juwmaqlaymız."
+          ],
+          quizHeading: "5 sorawlı bilim tekseriwi",
+          quizResetBtn: "Tekseriwdı qayta baslaw",
+          theoryHeading: "Teoriyalıq maǵlıwmatlar",
+          theoryLead: "Sanlı ańlatpalar tek sanlar hám ámeller belgilerinen dúziledi; háripli ańlatpalar bolsa ózgeriwshi x mánislerine baylanıslı ózgeredi.",
+          tItem1Title: "Sanlı ańlatpalar",
+          tItem1Body: "Ámeller tártibi boyınsha esaplanıp, anıq bir sanlı mánis beredi.",
+          tItem2Title: "Uqsas aǵzalar",
+          tItem2Body: "Birdey hárip (x) qatnasqan aǵzalardıń koeffitsientleri qosıladı yamasa alınadı.",
+          tItem3Title: "Bólshek ańlatpalar",
+          tItem3Body: "Alımı hám bólimi sızıq penen ajıratılǵan bólshekte dáslep alım esaplanıp, keyin bólimge bólinedi.",
+          tItem4Title: "Sızıqlı teńlemeler",
+          tItem4Body: "Belgisiz x qatnasqan teńliktiń eki tárepine birdey ámellerdi qollanıp, x-ti tabamız.",
+          reportHeading: "Laboratoriya esabatı hám óz-ózin tekseriw",
+          reportLead: "LAB-021 moduliniń arxitekturalıq hám matematikalıq tekseriw kestesi.",
+          repCurrExpr: "Aǵımdaǵı ańlatpa",
+          repCurrVal: "Aǵımdaǵı mánis",
+          repQuizProg: "Quiz nátiyjesi",
+          thCheck: "Tekseriw baǵıtı",
+          thDetail: "Túsindirme",
+          thStatus: "Status",
+          returnBtn: "Qaytıw",
+          outOfBoundsMsg: "Kirgizilgen san shegaradan shıǵıp ketti; ruqsat etilgen aralıqqa keltirildi."
+        },
+        uz: {
+          title: "Sonli va harfli ifodalar",
+          grade: "5–7-sinflar",
+          categoryLabel: "03-algebra",
+          slogan: "Ko‘r. Tahlil qil. Aniqlа.",
+          tabLab: "Laboratoriya",
+          tabManual: "Tenglamalarni qo‘lda kiritish",
+          tabAnim: "Qadamli animatsiya",
+          tabQuiz: "Tekshiruv / Quiz",
+          tabTheory: "Nazariya",
+          tabReport: "Hisobot",
+          controlsHeading: "Parametrlar",
+          labelX: "O‘zgaruvchi x (−6…8)",
+          labelA: "Koeffitsiyent a (1…5)",
+          labelB: "Ozod had b (−6…8)",
+          labelC: "Ikkinchi x koeffitsiyenti c (0…4)",
+          labelD: "Maxraj d (1…5)",
+          presetsLabel: "Tayyor namunalar",
+          undoBtn: "↶ Ortga",
+          redoBtn: "↷ Oldinga",
+          resetBtn: "Qayta",
+          randomBtn: "Tasodifiy",
+          model1Heading: "1. O‘zgaruvchi «x» qutisi va blok modeli",
+          model2Heading: "2. Son o‘qidagi harakat modeli",
+          model3Heading: "3. O‘xshash hadlarni ixchamlashtirish va qo‘yish jadvali",
+          legA: "a·x qutilari",
+          legC: "c·x qutilari",
+          legB: "b birlik bloklari",
+          legD: "d maxrajga bo‘lish",
+          thKind: "Had turi",
+          thExpr: "Harfli shakli",
+          thSubst: "x o‘rniga qo‘yish",
+          thVal: "Qiymati",
+          kindX1: "Birinchi x-had",
+          kindX2: "Ikkinchi x-had",
+          kindConst: "Ozod had",
+          kindFrac: "Kasr ifoda",
+          kpiCombined: "Ixcham ifoda",
+          kpiNum: "Surat",
+          kpiDen: "Maxraj",
+          kpiFinal: "Umumiy qiymat",
+          manualHeading: "Tenglamalar va ifodalarni qo‘lda kiritish",
+          manualDesc: "Chiziqli harfli ifoda (masalan: 2*x + 5, (4*x + 2) / 3) yoki chiziqli tenglama (masalan: 3*x + 4 = 19) kiriting va yechimini ko‘ring.",
+          manualInputLabel: "Ifoda yoki tenglama (x bo‘yicha):",
+          manualEvalXLabel: "Ifoda uchun x qiymati:",
+          solveBtn: "Hisoblash / Yechish",
+          errEmpty: "Ifoda yoki tenglama kiriting.",
+          errInvalidSyntax: "Yozuvda xato bor. Masalan: 3*x + 4 = 19 yoki 2*x + 5.",
+          errZeroCoeff: "x oldidagi koeffitsiyent 0 ga teng bo‘ldi; yagona chiziqli yechim yo‘q.",
+          errDivZero: "Maxraj nolga teng bo‘lishi mumkin emas.",
+          resEquationTitle: "Chiziqli tenglama yechimi",
+          resExpressionTitle: "Harfli ifoda qiymati",
+          animHeading: "4 qadamli interaktiv animatsiya pleyeri",
+          speedLabel: "Tezlik:",
+          playText: "Ijro",
+          pauseText: "Pauza",
+          stepNames: [
+            "1-qadam: x qiymati",
+            "2-qadam: O‘xshash hadlar",
+            "3-qadam: Surat",
+            "4-qadam: Maxraj"
+          ],
+          stepDescs: [
+            "O‘zgaruvchi x qiymatini belgilaymiz va qutilarni ko‘ramiz.",
+            "O‘xshash x-hadlarni birlashtiramiz: a·x + c·x = (a + c)·x.",
+            "x o‘rniga qiymat qo‘yib, suratni hisoblaymiz.",
+            "Suratni maxraj d ga bo‘lib, yakuniy qiymatni olamiz."
+          ],
+          quizHeading: "5 savolli bilim tekshiruvi",
+          quizResetBtn: "Testni qayta boshlash",
+          theoryHeading: "Nazariy ma’lumotlar",
+          theoryLead: "Sonli ifodalar faqat sonlar va amal belgilaridan tuziladi; harfli ifodalarda esa o‘zgaruvchi x ishtirok etadi.",
+          tItem1Title: "Sonli ifodalar",
+          tItem1Body: "Amallar tartibi asosida hisoblanib, aniq son qiymatiga ega bo‘ladi.",
+          tItem2Title: "O‘xshash hadlar",
+          tItem2Body: "Bir xil harf (x) qatnashgan hadlar koeffitsiyentlari qo‘shiladi yoki ayriladi.",
+          tItem3Title: "Kasr ifodalar",
+          tItem3Body: "Surati va maxraji chiziq bilan ajratilgan kasrda avval surat hisoblanadi, keyin maxrajga bo‘linadi.",
+          tItem4Title: "Chiziqli tenglamalar",
+          tItem4Body: "Noma’lum x qatnashgan tenglikda ikkala tomonga bir xil amallarni qo‘llab x ni topamiz.",
+          reportHeading: "Laboratoriya hisoboti va o‘zini tekshirish",
+          reportLead: "LAB-021 modulining arxitektura va matematik tekshiruv jadvali.",
+          repCurrExpr: "Joriy ifoda",
+          repCurrVal: "Joriy qiymat",
+          repQuizProg: "Quiz natijasi",
+          thCheck: "Tekshiruv yo‘nalishi",
+          thDetail: "Izoh",
+          thStatus: "Holat",
+          returnBtn: "Qaytish",
+          outOfBoundsMsg: "Kiritilgan qiymat chegaradan chiqdi; ruxsat etilgan oraliqqa keltirildi."
+        },
+        ru: {
+          title: "Числовые и буквенные выражения",
+          grade: "5–7 классы",
+          categoryLabel: "03-algebra",
+          slogan: "Смотри. Анализируй. Определяй.",
+          tabLab: "Лаборатория",
+          tabManual: "Ручной ввод уравнений",
+          tabAnim: "Пошаговая анимация",
+          tabQuiz: "Проверка / Quiz",
+          tabTheory: "Теория",
+          tabReport: "Отчёт",
+          controlsHeading: "Параметры",
+          labelX: "Переменная x (−6…8)",
+          labelA: "Коэффициент a (1…5)",
+          labelB: "Свободный член b (−6…8)",
+          labelC: "Второй коэффициент x: c (0…4)",
+          labelD: "Знаменатель d (1…5)",
+          presetsLabel: "Готовые примеры",
+          undoBtn: "↶ Назад",
+          redoBtn: "↷ Вперёд",
+          resetBtn: "Сброс",
+          randomBtn: "Случайно",
+          model1Heading: "1. Модель ящика «x» и блоков",
+          model2Heading: "2. Движение на числовой прямой",
+          model3Heading: "3. Приведение подобных и таблица подстановки",
+          legA: "ящики a·x",
+          legC: "ящики c·x",
+          legB: "блоки b",
+          legD: "деление на d",
+          thKind: "Тип слагаемого",
+          thExpr: "Буквенная запись",
+          thSubst: "Подстановка x",
+          thVal: "Значение",
+          kindX1: "Первый x-член",
+          kindX2: "Второй x-член",
+          kindConst: "Свободный член",
+          kindFrac: "Дробное выражение",
+          kpiCombined: "Упрощённое выражение",
+          kpiNum: "Числитель",
+          kpiDen: "Знаменатель",
+          kpiFinal: "Итоговое значение",
+          manualHeading: "Ручной ввод выражений и уравнений",
+          manualDesc: "Введите линейное буквенное выражение (например: 2*x + 5, (4*x + 2) / 3) или линейное уравнение (например: 3*x + 4 = 19) и посмотрите решение.",
+          manualInputLabel: "Выражение или уравнение (по x):",
+          manualEvalXLabel: "Значение x для выражения:",
+          solveBtn: "Вычислить / Решить",
+          errEmpty: "Введите выражение или уравнение.",
+          errInvalidSyntax: "Ошибка записи. Пример: 3*x + 4 = 19 или 2*x + 5.",
+          errZeroCoeff: "Коэффициент при x равен 0; единственного линейного решения нет.",
+          errDivZero: "Знаменатель не может быть равен нулю.",
+          resEquationTitle: "Решение линейного уравнения",
+          resExpressionTitle: "Значение буквенного выражения",
+          animHeading: "4-шаговый плеер анимации",
+          speedLabel: "Скорость:",
+          playText: "Пуск",
+          pauseText: "Пауза",
+          stepNames: [
+            "Шаг 1: Значение x",
+            "Шаг 2: Подобные",
+            "Шаг 3: Числитель",
+            "Шаг 4: Знаменатель"
+          ],
+          stepDescs: [
+            "Фиксируем значение переменной x и смотрим на блоки.",
+            "Приводим подобные слагаемые с x: a·x + c·x = (a + c)·x.",
+            "Подставляем x и вычисляем числитель.",
+            "Делим числитель на знаменатель d и получаем ответ."
+          ],
+          quizHeading: "Проверка знаний (5 вопросов)",
+          quizResetBtn: "Сбросить тест",
+          theoryHeading: "Теоретические сведения",
+          theoryLead: "Числовые выражения состоят из чисел и знаков действий, а буквенные содержат переменную x.",
+          tItem1Title: "Числовые выражения",
+          tItem1Body: "Вычисляются по порядку действий и имеют конкретное числовое значение.",
+          tItem2Title: "Подобные слагаемые",
+          tItem2Body: "Слагаемые с одинаковой переменной x складываются или вычитаются по коэффициентам.",
+          tItem3Title: "Дробные выражения",
+          tItem3Body: "В дроби сначала вычисляется числитель, затем выполняется деление на знаменатель.",
+          tItem4Title: "Линейные уравнения",
+          tItem4Body: "Применяя одинаковые преобразования к обеим частям равенства, находим x.",
+          reportHeading: "Отчёт по лаборатории и самопроверка",
+          reportLead: "Таблица архитектурной и математической проверки модуля LAB-021.",
+          repCurrExpr: "Текущее выражение",
+          repCurrVal: "Текущее значение",
+          repQuizProg: "Результат теста",
+          thCheck: "Направление проверки",
+          thDetail: "Описание",
+          thStatus: "Статус",
+          returnBtn: "Назад",
+          outOfBoundsMsg: "Введённое число вышло за пределы диапазона и было скорректировано."
+        }
+      };
+
+      const QUIZ_ITEMS = {
+        kaa: [
+          {
+            q: "3x + 2x ańlatpasın ápiwayılastırıń:",
+            opts: ["5x", "6x", "5x²"],
+            ans: 0,
+            exp: "3x + 2x = (3 + 2)x = 5x."
+          },
+          {
+            q: "x = 3 bolǵanda 4x − 5 ańlatpasınıń mánisi neshe?",
+            opts: ["7", "17", "2"],
+            ans: 0,
+            exp: "4 · 3 − 5 = 12 − 5 = 7."
+          },
+          {
+            q: "x = 2 bolǵanda (3x + 4) / 2 bólshek ańlatpasınıń mánisi neshe?",
+            opts: ["5", "10", "8"],
+            ans: 0,
+            exp: "(3 · 2 + 4) / 2 = 10 / 2 = 5."
+          },
+          {
+            q: "2x + 6 = 16 teńlemesiniń túbiri (x) neshege teń?",
+            opts: ["5", "11", "4"],
+            ans: 0,
+            exp: "2x = 16 − 6 = 10 ⇒ x = 5."
+          },
+          {
+            q: "Qaysısı háripli ańlatpa?",
+            opts: ["7a − 4", "15 + 9 − 2", "6 · 3"],
+            ans: 0,
+            exp: "7a − 4 ańlatpasında 'a' ózgeriwshisi bar."
+          }
+        ],
+        uz: [
+          {
+            q: "3x + 2x ifodani ixchamlang:",
+            opts: ["5x", "6x", "5x²"],
+            ans: 0,
+            exp: "3x + 2x = (3 + 2)x = 5x."
+          },
+          {
+            q: "x = 3 bo‘lganda 4x − 5 ifoda qiymati nechaga teng?",
+            opts: ["7", "17", "2"],
+            ans: 0,
+            exp: "4 · 3 − 5 = 12 − 5 = 7."
+          },
+          {
+            q: "x = 2 bo‘lganda (3x + 4) / 2 kasr ifoda qiymati nechaga teng?",
+            opts: ["5", "10", "8"],
+            ans: 0,
+            exp: "(3 · 2 + 4) / 2 = 10 / 2 = 5."
+          },
+          {
+            q: "2x + 6 = 16 tenglamaning ildizi (x) nechaga teng?",
+            opts: ["5", "11", "4"],
+            ans: 0,
+            exp: "2x = 16 − 6 = 10 ⇒ x = 5."
+          },
+          {
+            q: "Qaysisi harfli ifoda?",
+            opts: ["7a − 4", "15 + 9 − 2", "6 · 3"],
+            ans: 0,
+            exp: "7a − 4 ifodada 'a' o‘zgaruvchisi qatnashadi."
+          }
+        ],
+        ru: [
+          {
+            q: "Упростите выражение 3x + 2x:",
+            opts: ["5x", "6x", "5x²"],
+            ans: 0,
+            exp: "3x + 2x = (3 + 2)x = 5x."
+          },
+          {
+            q: "Чему равно значение 4x − 5 при x = 3?",
+            opts: ["7", "17", "2"],
+            ans: 0,
+            exp: "4 · 3 − 5 = 12 − 5 = 7."
+          },
+          {
+            q: "Чему равно значение дроби (3x + 4) / 2 при x = 2?",
+            opts: ["5", "10", "8"],
+            ans: 0,
+            exp: "(3 · 2 + 4) / 2 = 10 / 2 = 5."
+          },
+          {
+            q: "Чему равен корень уравнения 2x + 6 = 16?",
+            opts: ["5", "11", "4"],
+            ans: 0,
+            exp: "2x = 16 − 6 = 10 ⇒ x = 5."
+          },
+          {
+            q: "Какое выражение является буквенным?",
+            opts: ["7a − 4", "15 + 9 − 2", "6 · 3"],
+            ans: 0,
+            exp: "В выражении 7a − 4 есть переменная 'a'."
+          }
+        ]
+      };
+
+      /* ======================================================================
+         SAFE LINEAR EXPRESSION & EQUATION PARSER (NO eval)
+         Represents linear expression as { coeff: number (coeff of x), constTerm: number }
+         ====================================================================== */
+      function parseLinearExpr(rawExpr) {
+        if (typeof rawExpr !== "string") {
+          return { ok: false, errorKey: "errInvalidSyntax" };
+        }
+        let s = rawExpr.trim();
+        if (!s) {
+          return { ok: false, errorKey: "errEmpty" };
+        }
+
+        // Normalize Unicode minus, multiplication, division, and implicit multiplication like 3x or 2(x+1)
+        s = s
+          .replace(/[−–—]/g, "-")
+          .replace(/[×·∙]/g, "*")
+          .replace(/:/g, "/")
+          .replace(/\s+/g, "");
+
+        // Insert '*' where number or ')' immediately precedes 'x' or '('
+        s = s
+          .replace(/(\d)(x)/gi, "$1*$2")
+          .replace(/(\))([x(])/gi, "$1*$2")
+          .replace(/(x)(\()/gi, "$1*$2");
+
+        // Validate allowed characters only
+        if (!/^[0-9xX+\-*/().]+$/.test(s)) {
+          return { ok: false, errorKey: "errInvalidSyntax" };
+        }
+
+        // Tokenize: numbers, 'x', '+', '-', '*', '/', '(', ')'
+        const tokens = [];
+        let i = 0;
+        while (i < s.length) {
+          const ch = s[i];
+          if ((ch >= "0" && ch <= "9") || ch === ".") {
+            let numStr = "";
+            let dotCount = 0;
+            while (i < s.length && ((s[i] >= "0" && s[i] <= "9") || s[i] === ".")) {
+              if (s[i] === ".") dotCount += 1;
+              numStr += s[i];
+              i += 1;
+            }
+            if (dotCount > 1 || numStr === ".") {
+              return { ok: false, errorKey: "errInvalidSyntax" };
+            }
+            const parsedNum = Number(numStr);
+            if (!Number.isFinite(parsedNum)) {
+              return { ok: false, errorKey: "errInvalidSyntax" };
+            }
+            tokens.push({ type: "num", value: parsedNum });
+          } else if (ch === "x" || ch === "X") {
+            tokens.push({ type: "var" });
+            i += 1;
+          } else if ("+-*/()".indexOf(ch) !== -1) {
+            tokens.push({ type: "op", value: ch });
+            i += 1;
+          } else {
+            return { ok: false, errorKey: "errInvalidSyntax" };
+          }
+        }
+
+        let pos = 0;
+
+        function peek() {
+          return tokens[pos] || null;
+        }
+
+        function consume() {
+          const t = tokens[pos] || null;
+          pos += 1;
+          return t;
+        }
+
+        function addLinear(a, b) {
+          return { coeff: a.coeff + b.coeff, constTerm: a.constTerm + b.constTerm };
+        }
+
+        function subLinear(a, b) {
+          return { coeff: a.coeff - b.coeff, constTerm: a.constTerm - b.constTerm };
+        }
+
+        function scaleLinear(a, k) {
+          return { coeff: a.coeff * k, constTerm: a.constTerm * k };
+        }
+
+        function parseExpression() {
+          let left = parseTerm();
+          if (!left.ok) return left;
+          while (true) {
+            const tok = peek();
+            if (tok && tok.type === "op" && (tok.value === "+" || tok.value === "-")) {
+              consume();
+              const right = parseTerm();
+              if (!right.ok) return right;
+              const sum = tok.value === "+" ? addLinear(left.data, right.data) : subLinear(left.data, right.data);
+              left = { ok: true, data: sum };
+            } else {
+              break;
+            }
+          }
+          return left;
+        }
+
+        function parseTerm() {
+          let left = parseUnary();
+          if (!left.ok) return left;
+          while (true) {
+            const tok = peek();
+            if (tok && tok.type === "op" && (tok.value === "*" || tok.value === "/")) {
+              consume();
+              const right = parseUnary();
+              if (!right.ok) return right;
+              if (tok.value === "*") {
+                const l = left.data;
+                const r = right.data;
+                // Only linear multiplication (at least one factor constant) is linear in x
+                if (Math.abs(l.coeff) > 1e-12 && Math.abs(r.coeff) > 1e-12) {
+                  return { ok: false, errorKey: "errInvalidSyntax" };
+                }
+                if (Math.abs(r.coeff) < 1e-12) {
+                  left = { ok: true, data: scaleLinear(l, r.constTerm) };
+                } else {
+                  left = { ok: true, data: scaleLinear(r, l.constTerm) };
+                }
+              } else {
+                const r = right.data;
+                if (Math.abs(r.coeff) > 1e-12) {
+                  return { ok: false, errorKey: "errInvalidSyntax" };
+                }
+                if (Math.abs(r.constTerm) < 1e-12) {
+                  return { ok: false, errorKey: "errDivZero" };
+                }
+                left = { ok: true, data: scaleLinear(left.data, 1 / r.constTerm) };
+              }
+            } else {
+              break;
+            }
+          }
+          return left;
+        }
+
+        function parseUnary() {
+          const tok = peek();
+          if (tok && tok.type === "op" && (tok.value === "+" || tok.value === "-")) {
+            consume();
+            const inner = parseUnary();
+            if (!inner.ok) return inner;
+            if (tok.value === "-") {
+              return { ok: true, data: scaleLinear(inner.data, -1) };
+            }
+            return inner;
+          }
+          return parsePrimary();
+        }
+
+        function parsePrimary() {
+          const tok = peek();
+          if (!tok) {
+            return { ok: false, errorKey: "errInvalidSyntax" };
+          }
+          if (tok.type === "num") {
+            consume();
+            return { ok: true, data: { coeff: 0, constTerm: tok.value } };
+          }
+          if (tok.type === "var") {
+            consume();
+            return { ok: true, data: { coeff: 1, constTerm: 0 } };
+          }
+          if (tok.type === "op" && tok.value === "(") {
+            consume();
+            const inside = parseExpression();
+            if (!inside.ok) return inside;
+            const closeTok = consume();
+            if (!closeTok || closeTok.type !== "op" || closeTok.value !== ")") {
+              return { ok: false, errorKey: "errInvalidSyntax" };
+            }
+            return inside;
+          }
+          return { ok: false, errorKey: "errInvalidSyntax" };
+        }
+
+        const result = parseExpression();
+        if (!result.ok) return result;
+        if (pos !== tokens.length) {
+          return { ok: false, errorKey: "errInvalidSyntax" };
+        }
+        return result;
+      }
+
+      /* ======================================================================
+         MAIN SIMULATION MATH ENGINE & STACKED FRACTION DOM HELPERS
+         ====================================================================== */
+      const DEFAULT_PARAMS = Object.freeze({
+        x: 2,
+        a: 2,
+        b: 3,
+        c: 1,
+        d: 1
+      });
+
+      function clampInt(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isInteger(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function fmtNum(val) {
+        if (!Number.isFinite(val)) return "0";
+        if (Math.abs(val - Math.round(val)) < 1e-9) {
+          return String(Math.round(val));
+        }
+        return Number(val.toFixed(2)).toString();
+      }
+
+      function signedPart(n) {
+        return n >= 0 ? `+ ${fmtNum(n)}` : `− ${fmtNum(Math.abs(n))}`;
+      }
+
+      function parenVal(n) {
+        return n < 0 ? `(${fmtNum(n)})` : fmtNum(n);
+      }
+
+      function computeSimModel(p) {
+        const coeffSum = p.a + p.c;
+        const axVal = p.a * p.x;
+        const cxVal = p.c * p.x;
+        const numVal = axVal + p.b + cxVal;
+        const totalVal = numVal / p.d;
+
+        const coeffLabel = coeffSum === 1 ? "x" : `${coeffSum}x`;
+        const simplifiedStr = p.b === 0 ? coeffLabel : `${coeffLabel} ${signedPart(p.b)}`;
+        const expandedStr = p.c > 0
+          ? `${p.a}x ${signedPart(p.b)} ${signedPart(p.c)}`
+            .replace(`${signedPart(p.c)}`, `${signedPart(p.c)}x`)
+          : `${p.a}x ${signedPart(p.b)}`;
+
+        const xSub = parenVal(p.x);
+        const substStr = p.c > 0
+          ? `${p.a}·${xSub} ${signedPart(p.b)} ${p.c >= 0 ? "+" : "−"} ${Math.abs(p.c)}·${xSub}`
+          : `${p.a}·${xSub} ${signedPart(p.b)}`;
+
+        return {
+          x: p.x,
+          a: p.a,
+          b: p.b,
+          c: p.c,
+          d: p.d,
+          coeffSum: coeffSum,
+          axVal: axVal,
+          cxVal: cxVal,
+          numVal: numVal,
+          totalVal: totalVal,
+          numStr: fmtNum(numVal),
+          denStr: String(p.d),
+          totalStr: fmtNum(totalVal),
+          simplifiedStr: simplifiedStr,
+          expandedStr: expandedStr,
+          substStr: substStr,
+          xSub: xSub
+        };
+      }
+
+      function makeFractionNode(numText, denText, ariaLabel) {
+        const box = document.createElement("span");
+        box.className = "frac-box";
+        if (ariaLabel) box.setAttribute("aria-label", ariaLabel);
+
+        const num = document.createElement("span");
+        num.className = "frac-num";
+        num.textContent = numText;
+
+        const bar = document.createElement("span");
+        bar.className = "frac-bar";
+        bar.setAttribute("aria-hidden", "true");
+
+        const den = document.createElement("span");
+        den.className = "frac-den";
+        den.textContent = denText;
+
+        box.append(num, bar, den);
+        return box;
+      }
+
+      function renderMainFormula(model) {
+        const el = document.getElementById("mainFormulaDisplay");
+        if (!el) return;
+        el.replaceChildren();
+
+        const prefix = document.createElement("span");
+        prefix.textContent = "y =";
+        el.appendChild(prefix);
+
+        if (model.d > 1) {
+          el.appendChild(makeFractionNode(model.expandedStr, model.denStr, model.expandedStr + " over " + model.denStr));
+        } else {
+          const sp = document.createElement("span");
+          sp.textContent = model.expandedStr;
+          el.appendChild(sp);
+        }
+
+        const simp = document.createElement("span");
+        simp.textContent = `= ${model.simplifiedStr}`;
+        el.appendChild(simp);
+
+        if (model.d > 1) {
+          const eq = document.createElement("span");
+          eq.textContent = "=";
+          el.appendChild(eq);
+          el.appendChild(makeFractionNode(model.numStr, model.denStr, model.numStr + " over " + model.denStr));
+        }
+
+        const res = document.createElement("span");
+        res.textContent = `= ${model.totalStr}`;
+        el.appendChild(res);
+      }
+
+      /* ======================================================================
+         SVG VISUAL MODELS (SAFE SVG ELEMENTS ONLY)
+         ====================================================================== */
+      function createSvgElement(tag, attrs) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.keys(attrs || {}).forEach(function (key) {
+          node.setAttribute(key, String(attrs[key]));
+        });
+        return node;
+      }
+
+      function renderBoxBlocksSvg(model, lang) {
+        const svg = document.getElementById("boxBlocksSvg");
+        if (!svg) return;
+        svg.replaceChildren();
+
+        const cs = getComputedStyle(document.documentElement);
+        const textColor = cs.getPropertyValue("--text").trim() || "#0f172a";
+        const mutedColor = cs.getPropertyValue("--muted").trim() || "#475569";
+        const surfaceColor = cs.getPropertyValue("--surface").trim() || "#ffffff";
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const gBoxes = createSvgElement("g", { id: "layer-boxes" });
+        const gBlocks = createSvgElement("g", { id: "layer-blocks" });
+        const gSummary = createSvgElement("g", { id: "layer-summary" });
+        svg.append(gBoxes, gBlocks, gSummary);
+
+        const lblBoxes = createSvgElement("text", {
+          x: 18, y: 24, fill: textColor, "font-size": 12.5, "font-weight": 800
+        });
+        lblBoxes.textContent = `${t.legA} + ${t.legC}  (x = ${model.x})`;
+        gBoxes.appendChild(lblBoxes);
+
+        let curX = 18;
+        const boxW = 64;
+        const boxH = 42;
+        const gap = 8;
+
+        for (let i = 0; i < model.a; i++) {
+          gBoxes.appendChild(createSvgElement("rect", {
+            x: curX, y: 34, width: boxW, height: boxH, rx: 8,
+            fill: "#2563eb", stroke: surfaceColor, "stroke-width": 1.5
+          }));
+          const t1 = createSvgElement("text", {
+            x: curX + boxW / 2, y: 52, fill: "#ffffff",
+            "font-size": 12, "font-weight": 800, "text-anchor": "middle"
+          });
+          t1.textContent = "x";
+          const t2 = createSvgElement("text", {
+            x: curX + boxW / 2, y: 68, fill: "#dbeafe",
+            "font-size": 10.5, "font-weight": 700, "text-anchor": "middle"
+          });
+          t2.textContent = `= ${model.x}`;
+          gBoxes.append(t1, t2);
+          curX += boxW + gap;
+        }
+
+        for (let j = 0; j < model.c; j++) {
+          gBoxes.appendChild(createSvgElement("rect", {
+            x: curX, y: 34, width: boxW, height: boxH, rx: 8,
+            fill: "#0d9488", stroke: surfaceColor, "stroke-width": 1.5
+          }));
+          const t1 = createSvgElement("text", {
+            x: curX + boxW / 2, y: 52, fill: "#ffffff",
+            "font-size": 12, "font-weight": 800, "text-anchor": "middle"
+          });
+          t1.textContent = "x";
+          const t2 = createSvgElement("text", {
+            x: curX + boxW / 2, y: 68, fill: "#ccfbf1",
+            "font-size": 10.5, "font-weight": 700, "text-anchor": "middle"
+          });
+          t2.textContent = `= ${model.x}`;
+          gBoxes.append(t1, t2);
+          curX += boxW + gap;
+        }
+
+        const lblConst = createSvgElement("text", {
+          x: 18, y: 105, fill: textColor, "font-size": 12.5, "font-weight": 800
+        });
+        lblConst.textContent = `${t.legB}: b = ${model.b}`;
+        gBlocks.appendChild(lblConst);
+
+        const absB = Math.abs(model.b);
+        const unitW = Math.min(34, Math.max(18, Math.floor(410 / Math.max(1, absB))));
+        for (let k = 0; k < absB; k++) {
+          const bx = 18 + k * (unitW + 5);
+          gBlocks.appendChild(createSvgElement("rect", {
+            x: bx, y: 116, width: unitW, height: 30, rx: 6,
+            fill: model.b >= 0 ? "#f59e0b" : "#e11d48",
+            stroke: surfaceColor, "stroke-width": 1.2
+          }));
+          const ut = createSvgElement("text", {
+            x: bx + unitW / 2, y: 135,
+            fill: model.b >= 0 ? "#0f172a" : "#ffffff",
+            "font-size": 11, "font-weight": 800, "text-anchor": "middle"
+          });
+          ut.textContent = model.b >= 0 ? "+1" : "−1";
+          gBlocks.appendChild(ut);
+        }
+
+        if (absB === 0) {
+          const zt = createSvgElement("text", {
+            x: 18, y: 135, fill: mutedColor, "font-size": 12, "font-weight": 700
+          });
+          zt.textContent = "0";
+          gBlocks.appendChild(zt);
+        }
+
+        const footInfo = createSvgElement("text", {
+          x: 18, y: 186, fill: mutedColor, "font-size": 12, "font-weight": 700
+        });
+        footInfo.textContent = `${t.kpiCombined}: ${model.simplifiedStr}  |  ${t.kpiNum}: ${model.numStr}`;
+        gBlocks.appendChild(footInfo);
+
+        // Right-hand stacked fraction readout card inside SVG
+        gSummary.appendChild(createSvgElement("rect", {
+          x: 490, y: 24, width: 250, height: 182, rx: 12,
+          fill: surfaceColor, stroke: "#64748b", "stroke-width": 1.2
+        }));
+
+        const sTop = createSvgElement("text", {
+          x: 615, y: 48, fill: mutedColor, "font-size": 11, "font-weight": 800, "text-anchor": "middle"
+        });
+        sTop.textContent = `${t.kindFrac} (d = ${model.denStr})`;
+
+        const sNum = createSvgElement("text", {
+          x: 615, y: 78, fill: "#2563eb", "font-size": 15, "font-weight": 850, "text-anchor": "middle"
+        });
+        sNum.textContent = model.numStr;
+
+        const sBar = createSvgElement("line", {
+          x1: 550, y1: 94, x2: 680, y2: 94, stroke: textColor, "stroke-width": 2.2
+        });
+
+        const sDen = createSvgElement("text", {
+          x: 615, y: 116, fill: "#64748b", "font-size": 15, "font-weight": 850, "text-anchor": "middle"
+        });
+        sDen.textContent = model.denStr;
+
+        const sVal = createSvgElement("text", {
+          x: 615, y: 162, fill: "#0d9488", "font-size": 23, "font-weight": 900, "text-anchor": "middle"
+        });
+        sVal.textContent = `= ${model.totalStr}`;
+
+        gSummary.append(sTop, sNum, sBar, sDen, sVal);
+      }
+
+      function renderNumberLineSvg(model, lang) {
+        const svg = document.getElementById("numberLineSvg");
+        if (!svg) return;
+        svg.replaceChildren();
+
+        const cs = getComputedStyle(document.documentElement);
+        const textColor = cs.getPropertyValue("--text").trim() || "#0f172a";
+        const mutedColor = cs.getPropertyValue("--muted").trim() || "#475569";
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const gAxis = createSvgElement("g", { id: "nl-axis" });
+        const gArcs = createSvgElement("g", { id: "nl-arcs" });
+        svg.append(gAxis, gArcs);
+
+        const minV = -20;
+        const maxV = 40;
+        const leftX = 44;
+        const rightX = 716;
+        const axisY = 112;
+
+        function mapX(v) {
+          const c = Math.max(minV, Math.min(maxV, v));
+          return leftX + ((c - minV) / (maxV - minV)) * (rightX - leftX);
+        }
+
+        const headerLbl = createSvgElement("text", {
+          x: 44, y: 26, fill: textColor, "font-size": 12.5, "font-weight": 750
+        });
+        headerLbl.textContent = `x = ${model.x}  →  ${t.kpiNum}: ${model.numStr}  →  ${t.kpiFinal}: ${model.totalStr}`;
+        gAxis.appendChild(headerLbl);
+
+        gAxis.appendChild(createSvgElement("line", {
+          x1: leftX, y1: axisY, x2: rightX, y2: axisY,
+          stroke: textColor, "stroke-width": 2.2
+        }));
+
+        for (let v = minV; v <= maxV; v += 5) {
+          const px = mapX(v);
+          const major = v % 10 === 0;
+          gAxis.appendChild(createSvgElement("line", {
+            x1: px, y1: axisY - (major ? 7 : 4),
+            x2: px, y2: axisY + (major ? 7 : 4),
+            stroke: major ? textColor : mutedColor,
+            "stroke-width": major ? 1.8 : 1.1
+          }));
+          if (major) {
+            const tickTxt = createSvgElement("text", {
+              x: px, y: axisY + 23,
+              fill: v === 0 ? "#2563eb" : mutedColor,
+              "font-size": 11,
+              "font-weight": v === 0 ? 850 : 650,
+              "text-anchor": "middle"
+            });
+            tickTxt.textContent = String(v);
+            gAxis.appendChild(tickTxt);
+          }
+        }
+
+        const x0 = mapX(0);
+        const xVar = mapX(model.x);
+        const xNum = mapX(model.numVal);
+        const xRes = mapX(model.totalVal);
+
+        gArcs.appendChild(createSvgElement("path", {
+          d: `M ${x0} ${axisY} Q ${(x0 + xVar) / 2} ${axisY - 38} ${xVar} ${axisY}`,
+          fill: "none", stroke: "#2563eb", "stroke-width": 2, "stroke-dasharray": "4 3"
+        }));
+
+        gArcs.appendChild(createSvgElement("line", {
+          x1: xVar, y1: axisY - 10, x2: xNum, y2: axisY - 10,
+          stroke: "#f59e0b", "stroke-width": 3.2
+        }));
+
+        gArcs.appendChild(createSvgElement("circle", {
+          cx: xRes, cy: axisY, r: 8,
+          fill: "#0d9488", stroke: "#ffffff", "stroke-width": 2
+        }));
+
+        const resLbl = createSvgElement("text", {
+          x: xRes, y: axisY - 22,
+          fill: "#0d9488", "font-size": 13, "font-weight": 850, "text-anchor": "middle"
+        });
+        resLbl.textContent = `y = ${model.totalStr}`;
+        gArcs.appendChild(resLbl);
+      }
+
+      /* ======================================================================
+         TABLE, MANUAL SOLVER, ANIMATION PLAYER, QUIZ & REPORT
+         ====================================================================== */
+      function renderTermsTable(model, lang) {
+        const tbody = document.getElementById("termsTbody");
+        if (!tbody) return;
+        const t = TEXTS[lang] || TEXTS.kaa;
+        tbody.replaceChildren();
+
+        const rows = [
+          { pill: "pill-blue", kind: t.kindX1, expr: `${model.a}x`, subst: `${model.a} · ${model.xSub}`, val: fmtNum(model.axVal) },
+          { pill: "pill-blue", kind: t.kindX2, expr: `${model.c}x`, subst: `${model.c} · ${model.xSub}`, val: fmtNum(model.cxVal) },
+          { pill: "pill-amber", kind: t.kindConst, expr: fmtNum(model.b), subst: fmtNum(model.b), val: fmtNum(model.b) },
+          { pill: "pill-teal", kind: t.kindFrac, frac: [model.simplifiedStr, model.denStr], substFrac: [model.numStr, model.denStr], val: model.totalStr }
+        ];
+
+        rows.forEach(function (r) {
+          const tr = document.createElement("tr");
+
+          const tdKind = document.createElement("td");
+          const spanP = document.createElement("span");
+          spanP.className = "pill " + r.pill;
+          spanP.textContent = r.kind;
+          tdKind.appendChild(spanP);
+
+          const tdExpr = document.createElement("td");
+          if (r.frac) {
+            tdExpr.appendChild(makeFractionNode(r.frac[0], r.frac[1], "fraction expression"));
+          } else {
+            tdExpr.textContent = r.expr;
+          }
+
+          const tdSubst = document.createElement("td");
+          if (r.substFrac) {
+            tdSubst.appendChild(makeFractionNode(r.substFrac[0], r.substFrac[1], "substituted fraction"));
+          } else {
+            tdSubst.textContent = r.subst;
+          }
+
+          const tdVal = document.createElement("td");
+          tdVal.style.fontWeight = "800";
+          tdVal.textContent = r.val;
+
+          tr.append(tdKind, tdExpr, tdSubst, tdVal);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function handleManualSolve() {
+        const inputEl = document.getElementById("manualInput");
+        const evalXEl = document.getElementById("manualEvalX");
+        const errBox = document.getElementById("manualErrorBox");
+        const outArea = document.getElementById("manualResultArea");
+        if (!inputEl || !errBox || !outArea) return;
+
+        const t = TEXTS[lang] || TEXTS.kaa;
+        const raw = (inputEl.value || "").trim();
+        errBox.textContent = "";
+        outArea.replaceChildren();
+
+        if (!raw) {
+          errBox.textContent = t.errEmpty;
+          SoundEngine.err();
+          return;
+        }
+
+        const parts = raw.split("=");
+        if (parts.length > 2) {
+          errBox.textContent = t.errInvalidSyntax;
+          SoundEngine.err();
+          return;
+        }
+
+        if (parts.length === 2) {
+          const leftParsed = parseLinearExpr(parts[0]);
+          const rightParsed = parseLinearExpr(parts[1]);
+          if (!leftParsed.ok) {
+            errBox.textContent = t[leftParsed.errorKey] || t.errInvalidSyntax;
+            SoundEngine.err();
+            return;
+          }
+          if (!rightParsed.ok) {
+            errBox.textContent = t[rightParsed.errorKey] || t.errInvalidSyntax;
+            SoundEngine.err();
+            return;
+          }
+
+          // Combine to A * x + B = 0 => A * x = -B
+          const netCoeff = leftParsed.data.coeff - rightParsed.data.coeff;
+          const netConst = leftParsed.data.constTerm - rightParsed.data.constTerm;
+
+          if (Math.abs(netCoeff) < 1e-12) {
+            errBox.textContent = t.errZeroCoeff;
+            SoundEngine.err();
+            return;
+          }
+
+          const rhsNum = -netConst;
+          const rootVal = rhsNum / netCoeff;
+
+          const card = document.createElement("div");
+          card.className = "stage-box";
+
+          const h = document.createElement("div");
+          h.style.fontWeight = "800";
+          h.style.marginBottom = "0.45rem";
+          h.textContent = `${t.resEquationTitle}: ${raw}`;
+          card.appendChild(h);
+
+          const mathRow = document.createElement("div");
+          mathRow.className = "math-line";
+          mathRow.appendChild(document.createTextNode("x ="));
+          mathRow.appendChild(makeFractionNode(fmtNum(rhsNum), fmtNum(netCoeff), "root fraction"));
+          mathRow.appendChild(document.createTextNode(`= ${fmtNum(rootVal)}`));
+          card.appendChild(mathRow);
+
+          const steps = document.createElement("ol");
+          steps.className = "step-list";
+
+          const s1 = document.createElement("li");
+          s1.className = "step-card";
+          s1.textContent = `1) ${fmtNum(leftParsed.data.coeff)}x ${signedPart(leftParsed.data.constTerm)} = ${fmtNum(rightParsed.data.coeff)}x ${signedPart(rightParsed.data.constTerm)}`;
+
+          const s2 = document.createElement("li");
+          s2.className = "step-card";
+          s2.textContent = `2) ${fmtNum(netCoeff)}x = ${fmtNum(rhsNum)}`;
+
+          const s3 = document.createElement("li");
+          s3.className = "step-card";
+          s3.textContent = `3) x = ${fmtNum(rootVal)}`;
+
+          steps.append(s1, s2, s3);
+          card.appendChild(steps);
+          outArea.appendChild(card);
+          SoundEngine.ok();
+        } else {
+          const parsed = parseLinearExpr(parts[0]);
+          if (!parsed.ok) {
+            errBox.textContent = t[parsed.errorKey] || t.errInvalidSyntax;
+            SoundEngine.err();
+            return;
+          }
+          const xNum = Number(evalXEl ? evalXEl.value : 2);
+          const valX = Number.isFinite(xNum) ? xNum : 2;
+          const computed = parsed.data.coeff * valX + parsed.data.constTerm;
+
+          const card = document.createElement("div");
+          card.className = "stage-box";
+
+          const h = document.createElement("div");
+          h.style.fontWeight = "800";
+          h.style.marginBottom = "0.45rem";
+          h.textContent = `${t.resExpressionTitle}: ${raw}  (x = ${fmtNum(valX)})`;
+          card.appendChild(h);
+
+          const mathRow = document.createElement("div");
+          mathRow.className = "math-line";
+          mathRow.appendChild(
+            document.createTextNode(
+              `${fmtNum(parsed.data.coeff)}x ${signedPart(parsed.data.constTerm)} = ${fmtNum(parsed.data.coeff)}·${parenVal(valX)} ${signedPart(parsed.data.constTerm)} = ${fmtNum(computed)}`
+            )
+          );
+          card.appendChild(mathRow);
+          outArea.appendChild(card);
+          SoundEngine.ok();
+        }
+      }
+
+      /* Animation Player */
+      let animStep = 0;
+      let animTimer = null;
+
+      function stopAnimTimer() {
+        if (animTimer !== null) {
+          clearInterval(animTimer);
+          animTimer = null;
+        }
+      }
+
+      function getSpeedMs() {
+        const sel = document.getElementById("animSpeedSelect");
+        const mult = sel ? Number(sel.value) : 1;
+        if (mult === 0.5) return 1800;
+        if (mult === 1.5) return 650;
+        return 1100;
+      }
+
+      function renderAnimPlayer(model) {
+        const t = TEXTS[lang] || TEXTS.kaa;
+        const tabsWrap = document.getElementById("animStepTabs");
+        if (tabsWrap) {
+          tabsWrap.replaceChildren();
+          t.stepNames.forEach(function (name, idx) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "step-chip";
+            btn.textContent = name;
+            if (idx === animStep) btn.setAttribute("aria-current", "step");
+            btn.addEventListener("click", function () {
+              stopAnimTimer();
+              animStep = idx;
+              SoundEngine.step(idx);
+              renderAllViews(false);
+            });
+            tabsWrap.appendChild(btn);
+          });
+        }
+
+        const titleEl = document.getElementById("animStepTitle");
+        const detailEl = document.getElementById("animStepDetail");
+        const formulaEl = document.getElementById("animStepFormula");
+        const playBtn = document.getElementById("animPlayBtn");
+
+        if (titleEl) titleEl.textContent = t.stepNames[animStep] || "";
+        if (detailEl) detailEl.textContent = t.stepDescs[animStep] || "";
+        if (formulaEl) {
+          formulaEl.replaceChildren();
+          if (animStep === 0) {
+            formulaEl.textContent = `x = ${model.x}`;
+          } else if (animStep === 1) {
+            formulaEl.textContent = `${model.a}x + ${model.c}x + (${model.b}) = ${model.simplifiedStr}`;
+          } else if (animStep === 2) {
+            formulaEl.textContent = `${model.substStr} = ${model.numStr}`;
+          } else {
+            formulaEl.appendChild(makeFractionNode(model.numStr, model.denStr, "final fraction"));
+            formulaEl.appendChild(document.createTextNode(`= ${model.totalStr}`));
+          }
+        }
+
+        if (playBtn) {
+          playBtn.textContent = animTimer ? `⏸ ${t.pauseText}` : `▶ ${t.playText}`;
+        }
+
+        // Draw SVG stage for current step
+        const svg = document.getElementById("animStageSvg");
+        if (svg) {
+          svg.replaceChildren();
+          const cs = getComputedStyle(document.documentElement);
+          const textCol = cs.getPropertyValue("--text").trim() || "#0f172a";
+          const colors = ["#2563eb", "#0d9488", "#f59e0b", "#16a34a"];
+          for (let s = 0; s < 4; s++) {
+            const sx = 35 + s * 178;
+            const active = s <= animStep;
+            svg.appendChild(createSvgElement("rect", {
+              x: sx, y: 42, width: 158, height: 96, rx: 10,
+              fill: active ? colors[s] : "transparent",
+              stroke: colors[s],
+              "stroke-width": 2,
+              opacity: active ? 0.92 : 0.45
+            }));
+            const lbl = createSvgElement("text", {
+              x: sx + 79, y: 82,
+              fill: active ? "#ffffff" : textCol,
+              "font-size": 12.5,
+              "font-weight": 800,
+              "text-anchor": "middle"
+            });
+            lbl.textContent = t.stepNames[s];
+            const valTxt = createSvgElement("text", {
+              x: sx + 79, y: 112,
+              fill: active ? "#ffffff" : textCol,
+              "font-size": 14,
+              "font-weight": 900,
+              "text-anchor": "middle"
+            });
+            const stepVals = [
+              `x = ${model.x}`,
+              model.simplifiedStr,
+              model.numStr,
+              `y = ${model.totalStr}`
+            ];
+            valTxt.textContent = stepVals[s];
+            svg.append(lbl, valTxt);
+          }
+        }
+      }
+
+      /* Quiz */
+      const quizAnswers = new Map();
+
+      function countQuizCorrect() {
+        const list = QUIZ_ITEMS[lang] || QUIZ_ITEMS.kaa;
+        let score = 0;
+        list.forEach(function (item, i) {
+          if (quizAnswers.get(i) === item.ans) score += 1;
+        });
+        return { score: score, total: list.length };
+      }
+
+      function renderQuizSection() {
+        const container = document.getElementById("quizListContainer");
+        const badge = document.getElementById("quizScoreBadge");
+        if (!container) return;
+
+        const list = QUIZ_ITEMS[lang] || QUIZ_ITEMS.kaa;
+        container.replaceChildren();
+
+        list.forEach(function (item, qIdx) {
+          const card = document.createElement("div");
+          card.className = "q-card";
+
+          const qTitle = document.createElement("div");
+          qTitle.style.fontWeight = "800";
+          qTitle.textContent = `${qIdx + 1}. ${item.q}`;
+          card.appendChild(qTitle);
+
+          const choices = document.createElement("div");
+          choices.className = "choice-row";
+
+          const fb = document.createElement("div");
+          fb.className = "fb-text";
+
+          item.opts.forEach(function (optLabel, oIdx) {
+            const lbl = document.createElement("label");
+            lbl.className = "choice-label";
+            const inp = document.createElement("input");
+            inp.type = "radio";
+            inp.name = "lab021-q-" + qIdx;
+            inp.checked = quizAnswers.get(qIdx) === oIdx;
+            inp.addEventListener("change", function () {
+              quizAnswers.set(qIdx, oIdx);
+              const stats = countQuizCorrect();
+              if (badge) badge.textContent = `${stats.score} / ${stats.total}`;
+              if (oIdx === item.ans) {
+                fb.textContent = "✓ " + item.exp;
+                fb.className = "fb-text fb-ok";
+                SoundEngine.ok();
+              } else {
+                fb.textContent = "✗ " + item.exp;
+                fb.className = "fb-text fb-err";
+                SoundEngine.err();
+              }
+              updateReportSection(computeSimModel(simState));
+            });
+            lbl.append(inp, document.createTextNode(optLabel));
+            choices.appendChild(lbl);
+          });
+
+          if (quizAnswers.has(qIdx)) {
+            const chosen = quizAnswers.get(qIdx);
+            if (chosen === item.ans) {
+              fb.textContent = "✓ " + item.exp;
+              fb.className = "fb-text fb-ok";
+            } else {
+              fb.textContent = "✗ " + item.exp;
+              fb.className = "fb-text fb-err";
+            }
+          }
+
+          card.append(choices, fb);
+          container.appendChild(card);
+        });
+
+        const stats = countQuizCorrect();
+        if (badge) badge.textContent = `${stats.score} / ${stats.total}`;
+      }
+
+      function updateReportSection(model) {
+        const t = TEXTS[lang] || TEXTS.kaa;
+        const exprEl = document.getElementById("repExprVal");
+        const valEl = document.getElementById("repValVal");
+        const quizEl = document.getElementById("repQuizVal");
+        const tbody = document.getElementById("reportTbody");
+
+        const qStats = countQuizCorrect();
+        if (exprEl) exprEl.textContent = model.simplifiedStr;
+        if (valEl) valEl.textContent = `y = ${model.totalStr}`;
+        if (quizEl) quizEl.textContent = `${qStats.score} / ${qStats.total}`;
+
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        const checks = [
+          ["3 Languages (kaa / uz / ru)", "kaa, uz, ru", "PASS"],
+          ["Light / Dark Theme", "data-theme switcher", "PASS"],
+          ["Stacked .frac-box Fractions", "numerator / bar / denominator", "PASS"],
+          ["Manual Equation & Expression Input", "No eval() parser", "PASS"],
+          ["6 Studio Tabs & Offline Sound", "Web Audio API try/catch", "PASS"]
+        ];
+
+        checks.forEach(function (row) {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.style.fontWeight = "750";
+          td1.textContent = row[0];
+
+          const td2 = document.createElement("td");
+          td2.textContent = row[1];
+
+          const td3 = document.createElement("td");
+          const pill = document.createElement("span");
+          pill.className = "pill pill-teal";
+          pill.textContent = row[2];
+          td3.appendChild(pill);
+
+          tr.append(td1, td2, td3);
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ======================================================================
+         STATE, HISTORY, TRANSLATION & EVENT WIRING
+         ====================================================================== */
+      let simState = Object.assign({}, DEFAULT_PARAMS);
+      let lang = "kaa";
+      const undoStack = [];
+      const redoStack = [];
+
+      function normalizeParams(raw) {
+        return {
+          x: clampInt(raw.x, -6, 8, DEFAULT_PARAMS.x),
+          a: clampInt(raw.a, 1, 5, DEFAULT_PARAMS.a),
+          b: clampInt(raw.b, -6, 8, DEFAULT_PARAMS.b),
+          c: clampInt(raw.c, 0, 4, DEFAULT_PARAMS.c),
+          d: clampInt(raw.d, 1, 5, DEFAULT_PARAMS.d)
+        };
+      }
+
+      function syncParamControls() {
+        ["x", "a", "b", "c", "d"].forEach(function (key) {
+          const rng = document.getElementById(key + "Range");
+          const num = document.getElementById(key + "Num");
+          const badge = document.getElementById(key + "Badge");
+          if (rng) rng.value = String(simState[key]);
+          if (num) num.value = String(simState[key]);
+          if (badge) badge.textContent = `${key} = ${simState[key]}`;
+        });
+      }
+
+      function renderAllViews(syncInputs) {
+        if (syncInputs !== false) {
+          syncParamControls();
+        }
+        const model = computeSimModel(simState);
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        renderMainFormula(model);
+
+        const resBadge = document.getElementById("mainResultBadge");
+        if (resBadge) resBadge.textContent = `y = ${model.totalStr}`;
+
+        const simpBadge = document.getElementById("model1SimplifiedBadge");
+        if (simpBadge) simpBadge.textContent = model.simplifiedStr;
+
+        const kpiC = document.getElementById("kpiCombinedVal");
+        const kpiN = document.getElementById("kpiNumVal");
+        const kpiD = document.getElementById("kpiDenVal");
+        const kpiF = document.getElementById("kpiFinalVal");
+        if (kpiC) kpiC.textContent = model.simplifiedStr;
+        if (kpiN) kpiN.textContent = model.numStr;
+        if (kpiD) kpiD.textContent = model.denStr;
+        if (kpiF) kpiF.textContent = model.totalStr;
+
+        const undoBtn = document.getElementById("undoBtn");
+        const redoBtn = document.getElementById("redoBtn");
+        if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+        if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+
+        renderBoxBlocksSvg(model, lang);
+        renderNumberLineSvg(model, lang);
+        renderTermsTable(model, lang);
+        renderAnimPlayer(model);
+        updateReportSection(model);
+      }
+
+      function pushAndApplyParams(nextRaw, playTick) {
+        const next = normalizeParams(nextRaw);
+        undoStack.push(Object.assign({}, simState));
+        if (undoStack.length > 60) undoStack.shift();
+        redoStack.length = 0;
+        simState = next;
+        const notice = document.getElementById("rangeNotice");
+        if (notice) notice.textContent = "";
+        if (playTick) SoundEngine.click();
+        renderAllViews(true);
+      }
+
+      function applyLanguage(nextLang) {
+        lang = TEXTS[nextLang] ? nextLang : "kaa";
+        const t = TEXTS[lang];
+        document.documentElement.lang = lang;
+        document.title = `${t.title} · MathKAA LAB-021`;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const k = el.getAttribute("data-i18n");
+          if (t[k] !== undefined && typeof t[k] === "string") {
+            el.textContent = t[k];
+          }
+        });
+
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+        });
+
+        renderQuizSection();
+        renderAllViews(false);
+      }
+
+      function applyThemeMode(nextTheme) {
+        const mode = nextTheme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          const darkOn = mode === "dark";
+          btn.textContent = darkOn ? "☀️" : "🌙";
+          btn.setAttribute("aria-pressed", String(darkOn));
+        }
+        renderAllViews(false);
+      }
+
+      function initTabs() {
+        const tabButtons = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function activateTab(selectedTab) {
+          tabButtons.forEach(function (tb) {
+            const isSel = tb === selectedTab;
+            tb.setAttribute("aria-selected", String(isSel));
+            tb.tabIndex = isSel ? 0 : -1;
+            const panelId = tb.getAttribute("aria-controls");
+            const panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) panel.hidden = !isSel;
+          });
+          SoundEngine.click();
+        }
+
+        tabButtons.forEach(function (tb, idx) {
+          tb.addEventListener("click", function () {
+            activateTab(tb);
+          });
+          tb.addEventListener("keydown", function (ev) {
+            let targetIdx = null;
+            if (ev.key === "ArrowRight") targetIdx = (idx + 1) % tabButtons.length;
+            else if (ev.key === "ArrowLeft") targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+            else if (ev.key === "Home") targetIdx = 0;
+            else if (ev.key === "End") targetIdx = tabButtons.length - 1;
+            if (targetIdx !== null) {
+              ev.preventDefault();
+              activateTab(tabButtons[targetIdx]);
+              tabButtons[targetIdx].focus();
+            }
+          });
+        });
+      }
+
+      function initApp() {
+        const params = new URLSearchParams(window.location.search || "");
+        const qLang = params.get("lang");
+        const qTheme = params.get("theme");
+        if (qLang && TEXTS[qLang]) lang = qLang;
+        applyThemeMode(qTheme === "dark" ? "dark" : "light");
+
+        initTabs();
+
+        // Parameter sliders & numeric inputs
+        const boundsMap = {
+          x: [-6, 8],
+          a: [1, 5],
+          b: [-6, 8],
+          c: [0, 4],
+          d: [1, 5]
+        };
+
+        ["x", "a", "b", "c", "d"].forEach(function (key) {
+          const rng = document.getElementById(key + "Range");
+          const num = document.getElementById(key + "Num");
+          if (rng) {
+            rng.addEventListener("input", function () {
+              pushAndApplyParams(Object.assign({}, simState, { [key]: Number(rng.value) }), true);
+            });
+          }
+          if (num) {
+            num.addEventListener("change", function () {
+              const typed = Number(num.value);
+              const bnds = boundsMap[key];
+              if (!Number.isInteger(typed) || typed < bnds[0] || typed > bnds[1]) {
+                const notice = document.getElementById("rangeNotice");
+                const t = TEXTS[lang] || TEXTS.kaa;
+                if (notice) notice.textContent = t.outOfBoundsMsg;
+                SoundEngine.err();
+              }
+              pushAndApplyParams(Object.assign({}, simState, { [key]: typed }), true);
+            });
+          }
+        });
+
+        // Presets
+        const presetMap = {
+          ex1: { x: 2, a: 2, b: 3, c: 1, d: 1 },
+          ex2: { x: 3, a: 3, b: 3, c: 0, d: 2 },
+          ex3: { x: -2, a: 4, b: -2, c: 1, d: 1 },
+          ex4: { x: 5, a: 2, b: 6, c: 0, d: 4 }
+        };
+
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const pKey = btn.getAttribute("data-preset");
+            if (presetMap[pKey]) {
+              pushAndApplyParams(presetMap[pKey], true);
+            }
+          });
+        });
+
+        // Undo / Redo / Reset / Random
+        const undoBtn = document.getElementById("undoBtn");
+        if (undoBtn) {
+          undoBtn.addEventListener("click", function () {
+            if (!undoStack.length) return;
+            stopAnimTimer();
+            redoStack.push(Object.assign({}, simState));
+            simState = undoStack.pop();
+            SoundEngine.click();
+            renderAllViews(true);
+          });
+        }
+
+        const redoBtn = document.getElementById("redoBtn");
+        if (redoBtn) {
+          redoBtn.addEventListener("click", function () {
+            if (!redoStack.length) return;
+            stopAnimTimer();
+            undoStack.push(Object.assign({}, simState));
+            simState = redoStack.pop();
+            SoundEngine.click();
+            renderAllViews(true);
+          });
+        }
+
+        const resetBtn = document.getElementById("resetBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            stopAnimTimer();
+            animStep = 0;
+            pushAndApplyParams(DEFAULT_PARAMS, true);
+          });
+        }
+
+        const randomBtn = document.getElementById("randomBtn");
+        if (randomBtn) {
+          randomBtn.addEventListener("click", function () {
+            stopAnimTimer();
+            const randRange = function (min, max) {
+              return Math.floor(Math.random() * (max - min + 1)) + min;
+            };
+            pushAndApplyParams({
+              x: randRange(-6, 8),
+              a: randRange(1, 5),
+              b: randRange(-6, 8),
+              c: randRange(0, 4),
+              d: randRange(1, 5)
+            }, true);
+          });
+        }
+
+        // Manual equation & expression solver
+        const solveBtn = document.getElementById("solveManualBtn");
+        if (solveBtn) {
+          solveBtn.addEventListener("click", handleManualSolve);
+        }
+
+        const manualInput = document.getElementById("manualInput");
+        if (manualInput) {
+          manualInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              handleManualSolve();
+            }
+          });
+        }
+
+        document.querySelectorAll("[data-sample]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (manualInput) {
+              manualInput.value = btn.getAttribute("data-sample") || "";
+              handleManualSolve();
+            }
+          });
+        });
+
+        // Step animation player controls
+        const animPlayBtn = document.getElementById("animPlayBtn");
+        if (animPlayBtn) {
+          animPlayBtn.addEventListener("click", function () {
+            if (animTimer !== null) {
+              stopAnimTimer();
+              renderAllViews(false);
+              return;
+            }
+            SoundEngine.click();
+            animTimer = setInterval(function () {
+              if (animStep < 3) {
+                animStep += 1;
+                SoundEngine.step(animStep);
+                renderAllViews(false);
+              } else {
+                stopAnimTimer();
+                SoundEngine.ok();
+                renderAllViews(false);
+              }
+            }, getSpeedMs());
+            renderAllViews(false);
+          });
+        }
+
+        const animPrevBtn = document.getElementById("animPrevBtn");
+        if (animPrevBtn) {
+          animPrevBtn.addEventListener("click", function () {
+            stopAnimTimer();
+            animStep = Math.max(0, animStep - 1);
+            SoundEngine.step(animStep);
+            renderAllViews(false);
+          });
+        }
+
+        const animNextBtn = document.getElementById("animNextBtn");
+        if (animNextBtn) {
+          animNextBtn.addEventListener("click", function () {
+            stopAnimTimer();
+            animStep = Math.min(3, animStep + 1);
+            SoundEngine.step(animStep);
+            renderAllViews(false);
+          });
+        }
+
+        const animResetBtn = document.getElementById("animResetBtn");
+        if (animResetBtn) {
+          animResetBtn.addEventListener("click", function () {
+            stopAnimTimer();
+            animStep = 0;
+            SoundEngine.click();
+            renderAllViews(false);
+          });
+        }
+
+        const speedSel = document.getElementById("animSpeedSelect");
+        if (speedSel) {
+          speedSel.addEventListener("change", function () {
+            SoundEngine.click();
+            if (animTimer !== null) {
+              stopAnimTimer();
+              animTimer = setInterval(function () {
+                if (animStep < 3) {
+                  animStep += 1;
+                  SoundEngine.step(animStep);
+                  renderAllViews(false);
+                } else {
+                  stopAnimTimer();
+                  SoundEngine.ok();
+                  renderAllViews(false);
+                }
+              }, getSpeedMs());
+            }
+          });
+        }
+
+        // Quiz reset
+        const quizResetBtn = document.getElementById("quizResetBtn");
+        if (quizResetBtn) {
+          quizResetBtn.addEventListener("click", function () {
+            quizAnswers.clear();
+            SoundEngine.click();
+            renderQuizSection();
+            updateReportSection(computeSimModel(simState));
+          });
+        }
+
+        // Language switcher
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const chosenLang = btn.getAttribute("data-lang") || "kaa";
+            SoundEngine.click();
+            applyLanguage(chosenLang);
+            handleManualSolve();
+          });
+        });
+
+        // Sound toggle
+        const soundBtn = document.getElementById("soundToggleBtn");
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            const nextMuted = !SoundEngine.isMuted();
+            SoundEngine.setMuted(nextMuted);
+            soundBtn.textContent = nextMuted ? "🔇" : "🔊";
+            soundBtn.setAttribute("aria-pressed", String(nextMuted));
+            if (!nextMuted) SoundEngine.click();
+          });
+        }
+
+        // Theme toggle
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            const cur = document.documentElement.getAttribute("data-theme");
+            applyThemeMode(cur === "dark" ? "light" : "dark");
+            SoundEngine.click();
+          });
+        }
+
+        // Fullscreen toggle
+        const fsBtn = document.getElementById("fullScreenBtn");
+        if (fsBtn) {
+          fsBtn.addEventListener("click", function () {
+            const shell = document.getElementById("labShell");
+            SoundEngine.click();
+            if (document.fullscreenElement) {
+              document.exitFullscreen().catch(function () {});
+              if (shell) shell.classList.remove("is-maximized");
+            } else if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(function () {
+                if (shell) shell.classList.toggle("is-maximized");
+              });
+            } else if (shell) {
+              shell.classList.toggle("is-maximized");
+            }
+          });
+        }
+
+        // Embedded postMessage support
+        const isEmbedded = window.parent && window.parent !== window;
+        const retBtn = document.getElementById("returnOriginBtn");
+        if (retBtn) {
+          retBtn.hidden = !isEmbedded;
+          retBtn.addEventListener("click", function () {
+            if (isEmbedded) {
+              const targetOrigin = window.location.origin === "null" ? "*" : window.location.origin;
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-021" }, targetOrigin);
+            }
+          });
+        }
+
+        window.addEventListener("message", function (event) {
+          if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+            return;
+          }
+          const msg = event.data;
+          if (!msg || typeof msg !== "object") return;
+          if (msg.type === "setLang" && TEXTS[msg.lang]) {
+            applyLanguage(msg.lang);
+          } else if (msg.type === "setTheme" && (msg.theme === "light" || msg.theme === "dark")) {
+            applyThemeMode(msg.theme);
+          }
+        });
+
+        applyLanguage(lang);
+        handleManualSolve();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

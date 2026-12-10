@@ -1,0 +1,2292 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-024.html)
+  Catalog ID: LAB-024 · Category: 03-algebra (Kóp aǵzalılar)
+  Title: Kóp aǵzalılar (7-klass)
+  Platform: MathKAA (Kór. Analizle. Anıqla.) · Author: Bayniyazov Abdikadir
+  Languages: kaa (Karakalpak Latin default), uz (Uzbek Latin), ru (Russian Cyrillic)
+  Themes: light | dark
+  100% Standalone Offline Single File · Zero External Dependencies · No eval()
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-024">
+  <meta name="mathkaa-lab-category" content="03-algebra">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Kóp aǵzalılar · MathKAA LAB-024</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --blue-soft: rgba(59, 130, 246, 0.22);
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --rose-soft: rgba(244, 63, 94, 0.2);
+      --shadow: 0 6px 22px rgba(2, 6, 23, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    [role="tabpanel"][hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .lab-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.4rem;
+    }
+
+    .lab-shell.is-maximized {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 1rem 1.4rem 2.4rem;
+    }
+
+    /* Stacked numerator over horizontal fraction bar over denominator */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      padding: 0 0.14rem;
+      line-height: 1.12;
+      font-weight: 800;
+      font-size: 0.92em;
+    }
+
+    .frac-num {
+      padding: 0 0.22rem 0.12rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .frac-bar {
+      width: 100%;
+      min-width: 1.25rem;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .frac-den {
+      padding: 0.12rem 0.22rem 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .math-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      font-weight: 750;
+    }
+
+    /* Header */
+    .lab-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 850;
+    }
+
+    .brand-k { color: var(--blue); }
+    .brand-a1 { color: var(--teal); }
+    .brand-a2 { color: var(--amber); }
+
+    .brand-slogan {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.84rem;
+    }
+
+    .lab-title {
+      margin: 0.2rem 0 0.15rem;
+      font-size: clamp(1.38rem, 2.8vw, 2.05rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .lab-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary,
+    .btn[aria-pressed="true"] {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .btn.teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .btn.amber-outline {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* 6 Tabs */
+    .lab-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.75rem 0;
+      padding: 0.38rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-tablist [role="tab"] {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border: 1px solid transparent;
+      border-radius: 0.6rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .lab-tablist [role="tab"][aria-selected="true"] {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Simulation Grid */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(18.5rem, 1fr) minmax(0, 2.55fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .sim-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card + .card {
+      margin-top: 0.85rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.65rem;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    /* Operation Switcher */
+    .op-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.38rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .op-btn {
+      min-height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 0.58rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .op-btn[aria-pressed="true"] {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: 0 0.62rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    /* Sliders */
+    .section-divider {
+      margin: 0.8rem 0 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 850;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .param-stack {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .param-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.68rem;
+      padding: 0.48rem 0.62rem;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .badge.amber {
+      color: #fbbf24;
+    }
+
+    .param-inputs {
+      display: grid;
+      grid-template-columns: 1fr 3.9rem;
+      gap: 0.42rem;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    input[type="number"],
+    select.select-box {
+      width: 100%;
+      min-height: 38px;
+      padding: 0 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    select.select-box {
+      width: auto;
+      min-width: 5.2rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+
+    .notice-box {
+      margin-top: 0.55rem;
+      padding: 0.48rem 0.65rem;
+      border-radius: 0.58rem;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      font-size: 0.84rem;
+      font-weight: 650;
+    }
+
+    .notice-box:empty {
+      display: none;
+    }
+
+    /* Hero Strip & Step Player */
+    .poly-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: 0.75rem;
+      padding: 0.72rem 0.9rem;
+    }
+
+    .poly-expr {
+      font-size: clamp(1.08rem, 2.3vw, 1.45rem);
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .degree-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .degree-pill {
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .player-bar {
+      margin-top: 0.65rem;
+      padding: 0.68rem 0.78rem;
+      border-radius: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .step-chip {
+      min-height: 36px;
+      padding: 0 0.62rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .step-chip[aria-current="step"] {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .step-scrubber {
+      width: 100%;
+      margin: 0.2rem 0 0.45rem;
+    }
+
+    .step-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.52rem 0.68rem;
+      border-radius: 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-height: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Visual SVGs & Legend */
+    .visual-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 0.88rem;
+      height: 0.88rem;
+      border-radius: 0.22rem;
+      display: inline-block;
+    }
+
+    /* Evaluation Table */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.6rem;
+    }
+
+    .eval-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.68rem;
+      padding: 0.58rem 0.7rem;
+    }
+
+    .eval-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .eval-val {
+      font-size: 0.96rem;
+      font-weight: 850;
+    }
+
+    /* Secondary Tabs */
+    .content-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .lesson-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 0.72rem;
+      padding: 0.75rem 0.85rem;
+      margin-top: 0.6rem;
+    }
+
+    .lesson-block.warn {
+      border-left-color: var(--amber);
+    }
+
+    .lesson-title {
+      font-weight: 850;
+      font-size: 0.96rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .task-card, .quiz-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.8rem;
+      margin-top: 0.65rem;
+    }
+
+    .task-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .task-input {
+      min-height: 42px;
+      width: 11rem;
+      padding: 0 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 750;
+    }
+
+    .feedback-msg {
+      margin-top: 0.45rem;
+      font-weight: 750;
+      font-size: 0.9rem;
+    }
+
+    .feedback-ok { color: var(--teal); }
+    .feedback-err { color: var(--rose); }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .choice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .choice-chip:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .log-list {
+      margin-top: 0.7rem;
+      padding-left: 1.25rem;
+      max-height: 260px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+    }
+
+    .lab-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-shell" id="labShell">
+    <header class="lab-header">
+      <div>
+        <div class="brand-row">
+          <span><span class="brand-k">K</span><span class="brand-a1">A</span><span class="brand-a2">A</span>Lab · MathKAA</span>
+          <span class="brand-slogan" data-i18n="slogan">Kór. Analizle. Anıqla.</span>
+        </div>
+        <h1 class="lab-title" data-i18n="title">Kóp aǵzalılar</h1>
+        <p class="lab-sub">
+          <span data-i18n="grade">7-klass</span> · <span>LAB-024</span> · <span data-i18n="subTag">Sabaqqa qolay vizual laboratoriya</span>
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" class="btn" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" class="btn" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="btn" id="soundToggleBtn" aria-pressed="false" title="Sound">🔊</button>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" class="btn" id="fullScreenBtn" aria-pressed="false" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <nav class="lab-tablist" role="tablist" aria-label="LAB-024 tabs">
+      <button type="button" role="tab" id="tab-theory" aria-controls="panel-theory" aria-selected="false" tabindex="-1" data-i18n="tabTheory">Teoriya</button>
+      <button type="button" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="true" tabindex="0" data-i18n="tabSim">Simulyaciya</button>
+      <button type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1" data-i18n="tabExp">Eksperiment</button>
+      <button type="button" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false" tabindex="-1" data-i18n="tabTasks">Wazıypalar</button>
+      <button type="button" role="tab" id="tab-assess" aria-controls="panel-assess" aria-selected="false" tabindex="-1" data-i18n="tabAssess">Bahalaw</button>
+      <button type="button" role="tab" id="tab-teacher" aria-controls="panel-teacher" aria-selected="false" tabindex="-1" data-i18n="tabTeacher">Muǵallim</button>
+    </nav>
+
+    <!-- TAB 1: THEORY -->
+    <section id="panel-theory" class="card" role="tabpanel" aria-labelledby="tab-theory" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabTheory">Teoriya</h2>
+      <p data-i18n="theoryLead"></p>
+      <ul class="content-list">
+        <li><strong data-i18n="th1Title"></strong>: <span data-i18n="th1Body"></span></li>
+        <li><strong data-i18n="th2Title"></strong>: <span data-i18n="th2Body"></span></li>
+        <li><strong data-i18n="th3Title"></strong>: <span data-i18n="th3Body"></span></li>
+        <li>
+          <strong data-i18n="th4Title"></strong>: <span data-i18n="th4Body"></span>
+          <div class="math-row" style="margin-top:0.25rem;">
+            <span>x =</span>
+            <span class="frac-box" aria-label="1 over 2">
+              <span class="frac-num">1</span>
+              <span class="frac-bar"></span>
+              <span class="frac-den">2</span>
+            </span>
+            <span>⇒ x² =</span>
+            <span class="frac-box" aria-label="1 over 4">
+              <span class="frac-num">1</span>
+              <span class="frac-bar"></span>
+              <span class="frac-den">4</span>
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- TAB 2: SIMULATION -->
+    <section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" tabindex="0">
+      <div class="sim-grid">
+        <!-- Left Controls -->
+        <aside class="card">
+          <h2 class="card-head" data-i18n="controlsTitle">Parametrler</h2>
+
+          <div class="op-group" role="group" aria-label="Polynomial operation">
+            <button type="button" class="op-btn" id="opAdd" data-op="add" aria-pressed="true">+ (Qosıw)</button>
+            <button type="button" class="op-btn" id="opSub" data-op="sub" aria-pressed="false">− (Alıw)</button>
+            <button type="button" class="op-btn" id="opMul" data-op="mul" aria-pressed="false">× (Kóbeytiw)</button>
+          </div>
+
+          <div class="preset-row" aria-label="Classroom presets">
+            <button type="button" class="preset-chip" id="presetSignTrap" data-i18n="presetSign">Tańba qáteligi</button>
+            <button type="button" class="preset-chip" id="presetDegreeDrop" data-i18n="presetDeg">Dáreje qısqarıwı</button>
+            <button type="button" class="preset-chip" id="presetLinearMul" data-i18n="presetMul">Sızıqlı kóbeyme</button>
+          </div>
+
+          <div class="section-divider" data-i18n="p1Section">Birinshi kóp aǵzalı P(x)</div>
+          <div class="param-stack">
+            <div class="param-item">
+              <div class="param-top">
+                <label for="a2Num" data-i18n="lblA2">x² koeffitsienti a₂ (−4…4)</label>
+                <span class="badge" id="a2Badge">a₂ = 2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="a2Range" min="-4" max="4" step="1" value="2">
+                <input type="number" id="a2Num" min="-4" max="4" step="1" value="2">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="a1Num" data-i18n="lblA1">x koeffitsienti a₁ (−5…5)</label>
+                <span class="badge teal" id="a1Badge">a₁ = 3</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="a1Range" min="-5" max="5" step="1" value="3">
+                <input type="number" id="a1Num" min="-5" max="5" step="1" value="3">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="a0Num" data-i18n="lblA0">Erkin aǵza a₀ (−6…6)</label>
+                <span class="badge amber" id="a0Badge">a₀ = 1</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="a0Range" min="-6" max="6" step="1" value="1">
+                <input type="number" id="a0Num" min="-6" max="6" step="1" value="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider" data-i18n="p2Section">Ekinshi kóp aǵzalı Q(x)</div>
+          <div class="param-stack">
+            <div class="param-item">
+              <div class="param-top">
+                <label for="b2Num" data-i18n="lblB2">x² koeffitsienti b₂ (−4…4)</label>
+                <span class="badge" id="b2Badge">b₂ = 1</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="b2Range" min="-4" max="4" step="1" value="1">
+                <input type="number" id="b2Num" min="-4" max="4" step="1" value="1">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="b1Num" data-i18n="lblB1">x koeffitsienti b₁ (−5…5)</label>
+                <span class="badge teal" id="b1Badge">b₁ = −2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="b1Range" min="-5" max="5" step="1" value="-2">
+                <input type="number" id="b1Num" min="-5" max="5" step="1" value="-2">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="b0Num" data-i18n="lblB0">Erkin aǵza b₀ (−6…6)</label>
+                <span class="badge amber" id="b0Badge">b₀ = 4</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="b0Range" min="-6" max="6" step="1" value="4">
+                <input type="number" id="b0Num" min="-6" max="6" step="1" value="4">
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn" id="undoBtn" data-i18n="undo">↶ Artqa</button>
+            <button type="button" class="btn" id="redoBtn" data-i18n="redo">↷ Aldıǵa</button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="reset">Qayta</button>
+            <button type="button" class="btn teal" id="randomBtn" data-i18n="random">Tosınanlı</button>
+          </div>
+
+          <div class="notice-box" id="rangeNotice" role="status" aria-live="polite"></div>
+        </aside>
+
+        <!-- Right Visual Models Column -->
+        <div>
+          <!-- Hero Expression + Step Player -->
+          <div class="card">
+            <div class="poly-hero">
+              <div class="poly-expr" id="heroExprText"></div>
+              <div class="degree-row" id="degreeBadgesRow"></div>
+            </div>
+
+            <div class="player-bar">
+              <div class="player-top">
+                <div class="action-row" style="margin-top:0; align-items:center;">
+                  <button type="button" class="btn primary" id="playBtn">▶</button>
+                  <button type="button" class="btn" id="prevStepBtn">⏮</button>
+                  <button type="button" class="btn" id="nextStepBtn">⏭</button>
+                  <button type="button" class="btn" id="resetStepBtn">↺</button>
+                  <label for="speedSelect" class="brand-slogan" data-i18n="speedLabel">Tezlik:</label>
+                  <select id="speedSelect" class="select-box">
+                    <option value="1800">0.5x</option>
+                    <option value="1100" selected>1x</option>
+                    <option value="700">1.5x</option>
+                  </select>
+                </div>
+
+                <div class="step-chips" id="stepChips"></div>
+              </div>
+
+              <input type="range" id="stepScrubber" class="step-scrubber" min="0" max="3" step="1" value="0" aria-label="Animation step scrubber">
+
+              <div class="step-readout" aria-live="polite">
+                <div id="stepDescText"></div>
+                <div class="math-row" id="stepMathText"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Model 1: Algebraic Tiles & Degree Board -->
+          <div class="card">
+            <h2 class="card-head">
+              <span data-i18n="m1Title">1. Algebralıq plitkalar hám dáreje taxtası</span>
+              <span class="badge" id="stdResultBadge"></span>
+            </h2>
+            <svg id="tilesBoardSvg" class="visual-svg" viewBox="0 0 780 250" role="img" aria-label="Algebraic tiles board for polynomials"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span><span data-i18n="legX2">x² aǵzaları</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#0d9488"></span><span data-i18n="legX1">x aǵzaları</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span><span data-i18n="legX0">Erkin aǵzalar (1)</span></span>
+            </div>
+          </div>
+
+          <!-- Visual Model 2: Term Pairing & Sign Bridge -->
+          <div class="card">
+            <h2 class="card-head">
+              <span data-i18n="m2Title">2. Uqsas aǵzalardı jup-jup biriktiriw hám tańba kópiri</span>
+              <span class="badge teal" id="opModeBadge"></span>
+            </h2>
+            <svg id="pairingSvg" class="visual-svg" viewBox="0 0 780 215" role="img" aria-label="Like term pairing and sign bridge"></svg>
+
+            <div class="eval-grid" id="evalCardsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="panel-exp" class="card" role="tabpanel" aria-labelledby="tab-exp" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabExp">Eksperiment</h2>
+      <p data-i18n="expLead"></p>
+      <div class="action-row">
+        <button type="button" class="btn primary" id="demoSubBtn" data-i18n="demoSubBtn">Alıw hám tańba ózgerisin sınaw</button>
+        <button type="button" class="btn teal" id="logExpBtn" data-i18n="logExpBtn">Nátiyjedi jazıw</button>
+        <button type="button" class="btn" id="clearExpBtn" data-i18n="clearExpBtn">Tazalaw</button>
+      </div>
+      <ol class="log-list" id="expLogList"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="panel-tasks" class="card" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabTasks">Wazıypalar</h2>
+
+      <div class="task-card">
+        <div data-i18n="task1Prompt"></div>
+        <div class="task-row">
+          <label for="task1Input" data-i18n="ansLabel">juwap:</label>
+          <input type="text" id="task1Input" class="task-input" placeholder="2x2+2x+3">
+          <button type="button" class="btn primary" id="task1Check" data-i18n="checkBtn">Tekseriw</button>
+        </div>
+        <div class="feedback-msg" id="task1Fb"></div>
+      </div>
+
+      <div class="task-card">
+        <div data-i18n="task2Prompt"></div>
+        <div class="task-row">
+          <label for="task2Input" data-i18n="ansLabel">juwap:</label>
+          <input type="number" id="task2Input" class="task-input" placeholder="2">
+          <button type="button" class="btn primary" id="task2Check" data-i18n="checkBtn">Tekseriw</button>
+        </div>
+        <div class="feedback-msg" id="task2Fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="panel-assess" class="card" role="tabpanel" aria-labelledby="tab-assess" tabindex="0" hidden>
+      <h2 class="card-head">
+        <span data-i18n="tabAssess">Bahalaw</span>
+        <span class="badge teal" id="quizScoreBadge">0 / 5</span>
+      </h2>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER LESSON GUIDE -->
+    <section id="panel-teacher" class="card" role="tabpanel" aria-labelledby="tab-teacher" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabTeacher">Muǵallim</h2>
+      <p data-i18n="teacherIntro"></p>
+
+      <div class="lesson-block">
+        <div class="lesson-title" data-i18n="tBlock1Title"></div>
+        <p style="margin:0;" data-i18n="tBlock1Body"></p>
+      </div>
+
+      <div class="lesson-block warn">
+        <div class="lesson-title" data-i18n="tBlock2Title"></div>
+        <p style="margin:0;" data-i18n="tBlock2Body"></p>
+      </div>
+
+      <div class="lesson-block">
+        <div class="lesson-title" data-i18n="tBlock3Title"></div>
+        <p style="margin:0;" data-i18n="tBlock3Body"></p>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <div>
+        <strong>MathKAA</strong> · <span data-i18n="slogan">Kór. Analizle. Anıqla.</span> · <span>LAB-024</span>
+      </div>
+      <button type="button" class="btn" id="returnOriginBtn" data-i18n="returnBtn" hidden>Qaytıw</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         OFFLINE WEB AUDIO SYNTHESIZER SOUND EFFECTS
+         ====================================================================== */
+      const SoundFX = (function () {
+        let ctx = null;
+        let muted = false;
+
+        function ensureCtx() {
+          if (muted) return null;
+          try {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            if (!ctx) ctx = new Ctor();
+            if (ctx.state === "suspended") ctx.resume().catch(function () {});
+            return ctx;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function playTone(freq, dur, wave, peak, delay) {
+          const c = ensureCtx();
+          if (!c) return;
+          try {
+            const t0 = c.currentTime + (delay || 0);
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = wave || "sine";
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(peak || 0.065, t0 + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
+          } catch (_err) {
+            // Ignore blocked audio
+          }
+        }
+
+        return {
+          setMuted: function (m) { muted = Boolean(m); },
+          isMuted: function () { return muted; },
+          click: function () { playTone(540, 0.045, "triangle", 0.05, 0); },
+          step: function (idx) { playTone(420 + (idx || 0) * 70, 0.1, "sine", 0.065, 0); },
+          ok: function () {
+            playTone(523.25, 0.12, "triangle", 0.075, 0);
+            playTone(659.25, 0.12, "triangle", 0.075, 0.08);
+            playTone(783.99, 0.18, "triangle", 0.085, 0.16);
+          },
+          err: function () {
+            playTone(230, 0.14, "sawtooth", 0.055, 0);
+            playTone(175, 0.16, "sawtooth", 0.055, 0.1);
+          }
+        };
+      })();
+
+      /* ======================================================================
+         LOCALIZATION DICTIONARY (KAA / UZ / RU)
+         ====================================================================== */
+      const TEXTS = {
+        kaa: {
+          title: "Kóp aǵzalılar",
+          grade: "7-klass",
+          subTag: "Sabaqqa qolay vizual laboratoriya",
+          slogan: "Kór. Analizle. Anıqla.",
+          tabTheory: "Teoriya",
+          tabSim: "Simulyaciya",
+          tabExp: "Eksperiment",
+          tabTasks: "Wazıypalar",
+          tabAssess: "Bahalaw",
+          tabTeacher: "Muǵallim",
+          controlsTitle: "Parametrler",
+          presetSign: "Tańba qáteligi",
+          presetDeg: "Dáreje qısqarıwı",
+          presetMul: "Sızıqlı kóbeyme",
+          p1Section: "Birinshi kóp aǵzalı P(x)",
+          lblA2: "x² koeffitsienti a₂ (−4…4)",
+          lblA1: "x koeffitsienti a₁ (−5…5)",
+          lblA0: "Erkin aǵza a₀ (−6…6)",
+          p2Section: "Ekinshi kóp aǵzalı Q(x)",
+          lblB2: "x² koeffitsienti b₂ (−4…4)",
+          lblB1: "x koeffitsienti b₁ (−5…5)",
+          lblB0: "Erkin aǵza b₀ (−6…6)",
+          undo: "↶ Artqa",
+          redo: "↷ Aldıǵa",
+          reset: "Qayta",
+          random: "Tosınanlı",
+          speedLabel: "Tezlik:",
+          playText: "Oynatıw",
+          pauseText: "Pauza",
+          m1Title: "1. Algebralıq plitkalar hám dáreje taxtası",
+          legX2: "x² aǵzaları",
+          legX1: "x aǵzaları",
+          legX0: "Erkin aǵzalar (1)",
+          m2Title: "2. Uqsas aǵzalardı jup-jup biriktiriw hám tańba kópiri",
+          modeAdd: "+ Qosıw",
+          modeSub: "− Alıw (Q tańbaları ózgeredi)",
+          modeMul: "× Kóbeytiw",
+          degPrefix: "deg",
+          stepNames: [
+            "1-qádem: Kóp aǵzalılardı jazıw",
+            "2-qádem: Qawsılardı ashıw / tańba",
+            "3-qádem: Uqsas aǵzalardı toparlaw",
+            "4-qádem: Standart túr hám dáreje"
+          ],
+          stepDescs: [
+            "P(x) hám Q(x) kóp aǵzalıların aǵzalarǵa ajıratıp kóremiz.",
+            "Alıwda Q(x) hárbir aǵzasınıń tańbasın qarama-qarsıǵa ózgertemiz.",
+            "Birdey dárejeli (x², x, 1) uqsas aǵzalardı jup-juptan biriktiremiz.",
+            "Nátiyjedi standart túrde (kemip barıwshı dáreje boyınsha) jazamız."
+          ],
+          theoryLead: "Kóp aǵzalı — bir aǵzalılardıń algebralıq qosındısı. Standart túrde uqsas aǵzalar ıqshamlaladı hám dárejeleri kemip barıw tártibinde jaylasadı.",
+          th1Title: "Standart túr",
+          th1Body: "Kóp aǵzalıda uqsas aǵzalar bolmasa hám hárbir aǵzası standart túrde bolsa, ol standart túrdegi kóp aǵzalı esaplanadı.",
+          th2Title: "Kóp aǵzalınıń dárejesi",
+          th2Body: "Standart túrdegi kóp aǵzalınıń quramına kiretuǵın bir aǵzalılardıń eń úlken dárejesi.",
+          th3Title: "Alıwda tańba qásiyeti",
+          th3Body: "Qawsı aldında minus (−) tańbası tursa, qawsı ishindegi hárbir aǵzanıń tańbası ózgeredi.",
+          th4Title: "Mánisin esaplaw",
+          th4Body: "Ózgeriwshiniń berilgen san mánisin ornına qoyıp esaplaymız (bólshek mánislerde alımı hám bólimi saqlanadı).",
+          expLead: "Sabaqta oqıwshılar menen birgelikte tańba ózgerisin sınań hám nátiyjelerdi jurnalǵa jazıp barıń.",
+          demoSubBtn: "Alıw hám tańba ózgerisin sınaw",
+          logExpBtn: "Nátiyjedi jazıw",
+          clearExpBtn: "Tazalaw",
+          task1Prompt: "1. (3x² + 2x − 1) + (−x² + x + 4) qosındısın standart túrde jazıń (mısalı: 2x2+3x+3).",
+          task2Prompt: "2. (4x² + 5x − 2) − (4x² + 2x − 6) ayırmasınıń dárejesi neshege teń?",
+          ansLabel: "juwap:",
+          checkBtn: "Tekseriw",
+          correctOk: "Durıs!",
+          checkErr: "Qayta tekseriń.",
+          teacherIntro: "Bul bólim muǵallimge 7-klass sabaǵında kóp aǵzalılardı aqıllı taxtada (smartboard) ápiwayı hám túsilikli túsindiriwge járdem beredi.",
+          tBlock1Title: "1. Sabaq bası (3–4 minut): Vizual plitkalardı tanısırıw",
+          tBlock1Body: "x² plitkasın úlken kvadrat, x plitkasın uzınsha kesindi hám 1 plitkasın kishi san blok dep kórsetiń. Oqıwshılar x² benen x ti qosıwǵa bolmaytuǵının kóredi.",
+          tBlock2Title: "2. Eń jii ushırasatuǵın qáte (4–5 minut): P(x) − Q(x)",
+          tBlock2Body: "«Tańba qáteligi» túymesin basıń. Q(x) qawsısın ashqanda tek birinshi aǵzanı emes, barlıq aǵzalardıń tańbasın ózgertiw kerekligin (2-qádemde) kórsetiń.",
+          tBlock3Title: "3. Bekkemlew sorawı (3 minut): Dáreje neshige tústi?",
+          tBlock3Body: "«Dáreje qısqarıwı» túymesin basıń: ekewi de 2-dárejeli bolǵan kóp aǵzalılardı ayırǵanda 2x² − 2x² = 0 bolıp, nátiyje 1-dárejege túsiwi múmkin.",
+          returnBtn: "Qaytıw",
+          rangeNotice: "Mánis ruqsat etilgen aralıqqa keltirildi."
+        },
+        uz: {
+          title: "Ko‘phadlar",
+          grade: "7-sinf",
+          subTag: "Darsda o‘qitishga qulay vizual laboratoriya",
+          slogan: "Ko‘r. Tahlil qil. Aniqlа.",
+          tabTheory: "Nazariya",
+          tabSim: "Simulyatsiya",
+          tabExp: "Eksperiment",
+          tabTasks: "Topshiriqlar",
+          tabAssess: "Baholash",
+          tabTeacher: "O‘qituvchi",
+          controlsTitle: "Parametrlar",
+          presetSign: "Ishora xatosi",
+          presetDeg: "Daraja kamayishi",
+          presetMul: "Chiziqli ko‘paytma",
+          p1Section: "Birinchi ko‘phad P(x)",
+          lblA2: "x² koeffitsiyenti a₂ (−4…4)",
+          lblA1: "x koeffitsiyenti a₁ (−5…5)",
+          lblA0: "Ozod had a₀ (−6…6)",
+          p2Section: "Ikkinchi ko‘phad Q(x)",
+          lblB2: "x² koeffitsiyenti b₂ (−4…4)",
+          lblB1: "x koeffitsiyenti b₁ (−5…5)",
+          lblB0: "Ozod had b₀ (−6…6)",
+          undo: "↶ Ortga",
+          redo: "↷ Oldinga",
+          reset: "Qayta",
+          random: "Tasodifiy",
+          speedLabel: "Tezlik:",
+          playText: "Ijro",
+          pauseText: "Pauza",
+          m1Title: "1. Algebraik plitalar va daraja taxtasi",
+          legX2: "x² hadlari",
+          legX1: "x hadlari",
+          legX0: "Ozod hadlar (1)",
+          m2Title: "2. O‘xshash hadlarni juftlash va ishora ko‘prigi",
+          modeAdd: "+ Qo‘shish",
+          modeSub: "− Ayirish (Q ishoralari o‘zgaradi)",
+          modeMul: "× Ko‘paytirish",
+          degPrefix: "daraja",
+          stepNames: [
+            "1-qadam: Ko‘phadlarni yozish",
+            "2-qadam: Qavslarni ochish / ishora",
+            "3-qadam: O‘xshash hadlarni guruhlash",
+            "4-qadam: Standart shakl va daraja"
+          ],
+          stepDescs: [
+            "P(x) va Q(x) ko‘phadlarini hadlarga ajratib ko‘ramiz.",
+            "Ayirishda Q(x) har bir hadining ishorasini qarama-qarshisiga o‘zgartiramiz.",
+            "Bir xil darajali (x², x, 1) o‘xshash hadlarni juftlab ixchamlashamiz.",
+            "Natijani standart shaklda (darajalar kamayish tartibida) yozamiz."
+          ],
+          theoryLead: "Ko‘phad — birhadlarning algebraik yig‘indisi. Standart shaklda o‘xshash hadlar ixchamlanadi.",
+          th1Title: "Standart shakl",
+          th1Body: "Ko‘phadda o‘xshash hadlar bo‘lmasa va har bir hadi standart shaklda bo‘lsa, u standart shakldagi ko‘phad deyiladi.",
+          th2Title: "Ko‘phad darajasi",
+          th2Body: "Standart shakldagi ko‘phad tarkibidagi birhadlar darajalarining eng kattasi.",
+          th3Title: "Ayirishda ishora qoidasi",
+          th3Body: "Qavs oldida minus (−) ishorasi bo‘lsa, qavs ichidagi har bir hadning ishorasi o‘zgaradi.",
+          th4Title: "Qiymatini hisoblash",
+          th4Body: "O‘zgaruvchining berilgan son qiymatini qo‘yib hisoblaymiz (kasr qiymatlarda surat va maxraj saqlanadi).",
+          expLead: "Darsda o‘quvchilar bilan birga ishora o‘zgarishini sinang va natijalarni yozib boring.",
+          demoSubBtn: "Ayirish va ishora o‘zgarishini sinash",
+          logExpBtn: "Natijani yozish",
+          clearExpBtn: "Tozalash",
+          task1Prompt: "1. (3x² + 2x − 1) + (−x² + x + 4) yig‘indini standart shaklda yozing (masalan: 2x2+3x+3).",
+          task2Prompt: "2. (4x² + 5x − 2) − (4x² + 2x − 6) ayirmaning darajasi nechaga teng?",
+          ansLabel: "Javob:",
+          checkBtn: "Tekshirish",
+          correctOk: "To‘g‘ri!",
+          checkErr: "Qayta tekshiring.",
+          teacherIntro: "7-sinf darsida ko‘phadlarni ekranda ko‘rgazmali tushuntirish uchun qisqa metodik yo‘riqnoma.",
+          tBlock1Title: "1. Dars boshi (3–4 daqiqa): Vizual plitalar",
+          tBlock1Body: "x², x va 1 plitalarini ko‘rsating. O‘quvchilar x² va x har xil darajali bo‘lgani uchun bir-biriga qo‘shilmasligini ko‘radi.",
+          tBlock2Title: "2. Ko‘p uchraydigan xato (4–5 daqiqa): P(x) − Q(x)",
+          tBlock2Body: "«Ishora xatosi» tugmasini bosing va Q(x) ning har bir hadi ishorasi o‘zgarishini 2-qadamda ko‘rsating.",
+          tBlock3Title: "3. Muhokama savoli (3 daqiqa): Daraja nega kamaydi?",
+          tBlock3Body: "«Daraja kamayishi» tugmasini bosing: katta darajali hadlar o‘zaro yo‘qolganda natija darajasi pasayadi.",
+          returnBtn: "Qaytish",
+          rangeNotice: "Qiymat ruxsat etilgan oraliqqa keltirildi."
+        },
+        ru: {
+          title: "Многочлены",
+          grade: "7 класс",
+          subTag: "Наглядная лаборатория для урока",
+          slogan: "Смотри. Анализируй. Определяй.",
+          tabTheory: "Теория",
+          tabSim: "Симуляция",
+          tabExp: "Эксперимент",
+          tabTasks: "Задания",
+          tabAssess: "Оценка",
+          tabTeacher: "Учителю",
+          controlsTitle: "Параметры",
+          presetSign: "Ошибка знака",
+          presetDeg: "Понижение степени",
+          presetMul: "Линейное произведение",
+          p1Section: "Первый многочлен P(x)",
+          lblA2: "Коэффициент при x²: a₂ (−4…4)",
+          lblA1: "Коэффициент при x: a₁ (−5…5)",
+          lblA0: "Свободный член a₀ (−6…6)",
+          p2Section: "Второй многочлен Q(x)",
+          lblB2: "Коэффициент при x²: b₂ (−4…4)",
+          lblB1: "Коэффициент при x: b₁ (−5…5)",
+          lblB0: "Свободный член b₀ (−6…6)",
+          undo: "↶ Назад",
+          redo: "↷ Вперёд",
+          reset: "Сброс",
+          random: "Случайно",
+          speedLabel: "Скорость:",
+          playText: "Пуск",
+          pauseText: "Пауза",
+          m1Title: "1. Алгебраические плитки и доска степеней",
+          legX2: "члены с x²",
+          legX1: "члены с x",
+          legX0: "свободные члены (1)",
+          m2Title: "2. Группировка подобных и мост знаков",
+          modeAdd: "+ Сложение",
+          modeSub: "− Вычитание (знаки Q меняются)",
+          modeMul: "× Умножение",
+          degPrefix: "степень",
+          stepNames: [
+            "Шаг 1: Запись многочленов",
+            "Шаг 2: Раскрытие скобок / знак",
+            "Шаг 3: Группировка подобных",
+            "Шаг 4: Стандартный вид и степень"
+          ],
+          stepDescs: [
+            "Разбираем слагаемые многочленов P(x) и Q(x).",
+            "При вычитании меняем знак каждого слагаемого Q(x) на противоположный.",
+            "Объединяем подобные слагаемые (x², x, свободный член).",
+            "Записываем результат в стандартном виде по убыванию степеней."
+          ],
+          theoryLead: "Многочлен — алгебраическая сумма одночленов. В стандартном виде подобные слагаемые приведены.",
+          th1Title: "Стандартный вид",
+          th1Body: "Многочлен стандартного вида не содержит подобных членов и каждый его член записан в стандартном виде.",
+          th2Title: "Степень многочлена",
+          th2Body: "Наибольшая из степеней одночленов, входящих в многочлен стандартного вида.",
+          th3Title: "Правило знака при вычитании",
+          th3Body: "Перед скобкой со знаком минус (−) знаки всех слагаемых внутри скобки меняются на противоположные.",
+          th4Title: "Вычисление значения",
+          th4Body: "Подставляем значение переменной (дробные значения показываются числителем и знаменателем).",
+          expLead: "На уроке проверяйте смену знаков и фиксируйте результаты в журнале наблюдений.",
+          demoSubBtn: "Тест вычитания и знаков",
+          logExpBtn: "Записать опыт",
+          clearExpBtn: "Очистить",
+          task1Prompt: "1. Запишите сумму (3x² + 2x − 1) + (−x² + x + 4) в стандартном виде (например: 2x2+3x+3).",
+          task2Prompt: "2. Чему равна степень разности (4x² + 5x − 2) − (4x² + 2x − 6)?",
+          ansLabel: "Ответ:",
+          checkBtn: "Проверить",
+          correctOk: "Верно!",
+          checkErr: "Проверьте ещё раз.",
+          teacherIntro: "Краткая опора для учителя при объяснении темы многочленов в 7 классе на доске или проекторе.",
+          tBlock1Title: "1. Начало урока (3–4 мин): Плитки степеней",
+          tBlock1Body: "Покажите плитки x², x и 1. Ученики видят, что слагаемые с разными степенями нельзя слить в один блок.",
+          tBlock2Title: "2. Частая ошибка (4–5 мин): P(x) − Q(x)",
+          tBlock2Body: "Нажмите «Ошибка знака» и покажите на шаге 2, что минус влияет на каждое слагаемое Q(x).",
+          tBlock3Title: "3. Вопрос для класса (3 мин): Почему упала степень?",
+          tBlock3Body: "Нажмите «Понижение степени»: при вычитании одинаковых старших членов степень результата уменьшается.",
+          returnBtn: "Назад",
+          rangeNotice: "Значение приведено к допустимому диапазону."
+        }
+      };
+
+      const QUIZ_DATA = {
+        kaa: [
+          ["3x² − 5x + 2 kóp aǵzalısınıń dárejesi neshe?", ["2", "3", "5"], 0, "Eń úlken dáreje 2 (x²)."],
+          ["(5x + 3) − (2x − 1) ayırması neshege teń?", ["3x + 4", "3x + 2", "7x + 4"], 0, "5x − 2x = 3x, 3 − (−1) = 4."],
+          ["(2x + 1)(x + 3) kóbeymesi standart túrde qanday?", ["2x² + 7x + 3", "2x² + 4x + 3", "3x² + 7x + 3"], 0, "2x·x + 2x·3 + 1·x + 1·3 = 2x² + 7x + 3."],
+          ["x² hám 4x² aǵzaları qanday?", ["Uqsas aǵzalar", "Uqsas emes", "Kóp aǵzalı"], 0, "Ekewinde de x² ózgeriwshisi bar."],
+          ["P(x) = x + 2 bolǵanda P(3) neshege teń?", ["5", "6", "1"], 0, "3 + 2 = 5."]
+        ],
+        uz: [
+          ["3x² − 5x + 2 ko‘phadning darajasi nechaga teng?", ["2", "3", "5"], 0, "Eng katta daraja 2 (x²)."],
+          ["(5x + 3) − (2x − 1) ayirma nimaga teng?", ["3x + 4", "3x + 2", "7x + 4"], 0, "5x − 2x = 3x, 3 − (−1) = 4."],
+          ["(2x + 1)(x + 3) ko‘paytma standart shaklda qanday?", ["2x² + 7x + 3", "2x² + 4x + 3", "3x² + 7x + 3"], 0, "2x·x + 2x·3 + 1·x + 1·3 = 2x² + 7x + 3."],
+          ["x² va 4x² hadlar qanday?", ["O‘xshash hadlar", "O‘xshash emas", "Ko‘phad"], 0, "Ikkalasida ham x² qismi bir xil."],
+          ["P(x) = x + 2 bo‘lganda P(3) nechaga teng?", ["5", "6", "1"], 0, "3 + 2 = 5."]
+        ],
+        ru: [
+          ["Чему равна степень многочлена 3x² − 5x + 2?", ["2", "3", "5"], 0, "Наибольшая степень равна 2 (при x²)."],
+          ["Чему равна разность (5x + 3) − (2x − 1)?", ["3x + 4", "3x + 2", "7x + 4"], 0, "5x − 2x = 3x и 3 − (−1) = 4."],
+          ["Каков стандартный вид произведения (2x + 1)(x + 3)?", ["2x² + 7x + 3", "2x² + 4x + 3", "3x² + 7x + 3"], 0, "2x² + 6x + x + 3 = 2x² + 7x + 3."],
+          ["Какие это слагаемые: x² и 4x²?", ["Подобные", "Не подобные", "Разных степеней"], 0, "Буквенная часть x² одинакова."],
+          ["Чему равно P(3), если P(x) = x + 2?", ["5", "6", "1"], 0, "3 + 2 = 5."]
+        ]
+      };
+
+      /* ======================================================================
+         POLYNOMIAL ALGEBRA ENGINE & FRACTION DOM BUILDER
+         ====================================================================== */
+      const DEFAULTS = Object.freeze({
+        op: "add",
+        a2: 2, a1: 3, a0: 1,
+        b2: 1, b1: -2, b0: 4
+      });
+
+      function clampInt(v, min, max, fallback) {
+        const n = Number(v);
+        if (!Number.isInteger(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function toSup(n) {
+        const map = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+        return String(n).split("").map(function (ch) { return map[ch] || ch; }).join("");
+      }
+
+      function formatPoly(c2, c1, c0) {
+        const parts = [];
+        function addTerm(coeff, suffix) {
+          if (coeff === 0) return;
+          const abs = Math.abs(coeff);
+          const sign = coeff < 0 ? "−" : "+";
+          const core = !suffix ? String(abs) : (abs === 1 ? suffix : String(abs) + suffix);
+          if (parts.length === 0) {
+            parts.push(coeff < 0 ? "−" + core : core);
+          } else {
+            parts.push(` ${sign} ${core}`);
+          }
+        }
+        addTerm(c2, "x²");
+        addTerm(c1, "x");
+        addTerm(c0, "");
+        return parts.length ? parts.join("") : "0";
+      }
+
+      function polyDegree(c2, c1, c0) {
+        if (c2 !== 0) return 2;
+        if (c1 !== 0) return 1;
+        return 0;
+      }
+
+      function buildFrac(numStr, denStr, aria) {
+        const box = document.createElement("span");
+        box.className = "frac-box";
+        if (aria) box.setAttribute("aria-label", aria);
+        const num = document.createElement("span");
+        num.className = "frac-num";
+        num.textContent = numStr;
+        const bar = document.createElement("span");
+        bar.className = "frac-bar";
+        bar.setAttribute("aria-hidden", "true");
+        const den = document.createElement("span");
+        den.className = "frac-den";
+        den.textContent = denStr;
+        box.append(num, bar, den);
+        return box;
+      }
+
+      // Evaluate P(x) at integer x or half x = 1/2 -> (2*x = 1)
+      function evalPolyAtHalf(c2, c1, c0) {
+        // P(1/2) = c2*(1/4) + c1*(1/2) + c0 = (c2 + 2*c1 + 4*c0) / 4
+        const num = c2 + 2 * c1 + 4 * c0;
+        const den = 4;
+        const a = Math.abs(num);
+        let xDiv = den;
+        let yDiv = a;
+        while (yDiv !== 0) {
+          const tmp = xDiv % yDiv;
+          xDiv = yDiv;
+          yDiv = tmp;
+        }
+        const g = xDiv || 1;
+        return { n: num / g, d: den / g };
+      }
+
+      function computeSystem(st) {
+        const pStr = formatPoly(st.a2, st.a1, st.a0);
+        const qStr = formatPoly(st.b2, st.b1, st.b0);
+        const degP = polyDegree(st.a2, st.a1, st.a0);
+        const degQ = polyDegree(st.b2, st.b1, st.b0);
+
+        let r2 = 0, r1 = 0, r0 = 0;
+        let subQ2 = st.b2, subQ1 = st.b1, subQ0 = st.b0;
+
+        if (st.op === "add") {
+          r2 = st.a2 + st.b2;
+          r1 = st.a1 + st.b1;
+          r0 = st.a0 + st.b0;
+        } else if (st.op === "sub") {
+          subQ2 = -st.b2;
+          subQ1 = -st.b1;
+          subQ0 = -st.b0;
+          r2 = st.a2 - st.b2;
+          r1 = st.a1 - st.b1;
+          r0 = st.a0 - st.b0;
+        } else {
+          // For × (multiplication), in 7th grade classroom we either multiply linear/constant
+          // or show clean quadratic + linear + constant expansion of (a1*x + a0)*(b1*x + b0)
+          // while also supporting a2/b2 if set. Standard 7th grade (a1 x + a0)(b1 x + b0):
+          // (a1 x + a0)(b1 x + b0) = (a1*b1)x^2 + (a1*b0 + a0*b1)x + (a0*b0)
+          r2 = st.a1 * st.b1;
+          r1 = st.a1 * st.b0 + st.a0 * st.b1;
+          r0 = st.a0 * st.b0;
+        }
+
+        const resStr = formatPoly(r2, r1, r0);
+        const degR = polyDegree(r2, r1, r0);
+
+        return {
+          op: st.op,
+          a2: st.a2, a1: st.a1, a0: st.a0,
+          b2: st.b2, b1: st.b1, b0: st.b0,
+          subQ2: subQ2, subQ1: subQ1, subQ0: subQ0,
+          r2: r2, r1: r1, r0: r0,
+          pStr: pStr,
+          qStr: qStr,
+          resStr: resStr,
+          degP: degP,
+          degQ: degQ,
+          degR: degR
+        };
+      }
+
+      /* ======================================================================
+         SVG VISUAL MODELS (CLEAN & SPACIOUS FOR CLASSROOM)
+         ====================================================================== */
+      function elSvg(tag, attrs) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          node.setAttribute(k, String(attrs[k]));
+        });
+        return node;
+      }
+
+      function renderTilesBoard(sys, lang) {
+        const svg = document.getElementById("tilesBoardSvg");
+        if (!svg) return;
+        svg.replaceChildren();
+
+        const cs = getComputedStyle(document.documentElement);
+        const textCol = cs.getPropertyValue("--text").trim() || "#0f172a";
+        const mutedCol = cs.getPropertyValue("--muted").trim() || "#475569";
+        const surfCol = cs.getPropertyValue("--surface").trim() || "#ffffff";
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const gP = elSvg("g", { id: "g-poly-p" });
+        const gQ = elSvg("g", { id: "g-poly-q" });
+        const gR = elSvg("g", { id: "g-poly-r" });
+        svg.append(gP, gQ, gR);
+
+        function drawRow(group, yTop, label, c2, c1, c0, accentColor) {
+          const title = elSvg("text", {
+            x: 18, y: yTop + 26, fill: accentColor, "font-size": 13, "font-weight": 850
+          });
+          title.textContent = label;
+          group.appendChild(title);
+
+          let curX = 165;
+          // x^2 tile
+          group.appendChild(elSvg("rect", {
+            x: curX, y: yTop + 6, width: 175, height: 42, rx: 8,
+            fill: "#2563eb", stroke: surfCol, "stroke-width": 1.5
+          }));
+          const t2 = elSvg("text", {
+            x: curX + 87, y: yTop + 32, fill: "#ffffff", "font-size": 14, "font-weight": 850, "text-anchor": "middle"
+          });
+          t2.textContent = `${c2}x²`;
+          group.appendChild(t2);
+          curX += 190;
+
+          // x tile
+          group.appendChild(elSvg("rect", {
+            x: curX, y: yTop + 6, width: 175, height: 42, rx: 8,
+            fill: "#0d9488", stroke: surfCol, "stroke-width": 1.5
+          }));
+          const t1 = elSvg("text", {
+            x: curX + 87, y: yTop + 32, fill: "#ffffff", "font-size": 14, "font-weight": 850, "text-anchor": "middle"
+          });
+          t1.textContent = `${c1 >= 0 ? "+" + c1 : "−" + Math.abs(c1)}x`;
+          group.appendChild(t1);
+          curX += 190;
+
+          // constant tile
+          group.appendChild(elSvg("rect", {
+            x: curX, y: yTop + 6, width: 175, height: 42, rx: 8,
+            fill: "#f59e0b", stroke: surfCol, "stroke-width": 1.5
+          }));
+          const t0 = elSvg("text", {
+            x: curX + 87, y: yTop + 32, fill: "#0f172a", "font-size": 14, "font-weight": 900, "text-anchor": "middle"
+          });
+          t0.textContent = c0 >= 0 ? `+${c0}` : `−${Math.abs(c0)}`;
+          group.appendChild(t0);
+        }
+
+        drawRow(gP, 12, `P(x) = ${sys.pStr}`, sys.a2, sys.a1, sys.a0, textCol);
+
+        if (sys.op === "mul") {
+          const linP = formatPoly(0, sys.a1, sys.a0);
+          const linQ = formatPoly(0, sys.b1, sys.b0);
+          drawRow(gQ, 86, `(${linP})·(${linQ})`, sys.r2, sys.r1, sys.r0, "#0d9488");
+        } else if (sys.op === "sub") {
+          drawRow(gQ, 86, `−Q(x) = ${formatPoly(sys.subQ2, sys.subQ1, sys.subQ0)}`, sys.subQ2, sys.subQ1, sys.subQ0, "#f59e0b");
+        } else {
+          drawRow(gQ, 86, `+Q(x) = ${sys.qStr}`, sys.b2, sys.b1, sys.b0, "#0d9488");
+        }
+
+        drawRow(gR, 160, `${t.degPrefix} ${sys.degR}: ${sys.resStr}`, sys.r2, sys.r1, sys.r0, "#2563eb");
+
+        const note = elSvg("text", {
+          x: 18, y: 238, fill: mutedCol, "font-size": 12, "font-weight": 700
+        });
+        note.textContent = `P(x) = ${sys.pStr}  |  Q(x) = ${sys.qStr}  |  ${t.degPrefix}(P)=${sys.degP}, ${t.degPrefix}(Q)=${sys.degQ}, ${t.degPrefix}(${sys.resStr})=${sys.degR}`;
+        svg.appendChild(note);
+      }
+
+      function renderPairingSvg(sys, lang) {
+        const svg = document.getElementById("pairingSvg");
+        if (!svg) return;
+        svg.replaceChildren();
+
+        const cs = getComputedStyle(document.documentElement);
+        const textCol = cs.getPropertyValue("--text").trim() || "#0f172a";
+        const mutedCol = cs.getPropertyValue("--muted").trim() || "#475569";
+        const surfCol = cs.getPropertyValue("--surface").trim() || "#ffffff";
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const gPairs = elSvg("g", { id: "g-pairs" });
+        svg.appendChild(gPairs);
+
+        const cols = [
+          { title: "x²", pVal: sys.a2, qVal: sys.op === "sub" ? sys.subQ2 : sys.b2, rVal: sys.r2, color: "#2563eb" },
+          { title: "x", pVal: sys.a1, qVal: sys.op === "sub" ? sys.subQ1 : sys.b1, rVal: sys.r1, color: "#0d9488" },
+          { title: "1", pVal: sys.a0, qVal: sys.op === "sub" ? sys.subQ0 : sys.b0, rVal: sys.r0, color: "#f59e0b" }
+        ];
+
+        cols.forEach(function (col, idx) {
+          const x0 = 22 + idx * 252;
+          gPairs.appendChild(elSvg("rect", {
+            x: x0, y: 18, width: 232, height: 175, rx: 12,
+            fill: surfCol, stroke: col.color, "stroke-width": 2
+          }));
+
+          const h = elSvg("text", {
+            x: x0 + 116, y: 46, fill: col.color, "font-size": 14, "font-weight": 850, "text-anchor": "middle"
+          });
+          h.textContent = `${t.legX2.split(" ")[0]}: ${col.title}`;
+          h.textContent = col.title === "x²" ? t.legX2 : (col.title === "x" ? t.legX1 : t.legX0);
+          gPairs.appendChild(h);
+
+          const pLine = elSvg("text", {
+            x: x0 + 116, y: 80, fill: textCol, "font-size": 14, "font-weight": 750, "text-anchor": "middle"
+          });
+          pLine.textContent = `P: ${col.pVal}  |  ${sys.op === "sub" ? "−Q" : "Q"}: ${col.qVal}`;
+          gPairs.appendChild(pLine);
+
+          const arrow = elSvg("line", {
+            x1: x0 + 36, y1: 102, x2: x0 + 196, y2: 102,
+            stroke: mutedCol, "stroke-width": 1.5, "stroke-dasharray": "4 3"
+          });
+          gPairs.appendChild(arrow);
+
+          const res = elSvg("text", {
+            x: x0 + 116, y: 138, fill: textCol, "font-size": 20, "font-weight": 900, "text-anchor": "middle"
+          });
+          const unit = col.title === "1" ? "" : col.title;
+          res.textContent = `${col.rVal}${unit}`;
+          gPairs.appendChild(res);
+
+          const sub = elSvg("text", {
+            x: x0 + 116, y: 172, fill: mutedCol, "font-size": 12, "font-weight": 700, "text-anchor": "middle"
+          });
+          sub.textContent = sys.op === "mul" ? "× (a₁x+a₀)(b₁x+b₀)" : (sys.op === "sub" ? "P − Q" : "P + Q");
+          gPairs.appendChild(sub);
+        });
+      }
+
+      /* ======================================================================
+         STATE, STEP PLAYER, TABS, TASKS, QUIZ & INTEGRATION
+         ====================================================================== */
+      let state = Object.assign({}, DEFAULTS);
+      let lang = "kaa";
+      let stepIdx = 0;
+      let playTimer = null;
+      const undoStack = [];
+      const redoStack = [];
+      const expLogs = [];
+      const quizSel = new Map();
+
+      function stopPlay() {
+        if (playTimer !== null) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+      }
+
+      function getSpeed() {
+        const sel = document.getElementById("speedSelect");
+        const v = Number(sel && sel.value);
+        return Number.isFinite(v) && v >= 250 ? v : 1100;
+      }
+
+      function syncControls() {
+        ["a2", "a1", "a0", "b2", "b1", "b0"].forEach(function (k) {
+          const rng = document.getElementById(k + "Range");
+          const num = document.getElementById(k + "Num");
+          const badge = document.getElementById(k + "Badge");
+          if (rng) rng.value = String(state[k]);
+          if (num) num.value = String(state[k]);
+          if (badge) badge.textContent = `${k} = ${state[k]}`;
+        });
+
+        document.querySelectorAll("[data-op]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-op") === state.op));
+        });
+      }
+
+      function renderPlayer(sys) {
+        const t = TEXTS[lang] || TEXTS.kaa;
+        const chips = document.getElementById("stepChips");
+        if (chips) {
+          chips.replaceChildren();
+          t.stepNames.forEach(function (label, idx) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "step-chip";
+            b.textContent = label;
+            if (idx === stepIdx) b.setAttribute("aria-current", "step");
+            b.addEventListener("click", function () {
+              stopPlay();
+              stepIdx = idx;
+              SoundFX.step(idx);
+              renderAll(false);
+            });
+            chips.appendChild(b);
+          });
+        }
+
+        const scr = document.getElementById("stepScrubber");
+        if (scr) scr.value = String(stepIdx);
+
+        const desc = document.getElementById("stepDescText");
+        const math = document.getElementById("stepMathText");
+        const playBtn = document.getElementById("playBtn");
+
+        if (desc) desc.textContent = t.stepDescs[stepIdx] || "";
+        if (math) {
+          math.replaceChildren();
+          if (stepIdx === 0) {
+            math.textContent = `P(x) = ${sys.pStr} ,  Q(x) = ${sys.qStr}`;
+          } else if (stepIdx === 1) {
+            if (sys.op === "sub") {
+              math.textContent = `−Q(x) = ${formatPoly(sys.subQ2, sys.subQ1, sys.subQ0)}`;
+            } else if (sys.op === "mul") {
+              math.textContent = `(${formatPoly(0, sys.a1, sys.a0)}) · (${formatPoly(0, sys.b1, sys.b0)})`;
+            } else {
+              math.textContent = `+Q(x) = ${sys.qStr}`;
+            }
+          } else if (stepIdx === 2) {
+            math.textContent = `[${sys.r2}x²] + [${sys.r1}x] + [${sys.r0}]`;
+          } else {
+            math.textContent = `${sys.resStr}  (${t.degPrefix}: ${sys.degR})`;
+          }
+        }
+
+        if (playBtn) {
+          playBtn.textContent = playTimer ? `⏸ ${t.pauseText}` : `▶ ${t.playText}`;
+        }
+      }
+
+      function renderEvalCards(sys, lang) {
+        const grid = document.getElementById("evalCardsGrid");
+        if (!grid) return;
+        grid.replaceChildren();
+
+        const halfP = evalPolyAtHalf(sys.a2, sys.a1, sys.a0);
+        const halfR = evalPolyAtHalf(sys.r2, sys.r1, sys.r0);
+        const x1R = sys.r2 * 1 + sys.r1 * 1 + sys.r0;
+
+        const box1 = document.createElement("div");
+        box1.className = "eval-box";
+        box1.innerHTML = `<div class="eval-title">x = 1</div><div class="eval-val">${x1R}</div>`;
+
+        const box2 = document.createElement("div");
+        box2.className = "eval-box";
+        const t2 = document.createElement("div");
+        t2.className = "eval-title";
+        t2.append("x = ");
+        t2.appendChild(buildFrac("1", "2", "1 over 2"));
+        t2.append(" ⇒ P(x)");
+        const v2 = document.createElement("div");
+        v2.className = "eval-val";
+        v2.appendChild(buildFrac(String(halfP.n), String(halfP.d), "P at one half"));
+        box2.append(t2, v2);
+
+        const box3 = document.createElement("div");
+        box3.className = "eval-box";
+        const t3 = document.createElement("div");
+        t3.className = "eval-title";
+        t3.append("x = ");
+        t3.appendChild(buildFrac("1", "2", "1 over 2"));
+        t3.append(" ⇒ ");
+        t3.append(lang === "ru" ? "Результат" : "Nátiyje");
+        const v3 = document.createElement("div");
+        v3.className = "eval-val";
+        v3.appendChild(buildFrac(String(halfR.n), String(halfR.d), "Result at one half"));
+        box3.append(t3, v3);
+
+        grid.append(box1, box2, box3);
+      }
+
+      function renderLogs() {
+        const list = document.getElementById("expLogList");
+        if (!list) return;
+        list.replaceChildren();
+        expLogs.forEach(function (row) {
+          const li = document.createElement("li");
+          li.textContent = row;
+          list.appendChild(li);
+        });
+      }
+
+      function renderAll(doSync) {
+        if (doSync !== false) syncControls();
+        const sys = computeSystem(state);
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const hero = document.getElementById("heroExprText");
+        if (hero) {
+          hero.replaceChildren();
+          const span = document.createElement("span");
+          if (sys.op === "mul") {
+            span.textContent = `(${formatPoly(0, sys.a1, sys.a0)}) · (${formatPoly(0, sys.b1, sys.b0)}) = ${sys.resStr}`;
+          } else {
+            const sym = sys.op === "sub" ? "−" : "+";
+            span.textContent = `(${sys.pStr}) ${sym} (${sys.qStr}) = ${sys.resStr}`;
+          }
+          hero.appendChild(span);
+        }
+
+        const degRow = document.getElementById("degreeBadgesRow");
+        if (degRow) {
+          degRow.replaceChildren();
+          [`P: ${t.degPrefix} ${sys.degP}`, `Q: ${t.degPrefix} ${sys.degQ}`, `⇒ ${t.degPrefix} ${sys.degR}`].forEach(function (txt) {
+            const p = document.createElement("span");
+            p.className = "degree-pill";
+            p.textContent = txt;
+            degRow.appendChild(p);
+          });
+        }
+
+        const stdBadge = document.getElementById("stdResultBadge");
+        if (stdBadge) stdBadge.textContent = sys.resStr;
+
+        const opBadge = document.getElementById("opModeBadge");
+        if (opBadge) {
+          opBadge.textContent = sys.op === "add" ? t.modeAdd : (sys.op === "sub" ? t.modeSub : t.modeMul);
+        }
+
+        document.getElementById("undoBtn").disabled = undoStack.length === 0;
+        document.getElementById("redoBtn").disabled = redoStack.length === 0;
+
+        renderPlayer(sys);
+        renderTilesBoard(sys, lang);
+        renderPairingSvg(sys, lang);
+        renderEvalCards(sys, lang);
+        renderLogs();
+      }
+
+      function normalizeState(raw) {
+        const opVal = raw.op === "sub" || raw.op === "mul" ? raw.op : "add";
+        return {
+          op: opVal,
+          a2: clampInt(raw.a2, -4, 4, DEFAULTS.a2),
+          a1: clampInt(raw.a1, -5, 5, DEFAULTS.a1),
+          a0: clampInt(raw.a0, -6, 6, DEFAULTS.a0),
+          b2: clampInt(raw.b2, -4, 4, DEFAULTS.b2),
+          b1: clampInt(raw.b1, -5, 5, DEFAULTS.b1),
+          b0: clampInt(raw.b0, -6, 6, DEFAULTS.b0)
+        };
+      }
+
+      function commitState(nextRaw, playSound) {
+        const next = normalizeState(nextRaw);
+        undoStack.push(Object.assign({}, state));
+        if (undoStack.length > 60) undoStack.shift();
+        redoStack.length = 0;
+        state = next;
+        const notice = document.getElementById("rangeNotice");
+        if (notice) notice.textContent = "";
+        if (playSound) SoundFX.click();
+        renderAll(true);
+      }
+
+      function renderQuiz() {
+        const wrap = document.getElementById("quizContainer");
+        const badge = document.getElementById("quizScoreBadge");
+        if (!wrap) return;
+        const items = QUIZ_DATA[lang] || QUIZ_DATA.kaa;
+        wrap.replaceChildren();
+
+        let score = 0;
+        items.forEach(function (q, idx) {
+          const card = document.createElement("div");
+          card.className = "quiz-card";
+
+          const title = document.createElement("div");
+          title.style.fontWeight = "800";
+          title.textContent = `${idx + 1}. ${q[0]}`;
+          card.appendChild(title);
+
+          const group = document.createElement("div");
+          group.className = "choice-group";
+
+          const fb = document.createElement("div");
+          fb.className = "feedback-msg";
+
+          q[1].forEach(function (opt, oIdx) {
+            const lbl = document.createElement("label");
+            lbl.className = "choice-chip";
+            const inp = document.createElement("input");
+            inp.type = "radio";
+            inp.name = "lab024-quiz-" + idx;
+            inp.checked = quizSel.get(idx) === oIdx;
+            inp.addEventListener("change", function () {
+              quizSel.set(idx, oIdx);
+              renderQuiz();
+              if (oIdx === q[2]) SoundFX.ok();
+              else SoundFX.err();
+            });
+            lbl.append(inp, document.createTextNode(opt));
+            group.appendChild(lbl);
+          });
+
+          if (quizSel.has(idx)) {
+            const chosen = quizSel.get(idx);
+            if (chosen === q[2]) {
+              score += 1;
+              fb.textContent = "✓ " + q[3];
+              fb.className = "feedback-msg feedback-ok";
+            } else {
+              fb.textContent = "✗ " + q[3];
+              fb.className = "feedback-msg feedback-err";
+            }
+          }
+
+          card.append(group, fb);
+          wrap.appendChild(card);
+        });
+
+        if (badge) badge.textContent = `${score} / ${items.length}`;
+      }
+
+      function applyLang(nextLang) {
+        lang = TEXTS[nextLang] ? nextLang : "kaa";
+        const t = TEXTS[lang];
+        document.documentElement.lang = lang;
+        document.title = `${t.title} · MathKAA LAB-024`;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (t[key] !== undefined && typeof t[key] === "string") {
+            el.textContent = t[key];
+          }
+        });
+
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+        });
+
+        renderQuiz();
+        renderAll(false);
+      }
+
+      function applyTheme(nextTheme) {
+        const mode = nextTheme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          const isDark = mode === "dark";
+          btn.textContent = isDark ? "☀️" : "🌙";
+          btn.setAttribute("aria-pressed", String(isDark));
+        }
+        renderAll(false);
+      }
+
+      function initTabs() {
+        const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function selectTab(target) {
+          tabs.forEach(function (tb) {
+            const active = tb === target;
+            tb.setAttribute("aria-selected", String(active));
+            tb.tabIndex = active ? 0 : -1;
+            const panel = document.getElementById(tb.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !active;
+          });
+          SoundFX.click();
+        }
+        tabs.forEach(function (tb, idx) {
+          tb.addEventListener("click", function () { selectTab(tb); });
+          tb.addEventListener("keydown", function (ev) {
+            let nextIdx = null;
+            if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+            else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (ev.key === "Home") nextIdx = 0;
+            else if (ev.key === "End") nextIdx = tabs.length - 1;
+            if (nextIdx !== null) {
+              ev.preventDefault();
+              selectTab(tabs[nextIdx]);
+              tabs[nextIdx].focus();
+            }
+          });
+        });
+      }
+
+      function initLab() {
+        const qs = new URLSearchParams(window.location.search || "");
+        const qLang = qs.get("lang");
+        const qTheme = qs.get("theme");
+        if (qLang && TEXTS[qLang]) lang = qLang;
+        applyTheme(qTheme === "dark" ? "dark" : "light");
+
+        initTabs();
+
+        const bounds = {
+          a2: [-4, 4], a1: [-5, 5], a0: [-6, 6],
+          b2: [-4, 4], b1: [-5, 5], b0: [-6, 6]
+        };
+
+        document.querySelectorAll("[data-op]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            stopPlay();
+            commitState(Object.assign({}, state, { op: btn.getAttribute("data-op") || "add" }), true);
+          });
+        });
+
+        document.getElementById("presetSignTrap").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 1;
+          commitState({ op: "sub", a2: 3, a1: 2, a0: -1, b2: 1, b1: -3, b0: -4 }, true);
+        });
+
+        document.getElementById("presetDegreeDrop").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 2;
+          commitState({ op: "sub", a2: 3, a1: 4, a0: 1, b2: 3, b1: 1, b0: -2 }, true);
+        });
+
+        document.getElementById("presetLinearMul").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 2;
+          commitState({ op: "mul", a2: 0, a1: 2, a0: 1, b2: 0, b1: 1, b0: 3 }, true);
+        });
+
+        ["a2", "a1", "a0", "b2", "b1", "b0"].forEach(function (key) {
+          const rng = document.getElementById(key + "Range");
+          const num = document.getElementById(key + "Num");
+          if (rng) {
+            rng.addEventListener("input", function () {
+              commitState(Object.assign({}, state, { [key]: Number(rng.value) }), true);
+            });
+          }
+          if (num) {
+            num.addEventListener("change", function () {
+              const raw = Number(num.value);
+              const b = bounds[key];
+              if (!Number.isInteger(raw) || raw < b[0] || raw > b[1]) {
+                const notice = document.getElementById("rangeNotice");
+                if (notice) notice.textContent = (TEXTS[lang] || TEXTS.kaa).rangeNotice;
+                SoundFX.err();
+              }
+              commitState(Object.assign({}, state, { [key]: raw }), true);
+            });
+          }
+        });
+
+        document.getElementById("undoBtn").addEventListener("click", function () {
+          if (!undoStack.length) return;
+          stopPlay();
+          redoStack.push(Object.assign({}, state));
+          state = undoStack.pop();
+          SoundFX.click();
+          renderAll(true);
+        });
+
+        document.getElementById("redoBtn").addEventListener("click", function () {
+          if (!redoStack.length) return;
+          stopPlay();
+          undoStack.push(Object.assign({}, state));
+          state = redoStack.pop();
+          SoundFX.click();
+          renderAll(true);
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 0;
+          commitState(DEFAULTS, true);
+        });
+
+        document.getElementById("randomBtn").addEventListener("click", function () {
+          stopPlay();
+          const randInt = function (lo, hi) { return Math.floor(Math.random() * (hi - lo + 1)) + lo; };
+          commitState({
+            op: state.op,
+            a2: randInt(-4, 4), a1: randInt(-5, 5), a0: randInt(-6, 6),
+            b2: randInt(-4, 4), b1: randInt(-5, 5), b0: randInt(-6, 6)
+          }, true);
+        });
+
+        // Player controls
+        document.getElementById("playBtn").addEventListener("click", function () {
+          if (playTimer !== null) {
+            stopPlay();
+            renderAll(false);
+            return;
+          }
+          SoundFX.click();
+          playTimer = setInterval(function () {
+            if (stepIdx < 3) {
+              stepIdx += 1;
+              SoundFX.step(stepIdx);
+              renderAll(false);
+            } else {
+              stopPlay();
+              SoundFX.ok();
+              renderAll(false);
+            }
+          }, getSpeed());
+          renderAll(false);
+        });
+
+        document.getElementById("prevStepBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = Math.max(0, stepIdx - 1);
+          SoundFX.step(stepIdx);
+          renderAll(false);
+        });
+
+        document.getElementById("nextStepBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = Math.min(3, stepIdx + 1);
+          SoundFX.step(stepIdx);
+          renderAll(false);
+        });
+
+        document.getElementById("resetStepBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 0;
+          SoundFX.click();
+          renderAll(false);
+        });
+
+        document.getElementById("stepScrubber").addEventListener("input", function (ev) {
+          stopPlay();
+          stepIdx = clampInt(ev.target.value, 0, 3, 0);
+          SoundFX.step(stepIdx);
+          renderAll(false);
+        });
+
+        document.getElementById("speedSelect").addEventListener("change", function () {
+          SoundFX.click();
+          if (playTimer !== null) {
+            stopPlay();
+            playTimer = setInterval(function () {
+              if (stepIdx < 3) {
+                stepIdx += 1;
+                SoundFX.step(stepIdx);
+                renderAll(false);
+              } else {
+                stopPlay();
+                SoundFX.ok();
+                renderAll(false);
+              }
+            }, getSpeed());
+          }
+        });
+
+        // Experiment tab
+        document.getElementById("demoSubBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 1;
+          commitState({ op: "sub", a2: 3, a1: 2, a0: -1, b2: 1, b1: -3, b0: -4 }, true);
+          SoundFX.ok();
+        });
+
+        document.getElementById("logExpBtn").addEventListener("click", function () {
+          const sys = computeSystem(state);
+          expLogs.unshift(`[${sys.op.toUpperCase()}] P=${sys.pStr}, Q=${sys.qStr} ⇒ ${sys.resStr} (deg ${sys.degR})`);
+          renderLogs();
+          SoundFX.ok();
+        });
+
+        document.getElementById("clearExpBtn").addEventListener("click", function () {
+          expLogs.length = 0;
+          renderLogs();
+          SoundFX.click();
+        });
+
+        // Tasks check
+        document.getElementById("task1Check").addEventListener("click", function () {
+          const clean = String(document.getElementById("task1Input").value || "").replace(/\s+/g, "").toLowerCase();
+          const fb = document.getElementById("task1Fb");
+          const t = TEXTS[lang] || TEXTS.kaa;
+          if (clean === "2x2+3x+3" || clean === "2x²+3x+3") {
+            fb.textContent = "✓ " + t.correctOk + " (2x² + 3x + 3)";
+            fb.className = "feedback-msg feedback-ok";
+            SoundFX.ok();
+          } else {
+            fb.textContent = "✗ " + t.checkErr + " (2x² + 3x + 3)";
+            fb.className = "feedback-msg feedback-err";
+            SoundFX.err();
+          }
+        });
+
+        document.getElementById("task2Check").addEventListener("click", function () {
+          const val = Number(document.getElementById("task2Input").value);
+          const fb = document.getElementById("task2Fb");
+          const t = TEXTS[lang] || TEXTS.kaa;
+          // (4x^2 + 5x - 2) - (4x^2 + 2x - 6) = 3x + 4 -> degree 1
+          if (val === 1) {
+            fb.textContent = "✓ " + t.correctOk + " (3x + 4 ⇒ deg 1)";
+            fb.className = "feedback-msg feedback-ok";
+            SoundFX.ok();
+          } else {
+            fb.textContent = "✗ " + t.checkErr + " (deg 1)";
+            fb.className = "feedback-msg feedback-err";
+            SoundFX.err();
+          }
+        });
+
+        // Language, Sound, Theme, Fullscreen & postMessage
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            SoundFX.click();
+            applyLang(btn.getAttribute("data-lang") || "kaa");
+          });
+        });
+
+        const soundBtn = document.getElementById("soundToggleBtn");
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            const nextM = !SoundFX.isMuted();
+            SoundFX.setMuted(nextM);
+            soundBtn.textContent = nextM ? "🔇" : "🔊";
+            soundBtn.setAttribute("aria-pressed", String(nextM));
+            if (!nextM) SoundFX.click();
+          });
+        }
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            const cur = document.documentElement.getAttribute("data-theme");
+            applyTheme(cur === "dark" ? "light" : "dark");
+            SoundFX.click();
+          });
+        }
+
+        const fsBtn = document.getElementById("fullScreenBtn");
+        if (fsBtn) {
+          fsBtn.addEventListener("click", function () {
+            const shell = document.getElementById("labShell");
+            SoundFX.click();
+            if (document.fullscreenElement) {
+              document.exitFullscreen().catch(function () {});
+              if (shell) shell.classList.remove("is-maximized");
+            } else if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(function () {
+                if (shell) shell.classList.toggle("is-maximized");
+              });
+            } else if (shell) {
+              shell.classList.toggle("is-maximized");
+            }
+          });
+        }
+
+        const embedded = window.parent && window.parent !== window;
+        const retBtn = document.getElementById("returnOriginBtn");
+        if (retBtn) {
+          retBtn.hidden = !embedded;
+          retBtn.addEventListener("click", function () {
+            if (embedded) {
+              const origin = window.location.origin === "null" ? "*" : window.location.origin;
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-024" }, origin);
+            }
+          });
+        }
+
+        window.addEventListener("message", function (event) {
+          if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+            return;
+          }
+          const msg = event.data;
+          if (!msg || typeof msg !== "object") return;
+          if (msg.type === "setLang" && TEXTS[msg.lang]) {
+            applyLang(msg.lang);
+          } else if (msg.type === "setTheme" && (msg.theme === "light" || msg.theme === "dark")) {
+            applyTheme(msg.theme);
+          }
+        });
+
+        applyLang(lang);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLab);
+      } else {
+        initLab();
+      }
+    })();
+  </script>
+</body>
+</html>

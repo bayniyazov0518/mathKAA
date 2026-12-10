@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Bayniyazov Abdikadir — MathKAA">
+<meta name="description" content="LAB-029: Dárejeniń qásiyetleri (7–8-klasslar) — MathKAA interaktiv matematika laboratoriyası">
+<meta name="mathkaa-lab-id" content="LAB-029">
+<meta name="mathkaa-lab-grade" content="7-8">
+<title>LAB-029 — Dárejeniń qásiyetleri | MathKAA</title>
+<style>
+/* ==================== MathKAA Design Tokens (LAB-029) ==================== */
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-soft: rgba(37, 99, 235, 0.12);
+  --teal: #0D9488;
+  --teal-soft: rgba(13, 148, 136, 0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.14);
+  --slate: #0F172A;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --shadow: 0 8px 26px rgba(15, 23, 42, 0.07);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #070E1A;
+  --surface: #0F172A;
+  --surface-alt: #1E293B;
+  --border: #334155;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --primary-soft: rgba(37, 99, 235, 0.24);
+  --teal-soft: rgba(13, 148, 136, 0.24);
+  --amber-soft: rgba(245, 158, 11, 0.24);
+  --danger-soft: rgba(220, 38, 38, 0.24);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Stacked Numerator / Denominator Fraction Blocks (.frac-box) */
+.frac-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.22em;
+  line-height: 1.12;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.frac-box .num {
+  padding: 0.04em 0.34em 0.14em;
+  border-bottom: 2px solid currentColor;
+  text-align: center;
+  min-width: 1.5em;
+}
+.frac-box .den {
+  padding: 0.14em 0.34em 0.04em;
+  text-align: center;
+  min-width: 1.5em;
+}
+.frac-sign {
+  display: inline-block;
+  vertical-align: middle;
+  font-weight: 800;
+  margin-right: 0.08em;
+}
+.math-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.28em;
+  vertical-align: middle;
+}
+sup {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  font-weight: 800;
+}
+
+/* Header & Navigation */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+.topbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.brand-title h1 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.brand-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.grade-pill {
+  background: var(--amber-soft);
+  color: #B45309;
+  font-weight: 700;
+  padding: 0.08rem 0.52rem;
+  border-radius: 999px;
+}
+[data-theme="dark"] .grade-pill {
+  color: #FCD34D;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.lang-group {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.36rem 0.6rem;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.lang-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.68rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  transition: 0.15s ease;
+}
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.icon-btn.active-sound {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+/* 6-Tab Accessible Navigation */
+.tabs-wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.68rem 1rem;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: 0.15s ease;
+}
+.tab-btn:hover { color: var(--primary); }
+.tab-btn[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Layout & Cards */
+.main-wrap {
+  max-width: 1380px;
+  margin: 1.15rem auto 2.5rem;
+  padding: 0 1rem;
+}
+.tab-panel { display: none; }
+.tab-panel.active {
+  display: block;
+  animation: fadeUp 0.2s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.04rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.sim-grid {
+  display: grid;
+  grid-template-columns: 365px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
+/* Law Mode Selector */
+.law-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+  background: var(--surface-alt);
+  padding: 0.35rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 0.95rem;
+}
+.l-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+  min-height: 42px;
+  transition: 0.15s ease;
+}
+.l-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.l-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+
+/* Sliders & Presets */
+.ctrl-group {
+  margin-bottom: 0.9rem;
+  padding: 0.72rem 0.82rem;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ctrl-val {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.domain-alert {
+  padding: 0.58rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 0.45rem;
+}
+.domain-alert.valid {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+}
+.domain-alert.invalid {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+.preset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.48rem 0.58rem;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 40px;
+  transition: 0.15s ease;
+}
+.preset-btn:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 780px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 460px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 0.75rem 0.85rem;
+  border-top: 4px solid var(--primary);
+}
+.kpi-card.teal { border-top-color: var(--teal); }
+.kpi-card.amber { border-top-color: var(--amber); }
+.kpi-card.slate { border-top-color: var(--slate); }
+[data-theme="dark"] .kpi-card.slate { border-top-color: #60A5FA; }
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.kpi-val {
+  font-size: 1.14rem;
+  font-weight: 800;
+  margin-top: 0.28rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.22rem;
+}
+
+/* Visual Models Stack & Step Player */
+.models-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.model-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.model-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.model-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+.player-box {
+  background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.p-btn {
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9px;
+  cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.p-btn.alt {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+@media (max-width: 860px) {
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .steps-grid { grid-template-columns: 1fr; }
+}
+.step-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 11px;
+  padding: 0.68rem 0.75rem;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: 0.18s ease;
+}
+.step-card.active {
+  border-color: var(--primary);
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.18);
+}
+.step-card.done {
+  opacity: 0.96;
+  border-color: var(--teal);
+}
+.step-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+.step-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+/* Theory, Tasks, Quiz, Teacher */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.formula-box {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  padding: 0.8rem 1rem;
+  border-radius: 0 10px 10px 0;
+  margin: 0.6rem 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.formula-box.teal { border-left-color: var(--teal); }
+.formula-box.amber { border-left-color: var(--amber); }
+
+table.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+}
+table.lab-table th, table.lab-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+table.lab-table th {
+  background: var(--surface-alt);
+  font-weight: 800;
+}
+
+.task-item, .quiz-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow);
+}
+.quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+@media (max-width: 600px) {
+  .quiz-opts { grid-template-columns: 1fr; }
+}
+.opt-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 0.58rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.opt-btn:hover { border-color: var(--primary); }
+.opt-btn.correct {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.opt-btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.msg-box {
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-top: 0.45rem;
+}
+.msg-box.ok { color: var(--teal); }
+.msg-box.err { color: var(--danger); }
+
+.num-inp {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0.48rem 0.68rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 140px;
+  min-height: 40px;
+}
+.act-btn {
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  min-height: 40px;
+}
+.act-btn.teal { background: var(--teal); }
+.act-btn.amber { background: var(--amber); color: #0F172A; }
+
+.lab-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <div class="brand-badge">MathKAA · LAB-029</div>
+      <div class="brand-title">
+        <h1 id="labTitle">Dárejeniń qásiyetleri</h1>
+        <div class="brand-meta">
+          <span id="labSlogan">Kór. Analizle. Anıqla.</span>
+          <span>·</span>
+          <span class="grade-pill" id="labGrade">7–8-klasslar</span>
+          <span>·</span>
+          <span id="labCat">03 · Algebra hám kóp aǵzalılar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+      <button type="button" class="icon-btn active-sound" id="soundBtn" aria-pressed="true">
+        <span id="soundIcon">🔊</span> <span id="soundTxt">Dawıs</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn">
+        <span id="themeIcon">🌙</span> <span id="themeTxt">Tema</span>
+      </button>
+      <button type="button" class="icon-btn" id="resetBtn">
+        <span>↺</span> <span id="resetTxt">Tazalaw</span>
+      </button>
+      <button type="button" class="icon-btn" id="fsBtn">
+        <span>⛶</span> <span id="fsTxt">Tolıq ekran</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="tabs-wrap" role="tablist" aria-label="Studio tabs">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sim" id="tabSim">Simulyaciya</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="theory" id="tabTheory">Teoriya</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exp" id="tabExp">Tájiriybe</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tasks" id="tabTasks">Tapsırmalar</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz" id="tabQuiz">Bahalaw</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="teacher" id="tabTeacher">Muǵallim</button>
+  </nav>
+</header>
+
+<main class="main-wrap">
+  <!-- TAB 1: SIMULATION -->
+  <section class="tab-panel active" id="panel-sim" role="tabpanel">
+    <div class="kpi-grid" id="kpiStrip"></div>
+
+    <div class="sim-grid">
+      <!-- Left Controls -->
+      <aside class="card">
+        <div class="card-title">
+          <span id="ctrlTitle">Basqarıw paneli</span>
+        </div>
+
+        <div class="law-tabs" role="group" id="lawGroup">
+          <button type="button" class="l-btn active" data-law="prod">a<sup>m</sup> · a<sup>n</sup></button>
+          <button type="button" class="l-btn" data-law="quot">a<sup>m</sup> : a<sup>n</sup></button>
+          <button type="button" class="l-btn" data-law="pow">(a<sup>m</sup>)<sup>n</sup></button>
+          <button type="button" class="l-btn" data-law="neg">a<sup>−n</sup></button>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="aSlider" id="lblA">a tiykarı</label>
+            <span class="ctrl-val" id="valA">2</span>
+          </div>
+          <input type="range" id="aSlider" min="-4" max="5" step="1" value="2">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="mSlider" id="lblM">m kórsetkishi</label>
+            <span class="ctrl-val" id="valM">3</span>
+          </div>
+          <input type="range" id="mSlider" min="-3" max="5" step="1" value="3">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label for="nSlider" id="lblN">n kórsetkishi</label>
+            <span class="ctrl-val" id="valN">2</span>
+          </div>
+          <input type="range" id="nSlider" min="-3" max="4" step="1" value="2">
+        </div>
+
+        <div id="baseBox" class="domain-alert valid"></div>
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--text-muted);margin:0.75rem 0 0.35rem;" id="lblPresets">
+          Tez sınaw jaǵdayları:
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </aside>
+
+      <!-- Right Models & Animation Player -->
+      <div class="models-stack">
+        <!-- Step-by-Step Animation Player -->
+        <div class="player-box">
+          <div class="card-title" style="margin-bottom:0.5rem;">
+            <span id="playerTitle">🎬 Qádemli animaciya pleyeri (4 basqısh)</span>
+            <span id="stepCounter" style="font-size:0.84rem;font-weight:800;color:var(--primary);">4 / 4</span>
+          </div>
+          <div class="player-bar">
+            <button type="button" class="p-btn alt" id="prevStepBtn">⏮</button>
+            <button type="button" class="p-btn" id="playBtn">▶ <span id="playTxt">Baslaw</span></button>
+            <button type="button" class="p-btn alt" id="nextStepBtn">⏭</button>
+            <input type="range" id="stepRange" min="1" max="4" step="1" value="4" style="max-width:160px;margin-left:auto;" aria-label="Step slider">
+          </div>
+          <div class="steps-grid" id="stepsGrid"></div>
+        </div>
+
+        <!-- Model 1: Factor Expansion & Exponent Grouping SVG -->
+        <div class="model-card">
+          <div class="model-head">
+            <strong id="m1Title">1-model: Kóbeytiwshilerge ashıw hám dáreje kórsetkishleri</strong>
+            <span class="model-badge" id="m1Badge">Kóbeytiwshi blokları</span>
+          </div>
+          <div class="svg-wrap" id="svgExpStage"></div>
+        </div>
+
+        <!-- Model 2: Negative Exponent & Numerator/Denominator Reciprocal SVG -->
+        <div class="model-card">
+          <div class="model-head">
+            <strong id="m2Title">2-model: Teris kórsetkish hám bólshek (alım / bólim) kórinisi</strong>
+            <span class="model-badge" id="m2Badge">Alım / Bólim</span>
+          </div>
+          <div class="svg-wrap" id="svgRecipStage"></div>
+        </div>
+
+        <!-- Model 3: LHS vs RHS Value Bar Comparison SVG -->
+        <div class="model-card">
+          <div class="model-head">
+            <strong id="m3Title">3-model: Shep hám oń tárep mánislerin salıstırıw</strong>
+            <span class="model-badge" id="m3Badge">LHS = RHS</span>
+          </div>
+          <div class="svg-wrap" id="svgCmpStage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: THEORY -->
+  <section class="tab-panel" id="panel-theory" role="tabpanel">
+    <div class="two-col" id="theoryGrid"></div>
+  </section>
+
+  <!-- TAB 3: EXPERIMENT -->
+  <section class="tab-panel" id="panel-exp" role="tabpanel">
+    <div class="card">
+      <div class="card-title">
+        <span id="expTitle">Laboratoriyalıq tájiriybe kestesi</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="act-btn teal" id="addTrialBtn">+ Házirgi mánisti jazıw</button>
+          <button type="button" class="act-btn" id="csvTrialBtn">CSV júklew</button>
+          <button type="button" class="act-btn amber" id="clearTrialBtn">Tazalaw</button>
+        </div>
+      </div>
+      <p id="expDesc" style="margin-top:0;color:var(--text-muted);font-size:0.9rem;"></p>
+      <div style="overflow-x:auto;">
+        <table class="lab-table">
+          <thead><tr id="expHead"></tr></thead>
+          <tbody id="expBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TASKS -->
+  <section class="tab-panel" id="panel-tasks" role="tabpanel">
+    <div id="tasksList"></div>
+  </section>
+
+  <!-- TAB 5: ASSESSMENT -->
+  <section class="tab-panel" id="panel-quiz" role="tabpanel">
+    <div class="card" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+      <div>
+        <strong id="quizTitle">Bilimdi tekseriw testi (6 soraw)</strong>
+        <div id="quizScore" style="font-size:0.88rem;color:var(--text-muted);">Nátiyje: 0 / 6</div>
+      </div>
+      <button type="button" class="act-btn" id="quizResetBtn">Testti qayta baslaw</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 6: TEACHER -->
+  <section class="tab-panel" id="panel-teacher" role="tabpanel">
+    <div class="two-col" id="teacherGrid"></div>
+  </section>
+
+  <footer class="lab-footer">
+    MathKAA · KAALab v1.1.0 · Bayniyazov Abdikadir · LAB-029: Dárejeniń qásiyetleri (7–8-klasslar)
+  </footer>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==================== Fraction Rendering & Power Helpers ==================== */
+  function fracHTML(num, den, signStr) {
+    const s = signStr ? `<span class="frac-sign">${signStr}</span>` : '';
+    return `${s}<span class="frac-box" aria-label="${signStr || ''}${num} / ${den}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  function powVal(base, exp) {
+    if (exp === 0) return 1;
+    if (exp > 0) return Math.pow(base, exp);
+    return 1 / Math.pow(base, Math.abs(exp));
+  }
+
+  function fmtNum(v) {
+    if (!Number.isFinite(v)) return '—';
+    if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+    return v.toFixed(3).replace(/\.?0+$/, '');
+  }
+
+  /* ==================== Offline Web Audio Sound Engine ==================== */
+  const SoundFX = {
+    enabled: true,
+    ctx: null,
+    getCtx() {
+      if (!this.enabled) return null;
+      if (!this.ctx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) this.ctx = new Ctx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    },
+    play(freq, dur = 0.1, type = 'sine', vol = 0.075, delay = 0) {
+      const ctx = this.getCtx();
+      if (!ctx) return;
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    },
+    tick(n = 5) {
+      this.play(320 + (Math.abs(n) % 10) * 34, 0.055, 'triangle', 0.045);
+    },
+    step(s) {
+      const scale = [392, 440, 523.25, 659.25];
+      this.play(scale[(s - 1) % 4], 0.14, 'sine', 0.075);
+    },
+    ok() {
+      this.play(523.25, 0.11, 'triangle', 0.08, 0);
+      this.play(659.25, 0.11, 'triangle', 0.08, 0.09);
+      this.play(783.99, 0.18, 'triangle', 0.09, 0.18);
+    },
+    err() {
+      this.play(220, 0.16, 'sawtooth', 0.055, 0);
+      this.play(175, 0.22, 'sawtooth', 0.055, 0.12);
+    }
+  };
+
+  /* ==================== Localization (kaa / uz / ru) ==================== */
+  const DICT = {
+    kaa: {
+      title: 'Dárejeniń qásiyetleri',
+      slogan: 'Kór. Analizle. Anıqla.',
+      grade: '7–8-klasslar',
+      cat: '03 · Algebra hám kóp aǵzalılar',
+      sound: 'Dawıs',
+      theme: 'Tema',
+      reset: 'Tazalaw',
+      fs: 'Tolıq ekran',
+      tabs: {
+        sim: 'Simulyaciya',
+        theory: 'Teoriya',
+        exp: 'Tájiriybe',
+        tasks: 'Tapsırmalar',
+        quiz: 'Bahalaw',
+        teacher: 'Muǵallim'
+      },
+      ctrlTitle: 'Basqarıw paneli',
+      laws: {
+        prod: 'a<sup>m</sup> · a<sup>n</sup>',
+        quot: 'a<sup>m</sup> : a<sup>n</sup>',
+        pow: '(a<sup>m</sup>)<sup>n</sup>',
+        neg: 'a<sup>−n</sup>'
+      },
+      lblA: 'a tiykarı',
+      lblM: 'm kórsetkishi',
+      lblN: 'n kórsetkishi',
+      lblPresets: 'Tez sınaw jaǵdayları:',
+      presets: [
+        { name: '✖️ Kóbeytiw: 2³ · 2²', l: 'prod', a: 2, m: 3, n: 2 },
+        { name: '➗ Bóliw: 3⁴ : 3²', l: 'quot', a: 3, m: 4, n: 2 },
+        { name: '📦 Dáreje: (2²)³', l: 'pow', a: 2, m: 2, n: 3 },
+        { name: '↩️ Teris dáreje: 2⁻³', l: 'neg', a: 2, m: 3, n: 3 }
+      ],
+      validBase: (a) => `✓ Tiykar a = ${a} (0 ge teń emes)`,
+      invalidBase: () => `✗ Tiykar a = 0! Teris hám nol dárejede 0 ge bóliwge bolmaydı.`,
+      kpiLaw: 'Qásiyet túri',
+      kpiExp: 'Kórsetkishler',
+      kpiRes: 'Ápiwayı túri',
+      kpiVal: 'Sanlı mánisi',
+      playerTitle: '🎬 Qádemli animaciya pleyeri (4 basqısh)',
+      play: 'Baslaw',
+      pause: 'Toqtatıw',
+      m1Title: '1-model: Kóbeytiwshilerge ashıw hám dáreje kórsetkishleri',
+      m1Badge: 'Kóbeytiwshi blokları',
+      m2Title: '2-model: Teris kórsetkish hám bólshek (alım / bólim) kórinisi',
+      m2Badge: 'Alım / Bólim',
+      m3Title: '3-model: Shep hám oń tárep mánislerin salıstırıw',
+      m3Badge: 'LHS = RHS',
+      expTitle: 'Laboratoriyalıq tájiriybe kestesi',
+      expDesc: 'a, m, n hám qásiyetlerdi ózgertip, ápiwayı túrin, bólshek kórinisin hám sanlı mánisin jazıp barıń.',
+      addTrial: '+ Házirgi mánisti jazıw',
+      csvTrial: 'CSV júklew',
+      clearTrial: 'Tazalaw',
+      expHead: ['#', 'Qásiyet', 'a', 'm', 'n', 'Ápiwayı túri', 'Mánisi'],
+      quizTitle: 'Bilimdi tekseriw testi (6 soraw)',
+      quizReset: 'Testti qayta baslaw',
+      quizScore: 'Nátiyje:',
+      check: 'Tekseriw',
+      okMsg: 'Durıs! Barakalla!',
+      errMsg: 'Qáte. Simulyatorda tekserip kóriń.'
+    },
+    uz: {
+      title: 'Darajaning xossalari',
+      slogan: 'Ko‘r. Tahlil qil. Aniqlа.',
+      grade: '7–8-sinflar',
+      cat: '03 · Algebra va ko‘phadlar',
+      sound: 'Ovoz',
+      theme: 'Mavzu',
+      reset: 'Tozalash',
+      fs: 'To‘liq ekran',
+      tabs: {
+        sim: 'Simulyatsiya',
+        theory: 'Nazariya',
+        exp: 'Tajriba',
+        tasks: 'Topshiriqlar',
+        quiz: 'Baholash',
+        teacher: 'O‘qituvchi'
+      },
+      ctrlTitle: 'Boshqaruv paneli',
+      laws: {
+        prod: 'a<sup>m</sup> · a<sup>n</sup>',
+        quot: 'a<sup>m</sup> : a<sup>n</sup>',
+        pow: '(a<sup>m</sup>)<sup>n</sup>',
+        neg: 'a<sup>−n</sup>'
+      },
+      lblA: 'a asosi',
+      lblM: 'm ko‘rsatkichi',
+      lblN: 'n ko‘rsatkichi',
+      lblPresets: 'Tezkor sinov holatlari:',
+      presets: [
+        { name: '✖️ Ko‘paytirish: 2³ · 2²', l: 'prod', a: 2, m: 3, n: 2 },
+        { name: '➗ Bo‘lish: 3⁴ : 3²', l: 'quot', a: 3, m: 4, n: 2 },
+        { name: '📦 Daraja: (2²)³', l: 'pow', a: 2, m: 2, n: 3 },
+        { name: '↩️ Manfiy daraja: 2⁻³', l: 'neg', a: 2, m: 3, n: 3 }
+      ],
+      validBase: (a) => `✓ Asos a = ${a} (nolga teng emas)`,
+      invalidBase: () => `✗ Asos a = 0! Manfiy darajada 0 ga bo‘lish mumkin emas.`,
+      kpiLaw: 'Xossa turi',
+      kpiExp: 'Ko‘rsatkichlar',
+      kpiRes: 'Soddalashgani',
+      kpiVal: 'Son qiymati',
+      playerTitle: '🎬 Qadamma-qadam animatsiya pleyeri (4 bosqich)',
+      play: 'Boshlash',
+      pause: 'To‘xtatish',
+      m1Title: '1-model: Ko‘paytuvchilarga yoyish va daraja ko‘rsatkichlari',
+      m1Badge: 'Ko‘paytuvchi bloklari',
+      m2Title: '2-model: Manfiy ko‘rsatkich va kasr (surat / maxraj)',
+      m2Badge: 'Surat / Maxraj',
+      m3Title: '3-model: Chap va o‘ng tomon qiymatlari',
+      m3Badge: 'LHS = RHS',
+      expTitle: 'Laboratoriya tajriba jadvali',
+      expDesc: 'a, m, n va xossalarni o‘zgartirib, natijalarni jadvalga yozib boring.',
+      addTrial: '+ Joriy qiymatni yozish',
+      csvTrial: 'CSV yuklash',
+      clearTrial: 'Tozalash',
+      expHead: ['#', 'Xossa', 'a', 'm', 'n', 'Soddalashgani', 'Qiymati'],
+      quizTitle: 'Bilimni tekshirish testi (6 savol)',
+      quizReset: 'Testni qayta boshlash',
+      quizScore: 'Natija:',
+      check: 'Tekshirish',
+      okMsg: 'To‘g‘ri! Barakalla!',
+      errMsg: 'Xato. Simulyatorda tekshirib ko‘ring.'
+    },
+    ru: {
+      title: 'Свойства степеней',
+      slogan: 'Смотри. Анализируй. Определяй.',
+      grade: '7–8 классы',
+      cat: '03 · Алгебра и многочлены',
+      sound: 'Звук',
+      theme: 'Тема',
+      reset: 'Сброс',
+      fs: 'Полный экран',
+      tabs: {
+        sim: 'Симуляция',
+        theory: 'Теория',
+        exp: 'Эксперимент',
+        tasks: 'Задания',
+        quiz: 'Оценка',
+        teacher: 'Учителю'
+      },
+      ctrlTitle: 'Панель управления',
+      laws: {
+        prod: 'a<sup>m</sup> · a<sup>n</sup>',
+        quot: 'a<sup>m</sup> : a<sup>n</sup>',
+        pow: '(a<sup>m</sup>)<sup>n</sup>',
+        neg: 'a<sup>−n</sup>'
+      },
+      lblA: 'Основание a',
+      lblM: 'Показатель m',
+      lblN: 'Показатель n',
+      lblPresets: 'Быстрые сценарии:',
+      presets: [
+        { name: '✖️ Произведение: 2³ · 2²', l: 'prod', a: 2, m: 3, n: 2 },
+        { name: '➗ Частное: 3⁴ : 3²', l: 'quot', a: 3, m: 4, n: 2 },
+        { name: '📦 Степень: (2²)³', l: 'pow', a: 2, m: 2, n: 3 },
+        { name: '↩️ Отриц. степень: 2⁻³', l: 'neg', a: 2, m: 3, n: 3 }
+      ],
+      validBase: (a) => `✓ Основание a = ${a} (отлично от нуля)`,
+      invalidBase: () => `✗ Основание a = 0! Деление на ноль недопустимо.`,
+      kpiLaw: 'Свойство',
+      kpiExp: 'Показатели',
+      kpiRes: 'Упрощение',
+      kpiVal: 'Числовое значение',
+      playerTitle: '🎬 Пошаговый плеер анимации (4 шага)',
+      play: 'Старт',
+      pause: 'Пауза',
+      m1Title: 'Модель 1: Разложение на множители и показатели',
+      m1Badge: 'Блоки множителей',
+      m2Title: 'Модель 2: Отрицательный показатель и дробь',
+      m2Badge: 'Числ. / Знам.',
+      m3Title: 'Модель 3: Сравнение левой и правой частей',
+      m3Badge: 'LHS = RHS',
+      expTitle: 'Таблица лабораторного эксперимента',
+      expDesc: 'Меняйте a, m, n и свойства, фиксируя упрощённые выражения и значения.',
+      addTrial: '+ Записать значение',
+      csvTrial: 'Скачать CSV',
+      clearTrial: 'Очистить',
+      expHead: ['#', 'Свойство', 'a', 'm', 'n', 'Упрощение', 'Значение'],
+      quizTitle: 'Проверочный тест (6 вопросов)',
+      quizReset: 'Начать заново',
+      quizScore: 'Результат:',
+      check: 'Проверить',
+      okMsg: 'Верно! Отлично!',
+      errMsg: 'Неверно. Проверьте на симуляторе.'
+    }
+  };
+
+  /* ==================== State ==================== */
+  const state = {
+    lang: 'kaa',
+    theme: 'light',
+    tab: 'sim',
+    law: 'prod', // 'prod' | 'quot' | 'pow' | 'neg'
+    a: 2,
+    m: 3,
+    n: 2,
+    step: 4,
+    playing: false,
+    timer: null,
+    trials: [],
+    quiz: {}
+  };
+
+  /* ==================== Power Law Evaluation ==================== */
+  function fmtBase(a) {
+    return a < 0 ? `(${a})` : `${a}`;
+  }
+
+  function fmtPowHTML(a, exp) {
+    return `${fmtBase(a)}<sup>${exp}</sup>`;
+  }
+
+  function fmtPowSVG(a, exp) {
+    const bStr = a < 0 ? `(${a})` : `${a}`;
+    return `${bStr}^${exp}`;
+  }
+
+  function evalPower() {
+    const a = state.a;
+    const m = state.m;
+    const n = state.n;
+    const l = state.law;
+    const zeroBase = a === 0;
+
+    let origExpr = `a<sup>m</sup> · a<sup>n</sup>`;
+    let simpExpr = `a<sup>m+n</sup>`;
+    let origSvg = `a^m · a^n`;
+    let simpSvg = `a^(m+n)`;
+    let val = 1;
+    let recipHTML = fracHTML('1', 'a<sup>n</sup>');
+
+    if (l === 'prod') {
+      origExpr = `${fmtPowHTML(a, m)} · ${fmtPowHTML(a, n)}`;
+      origSvg = `${fmtPowSVG(a, m)} · ${fmtPowSVG(a, n)}`;
+      const sumExp = m + n;
+      simpExpr = fmtPowHTML(a, sumExp);
+      simpSvg = fmtPowSVG(a, sumExp);
+      val = zeroBase && sumExp < 0 ? NaN : powVal(a, sumExp);
+      recipHTML = sumExp < 0
+        ? fracHTML('1', fmtPowHTML(a, Math.abs(sumExp)))
+        : fracHTML(fmtPowHTML(a, sumExp), '1');
+    } else if (l === 'quot') {
+      origExpr = `${fmtPowHTML(a, m)} : ${fmtPowHTML(a, n)}`;
+      origSvg = `${fmtPowSVG(a, m)} : ${fmtPowSVG(a, n)}`;
+      const diffExp = m - n;
+      simpExpr = fmtPowHTML(a, diffExp);
+      simpSvg = fmtPowSVG(a, diffExp);
+      val = zeroBase ? NaN : powVal(a, diffExp);
+      recipHTML = fracHTML(fmtPowHTML(a, m), fmtPowHTML(a, n));
+    } else if (l === 'pow') {
+      origExpr = `(${fmtPowHTML(a, m)})<sup>${n}</sup>`;
+      origSvg = `(${fmtPowSVG(a, m)})^${n}`;
+      const prodExp = m * n;
+      simpExpr = fmtPowHTML(a, prodExp);
+      simpSvg = fmtPowSVG(a, prodExp);
+      val = zeroBase && prodExp < 0 ? NaN : powVal(a, prodExp);
+      recipHTML = prodExp < 0
+        ? fracHTML('1', fmtPowHTML(a, Math.abs(prodExp)))
+        : fracHTML(fmtPowHTML(a, prodExp), '1');
+    } else {
+      const expN = Math.abs(n) || 1;
+      origExpr = `${fmtBase(a)}<sup>−${expN}</sup>`;
+      origSvg = `${fmtBase(a)}^(-${expN})`;
+      simpExpr = `${fmtBase(a)}<sup>−${expN}</sup>`;
+      simpSvg = `${fmtBase(a)}^(-${expN})`;
+      val = zeroBase ? NaN : powVal(a, -expN);
+      recipHTML = fracHTML('1', fmtPowHTML(a, expN));
+    }
+
+    return {
+      law: l, a, m, n, zeroBase,
+      origExpr, simpExpr, origSvg, simpSvg, val, recipHTML
+    };
+  }
+
+  /* ==================== Render KPI Strip ==================== */
+  function renderKPIs(ev) {
+    const t = DICT[state.lang];
+    const expInfo = ev.law === 'prod'
+      ? `m + n = ${ev.m + ev.n}`
+      : ev.law === 'quot'
+        ? `m − n = ${ev.m - ev.n}`
+        : ev.law === 'pow'
+          ? `m · n = ${ev.m * ev.n}`
+          : `−n = −${Math.abs(ev.n) || 1}`;
+
+    document.getElementById('kpiStrip').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">${t.kpiLaw}</div>
+        <div class="kpi-val">${t.laws[ev.law]}</div>
+        <div class="kpi-sub">a = ${ev.a}</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">${t.kpiExp}</div>
+        <div class="kpi-val">${expInfo}</div>
+        <div class="kpi-sub">m = ${ev.m}, n = ${ev.n}</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">${t.kpiRes}</div>
+        <div class="kpi-val">${ev.simpExpr}</div>
+        <div class="kpi-sub">${ev.origExpr}</div>
+      </div>
+      <div class="kpi-card slate">
+        <div class="kpi-label">${t.kpiVal}</div>
+        <div class="kpi-val">${ev.zeroBase && ev.law !== 'prod' ? `<span style="color:var(--danger)">—</span>` : fmtNum(ev.val)}</div>
+        <div class="kpi-sub">${ev.recipHTML}</div>
+      </div>
+    `;
+  }
+
+  /* ==================== Render 4-Step Animation Player ==================== */
+  function renderSteps(ev) {
+    const lang = state.lang;
+    const steps = [
+      {
+        kaa: `1-qádem: Tiykar a = ${ev.a} hám kórsetkishler m = ${ev.m}, n = ${ev.n} anıqlandı.`,
+        uz: `1-qadam: Asos a = ${ev.a} va ko‘rsatkichlar m = ${ev.m}, n = ${ev.n} aniqlandi.`,
+        ru: `Шаг 1: Заданы основание a = ${ev.a} и показатели m = ${ev.m}, n = ${ev.n}.`
+      },
+      {
+        kaa: `2-qádem: Dáreje kóbeytiwshilerge ajıratılıp, qásiyet qaǵıydası qollanıladı.`,
+        uz: `2-qadam: Daraja ko‘paytuvchilarga yoyilib, xossa qoidasi qo‘llaniladi.`,
+        ru: `Шаг 2: Степени раскладываются на множители и применяется правило.`
+      },
+      {
+        kaa: `3-qádem: Ápiwayı túri: ${ev.simpExpr} (bólshek: ${ev.a} / 1).`,
+        uz: `3-qadam: Soddalashgan ko‘rinishi: ${ev.simpExpr}.`,
+        ru: `Шаг 3: Упрощённый вид: ${ev.simpExpr}.`
+      },
+      {
+        kaa: `4-qádem: Sanlı mánisi esaplandı: ${Number.isNaN(ev.val) ? 'anıqlanbaǵan' : fmtNum(ev.val)}.`,
+        uz: `4-qadam: Son qiymati hisoblandi: ${Number.isNaN(ev.val) ? 'aniqlanmagan' : fmtNum(ev.val)}.`,
+        ru: `Шаг 4: Вычислено значение: ${Number.isNaN(ev.val) ? 'не определено' : fmtNum(ev.val)}.`
+      }
+    ];
+
+    document.getElementById('stepCounter').textContent = `${state.step} / 4`;
+    document.getElementById('stepRange').value = state.step;
+
+    const grid = document.getElementById('stepsGrid');
+    grid.innerHTML = steps.map((item, idx) => {
+      const s = idx + 1;
+      const cls = s === state.step ? 'step-card active' : (s < state.step ? 'step-card done' : 'step-card');
+      return `
+        <div class="${cls}" data-s="${s}">
+          <div class="step-tag">STEP ${s}</div>
+          <div class="step-text">${item[lang]}</div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.step-card').forEach(el => {
+      el.addEventListener('click', () => {
+        stopPlay();
+        state.step = Number(el.dataset.s);
+        SoundFX.step(state.step);
+        updateSim();
+      });
+    });
+  }
+
+  /* ==================== Visual Model 1: Factor Blocks SVG ==================== */
+  function renderExpModel(ev) {
+    const countM = Math.min(5, Math.max(1, Math.abs(ev.m)));
+    const countN = Math.min(4, Math.max(1, Math.abs(ev.n)));
+
+    let blocksM = '';
+    for (let i = 0; i < countM; i++) {
+      const bx = 24 + i * 54;
+      blocksM += `<rect x="${bx}" y="38" width="46" height="34" rx="7" fill="#2563EB"/>`;
+      blocksM += `<text x="${bx + 23}" y="60" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">${ev.a}</text>`;
+    }
+
+    let blocksN = '';
+    for (let j = 0; j < countN; j++) {
+      const bx = 340 + j * 54;
+      blocksN += `<rect x="${bx}" y="38" width="46" height="34" rx="7" fill="#0D9488"/>`;
+      blocksN += `<text x="${bx + 23}" y="60" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">${ev.a}</text>`;
+    }
+
+    const svg = `
+      <svg viewBox="0 0 720 135" role="img" aria-label="Power factor blocks">
+        <text x="24" y="24" fill="#2563EB" font-size="12" font-weight="800">m = ${ev.m} KÓRSETKISH</text>
+        ${blocksM}
+
+        <text x="340" y="24" fill="#0D9488" font-size="12" font-weight="800">n = ${ev.n} KÓRSETKISH</text>
+        ${blocksN}
+
+        <rect x="24" y="86" width="672" height="36" rx="9" fill="rgba(245,158,11,0.12)" stroke="#F59E0B"/>
+        <text x="40" y="109" fill="currentColor" font-size="13" font-weight="800">
+          ${ev.origSvg}  →  ${ev.simpSvg}  (Sanlı mánis: ${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)})
+        </text>
+      </svg>
+    `;
+    document.getElementById('svgExpStage').innerHTML = svg;
+  }
+
+  /* ==================== Visual Model 2: Reciprocal / Fraction SVG ==================== */
+  function renderRecipModel(ev) {
+    const expAbs = Math.abs(ev.n) || 1;
+    const denPow = Math.pow(ev.a, expAbs);
+    const baseStr = fmtBase(ev.a);
+
+    const svg = `
+      <svg viewBox="0 0 720 120" role="img" aria-label="Negative exponent fraction model">
+        <rect x="20" y="16" width="320" height="88" rx="12" fill="rgba(37,99,235,0.08)" stroke="#2563EB" stroke-opacity="0.35"/>
+        <text x="36" y="42" fill="#2563EB" font-size="12" font-weight="800">TERIS DÁREJE QAǴIYDASI</text>
+        <text x="36" y="74" fill="currentColor" font-size="14" font-weight="800">${baseStr}^(-${expAbs}) = 1 / (${baseStr}^${expAbs})</text>
+
+        <rect x="360" y="16" width="340" height="88" rx="12" fill="rgba(13,148,136,0.09)" stroke="#0D9488" stroke-opacity="0.4"/>
+        <text x="376" y="42" fill="#0D9488" font-size="12" font-weight="800">ALIM HÁM BÓLIM MÁNISI</text>
+        <text x="376" y="74" fill="currentColor" font-size="14" font-weight="800">Alım: 1 · Bólim: ${ev.a === 0 ? '0' : denPow}</text>
+      </svg>
+    `;
+    document.getElementById('svgRecipStage').innerHTML = svg;
+  }
+
+  /* ==================== Visual Model 3: LHS vs RHS Comparison SVG ==================== */
+  function renderCmpModel(ev) {
+    const val = Number.isNaN(ev.val) ? 0 : ev.val;
+    const absV = Math.min(Math.abs(val), 1000);
+    const barW = Math.max(24, Math.round((absV / 1000) * 240));
+
+    const svg = `
+      <svg viewBox="0 0 720 115" role="img" aria-label="LHS and RHS comparison">
+        <text x="20" y="40" fill="currentColor" font-size="13" font-weight="800">Baslanǵısh (${ev.origSvg})</text>
+        <rect x="195" y="22" width="${barW}" height="24" rx="6" fill="#2563EB"/>
+        <text x="${205 + barW}" y="39" fill="currentColor" font-size="12.5" font-weight="800">${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)}</text>
+
+        <text x="20" y="80" fill="currentColor" font-size="13" font-weight="800">Ápiwayı (${ev.simpSvg})</text>
+        <rect x="195" y="62" width="${barW}" height="24" rx="6" fill="#0D9488"/>
+        <text x="${205 + barW}" y="79" fill="currentColor" font-size="12.5" font-weight="800">${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)}</text>
+
+        <rect x="495" y="24" width="205" height="64" rx="12" fill="rgba(13,148,136,0.12)" stroke="#0D9488"/>
+        <text x="597" y="54" text-anchor="middle" fill="#0D9488" font-size="13.5" font-weight="800">Qásiyet orınlandı ✓</text>
+        <text x="597" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">LHS = RHS</text>
+      </svg>
+    `;
+    document.getElementById('svgCmpStage').innerHTML = svg;
+  }
+
+  /* ==================== Theory, Tasks, Quiz, Teacher ==================== */
+  function renderStaticSections() {
+    const lang = state.lang;
+    const t = DICT[lang];
+
+    const theoryCards = {
+      kaa: `
+        <div class="card">
+          <div class="card-title">1. Birdey tiykarlı dárejelerdi kóbeytiw hám bóliw</div>
+          <div class="formula-box">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> , &nbsp; a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> (a ≠ 0)</div>
+          <p>Birdey tiykarlı dárejelerdi kóbeytkende kórsetkishler qosıladı, al bólgeshinde kórsetkishler alınadı.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Dárejeni dárejege kóteriw</div>
+          <div class="formula-box teal">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></div>
+          <p>Dárejeni dárejege kótergende tiykar ózgermeydi, kórsetkishler óz-ara kóbeytiledi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Teris pútin kórsetkishli dáreje</div>
+          <div class="formula-box amber">a<sup>−n</sup> = ${fracHTML('1', 'a<sup>n</sup>')} (a ≠ 0)</div>
+          <p>Teris kórsetkishli dáreje bóliminde a<sup>n</sup> bolǵan bólshekke teń.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Mısallar kestesi</div>
+          <table class="lab-table">
+            <thead><tr><th>Ańlatpa</th><th>Ápiwayı túri</th><th>Mánisi</th></tr></thead>
+            <tbody>
+              <tr><td>2<sup>3</sup> · 2<sup>2</sup></td><td>2<sup>5</sup></td><td>32</td></tr>
+              <tr><td>5<sup>−2</sup></td><td>${fracHTML('1', '5<sup>2</sup>')}</td><td>${fracHTML('1', '25')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      uz: `
+        <div class="card">
+          <div class="card-title">1. Bir xil asosli darajalarni ko‘paytirish va bo‘lish</div>
+          <div class="formula-box">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> , &nbsp; a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> (a ≠ 0)</div>
+          <p>Ko‘paytirganda ko‘rsatkichlar qo‘shiladi, bo‘lganda ayriladi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Darajani darajaga ko‘tarish</div>
+          <div class="formula-box teal">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></div>
+          <p>Ko‘rsatkichlar ko‘paytiriladi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Manfiy butun ko‘rsatkichli daraja</div>
+          <div class="formula-box amber">a<sup>−n</sup> = ${fracHTML('1', 'a<sup>n</sup>')} (a ≠ 0)</div>
+          <p>Manfiy daraja kasr ko‘rinishida ifodalanadi.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Namuna jadvali</div>
+          <table class="lab-table">
+            <thead><tr><th>Ifoda</th><th>Soddasi</th><th>Qiymati</th></tr></thead>
+            <tbody>
+              <tr><td>2<sup>3</sup> · 2<sup>2</sup></td><td>2<sup>5</sup></td><td>32</td></tr>
+              <tr><td>5<sup>−2</sup></td><td>${fracHTML('1', '5<sup>2</sup>')}</td><td>${fracHTML('1', '25')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      ru: `
+        <div class="card">
+          <div class="card-title">1. Умножение и деление степеней с одинаковым основанием</div>
+          <div class="formula-box">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> , &nbsp; a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> (a ≠ 0)</div>
+          <p>При умножении показатели складываются, при делении вычитаются.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Возведение степени в степень</div>
+          <div class="formula-box teal">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></div>
+          <p>Показатели перемножаются.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Степень с целым отрицательным показателем</div>
+          <div class="formula-box amber">a<sup>−n</sup> = ${fracHTML('1', 'a<sup>n</sup>')} (a ≠ 0)</div>
+          <p>Отрицательный показатель выражается дробью.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Таблица примеров</div>
+          <table class="lab-table">
+            <thead><tr><th>Выражение</th><th>Упрощение</th><th>Значение</th></tr></thead>
+            <tbody>
+              <tr><td>2<sup>3</sup> · 2<sup>2</sup></td><td>2<sup>5</sup></td><td>32</td></tr>
+              <tr><td>5<sup>−2</sup></td><td>${fracHTML('1', '5<sup>2</sup>')}</td><td>${fracHTML('1', '25')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    };
+    document.getElementById('theoryGrid').innerHTML = theoryCards[lang];
+
+    const tasks = [
+      {
+        id: 'tp1',
+        kaa: '1-tapsırma: 2<sup>2</sup> · 2<sup>3</sup> kóbeymesin esaplań.',
+        uz: '1-topshiriq: 2<sup>2</sup> · 2<sup>3</sup> ko‘paytmani hisoblang.',
+        ru: 'Задание 1: Вычислите произведение 2<sup>2</sup> · 2<sup>3</sup>.',
+        ans: 32
+      },
+      {
+        id: 'tp2',
+        kaa: '2-tapsırma: (3<sup>2</sup>)<sup>2</sup> dárejesiniń mánisi neshege teń?',
+        uz: '2-topshiriq: (3<sup>2</sup>)<sup>2</sup> darajaning qiymati nechaga teng?',
+        ru: 'Задание 2: Чему равно значение выражения (3<sup>2</sup>)<sup>2</sup>?',
+        ans: 81
+      },
+      {
+        id: 'tp3',
+        kaa: '3-tapsırma: 5<sup>4</sup> : 5<sup>2</sup> bólinbesin esaplań.',
+        uz: '3-topshiriq: 5<sup>4</sup> : 5<sup>2</sup> bo‘linmani hisoblang.',
+        ru: 'Задание 3: Вычислите частное 5<sup>4</sup> : 5<sup>2</sup>.',
+        ans: 25
+      },
+      {
+        id: 'tp4',
+        kaa: `4-tapsırma: ${fracHTML('1', '2<sup>−2</sup>')} ańlatpasınıń mánisin tabıń.`,
+        uz: `4-topshiriq: ${fracHTML('1', '2<sup>−2</sup>')} ifodaning qiymatini toping.`,
+        ru: `Задание 4: Найдите значение выражения ${fracHTML('1', '2<sup>−2</sup>')}.`,
+        ans: 4
+      }
+    ];
+
+    document.getElementById('tasksList').innerHTML = tasks.map(item => `
+      <div class="task-item">
+        <div style="font-weight:700;margin-bottom:0.55rem;" class="math-row">${item[lang]}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <input type="number" class="num-inp" id="t-inp-${item.id}" placeholder="?">
+          <button type="button" class="act-btn" data-tid="${item.id}" data-tans="${item.ans}">${t.check}</button>
+          <span class="msg-box" id="t-msg-${item.id}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('#tasksList button[data-tid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tid;
+        const ans = Number(btn.dataset.tans);
+        const val = Number(document.getElementById('t-inp-' + id).value);
+        const msg = document.getElementById('t-msg-' + id);
+        if (!Number.isNaN(val) && val === ans) {
+          msg.textContent = '✓ ' + t.okMsg;
+          msg.className = 'msg-box ok';
+          SoundFX.ok();
+        } else {
+          msg.textContent = '✗ ' + t.errMsg;
+          msg.className = 'msg-box err';
+          SoundFX.err();
+        }
+      });
+    });
+
+    const quiz = [
+      {
+        q: {
+          kaa: '1. x<sup>4</sup> · x<sup>3</sup> nege teń?',
+          uz: '1. x<sup>4</sup> · x<sup>3</sup> nimaga teng?',
+          ru: '1. Чему равно x<sup>4</sup> · x<sup>3</sup>?'
+        },
+        opts: ['x<sup>7</sup>', 'x<sup>12</sup>', 'x', '2x<sup>7</sup>'],
+        ok: 0
+      },
+      {
+        q: {
+          kaa: '2. x<sup>8</sup> : x<sup>3</sup> nege teń (x ≠ 0)?',
+          uz: '2. x<sup>8</sup> : x<sup>3</sup> nimaga teng (x ≠ 0)?',
+          ru: '2. Чему равно x<sup>8</sup> : x<sup>3</sup> (при x ≠ 0)?'
+        },
+        opts: ['x<sup>11</sup>', 'x<sup>5</sup>', 'x<sup>24</sup>', 'x<sup>2</sup>'],
+        ok: 1
+      },
+      {
+        q: {
+          kaa: '3. (a<sup>3</sup>)<sup>4</sup> nege teń?',
+          uz: '3. (a<sup>3</sup>)<sup>4</sup> nimaga teng?',
+          ru: '3. Чему равно (a<sup>3</sup>)<sup>4</sup>?'
+        },
+        opts: ['a<sup>7</sup>', 'a<sup>12</sup>', 'a<sup>81</sup>', '12a'],
+        ok: 1
+      },
+      {
+        q: {
+          kaa: '4. 3<sup>−2</sup> nege teń?',
+          uz: '4. 3<sup>−2</sup> nimaga teng?',
+          ru: '4. Чему равно 3<sup>−2</sup>?'
+        },
+        opts: [fracHTML('1', '9'), '−9', fracHTML('1', '6'), '−6'],
+        ok: 0
+      },
+      {
+        q: {
+          kaa: '5. 7<sup>0</sup> nege teń?',
+          uz: '5. 7<sup>0</sup> nimaga teng?',
+          ru: '5. Чему равно 7<sup>0</sup>?'
+        },
+        opts: ['1', '0', '7', '−7'],
+        ok: 0
+      },
+      {
+        q: {
+          kaa: `6. ${fracHTML('1', 'a<sup>−3</sup>')} bólshegi nege teń (a ≠ 0)?`,
+          uz: `6. ${fracHTML('1', 'a<sup>−3</sup>')} kasr nimaga teng (a ≠ 0)?`,
+          ru: `6. Чему равна дробь ${fracHTML('1', 'a<sup>−3</sup>')} (при a ≠ 0)?`
+        },
+        opts: ['a<sup>3</sup>', 'a<sup>−3</sup>', fracHTML('1', 'a<sup>3</sup>'), '−a<sup>3</sup>'],
+        ok: 0
+      }
+    ];
+
+    const qList = document.getElementById('quizList');
+    qList.innerHTML = quiz.map((item, qi) => {
+      const picked = state.quiz[qi];
+      return `
+        <div class="quiz-item">
+          <div style="font-weight:800;" class="math-row">${item.q[lang]}</div>
+          <div class="quiz-opts">
+            ${item.opts.map((opt, oi) => {
+              let cls = 'opt-btn';
+              if (picked !== undefined) {
+                if (oi === item.ok) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}"><span>${String.fromCharCode(65 + oi)})</span> <span class="math-row">${opt}</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    let pts = 0;
+    Object.keys(state.quiz).forEach(k => {
+      if (state.quiz[k] === quiz[k].ok) pts++;
+    });
+    document.getElementById('quizScore').textContent = `${t.quizScore} ${pts} / ${quiz.length}`;
+
+    qList.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        const oi = Number(btn.dataset.oi);
+        if (state.quiz[qi] !== undefined) return;
+        state.quiz[qi] = oi;
+        if (oi === quiz[qi].ok) SoundFX.ok();
+        else SoundFX.err();
+        renderStaticSections();
+      });
+    });
+
+    const teacherCards = {
+      kaa: `
+        <div class="card">
+          <div class="card-title">Sabaq ótiw metodikası (7–8-klasslar)</div>
+          <p><strong>Maqset:</strong> Birdey tiykarlı dárejelerdi kóbeytiw, bóliw, dárejege kóteriw hám teris kórsetkishli dáreje qásiyetlerin túsindiriw.</p>
+          <p>1-modelde kóbeytiwshi blokların sanap, a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> qásiyetin kórsetiń.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Tipik qátelerdiń aldın alıw</div>
+          <p>• (a<sup>m</sup>)<sup>n</sup> menen a<sup>m</sup> · a<sup>n</sup> dı shatastırmawdı esletip barıń: (a<sup>2</sup>)<sup>3</sup> = a<sup>6</sup>, al a<sup>2</sup> · a<sup>3</sup> = a<sup>5</sup>.</p>
+          <p>• Teris dáreje teris san emes, al keri bólshek ekenin 2-modelde kórsetiń.</p>
+        </div>
+      `,
+      uz: `
+        <div class="card">
+          <div class="card-title">Dars metodikasi (7–8-sinflar)</div>
+          <p>Daraja xossalarini ko‘paytuvchilar bloklari va kasr ko‘rinishi orqali tushuntirish.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Tipik xatolar</div>
+          <p>(a<sup>m</sup>)<sup>n</sup> va a<sup>m</sup> · a<sup>n</sup> qoidalarini farqlashni mashq qildiring.</p>
+        </div>
+      `,
+      ru: `
+        <div class="card">
+          <div class="card-title">Методика урока (7–8 классы)</div>
+          <p>Объяснение свойств степеней через наглядные блоки множителей и дроби.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Типичные ошибки</div>
+          <p>Различайте (a<sup>m</sup>)<sup>n</sup> и a<sup>m</sup> · a<sup>n</sup>, а также показывайте, что a<sup>−n</sup> — дробь.</p>
+        </div>
+      `
+    };
+    document.getElementById('teacherGrid').innerHTML = teacherCards[lang];
+  }
+
+  /* ==================== Experiment Table ==================== */
+  function renderTrials() {
+    const t = DICT[state.lang];
+    document.getElementById('expHead').innerHTML = t.expHead.map(h => `<th>${h}</th>`).join('');
+    const body = document.getElementById('expBody');
+    if (!state.trials.length) {
+      body.innerHTML = `<tr><td colspan="7" style="color:var(--text-muted);padding:1rem;">—</td></tr>`;
+      return;
+    }
+    body.innerHTML = state.trials.map((tr, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${tr.lawName}</td>
+        <td>${tr.a}</td>
+        <td>${tr.m}</td>
+        <td>${tr.n}</td>
+        <td>${tr.simp}</td>
+        <td>${tr.valStr}</td>
+      </tr>
+    `).join('');
+  }
+
+  /* ==================== Playback & Sync ==================== */
+  function stopPlay() {
+    state.playing = false;
+    if (state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+    document.getElementById('playTxt').textContent = DICT[state.lang].play;
+  }
+
+  function startPlay() {
+    stopPlay();
+    state.playing = true;
+    state.step = 1;
+    SoundFX.step(1);
+    updateSim();
+    document.getElementById('playTxt').textContent = DICT[state.lang].pause;
+    state.timer = setInterval(() => {
+      if (state.step < 4) {
+        state.step++;
+        SoundFX.step(state.step);
+        updateSim();
+      } else {
+        stopPlay();
+      }
+    }, 1150);
+  }
+
+  function applyUI() {
+    const t = DICT[state.lang];
+    document.documentElement.lang = state.lang;
+    document.getElementById('labTitle').textContent = t.title;
+    document.getElementById('labSlogan').textContent = t.slogan;
+    document.getElementById('labGrade').textContent = t.grade;
+    document.getElementById('labCat').textContent = t.cat;
+    document.getElementById('soundTxt').textContent = t.sound;
+    document.getElementById('themeTxt').textContent = t.theme;
+    document.getElementById('resetTxt').textContent = t.reset;
+    document.getElementById('fsTxt').textContent = t.fs;
+
+    document.getElementById('tabSim').textContent = t.tabs.sim;
+    document.getElementById('tabTheory').textContent = t.tabs.theory;
+    document.getElementById('tabExp').textContent = t.tabs.exp;
+    document.getElementById('tabTasks').textContent = t.tabs.tasks;
+    document.getElementById('tabQuiz').textContent = t.tabs.quiz;
+    document.getElementById('tabTeacher').textContent = t.tabs.teacher;
+
+    document.getElementById('ctrlTitle').textContent = t.ctrlTitle;
+    document.querySelectorAll('.l-btn').forEach(btn => {
+      const lk = btn.dataset.law;
+      if (t.laws[lk]) btn.textContent = t.laws[lk];
+    });
+    document.getElementById('lblA').textContent = t.lblA;
+    document.getElementById('lblM').textContent = t.lblM;
+    document.getElementById('lblN').textContent = t.lblN;
+    document.getElementById('lblPresets').textContent = t.lblPresets;
+
+    document.getElementById('playerTitle').textContent = t.playerTitle;
+    document.getElementById('playTxt').textContent = state.playing ? t.pause : t.play;
+    document.getElementById('m1Title').textContent = t.m1Title;
+    document.getElementById('m1Badge').textContent = t.m1Badge;
+    document.getElementById('m2Title').textContent = t.m2Title;
+    document.getElementById('m2Badge').textContent = t.m2Badge;
+    document.getElementById('m3Title').textContent = t.m3Title;
+    document.getElementById('m3Badge').textContent = t.m3Badge;
+
+    document.getElementById('expTitle').textContent = t.expTitle;
+    document.getElementById('expDesc').textContent = t.expDesc;
+    document.getElementById('addTrialBtn').textContent = t.addTrial;
+    document.getElementById('csvTrialBtn').textContent = t.csvTrial;
+    document.getElementById('clearTrialBtn').textContent = t.clearTrial;
+    document.getElementById('quizTitle').textContent = t.quizTitle;
+    document.getElementById('quizResetBtn').textContent = t.quizReset;
+
+    const pGrid = document.getElementById('presetGrid');
+    pGrid.innerHTML = t.presets.map((pr, idx) =>
+      `<button type="button" class="preset-btn" data-pi="${idx}">${pr.name}</button>`
+    ).join('');
+    pGrid.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pr = t.presets[Number(btn.dataset.pi)];
+        stopPlay();
+        state.law = pr.l;
+        state.a = pr.a;
+        state.m = pr.m;
+        state.n = pr.n;
+        state.step = 4;
+        SoundFX.ok();
+        updateSim();
+      });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === state.lang);
+    });
+  }
+
+  function updateSim() {
+    const t = DICT[state.lang];
+    document.querySelectorAll('.l-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.law === state.law);
+    });
+    document.getElementById('aSlider').value = state.a;
+    document.getElementById('mSlider').value = state.m;
+    document.getElementById('nSlider').value = state.n;
+    document.getElementById('valA').textContent = state.a;
+    document.getElementById('valM').textContent = state.m;
+    document.getElementById('valN').textContent = state.n;
+
+    const ev = evalPower();
+    const bBox = document.getElementById('baseBox');
+    if (ev.zeroBase && ev.law !== 'prod') {
+      bBox.className = 'domain-alert invalid';
+      bBox.textContent = t.invalidBase();
+    } else {
+      bBox.className = 'domain-alert valid';
+      bBox.textContent = t.validBase(ev.a);
+    }
+
+    renderKPIs(ev);
+    renderSteps(ev);
+    renderExpModel(ev);
+    renderRecipModel(ev);
+    renderCmpModel(ev);
+    renderTrials();
+  }
+
+  function setLang(lang) {
+    if (!DICT[lang]) return;
+    state.lang = lang;
+    applyUI();
+    renderStaticSections();
+    updateSim();
+  }
+
+  function setTheme(theme) {
+    if (theme !== 'light' && theme !== 'dark') return;
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  /* ==================== Listeners ==================== */
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      SoundFX.tick(4);
+      setLang(b.dataset.lang);
+    });
+  });
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    SoundFX.tick(7);
+    setTheme(state.theme === 'light' ? 'dark' : 'light');
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', () => {
+    SoundFX.enabled = !SoundFX.enabled;
+    const btn = document.getElementById('soundBtn');
+    btn.classList.toggle('active-sound', SoundFX.enabled);
+    btn.setAttribute('aria-pressed', String(SoundFX.enabled));
+    document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+    if (SoundFX.enabled) SoundFX.tick(6);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    stopPlay();
+    state.law = 'prod';
+    state.a = 2;
+    state.m = 3;
+    state.n = 2;
+    state.step = 4;
+    SoundFX.tick(3);
+    updateSim();
+  });
+
+  document.getElementById('fsBtn').addEventListener('click', () => {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + tab);
+      });
+      SoundFX.tick(5);
+    });
+  });
+
+  document.querySelectorAll('.l-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlay();
+      state.law = btn.dataset.law;
+      SoundFX.step(2);
+      updateSim();
+    });
+  });
+
+  document.getElementById('aSlider').addEventListener('input', e => {
+    state.a = Number(e.target.value);
+    SoundFX.tick(state.a);
+    updateSim();
+  });
+
+  document.getElementById('mSlider').addEventListener('input', e => {
+    state.m = Number(e.target.value);
+    SoundFX.tick(state.m);
+    updateSim();
+  });
+
+  document.getElementById('nSlider').addEventListener('input', e => {
+    state.n = Number(e.target.value);
+    SoundFX.tick(state.n);
+    updateSim();
+  });
+
+  document.getElementById('playBtn').addEventListener('click', () => {
+    if (state.playing) stopPlay();
+    else startPlay();
+  });
+
+  document.getElementById('prevStepBtn').addEventListener('click', () => {
+    stopPlay();
+    state.step = Math.max(1, state.step - 1);
+    SoundFX.step(state.step);
+    updateSim();
+  });
+
+  document.getElementById('nextStepBtn').addEventListener('click', () => {
+    stopPlay();
+    state.step = Math.min(4, state.step + 1);
+    SoundFX.step(state.step);
+    updateSim();
+  });
+
+  document.getElementById('stepRange').addEventListener('input', e => {
+    stopPlay();
+    state.step = Number(e.target.value);
+    SoundFX.step(state.step);
+    updateSim();
+  });
+
+  document.getElementById('addTrialBtn').addEventListener('click', () => {
+    const ev = evalPower();
+    const t = DICT[state.lang];
+    state.trials.push({
+      lawName: t.laws[ev.law],
+      a: ev.a,
+      m: ev.m,
+      n: ev.n,
+      simp: ev.simpExpr,
+      valStr: Number.isNaN(ev.val) ? 'Undefined' : fmtNum(ev.val)
+    });
+    SoundFX.ok();
+    renderTrials();
+  });
+
+  document.getElementById('clearTrialBtn').addEventListener('click', () => {
+    state.trials = [];
+    SoundFX.tick(2);
+    renderTrials();
+  });
+
+  document.getElementById('csvTrialBtn').addEventListener('click', () => {
+    const rows = [['Index', 'Law', 'a', 'm', 'n', 'Simplified', 'Value']];
+    state.trials.forEach((tr, i) => {
+      rows.push([i + 1, tr.lawName, tr.a, tr.m, tr.n, tr.simp, tr.valStr]);
+    });
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'LAB-029-experiment.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+    SoundFX.ok();
+  });
+
+  document.getElementById('quizResetBtn').addEventListener('click', () => {
+    state.quiz = {};
+    SoundFX.tick(4);
+    renderStaticSections();
+  });
+
+  /* ==================== Query & Origin-Checked Messaging ==================== */
+  const qParams = new URLSearchParams(window.location.search);
+  const urlLang = qParams.get('lang');
+  const urlTheme = qParams.get('theme');
+  if (urlLang && DICT[urlLang]) state.lang = urlLang;
+  if (urlTheme === 'light' || urlTheme === 'dark') state.theme = urlTheme;
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin && window.location.origin !== 'null') return;
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'setLang' && typeof msg.lang === 'string') setLang(msg.lang);
+    else if (msg.type === 'setTheme' && typeof msg.theme === 'string') setTheme(msg.theme);
+    else if (msg.type === 'returnToOrigin' && window.parent !== window) {
+      window.parent.postMessage({ type: 'labReady', labId: 'LAB-029' }, event.origin);
+    }
+  });
+
+  /* ==================== Init ==================== */
+  setTheme(state.theme);
+  applyUI();
+  renderStaticSections();
+  updateSim();
+})();
+</script>
+</body>
+</html>

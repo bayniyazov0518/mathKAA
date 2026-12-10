@@ -1,0 +1,2036 @@
+<!doctype html>
+<!--
+  MathKAA Standalone Interactive Laboratory (LAB-023.html)
+  Catalog ID: LAB-023 · Category: 03-algebra (Bir aǵzalılar)
+  Title: Bir aǵzalılar (7-klass)
+  Platform: MathKAA (Kór. Analizle. Anıqla.) · Author: Bayniyazov Abdikadir
+  Languages: kaa (Karakalpak Latin default), uz (Uzbek Latin), ru (Russian Cyrillic)
+  Themes: light | dark
+  100% Standalone Offline Single File · Zero External Dependencies · No eval()
+-->
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mathkaa-lab-id" content="LAB-023">
+  <meta name="mathkaa-lab-category" content="03-algebra">
+  <meta name="mathkaa-lab-version" content="1.1.0">
+  <title>Bir aǵzalılar · MathKAA LAB-023</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --blue-soft: rgba(59, 130, 246, 0.22);
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --rose-soft: rgba(244, 63, 94, 0.2);
+      --shadow: 0 6px 22px rgba(2, 6, 23, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    [role="tabpanel"][hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .lab-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.2rem;
+    }
+
+    .lab-shell.is-maximized {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 1rem 1.4rem 2.2rem;
+    }
+
+    /* Stacked numerator over bar over denominator */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      padding: 0 0.14rem;
+      line-height: 1.12;
+      font-weight: 800;
+      font-size: 0.92em;
+    }
+
+    .frac-num {
+      padding: 0 0.22rem 0.12rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .frac-bar {
+      width: 100%;
+      min-width: 1.25rem;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .frac-den {
+      padding: 0.12rem 0.22rem 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .math-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      font-weight: 750;
+    }
+
+    /* Header */
+    .lab-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 850;
+    }
+
+    .brand-k { color: var(--blue); }
+    .brand-a1 { color: var(--teal); }
+    .brand-a2 { color: var(--amber); }
+
+    .brand-slogan {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.84rem;
+    }
+
+    .lab-title {
+      margin: 0.2rem 0 0.15rem;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .lab-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary,
+    .btn[aria-pressed="true"] {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .btn.teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* 6 Tabs */
+    .lab-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.75rem 0;
+      padding: 0.38rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-tablist [role="tab"] {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border: 1px solid transparent;
+      border-radius: 0.6rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .lab-tablist [role="tab"][aria-selected="true"] {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Main Grid */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(17.5rem, 1fr) minmax(0, 2.55fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .sim-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card + .card {
+      margin-top: 0.85rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.65rem;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    /* Parameter Controls */
+    .section-divider {
+      margin: 0.85rem 0 0.55rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .param-stack {
+      display: grid;
+      gap: 0.62rem;
+    }
+
+    .param-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.22rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .badge.amber {
+      color: #fbbf24;
+    }
+
+    .param-inputs {
+      display: grid;
+      grid-template-columns: 1fr 4.1rem;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    input[type="number"],
+    select.select-box {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    select.select-box {
+      width: auto;
+      min-width: 5.2rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+    }
+
+    .notice-box {
+      margin-top: 0.6rem;
+      padding: 0.5rem 0.68rem;
+      border-radius: 0.6rem;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+
+    .notice-box:empty {
+      display: none;
+    }
+
+    /* Monomial Hero Strip & Player */
+    .monomial-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .monomial-expr {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .degree-pill {
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 850;
+      font-size: 0.96rem;
+    }
+
+    .player-bar {
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .step-chip {
+      min-height: 36px;
+      padding: 0 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .step-chip[aria-current="step"] {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .step-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-height: 52px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Visual SVGs */
+    .visual-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 0.88rem;
+      height: 0.88rem;
+      border-radius: 0.22rem;
+      display: inline-block;
+    }
+
+    /* Comparison Summary Strip */
+    .compare-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+
+    .mini-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.62rem 0.75rem;
+    }
+
+    .mini-label {
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .mini-val {
+      margin-top: 0.2rem;
+      font-size: 1.05rem;
+      font-weight: 850;
+    }
+
+    /* Secondary Tabs */
+    .content-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .task-card, .quiz-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.8rem;
+      margin-top: 0.65rem;
+    }
+
+    .task-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .task-input {
+      min-height: 42px;
+      width: 9rem;
+      padding: 0 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 750;
+    }
+
+    .feedback-msg {
+      margin-top: 0.45rem;
+      font-weight: 750;
+      font-size: 0.9rem;
+    }
+
+    .feedback-ok { color: var(--teal); }
+    .feedback-err { color: var(--rose); }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .choice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .choice-chip:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .log-list {
+      margin-top: 0.7rem;
+      padding-left: 1.25rem;
+      max-height: 260px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+    }
+
+    .lab-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-shell" id="labShell">
+    <header class="lab-header">
+      <div>
+        <div class="brand-row">
+          <span><span class="brand-k">K</span><span class="brand-a1">A</span><span class="brand-a2">A</span>Lab · MathKAA</span>
+          <span class="brand-slogan" data-i18n="slogan">Kór. Analizle. Anıqla.</span>
+        </div>
+        <h1 class="lab-title" data-i18n="title">Bir aǵzalılar</h1>
+        <p class="lab-sub">
+          <span data-i18n="grade">7-klass</span> · <span>LAB-023</span> · <span data-i18n="subTag">Vizual úyretiw</span>
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" data-lang="kaa" aria-pressed="true">KAA</button>
+        <button type="button" class="btn" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" class="btn" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="btn" id="soundToggleBtn" aria-pressed="false" title="Sound">🔊</button>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false" title="Theme">🌙</button>
+        <button type="button" class="btn" id="fullScreenBtn" aria-pressed="false" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <nav class="lab-tablist" role="tablist" aria-label="LAB-023 tabs">
+      <button type="button" role="tab" id="tab-theory" aria-controls="panel-theory" aria-selected="false" tabindex="-1" data-i18n="tabTheory">Teoriya</button>
+      <button type="button" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="true" tabindex="0" data-i18n="tabSim">Simulyaciya</button>
+      <button type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1" data-i18n="tabExp">Eksperiment</button>
+      <button type="button" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false" tabindex="-1" data-i18n="tabTasks">Wazıypalar</button>
+      <button type="button" role="tab" id="tab-assess" aria-controls="panel-assess" aria-selected="false" tabindex="-1" data-i18n="tabAssess">Bahalaw</button>
+      <button type="button" role="tab" id="tab-teacher" aria-controls="panel-teacher" aria-selected="false" tabindex="-1" data-i18n="tabTeacher">Muǵallim</button>
+    </nav>
+
+    <!-- TAB 1: THEORY -->
+    <section id="panel-theory" class="card" role="tabpanel" aria-labelledby="tab-theory" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabTheory">Teoriya</h2>
+      <p data-i18n="theoryLead"></p>
+      <ul class="content-list">
+        <li><strong data-i18n="th1Title"></strong>: <span data-i18n="th1Body"></span></li>
+        <li><strong data-i18n="th2Title"></strong>: <span data-i18n="th2Body"></span></li>
+        <li>
+          <strong data-i18n="th3Title"></strong>: <span data-i18n="th3Body"></span>
+          <div class="math-row" style="margin-top:0.25rem;">
+            <span>x⁻² =</span>
+            <span class="frac-box" aria-label="1 over x squared">
+              <span class="frac-num">1</span>
+              <span class="frac-bar"></span>
+              <span class="frac-den">x²</span>
+            </span>
+          </div>
+        </li>
+        <li><strong data-i18n="th4Title"></strong>: <span data-i18n="th4Body"></span></li>
+      </ul>
+    </section>
+
+    <!-- TAB 2: SIMULATION (CLEAN VISUAL FOCUS) -->
+    <section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" tabindex="0">
+      <div class="sim-grid">
+        <!-- Parameters -->
+        <aside class="card">
+          <h2 class="card-head" data-i18n="controlsTitle">Parametrler</h2>
+
+          <div class="param-stack">
+            <div class="param-item">
+              <div class="param-top">
+                <label for="cNum" data-i18n="lblC">Koeffitsient c (−12…12)</label>
+                <span class="badge amber" id="cBadge">c = 4</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="cRange" min="-12" max="12" step="1" value="4">
+                <input type="number" id="cNum" min="-12" max="12" step="1" value="4">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="pNum" data-i18n="lblP">x dárejesi p (0…5)</label>
+                <span class="badge" id="pBadge">p = 3</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="pRange" min="0" max="5" step="1" value="3">
+                <input type="number" id="pNum" min="0" max="5" step="1" value="3">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="qNum" data-i18n="lblQ">y dárejesi q (0…4)</label>
+                <span class="badge teal" id="qBadge">q = 2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="qRange" min="0" max="4" step="1" value="2">
+                <input type="number" id="qNum" min="0" max="4" step="1" value="2">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider" data-i18n="m2Section">Ekinshi bir aǵzalı M₂</div>
+
+          <div class="param-stack">
+            <div class="param-item">
+              <div class="param-top">
+                <label for="dNum" data-i18n="lblD">Koeffitsient d (−12…12)</label>
+                <span class="badge amber" id="dBadge">d = 2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="dRange" min="-12" max="12" step="1" value="2">
+                <input type="number" id="dNum" min="-12" max="12" step="1" value="2">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="rNum" data-i18n="lblR">x dárejesi r (0…5)</label>
+                <span class="badge" id="rBadge">r = 3</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="rRange" min="0" max="5" step="1" value="3">
+                <input type="number" id="rNum" min="0" max="5" step="1" value="3">
+              </div>
+            </div>
+
+            <div class="param-item">
+              <div class="param-top">
+                <label for="sNum" data-i18n="lblS">y dárejesi s (0…4)</label>
+                <span class="badge teal" id="sBadge">s = 2</span>
+              </div>
+              <div class="param-inputs">
+                <input type="range" id="sRange" min="0" max="4" step="1" value="2">
+                <input type="number" id="sNum" min="0" max="4" step="1" value="2">
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn" id="undoBtn" data-i18n="undo">↶ Artqa</button>
+            <button type="button" class="btn" id="redoBtn" data-i18n="redo">↷ Aldıǵa</button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="reset">Qayta</button>
+            <button type="button" class="btn teal" id="randomBtn" data-i18n="random">Tosınanlı</button>
+          </div>
+
+          <div class="notice-box" id="rangeNotice" role="status" aria-live="polite"></div>
+        </aside>
+
+        <!-- Visual Models Column -->
+        <div>
+          <!-- Hero Monomial + Step Player -->
+          <div class="card">
+            <div class="monomial-hero">
+              <div class="monomial-expr" id="monomialHeroExpr"></div>
+              <div class="degree-pill" id="degreeHeroPill"></div>
+            </div>
+
+            <div class="player-bar">
+              <div class="player-top">
+                <div class="action-row" style="margin-top:0; align-items:center;">
+                  <button type="button" class="btn primary" id="playBtn">▶</button>
+                  <button type="button" class="btn" id="prevStepBtn">⏮</button>
+                  <button type="button" class="btn" id="nextStepBtn">⏭</button>
+                  <button type="button" class="btn" id="resetStepBtn">↺</button>
+                  <label for="speedSelect" class="brand-slogan" data-i18n="speedLabel">Tezlik:</label>
+                  <select id="speedSelect" class="select-box">
+                    <option value="1700">0.5x</option>
+                    <option value="1000" selected>1x</option>
+                    <option value="650">1.5x</option>
+                  </select>
+                </div>
+
+                <div class="step-chips" id="stepChips"></div>
+              </div>
+
+              <div class="step-readout" aria-live="polite">
+                <div id="stepText"></div>
+                <div class="math-row" id="stepFormula"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Model 1: Factor & Exponent Tile Model -->
+          <div class="card">
+            <h2 class="card-head">
+              <span data-i18n="model1Heading">1. Kóbeytiwshi hám dáreje plitkaları</span>
+              <span class="badge" id="stdFormBadge"></span>
+            </h2>
+            <svg id="factorTileSvg" class="visual-svg" viewBox="0 0 760 225" role="img" aria-label="Monomial factor and exponent tile model"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span><span data-i18n="legCoeff">Koeffitsient</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span><span data-i18n="legX">x kóbeytiwshileri</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#0d9488"></span><span data-i18n="legY">y kóbeytiwshileri</span></span>
+            </div>
+          </div>
+
+          <!-- Visual Model 2: Like-Terms & Product Visual Comparison -->
+          <div class="card">
+            <h2 class="card-head">
+              <span data-i18n="model2Heading">2. Uqsas bir aǵzalılar hám kóbeymesi</span>
+              <span class="badge teal" id="likeStatusBadge"></span>
+            </h2>
+            <svg id="likeCompareSvg" class="visual-svg" viewBox="0 0 760 215" role="img" aria-label="Like terms and product visual comparison"></svg>
+
+            <div class="compare-strip">
+              <div class="mini-stat">
+                <div class="mini-label" data-i18n="statM1">Birinshi M₁</div>
+                <div class="mini-val" id="statM1Val"></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-label" data-i18n="statM2">Ekinshi M₂</div>
+                <div class="mini-val" id="statM2Val"></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-label" data-i18n="statProd">Kóbeymesi M₁ · M₂</div>
+                <div class="mini-val" id="statProdVal"></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-label" data-i18n="statRecip">Keri dáreje (1 / xᵖ)</div>
+                <div class="mini-val" id="statRecipVal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="panel-exp" class="card" role="tabpanel" aria-labelledby="tab-exp" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabExp">Eksperiment</h2>
+      <p data-i18n="expLead"></p>
+      <div class="action-row">
+        <button type="button" class="btn primary" id="matchPowersBtn" data-i18n="matchPowersBtn">Uqsas qılıw (r=p, s=q)</button>
+        <button type="button" class="btn teal" id="recordTrialBtn" data-i18n="recordTrialBtn">Sınaqtı jazıw</button>
+        <button type="button" class="btn" id="clearTrialsBtn" data-i18n="clearTrialsBtn">Tazalaw</button>
+      </div>
+      <ol class="log-list" id="trialLogList"></ol>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="panel-tasks" class="card" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabTasks">Wazıypalar</h2>
+
+      <div class="task-card">
+        <div data-i18n="task1Prompt"></div>
+        <div class="task-row">
+          <label for="task1Ans" data-i18n="ansLabel">Juap:</label>
+          <input type="number" id="task1Ans" class="task-input">
+          <button type="button" class="btn primary" id="task1Btn" data-i18n="checkBtn">Tekseriw</button>
+        </div>
+        <div class="feedback-msg" id="task1Fb"></div>
+      </div>
+
+      <div class="task-card">
+        <div data-i18n="task2Prompt"></div>
+        <div class="task-row">
+          <label for="task2Ans" data-i18n="ansLabel">Juap:</label>
+          <input type="text" id="task2Ans" class="task-input" placeholder="12x5y3">
+          <button type="button" class="btn primary" id="task2Btn" data-i18n="checkBtn">Tekseriw</button>
+        </div>
+        <div class="feedback-msg" id="task2Fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="panel-assess" class="card" role="tabpanel" aria-labelledby="tab-assess" tabindex="0" hidden>
+      <h2 class="card-head">
+        <span data-i18n="tabAssess">Bahalaw</span>
+        <span class="badge teal" id="quizScoreBadge">0 / 5</span>
+      </h2>
+      <div id="quizList"></div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="panel-teacher" class="card" role="tabpanel" aria-labelledby="tab-teacher" tabindex="0" hidden>
+      <h2 class="card-head" data-i18n="tabTeacher">Muǵallim</h2>
+      <ul class="content-list">
+        <li data-i18n="teach1"></li>
+        <li data-i18n="teach2"></li>
+        <li data-i18n="teach3"></li>
+      </ul>
+    </section>
+
+    <footer class="lab-footer">
+      <div>
+        <strong>MathKAA</strong> · <span data-i18n="slogan">Kór. Analizle. Anıqla.</span> · <span>LAB-023</span>
+      </div>
+      <button type="button" class="btn" id="returnOriginBtn" data-i18n="returnBtn" hidden>Qaytıw</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         OFFLINE WEB AUDIO SOUND EFFECTS
+         ====================================================================== */
+      const SoundFX = (function () {
+        let ctx = null;
+        let muted = false;
+
+        function getCtx() {
+          if (muted) return null;
+          try {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            if (!ctx) ctx = new Ctor();
+            if (ctx.state === "suspended") ctx.resume().catch(function () {});
+            return ctx;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function tone(freq, dur, wave, gainPeak, delay) {
+          const c = getCtx();
+          if (!c) return;
+          try {
+            const t0 = c.currentTime + (delay || 0);
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = wave || "sine";
+            osc.frequency.setValueAtTime(freq, t0);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(gainPeak || 0.065, t0 + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(g);
+            g.connect(c.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
+          } catch (_err) {
+            // Ignore audio restrictions
+          }
+        }
+
+        return {
+          setMuted: function (m) { muted = Boolean(m); },
+          isMuted: function () { return muted; },
+          click: function () { tone(520, 0.045, "triangle", 0.05, 0); },
+          step: function (idx) { tone(410 + (idx || 0) * 75, 0.1, "sine", 0.065, 0); },
+          ok: function () {
+            tone(523.25, 0.12, "triangle", 0.075, 0);
+            tone(659.25, 0.12, "triangle", 0.075, 0.08);
+            tone(783.99, 0.18, "triangle", 0.085, 0.16);
+          },
+          err: function () {
+            tone(220, 0.14, "sawtooth", 0.055, 0);
+            tone(175, 0.17, "sawtooth", 0.055, 0.1);
+          }
+        };
+      })();
+
+      /* ======================================================================
+         LOCALIZATION DICTIONARY (KAA / UZ / RU)
+         ====================================================================== */
+      const TEXTS = {
+        kaa: {
+          title: "Bir aǵzalılar",
+          grade: "7-klass",
+          subTag: "Vizual úyretiw",
+          slogan: "Kór. Analizle. Anıqla.",
+          tabTheory: "Teoriya",
+          tabSim: "Simulyaciya",
+          tabExp: "Eksperiment",
+          tabTasks: "Wazıypalar",
+          tabAssess: "Bahalaw",
+          tabTeacher: "Muǵallim",
+          controlsTitle: "Parametrler",
+          lblC: "Koeffitsient c (−12…12)",
+          lblP: "x dárejesi p (0…5)",
+          lblQ: "y dárejesi q (0…4)",
+          m2Section: "Ekinshi bir aǵzalı M₂",
+          lblD: "Koeffitsient d (−12…12)",
+          lblR: "x dárejesi r (0…5)",
+          lblS: "y dárejesi s (0…4)",
+          undo: "↶ Artqa",
+          redo: "↷ Aldıǵa",
+          reset: "Qayta",
+          random: "Tosınanlı",
+          speedLabel: "Tezlik:",
+          playText: "Oynatıw",
+          pauseText: "Pauza",
+          model1Heading: "1. Kóbeytiwshi hám dáreje plitkaları",
+          legCoeff: "Koeffitsient",
+          legX: "x kóbeytiwshileri",
+          legY: "y kóbeytiwshileri",
+          model2Heading: "2. Uqsas bir aǵzalılar hám kóbeymesi",
+          likeYes: "Uqsas bir aǵzalılar ✓",
+          likeNo: "Uqsas emes",
+          statM1: "Birinshi M₁",
+          statM2: "Ekinshi M₂",
+          statProd: "Kóbeymesi M₁ · M₂",
+          statRecip: "Keri dáreje (1 / xᵖ)",
+          degreeLabel: "Dárejesi",
+          stepNames: [
+            "1-qádem: Koeffitsient hám hárip bólegi",
+            "2-qádem: Qaytalalanıwshı kóbeytiwshiler",
+            "3-qádem: Standart túri",
+            "4-qádem: Dáreje hám uqsaslıq"
+          ],
+          stepDescs: [
+            "Koeffitsient c hám x, y ózgeriwshilerin ajıratamız.",
+            "p dana x hám q dana y kóbeytiwshilerin jayamız.",
+            "Bir aǵzalını standart túrde jazamız.",
+            "Dárejesin (p + q) tabamız hám M₂ penen salıstıramız."
+          ],
+          theoryLead: "Bir aǵzalı — san, ózgeriwshi hám olardıń pútin oń dárejeleriniń kóbeymesi.",
+          th1Title: "Standart túr",
+          th1Body: "Aldın san koeffitsient, keyin álipbe tártibinde dárajesine kóterilgen ózgeriwshiler jazıladı.",
+          th2Title: "Bir aǵzalınıń dárejesi",
+          th2Body: "Standart túrdegi bir aǵzalınıń barlıq ózgeriwshileri dárejeleriniń qosındısı.",
+          th3Title: "Dáreje qásiyeti",
+          th3Body: "xᵖ · xʳ = xᵖ⁺ʳ; p = 0 bolǵanda x⁰ = 1.",
+          th4Title: "Uqsas bir aǵzalılar",
+          th4Body: "Ózgeriwshileri hám olardıń dárejeleri birdey bolǵan bir aǵzalılar.",
+          expLead: "M₁ hám M₂ bir aǵzalıların salıstırıp, uqsaslıq shártin baqlań.",
+          matchPowersBtn: "Uqsas qılıw (r=p, s=q)",
+          recordTrialBtn: "Sınaqtı jazıw",
+          clearTrialsBtn: "Tazalaw",
+          task1Prompt: "1. 3x²y³ bir aǵzalısınıń dárejesi neshege teń?",
+          task2Prompt: "2. 4x²y · 3x³y² kóbeymesin standart túrde jazıń (mısalı: 12x5y3).",
+          ansLabel: "Juap:",
+          checkBtn: "Tekseriw",
+          correctOk: "Durıs!",
+          checkErr: "Qayta tekseriń.",
+          teach1: "Koeffitsient plitkası menen x, y dáreje plitkaların qatar kórsetiń.",
+          teach2: "Uqsas bir aǵzalarda tek koeffitsientler ózgerip, dárejeler saqlanıwın atap ótiń.",
+          teach3: "Kóbeytkende dárejeler qosılatuǵının (xᵖ · xʳ = xᵖ⁺ʳ) ámelde kórsetiń.",
+          returnBtn: "Qaytıw",
+          rangeNotice: "San ruqsat etilgen aralıqqa keltirildi."
+        },
+        uz: {
+          title: "Birhadlar",
+          grade: "7-sinf",
+          subTag: "Vizual o‘qitish",
+          slogan: "Ko‘r. Tahlil qil. Aniqlа.",
+          tabTheory: "Nazariya",
+          tabSim: "Simulyatsiya",
+          tabExp: "Eksperiment",
+          tabTasks: "Topshiriqlar",
+          tabAssess: "Baholash",
+          tabTeacher: "O‘qituvchi",
+          controlsTitle: "Parametrlar",
+          lblC: "Koeffitsiyent c (−12…12)",
+          lblP: "x darajasi p (0…5)",
+          lblQ: "y darajasi q (0…4)",
+          m2Section: "Ikkinchi birhad M₂",
+          lblD: "Koeffitsiyent d (−12…12)",
+          lblR: "x darajasi r (0…5)",
+          lblS: "y darajasi s (0…4)",
+          undo: "↶ Ortga",
+          redo: "↷ Oldinga",
+          reset: "Qayta",
+          random: "Tasodifiy",
+          speedLabel: "Tezlik:",
+          playText: "Ijro",
+          pauseText: "Pauza",
+          model1Heading: "1. Ko‘paytuvchi va daraja plitalari",
+          legCoeff: "Koeffitsiyent",
+          legX: "x ko‘paytuvchilari",
+          legY: "y ko‘paytuvchilari",
+          model2Heading: "2. O‘xshash birhadlar va ko‘paytmasi",
+          likeYes: "O‘xshash birhadlar ✓",
+          likeNo: "O‘xshash emas",
+          statM1: "Birinchi M₁",
+          statM2: "Ikkinchi M₂",
+          statProd: "Ko‘paytmasi M₁ · M₂",
+          statRecip: "Teskari daraja (1 / xᵖ)",
+          degreeLabel: "Darajasi",
+          stepNames: [
+            "1-qadam: Koeffitsiyent va harf qismi",
+            "2-qadam: Takroriy ko‘paytuvchilar",
+            "3-qadam: Standart shakl",
+            "4-qadam: Daraja va o‘xshashlik"
+          ],
+          stepDescs: [
+            "Koeffitsiyent c hamda x, y o‘zgaruvchilarini ajratamiz.",
+            "p ta x va q ta y ko‘paytuvchisini yoyib ko‘rsatamiz.",
+            "Birhadni standart shaklda yozamiz.",
+            "Darajasini (p + q) topamiz va M₂ bilan solishtiramiz."
+          ],
+          theoryLead: "Birhad — son, o‘zgaruvchi va ularning butun natural darajalarining ko‘paytmasi.",
+          th1Title: "Standart shakl",
+          th1Body: "Avval son koeffitsiyent, so‘ng alifbo tartibida darajalangan o‘zgaruvchilar yoziladi.",
+          th2Title: "Birhad darajasi",
+          th2Body: "Standart shakldagi birhad o‘zgaruvchilari darajalarining yig‘indisi.",
+          th3Title: "Daraja xossasi",
+          th3Body: "xᵖ · xʳ = xᵖ⁺ʳ; p = 0 bo‘lganda x⁰ = 1.",
+          th4Title: "O‘xshash birhadlar",
+          th4Body: "O‘zgaruvchilari va ularning darajalari bir xil bo‘lgan birhadlar.",
+          expLead: "M₁ va M₂ birhadlarini solishtirib, o‘xshashlik shartini kuzating.",
+          matchPowersBtn: "O‘xshash qilish (r=p, s=q)",
+          recordTrialBtn: "Sinovni yozish",
+          clearTrialsBtn: "Tozalash",
+          task1Prompt: "1. 3x²y³ birhadning darajasi nechaga teng?",
+          task2Prompt: "2. 4x²y · 3x³y² ko‘paytmani standart shaklda yozing (masalan: 12x5y3).",
+          ansLabel: "Javob:",
+          checkBtn: "Tekshirish",
+          correctOk: "To‘g‘ri!",
+          checkErr: "Qayta tekshiring.",
+          teach1: "Koeffitsiyent plitasi bilan x, y daraja plitalarini yonma-yon ko‘rsating.",
+          teach2: "O‘xshash birhadlarda faqat koeffitsiyentlar o‘zgarib, darajalar bir xil qolishini ko‘rsating.",
+          teach3: "Ko‘paytirishda darajalar qo‘shilishini (xᵖ · xʳ = xᵖ⁺ʳ) namoyish eting.",
+          returnBtn: "Qaytish",
+          rangeNotice: "Son ruxsat etilgan oraliqqa keltirildi."
+        },
+        ru: {
+          title: "Одночлены",
+          grade: "7 класс",
+          subTag: "Визуальное обучение",
+          slogan: "Смотри. Анализируй. Определяй.",
+          tabTheory: "Теория",
+          tabSim: "Симуляция",
+          tabExp: "Эксперимент",
+          tabTasks: "Задания",
+          tabAssess: "Оценка",
+          tabTeacher: "Учителю",
+          controlsTitle: "Параметры",
+          lblC: "Коэффициент c (−12…12)",
+          lblP: "Степень x: p (0…5)",
+          lblQ: "Степень y: q (0…4)",
+          m2Section: "Второй одночлен M₂",
+          lblD: "Коэффициент d (−12…12)",
+          lblR: "Степень x: r (0…5)",
+          lblS: "Степень y: s (0…4)",
+          undo: "↶ Назад",
+          redo: "↷ Вперёд",
+          reset: "Сброс",
+          random: "Случайно",
+          speedLabel: "Скорость:",
+          playText: "Пуск",
+          pauseText: "Пауза",
+          model1Heading: "1. Плитки множителей и степеней",
+          legCoeff: "Коэффициент",
+          legX: "множители x",
+          legY: "множители y",
+          model2Heading: "2. Подобные одночлены и произведение",
+          likeYes: "Подобные одночлены ✓",
+          likeNo: "Не подобные",
+          statM1: "Первый M₁",
+          statM2: "Второй M₂",
+          statProd: "Произведение M₁ · M₂",
+          statRecip: "Обратная степень (1 / xᵖ)",
+          degreeLabel: "Степень",
+          stepNames: [
+            "Шаг 1: Коэффициент и буквенная часть",
+            "Шаг 2: Повторяющиеся множители",
+            "Шаг 3: Стандартный вид",
+            "Шаг 4: Степень и подобие"
+          ],
+          stepDescs: [
+            "Выделяем коэффициент c и переменные x, y.",
+            "Раскрываем p множителей x и q множителей y.",
+            "Записываем одночлен в стандартном виде.",
+            "Находим степень (p + q) и сравниваем с M₂."
+          ],
+          theoryLead: "Одночлен — произведение чисел, переменных и их натуральных степеней.",
+          th1Title: "Стандартный вид",
+          th1Body: "Сначала числовой коэффициент, затем переменные в алфавитном порядке со степенями.",
+          th2Title: "Степень одночлена",
+          th2Body: "Сумма показателей степеней всех переменных одночлена в стандартном виде.",
+          th3Title: "Свойство степеней",
+          th3Body: "xᵖ · xʳ = xᵖ⁺ʳ; при p = 0 имеем x⁰ = 1.",
+          th4Title: "Подобные одночлены",
+          th4Body: "Одночлены с одинаковыми переменными и одинаковыми степенями.",
+          expLead: "Сравнивайте M₁ и M₂ и наблюдайте признак подобных одночленов.",
+          matchPowersBtn: "Сделать подобными (r=p, s=q)",
+          recordTrialBtn: "Записать опыт",
+          clearTrialsBtn: "Очистить",
+          task1Prompt: "1. Чему равна степень одночлена 3x²y³?",
+          task2Prompt: "2. Запишите произведение 4x²y · 3x³y² в стандартном виде (например: 12x5y3).",
+          ansLabel: "Ответ:",
+          checkBtn: "Проверить",
+          correctOk: "Верно!",
+          checkErr: "Проверьте ещё раз.",
+          teach1: "Показывайте плитку коэффициента рядом с плитками степеней x и y.",
+          teach2: "Отмечайте, что у подобных одночленов совпадают степени переменных.",
+          teach3: "Показывайте сложение показателей при умножении (xᵖ · xʳ = xᵖ⁺ʳ).",
+          returnBtn: "Назад",
+          rangeNotice: "Число приведено к допустимому диапазону."
+        }
+      };
+
+      const QUIZ_ITEMS = {
+        kaa: [
+          ["5x³y² bir aǵzalısınıń koeffitsienti neshe?", ["5", "6", "3"], 0, "San koeffitsient 5."],
+          ["5x³y² bir aǵzalısınıń dárejesi neshe?", ["5", "6", "2"], 1, "3 + 2 = 5? Keshiresiz: 3 + 2 = 5!"],
+          ["4x²y hám −7x²y qanday bir aǵzalılar?", ["Uqsas bir aǵzalılar", "Uqsas emes", "Bólshekler"], 0, "x²y bólegi birdey."],
+          ["x² · x⁴ kóbeymesi neshege teń?", ["x⁶", "x⁸", "2x⁶"], 0, "2 + 4 = 6 ⇒ x⁶."],
+          ["x⁰ (x ≠ 0) neshege teń?", ["1", "0", "x"], 0, "Nol emes sannan nol dárejesi 1 ge teń."]
+        ],
+        uz: [
+          ["5x³y² birhadning koeffitsiyenti nechaga teng?", ["5", "6", "3"], 0, "Sonli koeffitsiyent 5."],
+          ["5x³y² birhadning darajasi nechaga teng?", ["5", "6", "2"], 0, "3 + 2 = 5."],
+          ["4x²y va −7x²y qanday birhadlar?", ["O‘xshash birhadlar", "O‘xshash emas", "Kasrlar"], 0, "x²y qismi bir xil."],
+          ["x² · x⁴ ko‘paytmasi nechaga teng?", ["x⁶", "x⁸", "2x⁶"], 0, "2 + 4 = 6 ⇒ x⁶."],
+          ["x⁰ (x ≠ 0) nechaga teng?", ["1", "0", "x"], 0, "Noldan farqli sonning nol darajasi 1 ga teng."]
+        ],
+        ru: [
+          ["Чему равен коэффициент одночлена 5x³y²?", ["5", "6", "3"], 0, "Числовой коэффициент равен 5."],
+          ["Чему равна степень одночлена 5x³y²?", ["5", "6", "2"], 0, "3 + 2 = 5."],
+          ["Какие это одночлены: 4x²y и −7x²y?", ["Подобные", "Не подобные", "Дроби"], 0, "Буквенная часть x²y одинакова."],
+          ["Чему равно произведение x² · x⁴?", ["x⁶", "x⁸", "2x⁶"], 0, "2 + 4 = 6 ⇒ x⁶."],
+          ["Чему равно x⁰ при x ≠ 0?", ["1", "0", "x"], 0, "Любое число в нулевой степени равно 1."]
+        ]
+      };
+
+      // Fix Karakalpak item 2 explanation cleanly
+      QUIZ_ITEMS.kaa[1][3] = "3 + 2 = 5.";
+
+      /* ======================================================================
+         MONOMIAL ALGEBRA ENGINE & FRACTION DOM BUILDER
+         ====================================================================== */
+      const DEFAULTS = Object.freeze({
+        c: 4, p: 3, q: 2,
+        d: 2, r: 3, s: 2
+      });
+
+      function clampInt(v, min, max, fallback) {
+        const n = Number(v);
+        if (!Number.isInteger(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function toSup(n) {
+        const map = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+        return String(n).split("").map(function (ch) { return map[ch] || ch; }).join("");
+      }
+
+      function formatVarPower(sym, exp) {
+        if (exp === 0) return "";
+        if (exp === 1) return sym;
+        return sym + toSup(exp);
+      }
+
+      function formatMonomial(coeff, expX, expY) {
+        if (coeff === 0) return "0";
+        const vx = formatVarPower("x", expX);
+        const vy = formatVarPower("y", expY);
+        const vars = vx + vy;
+        if (!vars) return String(coeff);
+        if (coeff === 1) return vars;
+        if (coeff === -1) return "−" + vars;
+        return String(coeff) + vars;
+      }
+
+      function buildFractionEl(numStr, denStr, ariaLabel) {
+        const box = document.createElement("span");
+        box.className = "frac-box";
+        if (ariaLabel) box.setAttribute("aria-label", ariaLabel);
+
+        const num = document.createElement("span");
+        num.className = "frac-num";
+        num.textContent = numStr;
+
+        const bar = document.createElement("span");
+        bar.className = "frac-bar";
+        bar.setAttribute("aria-hidden", "true");
+
+        const den = document.createElement("span");
+        den.className = "frac-den";
+        den.textContent = denStr;
+
+        box.append(num, bar, den);
+        return box;
+      }
+
+      function computeMonomials(st) {
+        const m1Str = formatMonomial(st.c, st.p, st.q);
+        const m2Str = formatMonomial(st.d, st.r, st.s);
+        const deg1 = st.p + st.q;
+        const deg2 = st.r + st.s;
+        const isLike = (st.p === st.r) && (st.q === st.s) && st.c !== 0 && st.d !== 0;
+
+        const prodCoeff = st.c * st.d;
+        const prodP = st.p + st.r;
+        const prodQ = st.q + st.s;
+        const prodStr = formatMonomial(prodCoeff, prodP, prodQ);
+        const prodDeg = prodP + prodQ;
+
+        return {
+          c: st.c, p: st.p, q: st.q,
+          d: st.d, r: st.r, s: st.s,
+          m1Str: m1Str,
+          m2Str: m2Str,
+          deg1: deg1,
+          deg2: deg2,
+          isLike: isLike,
+          prodCoeff: prodCoeff,
+          prodP: prodP,
+          prodQ: prodQ,
+          prodStr: prodStr,
+          prodDeg: prodDeg
+        };
+      }
+
+      /* ======================================================================
+         SVG VISUAL MODELS (CLEAN & SPACIOUS)
+         ====================================================================== */
+      function svgEl(tag, attrs) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          node.setAttribute(k, String(attrs[k]));
+        });
+        return node;
+      }
+
+      function renderFactorTileSvg(m, lang) {
+        const svg = document.getElementById("factorTileSvg");
+        if (!svg) return;
+        svg.replaceChildren();
+
+        const cs = getComputedStyle(document.documentElement);
+        const textCol = cs.getPropertyValue("--text").trim() || "#0f172a";
+        const mutedCol = cs.getPropertyValue("--muted").trim() || "#475569";
+        const surfCol = cs.getPropertyValue("--surface").trim() || "#ffffff";
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const gCoeff = svgEl("g", { id: "g-coeff" });
+        const gX = svgEl("g", { id: "g-x" });
+        const gY = svgEl("g", { id: "g-y" });
+        svg.append(gCoeff, gX, gY);
+
+        const topLbl = svgEl("text", {
+          x: 20, y: 26, fill: textCol, "font-size": 13, "font-weight": 800
+        });
+        topLbl.textContent = `M₁ = ${m.m1Str}   (${t.degreeLabel}: ${m.deg1})`;
+        svg.appendChild(topLbl);
+
+        // Coefficient block
+        gCoeff.appendChild(svgEl("rect", {
+          x: 20, y: 52, width: 92, height: 64, rx: 10,
+          fill: "#f59e0b", stroke: surfCol, "stroke-width": 2
+        }));
+        const cTxt = svgEl("text", {
+          x: 66, y: 90, fill: "#0f172a", "font-size": 20, "font-weight": 900, "text-anchor": "middle"
+        });
+        cTxt.textContent = String(m.c);
+        gCoeff.appendChild(cTxt);
+
+        // x tiles (p copies)
+        let curX = 136;
+        for (let i = 0; i < m.p; i++) {
+          gX.appendChild(svgEl("rect", {
+            x: curX, y: 52, width: 58, height: 64, rx: 9,
+            fill: "#2563eb", stroke: surfCol, "stroke-width": 2
+          }));
+          const xLbl = svgEl("text", {
+            x: curX + 29, y: 90, fill: "#ffffff", "font-size": 18, "font-weight": 850, "text-anchor": "middle"
+          });
+          xLbl.textContent = "x";
+          gX.appendChild(xLbl);
+          curX += 66;
+        }
+
+        // y tiles (q copies)
+        for (let j = 0; j < m.q; j++) {
+          gY.appendChild(svgEl("rect", {
+            x: curX, y: 52, width: 58, height: 64, rx: 9,
+            fill: "#0d9488", stroke: surfCol, "stroke-width": 2
+          }));
+          const yLbl = svgEl("text", {
+            x: curX + 29, y: 90, fill: "#ffffff", "font-size": 18, "font-weight": 850, "text-anchor": "middle"
+          });
+          yLbl.textContent = "y";
+          gY.appendChild(yLbl);
+          curX += 66;
+        }
+
+        const foot = svgEl("text", {
+          x: 20, y: 162, fill: mutedCol, "font-size": 13, "font-weight": 750
+        });
+        foot.textContent = `${t.legCoeff}: ${m.c}  |  ${t.legX}: ${m.p}  |  ${t.legY}: ${m.q}  |  ${t.degreeLabel}: ${m.p} + ${m.q} = ${m.deg1}`;
+        svg.appendChild(foot);
+      }
+
+      function renderLikeCompareSvg(m, lang) {
+        const svg = document.getElementById("likeCompareSvg");
+        if (!svg) return;
+        svg.replaceChildren();
+
+        const cs = getComputedStyle(document.documentElement);
+        const textCol = cs.getPropertyValue("--text").trim() || "#0f172a";
+        const mutedCol = cs.getPropertyValue("--muted").trim() || "#475569";
+        const surfCol = cs.getPropertyValue("--surface").trim() || "#ffffff";
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const gCards = svgEl("g", { id: "g-compare-cards" });
+        svg.appendChild(gCards);
+
+        // Card 1: M1
+        gCards.appendChild(svgEl("rect", {
+          x: 20, y: 24, width: 225, height: 165, rx: 12,
+          fill: surfCol, stroke: "#2563eb", "stroke-width": 2
+        }));
+        const tM1 = svgEl("text", { x: 132, y: 56, fill: "#2563eb", "font-size": 13, "font-weight": 850, "text-anchor": "middle" });
+        tM1.textContent = t.statM1;
+        const vM1 = svgEl("text", { x: 132, y: 98, fill: textCol, "font-size": 24, "font-weight": 900, "text-anchor": "middle" });
+        vM1.textContent = m.m1Str;
+        const dM1 = svgEl("text", { x: 132, y: 135, fill: mutedCol, "font-size": 13, "font-weight": 750, "text-anchor": "middle" });
+        dM1.textContent = `x${toSup(m.p)} y${toSup(m.q)}  ·  ${t.degreeLabel} ${m.deg1}`;
+        gCards.append(tM1, vM1, dM1);
+
+        // Card 2: M2
+        gCards.appendChild(svgEl("rect", {
+          x: 267, y: 24, width: 225, height: 165, rx: 12,
+          fill: surfCol, stroke: m.isLike ? "#0d9488" : "#f59e0b", "stroke-width": 2
+        }));
+        const tM2 = svgEl("text", { x: 379, y: 56, fill: m.isLike ? "#0d9488" : "#f59e0b", "font-size": 13, "font-weight": 850, "text-anchor": "middle" });
+        tM2.textContent = t.statM2;
+        const vM2 = svgEl("text", { x: 379, y: 98, fill: textCol, "font-size": 24, "font-weight": 900, "text-anchor": "middle" });
+        vM2.textContent = m.m2Str;
+        const dM2 = svgEl("text", { x: 379, y: 135, fill: mutedCol, "font-size": 13, "font-weight": 750, "text-anchor": "middle" });
+        dM2.textContent = `x${toSup(m.r)} y${toSup(m.s)}  ·  ${m.isLike ? t.likeYes : t.likeNo}`;
+        gCards.append(tM2, vM2, dM2);
+
+        // Card 3: Product M1 * M2
+        gCards.appendChild(svgEl("rect", {
+          x: 514, y: 24, width: 226, height: 165, rx: 12,
+          fill: surfCol, stroke: "#0d9488", "stroke-width": 2
+        }));
+        const tPr = svgEl("text", { x: 627, y: 56, fill: "#0d9488", "font-size": 13, "font-weight": 850, "text-anchor": "middle" });
+        tPr.textContent = t.statProd;
+        const vPr = svgEl("text", { x: 627, y: 98, fill: textCol, "font-size": 24, "font-weight": 900, "text-anchor": "middle" });
+        vPr.textContent = m.prodStr;
+        const dPr = svgEl("text", { x: 627, y: 135, fill: mutedCol, "font-size": 13, "font-weight": 750, "text-anchor": "middle" });
+        dPr.textContent = `${t.degreeLabel}: ${m.prodDeg}`;
+        gCards.append(tPr, vPr, dPr);
+      }
+
+      /* ======================================================================
+         ANIMATION PLAYER, STATE, TABS, QUIZ & INTEGRATION
+         ====================================================================== */
+      let state = Object.assign({}, DEFAULTS);
+      let lang = "kaa";
+      let stepIdx = 0;
+      let playTimer = null;
+      const undoStack = [];
+      const redoStack = [];
+      const trials = [];
+      const quizAnswers = new Map();
+
+      function stopPlay() {
+        if (playTimer !== null) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+      }
+
+      function getSpeed() {
+        const sel = document.getElementById("speedSelect");
+        const v = Number(sel && sel.value);
+        return Number.isFinite(v) && v >= 250 ? v : 1000;
+      }
+
+      function renderPlayer(m) {
+        const t = TEXTS[lang] || TEXTS.kaa;
+        const chips = document.getElementById("stepChips");
+        if (chips) {
+          chips.replaceChildren();
+          t.stepNames.forEach(function (label, idx) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "step-chip";
+            btn.textContent = label;
+            if (idx === stepIdx) btn.setAttribute("aria-current", "step");
+            btn.addEventListener("click", function () {
+              stopPlay();
+              stepIdx = idx;
+              SoundFX.step(idx);
+              renderAll(false);
+            });
+            chips.appendChild(btn);
+          });
+        }
+
+        const txtEl = document.getElementById("stepText");
+        const formEl = document.getElementById("stepFormula");
+        const playBtn = document.getElementById("playBtn");
+
+        if (txtEl) txtEl.textContent = t.stepDescs[stepIdx] || "";
+        if (formEl) {
+          formEl.replaceChildren();
+          if (stepIdx === 0) {
+            formEl.textContent = `c = ${m.c},  x, y`;
+          } else if (stepIdx === 1) {
+            const xList = Array(m.p).fill("x").join(" · ");
+            const yList = Array(m.q).fill("y").join(" · ");
+            const combined = [xList, yList].filter(Boolean).join(" · ") || "1";
+            formEl.textContent = `${m.c} · ${combined}`;
+          } else if (stepIdx === 2) {
+            formEl.textContent = `M₁ = ${m.m1Str}`;
+          } else {
+            formEl.textContent = `${t.degreeLabel}: ${m.deg1}  ·  ${m.isLike ? t.likeYes : t.likeNo}`;
+          }
+        }
+
+        if (playBtn) {
+          playBtn.textContent = playTimer ? `⏸ ${t.pauseText}` : `▶ ${t.playText}`;
+        }
+      }
+
+      function syncInputs() {
+        ["c", "p", "q", "d", "r", "s"].forEach(function (k) {
+          const rng = document.getElementById(k + "Range");
+          const num = document.getElementById(k + "Num");
+          const badge = document.getElementById(k + "Badge");
+          if (rng) rng.value = String(state[k]);
+          if (num) num.value = String(state[k]);
+          if (badge) badge.textContent = `${k} = ${state[k]}`;
+        });
+      }
+
+      function renderTrials() {
+        const list = document.getElementById("trialLogList");
+        if (!list) return;
+        list.replaceChildren();
+        trials.forEach(function (entry) {
+          const li = document.createElement("li");
+          li.textContent = entry;
+          list.appendChild(li);
+        });
+      }
+
+      function renderAll(doSync) {
+        if (doSync !== false) syncInputs();
+        const m = computeMonomials(state);
+        const t = TEXTS[lang] || TEXTS.kaa;
+
+        const heroExpr = document.getElementById("monomialHeroExpr");
+        if (heroExpr) {
+          heroExpr.replaceChildren();
+          const s = document.createElement("span");
+          s.textContent = `M₁ = ${m.m1Str}`;
+          heroExpr.appendChild(s);
+          if (m.c < 0) {
+            heroExpr.appendChild(buildFractionEl("1", formatMonomial(Math.abs(m.c), m.p, m.q) || "1", "reciprocal"));
+          }
+        }
+
+        const degPill = document.getElementById("degreeHeroPill");
+        if (degPill) degPill.textContent = `${t.degreeLabel}: ${m.deg1}`;
+
+        const stdBadge = document.getElementById("stdFormBadge");
+        if (stdBadge) stdBadge.textContent = m.m1Str;
+
+        const likeBadge = document.getElementById("likeStatusBadge");
+        if (likeBadge) likeBadge.textContent = m.isLike ? t.likeYes : t.likeNo;
+
+        const stat1 = document.getElementById("statM1Val");
+        const stat2 = document.getElementById("statM2Val");
+        const statP = document.getElementById("statProdVal");
+        const statR = document.getElementById("statRecipVal");
+        if (stat1) stat1.textContent = m.m1Str;
+        if (stat2) stat2.textContent = m.m2Str;
+        if (statP) statP.textContent = m.prodStr;
+        if (statR) {
+          statR.replaceChildren();
+          if (m.p > 0) {
+            statR.appendChild(buildFractionEl("1", "x" + toSup(m.p), "1 over x to power p"));
+          } else {
+            statR.textContent = "1";
+          }
+        }
+
+        document.getElementById("undoBtn").disabled = undoStack.length === 0;
+        document.getElementById("redoBtn").disabled = redoStack.length === 0;
+
+        renderPlayer(m);
+        renderFactorTileSvg(m, lang);
+        renderLikeCompareSvg(m, lang);
+        renderTrials();
+      }
+
+      function normalizeState(raw) {
+        return {
+          c: clampInt(raw.c, -12, 12, DEFAULTS.c),
+          p: clampInt(raw.p, 0, 5, DEFAULTS.p),
+          q: clampInt(raw.q, 0, 4, DEFAULTS.q),
+          d: clampInt(raw.d, -12, 12, DEFAULTS.d),
+          r: clampInt(raw.r, 0, 5, DEFAULTS.r),
+          s: clampInt(raw.s, 0, 4, DEFAULTS.s)
+        };
+      }
+
+      function commitState(nextRaw, playSound) {
+        const next = normalizeState(nextRaw);
+        undoStack.push(Object.assign({}, state));
+        if (undoStack.length > 60) undoStack.shift();
+        redoStack.length = 0;
+        state = next;
+        const notice = document.getElementById("rangeNotice");
+        if (notice) notice.textContent = "";
+        if (playSound) SoundFX.click();
+        renderAll(true);
+      }
+
+      function renderQuiz() {
+        const wrap = document.getElementById("quizList");
+        const badge = document.getElementById("quizScoreBadge");
+        if (!wrap) return;
+        const items = QUIZ_ITEMS[lang] || QUIZ_ITEMS.kaa;
+        wrap.replaceChildren();
+
+        let score = 0;
+        items.forEach(function (item, idx) {
+          const card = document.createElement("div");
+          card.className = "quiz-card";
+
+          const h3 = document.createElement("div");
+          h3.style.fontWeight = "800";
+          h3.textContent = `${idx + 1}. ${item[0]}`;
+          card.appendChild(h3);
+
+          const group = document.createElement("div");
+          group.className = "choice-group";
+
+          const fb = document.createElement("div");
+          fb.className = "feedback-msg";
+
+          item[1].forEach(function (opt, oIdx) {
+            const lbl = document.createElement("label");
+            lbl.className = "choice-chip";
+            const inp = document.createElement("input");
+            inp.type = "radio";
+            inp.name = "lab023-q-" + idx;
+            inp.checked = quizAnswers.get(idx) === oIdx;
+            inp.addEventListener("change", function () {
+              quizAnswers.set(idx, oIdx);
+              renderQuiz();
+              if (oIdx === item[2]) SoundFX.ok();
+              else SoundFX.err();
+            });
+            lbl.append(inp, document.createTextNode(opt));
+            group.appendChild(lbl);
+          });
+
+          if (quizAnswers.has(idx)) {
+            const chosen = quizAnswers.get(idx);
+            if (chosen === item[2]) {
+              score += 1;
+              fb.textContent = "✓ " + item[3];
+              fb.className = "feedback-msg feedback-ok";
+            } else {
+              fb.textContent = "✗ " + item[3];
+              fb.className = "feedback-msg feedback-err";
+            }
+          }
+
+          card.append(group, fb);
+          wrap.appendChild(card);
+        });
+
+        if (badge) badge.textContent = `${score} / ${items.length}`;
+      }
+
+      function applyLang(nextLang) {
+        lang = TEXTS[nextLang] ? nextLang : "kaa";
+        const t = TEXTS[lang];
+        document.documentElement.lang = lang;
+        document.title = `${t.title} · MathKAA LAB-023`;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const k = el.getAttribute("data-i18n");
+          if (t[k] !== undefined && typeof t[k] === "string") {
+            el.textContent = t[k];
+          }
+        });
+
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+        });
+
+        renderQuiz();
+        renderAll(false);
+      }
+
+      function applyTheme(nextTheme) {
+        const mode = nextTheme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          const isDark = mode === "dark";
+          btn.textContent = isDark ? "☀️" : "🌙";
+          btn.setAttribute("aria-pressed", String(isDark));
+        }
+        renderAll(false);
+      }
+
+      function initTabs() {
+        const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function selectTab(target) {
+          tabs.forEach(function (tb) {
+            const active = tb === target;
+            tb.setAttribute("aria-selected", String(active));
+            tb.tabIndex = active ? 0 : -1;
+            const panel = document.getElementById(tb.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !active;
+          });
+          SoundFX.click();
+        }
+        tabs.forEach(function (tb, idx) {
+          tb.addEventListener("click", function () { selectTab(tb); });
+          tb.addEventListener("keydown", function (ev) {
+            let nextIdx = null;
+            if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+            else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (ev.key === "Home") nextIdx = 0;
+            else if (ev.key === "End") nextIdx = tabs.length - 1;
+            if (nextIdx !== null) {
+              ev.preventDefault();
+              selectTab(tabs[nextIdx]);
+              tabs[nextIdx].focus();
+            }
+          });
+        });
+      }
+
+      function initLab() {
+        const qs = new URLSearchParams(window.location.search || "");
+        const qLang = qs.get("lang");
+        const qTheme = qs.get("theme");
+        if (qLang && TEXTS[qLang]) lang = qLang;
+        applyTheme(qTheme === "dark" ? "dark" : "light");
+
+        initTabs();
+
+        const bounds = {
+          c: [-12, 12], p: [0, 5], q: [0, 4],
+          d: [-12, 12], r: [0, 5], s: [0, 4]
+        };
+
+        ["c", "p", "q", "d", "r", "s"].forEach(function (key) {
+          const rng = document.getElementById(key + "Range");
+          const num = document.getElementById(key + "Num");
+          if (rng) {
+            rng.addEventListener("input", function () {
+              commitState(Object.assign({}, state, { [key]: Number(rng.value) }), true);
+            });
+          }
+          if (num) {
+            num.addEventListener("change", function () {
+              const raw = Number(num.value);
+              const b = bounds[key];
+              if (!Number.isInteger(raw) || raw < b[0] || raw > b[1]) {
+                const notice = document.getElementById("rangeNotice");
+                if (notice) notice.textContent = (TEXTS[lang] || TEXTS.kaa).rangeNotice;
+                SoundFX.err();
+              }
+              commitState(Object.assign({}, state, { [key]: raw }), true);
+            });
+          }
+        });
+
+        document.getElementById("undoBtn").addEventListener("click", function () {
+          if (!undoStack.length) return;
+          stopPlay();
+          redoStack.push(Object.assign({}, state));
+          state = undoStack.pop();
+          SoundFX.click();
+          renderAll(true);
+        });
+
+        document.getElementById("redoBtn").addEventListener("click", function () {
+          if (!redoStack.length) return;
+          stopPlay();
+          undoStack.push(Object.assign({}, state));
+          state = redoStack.pop();
+          SoundFX.click();
+          renderAll(true);
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 0;
+          commitState(DEFAULTS, true);
+        });
+
+        document.getElementById("randomBtn").addEventListener("click", function () {
+          stopPlay();
+          const randInt = function (lo, hi) { return Math.floor(Math.random() * (hi - lo + 1)) + lo; };
+          commitState({
+            c: randInt(-12, 12), p: randInt(0, 5), q: randInt(0, 4),
+            d: randInt(-12, 12), r: randInt(0, 5), s: randInt(0, 4)
+          }, true);
+        });
+
+        // Player controls
+        document.getElementById("playBtn").addEventListener("click", function () {
+          if (playTimer !== null) {
+            stopPlay();
+            renderAll(false);
+            return;
+          }
+          SoundFX.click();
+          playTimer = setInterval(function () {
+            if (stepIdx < 3) {
+              stepIdx += 1;
+              SoundFX.step(stepIdx);
+              renderAll(false);
+            } else {
+              stopPlay();
+              SoundFX.ok();
+              renderAll(false);
+            }
+          }, getSpeed());
+          renderAll(false);
+        });
+
+        document.getElementById("prevStepBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = Math.max(0, stepIdx - 1);
+          SoundFX.step(stepIdx);
+          renderAll(false);
+        });
+
+        document.getElementById("nextStepBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = Math.min(3, stepIdx + 1);
+          SoundFX.step(stepIdx);
+          renderAll(false);
+        });
+
+        document.getElementById("resetStepBtn").addEventListener("click", function () {
+          stopPlay();
+          stepIdx = 0;
+          SoundFX.click();
+          renderAll(false);
+        });
+
+        document.getElementById("speedSelect").addEventListener("change", function () {
+          SoundFX.click();
+          if (playTimer !== null) {
+            stopPlay();
+            playTimer = setInterval(function () {
+              if (stepIdx < 3) {
+                stepIdx += 1;
+                SoundFX.step(stepIdx);
+                renderAll(false);
+              } else {
+                stopPlay();
+                SoundFX.ok();
+                renderAll(false);
+              }
+            }, getSpeed());
+          }
+        });
+
+        // Experiment actions
+        document.getElementById("matchPowersBtn").addEventListener("click", function () {
+          commitState(Object.assign({}, state, { r: state.p, s: state.q }), true);
+          SoundFX.ok();
+        });
+
+        document.getElementById("recordTrialBtn").addEventListener("click", function () {
+          const m = computeMonomials(state);
+          trials.unshift(`M₁ = ${m.m1Str} (deg ${m.deg1}), M₂ = ${m.m2Str} (deg ${m.deg2}) · M₁·M₂ = ${m.prodStr}`);
+          renderTrials();
+          SoundFX.ok();
+        });
+
+        document.getElementById("clearTrialsBtn").addEventListener("click", function () {
+          trials.length = 0;
+          renderTrials();
+          SoundFX.click();
+        });
+
+        // Tasks check
+        document.getElementById("task1Btn").addEventListener("click", function () {
+          const val = Number(document.getElementById("task1Ans").value);
+          const fb = document.getElementById("task1Fb");
+          const t = TEXTS[lang] || TEXTS.kaa;
+          if (val === 5) {
+            fb.textContent = "✓ " + t.correctOk + " (2 + 3 = 5)";
+            fb.className = "feedback-msg feedback-ok";
+            SoundFX.ok();
+          } else {
+            fb.textContent = "✗ " + t.checkErr + " (5)";
+            fb.className = "feedback-msg feedback-err";
+            SoundFX.err();
+          }
+        });
+
+        document.getElementById("task2Btn").addEventListener("click", function () {
+          const raw = String(document.getElementById("task2Ans").value || "").replace(/\s+/g, "").toLowerCase();
+          const fb = document.getElementById("task2Fb");
+          const t = TEXTS[lang] || TEXTS.kaa;
+          if (raw === "12x5y3" || raw === "12x⁵y³") {
+            fb.textContent = "✓ " + t.correctOk + " (12x⁵y³)";
+            fb.className = "feedback-msg feedback-ok";
+            SoundFX.ok();
+          } else {
+            fb.textContent = "✗ " + t.checkErr + " (12x⁵y³)";
+            fb.className = "feedback-msg feedback-err";
+            SoundFX.err();
+          }
+        });
+
+        // Language, Sound, Theme, Fullscreen & postMessage
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            SoundFX.click();
+            applyLang(btn.getAttribute("data-lang") || "kaa");
+          });
+        });
+
+        const soundBtn = document.getElementById("soundToggleBtn");
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            const nextM = !SoundFX.isMuted();
+            SoundFX.setMuted(nextM);
+            soundBtn.textContent = nextM ? "🔇" : "🔊";
+            soundBtn.setAttribute("aria-pressed", String(nextM));
+            if (!nextM) SoundFX.click();
+          });
+        }
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            const cur = document.documentElement.getAttribute("data-theme");
+            applyTheme(cur === "dark" ? "light" : "dark");
+            SoundFX.click();
+          });
+        }
+
+        const fsBtn = document.getElementById("fullScreenBtn");
+        if (fsBtn) {
+          fsBtn.addEventListener("click", function () {
+            const shell = document.getElementById("labShell");
+            SoundFX.click();
+            if (document.fullscreenElement) {
+              document.exitFullscreen().catch(function () {});
+              if (shell) shell.classList.remove("is-maximized");
+            } else if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(function () {
+                if (shell) shell.classList.toggle("is-maximized");
+              });
+            } else if (shell) {
+              shell.classList.toggle("is-maximized");
+            }
+          });
+        }
+
+        const embedded = window.parent && window.parent !== window;
+        const retBtn = document.getElementById("returnOriginBtn");
+        if (retBtn) {
+          retBtn.hidden = !embedded;
+          retBtn.addEventListener("click", function () {
+            if (embedded) {
+              const origin = window.location.origin === "null" ? "*" : window.location.origin;
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-023" }, origin);
+            }
+          });
+        }
+
+        window.addEventListener("message", function (event) {
+          if (event.origin && window.location.origin !== "null" && event.origin !== window.location.origin) {
+            return;
+          }
+          const msg = event.data;
+          if (!msg || typeof msg !== "object") return;
+          if (msg.type === "setLang" && TEXTS[msg.lang]) {
+            applyLang(msg.lang);
+          } else if (msg.type === "setTheme" && (msg.theme === "light" || msg.theme === "dark")) {
+            applyTheme(msg.theme);
+          }
+        });
+
+        applyLang(lang);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLab);
+      } else {
+        initLab();
+      }
+    })();
+  </script>
+</body>
+</html>
