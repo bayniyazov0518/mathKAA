@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## Current handoff — ORAY-001 Compact Interactive Hero
+
+Antigravity reconciled `ORAY-001` (`KAAOray v3.1.0`) onto `origin/main` (`b60f06c651712df1f2fc2949836daf43ae65392f`, post-ASM-002) on local branch `antigravity/oray-001-integrated` in `D:/Antigravity/MathKAA/mathKAA`. All ASM-002 functionality is preserved intact (`1028` locale keys in KAA/UZ/RU parity). Fresh integrated QA passed **210/210** automated checks (105 platform Chrome, 20 KAASınaw Chrome, 14 KAABaha Chrome, 9 ORAY-001 Chrome, 5 ORAY-001 unit / 100-puzzle audit, 36 unit, 5 lab math, 10 static, 5 workspace, `git diff --check`). `tests/assessment-browser.mjs` failed with a pre-existing upstream ASM-002 fixture defect (`media.mjs` missing from allowlist regex), independently reproduced on pristine `b60f06c` and recorded as separate follow-up `QA-001`. Uncommitted; awaiting owner commit approval. See [ORAY-001 QA report](docs/ai/ORAY-001.md) and [integration guide](modules/kaa-oray/INTEGRATION.md).
+
 ## Current handoff — ASM-002
 
 Codex isolated `codex/asm-002-assessment-authoring` from `92d2036fd6f5255161f79193c4c86ae9aa94f8a9`. Changes cover the KAASınaw authoring views, controller and styles, shared assessment validation and rendering, KAABaha review, three locales, and focused tests. Authors can save and add a question or save and move to a neighboring question. Questions and choice options support formula templates, live preview and optional raster images with descriptions. Images are capped at 192 KiB each and 1 MiB of encoded images per test. Existing package version and scoring engine are retained. Browser quota still limits the number of image-heavy attempts stored locally.

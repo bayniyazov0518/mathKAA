@@ -2,6 +2,12 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — ORAY-001 Compact Interactive Hero
+
+- Antigravity, 2026-12-11. Branch `antigravity/oray-001-integrated` in `D:/Antigravity/MathKAA/mathKAA`, integrated baseline `origin/main` (`b60f06c651712df1f2fc2949836daf43ae65392f`, post-ASM-002). Uncommitted; ready for commit approval.
+- Upgraded only `#mkShowcaseCard` (`KAAOray v3.1.0`) with Math Explorer (10 verified active KAALab/KAAQural models + linear fallback) and Math Challenge (100 validated puzzles, 9 categories, `34/33/33` grades, 60s timer + untimed, duplicate `+0`, `mk_oray_challenge_v1` via `MathKAAStorage`, 360px tab delta reduced `105px → 10px`). All ASM-002 features and `1028` locale keys preserved in parity.
+- Fresh integrated QA: **210 passed** (105 platform Chrome, 20 KAASınaw Chrome, 14 KAABaha Chrome, 9 ORAY-001 Chrome, 5 ORAY-001 unit / 100-puzzle audit, 36 unit, 5 lab math, 10 static, 5 workspace, `git diff --check`); **1 failed** (`tests/assessment-browser.mjs`, confirmed pre-existing on pristine `b60f06c` — missing `media.mjs` allowlist entry, proposed as `QA-001`). See [ORAY-001 QA](ORAY-001.md) and [integration](../../modules/kaa-oray/INTEGRATION.md).
+
 ## Active handoff — FND-003 Storage Reliability
 
 Codex, isolated branch `codex/fnd-003-storage-reliability`, base `e5311d3186bd0ebd24c4f17675082b08a5080c95`. See [audit and QA](FND-003.md) for storage access, compatibility, reproduction and limitations. The work awaits local owner review.

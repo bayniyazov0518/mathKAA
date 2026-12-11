@@ -119,12 +119,15 @@
   }
 
   function stopAnimation() {
+    if (window.KAAOrayHero) {
+      window.KAAOrayHero.stopAnimation();
+    }
     if (animRafId) {
       cancelAnimationFrame(animRafId);
       animRafId = 0;
     }
     const btn = document.getElementById("mkShowcaseAnimBtn");
-    if (btn && window.MathKAA_T) {
+    if (!window.KAAOrayHero && btn && window.MathKAA_T) {
       btn.textContent = window.MathKAA_T("home.showcasePlay") || "▶ Animaciya";
     }
   }
@@ -167,7 +170,7 @@
     }
   }
 
-  function renderDashboard({ lang, t, counts, openSection, openLessonById, openLabById, openGameById }) {
+  function renderDashboard({ lang, t, counts, openSection, openLessonById, openLabById, openToolById, openGameById }) {
     // 1. Real dynamic statistics (zero hardcoded values)
     const statsEl = document.getElementById("homeStatsGrid");
     if (statsEl) {
@@ -272,7 +275,12 @@
       }
     }
 
-    // 4. Showcase controls binding (once)
+    // 4. Compact Interactive Hero (ORAY-001) or linear fallback
+    if (window.KAAOrayHero) {
+      window.KAAOrayHero.sync({ lang, t, openLabById, openToolById });
+      return;
+    }
+
     const kSlider = document.getElementById("mkShowcaseK");
     const bSlider = document.getElementById("mkShowcaseB");
     if (kSlider && !kSlider.dataset.bound) {
