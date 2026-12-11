@@ -10,13 +10,96 @@
     </div>
   </form>
 </dialog>
-<script>
+<script data-mathkaa-storage>
+// Page-lifetime fallback. Never copy temporary edits over an unreadable original.
+(() => {
+  const values = new Map();
+  const faults = new Map();
+  const messages = {
+    kaa: "Saqlawda mashqala bar. Ózgerisler tek usı bette saqlanıwı múmkin. Betti jabıwdan aldın kerekli maǵlıwmattı kóshirip alıń.",
+    uz: "Saqlashda muammo bor. O‘zgarishlar faqat shu sahifada qolishi mumkin. Sahifani yopishdan oldin kerakli ma’lumotni nusxalang.",
+    ru: "Возникла проблема с сохранением. Изменения могут остаться только на этой странице. Скопируйте нужные данные до закрытия страницы."
+  };
+  const reasons = {
+    quota: { kaa: "Saqlaw ornı tolı.", uz: "Saqlash joyi to‘lgan.", ru: "Хранилище заполнено." },
+    invalid: { kaa: "Burınǵı jazba oqılmadı.", uz: "Oldingi yozuvni o‘qib bo‘lmadi.", ru: "Не удалось прочитать прежнюю запись." },
+    conflict: { kaa: "Saqlanǵan jazba ózgergen.", uz: "Saqlangan yozuv o‘zgargan.", ru: "Сохранённая запись изменилась." }
+  };
+  function warn() {
+    if (!document.body) return;
+    let notice = document.getElementById("storage-warning");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "storage-warning";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:.5rem 1rem;background:#fff3cd;color:#442f00;font:500 14px/1.4 system-ui";
+      (document.querySelector(".mk-main-area") || document.body).prepend(notice);
+      new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    const lang = Object.hasOwn(messages, document.documentElement.lang) ? document.documentElement.lang : "kaa";
+    const details = [...new Set(faults.values())].map(reason => reasons[reason]?.[lang]).filter(Boolean);
+    notice.textContent = [...details, messages[lang]].join(" ");
+  }
+  function fallback(key, reason) {
+    if (!faults.has(key)) {
+      faults.set(key, reason);
+      if (document.body) warn();
+      else document.addEventListener("DOMContentLoaded", warn, { once: true });
+    }
+  }
+  function getItem(key, validate) {
+    if (!faults.has(key)) {
+      try {
+        const value = window.localStorage.getItem(key);
+        values.set(key, value);
+      } catch { fallback(key, "unavailable"); }
+    }
+    const value = values.get(key) ?? null;
+    if (value !== null && validate && !validate(value)) {
+      fallback(key, "invalid");
+      values.delete(key);
+      return null;
+    }
+    return value;
+  }
+  function update(key, value) {
+    if (!faults.has(key)) {
+      try {
+        const storage = window.localStorage;
+        if (values.has(key) && storage.getItem(key) !== values.get(key)) fallback(key, "conflict");
+        else if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      } catch (error) {
+        fallback(key, error?.name === "QuotaExceededError" ? "quota" : "unavailable");
+      }
+    }
+    values.set(key, value);
+    return !faults.has(key);
+  }
+  function readJSON(key, validate = () => true) {
+    const raw = getItem(key);
+    if (raw === null) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (validate(value)) return value;
+    } catch { /* Preserve the persistent bytes for recovery. */ }
+    fallback(key, "invalid");
+    values.delete(key);
+    return null;
+  }
+  function readObject(key) {
+    return readJSON(key, value => value !== null && typeof value === "object" && !Array.isArray(value));
+  }
+  window.MathKAAStorage = { getItem, readJSON, readObject, setItem: (key, value) => update(key, String(value)),
+    removeItem: key => update(key, null), status: key => faults.get(key) || "persistent" };
+})();
+</script><script>
 'use strict';
 const keys='theme full category subtitle roster hint sample clear mode byCount bySize generate saved className save load delete students groups size result resultHint empty undo copy export fair group invalid changed savedOk loaded deleted confirmClear confirmDelete storageError copied copyError moved undone generated noClass'.split(' ');
 const translations={kaa:['Tema','Tolıq ekran','SABAQTÍ BASQARÍW','Oqıwshılardı toparlarǵa ajıratıw','Oqıwshılar dizimi','Hár qatarda bir at (1–240 oqıwshı)','Úlgi dizim','Tazalaw','Ajıratıw usılı','Toparlar sanı','Topardıń eń úlken kólemi','Toparlarǵa ajıratıw','Saqlanǵan klasslar','Klass atı','Saqlaw','Júklew','Óshiriw','Oqıwshılar','Toparlar','Topar kólemi','Toparlar','Topar atın ózgertiń yamasa oqıwshını basqa toparǵa kóshiriń.','Dizimdi kirgizip, toparlarǵa ajıratıń.','Biykarlaw','Kóshiriw','CSV saqlaw','Tosınnan ajıratıwda toparlar kóleminiń ayırması 1 den aspaydı.','Topar','Dizimdi hám sanlardı tekseriń.','Dizim ózgerdi. Qayta ajıratıń.','Saqlandı.','Dizim júklendi.','Óshirildi.','Dizimdi tazalaysız ba?','Klasstı óshiresiz be?','Saqlaw múmkin bolmadı.','Kóshirildi.','Kóshiriw múmkin bolmadı.','Oqıwshı kóshirildi.','Sońǵı kóshiriw biykarlandı.','Toparlar jaratıldı.','Klass atın hám dizimdi kirgiziń.'],uz:['Mavzu','To‘liq ekran','DARSNI BOSHQARISH','O‘quvchilarni guruhlarga ajratish','O‘quvchilar ro‘yxati','Har qatorda bitta ism (1–240 o‘quvchi)','Namuna','Tozalash','Ajratish usuli','Guruhlar soni','Guruhning eng katta hajmi','Guruhlarga ajratish','Saqlangan sinflar','Sinf nomi','Saqlash','Yuklash','O‘chirish','O‘quvchilar','Guruhlar','Guruh hajmi','Guruhlar','Guruh nomini o‘zgartiring yoki o‘quvchini boshqa guruhga o‘tkazing.','Ro‘yxatni kiriting va guruhlarga ajrating.','Bekor qilish','Nusxalash','CSV saqlash','Tasodifiy ajratishda guruh hajmlari farqi 1 dan oshmaydi.','Guruh','Ro‘yxat va sonlarni tekshiring.','Ro‘yxat o‘zgardi. Qayta ajrating.','Saqlandi.','Ro‘yxat yuklandi.','O‘chirildi.','Ro‘yxat tozalansinmi?','Sinf o‘chirilsinmi?','Saqlab bo‘lmadi.','Nusxalandi.','Nusxalab bo‘lmadi.','O‘quvchi o‘tkazildi.','Oxirgi o‘tkazish bekor qilindi.','Guruhlar yaratildi.','Sinf nomi va ro‘yxatni kiriting.'],ru:['Тема','Полный экран','УПРАВЛЕНИЕ УРОКОМ','Распределение учеников по группам','Список учеников','Одно имя в строке (1–240 учеников)','Пример','Очистить','Способ распределения','Число групп','Максимальный размер группы','Распределить по группам','Сохранённые классы','Название класса','Сохранить','Загрузить','Удалить','Ученики','Группы','Размер группы','Группы','Измените название группы или переведите ученика в другую группу.','Введите список и распределите учеников.','Отменить','Копировать','Сохранить CSV','При случайном распределении размеры групп отличаются не более чем на 1.','Группа','Проверьте список и числа.','Список изменён. Распределите заново.','Сохранено.','Список загружен.','Удалено.','Очистить список?','Удалить класс?','Не удалось сохранить.','Скопировано.','Не удалось скопировать.','Ученик переведён.','Последний перевод отменён.','Группы созданы.','Введите название класса и список.']};
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), key='mathkaa.qr003.v3';
-const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};const initial=read();let lang=['kaa','uz','ru'].includes(q.get('lang'))?q.get('lang'):(['kaa','uz','ru'].includes(initial.lang)?initial.lang:'kaa');let theme=['light','dark'].includes(q.get('theme'))?q.get('theme'):(initial.theme==='dark'?'dark':'light');let classes=initial.classes&&typeof initial.classes==='object'?Object.assign(Object.create(null),initial.classes):Object.create(null);let teams=[],undo=[];const sample='Azamat\nAydana\nBekzat\nGúlayım\nDaniyar\nAysulıw\nErnazar\nGúlnaz\nMurat\nAynura\nSardor\nZiyoda';$('names').value=typeof initial.names==='string'?initial.names:sample;$('mode').value=initial.mode==='size'?'size':'count';$('number').value=Number.isInteger(initial.number)?initial.number:3;
-const tr=k=>translations[lang][keys.indexOf(k)]||k;const msg=k=>{statusKey=k;$('status').textContent=k?tr(k):'';};let statusKey='';const list=()=>$('names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const persist=()=>{try{localStorage.setItem(key,JSON.stringify({lang,theme,names:$('names').value,mode:$('mode').value,number:Number($('number').value),classes}));return true}catch{return false}};const palette=['#2563eb','#0d9488','#b45309','#7c3aed','#be185d','#0369a1','#475569','#047857'];
+const read=()=>{try{return window.MathKAAStorage.readObject(key)||{}}catch{return {}}};const initial=read();let lang=['kaa','uz','ru'].includes(q.get('lang'))?q.get('lang'):(['kaa','uz','ru'].includes(initial.lang)?initial.lang:'kaa');let theme=['light','dark'].includes(q.get('theme'))?q.get('theme'):(initial.theme==='dark'?'dark':'light');let classes=initial.classes&&typeof initial.classes==='object'?Object.assign(Object.create(null),initial.classes):Object.create(null);let teams=[],undo=[];const sample='Azamat\nAydana\nBekzat\nGúlayım\nDaniyar\nAysulıw\nErnazar\nGúlnaz\nMurat\nAynura\nSardor\nZiyoda';$('names').value=typeof initial.names==='string'?initial.names:sample;$('mode').value=initial.mode==='size'?'size':'count';$('number').value=Number.isInteger(initial.number)?initial.number:3;
+const tr=k=>translations[lang][keys.indexOf(k)]||k;const msg=k=>{statusKey=k;$('status').textContent=k?tr(k):'';};let statusKey='';const list=()=>$('names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const persist=()=>{try{return window.MathKAAStorage.setItem(key,JSON.stringify({lang,theme,names:$('names').value,mode:$('mode').value,number:Number($('number').value),classes}))}catch{return false}};const palette=['#2563eb','#0d9488','#b45309','#7c3aed','#be185d','#0369a1','#475569','#047857'];
 function render(){const a=list();$('total').textContent=a.length;$('groups').textContent=teams.length;const sizes=teams.map(t=>t.members.length);$('range').textContent=sizes.length?(Math.min(...sizes)===Math.max(...sizes)?sizes[0]:Math.min(...sizes)+'–'+Math.max(...sizes)):'—';$('empty').hidden=!!teams.length;$('teams').replaceChildren();teams.forEach((t,i)=>{const card=document.createElement('article');card.className='team';card.style.setProperty('--c',palette[i%palette.length]);const head=document.createElement('div');head.className='teamhead';const input=document.createElement('input');input.maxLength=80;input.value=t.name||tr('group')+' '+(i+1);input.setAttribute('aria-label',tr('group')+' '+(i+1));input.oninput=()=>{t.name=input.value.trim()};input.onblur=()=>{if(!t.name)input.value=tr('group')+' '+(i+1)};const count=document.createElement('span');count.textContent=t.members.length;head.append(input,count);const members=document.createElement('div');members.className='members';t.members.forEach((person,j)=>{const row=document.createElement('div');row.className='member';const dot=document.createElement('span');dot.className='dot';const name=document.createElement('b');name.textContent=person.name;const select=document.createElement('select');select.setAttribute('aria-label',person.name+' · '+tr('group'));teams.forEach((other,k)=>{const opt=document.createElement('option');opt.value=k;opt.textContent=String(k+1);opt.selected=k===i;select.append(opt)});select.value=String(i);select.onchange=()=>{const k=Number(select.value);if(k===i)return;undo.push({from:i,to:k,index:j,id:person.id});teams[k].members.push(t.members.splice(j,1)[0]);render();msg('moved')};row.append(dot,name,select);members.append(row)});card.append(head,members);$('teams').append(card)});$('undo').disabled=!undo.length;$('copy').disabled=$('export').disabled=!teams.length;$('numLabel').textContent=tr($('mode').value==='count'?'byCount':'bySize');$('generate').disabled=!a.length||a.length>240;}
 function renderClasses(){const prev=$('classes').value;$('classes').replaceChildren();Object.keys(classes).sort().forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;$('classes').append(o)});if(Object.hasOwn(classes,prev))$('classes').value=prev;$('load').disabled=$('delete').disabled=!Object.keys(classes).length;}
 let confirmKey='';

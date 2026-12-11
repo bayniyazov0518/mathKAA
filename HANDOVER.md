@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## Current handoff — FND-003
+
+Codex reproduced the shell startup failure on `e5311d3186bd0ebd24c4f17675082b08a5080c95`. The uncommitted branch `codex/fnd-003-storage-reliability` contains per-key memory fallback, localized warnings, shared session assessment results and regression coverage. [Storage audit, changed files and QA](docs/ai/FND-003.md).
+
 ## Current handoff — KAD-UI-001 Stage D
 
 The v4.1.0 candidate remains uncommitted on `codex/kad-ui-001-creative-professional`, based on `ffddb93d38273c07cd4b761113c532d674a7f63b`. The [final QA report](docs/ai/KAD-UI-001_STAGE_D_QA.md) records the long-answer repair, export privacy, version verification, LAB-004 investigation and final Chrome evidence. FND-003 remains separate. Await owner review.

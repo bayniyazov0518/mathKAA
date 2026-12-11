@@ -16,15 +16,14 @@ function upgradeTool(n, w, tr) {
   const key = "kaaqural-v2-" + n + "-" + lang;
   const read = (d) => {
     try {
-      return JSON.parse(localStorage.getItem(key)) ?? d;
+      return window.MathKAAStorage.readJSON(key, value => typeof value === "string") ?? d;
     } catch {
       return d;
     }
   };
   const save = (v) => {
     try {
-      localStorage.setItem(key, JSON.stringify(v));
-      return true;
+      return window.MathKAAStorage.setItem(key, JSON.stringify(v));
     } catch {
       return false;
     }
@@ -309,9 +308,9 @@ function upgradeTool(n, w, tr) {
         B(T("Saqlaw", "Saqlash", "Сохранить"), () => {
           try {
             const k = key + "-responses";
-            const v = JSON.parse(localStorage.getItem(k) || "[]");
+            const v = window.MathKAAStorage.readJSON(k, Array.isArray) ?? [];
             v.push({ question: data[idx], answer: ans.value });
-            localStorage.setItem(k, JSON.stringify(v));
+            window.MathKAAStorage.setItem(k, JSON.stringify(v));
             feedback.textContent = "✓";
           } catch {
             feedback.textContent = "×";

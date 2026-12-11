@@ -21,15 +21,98 @@ Ziyoda</textarea><p id="count" class="hint"></p><label for="order" data-t="order
     </div>
   </form>
 </dialog>
-<script>
+<script data-mathkaa-storage>
+// Page-lifetime fallback. Never copy temporary edits over an unreadable original.
+(() => {
+  const values = new Map();
+  const faults = new Map();
+  const messages = {
+    kaa: "Saqlawda mashqala bar. Ózgerisler tek usı bette saqlanıwı múmkin. Betti jabıwdan aldın kerekli maǵlıwmattı kóshirip alıń.",
+    uz: "Saqlashda muammo bor. O‘zgarishlar faqat shu sahifada qolishi mumkin. Sahifani yopishdan oldin kerakli ma’lumotni nusxalang.",
+    ru: "Возникла проблема с сохранением. Изменения могут остаться только на этой странице. Скопируйте нужные данные до закрытия страницы."
+  };
+  const reasons = {
+    quota: { kaa: "Saqlaw ornı tolı.", uz: "Saqlash joyi to‘lgan.", ru: "Хранилище заполнено." },
+    invalid: { kaa: "Burınǵı jazba oqılmadı.", uz: "Oldingi yozuvni o‘qib bo‘lmadi.", ru: "Не удалось прочитать прежнюю запись." },
+    conflict: { kaa: "Saqlanǵan jazba ózgergen.", uz: "Saqlangan yozuv o‘zgargan.", ru: "Сохранённая запись изменилась." }
+  };
+  function warn() {
+    if (!document.body) return;
+    let notice = document.getElementById("storage-warning");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "storage-warning";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:.5rem 1rem;background:#fff3cd;color:#442f00;font:500 14px/1.4 system-ui";
+      (document.querySelector(".mk-main-area") || document.body).prepend(notice);
+      new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    const lang = Object.hasOwn(messages, document.documentElement.lang) ? document.documentElement.lang : "kaa";
+    const details = [...new Set(faults.values())].map(reason => reasons[reason]?.[lang]).filter(Boolean);
+    notice.textContent = [...details, messages[lang]].join(" ");
+  }
+  function fallback(key, reason) {
+    if (!faults.has(key)) {
+      faults.set(key, reason);
+      if (document.body) warn();
+      else document.addEventListener("DOMContentLoaded", warn, { once: true });
+    }
+  }
+  function getItem(key, validate) {
+    if (!faults.has(key)) {
+      try {
+        const value = window.localStorage.getItem(key);
+        values.set(key, value);
+      } catch { fallback(key, "unavailable"); }
+    }
+    const value = values.get(key) ?? null;
+    if (value !== null && validate && !validate(value)) {
+      fallback(key, "invalid");
+      values.delete(key);
+      return null;
+    }
+    return value;
+  }
+  function update(key, value) {
+    if (!faults.has(key)) {
+      try {
+        const storage = window.localStorage;
+        if (values.has(key) && storage.getItem(key) !== values.get(key)) fallback(key, "conflict");
+        else if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      } catch (error) {
+        fallback(key, error?.name === "QuotaExceededError" ? "quota" : "unavailable");
+      }
+    }
+    values.set(key, value);
+    return !faults.has(key);
+  }
+  function readJSON(key, validate = () => true) {
+    const raw = getItem(key);
+    if (raw === null) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (validate(value)) return value;
+    } catch { /* Preserve the persistent bytes for recovery. */ }
+    fallback(key, "invalid");
+    values.delete(key);
+    return null;
+  }
+  function readObject(key) {
+    return readJSON(key, value => value !== null && typeof value === "object" && !Array.isArray(value));
+  }
+  window.MathKAAStorage = { getItem, readJSON, readObject, setItem: (key, value) => update(key, String(value)),
+    removeItem: key => update(key, null), status: key => faults.get(key) || "persistent" };
+})();
+</script><script>
 const D={kaa:['Juwap beriw náwbetin ádil basqarıw','Oqıwshılar dizimi','Hár qatarda bir at','Náwbet tártibi','Dizim boyınsha','Aralastırıw','Náwbetti baslaw','Ótkerilgen oqıwshı náwbettiń aqırına ótedi.','Jańa aylanım','CSV saqlaw','Jámi','Juwap berdi','Qaldı','Házirgi náwbet','Juwap berdi →','Keyinge qaldırıw','Biykarlaw','Náwbet dizimi','Aylanım','Keyingi','Náwbet tamamlandı','Dáslep dizimdi kirgiziń','Náwbetti jańadan baslaw kerek pe?','Tema','Tolıq ekran','Ekrannan shıǵıw','Kór. Analizle. Anıqla.','oqıwshı','Kútip tur','Házir','Juwap berdi','Dizim 1–240 oqıwshıdan ibarat bolıwı kerek.','Maǵlıwmat saqlanbadı.','Atı','Jaǵdayı'],uz:['Javob berish navbatini adolatli boshqarish','O‘quvchilar ro‘yxati','Har qatorda bitta ism','Navbat tartibi','Ro‘yxat bo‘yicha','Aralashtirish','Navbatni boshlash','O‘tkazilgan o‘quvchi navbat oxiriga o‘tadi.','Yangi davra','CSV saqlash','Jami','Javob berdi','Qoldi','Hozirgi navbat','Javob berdi →','Keyinga qoldirish','Bekor qilish','Navbat ro‘yxati','Davra','Keyingi','Navbat tugadi','Avval ro‘yxatni kiriting','Navbatni qayta boshlash kerakmi?','Mavzu','To‘liq ekran','Ekrandan chiqish','Ko‘r. Tahlil qil. Aniqlа.','o‘quvchi','Kutmoqda','Hozir','Javob berdi','Ro‘yxat 1–240 o‘quvchidan iborat bo‘lishi kerak.','Ma’lumot saqlanmadi.','Ism','Holati'],ru:['Справедливое управление очередью ответов','Список учеников','Одно имя на строку','Порядок очереди','По списку','Перемешать','Начать очередь','Пропущенный ученик переходит в конец очереди.','Новый круг','Сохранить CSV','Всего','Ответили','Осталось','Текущая очередь','Ответил →','Отложить','Отменить','Очередь учеников','Круг','Следующий','Очередь завершена','Сначала введите список','Начать очередь заново?','Тема','Полный экран','Выйти из экрана','Смотри. Анализируй. Определяй.','учеников','Ожидает','Сейчас','Ответил','Список должен содержать 1–240 учеников.','Не удалось сохранить данные.','Имя','Статус']};
 const keys='subtitle roster names order list shuffle start hint reset csv total answered remaining current answer skip undo queue round next complete empty confirm theme full exit slogan pupils waiting now done invalid storage name state'.split(' '),$=id=>document.getElementById(id),q=new URLSearchParams(location.search),key='kaaqural-v3-006';let lang='kaa',theme='light',s={pending:[],done:[],round:0},history=[],hasSavedRoster=false;function t(k){return D[lang][keys.indexOf(k)]||k}function legacyNames(){
   try{
-    const value=JSON.parse(localStorage.getItem('kaaqural-v2-6-'+lang));
+    const value=window.MathKAAStorage.readJSON('kaaqural-v2-6-'+lang);
     return typeof value==='string'?value:'';
   }catch{return ''}
 }
-function readNames(){return $('names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}function save(){try{localStorage.setItem(key,JSON.stringify({s,history,raw:$('names').value,order:$('order').value,lang,theme}))}catch(e){$('status').textContent=t('storage')}}try{let a=JSON.parse(localStorage.getItem(key));if(a&&Array.isArray(a.s?.pending)&&Array.isArray(a.s?.done)&&a.s.pending.concat(a.s.done).every(x=>typeof x==='string')&&a.s.pending.length+a.s.done.length<=240){s=a.s;history=Array.isArray(a.history)?a.history.filter(x=>x&&Array.isArray(x.pending)&&Array.isArray(x.done)).slice(-50):[];hasSavedRoster=typeof a.raw==='string';if(hasSavedRoster)$('names').value=a.raw;$('order').value=a.order==='shuffle'?'shuffle':'list';lang=Object.hasOwn(D,a.lang)?a.lang:'kaa';theme=a.theme==='dark'?'dark':'light'}}catch(e){}if(Object.hasOwn(D,q.get('lang')))lang=q.get('lang');if(['light','dark'].includes(q.get('theme')))theme=q.get('theme');
+function readNames(){return $('names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}function save(){try{window.MathKAAStorage.setItem(key,JSON.stringify({s,history,raw:$('names').value,order:$('order').value,lang,theme}))}catch(e){$('status').textContent=t('storage')}}try{let a=window.MathKAAStorage.readObject(key);if(a&&Array.isArray(a.s?.pending)&&Array.isArray(a.s?.done)&&a.s.pending.concat(a.s.done).every(x=>typeof x==='string')&&a.s.pending.length+a.s.done.length<=240){s=a.s;history=Array.isArray(a.history)?a.history.filter(x=>x&&Array.isArray(x.pending)&&Array.isArray(x.done)).slice(-50):[];hasSavedRoster=typeof a.raw==='string';if(hasSavedRoster)$('names').value=a.raw;$('order').value=a.order==='shuffle'?'shuffle':'list';lang=Object.hasOwn(D,a.lang)?a.lang:'kaa';theme=a.theme==='dark'?'dark':'light'}}catch(e){}if(Object.hasOwn(D,q.get('lang')))lang=q.get('lang');if(['light','dark'].includes(q.get('theme')))theme=q.get('theme');
 if(!hasSavedRoster){const legacy=legacyNames();if(legacy.trim())$('names').value=legacy;}
 let confirmKey='';
 function localizeConfirm(){

@@ -2,7 +2,11 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
-## Active handoff — KAD-UI-001 Stage D
+## Active handoff — FND-003 Storage Reliability
+
+Codex, isolated branch `codex/fnd-003-storage-reliability`, base `e5311d3186bd0ebd24c4f17675082b08a5080c95`. See [audit and QA](FND-003.md) for storage access, compatibility, reproduction and limitations. The work awaits local owner review.
+
+## Previous handoff — KAD-UI-001 Stage D
 
 - Codex, 2026-12-11. Branch `codex/kad-ui-001-creative-professional`, base `ffddb93d38273c07cd4b761113c532d674a7f63b`. Registry and manifest agree on v4.1.0.
 - [Final QA](KAD-UI-001_STAGE_D_QA.md) covers protected functionality, answer readability and privacy, the LAB-004 timeout investigation and screenshots. FND-003 remains separate.

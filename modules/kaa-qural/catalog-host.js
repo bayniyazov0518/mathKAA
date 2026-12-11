@@ -135,20 +135,12 @@
   let modalBound = false;
 
   function readFavorites() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-      return Array.isArray(raw) ? raw : [];
-    } catch {
-      return [];
-    }
+    return window.MathKAAStorage.readJSON(FAV_KEY,
+      value => Array.isArray(value) && value.every(id => typeof id === "string")) ?? [];
   }
 
   function saveFavorites() {
-    try {
-      localStorage.setItem(FAV_KEY, JSON.stringify(state.favorites));
-    } catch {
-      /* ignore storage errors */
-    }
+    window.MathKAAStorage.setItem(FAV_KEY, JSON.stringify(state.favorites));
   }
 
   function getLang() {

@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| FND-003 Storage Reliability | Owner review | Codex / `codex/fnd-003-storage-reliability` | Denial, quota, invalid records, language switching, assessment handoff and platform regressions. |
 | KAD-UI-001 Stage A | Accepted | Codex / `codex/kad-ui-001-creative-professional` | Control inventory, 12 findings, Chrome baseline evidence and repair plan. [Audit](docs/ai/KAD-UI-001.md). |
 | KAD-UI-001 Stage B | Accepted | Codex / `codex/kad-ui-001-creative-professional` | D01–D12 functional repairs and dedicated browser regressions. [QA and evidence](docs/ai/KAD-UI-001_STAGE_B_QA.md). |
 | KAD-UI-001 Stage C | Accepted | Codex / `codex/kad-ui-001-creative-professional` | Floating Glass + Soft 3D controls, touch and keyboard QA, and retained D01–D12 coverage. [QA and captures](docs/ai/KAD-UI-001_STAGE_C_QA.md). |
@@ -41,6 +42,6 @@ Before starting, record the assigned agent, branch, scope and acceptance checks.
 - **Stage C editable** KAASınaw workspace files, the minimal registration in index.html, canonical UI strings and generated locale mirrors, browser test fixtures and handoff documentation.
 - **Stage D editable** KAABaha workspace, additive loader and localizations, existing safe assessment adapter, tests and handoff. Acceptance covers both required browser workflows, legacy compatibility and storage failures.
 - **Protected** Registry, shared application logic and protocols, existing module assets and legacy browser records. Keep all 17 route entries. Legacy-file deletion and persisted-data migration require separate owner approval.
-- **Dependency** FND-003 is pending for shell-wide storage fallback. KAASınaw uses the Stage B injected storage adapter and displays session-only warnings.
+- **Dependency at ASM-001 release** Shell-wide storage fallback is tracked in FND-003. KAASınaw uses the Stage B injected storage adapter and displays session-only warnings.
 - **Acceptance and tests** Document the legacy behavior and migration plan, add the standalone versioned engine, and verify scoring, persistence failure paths and existing read-only regressions. Stage C acceptance covers authoring, bank, timed delivery, results, storage, locales, accessibility and legacy regressions. See [Stage C QA](docs/ai/ASM-001.md#stage-c-qa) and the canonical handoff.
 - **Stage E evidence** Both professional workflows, storage replay and recovery, locale and layout checks, legacy regressions and browser screenshots are recorded in the [final QA report](docs/ai/ASM-001_FINAL_QA.md).

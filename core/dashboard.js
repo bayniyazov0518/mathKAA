@@ -13,13 +13,8 @@
   let showcaseFs = false;
 
   function loadRecentActivity() {
-    try {
-      const raw = localStorage.getItem(RECENT_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_) {
-      return [];
-    }
+    return window.MathKAAStorage.readJSON(RECENT_KEY,
+      value => Array.isArray(value) && value.every(item => item && typeof item.title === "string")) ?? [];
   }
 
   function recordActivity(entry) {
@@ -32,9 +27,7 @@
       title: entry.title,
       ts: Date.now()
     });
-    try {
-      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
-    } catch (_) {}
+    window.MathKAAStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
   }
 
   function fmtNum(n) {

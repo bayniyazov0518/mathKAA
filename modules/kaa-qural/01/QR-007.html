@@ -12,11 +12,94 @@
     </div>
   </form>
 </dialog>
-<script>
+<script data-mathkaa-storage>
+// Page-lifetime fallback. Never copy temporary edits over an unreadable original.
+(() => {
+  const values = new Map();
+  const faults = new Map();
+  const messages = {
+    kaa: "Saqlawda mashqala bar. Ózgerisler tek usı bette saqlanıwı múmkin. Betti jabıwdan aldın kerekli maǵlıwmattı kóshirip alıń.",
+    uz: "Saqlashda muammo bor. O‘zgarishlar faqat shu sahifada qolishi mumkin. Sahifani yopishdan oldin kerakli ma’lumotni nusxalang.",
+    ru: "Возникла проблема с сохранением. Изменения могут остаться только на этой странице. Скопируйте нужные данные до закрытия страницы."
+  };
+  const reasons = {
+    quota: { kaa: "Saqlaw ornı tolı.", uz: "Saqlash joyi to‘lgan.", ru: "Хранилище заполнено." },
+    invalid: { kaa: "Burınǵı jazba oqılmadı.", uz: "Oldingi yozuvni o‘qib bo‘lmadi.", ru: "Не удалось прочитать прежнюю запись." },
+    conflict: { kaa: "Saqlanǵan jazba ózgergen.", uz: "Saqlangan yozuv o‘zgargan.", ru: "Сохранённая запись изменилась." }
+  };
+  function warn() {
+    if (!document.body) return;
+    let notice = document.getElementById("storage-warning");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "storage-warning";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:.5rem 1rem;background:#fff3cd;color:#442f00;font:500 14px/1.4 system-ui";
+      (document.querySelector(".mk-main-area") || document.body).prepend(notice);
+      new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    const lang = Object.hasOwn(messages, document.documentElement.lang) ? document.documentElement.lang : "kaa";
+    const details = [...new Set(faults.values())].map(reason => reasons[reason]?.[lang]).filter(Boolean);
+    notice.textContent = [...details, messages[lang]].join(" ");
+  }
+  function fallback(key, reason) {
+    if (!faults.has(key)) {
+      faults.set(key, reason);
+      if (document.body) warn();
+      else document.addEventListener("DOMContentLoaded", warn, { once: true });
+    }
+  }
+  function getItem(key, validate) {
+    if (!faults.has(key)) {
+      try {
+        const value = window.localStorage.getItem(key);
+        values.set(key, value);
+      } catch { fallback(key, "unavailable"); }
+    }
+    const value = values.get(key) ?? null;
+    if (value !== null && validate && !validate(value)) {
+      fallback(key, "invalid");
+      values.delete(key);
+      return null;
+    }
+    return value;
+  }
+  function update(key, value) {
+    if (!faults.has(key)) {
+      try {
+        const storage = window.localStorage;
+        if (values.has(key) && storage.getItem(key) !== values.get(key)) fallback(key, "conflict");
+        else if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      } catch (error) {
+        fallback(key, error?.name === "QuotaExceededError" ? "quota" : "unavailable");
+      }
+    }
+    values.set(key, value);
+    return !faults.has(key);
+  }
+  function readJSON(key, validate = () => true) {
+    const raw = getItem(key);
+    if (raw === null) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (validate(value)) return value;
+    } catch { /* Preserve the persistent bytes for recovery. */ }
+    fallback(key, "invalid");
+    values.delete(key);
+    return null;
+  }
+  function readObject(key) {
+    return readJSON(key, value => value !== null && typeof value === "object" && !Array.isArray(value));
+  }
+  window.MathKAAStorage = { getItem, readJSON, readObject, setItem: (key, value) => update(key, String(value)),
+    removeItem: key => update(key, null), status: key => faults.get(key) || "persistent" };
+})();
+</script><script>
 const dict={kaa:['Klass kartası hám oqıwshılardıń orınları','Sazlamalar','Oqıwshılar dizimi (hár qatarda bir at)','Dizimdi qollanıw','Qatarlar','Baǵanalar','Partalardı jaylastırıw','Izbe-iz otırǵızıw','Aralastırıp otırǵızıw','Orınlardı bosatıw','Oqıwshını tańlap, bos orındı basıń. Eki orındı izbe-iz basıp, olardı almastırıń.','Klass kartası','Biykarlaw','CSV','Basıp shıǵarıw','Oqıwshı','Otırǵızılǵan','Bos orın','Doska','Otırǵızılmaǵan oqıwshılar','Kór. Analizle. Anıqla.','Tolıq ekran','Ekrannan shıǵıw','Bos','Barlıq oqıwshılar otırǵızıldı','Orınlar jetispeydi','Dizimdi almastırasız ba?','Orınlardı bosatasız ba?','Tema','Saqlaw múmkin bolmadı','Dizim 240 attan aspawı kerek'],uz:['Sinf xaritasi va o‘quvchilar joylari','Sozlamalar','O‘quvchilar ro‘yxati (har qatorda bir ism)','Ro‘yxatni qo‘llash','Qatorlar','Ustunlar','Partalarni joylashtirish','Ketma-ket joylash','Aralashtirib joylash','Joylarni bo‘shatish','O‘quvchini tanlab bo‘sh joyni bosing. Ikki joyni ketma-ket bosib almashtiring.','Sinf xaritasi','Bekor qilish','CSV','Chop etish','O‘quvchi','Joylashgan','Bo‘sh joy','Doska','Joylashmagan o‘quvchilar','Ko‘r. Tahlil qil. Aniqla.','To‘liq ekran','Ekrandan chiqish','Bo‘sh','Barcha o‘quvchilar joylashdi','Joy yetarli emas','Ro‘yxat almashtirilsinmi?','Joylar bo‘shatilsinmi?','Mavzu','Saqlab bo‘lmadi','Ro‘yxat 240 ismdan oshmasin'],ru:['Карта класса и места учеников','Настройки','Список учеников (по одному имени на строку)','Применить список','Ряды','Колонки','Расставить парты','По порядку','Случайная рассадка','Освободить места','Выберите ученика, затем свободное место. Нажмите два места для обмена.','Карта класса','Отменить','CSV','Печать','Учеников','Рассажено','Свободно','Доска','Нерассаженные ученики','Смотри. Анализируй. Определяй.','Полный экран','Выйти из экрана','Свободно','Все ученики рассажены','Недостаточно мест','Заменить список?','Освободить места?','Тема','Не удалось сохранить','Не более 240 имён']};
 const keys='subtitle settings names apply rows cols resize ordered shuffle clear help map undo csv print total placed empty board waiting slogan full exit free all shortage replace confirm theme storage limit'.split(' '),$=id=>document.getElementById(id),q=new URLSearchParams(location.search),valid=(a,v)=>a.includes(v),key='mathkaa.qr007.v3';let lang=valid(Object.keys(dict),q.get('lang'))?q.get('lang'):'kaa',theme=q.get('theme')==='dark'?'dark':'light',state={names:['Azamat','Aydana','Bekzat','Gúlayım','Daniyar','Aysulıw','Ernazar','Gúlnaz','Murat','Aynura','Sardor','Ziyoda','Aman','Gúlbahar','Nurlan','Aysara','Alisher','Nazira'],rows:4,cols:3,seats:Array.from({length:24},(_,i)=>i<18?i:null)},history=[],selected=null;const t=k=>dict[lang][keys.indexOf(k)]||k;
-try{const s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.names)&&s.names.length<=240&&s.names.every(x=>typeof x==='string')&&Number.isInteger(s.rows)&&s.rows>=1&&s.rows<=8&&Number.isInteger(s.cols)&&s.cols>=1&&s.cols<=6&&Array.isArray(s.seats)&&s.seats.length===s.rows*s.cols*2&&s.seats.every(x=>x===null||Number.isInteger(x)&&x>=0&&x<s.names.length)&&new Set(s.seats.filter(x=>x!==null)).size===s.seats.filter(x=>x!==null).length)state=s}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{ $('status').textContent=t('storage')}}function snapshot(){history.push(JSON.stringify(state));if(history.length>80)history.shift();selected=null}function sync(){ $('names').value=state.names.join('\n');$('rows').value=state.rows;$('cols').value=state.cols}function update(){render();save()}let confirmKey='';
+try{const s=window.MathKAAStorage.readObject(key);if(s&&Array.isArray(s.names)&&s.names.length<=240&&s.names.every(x=>typeof x==='string')&&Number.isInteger(s.rows)&&s.rows>=1&&s.rows<=8&&Number.isInteger(s.cols)&&s.cols>=1&&s.cols<=6&&Array.isArray(s.seats)&&s.seats.length===s.rows*s.cols*2&&s.seats.every(x=>x===null||Number.isInteger(x)&&x>=0&&x<s.names.length)&&new Set(s.seats.filter(x=>x!==null)).size===s.seats.filter(x=>x!==null).length)state=s}catch{}
+function save(){try{window.MathKAAStorage.setItem(key,JSON.stringify(state))}catch{ $('status').textContent=t('storage')}}function snapshot(){history.push(JSON.stringify(state));if(history.length>80)history.shift();selected=null}function sync(){ $('names').value=state.names.join('\n');$('rows').value=state.rows;$('cols').value=state.cols}function update(){render();save()}let confirmKey='';
 function localizeConfirm(){
   if(!confirmKey)return;
   const [accept,cancel]={kaa:['Awa','Biykarlaw'],uz:['Ha','Bekor qilish'],ru:['Да','Отмена']}[lang];

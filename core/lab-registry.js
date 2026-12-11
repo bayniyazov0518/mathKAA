@@ -17,21 +17,12 @@
   }
 
   function loadOverrides() {
-    try {
-      const raw = localStorage.getItem(ADMIN_OVERRIDES_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (_) {
-      return {};
-    }
+    return window.MathKAAStorage.readJSON(ADMIN_OVERRIDES_KEY,
+      value => value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every(item => item && typeof item === "object")) ?? {};
   }
 
   function saveOverrides(map) {
-    try {
-      localStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(map || {}));
-    } catch (_) {
-      // Ignore storage quota errors
-    }
+    window.MathKAAStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(map || {}));
   }
 
   function getCategories() {
@@ -231,9 +222,7 @@
   }
 
   function resetAdminOverrides() {
-    try {
-      localStorage.removeItem(ADMIN_OVERRIDES_KEY);
-    } catch (_) {}
+    window.MathKAAStorage.removeItem(ADMIN_OVERRIDES_KEY);
     notifyListeners(null);
   }
 

@@ -54,6 +54,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 ## 5. Localization & Persistence Contracts
 
 - **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**749** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
+- The FND-003 candidate routes shell and packaged storage through `core/storage.js`. A fault isolates that key in page memory and surfaces a localized warning. The assessment modules share the fallback while retaining revision checks. Board recovery remains owned by its versioned adapter.
 - **`localStorage` Keys:** `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_admin_pin`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `vm_kaalab_registry_overrides_v1`, `mk_recent_activity_v1`, `kaaqural-favorites`.
 - **KAADoska persistence:** `mathkaa.kaadoska` uses schema version 4 for pages, viewports, embedded images, resource IDs and prepared answers. It accepts versions 1–3. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
 

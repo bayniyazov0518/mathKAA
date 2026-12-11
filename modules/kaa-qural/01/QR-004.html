@@ -11,11 +11,94 @@
     </div>
   </form>
 </dialog>
-<script>
+<script data-mathkaa-storage>
+// Page-lifetime fallback. Never copy temporary edits over an unreadable original.
+(() => {
+  const values = new Map();
+  const faults = new Map();
+  const messages = {
+    kaa: "Saqlawda mashqala bar. Ózgerisler tek usı bette saqlanıwı múmkin. Betti jabıwdan aldın kerekli maǵlıwmattı kóshirip alıń.",
+    uz: "Saqlashda muammo bor. O‘zgarishlar faqat shu sahifada qolishi mumkin. Sahifani yopishdan oldin kerakli ma’lumotni nusxalang.",
+    ru: "Возникла проблема с сохранением. Изменения могут остаться только на этой странице. Скопируйте нужные данные до закрытия страницы."
+  };
+  const reasons = {
+    quota: { kaa: "Saqlaw ornı tolı.", uz: "Saqlash joyi to‘lgan.", ru: "Хранилище заполнено." },
+    invalid: { kaa: "Burınǵı jazba oqılmadı.", uz: "Oldingi yozuvni o‘qib bo‘lmadi.", ru: "Не удалось прочитать прежнюю запись." },
+    conflict: { kaa: "Saqlanǵan jazba ózgergen.", uz: "Saqlangan yozuv o‘zgargan.", ru: "Сохранённая запись изменилась." }
+  };
+  function warn() {
+    if (!document.body) return;
+    let notice = document.getElementById("storage-warning");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "storage-warning";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:.5rem 1rem;background:#fff3cd;color:#442f00;font:500 14px/1.4 system-ui";
+      (document.querySelector(".mk-main-area") || document.body).prepend(notice);
+      new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    const lang = Object.hasOwn(messages, document.documentElement.lang) ? document.documentElement.lang : "kaa";
+    const details = [...new Set(faults.values())].map(reason => reasons[reason]?.[lang]).filter(Boolean);
+    notice.textContent = [...details, messages[lang]].join(" ");
+  }
+  function fallback(key, reason) {
+    if (!faults.has(key)) {
+      faults.set(key, reason);
+      if (document.body) warn();
+      else document.addEventListener("DOMContentLoaded", warn, { once: true });
+    }
+  }
+  function getItem(key, validate) {
+    if (!faults.has(key)) {
+      try {
+        const value = window.localStorage.getItem(key);
+        values.set(key, value);
+      } catch { fallback(key, "unavailable"); }
+    }
+    const value = values.get(key) ?? null;
+    if (value !== null && validate && !validate(value)) {
+      fallback(key, "invalid");
+      values.delete(key);
+      return null;
+    }
+    return value;
+  }
+  function update(key, value) {
+    if (!faults.has(key)) {
+      try {
+        const storage = window.localStorage;
+        if (values.has(key) && storage.getItem(key) !== values.get(key)) fallback(key, "conflict");
+        else if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      } catch (error) {
+        fallback(key, error?.name === "QuotaExceededError" ? "quota" : "unavailable");
+      }
+    }
+    values.set(key, value);
+    return !faults.has(key);
+  }
+  function readJSON(key, validate = () => true) {
+    const raw = getItem(key);
+    if (raw === null) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (validate(value)) return value;
+    } catch { /* Preserve the persistent bytes for recovery. */ }
+    fallback(key, "invalid");
+    values.delete(key);
+    return null;
+  }
+  function readObject(key) {
+    return readJSON(key, value => value !== null && typeof value === "object" && !Array.isArray(value));
+  }
+  window.MathKAAStorage = { getItem, readJSON, readObject, setItem: (key, value) => update(key, String(value)),
+    removeItem: key => update(key, null), status: key => faults.get(key) || "persistent" };
+})();
+</script><script>
 'use strict';const $=id=>document.getElementById(id),colors=['#2563eb','#0f766e','#b45309','#7c3aed','#be185d','#0369a1','#475569','#9a3412'];
 const dict={kaa:['SABAQTÍ BASQARÍW','Toparlar balların tez hám ańsat basqarıw','Basqarıw','Toparlar sanı','Ball qádemi','Erkin qádem (1–100)','Sońǵı ámeldi biykarlaw','Jeńimpazdı kórsetiw','Ballardı nollaw','Qosımsha sazlamalar','Teris ballǵa ruxsat','CSV saqlaw','Topar atın kartada ózgertiń. + hám − túymeleri menen ball beriń.','Jámi ball','Eń joqarı ball','Ámeller','Lider','Liderler kestesi','Ámeller tariyxı','Topar','Teń nátiyje','Ele ball berilmedi','Jeńimpaz','Jeńimpazlar','Ballardı nollaysız ba?','Toparlar sanın kemeytiw alıp taslanǵan toparlardıń balların joǵaltadı. Dawam etesiz be?','Ámel biykarlandı','Ballar nollandı','Qarańǵı tema','Ashıq tema','Tolıq ekran','Ball qosıw','Ball alıw','Saqlaw múmkin bolmadı','Ball shegi: ±999999','Teris ball bar. Dáslep onı nollań.','Topar atı'],uz:['DARSNI BOSHQARISH','Guruhlar ballarini tez va oson boshqarish','Boshqaruv','Guruhlar soni','Ball qadami','Erkin qadam (1–100)','Oxirgi amalni bekor qilish','G‘olibni ko‘rsatish','Ballarni nollash','Qo‘shimcha sozlamalar','Manfiy ballga ruxsat','CSV saqlash','Guruh nomini kartada o‘zgartiring. + va − bilan ball bering.','Jami ball','Eng yuqori ball','Amallar','Yetakchi','Yetakchilar jadvali','Amallar tarixi','Guruh','Teng natija','Hali ball berilmadi','G‘olib','G‘oliblar','Ballarni nollaysizmi?','Guruhlar sonini kamaytirish olib tashlangan guruhlar ballarini yo‘qotadi. Davom etasizmi?','Amal bekor qilindi','Ballar nollandi','Qorong‘i mavzu','Yorug‘ mavzu','To‘liq ekran','Ball qo‘shish','Ball ayirish','Saqlab bo‘lmadi','Ball chegarasi: ±999999','Manfiy ball bor. Avval uni nollang.','Guruh nomi'],ru:['УПРАВЛЕНИЕ УРОКОМ','Быстрое и простое управление баллами команд','Управление','Количество команд','Шаг баллов','Свой шаг (1–100)','Отменить последнее действие','Показать победителя','Обнулить баллы','Дополнительные настройки','Разрешить отрицательные баллы','Сохранить CSV','Измените имя в карточке. Начисляйте баллы кнопками + и −.','Всего баллов','Максимум','Действия','Лидер','Таблица лидеров','История действий','Команда','Ничья','Баллы ещё не начислены','Победитель','Победители','Обнулить баллы?','Уменьшение числа команд удалит их баллы. Продолжить?','Действие отменено','Баллы обнулены','Тёмная тема','Светлая тема','Полный экран','Добавить баллы','Вычесть баллы','Не удалось сохранить','Предел баллов: ±999999','Есть отрицательные баллы. Сначала обнулите их.','Название команды']};
-const keys='category subtitle settings count step custom undo winner reset more negative export hint total max actions leader ranking history group tie none win wins confirmReset confirmCount undone resetDone dark light full add subtract storage limit negativeError name'.split(' ');const tr=k=>dict[lang][keys.indexOf(k)]||k;const key='mathkaa.qural.QR-004.v3';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}const q=new URLSearchParams(location.search);let lang=['kaa','uz','ru'].includes(q.get('lang'))?q.get('lang'):['kaa','uz','ru'].includes(saved.lang)?saved.lang:'kaa';let theme=['light','dark'].includes(q.get('theme'))?q.get('theme'):saved.theme==='dark'?'dark':'light';let neg=saved.neg===true;let step=Number.isInteger(saved.step)&&saved.step>=1&&saved.step<=100?saved.step:1;let teams=Array.isArray(saved.teams)&&saved.teams.length>=2&&saved.teams.length<=8&&saved.teams.every(t=>t&&typeof t.name==='string'&&Number.isInteger(t.score)&&Math.abs(t.score)<=999999&&(neg||t.score>=0))?saved.teams.map(t=>({name:t.name.slice(0,60),score:t.score})):Array.from({length:4},()=>({name:'',score:0}));let history=Array.isArray(saved.history)?saved.history.filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<teams.length&&Number.isInteger(x.before)&&Number.isInteger(x.after)&&Math.abs(x.before)<=999999&&Math.abs(x.after)<=999999&&(neg||x.before>=0&&x.after>=0)).slice(-200):[];let announced=false;
-function persist(){try{localStorage.setItem(key,JSON.stringify({lang,theme,neg,step,teams,history}));return true}catch{msg('storage');return false}}function name(i){return teams[i].name||tr('group')+' '+(i+1)}let statusKey='';function msg(k){statusKey=k;$('status').textContent=k?tr(k):''}function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}function change(i,d){const before=teams[i].score,after=neg?before+d:Math.max(0,before+d);if(Math.abs(after)>999999){msg('limit');return}if(before===after)return;teams[i].score=after;history.push({i,before,after});if(history.length>200)history.shift();announced=false;renderScores();persist()}
+const keys='category subtitle settings count step custom undo winner reset more negative export hint total max actions leader ranking history group tie none win wins confirmReset confirmCount undone resetDone dark light full add subtract storage limit negativeError name'.split(' ');const tr=k=>dict[lang][keys.indexOf(k)]||k;const key='mathkaa.qural.QR-004.v3';let saved={};try{saved=window.MathKAAStorage.readObject(key)||{}}catch{}const q=new URLSearchParams(location.search);let lang=['kaa','uz','ru'].includes(q.get('lang'))?q.get('lang'):['kaa','uz','ru'].includes(saved.lang)?saved.lang:'kaa';let theme=['light','dark'].includes(q.get('theme'))?q.get('theme'):saved.theme==='dark'?'dark':'light';let neg=saved.neg===true;let step=Number.isInteger(saved.step)&&saved.step>=1&&saved.step<=100?saved.step:1;let teams=Array.isArray(saved.teams)&&saved.teams.length>=2&&saved.teams.length<=8&&saved.teams.every(t=>t&&typeof t.name==='string'&&Number.isInteger(t.score)&&Math.abs(t.score)<=999999&&(neg||t.score>=0))?saved.teams.map(t=>({name:t.name.slice(0,60),score:t.score})):Array.from({length:4},()=>({name:'',score:0}));let history=Array.isArray(saved.history)?saved.history.filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<teams.length&&Number.isInteger(x.before)&&Number.isInteger(x.after)&&Math.abs(x.before)<=999999&&Math.abs(x.after)<=999999&&(neg||x.before>=0&&x.after>=0)).slice(-200):[];let announced=false;
+function persist(){try{return window.MathKAAStorage.setItem(key,JSON.stringify({lang,theme,neg,step,teams,history}))}catch{msg('storage');return false}}function name(i){return teams[i].name||tr('group')+' '+(i+1)}let statusKey='';function msg(k){statusKey=k;$('status').textContent=k?tr(k):''}function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}function change(i,d){const before=teams[i].score,after=neg?before+d:Math.max(0,before+d);if(Math.abs(after)>999999){msg('limit');return}if(before===after)return;teams[i].score=after;history.push({i,before,after});if(history.length>200)history.shift();announced=false;renderScores();persist()}
 function renderCards(){const root=$('teams');root.replaceChildren();teams.forEach((t,i)=>{const card=el('article','team');card.style.setProperty('--c',colors[i]);const head=el('div','team-head');const inp=el('input');inp.value=t.name;inp.placeholder=tr('group')+' '+(i+1);inp.maxLength=60;inp.setAttribute('aria-label',tr('name')+' '+(i+1));inp.oninput=()=>{t.name=inp.value.trim();renderScores();persist()};head.append(inp);const body=el('div','team-body');const score=el('div','score');score.id='score'+i;const meter=el('div','meter');const bar=el('div');bar.id='bar'+i;meter.append(bar);const actions=el('div','score-actions');for(const sign of [-1,1]){const b=el('button',sign===1?'plus':'minus');b.id=(sign===1?'plus':'minus')+i;b.onclick=()=>change(i,sign*step);actions.append(b)}body.append(score,meter,actions);card.append(head,body);root.append(card)});renderScores()}
 function renderScores(){const max=Math.max(...teams.map(t=>t.score));const scale=Math.max(1,...teams.map(t=>Math.abs(t.score)));$('total').textContent=teams.reduce((s,t)=>s+t.score,0);$('max').textContent=max;$('actions').textContent=history.length;$('undo').disabled=!history.length;$('count').textContent=teams.length;$('countMinus').disabled=teams.length<=2;$('countPlus').disabled=teams.length>=8;$('custom').value=step;$('negative').checked=neg;document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===step)));teams.forEach((t,i)=>{ $('score'+i).textContent=t.score;$('bar'+i).style.width=(Math.abs(t.score)/scale*100)+'%';for(const [id,sign,k] of [['plus',1,'add'],['minus',-1,'subtract']]){const b=$(id+i);b.textContent=(sign===1?'+':'−')+step;b.setAttribute('aria-label',tr(k)+' '+step+' · '+name(i));b.disabled=sign<0&&!neg&&t.score===0}});const order=teams.map((t,i)=>({i,score:t.score})).sort((a,b)=>b.score-a.score||a.i-b.i);const leaders=order.filter(t=>t.score===max).map(t=>name(t.i));const noScores=teams.every(t=>t.score===0);$('leader').textContent=noScores?tr('none'):(announced?(leaders.length>1?tr('wins'):tr('win'))+': ':leaders.length>1?tr('tie')+': ':'')+leaders.join(' · ');$('ranking').replaceChildren();let rank=0;order.forEach((t,j)=>{if(j===0||t.score!==order[j-1].score)rank=j+1;const row=el('div','rank');const dot=el('span','dot');dot.style.setProperty('--c',colors[t.i]);row.append(el('span','ranknum',rank),dot,el('b','',name(t.i)),el('strong','',t.score));$('ranking').append(row)});$('history').replaceChildren();[...history].reverse().forEach(t=>{const li=el('li');const d=t.after-t.before;li.append(el('span','',name(t.i)),el('strong','',(d>0?'+':'')+d+' → '+t.after));$('history').append(li)})}
 let confirmKey='';
