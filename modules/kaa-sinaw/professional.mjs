@@ -1,3 +1,5 @@
+import { imageTypes, maxImageBytes, validImageSource } from "../shared/assessment/media.mjs";
+import { mathText } from "../shared/assessment/presentation.mjs";
 import { answerFraction, asNumber } from "../shared/assessment/answers.mjs";
 import { remainingSeconds, resultFor, saveAnswer, startAttempt, submitAttempt } from "../shared/assessment/attempt.mjs";
 import { diagnosticQuestions, validAssessment, validQuestion } from "../shared/assessment/model.mjs";
@@ -118,7 +120,7 @@ function mount(container) {
     let content;
     switch (view) {
       case "editor": content = views.editor(editor, currentBank()); break;
-      case "question": content = views.questionEditor(questionDraft); break;
+      case "question": content = views.questionEditor(questionDraft, questionNeighbors()); break;
       case "bank": content = views.bank(data.questions, legacy); break;
       case "preview": content = views.preview(preview); break;
       case "attempt": content = views.attemptView(recordAttempt(), position, checkedResponse); break;
@@ -192,14 +194,21 @@ function mount(container) {
     };
   }
 
-  function openQuestion(original) {
+  function questionNeighbors() {
+    const questions = questionDraft.origin === "editor" ? editor.test.questions : data.questions;
+    const index = questions.findIndex(item => item.id === questionDraft.existingId);
+    return index < 0 ? {} : { previous: questions[index - 1], next: questions[index + 1] };
+  }
+
+  function openQuestion(original, origin = view) {
     const type = original?.type ?? "single-choice";
     const correct = Array.isArray(original?.answer) ? original.answer : [original?.answer];
     const defaultOptions = () => Array.from({ length: 3 }, () => ({ id: id("opt"), label: "", correct: false }));
     questionDraft = {
-      source: original, origin: view, existingId: original?.id ?? id("q"),
+      source: original, origin, image: original?.image && { ...original.image }, uploads: new Map(), existingId: original?.id ?? id("q"),
       options: choiceType(type) && original ? original.options.map(option => ({
-        id: option, label: localized(original.labels[option]), correct: correct.includes(option)
+        id: option, label: localized(original.labels[option]), correct: correct.includes(option),
+        image: Object.hasOwn(original.optionImages ?? {}, option) ? { ...original.optionImages[option] } : undefined
       })) : defaultOptions(),
       fields: {
         type, prompt: localized(original?.prompt), points: String(original?.points ?? 1),
@@ -222,12 +231,14 @@ function mount(container) {
     for (const key of ["type", "points", "difficulty", "prompt", "explanation", "answer", "x", "y", "tolerance"]) {
       if (fields.has(key)) draft.fields[key] = fields.get(key);
     }
+    if (draft.image) draft.image.alt = fields.get("alt-prompt").trim();
     if (choiceType(previous)) {
       const correct = fields.getAll("correct");
       draft.fields.partialCredit = fields.has("partialCredit");
       for (const item of draft.options) {
         item.label = fields.get("option-" + item.id);
         item.correct = correct.includes(item.id);
+        if (item.image) item.image.alt = fields.get("alt-option-" + item.id).trim();
       }
     }
     if (previous !== draft.fields.type && draft.fields.type === "true-false") draft.fields.answer = "true";
@@ -245,12 +256,14 @@ function mount(container) {
       version: 1, id: existingId, type, points: Number(fields.points),
       weight: source?.weight, bloom: source?.bloom, difficulty: fields.difficulty,
       topic: origin === "editor" ? editor.fields.topic.trim() || undefined : source?.topic,
-      prompt: editText(source?.prompt, fields.prompt),
+      prompt: editText(source?.prompt, fields.prompt), image: questionDraft.image,
       explanation: editText(source?.explanation, fields.explanation, { optional: true })
     };
     if (choiceType(type)) {
       question.options = options.map(item => item.id);
       question.labels = Object.fromEntries(options.map(item => [item.id, editText(source?.labels?.[item.id], item.label)]));
+      const images = options.filter(item => item.image);
+      if (images.length) question.optionImages = Object.fromEntries(images.map(item => [item.id, item.image]));
       const correct = options.filter(item => item.correct).map(item => item.id);
       question.answer = type === "single-choice" ? correct[0] : correct;
       if (type === "multiple-choice") question.partialCredit = fields.partialCredit;
@@ -411,6 +424,58 @@ function mount(container) {
     return true;
   }
 
+  function imageTarget(draft, key) {
+    return key === "prompt" ? draft : draft.options.find(item => key === "option-" + item.id);
+  }
+
+  async function uploadImage(input) {
+    const file = input.files[0];
+    input.value = "";
+    if (!file) return;
+    const draft = questionDraft;
+    const key = input.dataset.image;
+    const target = imageTarget(draft, key);
+    if (!target) return;
+    const request = {};
+    draft.uploads.set(key, request);
+    const current = () => questionDraft === draft && view === "question" &&
+      imageTarget(draft, key) === target && draft.uploads.get(key) === request;
+    try {
+      if (!imageTypes.includes(file.type) || file.size > maxImageBytes) throw new TypeError("image");
+      const src = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+      if (!validImageSource(src)) throw new TypeError("image");
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      if (!current()) return;
+      target.image = { src, alt: target.image?.alt ?? "" };
+      notice = "";
+      render();
+      container.querySelector('[name="alt-' + key + '"]')?.focus();
+    } catch {
+      if (current()) announce("imageError");
+    } finally {
+      if (draft.uploads.get(key) === request) draft.uploads.delete(key);
+    }
+  }
+
+  function insertMath(button) {
+    const field = button.form.elements.namedItem(button.dataset.id);
+    const { value, maxLength, selectionStart, selectionEnd } = field;
+    const formula = button.dataset.formula;
+    if (value.length + formula.length - (selectionEnd - selectionStart) > maxLength) {
+      return announce("invalidQuestion");
+    }
+    field.setRangeText(formula, selectionStart, selectionEnd, "end");
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.focus();
+  }
+
   container.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
@@ -463,6 +528,16 @@ function mount(container) {
         }
         break;
       }
+      case "insert-math": insertMath(button); break;
+      case "remove-image": {
+        questionDraft.uploads.delete(key);
+        imageTarget(questionDraft, key).image = undefined;
+        render();
+        const upload = container.querySelector('[data-image="' + key + '"]');
+        upload.closest("details").open = true;
+        upload.focus();
+        break;
+      }
       case "add-option": {
         const option = { id: id("opt"), label: "", correct: false };
         questionDraft.options.push(option);
@@ -471,6 +546,7 @@ function mount(container) {
         break;
       }
       case "remove-option":
+        questionDraft.uploads.delete("option-" + key);
         questionDraft.options = questionDraft.options.filter(item => item.id !== key);
         render();
         container.querySelector(".sinaw-option-editor input")?.focus();
@@ -500,6 +576,8 @@ function mount(container) {
     } else if (form?.dataset.form === "question") {
       const previous = questionDraft.fields.type;
       captureQuestion(form);
+      const preview = [...form.querySelectorAll("[data-math-preview]")].find(item => item.dataset.mathPreview === event.target.name);
+      if (preview) preview.innerHTML = mathText(event.target.value);
       if (questionDraft.fields.type !== previous) {
         render();
         container.querySelector('[name="type"]').focus();
@@ -509,7 +587,13 @@ function mount(container) {
 
   container.addEventListener("change", event => {
     if (event.target.matches("[data-import]")) void importTest(event.target);
+    if (event.target.matches("[data-image]")) void uploadImage(event.target);
   });
+
+  container.addEventListener("invalid", event => {
+    const details = event.target.closest(".sinaw-content-tools");
+    if (details) details.open = true;
+  }, true);
 
   container.addEventListener("submit", event => {
     event.preventDefault();
@@ -527,10 +611,16 @@ function mount(container) {
       }
     } else if (event.target.dataset.form === "question") {
       captureQuestion(event.target);
+      if (questionDraft.uploads.size) return announce("imageLoading");
       const question = buildQuestion();
       if (!validQuestion(question)) return announce("invalidQuestion");
       const { origin } = questionDraft;
+      const action = event.submitter?.value;
+      const { previous, next } = questionNeighbors();
       const saved = updateQuestions(question);
+      if (action === "save-add") return openQuestion(undefined, origin);
+      if (action === "save-previous" && previous) return openQuestion(previous, origin);
+      if (action === "save-next" && next) return openQuestion(next, origin);
       questionDraft = null;
       show(origin, origin === "bank" ? saved ? "questionSaved" : "sessionOnly" : "");
     }

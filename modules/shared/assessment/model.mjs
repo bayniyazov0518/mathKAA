@@ -1,3 +1,4 @@
+import { imageChars, maxTestImageChars, validImageSource } from "./media.mjs";
 import { questionTypes, validAnswerKey } from "./answers.mjs";
 import {
   displayText, points, positiveWeight, record, schemaVersion, stableId, text, validScale, versioned
@@ -9,6 +10,8 @@ const languages = ["kaa", "uz", "ru"];
 const optionalText = (value, limit) => value === undefined || displayText(value, limit);
 const uniqueIds = values => Array.isArray(values) && values.length > 0 && values.length <= 100 &&
   Array.from(values).every(stableId) && new Set(values).size === values.length;
+
+const validImage = image => record(image) && text(image.alt, 200) && validImageSource(image.src);
 
 export function validQuestion(question) {
   if (!versioned(question) || !questionTypes.includes(question.type) || !displayText(question.prompt, 4000) ||
@@ -25,7 +28,11 @@ export function validQuestion(question) {
   if (question.type === "matching" && (!uniqueIds(question.matches) || !record(question.matchLabels) ||
       !question.matches.every(id => Object.hasOwn(question.matchLabels, id) &&
         displayText(question.matchLabels[id], 1000)))) return false;
-  return validAnswerKey(question);
+  if (question.image !== undefined && !validImage(question.image)) return false;
+  if (question.optionImages !== undefined && (!needsOptions || !record(question.optionImages) ||
+      !Object.entries(question.optionImages).every(([id, image]) =>
+        question.options.includes(id) && validImage(image)))) return false;
+  return imageChars(question) <= maxTestImageChars && validAnswerKey(question);
 }
 
 export function validAssessment(assessment) {
@@ -39,6 +46,7 @@ export function validAssessment(assessment) {
     (assessment.gradingScale === undefined || validScale(assessment.gradingScale)) &&
     Array.isArray(assessment.questions) && assessment.questions.length >= 1 && assessment.questions.length <= 200 &&
     Array.from(assessment.questions).every(validQuestion) &&
+    assessment.questions.reduce((total, question) => total + imageChars(question), 0) <= maxTestImageChars &&
     new Set(assessment.questions.map(question => question.id)).size === assessment.questions.length;
 }
 

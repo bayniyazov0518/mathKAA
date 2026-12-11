@@ -1,5 +1,11 @@
 # MathKAA handover
 
+## Current handoff — ASM-002
+
+Codex isolated `codex/asm-002-assessment-authoring` from `92d2036fd6f5255161f79193c4c86ae9aa94f8a9`. Changes cover the KAASınaw authoring views, controller and styles, shared assessment validation and rendering, KAABaha review, three locales, and focused tests. Authors can save and add a question or save and move to a neighboring question. Questions and choice options support formula templates, live preview and optional raster images with descriptions. Images are capped at 192 KiB each and 1 MiB of encoded images per test. Existing package version and scoring engine are retained. Browser quota still limits the number of image-heavy attempts stored locally.
+
+Targeted Chrome KAASınaw and KAABaha browser suites and 21 shared assessment and grading unit tests passed. The browser authoring case covers question navigation, formula insertion, invalid uploads, image replacement, JSON export/import, persisted data, and weighted automatic and manual scoring. Other browser engines and unrelated suites were not run. The feature worktree is uncommitted.
+
 ## Current handoff — FND-003
 
 Codex reproduced the shell startup failure on `e5311d3186bd0ebd24c4f17675082b08a5080c95`. The uncommitted branch `codex/fnd-003-storage-reliability` contains per-key memory fallback, localized warnings, shared session assessment results and regression coverage. [Storage audit, changed files and QA](docs/ai/FND-003.md).

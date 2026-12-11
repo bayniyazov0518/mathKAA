@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { exportAssessment } from "../modules/shared/assessment/storage.mjs";
+import { exportAssessment, importAssessment } from "../modules/shared/assessment/storage.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.QA_PLAYWRIGHT_PATH || "playwright");
@@ -503,6 +503,90 @@ async function directFile() {
   }
 }
 
+async function authorMedia() {
+  const context = await browser.newContext();
+  try {
+    const page = await prepare(context);
+    await open(page);
+    await newTest(page, "Illustrated assessment");
+    await action(page, "new-question").click();
+    await field(page, "prompt").fill("Choose the equivalent expression: ");
+    const promptTools = workspace(page).locator("details").first();
+    await promptTools.locator("summary").click();
+    await promptTools.locator("[data-action=insert-math]").first().click();
+    assert((await field(page, "prompt").inputValue()).includes(String.raw`$\frac{a}{b}$`));
+    await field(page, "points").fill("2");
+    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lXcAAAAASUVORK5CYII=", "base64");
+    const file = { name: "diagram.png", mimeType: "image/png", buffer: png };
+    await promptTools.locator("[data-image]").setInputFiles({ ...file, buffer: Buffer.from("<svg/>") });
+    await workspace(page).locator("[data-feedback]").waitFor();
+    assert.equal(await promptTools.locator("img").count(), 0);
+    await promptTools.locator("[data-image]").setInputFiles(file);
+    await field(page, "alt-prompt").fill("A diagram of two equal parts");
+    const options = workspace(page).locator(".sinaw-option-row");
+    for (const [i, label] of ["Half", "One", "Two"].entries()) {
+      await options.nth(i).locator('input[name^="option-"]').fill(label);
+    }
+    const first = options.first();
+    const optionId = await first.locator('[name="correct"]').inputValue();
+    await first.locator('[name="correct"]').check();
+    await first.locator("summary").click();
+    await first.locator("[data-action=insert-math]").nth(1).click();
+    await first.locator("[data-image]").setInputFiles(file);
+    await field(page, "alt-option-" + optionId).fill("One shaded part");
+    await formSubmit(page, "save-add").click();
+    await field(page, "type").selectOption("open-response");
+    await field(page, "prompt").fill("Explain your reasoning");
+    await formSubmit(page).click();
+    await rowAction(page, /Choose the equivalent expression/, "edit-question").click();
+    await action(page, "remove-image").first().click();
+    assert.equal(await promptTools.locator("img").count(), 0);
+    await promptTools.locator("[data-image]").setInputFiles(file);
+    await field(page, "alt-prompt").fill("A diagram of two equal parts");
+    await formSubmit(page, "save-next").click();
+    assert.equal(await field(page, "prompt").inputValue(), "Explain your reasoning");
+    await formSubmit(page, "save-previous").click();
+    await formSubmit(page).click();
+    await formSubmit(page, "preview").click();
+    for (const name of ["A diagram of two equal parts", "One shaded part"]) {
+      await workspace(page).getByRole("img", { name }).waitFor();
+    }
+    await action(page, "open-editor").click();
+    await formSubmit(page).click();
+    const download = page.waitForEvent("download");
+    await rowAction(page, "Illustrated assessment", "export-test").click();
+    const raw = await readFile(await (await download).path(), "utf8");
+    const exported = importAssessment(raw);
+    assert.equal(exported.questions[0].optionImages[optionId].alt, "One shaded part");
+    await page.reload();
+    await open(page);
+    exported.questions[0].weight = 2;
+    exported.title = "Imported illustrated assessment";
+    await workspace(page).locator("[data-import]").setInputFiles({
+      name: "illustrated.json", mimeType: "application/json", buffer: Buffer.from(exportAssessment(exported))
+    });
+    await rowAction(page, exported.title, "start-test").click();
+    await workspace(page).getByRole("img", { name: "One shaded part" }).waitFor();
+    await field(page, "response").first().check();
+    await action(page, "next").click();
+    await field(page, "response").fill("Two parts make one whole.");
+    await action(page, "submit").click();
+    await waitForText(workspace(page).locator("[data-result-score]"), "4 / 5");
+    await go(page, "diagnostics");
+    const gradebook = page.locator("#baha-professional");
+    await gradebook.locator('[data-action="nav"][data-id="attempts"]').click();
+    await gradebook.locator('[data-action="open-attempt"]').click();
+    await gradebook.getByRole("img", { name: "One shaded part" }).waitFor();
+    await gradebook.locator('[name="fields.0.earned"]').fill("0.5");
+    await gradebook.locator('[data-form="review"] button[type="submit"]').click();
+    await gradebook.locator('[data-form="attempt-grade"]').waitFor();
+    assert.match(await gradebook.locator(".baha-totals").textContent(), /4[.,]5\s*\/\s*5/);
+    console.log("PASS multi-question editing, visual math, image upload/removal, package round-trip and weighted teacher review");
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   browser = await chromium.launch({ executablePath: process.env.QA_BROWSER_EXECUTABLE, headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: "reduce" });
@@ -517,6 +601,7 @@ try {
   } finally {
     await context.close();
   }
+  await authorMedia();
   await layouts();
   await storageDenial();
   await checkStorageReliability({ browser, prepare, go, origin });

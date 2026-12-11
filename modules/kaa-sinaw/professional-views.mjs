@@ -1,3 +1,6 @@
+import { escapeHtml as esc, imageHtml, mathText } from "../shared/assessment/presentation.mjs";
+import { imageTypes } from "../shared/assessment/media.mjs";
+
 export const types = Object.freeze([
   "single-choice", "multiple-choice", "true-false", "numeric", "fraction", "fill-blank", "coordinate", "open-response"
 ]);
@@ -5,8 +8,6 @@ export const choiceType = type => type === "single-choice" || type === "multiple
 export const usableTest = test => ["practice", "examination"].includes(test.mode) &&
   test.questions.every(question => types.includes(question.type));
 
-const esc = value => String(value ?? "").replace(/[&<>"']/g, char =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const checked = selected => selected ? " checked" : "";
 const selected = condition => condition ? " selected" : "";
 const attr = (name, value) => value === undefined ? "" : ' ' + name + '="' + esc(value) + '"';
@@ -14,10 +15,8 @@ const attr = (name, value) => value === undefined ? "" : ' ' + name + '="' + esc
 export function createViews(t, localized, number, date) {
   const text = (key, vars) => esc(t(key, vars));
   const author = value => esc(localized(value));
-  const math = value => {
-    const raw = localized(value);
-    return window.MathEngine ? window.MathEngine.renderMathInText(raw) : esc(raw);
-  };
+  const math = value => mathText(localized(value));
+  const optionContent = (question, id) => math(question.labels[id]) + imageHtml(question.optionImages?.[id]);
   const button = (key, action, id, variant = "secondary", vars) =>
     '<button type="button" class="sinaw-button ' + variant + '" data-action="' + action + '"' +
     attr("data-id", id) + '>' + text(key, vars) + '</button>';
@@ -109,7 +108,23 @@ export function createViews(t, localized, number, date) {
       submit("saveTest", "save") + submit("preview", "preview", "secondary") + '</div></form></section>';
   }
 
-  function questionEditor(draft) {
+  const formulas = [
+    ["fractionMath", String.raw`\frac{a}{b}`], ["rootMath", String.raw`\sqrt{x}`],
+    ["powerMath", "x^{2}"], ["subscriptMath", "x_{1}"], ["piMath", String.raw`\pi`]
+  ];
+  function mediaControls(key, image, value) {
+    return '<details class="sinaw-content-tools"' + (image ? ' open' : '') + '><summary>' + text("contentTools") +
+      '</summary><div class="sinaw-actions" role="group" aria-label="' + text("insertMath") + '">' +
+      formulas.map(([label, latex]) => '<button type="button" class="formula-chip" data-action="insert-math"' +
+        attr("data-id", key) + attr("data-formula", "$" + latex + "$") + attr("aria-label", t(label)) +
+        attr("title", t(label)) + '>' + mathText("$" + latex + "$") + '</button>').join("") + '</div>' +
+      '<div class="sinaw-math-preview" data-math-preview="' + esc(key) + '">' + mathText(value) + '</div>' +
+      field("uploadImage", '<input type="file" data-image="' + esc(key) + '" accept="' + imageTypes.join(",") + '">') +
+      (image ? imageHtml(image) + field("imageAlt", input("alt-" + key, image.alt, 'maxlength="200" required')) +
+        button("removeImage", "remove-image", key, "quiet") : "") + '</details>';
+  }
+
+  function questionEditor(draft, neighbors) {
     const { fields, options, source } = draft;
     let keyControls;
     if (choiceType(fields.type)) {
@@ -118,8 +133,8 @@ export function createViews(t, localized, number, date) {
           const vars = { number: number(index + 1) };
           return '<div class="sinaw-option-row"><input type="' + (fields.type === "single-choice" ? "radio" : "checkbox") +
             '" name="correct" value="' + esc(item.id) + '" aria-label="' + text("correctOption", vars) + '"' +
-            checked(item.correct) + '><input name="option-' + esc(item.id) + '" value="' + esc(item.label) +
-            '" aria-label="' + text("option", vars) + '" required maxlength="1000">' +
+            checked(item.correct) + '><div class="sinaw-option-content"><input name="option-' + esc(item.id) + '" value="' + esc(item.label) +
+            '" aria-label="' + text("option", vars) + '" required maxlength="1000">' + mediaControls("option-" + item.id, item.image, item.label) + '</div>' +
             (options.length > 2 ? button("removeOption", "remove-option", item.id, "danger", vars) : "") + '</div>';
         }).join("") +
         (options.length < 20 ? button("addOption", "add-option", undefined, "secondary") : "") +
@@ -148,8 +163,12 @@ export function createViews(t, localized, number, date) {
       field("difficulty", select("difficulty", ["introductory", "standard", "advanced"], fields.difficulty)) +
       '</div><p class="sinaw-muted">' + text("typesNote") + '</p>' +
       field("prompt", textarea("prompt", fields.prompt, 'required maxlength="4000" rows="3"')) +
+      mediaControls("prompt", draft.image, fields.prompt) +
       keyControls + field("explanation", textarea("explanation", fields.explanation, 'maxlength="4000" rows="2"')) +
-      '<div class="sinaw-actions sinaw-footer">' + submit("save", "save") + '</div></form></section>';
+      '<div class="sinaw-actions sinaw-footer">' + submit("save", "save") +
+      (draft.origin === "editor" ? submit("saveAdd", "save-add", "secondary") : "") +
+      (neighbors.previous ? submit("savePrevious", "save-previous", "quiet") : "") +
+      (neighbors.next ? submit("saveNext", "save-next", "quiet") : "") + '</div></form></section>';
   }
 
   function bank(local, diagnostics) {
@@ -174,8 +193,8 @@ export function createViews(t, localized, number, date) {
       (test.mode === "practice" || test.timeLimitSeconds !== null ? '<p class="sinaw-muted">' +
         text(test.mode === "practice" ? "practiceHint" : "examResume") + '</p>' : "") +
       (test.instructions ? '<p class="sinaw-instructions">' + math(test.instructions) + '</p>' : "") +
-      '<ol class="sinaw-preview">' + test.questions.map(q => '<li><div>' + math(q.prompt) + '</div><div class="sinaw-meta">' +
-        questionMeta(q) + '</div>' + (choiceType(q.type) ? '<ul>' + q.options.map(id => '<li>' + math(q.labels[id]) + '</li>').join("") +
+      '<ol class="sinaw-preview">' + test.questions.map(q => '<li><div>' + math(q.prompt) + imageHtml(q.image) + '</div><div class="sinaw-meta">' +
+        questionMeta(q) + '</div>' + (choiceType(q.type) ? '<ul>' + q.options.map(id => '<li>' + optionContent(q, id) + '</li>').join("") +
         '</ul>' : "") + '</li>').join("") + '</ol><div class="sinaw-actions sinaw-footer">' +
       button(test.mode === "examination" ? "startExam" : "startPractice", "start-preview", undefined, "primary") + '</div></section>';
   }
@@ -185,7 +204,7 @@ export function createViews(t, localized, number, date) {
       const opts = question.type === "true-false" ? ["true", "false"] : question.options;
       const multi = question.type === "multiple-choice";
       return '<div class="sinaw-choices">' + opts.map(id => {
-        const label = question.type === "true-false" ? text(id) : math(question.labels[id]);
+        const label = question.type === "true-false" ? text(id) : optionContent(question, id);
         return '<label><input data-response type="' + (multi ? "checkbox" : "radio") +
           '" name="response" value="' + esc(id) + '"' + checked(multi ? value?.includes(id) : String(value) === id) +
           '><span>' + label + '</span></label>';
@@ -219,7 +238,7 @@ export function createViews(t, localized, number, date) {
         (i === index ? ' aria-current="step"' : "") + '>' + number(i + 1) + '</button>').join("") + '</nav>' +
       '<div class="sinaw-question" data-active-question><p class="sinaw-meta">' +
       text("questionOf", { number: number(index + 1), total: number(attempt.order.length) }) +
-      '</p><h3 tabindex="-1" id="sinaw-active-prompt">' + math(question.prompt) + '</h3>' +
+      '</p><h3 tabindex="-1" id="sinaw-active-prompt">' + math(question.prompt) + '</h3>' + imageHtml(question.image) +
       '<div role="group" aria-labelledby="sinaw-active-prompt">' +
       response(question, Object.hasOwn(attempt.responses, question.id) ? attempt.responses[question.id] : null) +
       '</div><div aria-live="polite" data-practice-feedback>' + (feedback ? practiceFeedback(question, feedback) : "") +
@@ -248,11 +267,11 @@ export function createViews(t, localized, number, date) {
         const answer = Object.hasOwn(attempt.responses, question.id) ? attempt.responses[question.id] : null;
         const showAnswer = value => {
           if (Array.isArray(value)) return value.map(showAnswer).join(", ");
-          if (choiceType(question.type)) return math(question.labels[value]);
+          if (choiceType(question.type)) return optionContent(question, value);
           if (question.type === "true-false") return text(String(value));
           return esc(value);
         };
-        return '<article class="sinaw-row"><div class="sinaw-row-copy"><h3>' + math(question.prompt) + '</h3><div class="sinaw-meta">' +
+        return '<article class="sinaw-row"><div class="sinaw-row-copy"><h3>' + math(question.prompt) + '</h3>' + imageHtml(question.image) + '<div class="sinaw-meta">' +
           text(item.needsReview ? "review" : "score", { earned: number(item.earned), total: number(item.maximum) }) +
           '</div>' + (answer === null ? '<p class="sinaw-muted">' + text("unanswered") + '</p>' :
             '<p class="sinaw-answer-summary"><strong>' + text("answer") + '</strong> ' + showAnswer(answer) + '</p>') +
