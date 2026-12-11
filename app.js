@@ -4946,7 +4946,11 @@
         window.EBoard.enterFullscreen();
       }
     });
-    document.getElementById("eboardOpenLabBtn")?.addEventListener("click", () => {
+    document.getElementById("eboardOpenLabBtn")?.addEventListener("click", async () => {
+      if (window.EBoard?.getState().isFullscreen && !await window.EBoard.exitFullscreen()) {
+        document.getElementById("eboardStatusPill").textContent = t("eboard.exitBeforeLab");
+        return;
+      }
       switchSection("visuals");
       if (window.KAALabCatalogUI) {
         window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast });

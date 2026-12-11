@@ -1,5 +1,12 @@
 # Changelog
 
+## KAADoska v4.1.0 Creative Professional (2026-12-11, owner review)
+
+- Added a compact SVG drawing rail, contextual tool groups, localized tooltips and accessible interaction states. Light and Dark share the Floating Glass + Soft 3D layout.
+- Repaired the prepared-answer workflow with explicit Save, predictable visibility, safer project reopen and dedicated Hide. Improved long-answer line spacing while retaining the full editable text and the existing project schema.
+- Fixed overlapping panels, keyboard dismissal, polygon cancellation and KAALab navigation from fullscreen. Preserved the board routes and integrations, including Bridge v1.
+- See the [final QA report](docs/ai/KAD-UI-001_STAGE_D_QA.md) for checks, screenshots and known limitations.
+
 ## ASM-001 / KAASınaw and KAABaha Professional (2026-12-11)
 
 - Added KAASınaw assessment authoring, timed delivery and automatic scoring, plus KAABaha rubric, written-work and manual review workflows.

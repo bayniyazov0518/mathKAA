@@ -1,0 +1,154 @@
+KAD-UI-001 Stage A · Selected functional audit observations
+2026-12-11 · approved baseline ffddb93d38273c07cd4b761113c532d674a7f63b
+Chrome 158.0.8127.108 · Playwright 1.58.2 · loopback HTTP · isolated contexts
+CASE COMPLETE means the assertions completed, including assertions of reproduced defects.
+C02 used a real ink gesture after an initial quiet-scene clock wait. Separate C05 confirmed idle recording progress.
+
+[kad-audit.log]
+FAIL D01 blank answer leaves reveal disabled with no adjacent instruction or description; separate collapsed preparer
+CASE COMPLETE A01 desktop default / missing setup guidance
+CASE COMPLETE A02 object independence and normal repeated hide/reveal
+OBS D02 first pointer attempt {"active":"","answer":"answer alpha","visible":"answer alpha"}
+FAIL D02 input is unapplied until focus leaves; no explicit Apply action or dirty indication
+CASE COMPLETE A03 input commit and continuous visible edit
+OBS D03 {"ghost":"eboard.answerHide","replacement":"replacement"}
+FAIL D03 replacement becomes visible before teacher explicitly reveals it
+CASE COMPLETE A04 delete answer while revealed, recreate and observe
+CASE COMPLETE A05 history, reload, page isolation
+CASE COMPLETE A06 presentation and fullscreen modes
+PASS document exports exclude overlay; project includes answer in plain text and omits visibility state
+CASE COMPLETE A07 PNG SVG PDF and project export, recording covered separately
+FAIL D04 Escape leaves teacher disclosure open when no active presentation effects
+CASE COMPLETE A08 keyboard panel behavior and responsive accessibility
+LAYOUT 360 kaa light {"label":"Juwaptı kórsetiw","left":35,"right":159,"w":124,"h":38,"doc":360,"view":360}
+LAYOUT 360 kaa dark {"label":"Juwaptı kórsetiw","left":35,"right":159,"w":124,"h":38,"doc":360,"view":360}
+LAYOUT 360 uz light {"label":"Javobni ko‘rsatish","left":35,"right":164,"w":130,"h":38,"doc":360,"view":360}
+LAYOUT 360 uz dark {"label":"Javobni ko‘rsatish","left":35,"right":164,"w":130,"h":38,"doc":360,"view":360}
+LAYOUT 360 ru light {"label":"Показать ответ","left":35,"right":153,"w":118,"h":38,"doc":360,"view":360}
+LAYOUT 360 ru dark {"label":"Показать ответ","left":35,"right":153,"w":118,"h":38,"doc":360,"view":360}
+CASE COMPLETE A09 localized and themed board geometry
+CASE COMPLETE A09 localized/theme smoke 768
+CASE COMPLETE A09 localized/theme smoke 1024
+CASE COMPLETE A09 localized/theme smoke 1440
+CASE COMPLETE A09 localized/theme smoke 1920
+OBS D05 angle - slider: "0"
+OBS D05 graph - textbox "Mısalı, sin(x) yamasa x^2": 2*x + 1
+CASE COMPLETE A10 direct control probing: accessibility and graph input
+
+[kad-controls.log]
+CONTROL PASS pen stroke
+CONTROL PASS marker stroke
+CONTROL PASS eraser erase
+CONTROL PASS line line
+CONTROL PASS vector vector
+CONTROL PASS circle circle
+CONTROL PASS rect rect
+CONTROL PASS triangle triangle
+CONTROL PASS ruler construction
+CONTROL PASS compass construction
+CONTROL PASS angleGuide construction
+CONTROL PASS squareGuide construction
+CONTROL PASS point construction
+CONTROL PASS ray construction
+CONTROL PASS parallel construction
+CONTROL PASS perpendicular construction
+CONTROL PASS angle construction
+CONTROL PASS pentagon construction
+CONTROL PASS hexagon construction
+CONTROL PASS ellipse construction
+CONTROL PASS sector construction
+CONTROL PASS cube construction
+CONTROL PASS pyramid construction
+CONTROL PASS cylinder construction
+CONTROL PASS polygon Enter
+CONTROL PASS polygon double-click
+CONTROL PASS swatch #0f172a
+CONTROL PASS swatch #dc2626
+CONTROL PASS swatch #2563eb
+CONTROL PASS swatch #0d9488
+CONTROL PASS swatch #f59e0b
+CONTROL PASS swatch #7c3aed
+CONTROL PASS swatch #0891b2
+CONTROL PASS swatch #ffffff
+CONTROL PASS background white
+CONTROL PASS background grid
+CONTROL PASS background axes
+CONTROL PASS background dark
+CASE COMPLETE B01 drawing tools and every swatch/background
+OBS D05 text - textbox "Mısalı, S = ½ a·h"
+CASE COMPLETE B02 explicit text, protractor and keyboard shortcuts
+CONTROL PASS formula fraction
+CONTROL PASS formula power
+CONTROL PASS formula root
+CONTROL PASS formula equation
+CONTROL PASS formula integral
+CONTROL PASS formula matrix
+CASE COMPLETE B03 graph params, range, editing and all formula kinds
+CASE COMPLETE B04 graph editing, object properties, keyboard editing
+OBS snap grid [128,-96,192,-64]
+CASE COMPLETE B05 solid yaw, grid and point snap with persisted coordinates
+OBS tool shortcut [ 'kaaquralHostPane' ]
+CASE COMPLETE B06 header shortcuts, panel overlap, library pin/unpin
+CASE COMPLETE B07 library actions
+OBS D06 overlap {"open":true,"top":"","modals":["eboardPageMenu","eb-workspace-menu eb-teacher-menu","eboardFileMenu"]}
+CASE COMPLETE B08 popup collision, touch and mobile overlay
+CASE COMPLETE B09 teacher escape and timer dismiss/reopen behavior
+OBS D07-D08 desktop {"x":275,"y":651,"occludedBy":"eb-workspace-panel eb-media-panel","px":[75,82,96,255],"grid":195,"content":243}
+OBS D08 rectangle before scrolling clipped
+CASE COMPLETE B10 effect of open menus on answer and geometry buttons
+FAIL D03 undo to empty and redo also reopens the answer automatically
+CASE COMPLETE B11 visibility after undo/redo of answer while revealed
+OBS D06 open panels [{"menu":"eboardPageMenu","x":278.59375,"y":721.453125,"w":290,"h":185.9375,"buttons":[{"id":"duplicate","blocked":true,"by":"eboardFileMenu"}]},{"menu":"eb-workspace-menu eb-teacher-menu","x":278.59375,"y":619.890625,"w":290,"h":287.5,"buttons":[{"id":"eboardLaserToggle","blocked":false,"by":"eboardLaserToggle"},{"id":"eboardCurtainToggle","blocked":false,"by":"eboardCurtainToggle"},{"id":"eboardTimerToggle","blocked":true,"by":"eboardFileMenu"},{"id":"eboardTimerReset","blocked":true,"by":"eboardFileMenu"}]},{"menu":"eboardFileMenu","x":278.59375,"y":713.421875,"w":290,"h":193.96875,"buttons":[{"id":"png","blocked":false,"by":"eboardFileMenu"},{"id":"svg","blocked":false,"by":"eboardFileMenu"},{"id":"pdf","blocked":false,"by":"eboardFileMenu"},{"id":"project","blocked":false,"by":"eboardFileMenu"},{"id":"open","blocked":false,"by":"eboardFileMenu"},{"id":"image","blocked":false,"by":"eboardFileMenu"},{"id":"insert","blocked":false,"by":"eboardFileMenu"}]}]
+FAIL D06 overlapping panels intercept enabled controls
+OBS D05 swatch - button "#2563eb"
+CASE COMPLETE B12 localized board toolbar and keyboard disclosure collisions
+OBS D09 same project reopen {"answer":"x = 7","visible":"x = 7","button":"eboard.answerHide"}
+CASE COMPLETE B13 project import visibility and preparation field limits
+CASE COMPLETE B14 mic mute, meter, video preview playback and download
+OBS D10 polygon after Escape then Pen [ 'polygon' ]
+OBS D11 graph remains after switching to text true
+CASE COMPLETE B15 Escape on polygon draft and open Text to Graph switch
+
+[kad-extra.log]
+CASE COMPLETE C01 footer and library filter actions
+CASE COMPLETE C03 palette accessibility, pointer-wheel zoom and selected object Delete
+
+[kad-capture.log]
+RECORD after 2.6s without edits 00:00 Doska jazılıp atır.
+RECORD initial elapsed verified
+RECORD marked visible
+RECORD hidden and awaiting stop
+RECORD stopped and decoded
+OBS recording answer frames {"frameCount":44,"firstLight":0,"firstDark":27,"nextLight":36}
+CASE COMPLETE C02 answer overlay captured in recording and hide affects later frames
+
+[kad-final.log]
+OBS MP4 support true
+PASS MP4 1080p mathkaa-kaadoska-1796934508772.mp4 281636
+CASE COMPLETE C04 MP4 and 1080p controls with actual codec
+OBS static recording elapsed [["00:00","Doska jazılıp atır."],["00:01","Doska jazılıp atır."],["00:02","Doska jazılıp atır."],["00:03","Doska jazılıp atır."],["00:05","Doska jazılıp atır."]]
+OBS static recording preview immediately after stop true
+CASE COMPLETE C05 no-input board-only recording clock samples
+CASE COMPLETE C06 protractor and middle-button drag
+
+[kad-integration.log]
+OBS fullscreen KAAQural {"visibleStyle":"flex","full":"eboardShell","within":true,"hit":true}
+OBS fullscreen KAALab {"full":"eboardShell","route":true}
+CASE COMPLETE C07 KAALab and KAAQural shortcuts inside fullscreen shell
+OBS timer live RU Приостановить таймер 01:00
+CASE COMPLETE C08 timer labels while running on board language change
+
+[kad-fullscreen-route.log]
+OBS KAALab after fullscreen shortcut native {"full":"eboardShell","css":true,"hit":false,"center":"HTML"}
+OBS returning to board after shortcut native false
+OBS KAALab after fullscreen shortcut css {"full":null,"css":true,"hit":true,"center":"DIV"}
+OBS returning to board after shortcut css true
+CASE COMPLETE C09 KAALab shortcut from native and CSS fullscreen
+
+[kad-supplement.log]
+CONTROL PASS trace ruler line
+CONTROL PASS trace compass circle
+CONTROL PASS trace angleGuide angle
+CONTROL PASS trace squareGuide polygon
+CASE COMPLETE C10 trace all drafting guides through canvas selection
+CASE COMPLETE C11 direct-file KAADoska Library opens real separate resource tab

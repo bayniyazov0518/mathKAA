@@ -1,4 +1,4 @@
-# KAADoska 4.0.0 Professional integration
+# KAADoska 4.1.0 Professional integration
 
 Antigravity should keep the route and module ID `eboard`, the `#section-eboard`
 mount, and the `window.EBoard` API. Load the deferred scripts in order
@@ -57,6 +57,10 @@ KAALab continues to send snapshots through `EBoard.loadSnapshot(dataUrl, title)`
   PDF pages and imported images use the existing movable, resizable and
   lockable object controls. No file or recording is uploaded automatically.
 - Maintain messages in `translations.js` and the KAA, UZ and RU JSON exports.
+
+## Creative Professional control layout
+
+Load `workspace.css` after the platform stylesheet. Its board-scoped styles and `core/icons.js` SVG entries decorate the existing KAADoska controls. Keep Files in the top strip, canvas tools in the floating rail, and classroom controls in the bottom dock. The workspace controller owns panel exclusivity. The presenter owns visibility and the answer-card offset. Keep prepared text in the page record and transient reveal state in the presenter. See [Stage C QA](../../docs/ai/KAD-UI-001_STAGE_C_QA.md).
 
 ## KAAQural export to KAADoska
 

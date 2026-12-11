@@ -67,11 +67,12 @@
       state.textContent = value ? t(value) : "";
     }
 
-    function button(text, handler, value) {
+    function button(text, handler, glyph, value) {
       const node = document.createElement("button");
       node.type = "button";
       node.className = "btn btn-sm btn-outline";
       node.textContent = text;
+      window.KAADoskaWorkspaceUI.icon(node, glyph);
       if (value) node.dataset.ebResource = value;
       node.addEventListener("click", handler);
       return node;
@@ -174,12 +175,12 @@
       pinned.replaceChildren(...list.map(ref => {
         const entry = entries.get(key(ref));
         const row = document.createElement("li");
-        if (entry) row.append(button(entry.title, () => open(entry), key(entry)));
+        if (entry) row.append(button(entry.title, () => open(entry), "external", key(entry)));
         else row.append(document.createTextNode(t("libraryUnavailable") + " · " + ref.id));
         const remove = button(t("libraryRemove"), () => {
           if (selected === key(ref)) unmount();
           actions.change(list.filter(item => key(item) !== key(ref)));
-        });
+        }, "minus");
         row.append(remove);
         return row;
       }));
@@ -201,7 +202,7 @@
           }
           open(item);
           title.focus();
-        }, key(item));
+        }, added ? "external" : "add", key(item));
         const type = document.createElement("small");
         type.textContent = category(item.kind);
         row.append(action, type);

@@ -4,12 +4,28 @@
   const data = window.KAADoskaData;
   const geo = window.KAADoskaGeometry;
 
+  function icon(el, name = el.dataset.ebIcon) {
+    const current = el.querySelector(":scope > svg");
+    if (current?.classList.contains("mk-svg-board-" + name)) return;
+    current?.remove();
+    el.dataset.ebIcon = name;
+    el.insertAdjacentHTML("afterbegin", window.MathKAAIcons.render("board-" + name));
+  }
+
+  function caption(el, key, value, glyph) {
+    const label = el.querySelector(":scope > .eb-caption");
+    label.dataset.i18n = key;
+    if (label.textContent !== value) label.textContent = value;
+    if (glyph) icon(el, glyph);
+  }
+
   function create(board, tr, actions) {
     const get = id => document.getElementById(id);
     const root = get("eboardShell");
     const pageSelect = get("eboardPageSelect");
     const name = get("eboardPageName");
     const menu = get("eboardPageMenu");
+    const menus = [...root.querySelectorAll(".eb-workspace-menu")];
     const properties = get("eboardProperties");
     const lock = properties.querySelector('[data-eb-object="lock"]');
     const pageButtons = [...root.querySelectorAll("[data-eb-page]")];
@@ -26,13 +42,7 @@
     const pageName = (page, index) => page.name || tr("eboard.pageDefault").replace("{n}", index + 1);
 
     function label(el, text) {
-      el.setAttribute("aria-label", text);
-      el.title = text;
-    }
-
-    function icon(el) {
-      if (el.querySelector("svg")) el.querySelector("svg").remove();
-      el.insertAdjacentHTML("afterbegin", window.MathKAAIcons.render("board-" + el.dataset.ebIcon));
+      el.setAttribute("aria-label", text.replace(/^[↶↷🗑🧪🧰📷⛶✕]\s*/u, ""));
     }
 
     function update() {
@@ -81,7 +91,7 @@
 
     function localize() {
       for (const el of root.querySelectorAll("[data-eb-label]")) label(el, tr(el.dataset.ebLabel));
-      for (const el of root.querySelectorAll(".eboard-header button[data-i18n]")) label(el, tr(el.dataset.i18n));
+      for (const el of root.querySelectorAll("[data-eb-icon]")) icon(el);
       for (const btn of root.querySelectorAll("[data-eb-tool]")) {
         label(btn, tr(btn.querySelector("[data-i18n]").dataset.i18n));
       }
@@ -128,6 +138,20 @@
       board.changePages(next, id);
     }
 
+    function closeMenus(restoreFocus = false) {
+      const open = menus.filter(item => item.open);
+      for (const item of open) item.open = false;
+      if (restoreFocus && open.length) open[0].querySelector("summary").focus({ preventScroll: true });
+      return Boolean(open.length);
+    }
+
+    for (const item of menus) {
+      item.querySelector("summary").addEventListener("click", () => {
+        if (item.open) return;
+        closeMenus();
+        actions.dismissPopover();
+      });
+    }
     pageSelect.addEventListener("change", () => actions.navigate(pageSelect.value));
     name.addEventListener("change", () => {
       const value = name.value.trim();
@@ -162,9 +186,59 @@
         else actions.modify({ pose: { ...geo.pose(object), [key]: key === "angle" ? bounded * Math.PI / 180 : bounded / 100 } });
       });
     }
-    root.querySelectorAll("[data-eb-icon]").forEach(icon);
-    return { update, localize, changePage };
+    const tip = get("eboardTooltip");
+    const shortcuts = {
+      eboardUndoBtn: "Ctrl/⌘+Z", eboardRedoBtn: "Ctrl/⌘+Shift+Z", eboardFullscreenBtn: "F",
+      eboardPolygonFinish: "Enter", select: "V", pan: "H", pen: "P",
+      previous: "Alt+←", next: "Alt+→", out: "−", in: "+", reset: "0"
+    };
+    const target = "button[data-eb-icon], summary[data-eb-icon], button[data-eb-color], a[data-eb-icon]";
+    let trigger, hintDelay;
+
+    function hideTip() {
+      clearTimeout(hintDelay);
+      trigger = null;
+      tip.hidden = true;
+    }
+
+    function showTip(control, delay) {
+      if (!control || control === trigger || control.disabled) return;
+      hideTip();
+      trigger = control;
+      hintDelay = setTimeout(() => {
+        if (!control.getClientRects().length) return;
+        const key = control.querySelector("[data-i18n]")?.dataset.i18n;
+        const label = control.getAttribute("aria-label") || (key ? tr(key) : control.textContent.trim());
+        if (!label) return;
+        const shortcut = shortcuts[control.id] || shortcuts[control.dataset.ebTool]
+          || shortcuts[control.dataset.ebPage] || shortcuts[control.dataset.ebZoom];
+        tip.textContent = shortcut ? label + " · " + shortcut : label;
+        tip.hidden = false;
+        const bounds = root.getBoundingClientRect();
+        const anchor = control.getBoundingClientRect();
+        const left = anchor.left - bounds.left + (anchor.width - tip.offsetWidth) / 2;
+        const minTop = Math.max(4, -bounds.top + 4);
+        const above = anchor.top - bounds.top - tip.offsetHeight - 7;
+        tip.style.left = Math.max(4, Math.min(left, bounds.width - tip.offsetWidth - 4)) + "px";
+        tip.style.top = (above >= minTop ? above : anchor.bottom - bounds.top + 7) + "px";
+      }, delay);
+    }
+
+    root.addEventListener("pointerover", event => {
+      if (event.pointerType === "mouse") showTip(event.target.closest(target), 350);
+    });
+    root.addEventListener("pointerout", event => {
+      if (trigger?.contains(event.target) && !trigger.contains(event.relatedTarget)) hideTip();
+    });
+    root.addEventListener("focusin", event => {
+      if (event.target.matches(":focus-visible")) showTip(event.target.closest(target), 0);
+    });
+    root.addEventListener("focusout", hideTip);
+    root.addEventListener("click", hideTip);
+    document.addEventListener("keydown", event => { if (event.key === "Escape") hideTip(); });
+    root.addEventListener("scroll", hideTip, true);
+    return { update, localize, changePage, closeMenus };
   }
 
-  window.KAADoskaWorkspaceUI = { create };
+  window.KAADoskaWorkspaceUI = { create, caption, icon };
 })();

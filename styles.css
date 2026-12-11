@@ -3100,7 +3100,7 @@ input[type="range"] {
   flex-direction: column;
   gap: 0.45rem;
   width: 218px;
-  max-height: calc(100% - 28px);
+  max-height: max(45px, calc(100% - 28px - var(--eb-answer-space, 0px)));
   overflow-y: auto;
   padding: 0.65rem;
   border-radius: var(--radius-md);
@@ -3150,7 +3150,7 @@ input[type="range"] {
 
 .eb-tools-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.3rem;
 }
 
@@ -3175,8 +3175,8 @@ input[type="range"] {
   font-size: 0.62rem;
   font-weight: 600;
   line-height: 1.05;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  white-space: normal;
   max-width: 100%;
 }
 
@@ -3197,6 +3197,8 @@ input[type="range"] {
   gap: 0.35rem;
   flex-wrap: wrap;
 }
+
+.eb-swatch[data-eb-color="#ffffff"] { box-shadow: inset 0 0 0 1px #cbd5e1; }
 
 .eb-swatch {
   width: 32px;
@@ -3263,7 +3265,22 @@ input[type="range"] {
 #eboardLibraryOpen { gap: 0.34rem; }
 #eboardLibraryCount:not(:empty) { background: #0d9488; color: #fff; border-radius: 1rem; padding: 0 0.38rem; }
 .eb-teacher-menu summary { gap: 0.3rem; }
+#eboardAnswerEditor label { display: grid; gap: 0.25rem; }
 .eb-teacher-menu textarea { display: block; width: 100%; resize: vertical; }
+.eb-teacher-menu button:disabled, .eb-polygon-actions button:disabled { opacity: 0.55; cursor: not-allowed; }
+.eb-answer-status, #eboardAnswerInstructions { margin: 0; }
+#eboardAnswerHide[hidden], .eb-polygon-actions[hidden] { display: none; }
+.eb-polygon-actions {
+  position: absolute;
+  right: 0.8rem;
+  bottom: calc(3.5rem + var(--eb-answer-space, 0px));
+  z-index: 21;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+.eb-polygon-actions .btn { min-height: 44px; }
 #eboardTimerMinutes { width: 4rem; margin-inline-start: 0.4rem; }
 #eboardTimerValue, #eboardTimerBadge { font-variant-numeric: tabular-nums; }
 .eb-teacher-menu [aria-pressed="true"] { color: #fff; background: #0d9488; }
@@ -3338,7 +3355,7 @@ input[type="range"] {
 .eb-status-pill {
   position: absolute;
   right: 14px;
-  bottom: 12px;
+  bottom: calc(12px + var(--eb-answer-space, 0px));
   z-index: 10;
   font-size: 0.75rem;
   font-weight: 700;
@@ -3434,10 +3451,10 @@ input[type="range"] {
 
 .eb-workspace-panel {
   position: absolute;
-  bottom: calc(100% + 5px);
+  bottom: calc(100% + 5px + var(--eb-answer-space, 0px));
   left: 0.55rem;
   width: min(290px, calc(100% - 1.1rem));
-  max-height: max(110px, 49vh);
+  max-height: clamp(75px, calc(var(--eb-stage-height, 100vh) - var(--eb-answer-space, 0px) - 10px), max(110px, 49vh));
   overflow: auto;
   font-size: 0.82rem;
 }
@@ -3469,7 +3486,7 @@ input[type="range"] {
   .eboard-floating-toolbar { top: 8px; left: 8px; }
   .eb-object-properties {
     top: auto;
-    bottom: 0.45rem;
+    bottom: calc(0.45rem + var(--eb-answer-space, 0px));
     width: min(296px, calc(100% - 0.9rem));
   }
   .eb-property-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }

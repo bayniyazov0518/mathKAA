@@ -2,6 +2,33 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — KAD-UI-001 Stage D
+
+- Codex, 2026-12-11. Branch `codex/kad-ui-001-creative-professional`, base `ffddb93d38273c07cd4b761113c532d674a7f63b`. Registry and manifest agree on v4.1.0.
+- [Final QA](KAD-UI-001_STAGE_D_QA.md) covers protected functionality, answer readability and privacy, the LAB-004 timeout investigation and screenshots. FND-003 remains separate.
+- The board project schema and Bridge v1 remain in place. The worktree is uncommitted for owner review.
+
+## Historical handoff — KAD-UI-001 Stage C
+
+- Codex, 2026-12-11. Branch `codex/kad-ui-001-creative-professional`, base `ffddb93d38273c07cd4b761113c532d674a7f63b`.
+- The board adds a compact SVG drawing rail, top file controls, exclusive panels, localized tooltips and reduced-motion styling. [Stage C QA and captures](KAD-UI-001_STAGE_C_QA.md).
+- The worktree is uncommitted for owner review. The Stage B answer lifecycle, project serialization and Bridge v1 remain in place. FND-003 owns the shell storage-denial failure.
+
+## Historical handoff — KAD-UI-001 Stage B
+
+- Codex, 2026-12-11. Branch `codex/kad-ui-001-creative-professional`. Base `ffddb93d38273c07cd4b761113c532d674a7f63b`.
+- D01–D12 are repaired and covered by dedicated Chrome cases. See [Stage B QA](KAD-UI-001_STAGE_B_QA.md) and [control inventory](KAD-UI-001_CONTROL_INVENTORY.md).
+- Prepared answers use explicit Save, remain editable in version 4 projects, and reset visibility on content/page changes and imported project reopen. The existing Bridge and file outputs are preserved.
+- FND-003 owns the shell storage-denial failure. The Stage B worktree remains uncommitted for owner review.
+
+## Historical handoff — KAD-UI-001 Stage A
+
+- Codex, 2026-12-11. Base `ffddb93d38273c07cd4b761113c532d674a7f63b`, branch `codex/kad-ui-001-creative-professional`.
+- [Stage A report](KAD-UI-001.md), [control inventory](KAD-UI-001_CONTROL_INVENTORY.md), local Chrome logs and screenshots in `kad-ui-001-evidence/`.
+- Regular Hide/Reveal works after preparation. Replacing or restoring a previously revealed answer can expose it without a fresh Reveal. The classroom panel can cover the card. The KAALab shortcut activates its route without leaving native fullscreen.
+- Workspace, static, focused math, 105 platform, 42 KAAQural and 28 assessment browser checks passed, along with 35 unit tests. The FND-003 shell storage failure reproduced. Stage A made documentation and evidence changes. Await owner approval for repairs.
+
+
 ## Active handoff — ASM-001 Stage E
 
 - Codex, 2026-12-11. Stage E has owner approval for the ASM-001 release. Base `7fc101bbc377245967246e43ddf9e8f3d5c1cb68`, branch `codex/asm-001-assessment-professional`, worktree `C:/Users/user/.codex/worktrees/asm-001-assessment-professional/mathKAA`. The release pull request records the published head, review state and merge outcome.

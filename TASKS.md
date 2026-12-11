@@ -2,6 +2,10 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| KAD-UI-001 Stage A | Accepted | Codex / `codex/kad-ui-001-creative-professional` | Control inventory, 12 findings, Chrome baseline evidence and repair plan. [Audit](docs/ai/KAD-UI-001.md). |
+| KAD-UI-001 Stage B | Accepted | Codex / `codex/kad-ui-001-creative-professional` | D01–D12 functional repairs and dedicated browser regressions. [QA and evidence](docs/ai/KAD-UI-001_STAGE_B_QA.md). |
+| KAD-UI-001 Stage C | Accepted | Codex / `codex/kad-ui-001-creative-professional` | Floating Glass + Soft 3D controls, touch and keyboard QA, and retained D01–D12 coverage. [QA and captures](docs/ai/KAD-UI-001_STAGE_C_QA.md). |
+| KAD-UI-001 Stage D | Owner review | Codex / `codex/kad-ui-001-creative-professional` | v4.1.0 final regressions, answer privacy and readability, LAB-004 investigation, and screenshot evidence. [Final QA](docs/ai/KAD-UI-001_STAGE_D_QA.md). |
 | Shared Antigravity and Codex workflow | Done | Codex / PR #1 | Merged into `main` at `21dfeca`. |
 | Reproducible static checks | Done | PR #2 | Merged into `main` at `bac8a65`. |
 | Browser smoke automation | Done | PR #3 | Merged into `main` at `4a69031` after static and browser CI passed. |

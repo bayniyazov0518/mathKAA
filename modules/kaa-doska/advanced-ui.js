@@ -33,15 +33,20 @@
       const details = el("details");
       details.className = "eb-advanced";
       const summary = el("summary");
-      summary.dataset.i18n = "eboard." + group;
-      summary.textContent = t(group);
+      summary.dataset.ebIcon = { instruments: "ruler", constructions: "angle", shapes: "cube", notation: "formula" }[group];
+      const caption = el("span", t(group));
+      caption.className = "eb-caption";
+      caption.dataset.i18n = "eboard." + group;
+      summary.append(caption);
       details.append(summary);
       for (const tool of tools) {
         const button = el("button");
         button.type = "button";
         button.className = "eb-bg-chip";
         button.dataset.ebTool = tool;
+        button.dataset.ebIcon = tool;
         const label = el("span", t(tool));
+        label.className = "eb-caption";
         label.dataset.i18n = "eboard." + tool;
         button.append(label);
         button.addEventListener("click", () => { actions.tool(tool); details.open = false; });
@@ -51,8 +56,12 @@
     }
     const snap = el("details");
     snap.className = "eb-advanced";
-    const summary = el("summary", t("snap"));
-    summary.dataset.i18n = "eboard.snap";
+    const summary = el("summary");
+    summary.dataset.ebIcon = "grid";
+    const snapCaption = el("span", t("snap"));
+    snapCaption.className = "eb-caption";
+    snapCaption.dataset.i18n = "eboard.snap";
+    summary.append(snapCaption);
     snap.append(summary);
     const snapInputs = ["snapGrid", "snapPoints"].map(key => {
       const input = el("input");
@@ -213,7 +222,8 @@
       const edit = get("eboardEditGraph");
       edit.hidden = !["graph", "formula"].includes(obj?.type);
       edit.disabled = Boolean(obj?.locked);
-      edit.textContent = t(obj?.type === "formula" ? "editFormula" : "editGraph");
+      const editKey = obj?.type === "formula" ? "editFormula" : "editGraph";
+      window.KAADoskaWorkspaceUI.caption(edit, "eboard." + editKey, t(editKey));
       const solid = get("eboardSolidControl");
       solid.hidden = !["cube", "pyramid", "cylinder"].includes(obj?.kind);
       get("eboardSolidYaw").disabled = Boolean(obj?.locked);
