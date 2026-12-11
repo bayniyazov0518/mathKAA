@@ -26,7 +26,90 @@ html[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--surface:#1e293b;--ink:#f8
 </div>
 <section id="tablePanel" class="panel" style="margin-top:16px"><div class="line" style="justify-content:space-between"><h2 data-t="table"></h2><span class="tag">x ∈ [min,max]</span></div><div class="table-wrap"><table id="valueTable"></table></div></section>
 <footer><span>MathKAA · Bayniyazov Abdikadir</span><span>KAAGrafik · 3.0.0</span></footer></main>
-<script>
+<script data-mathkaa-storage>
+// Page-lifetime fallback. Never copy temporary edits over an unreadable original.
+(() => {
+  const values = new Map();
+  const faults = new Map();
+  const messages = {
+    kaa: "Saqlawda mashqala bar. Ózgerisler tek usı bette saqlanıwı múmkin. Betti jabıwdan aldın kerekli maǵlıwmattı kóshirip alıń.",
+    uz: "Saqlashda muammo bor. O‘zgarishlar faqat shu sahifada qolishi mumkin. Sahifani yopishdan oldin kerakli ma’lumotni nusxalang.",
+    ru: "Возникла проблема с сохранением. Изменения могут остаться только на этой странице. Скопируйте нужные данные до закрытия страницы."
+  };
+  const reasons = {
+    quota: { kaa: "Saqlaw ornı tolı.", uz: "Saqlash joyi to‘lgan.", ru: "Хранилище заполнено." },
+    invalid: { kaa: "Burınǵı jazba oqılmadı.", uz: "Oldingi yozuvni o‘qib bo‘lmadi.", ru: "Не удалось прочитать прежнюю запись." },
+    conflict: { kaa: "Saqlanǵan jazba ózgergen.", uz: "Saqlangan yozuv o‘zgargan.", ru: "Сохранённая запись изменилась." }
+  };
+  function warn() {
+    if (!document.body) return;
+    let notice = document.getElementById("storage-warning");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "storage-warning";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:.5rem 1rem;background:#fff3cd;color:#442f00;font:500 14px/1.4 system-ui";
+      (document.querySelector(".mk-main-area") || document.body).prepend(notice);
+      new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    const lang = Object.hasOwn(messages, document.documentElement.lang) ? document.documentElement.lang : "kaa";
+    const details = [...new Set(faults.values())].map(reason => reasons[reason]?.[lang]).filter(Boolean);
+    notice.textContent = [...details, messages[lang]].join(" ");
+  }
+  function fallback(key, reason) {
+    if (!faults.has(key)) {
+      faults.set(key, reason);
+      if (document.body) warn();
+      else document.addEventListener("DOMContentLoaded", warn, { once: true });
+    }
+  }
+  function getItem(key, validate) {
+    if (!faults.has(key)) {
+      try {
+        const value = window.localStorage.getItem(key);
+        values.set(key, value);
+      } catch { fallback(key, "unavailable"); }
+    }
+    const value = values.get(key) ?? null;
+    if (value !== null && validate && !validate(value)) {
+      fallback(key, "invalid");
+      values.delete(key);
+      return null;
+    }
+    return value;
+  }
+  function update(key, value) {
+    if (!faults.has(key)) {
+      try {
+        const storage = window.localStorage;
+        if (values.has(key) && storage.getItem(key) !== values.get(key)) fallback(key, "conflict");
+        else if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      } catch (error) {
+        fallback(key, error?.name === "QuotaExceededError" ? "quota" : "unavailable");
+      }
+    }
+    values.set(key, value);
+    return !faults.has(key);
+  }
+  function readJSON(key, validate = () => true) {
+    const raw = getItem(key);
+    if (raw === null) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (validate(value)) return value;
+    } catch { /* Preserve the persistent bytes for recovery. */ }
+    fallback(key, "invalid");
+    values.delete(key);
+    return null;
+  }
+  function readObject(key) {
+    return readJSON(key, value => value !== null && typeof value === "object" && !Array.isArray(value));
+  }
+  window.MathKAAStorage = { getItem, readJSON, readObject, setItem: (key, value) => update(key, String(value)),
+    removeItem: key => update(key, null), status: key => faults.get(key) || "persistent" };
+})();
+</script><script>
 'use strict'; const $=id=>document.getElementById(id);
 const L={
 kaa:{sub:'Birneshe funkciyanı bir koordinata sistemasında kórsetiw, analizlew hám eksport qılıw.',theme:'Tema',full:'Tolıq ekran',funcs:'Funkciyalar',exprHint:'Mısal: sin(x), x^2-4, a*x+b, abs(x), sqrt(9-x^2). Trigonometriyalıq funkciyalar radian menen esaplanadı.',params:'Parametrler',view:'Kórinis aymaǵı',apply:'Qollanıw',reset:'Qayta baslaw',options:'Sazlamalar',showGrid:'Koordinatalar torı',showRoots:'Funkciya nolleri',showInts:'Kesilisiw noqatları',showTable:'Mánisler kestesi',save:'Saqlaw',demo:'Demo',active:'Aktiv grafik',roots:'Noller',ints:'Kesilisiwler',window:'Kórinis',home:'Ortası',moveHint:'Súyrep pan etiw · túyin menen zoom',table:'Mánisler kestesi',statusSaved:'Saqlanǵan',statusLoaded:'Demo júklendi',statusBad:'Formula qátesi',statusView:'Kórinis qátesi',statusExport:'Eksport tayar',statusCopy:'Koordinata',enabled:'Qosılǵan',func:'Funkciya',color:'Reń',sample:'Úlgi',tableX:'x',undef:'—',qa:'QA',line:'Sızıq',example1:'Sızıqlı',example2:'Parabola',example3:'Trigonometrik'},
@@ -40,8 +123,8 @@ const state={lang:'kaa',theme:'light',view:{xmin:-10,xmax:10,ymin:-8,ymax:8},par
 const examples=['x^2-4','sin(x)','a*x+b'];
 const canvas=$('plot'),ctx=canvas.getContext('2d'); let plotData=[],roots=[],ints=[],drag=null,lastHover={x:0,y:0};
 function t(k){return L[state.lang][k]||k}
-function loadInitial(){try{const q=new URLSearchParams(location.search); if(L[q.get('lang')]) state.lang=q.get('lang'); if(['light','dark'].includes(q.get('theme'))) state.theme=q.get('theme'); const saved=JSON.parse(localStorage.getItem('kaaqural-v3-011')||'null'); if(saved){Object.assign(state,saved); state.view={...state.view,...saved.view}; state.params={...state.params,...saved.params}; state.funcs=(saved.funcs||state.funcs).slice(0,3).map((f,i)=>({on:!!f.on,expr:String(f.expr||examples[i]).slice(0,120),color:f.color||state.funcs[i].color})); }}catch{} }
-function persist(){try{localStorage.setItem('kaaqural-v3-011',JSON.stringify(state));}catch{}}
+function loadInitial(){try{const q=new URLSearchParams(location.search); if(L[q.get('lang')]) state.lang=q.get('lang'); if(['light','dark'].includes(q.get('theme'))) state.theme=q.get('theme'); const saved=window.MathKAAStorage.readJSON('kaaqural-v3-011',s=>s&&['kaa','uz','ru'].includes(s.lang)&&['light','dark'].includes(s.theme)&&s.view&&['xmin','xmax','ymin','ymax'].every(k=>Number.isFinite(s.view[k]))&&s.params&&['a','b','c','d'].every(k=>Number.isFinite(s.params[k]))&&Array.isArray(s.funcs)&&s.funcs.length===3&&s.funcs.every(f=>f&&typeof f.expr==='string')); if(saved){Object.assign(state,saved); state.view={...state.view,...saved.view}; state.params={...state.params,...saved.params}; state.funcs=(saved.funcs||state.funcs).slice(0,3).map((f,i)=>({on:!!f.on,expr:String(f.expr||examples[i]).slice(0,120),color:f.color||state.funcs[i].color})); }}catch{} }
+function persist(){try{window.MathKAAStorage.setItem('kaaqural-v3-011',JSON.stringify(state));}catch{}}
 function buildUI(){const box=$('functions'); box.innerHTML=''; state.funcs.forEach((f,i)=>{const div=document.createElement('div'); div.className='func'; div.innerHTML=`<div class="func-head"><div class="func-title"><span class="swatch" style="background:${f.color}"></span><span>${t('func')} ${i+1}</span></div><label class="mini"><input type="checkbox" data-on="${i}" ${f.on?'checked':''}> ${t('enabled')}</label></div><label class="label" for="expr-${i}">${t('func')} ${i+1}</label><input id="expr-${i}" data-expr="${i}" type="text" value="${escapeAttr(f.expr)}" maxlength="120" spellcheck="false"><div class="func-tools"><span class="mini">${t('color')}: <b>${f.color}</b></span><button type="button" data-sample="${i}">${[t('example2'),t('example3'),t('example1')][i]}</button></div>`; box.append(div);});
  const pBox=$('paramBox'); pBox.innerHTML=''; ['a','b','c','d'].forEach(k=>{const row=document.createElement('div'); row.className='range-row'; row.innerHTML=`<div><label class="label" for="param-${k}">${k}</label><input id="param-${k}" data-param="${k}" type="range" min="-10" max="10" step="0.1" value="${state.params[k]}"></div><output id="out-${k}">${fmt(state.params[k])}</output>`; pBox.append(row);});
  document.querySelectorAll('[data-expr]').forEach(i=>i.addEventListener('input',e=>{state.funcs[+e.target.dataset.expr].expr=e.target.value; redraw(); persist();}));

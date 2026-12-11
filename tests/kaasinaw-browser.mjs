@@ -1,3 +1,4 @@
+import { checkStorageReliability } from "./storage-reliability.mjs";
 import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -412,6 +413,10 @@ async function storageDenial() {
     await field(page, "response").first().check();
     await action(page, "submit").click();
     await waitForText(workspace(page).locator("[data-result-score]"), "2 / 2");
+    await go(page, "diagnostics");
+    const gradebook = page.locator("#baha-professional");
+    await gradebook.locator('[data-action="nav"][data-id="attempts"]').click();
+    await gradebook.getByText("Session only", { exact: true }).first().waitFor();
     await page.reload();
     await open(page);
     assert.equal(await row(page, "Session only").count(), 0);
@@ -430,9 +435,10 @@ async function storageDenial() {
     const errors = [];
     page.on("pageerror", error => errors.push(error.name + ": " + error.message));
     await page.goto(origin);
-    assert(errors.some(error => error.includes("SecurityError: Storage denied before shell startup")),
-      "Recheck FND-003 status if the known shell startup failure stops reproducing.");
-    console.log("KNOWN FAIL baseline: shell initialization throws SecurityError when all storage is denied (FND-003)");
+    await page.locator("#storage-warning").waitFor();
+    assert.equal(await page.locator("#mkSidebarNav [data-mod-nav]").count(), 17);
+    assert.deepEqual(errors, []);
+    console.log("PASS shell startup and navigation with storage denied");
   } finally {
     await baseline.close();
   }
@@ -513,6 +519,7 @@ try {
   }
   await layouts();
   await storageDenial();
+  await checkStorageReliability({ browser, prepare, go, origin });
   await recoverPackage();
   await directFile();
   assert.deepEqual(suiteErrors, []);

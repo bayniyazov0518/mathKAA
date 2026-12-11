@@ -6,6 +6,10 @@
 (function () {
   "use strict";
 
+  const storage = window.MathKAAStorage;
+  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const records = value => Array.isArray(value) && value.every(isRecord);
+
   const STORAGE_KEYS = {
     LANG: "vm_lang",
     THEME: "vm_theme",
@@ -17,7 +21,7 @@
   };
 
   function loadSavedTheme() {
-    const t = localStorage.getItem(STORAGE_KEYS.THEME);
+    const t = storage.getItem(STORAGE_KEYS.THEME, value => ["light", "dark"].includes(value));
     return t === "dark" ? "dark" : "light";
   }
 
@@ -101,22 +105,20 @@
   }
 
   function loadCurriculum() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CURRICULUM);
-      if (!raw) return buildDefaultCurriculum();
-      const parsed = JSON.parse(raw);
-      return normalizeCurriculum(parsed) || buildDefaultCurriculum();
-    } catch (_) {
-      return buildDefaultCurriculum();
-    }
+    const saved = storage.readJSON(STORAGE_KEYS.CURRICULUM, value =>
+      isRecord(value) && records(value.grades) && records(value.lessons) && value.grades.every(grade =>
+        records(grade.sections ?? grade.textbooks ?? []) && (grade.sections ?? grade.textbooks ?? []).every(section =>
+          records(section.chapters ?? []))));
+    return saved ? normalizeCurriculum(saved) : buildDefaultCurriculum();
   }
 
   function saveCurriculum() {
-    localStorage.setItem(STORAGE_KEYS.CURRICULUM, JSON.stringify(state.curriculum));
+    storage.setItem(STORAGE_KEYS.CURRICULUM, JSON.stringify(state.curriculum));
   }
 
   function getAdminPin() {
-    return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || "2026";
+    const pin = storage.getItem(STORAGE_KEYS.ADMIN_PIN, value => value.trim().length >= 4);
+    return pin ?? (storage.status(STORAGE_KEYS.ADMIN_PIN) === "persistent" ? "2026" : null);
   }
 
   const state = {
@@ -180,8 +182,8 @@
 
   /* ================= STORAGE & I18N HELPERS ================= */
   function loadSavedLang() {
-    const saved = localStorage.getItem(STORAGE_KEYS.LANG);
-    return saved && window.TRANSLATIONS[saved] ? saved : "kaa";
+    const saved = storage.getItem(STORAGE_KEYS.LANG, value => ["kaa", "uz", "ru"].includes(value));
+    return saved ?? "kaa";
   }
 
   function normalizePracticeGame(g) {
@@ -197,50 +199,29 @@
   }
 
   function loadPracticeGames() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.GAMES);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          return parsed.map(normalizePracticeGame);
-        }
-      }
-    } catch (_) {
-      // Fall back to built-in games
-    }
-    return deepClone((window.APP_DATA && window.APP_DATA.games) || []).map(normalizePracticeGame);
+    const saved = storage.readJSON(STORAGE_KEYS.GAMES, records);
+    return (saved ?? deepClone(window.APP_DATA?.games || [])).map(normalizePracticeGame);
   }
 
   function savePracticeGames() {
-    localStorage.setItem(STORAGE_KEYS.GAMES, JSON.stringify(state.practiceGames || []));
+    storage.setItem(STORAGE_KEYS.GAMES, JSON.stringify(state.practiceGames || []));
   }
 
   function loadCustomLessons() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_LESSONS);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_) {
-      return [];
-    }
+    return storage.readJSON(STORAGE_KEYS.CUSTOM_LESSONS, records) ?? [];
   }
 
   function saveCustomLessons() {
-    localStorage.setItem(STORAGE_KEYS.CUSTOM_LESSONS, JSON.stringify(state.customLessons));
+    storage.setItem(STORAGE_KEYS.CUSTOM_LESSONS, JSON.stringify(state.customLessons));
   }
 
   function loadDiagHistory() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.DIAG_HISTORY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_) {
-      return [];
-    }
+    return storage.readJSON(STORAGE_KEYS.DIAG_HISTORY, value => records(value) && value.every(row =>
+      row.pct === undefined || Number.isFinite(row.pct))) ?? [];
   }
 
   function saveDiagHistory() {
-    localStorage.setItem(STORAGE_KEYS.DIAG_HISTORY, JSON.stringify(state.diagHistory.slice(0, 6)));
+    storage.setItem(STORAGE_KEYS.DIAG_HISTORY, JSON.stringify(state.diagHistory.slice(0, 6)));
   }
 
   function t(path) {
@@ -325,7 +306,7 @@
   function setLanguage(lang) {
     if (!window.TRANSLATIONS[lang]) return;
     state.lang = lang;
-    localStorage.setItem(STORAGE_KEYS.LANG, lang);
+    storage.setItem(STORAGE_KEYS.LANG, lang);
     applyLanguage();
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
@@ -370,7 +351,7 @@
 
   function toggleTheme() {
     state.theme = state.theme === "dark" ? "light" : "dark";
-    localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+    storage.setItem(STORAGE_KEYS.THEME, state.theme);
     applyTheme();
     if (window.VisualLabs && state.activeSection === "visuals") {
       window.VisualLabs.drawCanvas();
@@ -4610,7 +4591,8 @@
     const inp = document.getElementById("adminPinInput");
     const errEl = document.getElementById("adminPinError");
     if (!inp) return;
-    if (inp.value.trim() === getAdminPin()) {
+    const pin = getAdminPin();
+    if (inp.value.trim() === pin) {
       state.adminMode = true;
       closeAdminPinModal();
       switchSection("lessons");
@@ -4618,7 +4600,7 @@
       applyLanguage();
       showToast(t("admin.toastUnlocked"));
     } else if (errEl) {
-      errEl.textContent = t("admin.pinError");
+      errEl.textContent = t(pin === null ? "admin.pinUnavailable" : "admin.pinError");
       errEl.style.display = "block";
       inp.select();
     }
@@ -4638,8 +4620,8 @@
       showToast(t("admin.pinInvalidToast"));
       return;
     }
-    localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, trimmed);
-    showToast(t("admin.pinChangedToast"));
+    const persisted = storage.setItem(STORAGE_KEYS.ADMIN_PIN, trimmed);
+    showToast(t(persisted ? "admin.pinChangedToast" : "sinawMvp.sessionOnly"));
   }
 
   function openAdminFormModal(ctx) {

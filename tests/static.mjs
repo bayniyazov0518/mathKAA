@@ -22,7 +22,7 @@ const matching = pattern => [...files].filter(file => pattern.test(file));
 const read = file => readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '');
 const htmlFiles = matching(/\.html$/i);
 const scripts = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
-const context = vm.createContext({ window: {}, localStorage: { getItem: () => null } });
+const context = vm.createContext({ window: { localStorage: { getItem: () => null } } });
 
 function runtime(file, global) {
   if (!context.window[global]) {
@@ -63,6 +63,12 @@ function checkJavaScript(file, source, module = false) {
   const result = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: source, encoding: 'utf8' });
   assert.equal(result.status, 0, file + '\n' + (result.stderr || result.error?.message || ''));
 }
+
+check('Standalone storage adapter parity', () => {
+  const result = spawnSync(process.execPath, [path.join(root, 'scripts/sync-storage.mjs'), '--check'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim();
+});
 
 check('JavaScript syntax', () => {
   const standalone = matching(/\.(?:js|cjs|mjs)$/i);
@@ -174,6 +180,7 @@ check('KAALab catalog size and category coverage', () => {
   for (const category of categories) {
     assert.equal(labs.filter(lab => lab.categoryId === category.id).length, 10, category.id);
   }
+  runtime('core/storage.js', 'MathKAAStorage');
   const registry = runtime('core/lab-registry.js', 'CentralLabRegistry');
   assert.equal(registry.getAllLabs().length, labs.length, 'Runtime registry dropped catalog items');
   return '150 labs in 15 categories';

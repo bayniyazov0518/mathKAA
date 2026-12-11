@@ -8,7 +8,8 @@ const root = document.getElementById("sinaw-professional");
 if (root) mount(root);
 
 function mount(container) {
-  const store = assessmentStore(() => window.localStorage);
+  const store = assessmentStore(() => window.MathKAAStorage);
+  const persistent = () => window.MathKAAStorage.status(assessmentStorageKey) === "persistent";
   const initial = store.read();
   let data = initial.data ?? emptyAssessmentData();
   let revision = initial.revision;
@@ -85,7 +86,7 @@ function mount(container) {
     const saved = store.save(data, revision);
     storageStatus = saved.status;
     if (saved.status === "ok") revision = saved.revision;
-    return saved.status === "ok";
+    return saved.status === "ok" && persistent();
   }
 
   const currentBank = () => [...data.questions, ...legacy.filter(item => !data.questions.some(local => item.id === local.id))];
@@ -101,7 +102,7 @@ function mount(container) {
     const message = container.querySelector("[data-feedback]");
     const key = storageStatus === "conflict" ? "conflict" :
       storageStatus === "invalid-data" && revision === undefined ? "invalidStore" :
-      ["ok", "empty"].includes(storageStatus) ? "" : "unavailable";
+      ["ok", "empty"].includes(storageStatus) && persistent() ? "" : "unavailable";
     if (warning) {
       warning.hidden = !key;
       if (key && warning.textContent !== t(key)) warning.textContent = t(key);

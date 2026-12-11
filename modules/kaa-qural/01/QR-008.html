@@ -13,14 +13,97 @@
     </div>
   </form>
 </dialog>
-<script>
+<script data-mathkaa-storage>
+// Page-lifetime fallback. Never copy temporary edits over an unreadable original.
+(() => {
+  const values = new Map();
+  const faults = new Map();
+  const messages = {
+    kaa: "Saqlawda mashqala bar. Ózgerisler tek usı bette saqlanıwı múmkin. Betti jabıwdan aldın kerekli maǵlıwmattı kóshirip alıń.",
+    uz: "Saqlashda muammo bor. O‘zgarishlar faqat shu sahifada qolishi mumkin. Sahifani yopishdan oldin kerakli ma’lumotni nusxalang.",
+    ru: "Возникла проблема с сохранением. Изменения могут остаться только на этой странице. Скопируйте нужные данные до закрытия страницы."
+  };
+  const reasons = {
+    quota: { kaa: "Saqlaw ornı tolı.", uz: "Saqlash joyi to‘lgan.", ru: "Хранилище заполнено." },
+    invalid: { kaa: "Burınǵı jazba oqılmadı.", uz: "Oldingi yozuvni o‘qib bo‘lmadi.", ru: "Не удалось прочитать прежнюю запись." },
+    conflict: { kaa: "Saqlanǵan jazba ózgergen.", uz: "Saqlangan yozuv o‘zgargan.", ru: "Сохранённая запись изменилась." }
+  };
+  function warn() {
+    if (!document.body) return;
+    let notice = document.getElementById("storage-warning");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "storage-warning";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:.5rem 1rem;background:#fff3cd;color:#442f00;font:500 14px/1.4 system-ui";
+      (document.querySelector(".mk-main-area") || document.body).prepend(notice);
+      new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    const lang = Object.hasOwn(messages, document.documentElement.lang) ? document.documentElement.lang : "kaa";
+    const details = [...new Set(faults.values())].map(reason => reasons[reason]?.[lang]).filter(Boolean);
+    notice.textContent = [...details, messages[lang]].join(" ");
+  }
+  function fallback(key, reason) {
+    if (!faults.has(key)) {
+      faults.set(key, reason);
+      if (document.body) warn();
+      else document.addEventListener("DOMContentLoaded", warn, { once: true });
+    }
+  }
+  function getItem(key, validate) {
+    if (!faults.has(key)) {
+      try {
+        const value = window.localStorage.getItem(key);
+        values.set(key, value);
+      } catch { fallback(key, "unavailable"); }
+    }
+    const value = values.get(key) ?? null;
+    if (value !== null && validate && !validate(value)) {
+      fallback(key, "invalid");
+      values.delete(key);
+      return null;
+    }
+    return value;
+  }
+  function update(key, value) {
+    if (!faults.has(key)) {
+      try {
+        const storage = window.localStorage;
+        if (values.has(key) && storage.getItem(key) !== values.get(key)) fallback(key, "conflict");
+        else if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      } catch (error) {
+        fallback(key, error?.name === "QuotaExceededError" ? "quota" : "unavailable");
+      }
+    }
+    values.set(key, value);
+    return !faults.has(key);
+  }
+  function readJSON(key, validate = () => true) {
+    const raw = getItem(key);
+    if (raw === null) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (validate(value)) return value;
+    } catch { /* Preserve the persistent bytes for recovery. */ }
+    fallback(key, "invalid");
+    values.delete(key);
+    return null;
+  }
+  function readObject(key) {
+    return readJSON(key, value => value !== null && typeof value === "object" && !Array.isArray(value));
+  }
+  window.MathKAAStorage = { getItem, readJSON, readObject, setItem: (key, value) => update(key, String(value)),
+    removeItem: key => update(key, null), status: key => faults.get(key) || "persistent" };
+})();
+</script><script>
 'use strict';
 const keys='theme full exit category subtitle edit editHint add planName save saved load delete total completed progress current next reset timeline csv footer start pause resume finished ready expired running paused min name up down remove savedOK loaded deleted invalid confirmReset confirmLoad confirmDelete storageError empty selection'.split(' ');
 const rows={kaa:['Tema','Tolıq ekran','Shıǵıw','SABAQTÍ BASQARÍW','Sabaq basqıshları hám waqıttı basqarıw','Sabaq rejesi','Basqısh atın hám minutın ózgertiń. Rejeni ózgertiw ushın taymerdi qayta baslań.','+ Basqısh qosıw','Reje atı','Rejeni saqlaw','Saqlanǵan rejeler','Júklew','Óshiriw','Jámi minut','Tamamlanǵan','Progress','Házirgi basqısh','Keyingi basqısh','Qayta baslaw','Sabaq basqıshları','CSV eksport','Kór. Analizle. Anıqla.','Baslaw','Toqtatıw','Dawam etiw','Sabaq tamamlandı!','Baslawǵa tayar','Waqıt tamamlandı. Keyingi basqıshqa ótiń.','Waqıt ótip atır','Toqtatılǵan','min','Basqısh atı','Joqarıǵa','Tómenge','Alıp taslaw','Reje saqlandı','Reje júklendi','Reje óshirildi','At hám 1–180 minut kirgiziń.','Sabaqtı qayta baslaysız ba?','Házirgi rejeni almastırasız ba?','Rejeni óshiresiz be?','Saqlaw múmkin bolmadı','Reje tabılmadı','Rejeni tańlań'],uz:['Mavzu rangi','To‘liq ekran','Chiqish','DARSNI BOSHQARISH','Dars bosqichlari va vaqtni boshqarish','Dars rejasi','Bosqich nomi va daqiqasini o‘zgartiring. Tahrirlash uchun taymerni qayta boshlang.','+ Bosqich qo‘shish','Reja nomi','Rejani saqlash','Saqlangan rejalar','Yuklash','O‘chirish','Jami daqiqa','Tugallangan','Jarayon','Joriy bosqich','Keyingi bosqich','Qayta boshlash','Dars bosqichlari','CSV eksport','Ko‘r. Tahlil qil. Aniqla.','Boshlash','To‘xtatish','Davom etish','Dars tugadi!','Boshlashga tayyor','Vaqt tugadi. Keyingi bosqichga o‘ting.','Vaqt o‘tmoqda','To‘xtatilgan','daq','Bosqich nomi','Yuqoriga','Pastga','Olib tashlash','Reja saqlandi','Reja yuklandi','Reja o‘chirildi','Nom va 1–180 daqiqa kiriting.','Darsni qayta boshlaysizmi?','Joriy rejani almashtirasizmi?','Rejani o‘chirasizmi?','Saqlab bo‘lmadi','Reja topilmadi','Rejani tanlang'],ru:['Тема','Полный экран','Выход','УПРАВЛЕНИЕ УРОКОМ','Управление этапами и временем урока','План урока','Измените название и минуты. Для редактирования сбросьте таймер.','+ Добавить этап','Название плана','Сохранить план','Сохранённые планы','Загрузить','Удалить','Всего минут','Завершено','Прогресс','Текущий этап','Следующий этап','Начать заново','Этапы урока','Экспорт CSV','Смотри. Анализируй. Определяй.','Старт','Пауза','Продолжить','Урок завершён!','Готов к запуску','Время истекло. Перейдите к следующему этапу.','Время идёт','Пауза','мин','Название этапа','Вверх','Вниз','Убрать','План сохранён','План загружен','План удалён','Введите название и 1–180 минут.','Начать урок заново?','Заменить текущий план?','Удалить план?','Не удалось сохранить','План не найден','Выберите план']};
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), KEY='kaaqural-v3-008';let lang=['kaa','uz','ru'].includes(q.get('lang'))?q.get('lang'):'kaa',theme=q.get('theme')==='dark'?'dark':'light';const t=k=>rows[lang][keys.indexOf(k)]||k;const defaults=[['Shólkemlestiriw',3],['Úy tapsırmasın tekseriw',5],['Jańa temanı túsindiriw',15],['Bekk emlew'.replace('Bekk emlew','Bekkemlew'),15],['Juwmaqlaw',5],['Úyge tapsırma',2]].map(([name,min])=>({name,min}));let phases=defaults.map(x=>({...x})),index=0,remaining=phases[0].min*60000,running=false,deadline=0,started=false,plans={},presentation=false;
 function valid(a){return Array.isArray(a)&&a.length>=1&&a.length<=20&&a.every(x=>x&&typeof x.name==='string'&&x.name.trim()&&x.name.length<=100&&Number.isInteger(x.min)&&x.min>=1&&x.min<=180)}
-try{let s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&valid(s.phases)){phases=s.phases;index=Math.max(0,Math.min(phases.length,Number.isInteger(s.index)?s.index:0));remaining=Math.max(0,Math.min((phases[index]?.min||0)*60000,s.running?Number(s.deadline)-Date.now():Number(s.remaining)||0));running=!!s.running&&remaining>0;deadline=Date.now()+remaining;started=!!s.started;plans=s.plans&&typeof s.plans==='object'?s.plans:{};}}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({phases,index,remaining,running,deadline,started,plans}));return true}catch(e){return false}}
+try{let s=window.MathKAAStorage.readObject(KEY);if(s&&valid(s.phases)){phases=s.phases;index=Math.max(0,Math.min(phases.length,Number.isInteger(s.index)?s.index:0));remaining=Math.max(0,Math.min((phases[index]?.min||0)*60000,s.running?Number(s.deadline)-Date.now():Number(s.remaining)||0));running=!!s.running&&remaining>0;deadline=Date.now()+remaining;started=!!s.started;plans=s.plans&&typeof s.plans==='object'?s.plans:{};}}catch(e){}
+function persist(){try{return window.MathKAAStorage.setItem(KEY,JSON.stringify({phases,index,remaining,running,deadline,started,plans}))}catch(e){return false}}
 let statusKey='';function status(k){statusKey=k;$('status').textContent=k?t(k):''}function reset(){running=false;started=false;index=0;remaining=phases[0].min*60000;deadline=0;render();persist()}
 function tick(){if(running){remaining=Math.max(0,deadline-Date.now());if(!remaining){running=false;persist()}}paint()}
 function button(text,label,fn,disabled){const b=document.createElement('button');b.type='button';b.textContent=text;b.title=t(label);b.setAttribute('aria-label',t(label));b.disabled=disabled;b.onclick=fn;return b}

@@ -12,7 +12,8 @@ const root = document.getElementById("baha-professional");
 if (root) mount(root);
 
 function mount(container) {
-  const getter = () => window.localStorage;
+  const getter = () => window.MathKAAStorage;
+  const persistent = key => getter().status(key) === "persistent";
   const store = gradebookStore(getter);
   const attemptsStore = assessmentStore(getter);
   const initial = store.read();
@@ -86,7 +87,7 @@ function mount(container) {
   function warning() {
     if (saveStatus === "invalid-data" && revision === undefined) return "corrupt";
     if (saveStatus === "conflict") return "conflict";
-    return ["empty","ok"].includes(saveStatus) ? "" : "storage";
+    return ["empty","ok"].includes(saveStatus) && persistent(bahaKey) ? "" : "storage";
   }
 
   function notices() {
@@ -116,7 +117,7 @@ function mount(container) {
     const saved = store.save(next, revision);
     saveStatus = saved.status;
     if (saved.status === "ok") revision = saved.revision;
-    return saved.status === "ok";
+    return saved.status === "ok" && persistent(bahaKey);
   }
 
   function writeRecord(collection, value) {
@@ -344,7 +345,7 @@ function mount(container) {
       attempts: source.data.attempts.map(item => item.id === updated.id ? updated : item)
     }, source.revision);
     if (result.status !== "ok") return tell(result.status === "conflict" ? "attemptConflict" : "attemptDenied");
-    openAttempt(updated.id, "saved");
+    openAttempt(updated.id, persistent(assessmentStorageKey) ? "saved" : "memory");
   }
 
   function recordAttemptGrade() {

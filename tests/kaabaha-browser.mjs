@@ -431,8 +431,10 @@ async function denied() {
     const baseline = [];
     page.on("pageerror",error => baseline.push(error.name + ": " + error.message));
     await page.goto(origin);
-    assert(baseline.some(text => text.includes("SecurityError: Storage denied before shell startup")));
-    console.log("KNOWN FAIL baseline: shell startup SecurityError with all storage denied (FND-003)");
+    await page.locator("#storage-warning").waitFor();
+    assert.equal(await page.locator("#mkSidebarNav [data-mod-nav]").count(), 17);
+    assert.deepEqual(baseline, []);
+    console.log("PASS shell startup and navigation with storage denied");
   } finally { await context.close(); }
 }
 
