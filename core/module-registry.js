@@ -110,9 +110,28 @@
       componentReference: "section-constructor",
       version: "3.0.0",
       translations: {
-        kaa: { label: "Ámeliy sınawlar", desc: "Interaktiv .html oyınlar hám ámeliy ekspediciya tapsırmaları" },
-        uz: { label: "Amaliy sinovlar", desc: "Interaktiv .html o‘yinlar va amaliy ekspeditsiya topshiriqlari" },
-        ru: { label: "Практические задания", desc: "Интерактивные .html игры и практические квесты" }
+        kaa: { label: "Ámeliy sınawlar", desc: "Test dúziw, sorawlar banki hám nátiyjeler" },
+        uz: { label: "Amaliy sinovlar", desc: "Test tuzish, savollar banki va natijalar" },
+        ru: { label: "Практические задания", desc: "Создание тестов, банк вопросов и результаты" }
+      }
+    },
+
+    {
+      id: "play",
+      brandSuffix: "Oyın",
+      brandName: "KAAOyın",
+      group: "core",
+      status: "active",
+      route: "play",
+      icon: "play",
+      color: "#8B5CF6",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-play",
+      version: "3.0.0",
+      translations: {
+        kaa: { label: "Matematikalıq oyınlar", desc: "Interaktiv matematikalıq oyınlar hám ekspediciyalar" },
+        uz: { label: "Matematik o‘yinlar", desc: "Interaktiv matematik o‘yinlar va ekspeditsiyalar" },
+        ru: { label: "Математические игры", desc: "Интерактивные математические игры и экспедиции" }
       }
     },
 
@@ -133,24 +152,6 @@
         kaa: { label: "Tapsırmalar konstruktorı", desc: "Sabaqlar ushın óz betinshe tapsırmalar dúziw" },
         uz: { label: "Topshiriqlar konstruktori", desc: "Darslar uchun mustaqil topshiriqlar tuzish" },
         ru: { label: "Конструктор заданий", desc: "Создание индивидуальных заданий для уроков" }
-      }
-    },
-    {
-      id: "play",
-      brandSuffix: "Oyın",
-      brandName: "KAAOyın",
-      group: "future",
-      status: "soon",
-      route: "soon:play",
-      icon: "play",
-      color: "#8B5CF6",
-      permissions: ["student", "teacher"],
-      componentReference: null,
-      version: "planned",
-      translations: {
-        kaa: { label: "Matematikalıq oyınlar", desc: "Turnirler hám klasslar aralıq oyın modulları" },
-        uz: { label: "Matematik o‘yinlar", desc: "Turnirlar va sinflararo o‘yin modullari" },
-        ru: { label: "Математические игры", desc: "Турнирные и межклассные игровые модули" }
       }
     },
     {

@@ -420,7 +420,7 @@ function mount(container) {
       questionDraft = null;
       editor = null;
     }
-    if (target !== "games") show(target);
+    show(target);
     return true;
   }
 
@@ -484,13 +484,6 @@ function mount(container) {
       case "overview":
       case "bank":
       case "history": exitEditor(action); break;
-      case "games": {
-        if (!exitEditor("overview")) break;
-        const games = document.getElementById("sinaw-legacy-games");
-        games?.focus();
-        games?.scrollIntoView({ block: "start" });
-        break;
-      }
       case "new-test": newEditor(); show("editor"); break;
       case "edit-test": newEditor(existingTest(key)); show("editor"); break;
       case "preview-test":

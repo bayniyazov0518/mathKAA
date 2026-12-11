@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## Current handoff — ASM-003 KAAOyın game relocation
+
+Codex isolated `codex/kaasinaw-games-to-kaaoyin` from `b60f06c651712df1f2fc2949836daf43ae65392f`. KAAOyın now owns the four game cards and their Admin controls. Game files, catalog IDs, saved records, and the iframe launcher retain their existing paths and formats. The diff covers the shell, two module manifests and READMEs, translations and their mirrors, and targeted tests. Run `node tests/kaasinaw-browser.mjs --games-move-smoke` with Chrome and Playwright to verify navigation, games, and assessment integration.
+
 ## Current handoff — ASM-002
 
 Codex isolated `codex/asm-002-assessment-authoring` from `92d2036fd6f5255161f79193c4c86ae9aa94f8a9`. Changes cover the KAASınaw authoring views, controller and styles, shared assessment validation and rendering, KAABaha review, three locales, and focused tests. Authors can save and add a question or save and move to a neighboring question. Questions and choice options support formula templates, live preview and optional raster images with descriptions. Images are capped at 192 KiB each and 1 MiB of encoded images per test. Existing package version and scoring engine are retained. Browser quota still limits the number of image-heavy attempts stored locally.

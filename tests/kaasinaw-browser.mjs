@@ -342,19 +342,71 @@ async function legacyRoutes(page) {
   await page.locator("#diagSidebar .history-item").first().waitFor();
   const history = await page.evaluate(() => localStorage.getItem("vm_diag_history"));
   await go(page, "constructor");
-  await action(page, "games").click();
-  const launch = page.locator("#practiceGamesGrid [data-play-game]");
-  assert.equal(await launch.count(), 4);
-  for (let i = 0; i < 4; i++) {
-    await launch.nth(i).click();
-    await page.locator('#iframeLessonOverlay[aria-hidden="false"]').waitFor();
-    assert.match(await page.locator("#iframeLessonOverlay iframe").getAttribute("src"), /\/games\/.+\.html/);
-    await page.locator("#btnCloseIframeLesson").click();
-    await page.locator('#section-constructor.active').waitFor();
+  assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
+  assert.equal(await action(page, "games").count(), 0);
+  await go(page, "play");
+  const launch = page.locator("#section-play [data-play-game]");
+  const bundled = await page.evaluate(() => APP_DATA.games.map(({ id, filePath, i18n }) => ({ id, filePath, i18n })));
+  assert.equal(bundled.length, 4);
+  assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
+  for (const lang of ["uz", "ru", "kaa"]) {
+    await page.locator('.lang-btn[data-lang="' + lang + '"]').click();
+    assert.equal(await page.locator("#section-play h1").textContent(),
+      await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.heading, lang));
+    assert.deepEqual(await page.locator("#section-play .game-card-title").allTextContents(),
+      bundled.map(game => game.i18n[lang].title));
+    assert.equal(await launch.count(), 4);
   }
+  for (const [i, game] of bundled.entries()) {
+    const ready = page.waitForResponse(response => new URL(response.url()).pathname === new URL(game.filePath, origin).pathname);
+    await launch.nth(i).click();
+    assert((await ready).ok());
+    await page.locator('#iframeLessonOverlay[aria-hidden="false"]').waitFor();
+    const url = new URL(await page.locator("#lessonIframe").getAttribute("src"), origin);
+    assert.equal(url.pathname, new URL(game.filePath, origin).pathname);
+    assert.equal(url.searchParams.get("lang"), "kaa");
+    await page.locator("#btnCloseIframeLesson").click();
+    await page.locator("#section-play.active").waitFor();
+  }
+  await page.locator("#globalSearchInput").fill("Ekspediciyası");
+  const gameHit = page.locator("#globalSearchDropdown .mk-search-hit").filter({ hasText: "KAAOyın •" });
+  assert.equal(await gameHit.count(), 1);
+  await gameHit.click();
+  await page.locator('#iframeLessonOverlay[aria-hidden="false"]').waitFor();
+  await page.locator("#btnCloseIframeLesson").click();
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")), history);
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), null);
-  console.log("PASS all 17 navigation entries, completing a legacy diagnostic (Bloom and history), and four game launch/return paths");
+  const savedCatalog = JSON.stringify(bundled.map(game => ({ ...game, filePath: game.filePath.split("/").slice(-2).join("/") })));
+  await page.evaluate(value => localStorage.setItem("vm_practice_games_v1", value), savedCatalog);
+  await page.reload();
+  await go(page, "play");
+  assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
+  assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), savedCatalog);
+  const add = page.locator("#section-play #btnAdminAddGameSection");
+  assert.equal(await add.isVisible(), false);
+  await page.locator("#btnToggleAdmin").click();
+  await page.locator("#adminPinInput").fill("2026");
+  await page.locator("#adminPinInput").press("Enter");
+  await go(page, "play");
+  await add.click();
+  await page.locator("#adminFilePathInput").waitFor();
+  await page.locator("#adminFormCancelBtn").click();
+
+  await go(page, "constructor");
+  assert.equal(await page.locator("#section-constructor #btnAdminAddGameSection").count(), 0);
+  await go(page, "lessons");
+  await page.locator("#btnAdminAddGameGlobal").click();
+  for (const lang of ["Kaa", "Uz", "Ru"]) {
+    await page.locator("#adminTitle" + lang).fill("Temporary ASM-003 game");
+  }
+  await page.locator("#adminFilePathInput").fill("games/gemini-code-1796388606647.html");
+  await page.locator("#adminNodeForm button[type=submit]").click();
+  await page.locator("#section-play.active").waitFor();
+  const temporary = page.locator("#section-play .game-card").filter({ hasText: "Temporary ASM-003 game" });
+  await temporary.locator("[data-del-game]").click();
+  assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("vm_practice_games_v1")).length), 4);
+  console.log("PASS all 17 routes, legacy diagnostics, four unique localized games, original launch paths, saved catalog, and KAAOyın Admin add/delete");
 }
 
 async function layouts() {
@@ -496,8 +548,10 @@ async function directFile() {
     await page.goto(pathToFileURL(path.join(root, "index.html")).href);
     await go(page, "constructor");
     await page.locator("#sinaw-launch-notice").waitFor({ state: "visible" });
-    assert.equal(await page.locator("#practiceGamesGrid [data-play-game]").count(), 4);
-    console.log("PASS file preview retains four legacy game entries and shows the local HTTP requirement");
+    assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
+    await go(page, "play");
+    assert.equal(await page.locator("#section-play [data-play-game]").count(), 4);
+    console.log("PASS direct file preview provides KAAOyın games and KAASınaw HTTP guidance");
   } finally {
     await context.close();
   }
@@ -590,22 +644,28 @@ async function authorMedia() {
 try {
   browser = await chromium.launch({ executablePath: process.env.QA_BROWSER_EXECUTABLE, headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: "reduce" });
+  const gameSmoke = process.argv.includes("--games-move-smoke");
   try {
     const page = await prepare(context);
-    await open(page);
-    await practice(page);
-    await bank(page);
-    await files(page);
-    await exam(page, context);
-    await legacyRoutes(page);
+    if (gameSmoke) await legacyRoutes(page);
+    else {
+      await open(page);
+      await practice(page);
+      await bank(page);
+      await files(page);
+      await exam(page, context);
+      await legacyRoutes(page);
+    }
   } finally {
     await context.close();
   }
   await authorMedia();
-  await layouts();
-  await storageDenial();
-  await checkStorageReliability({ browser, prepare, go, origin });
-  await recoverPackage();
+  if (!gameSmoke) {
+    await layouts();
+    await storageDenial();
+    await checkStorageReliability({ browser, prepare, go, origin });
+    await recoverPackage();
+  }
   await directFile();
   assert.deepEqual(suiteErrors, []);
 } finally {

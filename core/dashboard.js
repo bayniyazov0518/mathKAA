@@ -175,7 +175,7 @@
         { val: counts.lessons, lbl: t("home.statLessons"), color: "#2563EB", icon: "lessons" },
         { val: counts.labs, lbl: t("home.statVisuals"), color: "#0D9488", icon: "visuals" },
         { val: counts.diagnostics, lbl: t("home.statDiag"), color: "#4F46E5", icon: "diagnostics" },
-        { val: counts.practice, lbl: t("home.statCustom"), color: "#F59E0B", icon: "constructor" }
+        { val: counts.games, lbl: t("constructor.games.heading"), color: "#8B5CF6", icon: "play" }
       ];
       statsEl.innerHTML = statDefs
         .map(
@@ -206,7 +206,7 @@
         visuals: counts.labs,
         tools: counts.tools,
         diagnostics: counts.diagnostics,
-        constructor: counts.practice
+        play: counts.games
       };
       tilesEl.innerHTML = mods
         .map((m) => {
