@@ -2,8 +2,9 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
-| ORAY-001 Compact Interactive Hero | Ready for commit approval | Antigravity / `antigravity/oray-001-integrated` | Reconciled onto `b60f06c` (post-ASM-002). Compact two-tab hero card (`KAAOray v3.1.0`), 10 verified registry models, 100 validated puzzles, 210/210 automated checks passed, 8 Light/Dark desktop & mobile captures, 360px shift `105px → 10px`. [QA report](docs/ai/ORAY-001.md). |
+| ORAY-001 Compact Interactive Hero | Reconciling with ASM-003 | Antigravity / `antigravity/oray-001-integrated` | Reconciled onto `1a99c2d` (post-ASM-003). Compact two-tab hero card (`KAAOray v3.1.0`), 10 verified registry models, 100 validated puzzles, 8 Light/Dark desktop & mobile captures, 360px shift `105px → 10px`. [QA report](docs/ai/ORAY-001.md). |
 | QA-001 Assessment Browser Fixture Compatibility | Proposed follow-up | Unassigned | Update `tests/assessment-browser.mjs` local module allowlist regex to include `media.mjs` (added by ASM-002 in `b60f06c`) so the shared assessment browser fixture stops returning HTTP 404. |
+| ASM-003 KAAOyın game relocation | Done | Codex / PR #14 | Merged into `main` at `1a99c2d`. Four localized games in KAAOyın, original assets and launch paths, ASM-002 and KAABaha smoke. |
 | ASM-002 Assessment authoring | Owner review | Codex / `codex/asm-002-assessment-authoring` | Multi-question editing, raster uploads and visual math with scoring and package compatibility. |
 | FND-003 Storage Reliability | Owner review | Codex / `codex/fnd-003-storage-reliability` | Denial, quota, invalid records, language switching, assessment handoff and platform regressions. |
 | KAD-UI-001 Stage A | Accepted | Codex / `codex/kad-ui-001-creative-professional` | Control inventory, 12 findings, Chrome baseline evidence and repair plan. [Audit](docs/ai/KAD-UI-001.md). |

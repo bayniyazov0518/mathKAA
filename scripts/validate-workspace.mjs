@@ -58,7 +58,7 @@ const activeMods = mods.filter((m) => m.status === "active");
 const missingSections = activeMods
   .filter((m) => m.componentReference && !indexHtml.includes(`id="${m.componentReference}"`))
   .map((m) => `${m.id}:${m.componentReference}`);
-check("modules_registry", mods.length === 17 && activeMods.length === 7 && missingSections.length === 0,
+check("modules_registry", mods.length === 17 && activeMods.length === 8 && missingSections.length === 0,
   `total=${mods.length}, active=${activeMods.length}, missingSections=${missingSections.length}`);
 
 // 2. KAALab 15x10=150 catalog checks

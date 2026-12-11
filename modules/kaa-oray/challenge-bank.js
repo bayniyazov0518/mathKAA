@@ -11,11 +11,11 @@
     { id: "patterns", icon: "grid", label: { kaa: "Nızamlıqlar", uz: "Qonuniyatlar", ru: "Закономерности" } },
     { id: "matchsticks", icon: "match", label: { kaa: "Shırpı basqatırması", uz: "Gugurt boshqotirmasi", ru: "Головоломки со спичками" } },
     { id: "cubes", icon: "cube", label: { kaa: "Jasırın kublar", uz: "Yashirin kublar", ru: "Скрытые кубы" } },
-    { id: "scales", icon: "scale", label: { kaa: "Tárez teńsalmaqlıǵı", uz: "Tarozi muvozanati", ru: "Весы и равновесие" } },
+    { id: "scales", icon: "scale", label: { kaa: "Tárezi teńsalmaqlıǵı", uz: "Tarozi muvozanati", ru: "Весы и равновесие" } },
     { id: "symmetry", icon: "sym", label: { kaa: "Simmetriya", uz: "Simmetriya", ru: "Симметрия" } },
     { id: "tangram", icon: "tangram", label: { kaa: "Tangram hám maydan", uz: "Tangram va yuza", ru: "Танграм и площадь" } },
     { id: "water", icon: "water", label: { kaa: "Suw ıdısları", uz: "Suv idishlari", ru: "Задачи на переливание" } },
-    { id: "spatial", icon: "spatial", label: { kaa: "Keńislik oylaw", uz: "Fazoviy fikrlash", ru: "Пространственное мышление" } },
+    { id: "spatial", icon: "spatial", label: { kaa: "Keńislikte oylaw", uz: "Fazoviy fikrlash", ru: "Пространственное мышление" } },
     { id: "logic", icon: "logic", label: { kaa: "Turmıslıq logika", uz: "Hayotiy mantiq", ru: "Жизненная логика" } }
   ];
 

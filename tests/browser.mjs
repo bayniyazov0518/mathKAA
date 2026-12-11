@@ -61,11 +61,16 @@ async function runScenarios(browser, origin, width) {
     ['Six-module navigation', async page => {
       for (const id of [...modules.slice(1), 'home']) await goToModule(page, id);
     }],
-    ['KAABaha and KAASınaw render their content', async page => {
+    ['KAABaha, KAASınaw and KAAOyın render their content', async page => {
       await goToModule(page, 'diagnostics');
       await page.locator('#diagSidebar').waitFor();
       await goToModule(page, 'constructor');
-      await page.locator('#practiceGamesGrid > *').first().waitFor();
+      await page.locator('#sinaw-professional [data-action="new-test"]').waitFor();
+      assert.equal(await page.locator('#section-constructor #practiceGamesGrid').count(), 0);
+      await goToModule(page, 'play');
+      const games = page.locator('#section-play #practiceGamesGrid [data-play-game]');
+      await games.first().waitFor();
+      assert.equal(await games.count(), 4);
     }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();

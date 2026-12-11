@@ -1,9 +1,9 @@
 # ORAY-001 — Compact Interactive Hero Integrated QA Report
 
-- **Status:** INTEGRATION VERIFIED — READY FOR COMMIT APPROVAL — KNOWN UPSTREAM QA ISSUE
+- **Status:** RECONCILED WITH ASM-003 — READY FOR MERGE GATE
 - **Module / Version:** `KAAOray` `v3.1.0`
-- **Branch:** `antigravity/oray-001-integrated` (local uncommitted in `D:/Antigravity/MathKAA/mathKAA`)
-- **Integrated Baseline SHA:** `b60f06c651712df1f2fc2949836daf43ae65392f` (`origin/main`, PR #13 ASM-002 merge commit)
+- **Branch:** `antigravity/oray-001-integrated` (PR #15)
+- **Integrated Baseline SHA:** `1a99c2d5be8a86b1a71cc76abb6157a195377703` (`origin/main`, PR #14 ASM-003 merge commit)
 - **Local Backup Preserved:** `stash@{0}` (`oray-001-pre-reconcile-backup`) and scratch archive `oray-001-backup/`
 - **Verified:** 2026-12-11 (Asia/Tashkent), Node v24.21.0, Playwright 1.58.2, Chrome headless
 
@@ -11,12 +11,9 @@
 
 Modified **only** the existing right-side interactive showcase card (`#mkShowcaseCard`) inside `KAAOray` (`#section-home .mk-hero`) to provide two compact, keyboard-accessible tabs — **Math Explorer** (default) and **Math Challenge** (user-selected) — without adding separate homepage sections, modifying left-side hero copy/buttons, or increasing desktop hero height.
 
-- **Reconciliation against `b60f06c` (ASM-002):**
-  - Preserved 100% of upstream ASM-002 files (`modules/kaa-sinaw/*`, `modules/kaa-baha/*`, `modules/shared/assessment/*`, `tests/assessment.mjs`, `tests/kaasinaw-browser.mjs`) untouched.
-  - Reconciled 6 overlapping files cleanly without overwriting upstream additions:
-    - `translations.js`: preserved ASM-002's 15 new assessment authoring keys per language and added ORAY-001's 22 `home.oray.*` keys per language (`1028` keys per language total).
-    - `locales/{kaa,uz,ru}.json`: deterministically regenerated from reconciled `translations.js` via `node scripts/sync-locales.mjs` (`keyParity=true, jsonParity=true`).
-    - `HANDOVER.md` & `TASKS.md`: preserved upstream ASM-002 entries intact and added ORAY-001 integration handoff + proposed follow-up `QA-001`.
+- **Reconciliation against `1a99c2d` (ASM-003) & `b60f06c` (ASM-002):**
+  - Merged `origin/main` (`1a99c2d`) into `antigravity/oray-001-integrated` without force-push; preserved 100% of ASM-003 (`KAAOyın` owns all 4 legacy games + Admin controls, `KAASınaw` assessment-only, 8 active modules / 17 routes) and ASM-002 functionality alongside ORAY-001 (`KAAOray v3.1.0`) and the owner's Karakalpak edits in `modules/kaa-oray/challenge-bank.js`.
+  - Resolved `HANDOVER.md` and `TASKS.md` conflicts semantically, regenerated `locales/{kaa,uz,ru}.json` via `scripts/sync-locales.mjs` (`1028` keys per language in strict KAA/UZ/RU parity), and passed **255** fresh integrated automated checks (`105` platform Chrome, `42` KAAQural Chrome, `20` KAASınaw Chrome, `3` ASM-003 KAAOyın smoke, `14` KAABaha Chrome, `9` ORAY-001 Chrome, `5` ORAY-001 unit / 100-puzzle audit, `36` unit, `5` KAALab math, `10` static, `5` workspace, `git diff --check`). `tests/assessment-browser.mjs` remains documented separately as pre-existing upstream fixture defect `QA-001`.
 - **Math Explorer:** Dynamically verifies **10 active models** from `CentralLabRegistry` (`LAB-068`, `LAB-062`, `LAB-011`, `LAB-027`, `LAB-070`, `LAB-018`) and `KAA_TOOLS` (`QR-011`, `QR-023`, `QR-022`, `QR-047`) across SVG, Canvas, and 3D projections, with daily featured selection, 20s auto-carousel, lazy instantiation, strict pause/cleanup rules, original-model launch (`↗`), and built-in `y = kx + b` fallback.
 - **Math Challenge:** **100** mathematically validated distinct creative puzzles (`CH-001`..`CH-100`) across 9 categories (`patterns`: 12, `matchsticks`: 11, `cubes`: 11, `scales`: 12, `symmetry`: 11, `tangram`: 11, `water`: 11, `spatial`: 11, `logic`: 10) and 3 grade bands (`5-7`: 34, `8-9`: 33, `10-11`: 33), interactive SVG/3D visuals with animated solutions, accurate 60s timer after explicit `Start`, optional untimed practice (`∞`), muted-by-default sound, duplicate-score prevention (`+0`), safe `MathKAAStorage` persistence (`mk_oray_challenge_v1`), and strict KAABaha isolation.
 

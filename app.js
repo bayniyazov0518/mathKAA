@@ -468,7 +468,7 @@
       ["#section-visuals .section-logo-badge", "visuals"],
       ["#section-eboard .section-logo-badge", "eboard"],
       ["#section-diagnostics .section-logo-badge", "diagnostics"],
-      ["#section-constructor .section-logo-badge", "constructor"]
+      ["#section-play .section-logo-badge", "play"]
     ];
     map.forEach(([sel, iconId]) => {
       const el = document.querySelector(sel);
@@ -601,7 +601,7 @@
           type: "game",
           id: g.id,
           title: gt.title || g.id,
-          meta: `KAASınaw • ${g.grade || "5–11"}`
+          meta: `KAAOyın • ${g.grade || "5–11"}`
         });
       }
     });
@@ -715,7 +715,7 @@
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
           diagnostics: window.APP_DATA.questions.length,
-          practice: (state.practiceGames ? state.practiceGames.length : 0) + state.customLessons.length
+          games: state.practiceGames.length
         },
         openSection: switchSection,
         openLessonById: (id) => {
@@ -817,7 +817,7 @@
     state.openIframeGameId = game.id;
     state.openIframeLessonId = null;
     if (window.MathKAADashboard) {
-      window.MathKAADashboard.recordActivity({ id: game.id, type: "game", module: "KAASınaw", title });
+      window.MathKAADashboard.recordActivity({ id: game.id, type: "game", module: "KAAOyın", title });
     }
     const useInline = Boolean(game.preferInlineHtml && game.htmlContent);
     const resolvedPath = resolveModuleResourcePath(game.filePath, "game");
@@ -3955,7 +3955,6 @@
     document.querySelectorAll("#constructorModeTabs .env-tab").forEach((tab) => {
       tab.classList.toggle("active", tab.dataset.cmode === mode);
     });
-    document.getElementById("constructorGamesPanel")?.classList.toggle("active", mode === "games");
     document.getElementById("constructorAutoPanel")?.classList.toggle("active", mode === "auto");
     document.getElementById("constructorManualPanel")?.classList.toggle("active", mode === "manual");
   }
@@ -4805,8 +4804,7 @@
     closeAdminFormModal();
     applyLanguage();
     if (ctx.type === "game") {
-      switchSection("constructor");
-      switchConstructorMode("games");
+      switchSection("play");
     }
     showToast(t("admin.toastAdded"));
   }

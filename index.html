@@ -260,7 +260,7 @@
             </div>
           </div>
           <div class="admin-bar-actions">
-            <button type="button" class="btn btn-sm btn-primary" id="btnAdminAddGameGlobal" data-i18n="admin.addGameBtn">+ Ámeliy Sınawǵa oyın qosıw</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnAdminAddGameGlobal" data-i18n="admin.addGameBtn">+ KAAOyınǵa oyın qosıw</button>
             <button type="button" class="btn btn-sm btn-outline" id="btnAdminChangePin" data-i18n="admin.changePinBtn">🔑 PIN-kodtı ózgertiw</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnAdminExportJson" data-i18n="admin.exportJsonBtn">📥 JSON Júklep alıw (Export)</button>
             <label class="btn btn-sm btn-emerald" style="margin:0; cursor:pointer;">
@@ -724,20 +724,20 @@
         </div>
       </section>
 
-      <!-- SECTION 5: Ámeliy Sınaw (Interaktiv Oyınlar & Metodik Konstruktor) -->
+      <!-- KAASınaw -->
       <section id="section-constructor" class="view-section">
         <div id="sinaw-professional"></div>
         <p id="sinaw-launch-notice" data-i18n="sinawMvp.localServer" hidden></p>
+      </section>
+
+      <!-- KAAOyın -->
+      <section id="section-play" class="view-section">
         <div class="section-head">
           <div class="section-title-wrap">
-            <div class="section-logo-badge section-logo-practice" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="18" cy="13" r="1.1" fill="currentColor"/></svg>
-            </div>
+            <div class="section-logo-badge section-logo-practice" aria-hidden="true"></div>
             <div>
-              <h1 id="sinaw-legacy-games" tabindex="-1" data-i18n="constructor.title">Ámeliy Sınaw</h1>
-              <p class="section-desc" data-i18n="constructor.subtitle">
-                Interaktiv matematikalıq oyınlar (.html fayllar), 45 minutlıq sabaq generatorı hám sabaq konstruktorı maydanı
-              </p>
+              <h1 data-i18n="constructor.games.heading">Matematikalıq oyınlar</h1>
+              <p class="section-desc" data-i18n="constructor.games.subtitle"></p>
             </div>
           </div>
           <div class="constructor-header-actions">
@@ -747,10 +747,7 @@
           </div>
         </div>
 
-        <!-- External HTML Interactive Games -->
-        <div id="constructorGamesPanel" class="constructor-mode-panel active">
-          <div class="games-grid" id="practiceGamesGrid"></div>
-        </div>
+        <div class="games-grid" id="practiceGamesGrid"></div>
       </section>
       </main>
 

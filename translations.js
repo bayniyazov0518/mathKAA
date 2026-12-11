@@ -797,7 +797,7 @@ window.TRANSLATIONS = {
         manualCard: "🧩 Qolda kartochka / Resurs júklew"
       },
       games: {
-        heading: "Ámeliy Sınaw — Interaktiv matematikalıq oyınlar",
+        heading: "Matematikalıq oyınlar",
         subtitle: "Hár bir oyın bólek .html fayl túrinde tolıq ekranda ashıladı hám platforma tilin (KAA / O‘Z / RU) avtomat aladı.",
         playBtn: "▶ Oyındı ashıw",
         addGameBtn: "+ Jańa oyın (.html) qosıw",
@@ -866,7 +866,7 @@ window.TRANSLATIONS = {
       addSectionBtn: "+ Jańa Bólim qosıw",
       addChapterBtn: "+ Jańa Bap qosıw",
       addLessonBtn: "+ Jańa Sabaq / Slayd qosıw",
-      addGameBtn: "+ Ámeliy Sınawǵa oyın qosıw",
+      addGameBtn: "+ KAAOyınǵa oyın qosıw",
       deleteItemBtn: "🗑 Óshiriw",
       confirmDeleteGrade: "Bul klasstı hám onıń barlıq bólim/bap/sabaqların óshiriwdi qáleysiz be?",
       confirmDeleteSection: "Bul bólimdi hám ishindegi barlıq bap/sabaqlardı óshiriwdi qáleysiz be?",
@@ -1930,7 +1930,7 @@ window.TRANSLATIONS = {
         manualCard: "🧩 Qo‘lda kartochka / Resurs yuklash"
       },
       games: {
-        heading: "Amaliy Sinov — Interaktiv matematik o‘yinlar",
+        heading: "Matematik o‘yinlar",
         subtitle: "Har bir o‘yin alohida .html fayl ko‘rinishida to‘liq ekranda ochiladi va platforma tilini (KAA / O‘Z / RU) avtomatik oladi.",
         playBtn: "▶ O‘yinni ochish",
         addGameBtn: "+ Yangi o‘yin (.html) qo‘shish",
@@ -1999,7 +1999,7 @@ window.TRANSLATIONS = {
       addSectionBtn: "+ Yangi Bo‘lim qo‘shish",
       addChapterBtn: "+ Yangi Bob qo‘shish",
       addLessonBtn: "+ Yangi Dars / Slayd qo‘shish",
-      addGameBtn: "+ Amaliy Sinovga o‘yin qo‘shish",
+      addGameBtn: "+ KAAOyınga o‘yin qo‘shish",
       deleteItemBtn: "🗑 O‘chirish",
       confirmDeleteGrade: "Ushbu sinfni va uning barcha bo‘lim/bob/darslarini o‘chirmoqchimisiz?",
       confirmDeleteSection: "Ushbu bo‘limni va ichidagi barcha bob/darslarni o‘chirmoqchimisiz?",
@@ -3063,7 +3063,7 @@ window.TRANSLATIONS = {
         manualCard: "🧩 Ручная карточка / Загрузка ресурсов"
       },
       games: {
-        heading: "Практическое Испытание — Интерактивные математические игры",
+        heading: "Математические игры",
         subtitle: "Каждая игра открывается в полноэкранном режиме как отдельный .html файл и автоматически синхронизирует язык (KAA / O‘Z / RU).",
         playBtn: "▶ Открыть игру",
         addGameBtn: "+ Добавить новую игру (.html)",
@@ -3132,7 +3132,7 @@ window.TRANSLATIONS = {
       addSectionBtn: "+ Добавить раздел",
       addChapterBtn: "+ Добавить главу",
       addLessonBtn: "+ Добавить урок / слайд",
-      addGameBtn: "+ Добавить игру в Испытание",
+      addGameBtn: "+ Добавить игру в KAAOyın",
       deleteItemBtn: "🗑 Удалить",
       confirmDeleteGrade: "Удалить этот класс и все его разделы, главы и уроки?",
       confirmDeleteSection: "Удалить этот раздел и все входящие главы и уроки?",
