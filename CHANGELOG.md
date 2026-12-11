@@ -1,5 +1,13 @@
 # Changelog
 
+## ORAY-001 / KAAOray v3.1.0 Compact Interactive Hero (2026-12-11, ready for commit approval)
+
+- Reconciled cleanly onto `origin/main` (`b60f06c651712df1f2fc2949836daf43ae65392f`, post-ASM-002), preserving all ASM-002 authoring, media, formula, weighted grading, and JSON functionality.
+- Upgraded only the existing right-side `#mkShowcaseCard` in `KAAOray` into a compact two-tab interactive card (**Math Explorer** default + **Math Challenge** user-selected) with zero desktop hero height growth, `0px` tab shift across `768–1920px`, and `360px` mobile tab-height shift tightened from `105px` to `10px`.
+- **Math Explorer** dynamically loads 10 verified active models from `CentralLabRegistry` (`KAALab`) and `KAA_TOOLS` (`KAAQural`) across live SVG, Canvas, and 3D simulations, with daily featured selection, 20-second carousel, lazy instantiation, strict pause/cleanup lifecycle, original-model launch (`↗`), and `y = kx + b` fallback.
+- **Math Challenge** adds 100 mathematically validated distinct creative visual/logical puzzles across 9 categories and 3 balanced grade bands (`5–7`: 34, `8–9`: 33, `10–11`: 33), interactive SVG/3D visuals with animated solutions, accurate 60-second timer after explicit `Start`, optional untimed practice, muted-by-default Web Audio feedback, duplicate-score prevention, safe `MathKAAStorage` persistence (`mk_oray_challenge_v1`), and complete KAABaha isolation.
+- Added 22 trilingual `home.oray.*` localization keys (`1028` keys total per KAA/UZ/RU locale) and updated `KAAOray` version to `3.1.0`. See [QA report](docs/ai/ORAY-001.md) and [integration guide](modules/kaa-oray/INTEGRATION.md).
+
 ## KAADoska v4.1.0 Creative Professional (2026-12-11, owner review)
 
 - Added a compact SVG drawing rail, contextual tool groups, localized tooltips and accessible interaction states. Light and Dark share the Floating Glass + Soft 3D layout.

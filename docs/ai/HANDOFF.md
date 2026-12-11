@@ -2,6 +2,12 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — ORAY-001 Compact Interactive Hero
+
+- Antigravity, 2026-12-11. Branch `antigravity/oray-001-integrated` (PR #15), reconciled with `origin/main` (`1a99c2d5be8a86b1a71cc76abb6157a195377703`, post-ASM-003).
+- Preserves both ORAY-001 (`KAAOray v3.1.0`, 10 verified Explorer models, 100 validated puzzles with owner Karakalpak edits, 360px tab delta `105px → 10px`) and ASM-003 (`KAAOyın` owns all 4 legacy games, `KAASınaw` assessment-only, 8 active modules / 17 routes) plus ASM-002 & FND-003 (`1028` locale keys in KAA/UZ/RU parity).
+- Fresh integrated QA on `1a99c2d`: **255 passed** (105 platform Chrome, 42 KAAQural Chrome, 20 KAASınaw Chrome, 3 ASM-003 KAAOyın smoke, 14 KAABaha Chrome, 9 ORAY-001 Chrome, 5 ORAY-001 unit / 100-puzzle audit, 36 unit, 5 lab math, 10 static, 5 workspace, `git diff --check`); `tests/assessment-browser.mjs` remains separately tracked as pre-existing upstream fixture issue `QA-001`. See [ORAY-001 QA](ORAY-001.md) and [integration](../../modules/kaa-oray/INTEGRATION.md).
+
 ## Active handoff — FND-003 Storage Reliability
 
 Codex, isolated branch `codex/fnd-003-storage-reliability`, base `e5311d3186bd0ebd24c4f17675082b08a5080c95`. See [audit and QA](FND-003.md) for storage access, compatibility, reproduction and limitations. The work awaits local owner review.

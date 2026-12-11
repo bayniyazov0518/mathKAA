@@ -18,7 +18,7 @@
       color: "#2563EB",
       permissions: ["student", "teacher", "admin"],
       componentReference: "section-home",
-      version: "3.0.0",
+      version: "3.1.0",
       translations: {
         kaa: { label: "Bas bet", desc: "Interaktiv dashboard, real statistika hám tez kiriw" },
         uz: { label: "Bosh sahifa", desc: "Interaktiv dashboard, real statistika va tezkor kirish" },

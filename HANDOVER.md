@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## Current handoff — ORAY-001 Compact Interactive Hero
+
+Antigravity reconciled `ORAY-001` (`KAAOray v3.1.0`) with `origin/main` (`1a99c2d5be8a86b1a71cc76abb6157a195377703`, post-ASM-003) on branch `antigravity/oray-001-integrated` in `D:/Antigravity/MathKAA/mathKAA`. All ASM-003 (`KAAOyın` legacy game relocation), ASM-002, and FND-003 functionality is preserved intact alongside ORAY-001. `tests/assessment-browser.mjs` remains tracked separately as pre-existing upstream fixture issue `QA-001`. See [ORAY-001 QA report](docs/ai/ORAY-001.md) and [integration guide](modules/kaa-oray/INTEGRATION.md).
+
 ## Current handoff — ASM-003 KAAOyın game relocation
 
 Codex isolated `codex/kaasinaw-games-to-kaaoyin` from `b60f06c651712df1f2fc2949836daf43ae65392f`. KAAOyın now owns the four game cards and their Admin controls. Game files, catalog IDs, saved records, and the iframe launcher retain their existing paths and formats. The diff covers the shell, two module manifests and READMEs, translations and their mirrors, and targeted tests. Run `node tests/kaasinaw-browser.mjs --games-move-smoke` with Chrome and Playwright to verify navigation, games, and assessment integration.

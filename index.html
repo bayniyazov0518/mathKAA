@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles/components.css" />
   <link rel="stylesheet" href="styles/animations.css" />
   <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="modules/kaa-oray/hero.css" />
   <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
   <link rel="stylesheet" href="modules/kaa-baha/professional.css" />
 </head>
@@ -79,29 +80,102 @@
               </div>
             </div>
 
-            <!-- Interactive Linear Graph Showcase: y = kx + b -->
-            <div class="mk-showcase" id="mkShowcaseCard">
-              <div class="mk-showcase-head">
-                <strong class="mk-showcase-eq" id="mkShowcaseEq">y = x</strong>
-                <span class="mk-hero-eyebrow" data-i18n="home.showcaseEyebrow">INTERAKTIV MODEL</span>
+            <!-- Compact Interactive Hero Card (ORAY-001: Math Explorer & Math Challenge) -->
+            <div class="mk-showcase mk-oray-card" id="mkShowcaseCard">
+              <div class="mk-oray-topbar">
+                <div class="mk-oray-tabs" id="orayHeroTabs" role="tablist" aria-label="KAAOray Interactive Modes">
+                  <button type="button" class="mk-oray-tab is-active" id="orayTabExplorer" role="tab" aria-selected="true" aria-controls="orayPanelExplorer" data-oray-tab="explorer" data-i18n="home.oray.tabExplorer">Izertlewshi</button>
+                  <button type="button" class="mk-oray-tab" id="orayTabChallenge" role="tab" aria-selected="false" aria-controls="orayPanelChallenge" tabindex="-1" data-oray-tab="challenge" data-i18n="home.oray.tabChallenge">Basqatırma</button>
+                </div>
+                <span class="mk-exp-source" id="orayExpSource">KAALab</span>
               </div>
-              <svg id="mkShowcaseSvg" class="mk-showcase-svg" viewBox="0 0 360 205" role="img" aria-label="y = kx + b"></svg>
-              <div class="mk-showcase-sliders">
-                <label>
-                  <span>k = <b id="mkShowcaseKv">1</b></span>
-                  <input type="range" id="mkShowcaseK" min="-2" max="2" step="0.25" value="1" />
-                </label>
-                <label>
-                  <span>b = <b id="mkShowcaseBv">0</b></span>
-                  <input type="range" id="mkShowcaseB" min="-3" max="3" step="0.5" value="0" />
-                </label>
+
+              <!-- TAB 1: Math Explorer (Default) -->
+              <div class="mk-oray-panel" id="orayPanelExplorer" role="tabpanel" aria-labelledby="orayTabExplorer">
+                <div class="mk-exp-subhead">
+                  <div class="mk-exp-title-group">
+                    <strong class="mk-showcase-eq" id="mkShowcaseEq">y = x</strong>
+                    <span class="mk-exp-title" id="orayExpTitle"></span>
+                  </div>
+                  <span class="mk-oray-counter" id="orayExpCounter">1/10</span>
+                </div>
+
+                <div class="mk-exp-stage" id="orayExpStageWrap">
+                  <svg id="mkShowcaseSvg" class="mk-showcase-svg" viewBox="0 0 360 180" role="img" aria-label="y = kx + b"></svg>
+                  <canvas id="orayExpCanvas" class="mk-exp-canvas" hidden></canvas>
+                  <div class="mk-exp-progress-track" aria-hidden="true">
+                    <div class="mk-exp-progress-bar" id="orayExpProgress"></div>
+                  </div>
+                </div>
+
+                <div class="mk-showcase-sliders">
+                  <label>
+                    <span><span id="oraySlider1Label">k</span> = <b id="mkShowcaseKv">1</b></span>
+                    <input type="range" id="mkShowcaseK" min="-2" max="2" step="0.25" value="1" />
+                  </label>
+                  <label>
+                    <span><span id="oraySlider2Label">b</span> = <b id="mkShowcaseBv">0</b></span>
+                    <input type="range" id="mkShowcaseB" min="-3" max="3" step="0.5" value="0" />
+                  </label>
+                </div>
+
+                <div class="mk-showcase-meta">
+                  <span class="mk-showcase-coords" id="mkShowcaseCoords">OY: (0; 0) • OX: (0; 0)</span>
+                  <div class="mk-showcase-actions">
+                    <button type="button" class="mk-oray-icon-btn" id="orayExpPrevBtn" aria-label="Previous model" title="Previous">‹</button>
+                    <button type="button" class="mk-oray-icon-btn" id="orayExpNextBtn" aria-label="Next model" title="Next">›</button>
+                    <button type="button" class="mk-oray-icon-btn" id="mkShowcaseAnimBtn" data-i18n="home.oray.pause">⏸ Toqtatıw</button>
+                    <button type="button" class="mk-oray-icon-btn" id="mkShowcaseResetBtn" aria-label="Reset model" title="Reset">↻</button>
+                    <button type="button" class="mk-oray-icon-btn" id="mkShowcaseFsBtn" data-oray-fs="1" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+                    <button type="button" class="mk-oray-icon-btn" id="orayExpOpenBtn" aria-label="Open original model" title="Open original">↗</button>
+                  </div>
+                </div>
               </div>
-              <div class="mk-showcase-meta">
-                <span class="mk-showcase-coords" id="mkShowcaseCoords">OY: (0; 0) • OX: (0; 0)</span>
-                <div class="mk-showcase-actions">
-                  <button type="button" class="btn btn-sm btn-outline" id="mkShowcaseAnimBtn" data-i18n="home.showcasePlay">▶ Animaciya</button>
-                  <button type="button" class="btn btn-sm btn-outline" id="mkShowcaseResetBtn" data-i18n="home.showcaseReset">↻ Qayta baslaw</button>
-                  <button type="button" class="btn btn-sm btn-outline" id="mkShowcaseFsBtn" data-i18n="home.showcaseFullscreen">⛶ Tolıq ekran</button>
+
+              <!-- TAB 2: Math Challenge (User-Selected Only) -->
+              <div class="mk-oray-panel" id="orayPanelChallenge" role="tabpanel" aria-labelledby="orayTabChallenge" hidden>
+                <div class="mk-ch-toolbar">
+                  <div class="mk-ch-grades" id="orayChGrades" role="group" aria-label="Grade band">
+                    <button type="button" class="mk-ch-grade-btn is-active" data-ch-grade="5-7" aria-pressed="true">5–7</button>
+                    <button type="button" class="mk-ch-grade-btn" data-ch-grade="8-9" aria-pressed="false">8–9</button>
+                    <button type="button" class="mk-ch-grade-btn" data-ch-grade="10-11" aria-pressed="false">10–11</button>
+                  </div>
+                  <div class="mk-ch-pills">
+                    <span class="mk-ch-timer" id="orayChTimer" aria-live="off">60s</span>
+                    <span class="mk-ch-score" id="orayChScore">★ 0 • 0/100</span>
+                  </div>
+                </div>
+
+                <div class="mk-ch-meta-line">
+                  <span class="mk-ch-meta" id="orayChMeta"></span>
+                  <button type="button" class="mk-oray-icon-btn" id="orayChComplexFsBtn" data-oray-fs="1" hidden data-i18n="home.oray.expandComplex">⛶ Keńeytiw</button>
+                </div>
+
+                <div class="mk-ch-stage">
+                  <svg id="orayChSvg" class="mk-ch-svg" viewBox="0 0 360 92" role="img" aria-label="Math Challenge visual"></svg>
+                </div>
+
+                <p class="mk-ch-prompt" id="orayChPrompt"></p>
+
+                <div class="mk-ch-body">
+                  <div class="mk-ch-start-wrap" id="orayChStartWrap">
+                    <span class="mk-ch-start-hint" data-i18n="home.oray.startHint">60 sekundlıq basqatırma yamasa waqıtsız shınıǵıw</span>
+                    <button type="button" class="btn btn-sm btn-primary" id="orayChStartBtn" data-i18n="home.oray.startBtn">▶ Baslaw</button>
+                  </div>
+                  <div class="mk-ch-options" id="orayChOptions" hidden></div>
+                  <div class="mk-ch-feedback" id="orayChFeedback" role="status" aria-live="polite" hidden></div>
+                </div>
+
+                <div class="mk-ch-footer">
+                  <div class="mk-ch-footer-group">
+                    <button type="button" class="mk-oray-icon-btn" id="orayChPrevBtn" aria-label="Previous puzzle">‹</button>
+                    <button type="button" class="mk-oray-icon-btn" id="orayChNextBtn" aria-label="Next puzzle">›</button>
+                    <button type="button" class="mk-oray-icon-btn" id="orayChUntimedBtn" aria-pressed="false" data-i18n="home.oray.timedMode">⏱ 60s</button>
+                  </div>
+                  <div class="mk-ch-footer-group">
+                    <button type="button" class="mk-oray-icon-btn" id="orayChSoundBtn" aria-pressed="false" aria-label="Toggle sound">🔇</button>
+                    <button type="button" class="mk-oray-icon-btn" id="orayChFsBtn" data-oray-fs="1" aria-label="Fullscreen">⛶</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1013,6 +1087,10 @@
   <script defer src="modules/kaa-qural/tool-registry.js"></script>
   <script defer src="modules/kaa-qural/shared/host-bridge.js"></script>
   <script defer src="modules/kaa-qural/catalog-host.js"></script>
+  <script defer src="modules/kaa-oray/hero-explorer.js"></script>
+  <script defer src="modules/kaa-oray/challenge-bank.js"></script>
+  <script defer src="modules/kaa-oray/challenge-engine.js"></script>
+  <script defer src="modules/kaa-oray/hero-controller.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="app.js"></script>
   <script type="module">

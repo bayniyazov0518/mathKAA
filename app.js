@@ -727,6 +727,13 @@
           switchSection("visuals");
           if (window.KAALabCatalogUI) window.KAALabCatalogUI.openByKey(id);
         },
+        openToolById: (id) => {
+          switchSection("tools");
+          if (window.KAAQuralCatalog) {
+            window.KAAQuralCatalog.init();
+            window.KAAQuralCatalog.openToolModal(id);
+          }
+        },
         openGameById: openIframeGameById
       });
     }
