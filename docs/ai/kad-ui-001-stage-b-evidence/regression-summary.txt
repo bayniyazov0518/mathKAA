@@ -1,0 +1,20 @@
+KAD-UI-001 Stage B · Final Chrome and numerical regression evidence
+2026-12-11 · Chrome 158.0.8127.108 · Playwright 1.58.2 · Node 24.22.3
+All counts below are from the final functional repair.
+The Stage B focused Chrome suite is recorded in focused-chrome.txt.
+
+unit : 35 PASS, 0 unexpected FAIL
+validate-workspace : 5 PASS, 0 unexpected FAIL
+static : 9 PASS, 0 unexpected FAIL
+lab-001 : 1 PASS, 0 unexpected FAIL
+lab-002 : 1 PASS, 0 unexpected FAIL
+labs-003-005 : 3 PASS, 0 unexpected FAIL
+kaasinaw-browser : 13 PASS, 0 unexpected FAIL
+KNOWN FAIL baseline: shell initialization throws SecurityError when all storage is denied (FND-003)
+kaabaha-browser : 13 PASS, 0 unexpected FAIL
+KNOWN FAIL baseline: shell startup SecurityError with all storage denied (FND-003)
+assessment-browser : 2 PASS, 0 unexpected FAIL
+kaaqural-browser : 42 PASS, 0 unexpected FAIL
+browser : 105 PASS, 0 unexpected FAIL
+
+The initial integrated run exposed a Files-panel pointer interception regression at mobile widths. The final image import remains in Files until the teacher closes it. The 360 and 768 px recording/file scenario passed an isolated verification before the full rerun.

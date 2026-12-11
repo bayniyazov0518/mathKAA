@@ -20,11 +20,6 @@
     document.getElementById("eboardShell").append(capture);
     let current = { phase: "idle", status: "recordIdle", elapsed: 0, level: 0 };
     let fileStatus, storageError, mode, videoUrl;
-    for (const [first, second] of [[get("RecordMenu"), get("FileMenu")], [get("FileMenu"), get("RecordMenu")]]) {
-      first.addEventListener("toggle", () => {
-        if (first.open) second.open = false;
-      });
-    }
     const supported = [...format.options].filter(option => {
       option.disabled = !capture.captureStream || !recorder.mime(option.value);
       return !option.disabled;
@@ -33,9 +28,8 @@
     else current.status = "recordUnsupported";
     mic.disabled = !navigator.mediaDevices?.getUserMedia;
 
-    function translated(element, key) {
-      element.dataset.i18n = "eboard." + key;
-      element.textContent = text(key);
+    function translated(element, key, glyph) {
+      window.KAADoskaWorkspaceUI.caption(element, "eboard." + key, text(key), glyph);
     }
 
     function update(next = current) {
@@ -51,8 +45,8 @@
       stop.disabled = idle || next.phase === "stopping";
       pause.disabled = !["recording", "paused"].includes(next.phase);
       mute.disabled = pause.disabled || !next.audio;
-      translated(pause, next.phase === "paused" ? "recordResume" : "recordPause");
-      translated(mute, next.muted ? "recordUnmute" : "recordMute");
+      translated(pause, next.phase === "paused" ? "recordResume" : "recordPause", next.phase === "paused" ? "play" : "pause");
+      translated(mute, next.muted ? "recordUnmute" : "recordMute", next.muted ? "micOff" : "mic");
       const message = text(({ pending: "recordPending", starting: "recordPending", stopping: "recordStopping",
         recording: "recordActive", paused: "recordPaused" })[next.status] || next.status);
       if (status.textContent !== message) status.textContent = message;

@@ -1,5 +1,22 @@
 # MathKAA handover
 
+## Current handoff — KAD-UI-001 Stage D
+
+The v4.1.0 candidate remains uncommitted on `codex/kad-ui-001-creative-professional`, based on `ffddb93d38273c07cd4b761113c532d674a7f63b`. The [final QA report](docs/ai/KAD-UI-001_STAGE_D_QA.md) records the long-answer repair, export privacy, version verification, LAB-004 investigation and final Chrome evidence. FND-003 remains separate. Await owner review.
+
+## Historical handoff — KAD-UI-001 Stage C
+
+Stage C is in the existing `codex/kad-ui-001-creative-professional` worktree at base `ffddb93d38273c07cd4b761113c532d674a7f63b`. The [Stage C report](docs/ai/KAD-UI-001_STAGE_C_QA.md) records the scoped design, required regressions and actual captures. The board retains its project schema and Bridge v1. FND-003 remains separate. The changes await owner review.
+
+## Historical handoff — KAD-UI-001 Stage B
+
+Codex implemented D01–D12 on `codex/kad-ui-001-creative-professional`, based on `ffddb93d38273c07cd4b761113c532d674a7f63b`. The [Stage B QA report](docs/ai/KAD-UI-001_STAGE_B_QA.md) covers the changed files, regression matrix, Chrome results, screenshots and remaining limitations. The explicit Save Answer workflow retains per-page project data and resets visibility across changes and imports. FND-003 remains separate. The isolated changes are uncommitted and await owner review.
+
+## Historical handoff — KAD-UI-001 Stage A
+
+Codex audited the existing KAADoska on baseline `ffddb93d38273c07cd4b761113c532d674a7f63b` in `codex/kad-ui-001-creative-professional`. The uncommitted branch contains the [Stage A report](docs/ai/KAD-UI-001.md), [control inventory](docs/ai/KAD-UI-001_CONTROL_INVENTORY.md), Chrome evidence and coordination notes. The existing regression suites passed. The audit found 12 defects or usability issues, including unexpected answer re-exposure and a native-fullscreen KAALab navigation failure. FND-003 remains separate. Await owner review before repairs.
+
+
 ## Current handoff — ASM-001 Stage E
 
 See [active ASM-001 handoff](docs/ai/HANDOFF.md#active-handoff--asm-001-stage-e) for the worktree, test evidence and owner-approved ASM-001 release scope. The [legacy inventory and schema](docs/ai/ASM-001.md) records how to continue the assessment work.

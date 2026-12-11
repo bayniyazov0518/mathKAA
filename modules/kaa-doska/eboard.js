@@ -7,8 +7,8 @@
   "use strict";
 
   const PALETTE = [
-    "#0f172a", "#dc2626", "#2563eb", "#0d9488",
-    "#f59e0b", "#7c3aed", "#0891b2", "#ffffff"
+    ["Navy", "#0f172a"], ["Red", "#dc2626"], ["Blue", "#2563eb"], ["Teal", "#0d9488"],
+    ["Amber", "#f59e0b"], ["Violet", "#7c3aed"], ["Cyan", "#0891b2"], ["White", "#ffffff"]
   ];
 
   const math = window.KAADoskaMath;
@@ -89,6 +89,7 @@
       if (c.height !== height) c.height = height;
     });
     view = { w, h, cx: w / 2, cy: h / 2, dpr };
+    stage.parentElement.style.setProperty("--eb-stage-height", Math.floor(h) + "px");
     renderAll();
     renderPreview(state.preview);
     renderProtractor();
@@ -911,6 +912,7 @@
       const last = state.polyPoints.at(-1);
       if (!last || Math.hypot(last.x - pos.x, last.y - pos.y) > 3) {
         state.polyPoints.push(snapped(pos));
+        updatePolygonControls();
       }
       previewPolygon(state.polyPoints);
       return;
@@ -972,6 +974,20 @@
     renderPreview({ type: "polygon", points, color: state.color, size: state.size, closed: false });
   }
 
+  function updatePolygonControls() {
+    const count = state.polyPoints.length;
+    document.getElementById("eboardPolygonActions").hidden = !count;
+    document.getElementById("eboardPolygonFinish").disabled = count < 3;
+  }
+
+  function cancelPolygon() {
+    if (!state.polyPoints.length) return false;
+    state.polyPoints = [];
+    cancelGesture();
+    updatePolygonControls();
+    return true;
+  }
+
   function finishPolygon() {
     if (state.polyPoints.length >= 3) {
       pushObject({
@@ -982,8 +998,7 @@
         closed: true
       });
     }
-    state.polyPoints = [];
-    renderPreview(null);
+    cancelPolygon();
   }
 
   /* ================= UNDO / REDO / CLEAR / PNG ================= */
@@ -1044,9 +1059,8 @@
   }
 
   function resetSession() {
-    cancelGesture();
+    if (!cancelPolygon()) cancelGesture();
     pendingSnapshot = null;
-    state.polyPoints = [];
     state.pendingTextPos = null;
     selectObject(null);
     closePopovers();
@@ -1075,8 +1089,11 @@
         || document.getElementById("eboardLibrary").open) return;
     for (const [id, key] of [["eboardConfirmMessage", message], ["eboardConfirmOk", label]]) {
       const element = document.getElementById(id);
-      element.dataset.i18n = key;
-      element.textContent = tr(key);
+      if (element.id === "eboardConfirmOk") window.KAADoskaWorkspaceUI.caption(element, key, tr(key));
+      else {
+        element.dataset.i18n = key;
+        element.textContent = tr(key);
+      }
     }
     function submit(event) {
       event.preventDefault();
@@ -1098,8 +1115,7 @@
     if (!page.objects.length) return;
     confirmBoard("eboard.clearConfirm", "eboard.clearBtn", () => {
       if (board.page !== page || !page.objects.length) return;
-      cancelGesture();
-      state.polyPoints = [];
+      if (!cancelPolygon()) cancelGesture();
       selectObject(null);
       changeBoard({ objects: [] }, page);
     }, document.getElementById("eboardClearBtn"));
@@ -1220,14 +1236,15 @@
     }
   }
 
-  function exitFullscreen() {
+  async function exitFullscreen() {
     const shell = document.getElementById("eboardShell");
     fullscreenRequest = null;
     fullscreenFallback = false;
     if (shell && document.fullscreenElement === shell && document.exitFullscreen) {
-      document.exitFullscreen().then(syncFullscreen, syncFullscreen);
+      try { await document.exitFullscreen(); } catch { /* Keep the exit button available for retry. */ }
     }
     syncFullscreen();
+    return !state.isFullscreen;
   }
 
   function toggleFullscreen() {
@@ -1239,10 +1256,9 @@
     const btn = document.getElementById("eboardFullscreenBtn");
     if (!btn) return;
     const key = state.isFullscreen ? "eboard.exitFullscreenBtn" : "eboard.fullscreenBtn";
-    btn.dataset.i18n = key;
-    btn.textContent = tr(key, state.isFullscreen ? "✕ Shıǵıw" : "⛶ Tolıq ekran");
-    btn.title = btn.textContent;
-    btn.setAttribute("aria-label", btn.textContent);
+    const label = tr(key).replace(/^[⛶✕]\s*/u, "");
+    window.KAADoskaWorkspaceUI.caption(btn, key, label, state.isFullscreen ? "exitFullscreen" : "fullscreen");
+    btn.setAttribute("aria-label", label);
   }
 
   /* ================= POPOVERS & TOOLS ================= */
@@ -1284,7 +1300,7 @@
     } else if (toolName === "formula") {
       advanced?.startFormula();
       openPopover("eboardFormulaPopover");
-    } else if (toolName !== "text") {
+    } else {
       closePopovers();
     }
 
@@ -1328,8 +1344,7 @@
     toolbar.setAttribute("aria-label", tr("eboard.toolbarTitle", "Ásbaplar paneli"));
     const collapsed = toolbar.classList.contains("collapsed");
     const key = collapsed ? "eboard.expandBtn" : "eboard.collapseBtn";
-    button.dataset.i18n = key;
-    button.textContent = tr(key, collapsed ? "Ashıw" : "Jıynaw");
+    window.KAADoskaWorkspaceUI.caption(button, key, tr(key), collapsed ? "expand" : "collapse");
     button.setAttribute("aria-expanded", String(!collapsed));
   }
 
@@ -1385,10 +1400,18 @@
     if (!document.getElementById("section-eboard")?.classList.contains("active") || e.defaultPrevented) return;
     if (document.getElementById("eboardLibrary")?.open || document.getElementById("eboardConfirm")?.open) return;
     if (e.key === "Escape") {
-      if (presenter?.escape()) return;
-      if (document.querySelector(".eb-popover.open")) setTool("pen");
-      else if (state.isFullscreen) exitFullscreen();
+      e.preventDefault();
+      if (ui.closeMenus(true)) return;
+      if (document.querySelector(".eb-popover.open")) {
+        const tool = state.tool;
+        setTool("pen");
+        const button = document.querySelector("#eboardToolbar [data-eb-tool=\"" + tool + "\"]");
+        const trigger = button?.getClientRects().length ? button : button?.closest(".eb-tool-menu")?.querySelector("summary");
+        trigger?.focus({ preventScroll: true });
+      } else if (cancelPolygon()) mainCanvas.focus({ preventScroll: true });
       else if (state.pointerId !== null || pinch) cancelGesture();
+      else if (presenter.escape()) return;
+      else if (state.isFullscreen) exitFullscreen();
       else selectObject(null);
       return;
     }
@@ -1424,10 +1447,10 @@
     } else if (e.key === "0") {
       e.preventDefault();
       setViewport({ ...data.defaultViewport });
-    } else if (shortcut === "v") setTool("select");
-    else if (shortcut === "h") setTool("pan");
-    else if (shortcut === "p") setTool("pen");
-    else if (shortcut === "f" && !e.repeat) toggleFullscreen();
+    } else if (["v", "h", "p"].includes(shortcut)) {
+      ui.closeMenus();
+      setTool({ v: "select", h: "pan", p: "pen" }[shortcut]);
+    } else if (shortcut === "f" && !e.repeat) toggleFullscreen();
     else if (e.key === "Enter" && state.tool === "polygon" && e.target === mainCanvas) finishPolygon();
     else if (state.protractor.visible && ["q", "e"].includes(shortcut)) {
       const next = state.protractor.angleDeg + (shortcut === "q" ? -5 : 5);
@@ -1469,10 +1492,15 @@
     const confirmation = document.getElementById("eboardConfirm");
     const section = document.getElementById("section-eboard");
     new MutationObserver(() => {
-      if (!section.classList.contains("active") && confirmation.open) confirmation.close("cancel");
+      if (section.classList.contains("active")) return;
+      if (confirmation.open) confirmation.close("cancel");
+      ui?.closeMenus();
+      presenter?.hideAnswer();
+      resetSession();
     }).observe(section, { attributes: true, attributeFilter: ["class"] });
     ui = window.KAADoskaWorkspaceUI.create(board, tr, {
       confirm: confirmBoard,
+      dismissPopover() { if (document.querySelector(".eb-popover.open")) setTool("pen"); },
       selected: selectedObject, resetSession, navigate, zoom: zoomBy,
       resetViewport: () => setViewport({ ...data.defaultViewport }),
       modify: modifySelection, object: objectAction
@@ -1562,28 +1590,38 @@
       page: () => board.page, view: () => view, changed: () => { frameRevision++; },
       cancel: () => cancelGesture(), answer: answer => changeBoard({ answer })
     });
-    ui.localize();
     saveBoard();
     syncBackgroundButtons();
     syncSnapshotImage();
 
     // Color swatches
     const swatchesEl = document.getElementById("eboardColorSwatches");
-    if (swatchesEl) {
-      swatchesEl.innerHTML = PALETTE.map(
-        (c) =>
-          `<button type="button" class="eb-swatch ${c === state.color ? "active" : ""}" data-eb-color="${c}" style="background:${c}; ${c === "#ffffff" ? "box-shadow:inset 0 0 0 1px #cbd5e1;" : ""}" aria-label="${c}"></button>`
-      ).join("");
-      swatchesEl.querySelectorAll("[data-eb-color]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.color = btn.dataset.ebColor;
-          swatchesEl.querySelectorAll(".eb-swatch").forEach((b) => b.classList.toggle("active", b === btn));
-        });
+    swatchesEl.innerHTML = PALETTE.map(([name, color]) => {
+      const active = color === state.color;
+      return '<button type="button" class="eb-swatch' + (active ? " active" : "")
+        + '" data-eb-color="' + color + '" data-eb-label="eboard.color' + name
+        + '" aria-pressed="' + active + '" style="--eb-swatch-color:' + color + '"></button>';
+    }).join("");
+    const swatches = swatchesEl.querySelectorAll("[data-eb-color]");
+    swatches.forEach(btn => btn.addEventListener("click", () => {
+      state.color = btn.dataset.ebColor;
+      swatches.forEach(swatch => {
+        swatch.classList.toggle("active", swatch === btn);
+        swatch.setAttribute("aria-pressed", String(swatch === btn));
       });
-    }
+    }));
+    ui.localize();
 
-    // Tool buttons
-    document.querySelectorAll("#eboardToolbar [data-eb-tool][data-eb-icon]").forEach((btn) => {
+    // Explicit drawing-tool choices dismiss the workspace menu. Imports may select an object
+    // while the Files panel is still showing their completion status.
+    document.getElementById("eboardToolbar").addEventListener("click", event => {
+      const choice = event.target.closest("[data-eb-tool]");
+      if (!choice) return;
+      const menu = choice.closest(".eb-tool-menu");
+      ui.closeMenus();
+      if (menu && !document.activeElement.closest(".eb-popover")) menu.querySelector("summary").focus({ preventScroll: true });
+    });
+    document.querySelectorAll("#eboardToolbar .eb-tool-btn[data-eb-tool]").forEach((btn) => {
       btn.addEventListener("click", () => setTool(btn.dataset.ebTool));
     });
 
@@ -1610,6 +1648,7 @@
     // Collapse toolbar
     document.getElementById("eboardCollapseToolbarBtn")?.addEventListener("click", () => {
       document.getElementById("eboardToolbar")?.classList.toggle("collapsed");
+      ui.closeMenus();
       updateToolbarLabel();
     });
 
@@ -1661,6 +1700,13 @@
       setTool("pen");
     });
 
+    for (const [id, action] of [["eboardPolygonFinish", finishPolygon], ["eboardPolygonCancel", cancelPolygon]]) {
+      document.getElementById(id).addEventListener("click", () => {
+        action();
+        mainCanvas.focus({ preventScroll: true });
+      });
+    }
+
     // Pointer Events on Main Canvas
     mainCanvas.addEventListener("pointerdown", onPointerDown);
     mainCanvas.addEventListener("pointermove", onPointerMove);
@@ -1702,9 +1748,8 @@
       if (document.hidden && autosave) saveBoard();
     });
     state.initialized = true;
-    mainCanvas.dataset.tool = state.tool;
     resizeCanvases();
-    updateStatusLabel();
+    setTool(state.tool);
     updateToolbarLabel();
   }
 

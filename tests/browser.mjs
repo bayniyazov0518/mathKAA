@@ -234,7 +234,7 @@ async function runScenarios(browser, origin, width) {
       assert.ok(bounds && bounds.width > 80 && bounds.height > 80, 'Board canvas did not size');
       // The floating toolbar covers the upper-left part of the canvas.
       const x = bounds.x + bounds.width - 24;
-      const y = bounds.y + 24;
+      const y = bounds.y + bounds.height * 0.48;
       assert.ok(await canvas.evaluate((element, point) => document.elementFromPoint(point.x, point.y) === element, { x, y }),
         'The stroke start is obscured');
       await page.mouse.move(x, y);
@@ -444,6 +444,7 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#eboardPageName').press('Enter');
       assert.equal((await get()).page.name, 'Doska 2');
       await page.locator('#eboardPageMenu summary').click();
+      await page.locator('#eboardGeometryMenu > summary').click();
       await page.locator('[data-eb-tool="rect"]').click();
       await page.locator('#eboardCollapseToolbarBtn').click();
       await canvas.scrollIntoViewIfNeeded();
@@ -531,6 +532,7 @@ async function runScenarios(browser, origin, width) {
       await goToModule(page, 'eboard');
       const tool = name => page.evaluate(name => EBoard.setTool(name), name);
       const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaadoska')).pages[0].objects);
+      await page.locator('#eboardGeometryMenu > summary').click();
       await page.locator('#eboardAdvancedTools summary').first().click();
       await page.locator('[data-eb-tool="ruler"]').click();
       await page.locator('#eboardCollapseToolbarBtn').click();
@@ -660,15 +662,18 @@ async function runScenarios(browser, origin, width) {
       await page.locator('.eb-teacher-menu > summary').click();
       await page.locator('.eb-teacher-menu .eb-advanced summary').click();
       await id('AnswerInput').fill('x = 7');
-      await id('AnswerInput').press('Tab');
+      await id('AnswerSave').click();
       assert.equal(await id('AnswerLive').textContent(), '');
       await id('AnswerReveal').click();
       assert.equal(await id('AnswerLive').textContent(), 'x = 7');
+      await page.locator('.eb-teacher-menu > summary').click();
       await id('CurtainToggle').click();
       assert.equal(await id('AnswerLive').textContent(), '');
       assert.equal(await id('PresentationCanvas').evaluate(c => c.getContext('2d').getImageData(2, 2, 1, 1).data[3]), 255);
-      await page.keyboard.press('Escape');
-      await page.keyboard.press('Escape');
+      await id('CurtainToggle').click();
+      assert.equal(await id('AnswerLive').textContent(), 'x = 7');
+      await id('AnswerReveal').click();
+      assert.equal(await id('AnswerLive').textContent(), '');
       await id('TimerMinutes').fill('1');
       await id('TimerToggle').click();
       await page.waitForFunction(() => document.querySelector('#eboardTimerValue').textContent === '00:59');
@@ -719,7 +724,7 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await id('RecordMenu').getAttribute('data-recording'), 'true');
       await menu('Record').click();
       await id('RecordPause').click();
-      await page.waitForFunction(() => document.querySelector('#eboardRecordPause').dataset.i18n === 'eboard.recordResume');
+      await page.waitForFunction(() => document.querySelector('#eboardRecordPause .eb-caption').dataset.i18n === 'eboard.recordResume');
       await id('RecordPause').click();
       await menu('Record').click();
       await page.locator('[data-eb-page="add"]').click();
