@@ -1,8 +1,6 @@
+import { escapeHtml as esc, imageHtml, mathText } from "../shared/assessment/presentation.mjs";
 import { resultFor } from "../shared/assessment/attempt.mjs";
 import { sampleScaleId, scoreEntry } from "./gradebook.mjs";
-
-const esc = value => String(value ?? "").replace(/[&<>"']/g, char =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
 export function gradebookViews(t, local, number, date) {
   const label = (key, vars) => esc(t(key, vars));
@@ -202,16 +200,20 @@ export function gradebookViews(t, local, number, date) {
   function review(draft, scales, scaleId, recorded) {
     const { attempt, fields } = draft;
     const outcome = resultFor(attempt);
+    const prompt = question => mathText(local(question.prompt));
+    const content = question => imageHtml(question.image) + (question.optionImages ?
+      '<ul>' + question.options.map(id => '<li>' + mathText(local(question.labels[id])) +
+        imageHtml(question.optionImages[id]) + '</li>').join("") + '</ul>' : "");
     const pending = outcome.status === "pending-review";
     const resultList = outcome.items.map((item, i) => {
       const question = attempt.assessment.questions[i];
-      return `<li><span>${plain(question.prompt)}</span>
+      return `<li><div>${prompt(question)}${content(question)}</div>
         <strong>${item.needsReview ? label("pending") : rowScore(item)}</strong></li>`;
     }).join("");
     const reviewControls = fields.length ? `<form class="baha-form" data-form="review">
       ${fields.map((item, i) => {
         const q = attempt.assessment.questions.find(entry => entry.id === item.id);
-        return `<fieldset class="baha-fieldset"><legend>${plain(q.prompt)}</legend>
+        return `<fieldset class="baha-fieldset"><legend>${prompt(q)}</legend>${imageHtml(q.image)}
           <div class="baha-answer"><strong>${label("studentAnswer")}</strong>
           <p>${esc(attempt.responses[item.id])}</p></div>
           <div class="baha-columns">${field("earned", decimal("fields." + i + ".earned", item.earned))}

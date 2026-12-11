@@ -31,6 +31,27 @@ const scale = (rounding = "exact") => ({
 const attemptAt = (assessment, extra = {}) =>
   startAttempt(assessment, { id: "attempt-1", seed: 123, now: 1000, ...extra });
 
+test("optional authored images survive packages and scoring snapshots without changing weighted results", () => {
+  const image = {
+    src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lXcAAAAASUVORK5CYII=",
+    alt: "Shaded fraction"
+  };
+  const illustrated = { ...single, prompt: String.raw`Find $\frac{1}{2}$`, image, optionImages: { b: image }, weight: 3 };
+  const test = definition([illustrated]);
+  assert.deepEqual(importAssessment(exportAssessment(test)), test);
+  const attempt = attemptAt(test);
+  assert.deepEqual(attempt.assessment.questions[0].optionImages.b, image);
+  assert.equal(answerFraction(illustrated, "b"), answerFraction(single, "b"));
+  const scored = resultFor(submitAttempt(saveAnswer(attempt, illustrated.id, "b", 1500), 2000));
+  assert.equal(scored.items[0].weight, 3);
+  assert.equal(scored.earned, scored.maximum);
+  for (const src of ["https://example.test/image.png", "data:image/svg+xml;base64,PHN2Zy8+", "data:image/png;base64,PHN2Zy8+"]) {
+    assert.equal(validQuestion({ ...illustrated, image: { ...image, src } }), false);
+  }
+  assert.equal(validQuestion({ ...illustrated, optionImages: { missing: image } }), false);
+  assert.equal(validQuestion({ ...illustrated, image: { ...image, alt: "" } }), false);
+});
+
 test("converts all six actual diagnostics with stable IDs and preserves each locale's text and answer", () => {
   const context = { window: {} };
   runInNewContext(readFileSync(new URL("../data.js", import.meta.url), "utf8"), context);

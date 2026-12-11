@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| ASM-002 Assessment authoring | Owner review | Codex / `codex/asm-002-assessment-authoring` | Multi-question editing, raster uploads and visual math with scoring and package compatibility. |
 | FND-003 Storage Reliability | Owner review | Codex / `codex/fnd-003-storage-reliability` | Denial, quota, invalid records, language switching, assessment handoff and platform regressions. |
 | KAD-UI-001 Stage A | Accepted | Codex / `codex/kad-ui-001-creative-professional` | Control inventory, 12 findings, Chrome baseline evidence and repair plan. [Audit](docs/ai/KAD-UI-001.md). |
 | KAD-UI-001 Stage B | Accepted | Codex / `codex/kad-ui-001-creative-professional` | D01–D12 functional repairs and dedicated browser regressions. [QA and evidence](docs/ai/KAD-UI-001_STAGE_B_QA.md). |
