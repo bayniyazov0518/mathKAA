@@ -1,12 +1,3 @@
 # KAAOyın
 
-- **ID:** `play`
-- **Status:** `soon`
-- **Group:** `future`
-- **Component:** ``
-- **KAA:** Matematikalıq oyınlar — Turnirler hám klasslar aralıq oyın modulları
-- **UZ:** Matematik o‘yinlar — Turnirlar va sinflararo o‘yin modullari
-- **RU:** Математические игры — Турнирные и межклассные игровые модули
-
-## Architecture
-Planned module (`status: soon`) registered in `core/module-registry.js`.
+The active game catalog uses the `play` route and the existing shell launcher. It uses the saved catalog from the former KAASınaw game section. The four bundled entries still launch HTML files from `modules/kaa-sinaw/games/`.

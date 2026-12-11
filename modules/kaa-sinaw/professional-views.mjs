@@ -289,7 +289,7 @@ export function createViews(t, localized, number, date) {
 
   function nav(view) {
     return '<nav class="sinaw-nav" aria-label="' + text("title") + '">' +
-      [["overview", "overview"], ["bank", "bank"], ["history", "history"], ["games", "games"]].map(([key, action]) =>
+      [["overview", "overview"], ["bank", "bank"], ["history", "history"]].map(([key, action]) =>
         '<button type="button" data-action="' + action + '"' +
         (view === key ? ' aria-current="page"' : "") + '>' + text(key) + '</button>').join("") + '</nav>';
   }
