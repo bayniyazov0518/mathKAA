@@ -1,5 +1,10 @@
 # MathKAA handover
 
+## Current handoff — QURAL-MOD-004 / QR-030
+
+Codex implemented KAAPikir 3.0.0 Professional in `codex/qr-030-kaapikir-professional` from `3a03f66b5cf743e5f8d578ec4d89a4e9f7af34f5`. Focused math, Chrome, Bridge v1 and KAASabaq checks passed. The existing QA-001 fixture failure reproduced on the baseline. The release is prepared for pull request review. [QA and screenshots](docs/ai/QR-030_QA_REPORT.md) · [Antigravity handoff](docs/ai/QR-030_ANTIGRAVITY_HANDOFF.md).
+
+
 ## Current handoff — ORAY-001 Compact Interactive Hero
 
 Antigravity reconciled `ORAY-001` (`KAAOray v3.1.0`) with `origin/main` (`1a99c2d5be8a86b1a71cc76abb6157a195377703`, post-ASM-003) on branch `antigravity/oray-001-integrated` in `D:/Antigravity/MathKAA/mathKAA`. All ASM-003 (`KAAOyın` legacy game relocation), ASM-002, and FND-003 functionality is preserved intact alongside ORAY-001. `tests/assessment-browser.mjs` remains tracked separately as pre-existing upstream fixture issue `QA-001`. See [ORAY-001 QA report](docs/ai/ORAY-001.md) and [integration guide](modules/kaa-oray/INTEGRATION.md).

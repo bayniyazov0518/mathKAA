@@ -2,6 +2,11 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — QURAL-MOD-004 / QR-030
+
+- Codex, 2026-12-12. KAAPikir 3.0.0 Professional is available in the isolated `codex/qr-030-kaapikir-professional` worktree at base `3a03f66b5cf743e5f8d578ec4d89a4e9f7af34f5`. See [release notes](QR-030_RELEASE_NOTES.md), [QA and evidence](QR-030_QA_REPORT.md), and [Antigravity integration](QR-030_ANTIGRAVITY_HANDOFF.md).
+
+
 ## Active handoff — ORAY-001 Compact Interactive Hero
 
 - Antigravity, 2026-12-11. Branch `antigravity/oray-001-integrated` (PR #15), reconciled with `origin/main` (`1a99c2d5be8a86b1a71cc76abb6157a195377703`, post-ASM-003).

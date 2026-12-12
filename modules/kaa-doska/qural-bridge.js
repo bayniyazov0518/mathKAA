@@ -5,7 +5,7 @@
   const xml = "http://www.w3.org/XML/1998/namespace";
   const xmlns = "http://www.w3.org/2000/xmlns/";
   const base = new URL("../../", document.currentScript.src);
-  const allowedTool = /^QR-0(?:09|1[0-9]|20)$/;
+  const allowedTool = /^QR-0(?:09|1[0-9]|20|30)$/;
   const requestId = /^[\w-]{1,100}$/;
   const fragment = /^[A-Za-z_][\w.-]{0,79}$/;
   const number = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
