@@ -1,1 +1,114 @@
-<!doctype html><html lang="kaa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAAPikir</title><link rel="stylesheet" href="../shared/style.css"><body><main id="app"></main><script src="../../../core/storage.js"></script><script src="../tool-registry.js"></script><script src="../shared/upgrade.js"></script><script src="../shared/engine.js"></script><script>startTool(30)</script></body></html>
+<!doctype html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAAPikir · MathKAA</title>
+  <link rel="stylesheet" href="qr-030.css">
+  <script defer src="../../../core/storage.js"></script>
+  <script defer src="qr-030-math.js"></script>
+  <script defer src="qr-030-locale.js"></script>
+  <script defer src="qr-030-chart.js"></script>
+  <script defer src="qr-030.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="brand"><span>K</span><span>A</span><span>A</span>Pikir</div>
+    <div class="row">
+      <a id="return" href="../index.html">KAAQural</a>
+      <div class="row langs" id="languages" role="group">
+        <button type="button" data-lang="kaa">KAA</button>
+        <button type="button" data-lang="uz">UZ</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+      <button id="theme" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-t="label"></h1>
+      <span>QR-030 · Professional 3.0.0</span>
+    </div>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <h2 id="editor-heading" data-t="editor"></h2>
+        <div class="row toolbar">
+          <button id="new" data-t="new"></button>
+          <button id="save" class="primary" data-t="save"></button>
+          <button id="duplicate" data-t="duplicate"></button>
+        </div>
+        <div class="fields">
+          <label><span data-t="reopen"></span><select id="reopen"></select></label>
+          <label><span data-t="preset"></span><select id="preset"></select></label>
+          <label><span data-t="title"></span><input id="title" maxlength="100"></label>
+          <label><span data-t="question"></span><textarea id="question" maxlength="180" rows="2"></textarea></label>
+          <label><span data-t="mode"></span><select id="mode"><option value="single" data-t="single"></option><option value="multiple" data-t="multiple"></option></select></label>
+          <label id="respondent-field" hidden><span data-t="respondents"></span><input id="respondents" type="number" min="1" max="1000000" step="1" aria-describedby="respondent-hint"><small id="respondent-hint" data-t="respondentHint"></small></label>
+        </div>
+        <h3 data-t="labels"></h3>
+        <div id="options" class="fields"></div>
+        <div class="row toolbar">
+          <button id="add" data-t="add"></button>
+          <button id="reset" data-t="reset"></button>
+        </div>
+      </section>
+      <section class="panel visual" aria-labelledby="results-heading">
+        <div class="row visual-head">
+          <h2 id="results-heading" data-t="stats"></h2>
+          <button id="full" data-t="full"></button>
+        </div>
+        <div class="row chart-tools">
+          <label><span data-t="chart"></span><select id="chart"></select></label>
+          <div class="row toggles">
+            <label><input id="counts" type="checkbox"><span data-t="counts"></span></label>
+            <label><input id="percents" type="checkbox"><span data-t="percents"></span></label>
+            <label><input id="grid" type="checkbox"><span data-t="grid"></span></label>
+          </div>
+        </div>
+        <h3 id="chart-title"></h3>
+        <p id="chart-question"></p>
+        <div id="chart-view"></div>
+        <ol id="legend"></ol>
+        <div class="row toolbar exports">
+          <button id="svg" aria-label="SVG">SVG</button>
+          <button id="png" aria-label="PNG">PNG</button>
+          <button id="csv" aria-label="CSV">CSV</button>
+          <button id="json" aria-label="JSON">JSON</button>
+          <button id="import" data-t="import"></button>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="print" data-t="print"></button>
+          <button id="kaaBoardSend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H4zM12 16v4m-4 0h8M9 10h6m-3-3 3 3-3 3"/></svg><span data-t="send"></span></button>
+        </div>
+      </section>
+      <aside class="panel summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" data-t="analysis"></h2>
+        <dl id="summary"></dl>
+        <h3 data-t="diff"></h3>
+        <div class="fields">
+          <label><span data-t="first"></span><select id="first"></select></label>
+          <label><span data-t="second"></span><select id="second"></select></label>
+        </div>
+        <output id="difference" for="first second"></output>
+        <details>
+          <summary data-t="formula"></summary>
+          <p>fᵢ = nᵢ ÷ N</p><p>pᵢ = 100 × nᵢ ÷ N</p><p>αᵢ = 360° × nᵢ ÷ N</p>
+          <p id="respondent-formula" hidden>pᵢ(R) = 100 × nᵢ ÷ R</p>
+          <p data-t="formulaNote"></p>
+          <p id="multi-note" data-t="multiNote" hidden></p>
+        </details>
+      </aside>
+      <section class="panel comparison" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading" data-t="comparison"></h2>
+        <div class="row toolbar">
+          <button id="snapshot" data-t="snapshot"></button>
+          <label><span data-t="previous"></span><select id="previous"></select></label>
+        </div>
+        <div id="comparison-view"></div>
+      </section>
+    </div>
+  </main>
+  <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
