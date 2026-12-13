@@ -1,5 +1,10 @@
 # MathKAA handover
 
+## Current handoff — QURAL-MOD-004 / QR-031
+
+Codex implemented KAABulıt 3.0.0 Professional in `codex/qr-031-kaabulit-professional` from `d858d9d9561f4eb8ede8e555ea3175f2fa9c63e1`. Word counts, seeded geometry, browser workflows, Bridge v1 and KAASabaq passed focused verification. QA-001 reproduced on the baseline and feature checkout. The release is prepared for pull request review. [QA and screenshots](docs/ai/QR-031_QA_REPORT.md) · [Antigravity handoff](docs/ai/QR-031_ANTIGRAVITY_HANDOFF.md).
+
+
 ## Current handoff — QURAL-MOD-004 / QR-030
 
 Codex implemented KAAPikir 3.0.0 Professional in `codex/qr-030-kaapikir-professional` from `3a03f66b5cf743e5f8d578ec4d89a4e9f7af34f5`. Focused math, Chrome, Bridge v1 and KAASabaq checks passed. The existing QA-001 fixture failure reproduced on the baseline. The release is prepared for pull request review. [QA and screenshots](docs/ai/QR-030_QA_REPORT.md) · [Antigravity handoff](docs/ai/QR-030_ANTIGRAVITY_HANDOFF.md).

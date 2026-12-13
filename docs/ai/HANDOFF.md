@@ -2,6 +2,11 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — QURAL-MOD-004 / QR-031
+
+- Codex, 2026-12-13. KAABulıt 3.0.0 Professional is available in the isolated `codex/qr-031-kaabulit-professional` checkout at base `d858d9d9561f4eb8ede8e555ea3175f2fa9c63e1`. See the [release notes](QR-031_RELEASE_NOTES.md), [QA and screenshots](QR-031_QA_REPORT.md), and [Antigravity integration](QR-031_ANTIGRAVITY_HANDOFF.md).
+
+
 ## Active handoff — QURAL-MOD-004 / QR-030
 
 - Codex, 2026-12-12. KAAPikir 3.0.0 Professional is available in the isolated `codex/qr-030-kaapikir-professional` worktree at base `3a03f66b5cf743e5f8d578ec4d89a4e9f7af34f5`. See [release notes](QR-030_RELEASE_NOTES.md), [QA and evidence](QR-030_QA_REPORT.md), and [Antigravity integration](QR-030_ANTIGRAVITY_HANDOFF.md).
