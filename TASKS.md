@@ -36,6 +36,7 @@
 | KAAQural Professional Package 03 | Release QA passed locally | Codex / `feature/kaaqural-v3-pilot-001-005` | QR-009–020 offline and same-origin bridge delivery, image transforms, persistence and regression QA. |
 | QURAL-MOD-004 / QR-030 KAAPikir 3.0.0 Professional | Release review | Codex / `codex/qr-030-kaapikir-professional` | 8 math and 8 Chrome groups passed. Board and lesson flows verified. QA-001 reproduces on the baseline. [QA and evidence](docs/ai/QR-030_QA_REPORT.md). |
 | QURAL-MOD-004 / QR-031 KAABulıt 3.0.0 Professional | Release review | Codex / `codex/qr-031-kaabulit-professional` | Unicode analysis, seeded collision-safe layout, exports, lesson and board integration, and local QA. [QA and screenshots](docs/ai/QR-031_QA_REPORT.md). |
+| PED-001 Pedagogical Pack 01 | Release review | Codex / `codex/pedagogical-pack-01` | Integrate QR-025/032/033, eight scoped retirements, and six categories with stable IDs. [Inventory, audit and QA](docs/ai/PEDAGOGICAL_PACK_01.md). |
 
 Before starting, record the assigned agent, branch, scope and acceptance checks. Move the task to review when the diff and verification results are ready. Record blockers and unfinished work in [HANDOVER.md](HANDOVER.md).
 

@@ -315,7 +315,7 @@ try {
       nav: new Set([...document.querySelectorAll('[data-mod-nav]')].map(item => item.dataset.modNav)).size,
       qr: KAA_TOOLS.find(item => item.id === 'QR-031').file
     }));
-    assert.deepEqual(shape, { tools: 48, categories: 6, nav: 17, qr: '04/QR-031.html' });
+    assert.deepEqual(shape, { tools: 40, categories: 6, nav: 17, qr: '04/QR-031.html' });
     await page.locator('[data-mod-nav="tools"]').click();
     await page.evaluate(() => KAAQuralCatalog.openToolModal('QR-031'));
     await page.frameLocator('#kaaquralToolIframe').locator('#stage svg').waitFor();

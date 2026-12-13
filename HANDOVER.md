@@ -1,5 +1,10 @@
 # MathKAA handover
 
+## Current handoff — Pedagogical Pack 01
+
+Branch `codex/pedagogical-pack-01` at `dca0c6eedb2d60f52de3d1b7901a70df36b37085`. QR-025, QR-032 and QR-033 v3.1.0 are integrated. Eight retirements leave 40 entries across six categories, with stable IDs and preserved user storage. [Inventory, release and QA](docs/ai/PEDAGOGICAL_PACK_01.md). The branch is prepared for PED-001 pull request review.
+
+
 ## Current handoff — QURAL-MOD-004 / QR-031
 
 Codex implemented KAABulıt 3.0.0 Professional in `codex/qr-031-kaabulit-professional` from `d858d9d9561f4eb8ede8e555ea3175f2fa9c63e1`. Word counts, seeded geometry, browser workflows, Bridge v1 and KAASabaq passed focused verification. QA-001 reproduced on the baseline and feature checkout. The release is prepared for pull request review. [QA and screenshots](docs/ai/QR-031_QA_REPORT.md) · [Antigravity handoff](docs/ai/QR-031_ANTIGRAVITY_HANDOFF.md).
