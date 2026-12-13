@@ -76,16 +76,23 @@ check("kaalab_catalog_150",
   `cats=${cats.length}, labs=${labs.length}, unique=${labIds.size}, active=${labs.filter((l) => l.status === "active").length}`
 );
 
-// 3. KAAQural 48-tool registry checks
+// 3. KAAQural retained-tool registry checks
 const tools = ctx.KAA_TOOLS || ctx.window.KAA_TOOLS || [];
 const toolIds = new Set(tools.map((t) => t.id));
 const activeTools = tools.filter((t) => t.status === "active");
 const missingTools = activeTools
   .filter((t) => !t.file || !fs.existsSync(path.join(ROOT, "modules", "kaa-qural", t.file)))
   .map((t) => t.id);
-check("kaaqural_tools_48",
-  tools.length === 48 && toolIds.size === 48 && activeTools.length === 41 && missingTools.length === 0,
-  `total=${tools.length}, active=${activeTools.length}, missingFiles=${missingTools.length}`
+const retiredToolNumbers = new Set([26, 27, 28, 34, 35, 36, 37, 40]);
+const expectedToolNumbers = Array.from({ length: 48 }, (_, index) => index + 1).filter(number => !retiredToolNumbers.has(number));
+const categories = new Set(tools.map(tool => tool.category));
+const stableToolIds = expectedToolNumbers.every(number =>
+  tools.some(tool => tool.number === number && tool.id === "QR-" + String(number).padStart(3, "0"))
+);
+check("kaaqural_catalog",
+  tools.length === expectedToolNumbers.length && toolIds.size === tools.length && categories.size === 6 &&
+  stableToolIds && activeTools.length === 38 && missingTools.length === 0,
+  "total=" + tools.length + ", active=" + activeTools.length + ", categories=" + categories.size + ", missingFiles=" + missingTools.length
 );
 
 // 4. Locale parity checks (translations.js vs locales/{kaa,uz,ru}.json)

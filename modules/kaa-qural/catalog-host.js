@@ -1,5 +1,5 @@
 /* MathKAA — KAAQural Native Catalog Host (modules/kaa-qural/catalog-host.js)
- * Renders the 6-category, 48-tool KAAQural catalog cleanly inside #section-tools
+ * Renders the six-category KAAQural catalog cleanly inside #section-tools
  * and connects both the embedded workspace modal and persistent KAAQuralHost dock.
  */
 (function () {
@@ -432,7 +432,7 @@
           <button type="button" class="kq-status-btn ${state.status === "all" && !state.favOnly ? "active" : ""}" data-kq-status="all">${esc(txt.allStatus)}</button>
           <button type="button" class="kq-status-btn ${state.status === "active" ? "active" : ""}" data-kq-status="active">${esc(txt.readyStatus)} (${readyCount})</button>
           <button type="button" class="kq-status-btn ${state.status === "coming-soon" ? "active" : ""}" data-kq-status="coming-soon">${esc(txt.soonStatus)} (${soonCount})</button>
-          <button type="button" class="kq-status-btn ${state.favOnly ? "active" : ""}" id="kqFavToggleBtn">${state.favOnly ? "★ " : "☆ "}${esc(txt.favOnly)} (${state.favorites.length})</button>
+          <button type="button" class="kq-status-btn ${state.favOnly ? "active" : ""}" id="kqFavToggleBtn">${state.favOnly ? "★ " : "☆ "}${esc(txt.favOnly)} (${tools.filter((tool) => state.favorites.includes(tool.id)).length})</button>
         </div>
       </div>
 

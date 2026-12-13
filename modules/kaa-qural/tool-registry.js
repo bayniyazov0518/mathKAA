@@ -350,48 +350,6 @@ window.KAA_TOOLS = [
     "file": "04/QR-025.html"
   },
   {
-    "id": "QR-026",
-    "number": 26,
-    "category": 3,
-    "name": "KAASoraw",
-    "title": {
-      "kaa": "Tez soraw",
-      "uz": "Tezkor savol",
-      "ru": "Быстрый вопрос"
-    },
-    "icon": "question",
-    "status": "active",
-    "file": "04/QR-026.html"
-  },
-  {
-    "id": "QR-027",
-    "number": 27,
-    "category": 3,
-    "name": "KAADurıs",
-    "title": {
-      "kaa": "Durıs yamasa nadurıs",
-      "uz": "To‘g‘ri yoki noto‘g‘ri",
-      "ru": "Верно или неверно"
-    },
-    "icon": "check",
-    "status": "active",
-    "file": "04/QR-027.html"
-  },
-  {
-    "id": "QR-028",
-    "number": 28,
-    "category": 3,
-    "name": "KAAQáte",
-    "title": {
-      "kaa": "Qáteni tabıw",
-      "uz": "Xatoni topish",
-      "ru": "Найди ошибку"
-    },
-    "icon": "question",
-    "status": "active",
-    "file": "04/QR-028.html"
-  },
-  {
     "id": "QR-029",
     "number": 29,
     "category": 3,
@@ -458,64 +416,8 @@ window.KAA_TOOLS = [
       "ru": "Прожектор"
     },
     "icon": "focus",
-    "status": "coming-soon",
-    "file": null
-  },
-  {
-    "id": "QR-034",
-    "number": 34,
-    "category": 4,
-    "name": "KAAPerde",
-    "title": {
-      "kaa": "Ekran perdesi",
-      "uz": "Ekran pardasi",
-      "ru": "Шторка экрана"
-    },
-    "icon": "focus",
-    "status": "coming-soon",
-    "file": null
-  },
-  {
-    "id": "QR-035",
-    "number": 35,
-    "category": 4,
-    "name": "KAAAsh",
-    "title": {
-      "kaa": "Basqıshlap ashıw",
-      "uz": "Bosqichli ochish",
-      "ru": "Пошаговое раскрытие"
-    },
-    "icon": "list",
     "status": "active",
-    "file": "05/QR-035.html"
-  },
-  {
-    "id": "QR-036",
-    "number": 36,
-    "category": 4,
-    "name": "KAAÚlkeyt",
-    "title": {
-      "kaa": "Úlkeytiw",
-      "uz": "Kattalashtirish",
-      "ru": "Увеличение"
-    },
-    "icon": "focus",
-    "status": "coming-soon",
-    "file": null
-  },
-  {
-    "id": "QR-037",
-    "number": 37,
-    "category": 4,
-    "name": "KAALazer",
-    "title": {
-      "kaa": "Lazer kórsetkishi",
-      "uz": "Lazer ko‘rsatkichi",
-      "ru": "Лазерная указка"
-    },
-    "icon": "focus",
-    "status": "coming-soon",
-    "file": null
+    "file": "05/QR-033.html"
   },
   {
     "id": "QR-038",
@@ -542,20 +444,6 @@ window.KAA_TOOLS = [
       "ru": "Сравнение"
     },
     "icon": "grid",
-    "status": "coming-soon",
-    "file": null
-  },
-  {
-    "id": "QR-040",
-    "number": 40,
-    "category": 4,
-    "name": "KAAQaytala",
-    "title": {
-      "kaa": "Háreketti qaytalaw",
-      "uz": "Harakatni takrorlash",
-      "ru": "Повтор действий"
-    },
-    "icon": "list",
     "status": "coming-soon",
     "file": null
   },

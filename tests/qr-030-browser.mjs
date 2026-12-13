@@ -247,7 +247,7 @@ try {
       tools: KAA_TOOLS.length, categories: new Set(KAA_TOOLS.map(item => item.category)).size,
       qr: KAA_TOOLS.find(item => item.id === 'QR-030').file
     }));
-    assert.equal(registry.tools, 48);
+    assert.equal(registry.tools, 40);
     assert.equal(registry.categories, 6);
     assert.equal(registry.qr, '04/QR-030.html');
     assert.equal(await page.locator('[data-mod-nav]').evaluateAll(items => new Set(items.map(item => item.dataset.modNav)).size), 17);

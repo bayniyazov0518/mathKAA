@@ -1,6 +1,7 @@
 function startTool(n) {
   const app = document.getElementById("app");
-  const tool = KAA_TOOLS[n - 1];
+  const tool = KAA_TOOLS.find((entry) => entry.number === n);
+  if (!app || !tool) return;
   const q = new URLSearchParams(location.search);
   let lang = ["kaa", "uz", "ru"].includes(q.get("lang")) ? q.get("lang") : "kaa";
   document.documentElement.lang = lang;

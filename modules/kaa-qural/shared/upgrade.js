@@ -191,74 +191,27 @@ function upgradeTool(n, w, tr) {
     return true;
   }
 
-  // QR-026..030, QR-032, QR-035, QR-048 (Editable Formative Quiz & Step Reveal Tools)
-  if ([26, 27, 28, 29, 30, 32, 35, 48].includes(n)) {
-    const defaults =
-      n === 27
-        ? "3 × 4 = 12 | 1\n5 × 5 = 20 | 0"
-        : n === 29
-          ? "2 × 3 | 6\n3 × 4 | 12\n5 × 5 | 25"
-          : n === 30
-            ? T("Qaysı juwap durıs?", "Qaysi javob to‘g‘ri?", "Какой ответ верный?") + "\nA\nB\nC\nD"
-            : n === 32
-              ? T(
-                  "Búgin neni úyrendińiz?\nQaysı bólim qıyın boldı?",
-                  "Bugun nimani o‘rgandingiz?\nQaysi qism qiyin bo‘ldi?",
-                  "Что вы сегодня узнали?\nЧто было трудным?"
-                )
-              : n === 35
-                ? T("1. Problema qoyıw\n2. Vizual model\n3. Juwmaq shıǵarıw", "1. Muammo qo‘yish\n2. Vizual model\n3. Xulosa", "1. Постановка\n2. Визуальная модель\n3. Вывод")
-                : n === 28
-                  ? "3 × 4 = 13 → ? | 12"
-                  : n === 48
-                    ? "3 + ? = 9 | 6"
-                    : "7 × 8 = ? | 56\n√81 = ? | 9";
-
+  // QR-029 (Matching) and QR-048 (Editable Puzzles)
+  if (n === 29 || n === 48) {
+    const defaults = n === 29 ? "2 × 3 | 6\n3 × 4 | 12\n5 × 5 | 25" : "3 + ? = 9 | 6";
     const layout = E("div", null);
     layout.className = "question-layout";
     const editor = E("section", null, layout);
     editor.className = "editor-panel";
     E("h3", T("Sorawlardı ózgertiw", "Savollarni tahrirlash", "Редактор вопросов"), editor);
-    const pair = ![30, 32, 35].includes(n);
-    E(
-      "p",
-      pair
-        ? T("Hár qatarda: soraw | durıs juwap.", "Har qatorda: savol | to‘g‘ri javob.", "Каждая строка: вопрос | ответ.") +
-            (n === 27 ? " (1 = ✓, 0 = ×)" : "")
-        : T("Hár qatarda bir jazıw.", "Har qatorda bitta yozuv.", "Одна запись на строку."),
-      editor
-    );
+    E("p", T("Hár qatarda: soraw | durıs juwap.", "Har qatorda: savol | to‘g‘ri javob.", "Каждая строка: вопрос | ответ."), editor);
 
     const a = E("textarea", null, editor);
     a.value = read(defaults);
     const status = E("small", null, editor);
     const stage = E("section", null, layout);
     stage.className = "quiz-stage";
-    let data = [], idx = 0, points = 0, answered = false, revealedCount = 1;
+    let data = [], idx = 0, points = 0, answered = false;
 
     function render() {
       stage.replaceChildren();
       if (!data.length) {
         E("p", T("Dizim bos yamasa nadurıs.", "Ro‘yxat bo‘sh yoki noto‘g‘ri.", "Список пуст или неверен."), stage);
-        return;
-      }
-      if (n === 30) {
-        E("h2", data[0], stage);
-        const counts = data.slice(1).map(() => 0);
-        const box = E("div", null, stage);
-        data.slice(1).forEach((s, i) => {
-          const rowBox = E("div", null, box);
-          rowBox.style.marginBottom = "10px";
-          B(s, () => {
-            counts[i]++;
-            v.textContent = counts[i];
-            bar.style.width = (100 * counts[i]) / Math.max(...counts, 1) + "%";
-          }, rowBox);
-          const v = E("strong", "0", rowBox);
-          v.style.marginLeft = "8px";
-          const bar = E("div", null, rowBox);
-          bar.className = "vote-bar";
-        });
         return;
       }
       if (n === 29) {
@@ -278,63 +231,22 @@ function upgradeTool(n, w, tr) {
         }, stage);
         return;
       }
-      if (n === 35) {
-        E("small", `${Math.min(revealedCount, data.length)} / ${data.length}`, stage);
-        const listBox = E("div", null, stage);
-        listBox.style.textAlign = "left";
-        data.slice(0, revealedCount).forEach((item) => {
-          const p = E("p", item, listBox);
-          p.style.cssText = "background:rgba(255,255,255,.12);padding:10px 14px;border-radius:10px;margin:8px 0;font-weight:700;";
-        });
-        if (revealedCount < data.length) {
-          B(T("Keyingisin ashıw", "Keyingisini ochish", "Открыть следующий"), () => {
-            revealedCount++;
-            render();
-          }, stage);
-        }
-        B(T("Qayta baslaw", "Qayta boshlash", "Сброс"), () => {
-          revealedCount = 1;
-          render();
-        }, stage);
-        return;
-      }
-
-      E("small", `${idx + 1} / ${data.length} · ${points} ✓`, stage);
-      E("h2", pair ? data[idx][0] : data[idx], stage);
+      E("small", (idx + 1) + " / " + data.length + " · " + points + " ✓", stage);
+      const [question, answer] = data[idx];
+      E("h2", question, stage);
       const feedback = E("div", "", stage);
       feedback.className = "feedback";
-      if (n === 32) {
-        const ans = E("textarea", null, stage);
-        B(T("Saqlaw", "Saqlash", "Сохранить"), () => {
-          try {
-            const k = key + "-responses";
-            const v = window.MathKAAStorage.readJSON(k, Array.isArray) ?? [];
-            v.push({ question: data[idx], answer: ans.value });
-            window.MathKAAStorage.setItem(k, JSON.stringify(v));
-            feedback.textContent = "✓";
-          } catch {
-            feedback.textContent = "×";
-          }
-        }, stage);
-      } else {
-        const test = (v) => {
-          if (answered) return;
-          const ok = v.trim().toLowerCase() === data[idx][1].trim().toLowerCase();
-          if (ok) {
-            points++;
-            answered = true;
-          }
-          feedback.textContent = ok ? T("Durıs!", "To‘g‘ri!", "Верно!") : T("Qayta sınap kóriń.", "Qayta urinib ko‘ring.", "Попробуйте ещё.");
-        };
-        if (n === 27) {
-          B(T("Durıs", "To‘g‘ri", "Верно"), () => test("1"), stage);
-          B(T("Nadurıs", "Noto‘g‘ri", "Неверно"), () => test("0"), stage);
-        } else {
-          const input = E("input", null, stage);
-          input.placeholder = T("Juwabıńız", "Javobingiz", "Ваш ответ");
-          B(T("Tekseriw", "Tekshirish", "Проверить"), () => test(input.value), stage);
+      const input = E("input", null, stage);
+      input.placeholder = T("Juwabıńız", "Javobingiz", "Ваш ответ");
+      B(T("Tekseriw", "Tekshirish", "Проверить"), () => {
+        if (answered) return;
+        const correct = input.value.trim().toLowerCase() === answer.toLowerCase();
+        if (correct) {
+          points++;
+          answered = true;
         }
-      }
+        feedback.textContent = correct ? T("Durıs!", "To‘g‘ri!", "Верно!") : T("Qayta sınap kóriń.", "Qayta urinib ko‘ring.", "Попробуйте ещё.");
+      }, stage);
       B(T("Keyingi", "Keyingi", "Далее"), () => {
         idx = (idx + 1) % data.length;
         answered = false;
@@ -345,14 +257,10 @@ function upgradeTool(n, w, tr) {
 
     function apply() {
       const raw = a.value.split("\n").map((x) => x.trim()).filter(Boolean);
-      data = pair
-        ? raw.map((x) => x.split("|").map((y) => y.trim())).filter((x) => x.length === 2 && x.every(Boolean) && (n !== 27 || ["0", "1"].includes(x[1])))
-        : raw;
+      data = raw.map((x) => x.split("|").map((y) => y.trim())).filter((x) => x.length === 2 && x.every(Boolean));
       idx = points = 0;
       answered = false;
-      revealedCount = 1;
-      const valid = data.length === raw.length && data.length > 0 && (n !== 30 || data.length > 1);
-      if (!valid) {
+      if (data.length !== raw.length || !data.length) {
         data = [];
         status.textContent = T("Jazıwlardı tekseriń.", "Yozuvlarni tekshiring.", "Проверьте записи.");
       } else {

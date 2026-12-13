@@ -2,6 +2,11 @@
 
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
+## Active handoff — Pedagogical Pack 01
+
+- Codex, 2026-12-13. Branch `codex/pedagogical-pack-01` from `dca0c6eedb2d60f52de3d1b7901a70df36b37085`. PED-001 integrates the three candidates and keeps the creative phase intact. The pull request requires owner approval before merge. [Inventory, audit, QA and screenshots](PEDAGOGICAL_PACK_01.md).
+
+
 ## Active handoff — QURAL-MOD-004 / QR-031
 
 - Codex, 2026-12-13. KAABulıt 3.0.0 Professional is available in the isolated `codex/qr-031-kaabulit-professional` checkout at base `d858d9d9561f4eb8ede8e555ea3175f2fa9c63e1`. See the [release notes](QR-031_RELEASE_NOTES.md), [QA and screenshots](QR-031_QA_REPORT.md), and [Antigravity integration](QR-031_ANTIGRAVITY_HANDOFF.md).

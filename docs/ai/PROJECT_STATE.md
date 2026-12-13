@@ -20,12 +20,12 @@
 | Core Engines | `core/icons.js`, `core/module-registry.js`, `core/lab-registry.js`, `core/dashboard.js` | `MathKAAIcons`, `ModuleRegistry`, `CentralLabRegistry`, `MathKAADashboard` |
 | KAASabaq (Lessons) | `modules/kaa-sabaq/{generator.js,exporter.js,lessons/*.html}` | 28 lessons, 7 interactive slide HTML decks, 45-min classroom board, Word export |
 | KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`5` active: `LAB-001`–`LAB-005`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
-| KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (48 entries: 41 active, 7 `coming-soon`), draggable/resizable `KAAQuralHost` |
+| KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (40 entries: 38 active, 2 `coming-soon`), draggable/resizable `KAAQuralHost` |
 | KAADoska (Board) | `modules/kaa-doska/` | Multipage canvas, classroom tools, KAASabaq/KAALab/KAAQural library, recording and project files |
 | KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
 | QA & AI Workspace | `AGENTS.md`, `HANDOVER.md`, `TASKS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, `tests/*`, `imports/` | Shared Codex/Antigravity/Gemini workflow, CI tests, batch import & validation scripts |
 
-> Package 03 adds the same-origin KAAQural QR-009–020 → KAADoska bridge. It inserts one undoable image on the active board page over HTTP(S). See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
+> KAAQural Bridge v1 accepts QR-009–020, QR-025, and QR-030–033 over same-origin HTTP(S) and inserts one undoable image on the active board page. PED-001 preserves tool IDs across registry gaps and retains historical storage keys. See [PED-001 review notes](PEDAGOGICAL_PACK_01.md) and [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
 
 ## 3. Module Registry (`core/module-registry.js`)
 
