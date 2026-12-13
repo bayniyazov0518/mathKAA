@@ -1,1 +1,120 @@
-<!doctype html><html lang="kaa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAABulıt</title><link rel="stylesheet" href="../shared/style.css"><body><main id="app"></main><script src="../tool-registry.js"></script><script src="../shared/upgrade.js"></script><script src="../shared/engine.js"></script><script>startTool(31)</script></body></html>
+<!doctype html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAABulıt · MathKAA</title>
+  <link rel="stylesheet" href="qr-031.css">
+  <script defer src="../../../core/storage.js"></script>
+  <script defer src="../../../core/icons.js"></script>
+  <script defer src="qr-031-model.js"></script>
+  <script defer src="qr-031-locale.js"></script>
+  <script defer src="qr-031-view.js"></script>
+  <script defer src="qr-031.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span>K</span><span>A</span><span>A</span>Bulıt</div>
+    <div class="row">
+      <a id="return" href="../index.html">KAAQural</a>
+      <div class="row languages" id="languages" role="group">
+        <button type="button" data-lang="kaa">KAA</button>
+        <button type="button" data-lang="uz">UZ</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+      <button id="theme" type="button" data-t="theme"></button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-t="heading"></h1><span>QR-031 · Professional 3.0.0</span>
+    </div>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <h2 id="editor-heading" data-t="editor"></h2>
+        <div class="row toolbar">
+          <button id="new" data-t="new"></button>
+          <button id="save" class="primary" data-t="save"></button>
+          <button id="duplicate" data-t="duplicate"></button>
+        </div>
+        <div class="fields">
+          <label><span data-t="project"></span><input id="title" maxlength="100"></label>
+          <label><span data-t="reopen"></span><select id="reopen"></select></label>
+          <label><span data-t="presets"></span><select id="preset"></select></label>
+          <label><span data-t="source"></span><textarea id="source" maxlength="80000" rows="5" aria-describedby="source-hint"></textarea></label>
+          <small id="source-hint" data-t="sourceHint"></small>
+          <div class="row"><button id="count" data-t="countText"></button><button id="clear" data-t="clear"></button></div>
+          <label><span data-t="textLanguage"></span><select id="text-language">
+            <option value="kaa">Qaraqalpaqsha</option><option value="uz">O‘zbekcha</option><option value="ru">Русский</option>
+          </select></label>
+          <label class="check"><input id="sensitive" type="checkbox"><span data-t="caseSensitive"></span></label>
+          <label><span data-t="stop"></span><textarea id="stop" maxlength="3000" rows="2" aria-describedby="stop-hint"></textarea></label>
+          <small id="stop-hint" data-t="stopHint"></small>
+        </div>
+        <h3 data-t="editWords"></h3>
+        <div class="fields">
+          <label><span data-t="selection"></span><select id="entry"></select></label>
+          <label><span data-t="word"></span><input id="word" maxlength="256"></label>
+          <div class="paired">
+            <label><span data-t="frequency"></span><input id="frequency" type="number" min="0" max="1000000" step="1"></label>
+            <label><span data-t="weight"></span><input id="weight" type="number" min="1" max="100" step="1" aria-describedby="weight-hint"></label>
+          </div>
+          <small id="weight-hint" data-t="weightHint"></small>
+          <div class="row">
+            <button id="apply" data-t="add"></button><button id="remove" data-t="remove" disabled></button>
+          </div>
+          <label id="merge-field" hidden><span data-t="mergeInto"></span><select id="merge-target"></select></label>
+          <button id="merge" data-t="merge" hidden></button>
+        </div>
+      </section>
+      <section class="panel visual" aria-labelledby="visual-heading">
+        <div class="row visual-head">
+          <h2 id="visual-heading" data-t="visual"></h2>
+          <button id="full" data-t="full"></button>
+        </div>
+        <div class="row view-switch" id="views" role="group">
+          <button type="button" data-view="cloud" data-t="cloud"></button>
+          <button type="button" data-view="table" data-t="table"></button>
+          <button type="button" data-view="bars" data-t="bars"></button>
+        </div>
+        <h3 id="visual-title"></h3>
+        <div id="stage"></div>
+        <p id="selected" aria-live="polite" hidden></p>
+        <details id="omitted" hidden>
+          <summary id="omitted-label"></summary>
+          <ul id="omitted-words"></ul>
+        </details>
+        <div class="row toolbar exports">
+          <button id="svg" data-t="svg"></button>
+          <button id="png" data-t="png"></button>
+          <button id="csv" aria-label="CSV">CSV</button>
+          <button id="json" aria-label="JSON">JSON</button>
+          <button id="import" data-t="import"></button>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="print" data-t="print"></button>
+          <button id="kaaBoardSend"><span data-icon="eboard"></span><span data-t="send"></span></button>
+        </div>
+      </section>
+      <aside class="panel appearance" aria-labelledby="appearance-heading">
+        <h2 id="appearance-heading" data-t="appearance"></h2>
+        <div class="fields">
+          <label><span data-t="shape"></span><select id="shape"></select></label>
+          <label><span data-t="palette"></span><select id="palette"></select></label>
+          <label><span data-t="font"></span><select id="font"></select></label>
+          <label><span data-t="orientation"></span><select id="orientation"></select></label>
+          <div class="paired">
+            <label><span data-t="min"></span><input id="min" type="number" min="12" max="96" step="1"></label>
+            <label><span data-t="max"></span><input id="max" type="number" min="13" max="144" step="1"></label>
+            <label><span data-t="width"></span><input id="width" type="number" min="320" max="1200" step="1"></label>
+            <label><span data-t="height"></span><input id="height" type="number" min="240" max="800" step="1"></label>
+          </div>
+          <label><span data-t="seed"></span><input id="seed" type="number" min="0" max="4294967295" step="1"></label>
+        </div>
+        <h3 data-t="stats"></h3>
+        <dl id="summary"></dl>
+      </aside>
+    </div>
+  </main>
+  <p id="status" class="status" role="status" hidden></p>
+</body>
+</html>
