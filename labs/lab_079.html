@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB-079: Kópmúyeshliktiń diagonalları (8–9-klasslar) — MathKAA</title>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --secondary: #0D9488;
+      --secondary-soft: rgba(13, 148, 136, 0.12);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --dark: #0F172A;
+
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --canvas-bg: #FFFFFF;
+      --grid-line: rgba(148, 163, 184, 0.22);
+      --grid-major: rgba(100, 116, 139, 0.34);
+      --success: #059669;
+      --danger: #DC2626;
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #0F172A;
+      --surface-alt: #1E293B;
+      --border: #334155;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --canvas-bg: #0F172A;
+      --grid-line: rgba(148, 163, 184, 0.12);
+      --grid-major: rgba(148, 163, 184, 0.24);
+      --primary-soft: rgba(37, 99, 235, 0.22);
+      --secondary-soft: rgba(13, 148, 136, 0.22);
+      --accent-soft: rgba(245, 158, 11, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 16px 32px;
+    }
+
+    /* Header */
+    .studio-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tricolor-dot {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .tricolor-dot span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .lab-title {
+      font-size: clamp(1.05rem, 2.1vw, 1.42rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn.active-toggle {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      flex: 1 1 130px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Stacked Fraction Box (.frac-box: numerator on top, bar, denominator on bottom) */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .frac-num {
+      padding: 0 5px 2px;
+      border-bottom: 2px solid currentColor;
+      width: 100%;
+    }
+    .frac-den {
+      padding: 2px 5px 0;
+      width: 100%;
+    }
+
+    /* Simulation Layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Preset & Mode Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-pill {
+      flex: 1 1 72px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .preset-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .preset-pill.teal.active {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Interactive Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+      max-height: 460px;
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #diagSurface {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+      opacity: 0.94;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    /* Animation Step Player */
+    .player-bar {
+      margin-top: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .p-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .p-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .speed-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .step-dot.active {
+      background: var(--primary);
+    }
+
+    .step-dot.done {
+      background: var(--secondary);
+    }
+
+    .step-caption {
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Sliders & Controls */
+    .control-group {
+      margin-bottom: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .val-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .val-badge.teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .val-badge.amber {
+      background: var(--accent-soft);
+      color: #D97706;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      accent-color: var(--secondary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Secondary Visual Model: Handshake / Double-Counting Matrix SVG */
+    .matrix-model-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .matrix-svg-wrap {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px;
+      margin-top: 8px;
+    }
+
+    /* Calculation Cards with Stacked Fractions */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .calc-card.teal {
+      border-top-color: var(--secondary);
+    }
+
+    .calc-card.amber {
+      border-top-color: var(--accent);
+    }
+
+    .calc-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .calc-formula {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .calc-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Theory, Experiment, Tasks, Assessment, Teacher */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .formula-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 800;
+    }
+
+    .task-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .task-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .num-input {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      width: 145px;
+    }
+
+    .feedback-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+    .feedback-pill.ok {
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--success);
+    }
+    .feedback-pill.err {
+      background: rgba(220, 38, 38, 0.14);
+      color: var(--danger);
+    }
+
+    .quiz-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-opt {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.selected-ok {
+      border-color: var(--success);
+      background: rgba(5, 150, 105, 0.15);
+      color: var(--success);
+    }
+
+    .quiz-opt.selected-err {
+      border-color: var(--danger);
+      background: rgba(220, 38, 38, 0.15);
+      color: var(--danger);
+    }
+
+    .studio-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="studio-header">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">079</div>
+        <div class="brand-titles">
+          <div class="brand-kicker">
+            <span class="tricolor-dot" aria-hidden="true">
+              <span style="background:#2563EB"></span>
+              <span style="background:#0D9488"></span>
+              <span style="background:#F59E0B"></span>
+            </span>
+            <span>KAALab · MathKAA</span>
+            <span id="gradeBadge">8–9-klasslar</span>
+          </div>
+          <h1 class="lab-title" id="labTitle">LAB-079: Kópmúyeshliktiń diagonalları (8–9-klasslar)</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button type="button" class="icon-btn active-toggle" id="soundBtn" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Dawıs</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeBtn">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Tema</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="resetBtn">
+          <span>↺</span>
+          <span id="resetLabel">Baslapqı</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="fullscreenBtn">
+          <span>⛶</span>
+          <span id="fsLabel">Tolıq ekran</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 6 Studio Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sim" id="tabSim">📐 Simulyaciya</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="theory" id="tabTheory">📘 Teoriya</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exp" id="tabExp">🧪 Tájiriybe</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tasks" id="tabTasks">✍️ Tapsırmalar</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="assess" id="tabAssess">✅ Bahalaw</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="teacher" id="tabTeacher">🎓 Muǵallim ushın</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="panel-sim" class="tab-panel active" role="tabpanel">
+      <div class="sim-grid">
+        <!-- Left: Interactive Polygon Diagonal Stage + Step Player -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="simHeading">Interaktiv Kópmúyeshlik Diagonalları Modeli</h2>
+            <span class="val-badge" id="totalDiagBadge">D₆ = 9</span>
+          </div>
+
+          <!-- View Mode Switch -->
+          <div class="pill-row" role="group">
+            <button type="button" class="preset-pill teal active" data-view="all" id="viewAll">Barlıq diagonallar (Dₙ)</button>
+            <button type="button" class="preset-pill teal" data-view="single" id="viewSingle">Bir tóbeden (n − 3)</button>
+          </div>
+
+          <!-- Quick n Presets -->
+          <div class="pill-row" role="group">
+            <button type="button" class="preset-pill" data-n="3">n = 3</button>
+            <button type="button" class="preset-pill" data-n="4">n = 4</button>
+            <button type="button" class="preset-pill" data-n="5">n = 5</button>
+            <button type="button" class="preset-pill active" data-n="6">n = 6</button>
+            <button type="button" class="preset-pill" data-n="7">n = 7</button>
+            <button type="button" class="preset-pill" data-n="8">n = 8</button>
+            <button type="button" class="preset-pill" data-n="10">n = 10</button>
+          </div>
+
+          <div class="stage-wrap" id="stageWrap">
+            <canvas id="diagSurface"></canvas>
+            <div class="stage-badge" id="stageStatusBadge">Dₙ = n(n − 3) / 2</div>
+            <div class="stage-hint" id="stageDragHint">Tóbelerdi basıń yamasa súyrep ózgertiń</div>
+          </div>
+
+          <!-- Step-by-Step Animation Player -->
+          <div class="player-bar">
+            <div class="player-top">
+              <div class="player-controls">
+                <button type="button" class="p-btn" id="prevStepBtn">⏮ <span id="prevStepTxt">Aldıńǵı</span></button>
+                <button type="button" class="p-btn primary" id="playPauseBtn">▶ <span id="playPauseTxt">Oynatıw</span></button>
+                <button type="button" class="p-btn" id="nextStepBtn"><span id="nextStepTxt">Keyingi</span> ⏭</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <label for="speedSelect" style="font-size:12.5px;font-weight:700;" id="speedLabel">Tezlik:</label>
+                <select id="speedSelect" class="speed-select">
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                </select>
+              </div>
+            </div>
+            <div class="step-dots" id="stepDots"></div>
+            <div class="step-caption" id="stepCaption"></div>
+          </div>
+        </div>
+
+        <!-- Right: Sliders, Overlays & Combinatorial Matrix Model -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="controlsHeading">Parametrler hám Kombinatorikalıq Keste</h2>
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <span id="lblSidesN">Tóbeler (tárepler) sanı (n):</span>
+              <span class="val-badge" id="valSidesN">6</span>
+            </div>
+            <input type="range" id="sliderN" min="3" max="14" step="1" value="6" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <span id="lblActiveVertex">Tańlanǵan tóbe (Aₖ):</span>
+              <span class="val-badge teal" id="valActiveVertex">A₁</span>
+            </div>
+            <input type="range" id="sliderActiveV" min="0" max="5" step="1" value="0" />
+          </div>
+
+          <div class="toggle-grid">
+            <label class="check-pill">
+              <input type="checkbox" id="chkAllDiags" checked />
+              <span id="lblChkAll">Barlıq diagonallar</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chkHighlightV" checked />
+              <span id="lblChkV">Aₖ diagonalları</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chkNonAdj" checked />
+              <span id="lblChkNonAdj">Qońsı / Ózi belgi</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chkIntersections" />
+              <span id="lblChkInter">Ishki kesilisiwler</span>
+            </label>
+          </div>
+
+          <!-- Live Breakdown Readouts -->
+          <div class="control-group" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;" id="statOneVLabel">1 tóbeden (n−3)</div>
+              <div style="font-size:16px;font-weight:800;color:var(--secondary);" id="statOneVVal">3</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;" id="statRawLabel">n · (n−3)</div>
+              <div style="font-size:16px;font-weight:800;color:var(--accent);" id="statRawVal">18</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;" id="statTotalLabel">Jámi Dₙ</div>
+              <div style="font-size:16px;font-weight:800;color:var(--primary);" id="statTotalVal">9</div>
+            </div>
+          </div>
+
+          <!-- Secondary Visual Model: n x n Adjacency / Diagonal Matrix -->
+          <div class="matrix-model-box">
+            <div class="control-row" style="margin-bottom:4px;">
+              <span id="lblMatrixModel">n × n Tóbeler baylanıs kestesi (÷ 2):</span>
+              <span class="val-badge amber" id="valMatrixRatio">18 / 2 = 9</span>
+            </div>
+            <div class="matrix-svg-wrap">
+              <svg id="matrixSvg" viewBox="0 0 360 156" width="100%" height="auto" aria-label="Diagonal adjacency matrix model"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stacked Fraction Calculation Cards -->
+      <div class="calc-grid" id="calcCardsContainer"></div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="panel-theory" class="tab-panel" role="tabpanel">
+      <div class="theory-grid" id="theoryContainer"></div>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="panel-exp" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="expTitle">Ólshewler jurnalı hám tájiriybe kestesi</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="p-btn primary" id="recordExpBtn">+ <span id="recordExpTxt">Házirgi jaǵdaydı jazıw</span></button>
+            <button type="button" class="p-btn" id="clearExpBtn"><span id="clearExpTxt">Kesteni tazalaw</span></button>
+          </div>
+        </div>
+        <p id="expDesc" style="font-size:14px;color:var(--text-muted);margin-bottom:10px;"></p>
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr id="expTableHead"></tr>
+            </thead>
+            <tbody id="expTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="panel-tasks" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="tasksTitle">Ámeliy shınıǵıwlar</h2>
+        </div>
+        <div id="tasksContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="panel-assess" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="assessTitle">Bilimdi tekseriw testi</h2>
+          <span class="val-badge" id="quizScoreBadge">0 / 5</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="panel-teacher" class="tab-panel" role="tabpanel">
+      <div class="card" id="teacherContainer"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="studio-footer">
+      <span id="footerAuthor">MathKAA · LAB-079: Kópmúyeshliktiń diagonalları (8–9-klasslar)</span>
+      <button type="button" class="icon-btn" id="returnLab" hidden>← <span id="returnTxt">Laboratoriyaǵa qaytıw</span></button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. COMPLETE TRILINGUAL LOCALIZATION DICTIONARY (KAA / UZ / RU)
+         ========================================================= */
+      const I18N = {
+        kaa: {
+          grade: "8–9-klasslar",
+          title: "LAB-079: Kópmúyeshliktiń diagonalları (8–9-klasslar)",
+          sound: "Dawıs",
+          theme: "Tema",
+          reset: "Baslapqı",
+          fullscreen: "Tolıq ekran",
+          tabs: {
+            sim: "Simulyaciya",
+            theory: "Teoriya",
+            exp: "Tájiriybe",
+            tasks: "Tapsırmalar",
+            assess: "Bahalaw",
+            teacher: "Muǵallim ushın"
+          },
+          simHeading: "Interaktiv Kópmúyeshlik Diagonalları Modeli",
+          controlsHeading: "Parametrler hám Kombinatorikalıq Keste",
+          viewAll: "Barlıq diagonallar (Dₙ)",
+          viewSingle: "Bir tóbeden (n − 3)",
+          stageStatus: "Dₙ = n(n − 3) / 2 — Eki ese esaplanǵanı ushın 2-ge bólinedi",
+          stageDragHint: "Tóbelerdi basıń yamasa súyrep ózgertiń",
+          prevStep: "Aldıńǵı",
+          play: "Oynatıw",
+          pause: "Toqtatıw",
+          nextStep: "Keyingi",
+          speed: "Tezlik:",
+          steps: [
+            "1-qádem: n-múyeshliktiń bir tóbesin (mısalı A₁) tańlaymız. Ózine hám eki qońsı tóbege diagonal júrgiziw múmkin emes.",
+            "2-qádem: Sol sebepli bir tóbeden barlıǵı (n − 3) dana diagonal shıǵadı (úshmúyeshlikte 3 − 3 = 0).",
+            "3-qádem: Barlıq n tóbeniń hár birinen (n − 3) diagonal júrgizilse, jámi n · (n − 3) baǵdar payda boladı.",
+            "4-qádem: Hár bir AᵢAⱼ diagonalı Aᵢ-den Aⱼ-ge hám Aⱼ-den Aᵢ-ge eki ret sanalǵanı ushın 2-ge bólemiz: Dₙ = n(n − 3) / 2.",
+            "5-qádem: Diagonallar kópmúyeshlikti (n − 2) úshmúyeshlikke ajıratadı hám ishki kesilisiw noqatları C(n, 4) boladı."
+          ],
+          lblSidesN: "Tóbeler (tárepler) sanı (n):",
+          lblActiveVertex: "Tańlanǵan tóbe (Aₖ):",
+          lblChkAll: "Barlıq diagonallar",
+          lblChkV: "Aₖ diagonalları",
+          lblChkNonAdj: "Qońsı / Ózi belgi",
+          lblChkInter: "Ishki kesilisiwler",
+          statOneVLabel: "1 tóbeden (n−3)",
+          statRawLabel: "n · (n−3)",
+          statTotalLabel: "Jámi Dₙ",
+          lblMatrixModel: "n × n Tóbeler baylanıs kestesi (÷ 2):",
+          matrixCaption: "Kók kataklar = Dₙ (joqarı úshmúyeshlik), jasıl kataklar = qaytalangan (tómengi úshmúyeshlik)",
+          calcCards: {
+            oneVTitle: "1. Bir tóbeden shıǵatuǵın diagonallar (d₁)",
+            oneVNote: "Ózi (1) hám eki qońsı tóbe (2) shıǵarıp taslanadı: n − 1 − 2 = n − 3.",
+            totalTitle: "2. Barlıq diagonallar sanı formulası (Dₙ)",
+            totalNote: "n tóbeden shıqqan n(n − 3) kesindi ekiden ústpe-úst túsetuǵını ushın 2-ge bólinedi.",
+            combTitle: "3. Kombinatorikalıq usıl (Cₙ² − n)",
+            combNote: "Barlıq Cₙ² jubı arasınan n tárepti alıp taslaǵanda da sol formula shıǵadı.",
+            triTitle: "4. Úshmúyeshlikler hám Kesilisiw noqatları",
+            triNote: "Bir tóbeden shıqqan diagonallar (n − 2) úshmúyeshlik payda etedi; maksimal ishki kesilisiw Cₙ⁴."
+          },
+          theory: [
+            {
+              title: "1. Kópmúyeshlik diagonalı anıqlaması",
+              body: "Kópmúyeshliktiń bir tárepinde jatpaǵan (qońsı bolmaǵan) eki tóbesin tutastırıwshı kesindi diagonal dep ataladı. Úshmúyeshlikte (n = 3) qońsı bolmaǵan tóbe joq, sonlıqtan D₃ = 0.",
+              formulaType: "oneV"
+            },
+            {
+              title: "2. Diagonallar sanı teoreması",
+              body: "n-múyeshliktiń hár bir tóbesinen (n − 3) diagonal shıǵadı. Barlıq n tóbe boyınsha esaplaǵanda hár bir diagonal eki ushınan eki ret sanalǵanlıqtan kóbeyme 2-ge bólinedi.",
+              formulaType: "totalD"
+            },
+            {
+              title: "3. Kombinatorikalıq dálillew",
+              body: "n tóbeden qálegen 2 tóbeni tańlaw usılları sanı Cₙ² = n(n − 1) / 2. Olardıń ishinen n tárepti ayırıp taslasaq, tek diagonallar qaladı.",
+              formulaType: "comb"
+            },
+            {
+              title: "4. Keri másele (Diagonallar sanı arqalı n-di tabıw)",
+              body: "Eger kópmúyeshliktiń diagonallar sanı D berilse, n(n − 3) = 2D kvadrat teńlemesin sheship tárepler sanı n tabıladı.",
+              formulaType: "inverse"
+            }
+          ],
+          expTitle: "Ólshewler jurnalı hám tájiriybe kestesi",
+          expDesc: "Tóbeler sanı n-di (3-ten 14-ke shekem) ózgertip «Házirgi jaǵdaydı jazıw» túymesin basıń; bir tóbeden (n−3) hám jámi Dₙ ósiw nızamlılıǵın baqlań.",
+          recordExp: "Házirgi jaǵdaydı jazıw",
+          clearExp: "Kesteni tazalaw",
+          expHeaders: ["#", "n", "1 tóbeden (n−3)", "n · (n−3)", "Jámi Dₙ = n(n−3)/2", "Úshmúyeshlik (n−2)"],
+          tasksTitle: "Ámeliy shınıǵıwlar",
+          checkBtn: "Tekseriw",
+          inputPlaceholder: "Juwap...",
+          correctMsg: "✓ Durıs! Barakalla!",
+          wrongMsg: "✗ Qáte. Formulanı jáne bir ret tekseriń.",
+          tasks: [
+            {
+              q: "1-tapsırma: Dóńes segizmúyeshliktiń (n = 8) bir tóbesinen neshe diagonal júrgiziwge boladı?",
+              ans: 5,
+              hint: "d₁ = 8 − 3 = 5"
+            },
+            {
+              q: "2-tapsırma: Dóńes jetimúyeshliktiń (n = 7) jámi neshe diagonalı bar?",
+              ans: 14,
+              hint: "D₇ = 7 · (7 − 3) / 2 = 28 / 2"
+            },
+            {
+              q: "3-tapsırma: Onmúyeshliktiń (n = 10) barlıq diagonallar sanı D₁₀ neshege teń?",
+              ans: 35,
+              hint: "D₁₀ = 10 · 7 / 2"
+            },
+            {
+              q: "4-tapsırma: Jámi 27 diagonalı bolǵan dóńes kópmúyeshliktiń tárepler sanı (n) neshege teń?",
+              ans: 9,
+              hint: "n(n − 3) = 54 ⇒ 9 · 6 = 54"
+            }
+          ],
+          assessTitle: "Bilimdi tekseriw testi",
+          quizScorePrefix: "Nátiyje:",
+          quiz: [
+            {
+              q: "1. n-múyeshliktiń barlıq diagonallar sanı qaysı formula menen esaplanadı?",
+              opts: ["n(n − 3) / 2", "n(n − 2) / 2", "n(n − 1) / 2", "n − 3"],
+              correct: 0
+            },
+            {
+              q: "2. Qaysı kópmúyeshliktiń tárepler sanı menen diagonallar sanı óz-ara teń (Dₙ = n)?",
+              opts: ["Tórtmúyeshlik (n = 4)", "Besmúyeshlik (n = 5)", "Altımúyeshlik (n = 6)", "Segizmúyeshlik (n = 8)"],
+              correct: 1
+            },
+            {
+              q: "3. Bir tóbesinen 9 diagonal shıǵatuǵın kópmúyeshliktiń neshe tárepi bar?",
+              opts: ["9", "11", "12", "27"],
+              correct: 2
+            },
+            {
+              q: "4. Dóńes altımúyeshliktiń (n = 6) jámi neshe diagonalı bar?",
+              opts: ["6", "9", "12", "18"],
+              correct: 1
+            },
+            {
+              q: "5. Ne ushın n(n − 3) kóbeymesi 2-ge bólinedi?",
+              opts: [
+                "Sebebi hár bir diagonal eki tóbeden eki ret sanaladı",
+                "Sebebi diagonallar ekige bólinedi",
+                "Sebebi tek jup tóbeler sanaladı",
+                "Sebebi úshmúyeshlikler ekige bólinedi"
+              ],
+              correct: 0
+            }
+          ],
+          teacherHTML: `
+            <div class="card-header"><h2 class="card-title">Muǵallim ushın metodikalıq kórsetpe (LAB-079)</h2></div>
+            <p style="margin-bottom:10px;"><strong>Tema:</strong> Kópmúyeshliktiń diagonalları sanı formulası (8–9-klasslar Geometriya hám Kombinatorika).</p>
+            <p style="margin-bottom:10px;"><strong>Sabaq maqseti:</strong> Oqıwshılarǵa Dₙ = n(n − 3) / 2 formulasınıń logikasın — hár bir tóbeden (n − 3) diagonal shıǵıwın hám n × n baylanıs kestesinde eki ese qaytalanganlıǵı ushın 2-ge bóliw kerek ekenin vizual túsindiriw.</p>
+            <ul style="padding-left:20px;display:grid;gap:6px;">
+              <li><strong>1-basqısh (7 min):</strong> «Bir tóbeden (n − 3)» rejiminde tańlanǵan tóbeni (A₁, A₂, ...) ózgertip, ózi hám 2 qońsı tóbege diagonal júrgizilmeytuǵının kórsetiń.</li>
+              <li><strong>2-basqısh (10 min):</strong> «Barlıq diagonallar (Dₙ)» rejimine ótip, n × n kestesindegi kók hám jasıl kataklardıń simmetriyalı teńligin (÷ 2) talqılań.</li>
+              <li><strong>3-basqısh (8 min):</strong> n = 3 (0 diagonal), n = 4 (2 diagonal) hám n = 5 (5 diagonal — tárepler sanına teń jalǵız jaǵday!) mısalların tekseriń.</li>
+              <li><strong>4-basqısh (15 min):</strong> «Tapsırmalar» hám «Bahalaw» bólimlerinde óz betinshe jumıs.</li>
+            </ul>
+          `,
+          footerAuthor: "MathKAA · LAB-079: Kópmúyeshliktiń diagonalları (8–9-klasslar)",
+          returnTxt: "Laboratoriyaǵa qaytıw"
+        },
+
+        uz: {
+          grade: "8–9-sinflar",
+          title: "LAB-079: Ko‘pburchakning diagonallari (8–9-sinflar)",
+          sound: "Ovoz",
+          theme: "Mavzu",
+          reset: "Boshlang‘ich",
+          fullscreen: "To‘liq ekran",
+          tabs: {
+            sim: "Simulyatsiya",
+            theory: "Nazariya",
+            exp: "Tajriba",
+            tasks: "Topshiriqlar",
+            assess: "Baholash",
+            teacher: "O‘qituvchi uchun"
+          },
+          simHeading: "Interaktiv Ko‘pburchak Diagonallari Modeli",
+          controlsHeading: "Parametrlar va Kombinatorik Jadval",
+          viewAll: "Barcha diagonallar (Dₙ)",
+          viewSingle: "Bir uchdan (n − 3)",
+          stageStatus: "Dₙ = n(n − 3) / 2 — Ikki marta sanalgani uchun 2 ga bo‘linadi",
+          stageDragHint: "Uchlarni bosing yoki surib o‘zgartiring",
+          prevStep: "Oldingi",
+          play: "Ijro etish",
+          pause: "To‘xtatish",
+          nextStep: "Keyingi",
+          speed: "Tezlik:",
+          steps: [
+            "1-qadam: n-burchakning bitta uchini (masalan A₁) tanlaymiz. O‘ziga va ikkita qo‘shni uchga diagonal o‘tkazib bo‘lmaydi.",
+            "2-qadam: Shu sababli bitta uchdan jami (n − 3) ta diagonal chiqadi (uchburchakda 3 − 3 = 0).",
+            "3-qadam: Barcha n uchning har biridan (n − 3) diagonal o‘tkazilsa, jami n · (n − 3) yo‘nalish hosil bo‘ladi.",
+            "4-qadam: Har bir AᵢAⱼ diagonali Aᵢ dan Aⱼ ga va Aⱼ dan Aᵢ ga ikki marta sanalgani uchun 2 ga bo‘lamiz: Dₙ = n(n − 3) / 2.",
+            "5-qadam: Diagonallar ko‘pburchakni (n − 2) uchburchakka ajratadi va ichki kesishish nuqtalari C(n, 4) ga teng."
+          ],
+          lblSidesN: "Uchlar (tomonlar) soni (n):",
+          lblActiveVertex: "Tanlangan uch (Aₖ):",
+          lblChkAll: "Barcha diagonallar",
+          lblChkV: "Aₖ diagonallari",
+          lblChkNonAdj: "Qo‘shni / O‘zi belgi",
+          lblChkInter: "Ichki kesishishlar",
+          statOneVLabel: "1 uchdan (n−3)",
+          statRawLabel: "n · (n−3)",
+          statTotalLabel: "Jami Dₙ",
+          lblMatrixModel: "n × n Uchlar bog‘lanish jadvali (÷ 2):",
+          matrixCaption: "Ko‘k kataklar = Dₙ (yuqori uchburchak), yashil kataklar = takrorlangan (pastki uchburchak)",
+          calcCards: {
+            oneVTitle: "1. Bitta uchdan chiquvchi diagonallar (d₁)",
+            oneVNote: "O‘zi (1) va ikki qo‘shni uch (2) chiqarib tashlanadi: n − 1 − 2 = n − 3.",
+            totalTitle: "2. Barcha diagonallar soni formulasi (Dₙ)",
+            totalNote: "n uchdan chiqqan n(n − 3) kesma ikkitadan ustma-ust tushgani uchun 2 ga bo‘linadi.",
+            combTitle: "3. Kombinatorik usul (Cₙ² − n)",
+            combNote: "Barcha Cₙ² juftlik orasidan n tomonni ayirib tashlaganda ham shu formula chiqadi.",
+            triTitle: "4. Uchburchaklar va Kesishish nuqtalari",
+            triNote: "Bir uchdan chiqqan diagonallar (n − 2) uchburchak hosil qiladi; maksimal ichki kesishish Cₙ⁴."
+          },
+          theory: [
+            {
+              title: "1. Ko‘pburchak diagonali ta’rifi",
+              body: "Ko‘pburchakning bir tomonida yotmagan (qo‘shni bo‘lmagan) ikki uchini tutashtiruvchi kesma diagonal deyiladi. Uchburchakda (n = 3) qo‘shni bo‘lmagan uch yo‘q, shuning uchun D₃ = 0.",
+              formulaType: "oneV"
+            },
+            {
+              title: "2. Diagonallar soni teoremasi",
+              body: "n-burchakning har bir uchidan (n − 3) diagonal chiqadi. Barcha n uch bo‘yicha hisoblaganda har bir diagonal ikki uchidan ikki marta sanalganligi uchun ko‘paytma 2 ga bo‘linadi.",
+              formulaType: "totalD"
+            },
+            {
+              title: "3. Kombinatorik isbot",
+              body: "n uchdan ixtiyoriy 2 uchni tanlash usullari soni Cₙ² = n(n − 1) / 2. Ularning ichidan n tomonni ayirib tashlasak, faqat diagonallar qoladi.",
+              formulaType: "comb"
+            },
+            {
+              title: "4. Teskari masala (Diagonallar soni orqali n ni topish)",
+              body: "Agar ko‘pburchakning diagonallar soni D berilsa, n(n − 3) = 2D kvadrat tenglamasini yechib tomonlar soni n topiladi.",
+              formulaType: "inverse"
+            }
+          ],
+          expTitle: "O‘lchovlar jurnali va tajriba jadvali",
+          expDesc: "Uchlar soni n ni (3 dan 14 gacha) o‘zgartirib «Joriy holatni yozish» tugmasini bosing; bir uchdan (n−3) va jami Dₙ o‘sish qonuniyatini kuzating.",
+          recordExp: "Joriy holatni yozish",
+          clearExp: "Jadvalni tozalash",
+          expHeaders: ["#", "n", "1 uchdan (n−3)", "n · (n−3)", "Jami Dₙ = n(n−3)/2", "Uchburchak (n−2)"],
+          tasksTitle: "Amaliy mashqlar",
+          checkBtn: "Tekshirish",
+          inputPlaceholder: "Javob...",
+          correctMsg: "✓ To‘g‘ri! Barakalla!",
+          wrongMsg: "✗ Xato. Formulani yana bir bor tekshiring.",
+          tasks: [
+            {
+              q: "1-topshiriq: Qavariq sakkizburchakning (n = 8) bitta uchidan nechta diagonal o‘tkazish mumkin?",
+              ans: 5,
+              hint: "d₁ = 8 − 3 = 5"
+            },
+            {
+              q: "2-topshiriq: Qavariq yettiburchakning (n = 7) jami nechta diagonali bor?",
+              ans: 14,
+              hint: "D₇ = 7 · (7 − 3) / 2 = 28 / 2"
+            },
+            {
+              q: "3-topshiriq: O‘nburchakning (n = 10) barcha diagonallar soni D₁₀ nechaga teng?",
+              ans: 35,
+              hint: "D₁₀ = 10 · 7 / 2"
+            },
+            {
+              q: "4-topshiriq: Jami 27 diagonali bo‘lgan qavariq ko‘pburchakning tomonlar soni (n) nechaga teng?",
+              ans: 9,
+              hint: "n(n − 3) = 54 ⇒ 9 · 6 = 54"
+            }
+          ],
+          assessTitle: "Bilimni tekshirish testi",
+          quizScorePrefix: "Natija:",
+          quiz: [
+            {
+              q: "1. n-burchakning barcha diagonallar soni qaysi formula bilan hisoblanadi?",
+              opts: ["n(n − 3) / 2", "n(n − 2) / 2", "n(n − 1) / 2", "n − 3"],
+              correct: 0
+            },
+            {
+              q: "2. Qaysi ko‘pburchakning tomonlar soni bilan diagonallar soni o‘zaro teng (Dₙ = n)?",
+              opts: ["To‘rtburchak (n = 4)", "Beshburchak (n = 5)", "Oltiburchak (n = 6)", "Sakkizburchak (n = 8)"],
+              correct: 1
+            },
+            {
+              q: "3. Bitta uchidan 9 diagonal chiquvchi ko‘pburchakning nechta tomoni bor?",
+              opts: ["9", "11", "12", "27"],
+              correct: 2
+            },
+            {
+              q: "4. Qavariq oltiburchakning (n = 6) jami nechta diagonali bor?",
+              opts: ["6", "9", "12", "18"],
+              correct: 1
+            },
+            {
+              q: "5. Nima uchun n(n − 3) ko‘paytma 2 ga bo‘linadi?",
+              opts: [
+                "Chunki har bir diagonal ikki uchdan ikki marta sanaladi",
+                "Chunki diagonallar ikkiga bo‘linadi",
+                "Chunki faqat juft uchlar sanaladi",
+                "Chunki uchburchaklar ikkiga bo‘linadi"
+              ],
+              correct: 0
+            }
+          ],
+          teacherHTML: `
+            <div class="card-header"><h2 class="card-title">O‘qituvchi uchun metodik ko‘rsatma (LAB-079)</h2></div>
+            <p style="margin-bottom:10px;"><strong>Mavzu:</strong> Ko‘pburchakning diagonallari soni formulasi (8–9-sinflar Geometriya va Kombinatorika).</p>
+            <p style="margin-bottom:10px;"><strong>Dars maqsadi:</strong> O‘quvchilarga Dₙ = n(n − 3) / 2 formulasining mantiqini — har bir uchdan (n − 3) diagonal chiqishini va n × n bog‘lanish jadvalida ikki marta takrorlangani uchun 2 ga bo‘lish zarurligini vizual tushuntirish.</p>
+            <ul style="padding-left:20px;display:grid;gap:6px;">
+              <li><strong>1-bosqich (7 daq):</strong> «Bir uchdan (n − 3)» rejimida tanlangan uchni (A₁, A₂, ...) o‘zgartirib, o‘zi va 2 qo‘shni uchga diagonal o‘tkazilmasligini ko‘rsating.</li>
+              <li><strong>2-bosqich (10 daq):</strong> «Barcha diagonallar (Dₙ)» rejimiga o‘tib, n × n jadvalidagi ko‘k va yashil kataklarning simmetrik tengligini (÷ 2) muhokama qiling.</li>
+              <li><strong>3-bosqich (8 daq):</strong> n = 3 (0 diagonal), n = 4 (2 diagonal) va n = 5 (5 diagonal — tomonlar soniga teng yagona holat!) misollarini tekshiring.</li>
+              <li><strong>4-bosqich (15 daq):</strong> «Topshiriqlar» va «Baholash» bo‘limlarida mustaqil ish.</li>
+            </ul>
+          `,
+          footerAuthor: "MathKAA · LAB-079: Ko‘pburchakning diagonallari (8–9-sinflar)",
+          returnTxt: "Laboratoriyaga qaytish"
+        },
+
+        ru: {
+          grade: "8–9 классы",
+          title: "LAB-079: Диагонали многоугольника (8–9 классы)",
+          sound: "Звук",
+          theme: "Тема",
+          reset: "Сброс",
+          fullscreen: "Полный экран",
+          tabs: {
+            sim: "Симуляция",
+            theory: "Теория",
+            exp: "Эксперимент",
+            tasks: "Задания",
+            assess: "Оценка",
+            teacher: "Учителю"
+          },
+          simHeading: "Интерактивная модель диагоналей многоугольника",
+          controlsHeading: "Параметры и Комбинаторная таблица",
+          viewAll: "Все диагонали (Dₙ)",
+          viewSingle: "Из 1 вершины (n − 3)",
+          stageStatus: "Dₙ = n(n − 3) / 2 — Делим на 2, так как каждая диагональ учтена дважды",
+          stageDragHint: "Нажимайте или перетаскивайте вершины",
+          prevStep: "Назад",
+          play: "Пуск",
+          pause: "Пауза",
+          nextStep: "Вперёд",
+          speed: "Скорость:",
+          steps: [
+            "Шаг 1: Выбираем одну вершину n-угольника (например A₁). К самой себе и двум соседним вершинам диагонали провести нельзя.",
+            "Шаг 2: Поэтому из одной вершины выходит ровно (n − 3) диагонали (в треугольнике 3 − 3 = 0).",
+            "Шаг 3: Если провести по (n − 3) диагонали из каждой из n вершин, получим n · (n − 3) направленных отрезков.",
+            "Шаг 4: Так как каждая диагональ AᵢAⱼ посчитана дважды (от Aᵢ к Aⱼ и от Aⱼ к Aᵢ), делим на 2: Dₙ = n(n − 3) / 2.",
+            "Шаг 5: Диагонали из 1 вершины делят многоугольник на (n − 2) треугольника, а число внутренних пересечений достигает C(n, 4)."
+          ],
+          lblSidesN: "Число вершин (сторон) n:",
+          lblActiveVertex: "Выбранная вершина (Aₖ):",
+          lblChkAll: "Все диагонали",
+          lblChkV: "Диагонали из Aₖ",
+          lblChkNonAdj: "Соседние / Сама",
+          lblChkInter: "Точки пересечения",
+          statOneVLabel: "Из 1 верш. (n−3)",
+          statRawLabel: "n · (n−3)",
+          statTotalLabel: "Всего Dₙ",
+          lblMatrixModel: "Таблица связей вершин n × n (÷ 2):",
+          matrixCaption: "Синие клетки = Dₙ (верхний треугольник), зелёные = дубликаты (нижний треугольник)",
+          calcCards: {
+            oneVTitle: "1. Диагонали из одной вершины (d₁)",
+            oneVNote: "Исключаются сама вершина (1) и две соседние (2): n − 1 − 2 = n − 3.",
+            totalTitle: "2. Формула общего числа диагоналей (Dₙ)",
+            totalNote: "Произведение n(n − 3) делится на 2, так как каждый отрезок соединяет 2 вершины.",
+            combTitle: "3. Комбинаторный способ (Cₙ² − n)",
+            combNote: "Из всех пар вершин Cₙ² вычитаем n сторон многоугольника и получаем ту же формулу.",
+            triTitle: "4. Треугольники и Точки пересечения",
+            triNote: "Диагонали из 1 вершины образуют (n − 2) треугольника; максимум пересечений Cₙ⁴."
+          },
+          theory: [
+            {
+              title: "1. Определение диагонали многоугольника",
+              body: "Отрезок, соединяющий две несоседние вершины многоугольника, называется диагональю. В треугольнике (n = 3) нет несоседних вершин, поэтому D₃ = 0.",
+              formulaType: "oneV"
+            },
+            {
+              title: "2. Теорема о числе диагоналей",
+              body: "Из каждой вершины n-угольника выходит (n − 3) диагонали. При подсчёте по всем n вершинам каждая диагональ учитывается дважды, поэтому произведение делится на 2.",
+              formulaType: "totalD"
+            },
+            {
+              title: "3. Комбинаторное доказательство",
+              body: "Число способов выбрать любые 2 вершины из n равно Cₙ² = n(n − 1) / 2. Вычитая из них n сторон многоугольника, получаем число диагоналей.",
+              formulaType: "comb"
+            },
+            {
+              title: "4. Обратная задача (Нахождение n по числу диагоналей)",
+              body: "Если известно общее число диагоналей D, число сторон n находится из квадратного уравнения n(n − 3) = 2D.",
+              formulaType: "inverse"
+            }
+          ],
+          expTitle: "Журнал измерений и таблица экспериментов",
+          expDesc: "Изменяйте число вершин n (от 3 до 14) и нажимайте «Записать текущее состояние»; проследите рост числа диагоналей из одной вершины (n−3) и общего числа Dₙ.",
+          recordExp: "Записать текущее состояние",
+          clearExp: "Очистить таблицу",
+          expHeaders: ["#", "n", "Из 1 верш. (n−3)", "n · (n−3)", "Всего Dₙ = n(n−3)/2", "Треугольники (n−2)"],
+          tasksTitle: "Практические упражнения",
+          checkBtn: "Проверить",
+          inputPlaceholder: "Ответ...",
+          correctMsg: "✓ Верно! Молодец!",
+          wrongMsg: "✗ Ошибка. Проверьте формулу ещё раз.",
+          tasks: [
+            {
+              q: "Задание 1: Сколько диагоналей можно провести из одной вершины выпуклого восьмиугольника (n = 8)?",
+              ans: 5,
+              hint: "d₁ = 8 − 3 = 5"
+            },
+            {
+              q: "Задание 2: Сколько всего диагоналей у выпуклого семиугольника (n = 7)?",
+              ans: 14,
+              hint: "D₇ = 7 · (7 − 3) / 2 = 28 / 2"
+            },
+            {
+              q: "Задание 3: Чему равно общее число диагоналей D₁₀ десятиугольника (n = 10)?",
+              ans: 35,
+              hint: "D₁₀ = 10 · 7 / 2"
+            },
+            {
+              q: "Задание 4: Сколько сторон (n) имеет выпуклый многоугольник, у которого всего 27 диагоналей?",
+              ans: 9,
+              hint: "n(n − 3) = 54 ⇒ 9 · 6 = 54"
+            }
+          ],
+          assessTitle: "Тест для проверки знаний",
+          quizScorePrefix: "Результат:",
+          quiz: [
+            {
+              q: "1. По какой формуле вычисляется общее число диагоналей n-угольника?",
+              opts: ["n(n − 3) / 2", "n(n − 2) / 2", "n(n − 1) / 2", "n − 3"],
+              correct: 0
+            },
+            {
+              q: "2. У какого многоугольника число сторон равно числу диагоналей (Dₙ = n)?",
+              opts: ["Четырёхугольник (n = 4)", "Пятиугольник (n = 5)", "Шестиугольник (n = 6)", "Восьмиугольник (n = 8)"],
+              correct: 1
+            },
+            {
+              q: "3. Сколько сторон имеет многоугольник, если из одной его вершины выходит 9 диагоналей?",
+              opts: ["9", "11", "12", "27"],
+              correct: 2
+            },
+            {
+              q: "4. Сколько всего диагоналей у выпуклого шестиугольника (n = 6)?",
+              opts: ["6", "9", "12", "18"],
+              correct: 1
+            },
+            {
+              q: "5. Почему произведение n(n − 3) в формуле диагоналей делится на 2?",
+              opts: [
+                "Потому что каждая диагональ учтена дважды — от обоих своих концов",
+                "Потому что диагонали делятся пополам",
+                "Потому что учитываются только чётные вершины",
+                "Потому что треугольники делятся пополам"
+              ],
+              correct: 0
+            }
+          ],
+          teacherHTML: `
+            <div class="card-header"><h2 class="card-title">Методические указания для учителя (LAB-079)</h2></div>
+            <p style="margin-bottom:10px;"><strong>Тема:</strong> Формула числа диагоналей многоугольника (8–9 классы, Геометрия и Комбинаторика).</p>
+            <p style="margin-bottom:10px;"><strong>Цель урока:</strong> Наглядно объяснить учащимся вывод формулы Dₙ = n(n − 3) / 2: почему из каждой вершины выходит (n − 3) диагонали и почему в таблице связей n × n произведение делится на 2 из-за двойного подсчёта.</p>
+            <ul style="padding-left:20px;display:grid;gap:6px;">
+              <li><strong>Этап 1 (7 мин):</strong> В режиме «Из 1 вершины (n − 3)» переключайте активную вершину (A₁, A₂, ...), показывая запрет на саму вершину и 2 соседние.</li>
+              <li><strong>Этап 2 (10 мин):</strong> Перейдите в режим «Все диагонали (Dₙ)» и разберите симметрию синих и зелёных клеток в матрице n × n (деление на 2).</li>
+              <li><strong>Этап 3 (8 мин):</strong> Сравните случаи n = 3 (0 диагоналей), n = 4 (2 диагонали) и n = 5 (5 диагоналей — единственный случай равенства числа сторон и диагоналей!).</li>
+              <li><strong>Этап 4 (15 мин):</strong> Самостоятельная работа учащихся в разделах «Задания» и «Оценка».</li>
+            </ul>
+          `,
+          footerAuthor: "MathKAA · LAB-079: Диагонали многоугольника (8–9 классы)",
+          returnTxt: "Вернуться в лабораторию"
+        }
+      };
+
+      /* =========================================================
+         2. STATE & POLYGON VERTEX HELPERS
+         ========================================================= */
+      const state = {
+        lang: "kaa",
+        theme: "light",
+        tab: "sim",
+        viewMode: "all", // all | single
+        n: 6,
+        activeVertex: 0,
+        showAllDiags: true,
+        showHighlightV: true,
+        showNonAdj: true,
+        showIntersections: false,
+        step: 4, // 0..4
+        playing: false,
+        speed: 1,
+        sound: true,
+        normVerts: [],
+        experiments: [],
+        quizAnswers: {}
+      };
+
+      let playTimer = null;
+      let draggingIdx = -1;
+
+      function generateRegularNormVerts(n) {
+        const verts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = -Math.PI / 2 - Math.PI / n + (i * 2 * Math.PI) / n;
+          verts.push({
+            x: 0.94 * Math.cos(ang),
+            y: 0.94 * Math.sin(ang)
+          });
+        }
+        return verts;
+      }
+
+      state.normVerts = generateRegularNormVerts(state.n);
+
+      function fracHTML(num, den) {
+        return `<span class="frac-box"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+      }
+
+      /* =========================================================
+         3. OFFLINE WEB AUDIO SOUND EFFECTS
+         ========================================================= */
+      let audioCtx = null;
+      function playTone(freq, duration = 0.08, type = "sine", gainVal = 0.06) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // Safe silent fallback
+        }
+      }
+
+      /* =========================================================
+         4. CONVEXITY GUARD & COMBINATORIAL DIAGONAL ENGINE
+         ========================================================= */
+      function isStrictlyConvex(pts) {
+        const n = pts.length;
+        if (n < 3) return false;
+        let sign = 0;
+        for (let i = 0; i < n; i++) {
+          const p0 = pts[i];
+          const p1 = pts[(i + 1) % n];
+          const p2 = pts[(i + 2) % n];
+          const cross = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x);
+          if (Math.abs(cross) < 1e-4) return false;
+          const s = cross > 0 ? 1 : -1;
+          if (sign === 0) sign = s;
+          else if (sign !== s) return false;
+        }
+        return true;
+      }
+
+      function comb(n, k) {
+        if (k < 0 || k > n) return 0;
+        if (k === 0 || k === n) return 1;
+        let res = 1;
+        for (let i = 1; i <= k; i++) {
+          res = (res * (n - i + 1)) / i;
+        }
+        return Math.round(res);
+      }
+
+      function computeDiagonalStats(n) {
+        const fromOne = Math.max(0, n - 3);
+        const rawPairs = n * fromOne;
+        const totalDiags = rawPairs / 2;
+        const triangles = n - 2;
+        const maxIntersections = comb(n, 4);
+        return { n, fromOne, rawPairs, totalDiags, triangles, maxIntersections };
+      }
+
+      function segmentIntersection(p1, p2, p3, p4) {
+        const d1x = p2.x - p1.x;
+        const d1y = p2.y - p1.y;
+        const d2x = p4.x - p3.x;
+        const d2y = p4.y - p3.y;
+        const denom = d1x * d2y - d1y * d2x;
+        if (Math.abs(denom) < 1e-6) return null;
+        const t = ((p3.x - p1.x) * d2y - (p3.y - p1.y) * d2x) / denom;
+        const u = ((p3.x - p1.x) * d1y - (p3.y - p1.y) * d1x) / denom;
+        if (t > 0.02 && t < 0.98 && u > 0.02 && u < 0.98) {
+          return { x: p1.x + t * d1x, y: p1.y + t * d1y };
+        }
+        return null;
+      }
+
+      /* =========================================================
+         5. INTERACTIVE 2D POLYGON DIAGONAL RENDERER
+         ========================================================= */
+      const surface = document.getElementById("diagSurface");
+      const ctx = surface.getContext("2d");
+
+      function resizeSurface() {
+        const wrap = document.getElementById("stageWrap");
+        if (!wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        surface.width = Math.max(300, Math.floor(rect.width * dpr));
+        surface.height = Math.max(220, Math.floor(rect.height * dpr));
+        drawPolygonDiagonals();
+      }
+
+      function getScreenVerts() {
+        const w = surface.width;
+        const hPx = surface.height;
+        const cx = w * 0.5;
+        const cy = hPx * 0.52;
+        const rad = Math.min(w, hPx) * 0.37;
+        return state.normVerts.map((v) => ({
+          x: cx + v.x * rad,
+          y: cy - v.y * rad
+        }));
+      }
+
+      function drawPolygonDiagonals() {
+        const w = surface.width;
+        const hPx = surface.height;
+        const dpr = window.devicePixelRatio || 1;
+        ctx.save();
+        ctx.clearRect(0, 0, w, hPx);
+
+        const isDark = state.theme === "dark";
+        const gridMinor = isDark ? "rgba(148,163,184,0.10)" : "rgba(148,163,184,0.22)";
+        const textColor = isDark ? "#F8FAFC" : "#0F172A";
+
+        // Subtle Grid
+        const gridStep = 28 * dpr;
+        ctx.lineWidth = 1 * dpr;
+        for (let gx = (w * 0.5) % gridStep; gx < w; gx += gridStep) {
+          ctx.strokeStyle = gridMinor;
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, hPx);
+          ctx.stroke();
+        }
+        for (let gy = (hPx * 0.52) % gridStep; gy < hPx; gy += gridStep) {
+          ctx.strokeStyle = gridMinor;
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        const pts = getScreenVerts();
+        const n = pts.length;
+        const av = state.activeVertex % n;
+        const prevAdj = (av - 1 + n) % n;
+        const nextAdj = (av + 1) % n;
+        const step = state.step;
+
+        // 1. Polygon Interior Fill
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = isDark ? "rgba(37, 99, 235, 0.13)" : "rgba(37, 99, 235, 0.07)";
+        ctx.fill();
+        ctx.restore();
+
+        // Collect all unique diagonals (i < j, non-adjacent)
+        const allDiags = [];
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 2; j < n; j++) {
+            if (i === 0 && j === n - 1) continue;
+            allDiags.push([i, j]);
+          }
+        }
+
+        // 2. Draw All Diagonals (when viewMode === 'all' and chkAllDiags checked and step >= 2)
+        if (state.viewMode === "all" && state.showAllDiags && step >= 2) {
+          ctx.save();
+          ctx.strokeStyle = isDark ? "rgba(96, 165, 250, 0.45)" : "rgba(37, 99, 235, 0.34)";
+          ctx.lineWidth = 1.8 * dpr;
+          allDiags.forEach(([i, j]) => {
+            if (state.showHighlightV && (i === av || j === av)) return; // drawn brighter below
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 3. Highlight Diagonals from Active Vertex A_k (Step >= 1)
+        if ((state.showHighlightV || state.viewMode === "single") && step >= 1 && n >= 4) {
+          ctx.save();
+          ctx.strokeStyle = "#0D9488";
+          ctx.lineWidth = 3 * dpr;
+          ctx.setLineDash([7 * dpr, 4 * dpr]);
+          for (let k = 2; k <= n - 2; k++) {
+            const target = (av + k) % n;
+            ctx.beginPath();
+            ctx.moveTo(pts[av].x, pts[av].y);
+            ctx.lineTo(pts[target].x, pts[target].y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 4. Polygon Perimeter Sides (Adjacent edges highlighted in red/amber if showNonAdj is on)
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          const isIncidentToAv = state.showNonAdj && (i === av || j === av);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle = isIncidentToAv ? "#F59E0B" : "#2563EB";
+          ctx.lineWidth = (isIncidentToAv ? 3.8 : 3) * dpr;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 5. Internal Diagonal Intersection Points (Step >= 4 and chkIntersections)
+        if (state.showIntersections && state.viewMode === "all" && step >= 4 && allDiags.length >= 2) {
+          ctx.save();
+          ctx.fillStyle = "#DC2626";
+          for (let a = 0; a < allDiags.length; a++) {
+            for (let b = a + 1; b < allDiags.length; b++) {
+              const [i1, j1] = allDiags[a];
+              const [i2, j2] = allDiags[b];
+              if (i1 === i2 || i1 === j2 || j1 === i2 || j1 === j2) continue;
+              const hit = segmentIntersection(pts[i1], pts[j1], pts[i2], pts[j2]);
+              if (hit) {
+                ctx.beginPath();
+                ctx.arc(hit.x, hit.y, 3.6 * dpr, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+          ctx.restore();
+        }
+
+        // 6. Vertices A1..An with visual badges for Active Vertex & Adjacent Forbidden Vertices
+        const cx = w * 0.5;
+        const cy = hPx * 0.52;
+        pts.forEach((p, idx) => {
+          ctx.save();
+          const isAv = idx === av;
+          const isAdj = state.showNonAdj && (idx === prevAdj || idx === nextAdj);
+
+          if (isAv) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 12 * dpr, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(13, 148, 136, 0.28)";
+            ctx.fill();
+          } else if (isAdj) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 9.5 * dpr, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(245, 158, 11, 0.25)";
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (isAv ? 7 : 5.2) * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = isAv ? "#0D9488" : isAdj ? "#F59E0B" : "#2563EB";
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.7 * dpr;
+          ctx.stroke();
+
+          const lx = cx + (p.x - cx) * 1.16;
+          const ly = cy + (p.y - cy) * 1.16;
+          ctx.fillStyle = textColor;
+          ctx.font = `800 ${12 * dpr}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(`A${idx + 1}`, lx, ly);
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      /* =========================================================
+         6. SECONDARY VISUAL MODEL: n x n COMBINATORIAL MATRIX SVG
+         ========================================================= */
+      function renderMatrixSvg() {
+        const svg = document.getElementById("matrixSvg");
+        if (!svg) return;
+        const stats = computeDiagonalStats(state.n);
+        const n = stats.n;
+        const dict = I18N[state.lang];
+
+        document.getElementById("valMatrixRatio").textContent = `${stats.rawPairs} / 2 = ${stats.totalDiags}`;
+
+        // Cap visual matrix display at 10x10 for crisp cell legibility while showing exact formula
+        const showN = Math.min(n, 10);
+        const cell = Math.min(11, Math.floor(110 / showN));
+        const gridPx = showN * cell;
+        const startX = (360 - gridPx) / 2;
+        const startY = 12;
+
+        let cells = "";
+        for (let r = 0; r < showN; r++) {
+          for (let c = 0; c < showN; c++) {
+            const x = startX + c * cell;
+            const y = startY + r * cell;
+            const diff = Math.abs(r - c);
+            const isSelf = r === c;
+            const isAdj = diff === 1 || diff === showN - 1;
+            let fill = "rgba(148,163,184,0.18)";
+            if (isSelf) {
+              fill = "rgba(220,38,38,0.32)"; // self (1)
+            } else if (isAdj) {
+              fill = "rgba(245,158,11,0.38)"; // adjacent sides (2)
+            } else if (c > r) {
+              fill = "#2563EB"; // unique diagonal D_n
+            } else {
+              fill = "#0D9488"; // duplicate pair
+            }
+            cells += `<rect x="${x}" y="${y}" width="${cell - 1.2}" height="${cell - 1.2}" rx="2" fill="${fill}" />`;
+          }
+        }
+
+        cells += `
+          <text x="180" y="136" fill="currentColor" font-size="10.8" font-weight="800" text-anchor="middle">
+            D${n} = ${n} × (${n} − 3) ÷ 2 = ${stats.rawPairs} ÷ 2 = ${stats.totalDiags}
+          </text>
+          <text x="180" y="151" fill="#0D9488" font-size="9.5" font-weight="700" text-anchor="middle">
+            ${dict.matrixCaption}
+          </text>
+        `;
+
+        svg.innerHTML = cells;
+      }
+
+      /* =========================================================
+         7. CALCULATION CARDS WITH STACKED FRACTIONS (.frac-box)
+         ========================================================= */
+      function renderCalcCards() {
+        const container = document.getElementById("calcCardsContainer");
+        if (!container) return;
+        const st = computeDiagonalStats(state.n);
+        const dict = I18N[state.lang].calcCards;
+
+        container.innerHTML = `
+          <div class="calc-card teal">
+            <div class="calc-card-title">${dict.oneVTitle}</div>
+            <div class="calc-formula">
+              <span>d₁ = n − 3 = ${st.n} − 3 = <strong>${st.fromOne}</strong></span>
+            </div>
+            <div class="calc-note">${dict.oneVNote}</div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-card-title">${dict.totalTitle}</div>
+            <div class="calc-formula">
+              <span>Dₙ =</span>
+              ${fracHTML("n · (n − 3)", "2")}
+              <span>=</span>
+              ${fracHTML(`${st.n} · (${st.n} − 3)`, "2")}
+              <span>=</span>
+              ${fracHTML(`${st.rawPairs}`, "2")}
+              <span>= <strong>${st.totalDiags}</strong></span>
+            </div>
+            <div class="calc-note">${dict.totalNote}</div>
+          </div>
+
+          <div class="calc-card amber">
+            <div class="calc-card-title">${dict.combTitle}</div>
+            <div class="calc-formula">
+              <span>Dₙ = Cₙ² − n =</span>
+              ${fracHTML("n · (n − 1)", "2")}
+              <span>− n = <strong>${st.totalDiags}</strong></span>
+            </div>
+            <div class="calc-note">${dict.combNote}</div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-card-title">${dict.triTitle}</div>
+            <div class="calc-formula" style="font-size:13.5px;">
+              <span>△ = n − 2 = <strong>${st.triangles}</strong>, &nbsp; Cₙ⁴ = <strong>${st.maxIntersections}</strong></span>
+            </div>
+            <div class="calc-note">${dict.triNote}</div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         8. RENDER THEORY, EXPERIMENT, TASKS, ASSESSMENT, TEACHER
+         ========================================================= */
+      function renderTheory() {
+        const container = document.getElementById("theoryContainer");
+        if (!container) return;
+        const items = I18N[state.lang].theory;
+
+        const formulaMap = {
+          oneV: `<span>d₁ = n − 3 &nbsp; (n ≥ 3)</span>`,
+          totalD: `<span>Dₙ =</span> ${fracHTML("n · (n − 3)", "2")}`,
+          comb: `<span>Dₙ =</span> ${fracHTML("n · (n − 1)", "2")} <span>− n =</span> ${fracHTML("n · (n − 3)", "2")}`,
+          inverse: `<span>n · (n − 3) = 2 · Dₙ</span>`
+        };
+
+        container.innerHTML = items.map((it) => `
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px;">${it.title}</h3>
+            <p style="font-size:14px;color:var(--text-muted);">${it.body}</p>
+            <div class="formula-banner">${formulaMap[it.formulaType]}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderExperiments() {
+        const dict = I18N[state.lang];
+        document.getElementById("expTitle").textContent = dict.expTitle;
+        document.getElementById("expDesc").textContent = dict.expDesc;
+        document.getElementById("recordExpTxt").textContent = dict.recordExp;
+        document.getElementById("clearExpTxt").textContent = dict.clearExp;
+
+        const thead = document.getElementById("expTableHead");
+        thead.innerHTML = dict.expHeaders.map((h) => `<th>${h}</th>`).join("");
+
+        const tbody = document.getElementById("expTableBody");
+        if (state.experiments.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">—</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = state.experiments.map((row, idx) => `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><strong>${row.n}</strong></td>
+            <td>${row.fromOne}</td>
+            <td>${row.rawPairs}</td>
+            <td><strong>${row.totalDiags}</strong></td>
+            <td>${row.triangles}</td>
+          </tr>
+        `).join("");
+      }
+
+      function renderTasks() {
+        const dict = I18N[state.lang];
+        document.getElementById("tasksTitle").textContent = dict.tasksTitle;
+        const container = document.getElementById("tasksContainer");
+
+        container.innerHTML = dict.tasks.map((t, idx) => `
+          <div class="task-card">
+            <div style="font-weight:700;font-size:14.5px;">${t.q}</div>
+            <div class="task-input-row">
+              <input type="number" step="any" class="num-input" id="taskInput-${idx}" placeholder="${dict.inputPlaceholder}" />
+              <button type="button" class="p-btn primary" data-task-idx="${idx}">${dict.checkBtn}</button>
+              <span id="taskFb-${idx}"></span>
+            </div>
+          </div>
+        `).join("");
+
+        container.querySelectorAll("[data-task-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-task-idx"));
+            const inp = document.getElementById(`taskInput-${idx}`);
+            const fb = document.getElementById(`taskFb-${idx}`);
+            const val = parseFloat(inp.value);
+            const expected = I18N[state.lang].tasks[idx].ans;
+            if (!Number.isNaN(val) && Math.abs(val - expected) < 0.05) {
+              fb.className = "feedback-pill ok";
+              fb.textContent = I18N[state.lang].correctMsg;
+              playTone(660, 0.14, "triangle", 0.08);
+            } else {
+              fb.className = "feedback-pill err";
+              fb.textContent = I18N[state.lang].wrongMsg;
+              playTone(220, 0.16, "sawtooth", 0.06);
+            }
+          });
+        });
+      }
+
+      function renderQuiz() {
+        const dict = I18N[state.lang];
+        document.getElementById("assessTitle").textContent = dict.assessTitle;
+        const container = document.getElementById("quizContainer");
+
+        let score = 0;
+        dict.quiz.forEach((item, qIdx) => {
+          if (state.quizAnswers[qIdx] === item.correct) score++;
+        });
+        document.getElementById("quizScoreBadge").textContent = `${dict.quizScorePrefix} ${score} / ${dict.quiz.length}`;
+
+        container.innerHTML = dict.quiz.map((item, qIdx) => {
+          const chosen = state.quizAnswers[qIdx];
+          const optsHTML = item.opts.map((opt, oIdx) => {
+            let cls = "quiz-opt";
+            if (chosen !== undefined) {
+              if (oIdx === item.correct) cls += " selected-ok";
+              else if (oIdx === chosen) cls += " selected-err";
+            }
+            return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>`;
+          }).join("");
+
+          return `
+            <div class="quiz-item">
+              <div style="font-weight:700;font-size:14.5px;">${item.q}</div>
+              <div class="quiz-options">${optsHTML}</div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.getAttribute("data-q"));
+            const oIdx = Number(btn.getAttribute("data-o"));
+            state.quizAnswers[qIdx] = oIdx;
+            const isOk = oIdx === I18N[state.lang].quiz[qIdx].correct;
+            playTone(isOk ? 740 : 210, 0.14, "sine", 0.07);
+            renderQuiz();
+          });
+        });
+      }
+
+      function renderTeacher() {
+        const container = document.getElementById("teacherContainer");
+        if (container) container.innerHTML = I18N[state.lang].teacherHTML;
+      }
+
+      /* =========================================================
+         9. STEP PLAYER & LOCALIZATION SYNC
+         ========================================================= */
+      function renderStepPlayer() {
+        const dict = I18N[state.lang];
+        const dotsEl = document.getElementById("stepDots");
+        dotsEl.innerHTML = dict.steps.map((_, idx) => {
+          let cls = "step-dot";
+          if (idx === state.step) cls += " active";
+          else if (idx < state.step) cls += " done";
+          return `<div class="${cls}" data-step="${idx}" title="Step ${idx + 1}"></div>`;
+        }).join("");
+
+        dotsEl.querySelectorAll(".step-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            state.step = Number(dot.getAttribute("data-step"));
+            playTone(520, 0.07);
+            updateAll();
+          });
+        });
+
+        document.getElementById("stepCaption").textContent = dict.steps[state.step];
+        document.getElementById("playPauseBtn").innerHTML = state.playing
+          ? `⏸ <span>${dict.pause}</span>`
+          : `▶ <span>${dict.play}</span>`;
+      }
+
+      function togglePlay() {
+        state.playing = !state.playing;
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        if (state.playing) {
+          if (state.step >= 4) state.step = 0;
+          const intervalMs = Math.round(1400 / state.speed);
+          playTimer = setInterval(() => {
+            if (state.step < 4) {
+              state.step++;
+              playTone(480 + state.step * 55, 0.07);
+              updateAll();
+            } else {
+              state.playing = false;
+              clearInterval(playTimer);
+              playTimer = null;
+              updateAll();
+            }
+          }, intervalMs);
+        }
+        renderStepPlayer();
+      }
+
+      function applyLocalization() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.getElementById("gradeBadge").textContent = dict.grade;
+        document.getElementById("labTitle").textContent = dict.title;
+        document.getElementById("soundLabel").textContent = dict.sound;
+        document.getElementById("themeLabel").textContent = dict.theme;
+        document.getElementById("resetLabel").textContent = dict.reset;
+        document.getElementById("fsLabel").textContent = dict.fullscreen;
+
+        document.getElementById("tabSim").textContent = `📐 ${dict.tabs.sim}`;
+        document.getElementById("tabTheory").textContent = `📘 ${dict.tabs.theory}`;
+        document.getElementById("tabExp").textContent = `🧪 ${dict.tabs.exp}`;
+        document.getElementById("tabTasks").textContent = `✍️ ${dict.tabs.tasks}`;
+        document.getElementById("tabAssess").textContent = `✅ ${dict.tabs.assess}`;
+        document.getElementById("tabTeacher").textContent = `🎓 ${dict.tabs.teacher}`;
+
+        document.getElementById("simHeading").textContent = dict.simHeading;
+        document.getElementById("controlsHeading").textContent = dict.controlsHeading;
+        document.getElementById("viewAll").textContent = dict.viewAll;
+        document.getElementById("viewSingle").textContent = dict.viewSingle;
+        document.getElementById("stageStatusBadge").textContent = dict.stageStatus;
+        document.getElementById("stageDragHint").textContent = dict.stageDragHint;
+
+        document.getElementById("prevStepTxt").textContent = dict.prevStep;
+        document.getElementById("nextStepTxt").textContent = dict.nextStep;
+        document.getElementById("speedLabel").textContent = dict.speed;
+
+        document.getElementById("lblSidesN").textContent = dict.lblSidesN;
+        document.getElementById("lblActiveVertex").textContent = dict.lblActiveVertex;
+        document.getElementById("lblChkAll").textContent = dict.lblChkAll;
+        document.getElementById("lblChkV").textContent = dict.lblChkV;
+        document.getElementById("lblChkNonAdj").textContent = dict.lblChkNonAdj;
+        document.getElementById("lblChkInter").textContent = dict.lblChkInter;
+
+        document.getElementById("statOneVLabel").textContent = dict.statOneVLabel;
+        document.getElementById("statRawLabel").textContent = dict.statRawLabel;
+        document.getElementById("statTotalLabel").textContent = dict.statTotalLabel;
+        document.getElementById("lblMatrixModel").textContent = dict.lblMatrixModel;
+
+        document.getElementById("footerAuthor").textContent = dict.footerAuthor;
+        document.getElementById("returnTxt").textContent = dict.returnTxt;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === state.lang);
+        });
+      }
+
+      function updateAll() {
+        const st = computeDiagonalStats(state.n);
+        document.getElementById("totalDiagBadge").textContent = `D${state.n} = ${st.totalDiags}`;
+        document.getElementById("valSidesN").textContent = state.n;
+
+        const vSlider = document.getElementById("sliderActiveV");
+        vSlider.max = state.n - 1;
+        if (state.activeVertex >= state.n) state.activeVertex = 0;
+        vSlider.value = state.activeVertex;
+        document.getElementById("valActiveVertex").textContent = `A${state.activeVertex + 1}`;
+
+        document.getElementById("statOneVVal").textContent = st.fromOne;
+        document.getElementById("statRawVal").textContent = st.rawPairs;
+        document.getElementById("statTotalVal").textContent = st.totalDiags;
+
+        document.querySelectorAll("[data-n]").forEach((p) => {
+          p.classList.toggle("active", Number(p.dataset.n) === state.n);
+        });
+        document.querySelectorAll("[data-view]").forEach((p) => {
+          p.classList.toggle("active", p.dataset.view === state.viewMode);
+        });
+
+        applyLocalization();
+        renderStepPlayer();
+        drawPolygonDiagonals();
+        renderMatrixSvg();
+        renderCalcCards();
+        renderTheory();
+        renderExperiments();
+        renderTasks();
+        renderQuiz();
+        renderTeacher();
+      }
+
+      /* =========================================================
+         10. EVENT LISTENERS & VERTEX INTERACTION
+         ========================================================= */
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.lang;
+          if (I18N[next]) {
+            state.lang = next;
+            playTone(600, 0.06);
+            updateAll();
+          }
+        });
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((t) => {
+            const active = t.dataset.tab === state.tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll(".tab-panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `panel-${state.tab}`);
+          });
+          playTone(540, 0.06);
+          if (state.tab === "sim") resizeSurface();
+        });
+      });
+
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.viewMode = btn.dataset.view;
+          playTone(580, 0.07);
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll("[data-n]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.n = Number(pill.dataset.n);
+          document.getElementById("sliderN").value = state.n;
+          state.normVerts = generateRegularNormVerts(state.n);
+          playTone(500 + state.n * 18, 0.07);
+          updateAll();
+        });
+      });
+
+      document.getElementById("sliderN").addEventListener("input", (e) => {
+        state.n = Number(e.target.value);
+        state.normVerts = generateRegularNormVerts(state.n);
+        playTone(460 + state.n * 15, 0.04);
+        updateAll();
+      });
+
+      document.getElementById("sliderActiveV").addEventListener("input", (e) => {
+        state.activeVertex = Number(e.target.value);
+        updateAll();
+      });
+
+      document.getElementById("chkAllDiags").addEventListener("change", (e) => {
+        state.showAllDiags = e.target.checked;
+        drawPolygonDiagonals();
+      });
+      document.getElementById("chkHighlightV").addEventListener("change", (e) => {
+        state.showHighlightV = e.target.checked;
+        drawPolygonDiagonals();
+      });
+      document.getElementById("chkNonAdj").addEventListener("change", (e) => {
+        state.showNonAdj = e.target.checked;
+        drawPolygonDiagonals();
+      });
+      document.getElementById("chkIntersections").addEventListener("change", (e) => {
+        state.showIntersections = e.target.checked;
+        drawPolygonDiagonals();
+      });
+
+      document.getElementById("prevStepBtn").addEventListener("click", () => {
+        state.step = Math.max(0, state.step - 1);
+        playTone(440, 0.06);
+        updateAll();
+      });
+      document.getElementById("nextStepBtn").addEventListener("click", () => {
+        state.step = Math.min(4, state.step + 1);
+        playTone(560, 0.06);
+        updateAll();
+      });
+      document.getElementById("playPauseBtn").addEventListener("click", togglePlay);
+      document.getElementById("speedSelect").addEventListener("change", (e) => {
+        state.speed = Number(e.target.value);
+        if (state.playing) {
+          togglePlay();
+          togglePlay();
+        }
+      });
+
+      document.getElementById("recordExpBtn").addEventListener("click", () => {
+        const st = computeDiagonalStats(state.n);
+        state.experiments.push(st);
+        playTone(680, 0.1);
+        renderExperiments();
+      });
+
+      document.getElementById("clearExpBtn").addEventListener("click", () => {
+        state.experiments = [];
+        playTone(320, 0.08);
+        renderExperiments();
+      });
+
+      document.getElementById("soundBtn").addEventListener("click", () => {
+        state.sound = !state.sound;
+        const btn = document.getElementById("soundBtn");
+        btn.classList.toggle("active-toggle", state.sound);
+        btn.setAttribute("aria-pressed", String(state.sound));
+        document.getElementById("soundIcon").textContent = state.sound ? "🔊" : "🔇";
+        if (state.sound) playTone(620, 0.08);
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+        playTone(500, 0.06);
+        drawPolygonDiagonals();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.viewMode = "all";
+        state.n = 6;
+        state.activeVertex = 0;
+        state.step = 4;
+        document.getElementById("sliderN").value = 6;
+        state.normVerts = generateRegularNormVerts(6);
+        playTone(460, 0.08);
+        updateAll();
+      });
+
+      document.getElementById("fullscreenBtn").addEventListener("click", () => {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Click or Drag Vertex on Stage
+      surface.addEventListener("pointerdown", (e) => {
+        const rect = surface.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const px = (e.clientX - rect.left) * dpr;
+        const py = (e.clientY - rect.top) * dpr;
+        const pts = getScreenVerts();
+        const hitR = 24 * dpr;
+        for (let i = 0; i < pts.length; i++) {
+          if (Math.hypot(px - pts[i].x, py - pts[i].y) <= hitR) {
+            draggingIdx = i;
+            state.activeVertex = i;
+            surface.setPointerCapture(e.pointerId);
+            playTone(560, 0.06);
+            updateAll();
+            break;
+          }
+        }
+      });
+
+      surface.addEventListener("pointermove", (e) => {
+        if (draggingIdx < 0) return;
+        const rect = surface.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const px = (e.clientX - rect.left) * dpr;
+        const py = (e.clientY - rect.top) * dpr;
+
+        const w = surface.width;
+        const hPx = surface.height;
+        const cx = w * 0.5;
+        const cy = hPx * 0.52;
+        const rad = Math.min(w, hPx) * 0.37;
+
+        const nx = Math.max(-1.05, Math.min(1.05, (px - cx) / rad));
+        const ny = Math.max(-1.05, Math.min(1.05, (cy - py) / rad));
+
+        const candidate = state.normVerts.map((v, idx) =>
+          idx === draggingIdx ? { x: nx, y: ny } : v
+        );
+
+        if (isStrictlyConvex(candidate)) {
+          state.normVerts = candidate;
+          drawPolygonDiagonals();
+        }
+      });
+
+      surface.addEventListener("pointerup", () => {
+        draggingIdx = -1;
+      });
+
+      // Platform Query & Origin-Checked PostMessage Hooks
+      (function initPlatformHooks() {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang");
+        const qTheme = params.get("theme");
+        if (qLang && I18N[qLang]) state.lang = qLang;
+        if (qTheme === "dark" || qTheme === "light") {
+          state.theme = qTheme;
+          document.documentElement.setAttribute("data-theme", state.theme);
+        }
+
+        const embedded = window.parent !== window;
+        const returnBtn = document.getElementById("returnLab");
+        if (returnBtn) {
+          returnBtn.hidden = !embedded;
+          returnBtn.addEventListener("click", () => {
+            if (embedded) {
+              const targetOrigin = location.origin === "null" ? "*" : location.origin;
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-079" }, targetOrigin);
+            }
+          });
+        }
+
+        window.addEventListener("message", (ev) => {
+          if (location.origin !== "null" && ev.origin !== location.origin) return;
+          const data = ev.data || {};
+          if (data.type === "setLang" && I18N[data.lang]) {
+            state.lang = data.lang;
+            updateAll();
+          } else if (data.type === "setTheme" && (data.theme === "light" || data.theme === "dark")) {
+            state.theme = data.theme;
+            document.documentElement.setAttribute("data-theme", state.theme);
+            updateAll();
+          }
+        });
+      })();
+
+      window.addEventListener("resize", resizeSurface);
+      window.addEventListener("load", () => {
+        updateAll();
+        resizeSurface();
+      });
+    })();
+  </script>
+</body>
+</html>

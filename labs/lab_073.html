@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Bayniyazov Abdikadir" />
+  <meta name="description" content="LAB-073: Tuwrı tórtmúyeshlik (5, 8-klasslar) — MathKAA interaktiv laboratoriya" />
+  <title>LAB-073 — Tuwrı tórtmúyeshlik | MathKAA</title>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --secondary: #0D9488;
+      --accent: #F59E0B;
+      --dark: #0F172A;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --card-alt: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --card: #111827;
+      --card-alt: #1E293B;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Stacked Fraction Box — strictly numerator over denominator */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      padding: 1px 4px;
+      font-weight: 700;
+      line-height: 1.1;
+      font-size: 0.94em;
+    }
+    .frac-box .frac-num {
+      display: block;
+      padding: 0 3px 2px;
+      border-bottom: 2px solid currentColor;
+      text-align: center;
+      width: 100%;
+    }
+    .frac-box .frac-den {
+      display: block;
+      padding: 2px 3px 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Header */
+    .studio-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #0D9488 100%);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lab-badge {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #F59E0B;
+      color: #FDE68A;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .lab-title-wrap h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .lab-title-wrap p {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ctrl-btn:hover, .lang-select:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .lang-select option {
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      max-width: 1360px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1360px;
+      margin: 14px auto 32px;
+      padding: 0 16px;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout Grids */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .pill.teal {
+      background: rgba(13, 148, 136, 0.14);
+      color: var(--secondary);
+    }
+    .pill.amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #D97706;
+    }
+
+    /* Interactive Stage Containers */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    @media (max-width: 600px) {
+      .stage-wrap {
+        height: 330px;
+      }
+    }
+    .stage-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .stage-overlay-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #F8FAFC;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    /* Animation Player Bar */
+    .player-bar {
+      margin-top: 12px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .player-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .p-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .p-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .step-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-dot.active {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+    .step-caption {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border-left: 4px solid var(--secondary);
+    }
+
+    /* Sliders & Controls */
+    .control-group {
+      margin-bottom: 12px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .val-chip {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-btn {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card-alt);
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-item input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Metrics & Formula Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 540px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .metric-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .metric-box .m-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .metric-box .m-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .calc-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .calc-card h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    /* Secondary Visual Model: Interactive Unit Tile Grid (5th grade area S = a * b) */
+    .tile-grid-wrap {
+      width: 100%;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .tile-matrix {
+      display: grid;
+      gap: 3px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .unit-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.16);
+      color: var(--text);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .unit-tile:hover {
+      transform: scale(1.06);
+    }
+    .unit-tile.highlighted {
+      background: #F59E0B;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    /* Theory, Experiment, Tasks, Assessment, Teacher */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    .theorem-box {
+      background: var(--card-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .theorem-box.teal {
+      border-left-color: var(--secondary);
+    }
+    .theorem-box.amber {
+      border-left-color: var(--accent);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    table.data-table th {
+      background: var(--card-alt);
+      font-weight: 800;
+    }
+
+    .task-item, .quiz-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .num-input {
+      width: 110px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .feedback-msg {
+      margin-top: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .ok-text { color: var(--success); }
+    .err-text { color: var(--danger); }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt.selected {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.12);
+    }
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: rgba(22, 163, 74, 0.15);
+    }
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="lab-badge">MathKAA • LAB-073</span>
+        <div class="lab-title-wrap">
+          <h1 id="hdrTitle">Tuwrı tórtmúyeshlik (5, 8-klasslar)</h1>
+          <p id="hdrSubtitle">Tárepler, perimetr, maydan (5-klass) hám teń diagonallar qásiyeti (8-klass)</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="kaa">Qaraqalpaqsha (KAA)</option>
+          <option value="uz">O‘zbekcha (UZ)</option>
+          <option value="ru">Русский (RU)</option>
+        </select>
+        <button type="button" class="ctrl-btn" id="soundBtn">🔊 Dawıs: Ashıq</button>
+        <button type="button" class="ctrl-btn" id="themeBtn">🌓 Tema</button>
+        <button type="button" class="ctrl-btn" id="resetBtn">↺ Qayta tiklew</button>
+        <button type="button" class="ctrl-btn" id="fsBtn">⛶ Tolıq ekran</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 6 Studio Tabs -->
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="theory" id="tabTheory">📘 Teoriya</button>
+    <button type="button" class="tab-btn" data-tab="simulation" id="tabSim">📐 Simulyaciya</button>
+    <button type="button" class="tab-btn" data-tab="experiment" id="tabExp">🧪 Tájiriybe</button>
+    <button type="button" class="tab-btn" data-tab="tasks" id="tabTasks">🧩 Shınıǵıwlar</button>
+    <button type="button" class="tab-btn" data-tab="assessment" id="tabAssess">✅ Bahalaw</button>
+    <button type="button" class="tab-btn" data-tab="teacher" id="tabTeacher">👩‍🏫 Muǵallim ushın</button>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- 1. THEORY TAB -->
+    <section id="panel-theory" class="tab-panel active">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="thDefTitle">1. Tuwrı tórtmúyeshliktiń anıqlaması (5-klass)</h2>
+            <span class="pill" id="thPill1">5-klass • Perimetr hám Maydan</span>
+          </div>
+          <div class="theorem-box">
+            <p id="thDefText"><strong>Anıqlama:</strong> Barlıq múyeshleri tuwrı (<em>90°</em>) bolǵan tórtmúyeshlikke (yamasa parallelogrammǵa) <strong>tuwrı tórtmúyeshlik</strong> delinedi: <em>∠A = ∠B = ∠C = ∠D = 90°</em>.</p>
+          </div>
+          <div class="theorem-box teal">
+            <p id="thProp1"><strong>Perimetr hám maydan (5-klass):</strong> Qarama-qarsı tárepleri teń: uzınlıǵı <em>AB = DC = a</em>, eni <em>AD = BC = b</em>.<br>• <strong>Perimetr:</strong> <em>P = 2(a + b) = 2a + 2b</em>.<br>• <strong>Maydan:</strong> <em>S = a · b</em> (<em>1 × 1</em> birlik kvadratlar sanı). Bunnan: <em>a =</em> <span class="frac-box"><span class="frac-num">S</span><span class="frac-den">b</span></span> hám <em>b =</em> <span class="frac-box"><span class="frac-num">S</span><span class="frac-den">a</span></span>.</p>
+          </div>
+          <div class="theorem-box amber">
+            <p id="thSquareNote"><strong>Arnawlı túri — Kvadrat:</strong> Eger tuwrı tórtmúyeshliktiń uzınlıǵı hám eni teń bolsa (<em>a = b</em>), ol <strong>kvadrat</strong> boladı: <em>P = 4a</em>, <em>S = a<sup>2</sup></em>.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="thDiagTitle">2. Diagonallardıń teńligi hám qásiyetleri (8-klass)</h2>
+            <span class="pill teal" id="thPill2">8-klass • Geometriya</span>
+          </div>
+          <div class="theorem-box">
+            <p id="thDiagProp"><strong>Tiykarǵı teorema:</strong> Tuwrı tórtmúyeshliktiń diagonalları <strong>óz-ara teń</strong> hám kesilisiw noqatında <strong>teń ekige bólinedi</strong>:<br><strong>AC = BD = d = √(a<sup>2</sup> + b<sup>2</sup>)</strong>,<br><em>AO = OC = BO = OD =</em> <span class="frac-box"><span class="frac-num">d</span><span class="frac-den">2</span></span>.</p>
+          </div>
+          <div class="theorem-box teal">
+            <p id="thIsoTriText"><strong>4 teń qaptallı úshmúyeshlik:</strong> Diagonallar tuwrı tórtmúyeshlikti maydanları teń bolǵan 4 úshmúyeshlikke bóledi, olardıń hárbiriniń maydanı: <em>S<sub>△</sub> =</em> <span class="frac-box"><span class="frac-num">S</span><span class="frac-den">4</span></span> = <span class="frac-box"><span class="frac-num">a · b</span><span class="frac-den">4</span></span>. Ár bir bólek (<em>△AOB</em>, <em>△BOC</em>, <em>△COD</em>, <em>△DOA</em>) <strong>teń qaptallı úshmúyeshlik</strong> boladı.</p>
+          </div>
+          <div class="theorem-box amber">
+            <p id="thCircleText"><strong>Sırtlay sızılǵan sheńber:</strong> <em>OA = OB = OC = OD = R</em> bolǵanlıqtan, tuwrı tórtmúyeshliktiń barlıq tórt tóbesi orayı <em>O</em> noqatında hám radiusı <em>R =</em> <span class="frac-box"><span class="frac-num">d</span><span class="frac-den">2</span></span> bolǵan sheńberde jatadı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIMULATION TAB -->
+    <section id="panel-simulation" class="tab-panel">
+      <div class="sim-grid">
+        <!-- Left Column: Interactive 2D Model + Step-by-Step Player + 5th Grade Unit Tile Grid -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="simStageTitle">GeoGebra-stilindegi 2D Tuwrı Tórtmúyeshlik Modeli</h2>
+              <span class="pill" id="shapeTypeBadge">Tuwrı tórtmúyeshlik (90°)</span>
+            </div>
+
+            <div class="stage-wrap" id="mainStageWrap">
+              <canvas id="rectStage"></canvas>
+              <div class="stage-overlay-badge" id="stageHint">C tóbesin súyrep uzınlıq a hám eni b ni ózgertiń</div>
+            </div>
+
+            <!-- 5-Step Animation Player -->
+            <div class="player-bar">
+              <div class="player-controls">
+                <div class="player-btns">
+                  <button type="button" class="p-btn" id="stepPrevBtn" title="Aldınǵı qádem">⏮</button>
+                  <button type="button" class="p-btn primary" id="playPauseBtn">▶ Baslaw</button>
+                  <button type="button" class="p-btn" id="stepNextBtn" title="Keyingi qádem">⏭</button>
+                </div>
+                <div class="step-dots" id="stepDots">
+                  <button type="button" class="step-dot active" data-step="0">1</button>
+                  <button type="button" class="step-dot" data-step="1">2</button>
+                  <button type="button" class="step-dot" data-step="2">3</button>
+                  <button type="button" class="step-dot" data-step="3">4</button>
+                  <button type="button" class="step-dot" data-step="4">5</button>
+                </div>
+                <select id="speedSelect" class="p-btn" aria-label="Animation speed">
+                  <option value="1800">0.75×</option>
+                  <option value="1200" selected>1×</option>
+                  <option value="700">1.5×</option>
+                </select>
+              </div>
+              <div class="step-caption" id="stepCaption">
+                1-qádem: Qarama-qarsı tárepler AB = DC = a hám AD = BC = b parallel hám teń qurıldı.
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Model 2: 5th Grade 1x1 Unit Square Tile Grid -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="tileModelTitle">5-klass modeli: Birlik kvadratlar panjarası (S = a · b)</h2>
+              <span class="pill teal" id="tileCountBadge">S = 8 × 6 = 48 birlik kvadrat</span>
+            </div>
+            <p id="tileHintText" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">
+              Kvadrat shaqmaqlarǵa basıp olardı belgileń — hár qatarda a dana, jámi b qatar bar!
+            </p>
+            <div class="tile-grid-wrap">
+              <div class="tile-matrix" id="tileMatrix"></div>
+              <div style="font-size:0.82rem; font-weight:700;" id="tileSelectedSummary">Belgilengen shaqmaqlar: 0 / 48</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Controls, Metrics & Stacked Fraction Cards -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="ctrlPanelTitle">Parametrler hám Tayın Úlgiler</h2>
+              <span class="pill amber" id="slidersPill">Slayderler</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="lblSideA">Uzınlıq a = AB = DC:</span>
+                <span class="val-chip" id="valA">8</span>
+              </div>
+              <input type="range" id="sliderA" min="2" max="12" step="1" value="8" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="lblSideB">Eni b = AD = BC:</span>
+                <span class="val-chip" id="valB">6</span>
+              </div>
+              <input type="range" id="sliderB" min="2" max="10" step="1" value="6" />
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-preset="pifagor34">Pifagor (4×3, d=5)</button>
+              <button type="button" class="preset-btn" data-preset="pifagor86">Klassik (8×6, d=10)</button>
+              <button type="button" class="preset-btn" data-preset="pifagor125">12×5 (d=13)</button>
+              <button type="button" class="preset-btn" data-preset="square">Kvadrat (6×6)</button>
+              <button type="button" class="preset-btn" data-preset="golden">Keń (10×4)</button>
+            </div>
+
+            <div class="toggle-grid">
+              <label class="toggle-item"><input type="checkbox" id="chkDiagonals" checked /> <span id="togDiag">Diagonallar AC = BD</span></label>
+              <label class="toggle-item"><input type="checkbox" id="chkRightAngles" checked /> <span id="togAngles">90° tuwrı múyeshler</span></label>
+              <label class="toggle-item"><input type="checkbox" id="chkCircle" /> <span id="togCircle">Sırtlay sızılǵan sheńber</span></label>
+              <label class="toggle-item"><input type="checkbox" id="chkGrid" checked /> <span id="togGrid">Koordinata torı</span></label>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="m-label" id="mPerimeterLbl">Perimetr P</div>
+                <div class="m-val" id="mPerimeter">28</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label" id="mAreaLbl">Maydan S</div>
+                <div class="m-val" id="mArea">48</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label" id="mDiagLbl">Diagonal d = AC = BD</div>
+                <div class="m-val" id="mDiag">10</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label" id="mHalfDiagLbl">Kesindi AO = R</div>
+                <div class="m-val" id="mHalfDiag">5</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label" id="mTriAreaLbl">Úshmúyeshlik S<sub>△</sub></div>
+                <div class="m-val" id="mTriArea">12</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label" id="mAnglesLbl">Múyeshler</div>
+                <div class="m-val">90° × 4</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Model 3: Stacked Fraction & Property Cards -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="inspectorTitle">Qásiyetler hám Bólshek Esaplaw Kartochkaları</h2>
+              <span class="pill" id="fracBadge">Alım / Bólim</span>
+            </div>
+            <div id="fractionCardsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIMENT TAB -->
+    <section id="panel-experiment" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="expTitle">Tájiriybe: Perimetr turaqlı bolǵanda qaysı tuwrı tórtmúyeshliktiń maydanı eń úlken?</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="p-btn primary" id="recordExpBtn">+ Házirgi jaǵdaydı jazıp alıw</button>
+            <button type="button" class="p-btn" id="clearExpBtn">Tazalaw</button>
+          </div>
+        </div>
+        <p id="expDesc" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;">
+          Perimetri <em>P = 20</em> bolıwı ushın <em>a + b = 10</em> shártin saqlap (máselen: 8×2, 7×3, 6×4, 5×5), Simulyaciya bóliminde ólshemlerdi ózgertiń hám nátiyjelerdi kestege jazıń!
+        </p>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>a</th>
+                <th>b</th>
+                <th>P = 2(a + b)</th>
+                <th>S = a · b</th>
+                <th>d = √(a² + b²)</th>
+                <th>AO = d / 2</th>
+                <th>S<sub>△</sub> = S / 4</th>
+              </tr>
+            </thead>
+            <tbody id="expTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TASKS TAB -->
+    <section id="panel-tasks" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="tasksTitle">Ámeliy shınıǵıwlar (5 hám 8-klasslar)</h2>
+          <span class="pill teal" id="tasksScorePill">0 / 4 orınlandı</span>
+        </div>
+        <div id="tasksList"></div>
+      </div>
+    </section>
+
+    <!-- 5. ASSESSMENT TAB -->
+    <section id="panel-assessment" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="assessTitle">Bilimdi tekseriw testi (5 soraw)</h2>
+          <button type="button" class="p-btn primary" id="submitQuizBtn">Nátiyjeni tekseriw</button>
+        </div>
+        <div id="quizContainer"></div>
+        <div id="quizResultBox" class="theorem-box" style="display:none; margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. TEACHER TAB -->
+    <section id="panel-teacher" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="teacherGuideTitle">Metodikalıq kórsetpe (5 hám 8-klasslar)</h2>
+            <span class="pill">LAB-073</span>
+          </div>
+          <p id="teacherGoalText" style="margin-bottom:10px;">
+            <strong>Tema:</strong> Tuwrı tórtmúyeshlik, onıń perimetri, maydanı hám diagonalları.<br>
+            <strong>Maqset:</strong> 5-klass oqıwshılarına birlik kvadratlar arqalı maydan (<em>S = a · b</em>) hám perimetr (<em>P = 2(a+b)</em>) túsinigin, al 8-klass oqıwshılarına diagonallardıń teńligi (<em>AC = BD = √(a² + b²)</em>), kesilisiw noqatında ekige bóliniwi (<span class="frac-box"><span class="frac-num">d</span><span class="frac-den">2</span></span>) hám sırtlay sızılǵan sheńber qásiyetin vizual kórsetiw.
+          </p>
+          <div class="theorem-box teal" id="teacherPlanBox">
+            <strong>Sabaq barısı usınısı (10–15 minut):</strong><br>1. 5-klass ushın: «Birlik kvadratlar panjarası»nda qatar hám baǵanalardı sanap <em>S = a · b</em> formulasın keltirip shıǵarıń.<br>2. 8-klass ushın: 5 qádemli animaciya pleyerin qosıp, <em>AC = BD</em> teńligin hám 4 teń qaptallı úshmúyeshlikti kórsetiń.<br>3. «Sırtlay sızılǵan sheńber» belgisin qosıp, <em>OA = OB = OC = OD = R</em> ekenin dálilleń.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="teacherReportTitle">Tekseriw esabatı (MathKAA Standard)</h2>
+            <span class="pill amber" id="teacherStdPill">UTF-8 • Oflayn</span>
+          </div>
+          <p id="teacherReportText" style="font-size:0.9rem;">
+            <strong>ID:</strong> LAB-073 — Tuwrı tórtmúyeshlik (5, 8-klasslar), avtor: Bayniyazov Abdikadir.<br><strong>Matematika hám bólshekler:</strong> <em>P = 2(a+b)</em>, <em>S = a·b</em>, <em>a = S/b</em>, <em>AC = BD = √(a² + b²)</em>, <em>AO = d/2</em>, <em>S<sub>△</sub> = S/4</em> hám .frac-box (alım/bólim) bólshekleri — <strong>PASS</strong>.<br><strong>Statikalıq oflayn / 6 vkladka / 3 til (kaa/uz/ru) / dawıs / pleyer:</strong> <strong>PASS</strong>.<br><strong>Brauzer / sensorlı ekran sınaǵı:</strong> <strong>NOT TESTED</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------- Safe Storage & URL / Host Hooks -------------------- */
+      const SafeStorage = {
+        get(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, val) {
+          try { window.localStorage.setItem(key, val); } catch (e) {}
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const initialLang = ["kaa", "uz", "ru"].includes(params.get("lang"))
+        ? params.get("lang")
+        : (SafeStorage.get("mathkaa_lang") || "kaa");
+      const initialTheme = ["light", "dark"].includes(params.get("theme"))
+        ? params.get("theme")
+        : (SafeStorage.get("mathkaa_theme") || "light");
+
+      /* -------------------- Web Audio Offline Sound Effects -------------------- */
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function playTone(freq, duration, type, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal || 0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (duration || 0.14));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.14));
+        } catch (e) {}
+      }
+
+      const SFX = {
+        click() { playTone(520, 0.08, "triangle", 0.05); },
+        step() { playTone(640, 0.11, "sine", 0.05); },
+        success() {
+          playTone(587.33, 0.11, "sine", 0.06);
+          setTimeout(() => playTone(880, 0.16, "sine", 0.06), 95);
+        },
+        error() { playTone(210, 0.18, "sawtooth", 0.05); }
+      };
+
+      /* -------------------- Fraction Helpers (Numerator over Denominator) -------------------- */
+      function fracHTML(num, den) {
+        return `<span class="frac-box"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+      }
+
+      function gcd(x, y) {
+        let a = Math.abs(Math.round(x));
+        let b = Math.abs(Math.round(y));
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      }
+
+      function formatExactDiv(num, den) {
+        if (num % den === 0) return String(num / den);
+        const g = gcd(num, den);
+        return fracHTML(num / g, den / g);
+      }
+
+      /* -------------------- Complete Trilingual Dictionary (kaa / uz / ru) -------------------- */
+      const I18N = {
+        kaa: {
+          docTitle: "LAB-073 — Tuwrı tórtmúyeshlik | MathKAA",
+          hdrTitle: "Tuwrı tórtmúyeshlik (5, 8-klasslar)",
+          hdrSubtitle: "Tárepler, perimetr, maydan (5-klass) hám teń diagonallar qásiyeti (8-klass)",
+          soundOn: "🔊 Dawıs: Ashıq",
+          soundOff: "🔇 Dawıs: Óshik",
+          themeBtn: "🌓 Tema",
+          resetBtn: "↺ Qayta tiklew",
+          fsBtn: "⛶ Tolıq ekran",
+          tabs: ["📘 Teoriya", "📐 Simulyaciya", "🧪 Tájiriybe", "🧩 Shınıǵıwlar", "✅ Bahalaw", "👩‍🏫 Muǵallim ushın"],
+          thDefTitle: "1. Tuwrı tórtmúyeshliktiń anıqlaması (5-klass)",
+          thPill1: "5-klass • Perimetr hám Maydan",
+          thDefText: `<strong>Anıqlama:</strong> Barlıq múyeshleri tuwrı (<em>90°</em>) bolǵan tórtmúyeshlikke (yamasa parallelogrammǵa) <strong>tuwrı tórtmúyeshlik</strong> delinedi: <em>∠A = ∠B = ∠C = ∠D = 90°</em>.`,
+          thProp1: `<strong>Perimetr hám maydan (5-klass):</strong> Qarama-qarsı tárepleri teń: uzınlıǵı <em>AB = DC = a</em>, eni <em>AD = BC = b</em>.<br>• <strong>Perimetr:</strong> <em>P = 2(a + b) = 2a + 2b</em>.<br>• <strong>Maydan:</strong> <em>S = a · b</em> (<em>1 × 1</em> birlik kvadratlar sanı). Bunnan: <em>a =</em> ${fracHTML("S", "b")} hám <em>b =</em> ${fracHTML("S", "a")}.`,
+          thSquareNote: `<strong>Arnawlı túri — Kvadrat:</strong> Eger tuwrı tórtmúyeshliktiń uzınlıǵı hám eni teń bolsa (<em>a = b</em>), ol <strong>kvadrat</strong> boladı: <em>P = 4a</em>, <em>S = a<sup>2</sup></em>.`,
+          thDiagTitle: "2. Diagonallardıń teńligi hám qásiyetleri (8-klass)",
+          thPill2: "8-klass • Geometriya",
+          thDiagProp: `<strong>Tiykarǵı teorema:</strong> Tuwrı tórtmúyeshliktiń diagonalları <strong>óz-ara teń</strong> hám kesilisiw noqatında <strong>teń ekige bólinedi</strong>:<br><strong>AC = BD = d = √(a<sup>2</sup> + b<sup>2</sup>)</strong>,<br><em>AO = OC = BO = OD =</em> ${fracHTML("d", 2)}.`,
+          thIsoTriText: `<strong>4 teń qaptallı úshmúyeshlik:</strong> Diagonallar tuwrı tórtmúyeshlikti maydanları teń bolǵan 4 úshmúyeshlikke bóledi, olardıń hárbiriniń maydanı: <em>S<sub>△</sub> =</em> ${fracHTML("S", 4)} = ${fracHTML("a · b", 4)}. Ár bir bólek (<em>△AOB</em>, <em>△BOC</em>, <em>△COD</em>, <em>△DOA</em>) <strong>teń qaptallı úshmúyeshlik</strong> boladı.`,
+          thCircleText: `<strong>Sırtlay sızılǵan sheńber:</strong> <em>OA = OB = OC = OD = R</em> bolǵanlıqtan, tuwrı tórtmúyeshliktiń barlıq tórt tóbesi orayı <em>O</em> noqatında hám radiusı <em>R =</em> ${fracHTML("d", 2)} bolǵan sheńberde jatadı.`,
+          simStageTitle: "GeoGebra-stilindegi 2D Tuwrı Tórtmúyeshlik Modeli",
+          stageHint: "C tóbesin súyrep uzınlıq a hám eni b ni ózgertiń",
+          stepPrevTitle: "Aldınǵı qádem",
+          stepNextTitle: "Keyingi qádem",
+          play: "▶ Baslaw",
+          pause: "⏸ Toqtatıw",
+          tileModelTitle: "5-klass modeli: Birlik kvadratlar panjarası (S = a · b)",
+          tileCountBadgeFmt: (a, b, s) => `S = ${a} × ${b} = ${s} birlik kvadrat`,
+          tileHintText: "Kvadrat shaqmaqlarǵa basıp olardı belgileń — hár qatarda a dana, jámi b qatar bar!",
+          tileSelFmt: (sel, tot) => `Belgilengen shaqmaqlar: ${sel} / ${tot}`,
+          ctrlPanelTitle: "Parametrler hám Tayın Úlgiler",
+          slidersPill: "Slayderler",
+          lblSideA: "Uzınlıq a = AB = DC:",
+          lblSideB: "Eni b = AD = BC:",
+          presets: ["Pifagor (4×3, d=5)", "Klassik (8×6, d=10)", "12×5 (d=13)", "Kvadrat (6×6)", "Keń (10×4)"],
+          toggles: ["Diagonallar AC = BD", "90° tuwrı múyeshler", "Sırtlay sızılǵan sheńber", "Koordinata torı"],
+          mPerimeterLbl: "Perimetr P",
+          mAreaLbl: "Maydan S",
+          mDiagLbl: "Diagonal d = AC = BD",
+          mHalfDiagLbl: "Kesindi AO = R",
+          mTriAreaLbl: "Úshmúyeshlik S<sub>△</sub>",
+          mAnglesLbl: "Múyeshler",
+          inspectorTitle: "Qásiyetler hám Bólshek Esaplaw Kartochkaları",
+          fracBadge: "Alım / Bólim",
+          card1Title: "1. Keri formulasınıń bólshek kórinisi (5-klass)",
+          card2Title: "2. Diagonallardıń teńligi hám kesilisiw noqatı O (8-klass)",
+          card3Title: "3. Diagonallar ajıratqan úshmúyeshliktiń maydan úlesi",
+          card4Title: "4. Tárepler qatnası hám perimetr úlesi",
+          types: {
+            square: "Kvadrat (a = b, 90° × 4)",
+            rect: "Tuwrı tórtmúyeshlik (90° × 4)"
+          },
+          steps: [
+            "1-qádem: Qarama-qarsı tárepler AB = DC = a hám AD = BC = b parallel hám teń qurıldı.",
+            "2-qádem: Barlıq tórt ishki múyesh tuwrı: ∠A = ∠B = ∠C = ∠D = 90°.",
+            "3-qádem: AC hám BD diagonalları qurıldı — olar óz-ara teń: AC = BD = √(a² + b²).",
+            "4-qádem: Diagonallar O noqatında kesilisip, 4 teń kesindige bólinedi: AO = OC = BO = OD = d/2.",
+            "5-qádem: Maydan S = a · b, perimetr P = 2(a + b) hám sırtlay sızılǵan sheńber radiusı R = d/2 tekserildi."
+          ],
+          expTitle: "Tájiriybe: Perimetr turaqlı bolǵanda qaysı tuwrı tórtmúyeshliktiń maydanı eń úlken?",
+          recordExpBtn: "+ Házirgi jaǵdaydı jazıp alıw",
+          clearExpBtn: "Tazalaw",
+          expDesc: "Perimetri P = 20 bolıwı ushın a + b = 10 shártin saqlap (máselen: 8×2, 7×3, 6×4, 5×5), Simulyaciya bóliminde ólshemlerdi ózgertiń hám nátiyjelerdi kestege jazıń!",
+          expEmpty: "Házirshe jazba joq — joqarıdaǵı túymeni basıp eksperiment nátiyjesin qosıń.",
+          tasksTitle: "Ámeliy shınıǵıwlar (5 hám 8-klasslar)",
+          tasksScoreFmt: (done, total) => `${done} / ${total} orınlandı`,
+          taskPlaceholder: "Juwap...",
+          taskCheckBtn: "Tekseriw",
+          taskEmptyErr: "Sanlı juwap kiritiń!",
+          taskOkPrefix: "✓ Durıs! ",
+          taskErrPrefix: "✗ Qáte. Másláhát: ",
+          tasks: [
+            {
+              id: "t1",
+              q: "1-tapsırma (5-klass): Uzınlıǵı <em>a = 9 sm</em> hám eni <em>b = 4 sm</em> bolǵan tuwrı tórtmúyeshliktiń perimetri <em>P</em> neshe sm?",
+              ans: 26,
+              hint: "P = 2(a + b) = 2(9 + 4) = 26."
+            },
+            {
+              id: "t2",
+              q: `2-tapsırma (5-klass): Maydanı <em>S = 54 sm²</em> hám uzınlıǵı <em>a = 9 sm</em> bolǵan tuwrı tórtmúyeshliktiń eni <em>b =</em> ${fracHTML("S", "a")} neshe sm?`,
+              ans: 6,
+              hint: "b = 54 ÷ 9 = 6 sm."
+            },
+            {
+              id: "t3",
+              q: "3-tapsırma (8-klass): Tárepleri <em>a = 8 sm</em> hám <em>b = 6 sm</em> bolǵan tuwrı tórtmúyeshliktiń <em>BD</em> diagonalı neshe sm?",
+              ans: 10,
+              hint: "AC = BD = √(8² + 6²) = √(64 + 36) = √100 = 10."
+            },
+            {
+              id: "t4",
+              q: `4-tapsırma (8-klass): Tuwrı tórtmúyeshliktiń AC diagonalı <em>14 sm</em> bolsa, kesilisiw noqatı O ǵa shekemgi <em>BO =</em> ${fracHTML("AC", 2)} kesindisi neshe sm?`,
+              ans: 7,
+              hint: "AC = BD = 14 sm, sonlıqtan BO = 14 ÷ 2 = 7 sm."
+            }
+          ],
+          assessTitle: "Bilimdi tekseriw testi (5 soraw)",
+          submitQuizBtn: "Nátiyjeni tekseriw",
+          quizResultFmt: (score, total, pct) => `<strong>Nátiyje:</strong> ${score} / ${total} (${pct}%) — ${score >= 4 ? "Júdá jaqsı!" : "Teoriya bólimin jáne bir ret kórip shıǵıń."}`,
+          quiz: [
+            {
+              q: "1. Tuwrı tórtmúyeshliktiń diagonalları ushın qaysı tastıyıqlaw hár dayım durıs?",
+              opts: [
+                "Olar óz-ara teń (AC = BD) hám kesilisiw noqatında ekige bólinedi",
+                "Olar hár dayım perpendikulyar (AC ⊥ BD)",
+                "Birewi ekinshisinen eki ese uzın"
+              ],
+              correct: 0
+            },
+            {
+              q: "2. Maydanı S hám eni b bolǵan tuwrı tórtmúyeshliktiń uzınlıǵı a qanday tabıladı?",
+              opts: [
+                `a = ${fracHTML("S", "b")}`,
+                `a = ${fracHTML("b", "S")}`,
+                `a = ${fracHTML("S", "2b")}`
+              ],
+              correct: 0
+            },
+            {
+              q: "3. Diagonallar tuwrı tórtmúyeshlikti 4 úshmúyeshlikke bólse, hárbir úshmúyeshlik maydanı pútkil maydannıń qanday bólegine teń?",
+              opts: [
+                `${fracHTML(1, 2)}`,
+                `${fracHTML(1, 3)}`,
+                `${fracHTML(1, 4)}`
+              ],
+              correct: 2
+            },
+            {
+              q: "4. Tárepleri a = 3 sm hám b = 4 sm bolǵan tuwrı tórtmúyeshliktiń sırtlay sızılǵan sheńberiniń radiusı R neshe sm?",
+              opts: [
+                `R = ${fracHTML(5, 2)} = 2.5 sm`,
+                "R = 5 sm",
+                "R = 7 sm"
+              ],
+              correct: 0
+            },
+            {
+              q: "5. Perimetri P = 24 sm bolǵan barlıq tuwrı tórtmúyeshlikler ishinen qaysısınıń maydanı eń úlken?",
+              opts: [
+                "10 × 2 (S = 20 sm²)",
+                "8 × 4 (S = 32 sm²)",
+                "6 × 6 kvadrat (S = 36 sm²)"
+              ],
+              correct: 2
+            }
+          ],
+          teacherGuideTitle: "Metodikalıq kórsetpe (5 hám 8-klasslar)",
+          teacherGoalText: `<strong>Tema:</strong> Tuwrı tórtmúyeshlik, onıń perimetri, maydanı hám diagonalları.<br><strong>Maqset:</strong> 5-klass oqıwshılarına birlik kvadratlar arqalı maydan (<em>S = a · b</em>) hám perimetr (<em>P = 2(a+b)</em>) túsinigin, al 8-klass oqıwshılarına diagonallardıń teńligi (<em>AC = BD = √(a² + b²)</em>), kesilisiw noqatında ekige bóliniwi (${fracHTML("d", 2)}) hám sırtlay sızılǵan sheńber qásiyetin vizual kórsetiw.`,
+          teacherPlanBox: `<strong>Sabaq barısı usınısı (10–15 minut):</strong><br>1. 5-klass ushın: «Birlik kvadratlar panjarası»nda qatar hám baǵanalardı sanap <em>S = a · b</em> formulasın keltirip shıǵarıń.<br>2. 8-klass ushın: 5 qádemli animaciya pleyerin qosıp, <em>AC = BD</em> teńligin hám 4 teń qaptallı úshmúyeshlikti kórsetiń.<br>3. «Sırtlay sızılǵan sheńber» belgisin qosıp, <em>OA = OB = OC = OD = R</em> ekenin dálilleń.`,
+          teacherReportTitle: "Tekseriw esabatı (MathKAA Standard)",
+          teacherStdPill: "UTF-8 • Oflayn",
+          teacherReportText: `<strong>ID:</strong> LAB-073 — Tuwrı tórtmúyeshlik (5, 8-klasslar), avtor: Bayniyazov Abdikadir.<br><strong>Matematika hám bólshekler:</strong> <em>P = 2(a+b)</em>, <em>S = a·b</em>, <em>a = ${fracHTML("S", "b")}</em>, <em>AC = BD = √(a² + b²)</em>, <em>AO = ${fracHTML("d", 2)}</em>, <em>S<sub>△</sub> = ${fracHTML("S", 4)}</em> hám .frac-box (alım/bólim) bólshekleri — <strong>PASS</strong>.<br><strong>Statikalıq oflayn / 6 vkladka / 3 til (kaa/uz/ru) / dawıs / pleyer:</strong> <strong>PASS</strong>.<br><strong>Brauzer / sensorlı ekran sınaǵı:</strong> <strong>NOT TESTED</strong>.`,
+          toastReset: "Standart parametrler qayta tiklendi",
+          toastRecorded: "Tájiriybe qatarı kestege qosıldı"
+        },
+        uz: {
+          docTitle: "LAB-073 — To‘g‘ri to‘rtburchak | MathKAA",
+          hdrTitle: "To‘g‘ri to‘rtburchak (5, 8-sinflar)",
+          hdrSubtitle: "Tomonlar, perimetr, yuza (5-sinf) va teng diagonallar xossasi (8-sinf)",
+          soundOn: "🔊 Ovoz: Yoqilgan",
+          soundOff: "🔇 Ovoz: O‘chiq",
+          themeBtn: "🌓 Mavzu",
+          resetBtn: "↺ Tiklash",
+          fsBtn: "⛶ To‘liq ekran",
+          tabs: ["📘 Nazariya", "📐 Simulyatsiya", "🧪 Tajriba", "🧩 Mashqlar", "✅ Baholash", "👩‍🏫 O‘qituvchi uchun"],
+          thDefTitle: "1. To‘g‘ri to‘rtburchakning ta’rifi (5-sinf)",
+          thPill1: "5-sinf • Perimetr va Yuza",
+          thDefText: `<strong>Ta’rif:</strong> Barcha burchaklari to‘g‘ri (<em>90°</em>) bo‘lgan to‘rtburchakka (yoki parallelogrammga) <strong>to‘g‘ri to‘rtburchak</strong> deyiladi: <em>∠A = ∠B = ∠C = ∠D = 90°</em>.`,
+          thProp1: `<strong>Perimetr va yuza (5-sinf):</strong> Qarama-qarshi tomonlari teng: uzunligi <em>AB = DC = a</em>, eni <em>AD = BC = b</em>.<br>• <strong>Perimetr:</strong> <em>P = 2(a + b) = 2a + 2b</em>.<br>• <strong>Yuza:</strong> <em>S = a · b</em> (<em>1 × 1</em> birlik kvadratlar soni). Bundan: <em>a =</em> ${fracHTML("S", "b")} va <em>b =</em> ${fracHTML("S", "a")}.`,
+          thSquareNote: `<strong>Maxsus turi — Kvadrat:</strong> Agar to‘g‘ri to‘rtburchakning uzunligi va eni teng bo‘lsa (<em>a = b</em>), u <strong>kvadrat</strong> bo‘ladi: <em>P = 4a</em>, <em>S = a<sup>2</sup></em>.`,
+          thDiagTitle: "2. Diagonallarning tengligi va xossalari (8-sinf)",
+          thPill2: "8-sinf • Geometriya",
+          thDiagProp: `<strong>Asosiy teorema:</strong> To‘g‘ri to‘rtburchakning diagonallari <strong>o‘zaro teng</strong> va kesishish nuqtasida <strong>teng ikkiga bo‘linadi</strong>:<br><strong>AC = BD = d = √(a<sup>2</sup> + b<sup>2</sup>)</strong>,<br><em>AO = OC = BO = OD =</em> ${fracHTML("d", 2)}.`,
+          thIsoTriText: `<strong>4 teng yonli uchburchak:</strong> Diagonallar to‘g‘ri to‘rtburchakni yuzlari teng bo‘lgan 4 uchburchakka ajratadi, ularning har birining yuzi: <em>S<sub>△</sub> =</em> ${fracHTML("S", 4)} = ${fracHTML("a · b", 4)}. Har bir bo‘lak (<em>△AOB</em>, <em>△BOC</em>, <em>△COD</em>, <em>△DOA</em>) <strong>teng yonli uchburchak</strong> bo‘ladi.`,
+          thCircleText: `<strong>Tashqi chizilgan aylana:</strong> <em>OA = OB = OC = OD = R</em> bo‘lgani uchun to‘g‘ri to‘rtburchakning barcha to‘rt uchi markazi <em>O</em> nuqtada va radiusi <em>R =</em> ${fracHTML("d", 2)} bo‘lgan aylanada yotadi.`,
+          simStageTitle: "GeoGebra uslubidagi 2D To‘g‘ri To‘rtburchak Modeli",
+          stageHint: "C uchini sudrab uzunlik a va eni b ni o‘zgartiring",
+          stepPrevTitle: "Oldingi qadam",
+          stepNextTitle: "Keyingi qadam",
+          play: "▶ Boshlash",
+          pause: "⏸ Pauza",
+          tileModelTitle: "5-sinf modeli: Birlik kvadratlar panjarasi (S = a · b)",
+          tileCountBadgeFmt: (a, b, s) => `S = ${a} × ${b} = ${s} birlik kvadrat`,
+          tileHintText: "Kvadrat katakchalarga bosib ularni belgilang — har qatorda a ta, jami b qator bor!",
+          tileSelFmt: (sel, tot) => `Belgilangan kataklar: ${sel} / ${tot}`,
+          ctrlPanelTitle: "Parametrlar va Tayyor Namunalar",
+          slidersPill: "Slayderlar",
+          lblSideA: "Uzunlik a = AB = DC:",
+          lblSideB: "Eni b = AD = BC:",
+          presets: ["Pifagor (4×3, d=5)", "Klassik (8×6, d=10)", "12×5 (d=13)", "Kvadrat (6×6)", "Keng (10×4)"],
+          toggles: ["Diagonallar AC = BD", "90° to‘g‘ri burchaklar", "Tashqi chizilgan aylana", "Koordinata to‘ri"],
+          mPerimeterLbl: "Perimetr P",
+          mAreaLbl: "Yuza S",
+          mDiagLbl: "Diagonal d = AC = BD",
+          mHalfDiagLbl: "Kesma AO = R",
+          mTriAreaLbl: "Uchburchak S<sub>△</sub>",
+          mAnglesLbl: "Burchaklar",
+          inspectorTitle: "Xossalar va Kasrli Hisoblash Kartochkalari",
+          fracBadge: "Surat / Maxraj",
+          card1Title: "1. Teskari formulalarning kasr ko‘rinishi (5-sinf)",
+          card2Title: "2. Diagonallarning tengligi va kesishish nuqtasi O (8-sinf)",
+          card3Title: "3. Diagonallar ajratgan uchburchakning yuza ulushi",
+          card4Title: "4. Tomonlar nisbati va perimetr ulushi",
+          types: {
+            square: "Kvadrat (a = b, 90° × 4)",
+            rect: "To‘g‘ri to‘rtburchak (90° × 4)"
+          },
+          steps: [
+            "1-qadam: Qarama-qarshi tomonlar AB = DC = a va AD = BC = b parallel va teng qurildi.",
+            "2-qadam: Barcha to‘rt ichki burchak to‘g‘ri: ∠A = ∠B = ∠C = ∠D = 90°.",
+            "3-qadam: AC va BD diagonallari qurildi — ular o‘zaro teng: AC = BD = √(a² + b²).",
+            "4-qadam: Diagonallar O nuqtada kesishib, 4 teng kesmaga bo‘linadi: AO = OC = BO = OD = d/2.",
+            "5-qadam: Yuza S = a · b, perimetr P = 2(a + b) va tashqi chizilgan aylana radiusi R = d/2 tekshirildi."
+          ],
+          expTitle: "Tajriba: Perimetr o‘zgarmas bo‘lganda qaysi to‘g‘ri to‘rtburchakning yuzi eng katta?",
+          recordExpBtn: "+ Hozirgi holatni yozib olish",
+          clearExpBtn: "Tozalash",
+          expDesc: "Perimetri P = 20 bo‘lishi uchun a + b = 10 shartini saqlab (masalan: 8×2, 7×3, 6×4, 5×5), Simulyatsiya bo‘limida o‘lchamlarni o‘zgartiring va natijalarni jadvalga yozing!",
+          expEmpty: "Hozircha yozuv yo‘q — yuqoridagi tugmani bosib tajriba natijasini qo‘shing.",
+          tasksTitle: "Amaliy mashqlar (5 va 8-sinflar)",
+          tasksScoreFmt: (done, total) => `${done} / ${total} bajarildi`,
+          taskPlaceholder: "Javob...",
+          taskCheckBtn: "Tekshirish",
+          taskEmptyErr: "Sonli javob kiriting!",
+          taskOkPrefix: "✓ To‘g‘ri! ",
+          taskErrPrefix: "✗ Xato. Maslahat: ",
+          tasks: [
+            {
+              id: "t1",
+              q: "1-topshiriq (5-sinf): Uzunligi <em>a = 9 sm</em> va eni <em>b = 4 sm</em> bo‘lgan to‘g‘ri to‘rtburchakning perimetri <em>P</em> necha sm?",
+              ans: 26,
+              hint: "P = 2(a + b) = 2(9 + 4) = 26."
+            },
+            {
+              id: "t2",
+              q: `2-topshiriq (5-sinf): Yuzi <em>S = 54 sm²</em> va uzunligi <em>a = 9 sm</em> bo‘lgan to‘g‘ri to‘rtburchakning eni <em>b =</em> ${fracHTML("S", "a")} necha sm?`,
+              ans: 6,
+              hint: "b = 54 ÷ 9 = 6 sm."
+            },
+            {
+              id: "t3",
+              q: "3-topshiriq (8-sinf): Tomonlari <em>a = 8 sm</em> va <em>b = 6 sm</em> bo‘lgan to‘g‘ri to‘rtburchakning <em>BD</em> diagonali necha sm?",
+              ans: 10,
+              hint: "AC = BD = √(8² + 6²) = √(64 + 36) = √100 = 10."
+            },
+            {
+              id: "t4",
+              q: `4-topshiriq (8-sinf): To‘g‘ri to‘rtburchakning AC diagonali <em>14 sm</em> bo‘lsa, kesishish nuqtasi O gacha bo‘lgan <em>BO =</em> ${fracHTML("AC", 2)} kesmasi necha sm?`,
+              ans: 7,
+              hint: "AC = BD = 14 sm, shuning uchun BO = 14 ÷ 2 = 7 sm."
+            }
+          ],
+          assessTitle: "Bilimni tekshirish testi (5 savol)",
+          submitQuizBtn: "Natijani tekshirish",
+          quizResultFmt: (score, total, pct) => `<strong>Natija:</strong> ${score} / ${total} (${pct}%) — ${score >= 4 ? "Juda yaxshi!" : "Nazariya bo‘limini yana bir bor ko‘rib chiqing."}`,
+          quiz: [
+            {
+              q: "1. To‘g‘ri to‘rtburchakning diagonallari uchun qaysi tasdiq har doim to‘g‘ri?",
+              opts: [
+                "Ular o‘zaro teng (AC = BD) va kesishish nuqtasida ikkiga bo‘linadi",
+                "Ular har doim perpendikulyar (AC ⊥ BD)",
+                "Biri ikkinchisidan ikki baravar uzun"
+              ],
+              correct: 0
+            },
+            {
+              q: "2. Yuzi S va eni b bo‘lgan to‘g‘ri to‘rtburchakning uzunligi a qanday topiladi?",
+              opts: [
+                `a = ${fracHTML("S", "b")}`,
+                `a = ${fracHTML("b", "S")}`,
+                `a = ${fracHTML("S", "2b")}`
+              ],
+              correct: 0
+            },
+            {
+              q: "3. Diagonallar to‘g‘ri to‘rtburchakni 4 uchburchakka ajratsa, har bir uchburchak yuzi butun yuzaning qanday qismiga teng?",
+              opts: [
+                `${fracHTML(1, 2)}`,
+                `${fracHTML(1, 3)}`,
+                `${fracHTML(1, 4)}`
+              ],
+              correct: 2
+            },
+            {
+              q: "4. Tomonlari a = 3 sm va b = 4 sm bo‘lgan to‘g‘ri to‘rtburchakka tashqi chizilgan aylananing radiusi R necha sm?",
+              opts: [
+                `R = ${fracHTML(5, 2)} = 2.5 sm`,
+                "R = 5 sm",
+                "R = 7 sm"
+              ],
+              correct: 0
+            },
+            {
+              q: "5. Perimetri P = 24 sm bo‘lgan barcha to‘g‘ri to‘rtburchaklar ichidan qaysi birining yuzi eng katta?",
+              opts: [
+                "10 × 2 (S = 20 sm²)",
+                "8 × 4 (S = 32 sm²)",
+                "6 × 6 kvadrat (S = 36 sm²)"
+              ],
+              correct: 2
+            }
+          ],
+          teacherGuideTitle: "Metodik ko‘rsatma (5 va 8-sinflar)",
+          teacherGoalText: `<strong>Mavzu:</strong> To‘g‘ri to‘rtburchak, uning perimetri, yuzi va diagonallari.<br><strong>Maqsad:</strong> 5-sinf o‘quvchilariga birlik kvadratlar orqali yuza (<em>S = a · b</em>) va perimetr (<em>P = 2(a+b)</em>) tushunchasini, 8-sinf o‘quvchilariga esa diagonallarning tengligi (<em>AC = BD = √(a² + b²)</em>), kesishish nuqtasida ikkiga bo‘linishi (${fracHTML("d", 2)}) hamda tashqi chizilgan aylana xossasini vizual ko‘rsatish.`,
+          teacherPlanBox: `<strong>Dars borishi tavsiyasi (10–15 daqiqa):</strong><br>1. 5-sinf uchun: «Birlik kvadratlar panjarasi»da qator va ustunlarni sanab <em>S = a · b</em> formulasini keltirib chiqaring.<br>2. 8-sinf uchun: 5 qadamli animatsiya pleyerini yoqib, <em>AC = BD</em> tengligini va 4 teng yonli uchburchakni ko‘rsating.<br>3. «Tashqi chizilgan aylana» belgisini yoqib, <em>OA = OB = OC = OD = R</em> ekanini isbotlang.`,
+          teacherReportTitle: "Tekshiruv hisoboti (MathKAA Standard)",
+          teacherStdPill: "UTF-8 • Oflayn",
+          teacherReportText: `<strong>ID:</strong> LAB-073 — To‘g‘ri to‘rtburchak (5, 8-sinflar), muallif: Bayniyazov Abdikadir.<br><strong>Matematika va kasrlar:</strong> <em>P = 2(a+b)</em>, <em>S = a·b</em>, <em>a = ${fracHTML("S", "b")}</em>, <em>AC = BD = √(a² + b²)</em>, <em>AO = ${fracHTML("d", 2)}</em>, <em>S<sub>△</sub> = ${fracHTML("S", 4)}</em> va .frac-box (surat/maxraj) kasrlari — <strong>PASS</strong>.<br><strong>Statik oflayn / 6 vkladka / 3 til (kaa/uz/ru) / ovoz / pleyer:</strong> <strong>PASS</strong>.<br><strong>Brauzer / sensorli ekran sinovi:</strong> <strong>NOT TESTED</strong>.`,
+          toastReset: "Standart parametrlar tiklandi",
+          toastRecorded: "Tajriba qatori jadvalga qo‘shildi"
+        },
+        ru: {
+          docTitle: "LAB-073 — Прямоугольник | MathKAA",
+          hdrTitle: "Прямоугольник (5, 8 классы)",
+          hdrSubtitle: "Стороны, периметр, площадь (5 класс) и равенство диагоналей (8 класс)",
+          soundOn: "🔊 Звук: Вкл",
+          soundOff: "🔇 Звук: Выкл",
+          themeBtn: "🌓 Тема",
+          resetBtn: "↺ Сброс",
+          fsBtn: "⛶ Полный экран",
+          tabs: ["📘 Теория", "📐 Симуляция", "🧪 Эксперимент", "🧩 Задания", "✅ Оценка", "👩‍🏫 Учителю"],
+          thDefTitle: "1. Определение прямоугольника (5 класс)",
+          thPill1: "5 класс • Периметр и Площадь",
+          thDefText: `<strong>Определение:</strong> Четырёхугольник (параллелограмм), у которого все углы прямые (<em>90°</em>), называется <strong>прямоугольником</strong>: <em>∠A = ∠B = ∠C = ∠D = 90°</em>.`,
+          thProp1: `<strong>Периметр и площадь (5 класс):</strong> Противоположные стороны равны: длина <em>AB = DC = a</em>, ширина <em>AD = BC = b</em>.<br>• <strong>Периметр:</strong> <em>P = 2(a + b) = 2a + 2b</em>.<br>• <strong>Площадь:</strong> <em>S = a · b</em> (число единичных квадратов <em>1 × 1</em>). Отсюда: <em>a =</em> ${fracHTML("S", "b")} и <em>b =</em> ${fracHTML("S", "a")}.`,
+          thSquareNote: `<strong>Частный случай — Квадрат:</strong> Если длина и ширина прямоугольника равны (<em>a = b</em>), он является <strong>квадратом</strong>: <em>P = 4a</em>, <em>S = a<sup>2</sup></em>.`,
+          thDiagTitle: "2. Равенство и свойства диагоналей (8 класс)",
+          thPill2: "8 класс • Геометрия",
+          thDiagProp: `<strong>Главная теорема:</strong> Диагонали прямоугольника <strong>равны</strong> и точкой пересечения <strong>делятся пополам</strong>:<br><strong>AC = BD = d = √(a<sup>2</sup> + b<sup>2</sup>)</strong>,<br><em>AO = OC = BO = OD =</em> ${fracHTML("d", 2)}.`,
+          thIsoTriText: `<strong>4 равнобедренных треугольника:</strong> Диагонали делят прямоугольник на 4 равновеликих треугольника площадью <em>S<sub>△</sub> =</em> ${fracHTML("S", 4)} = ${fracHTML("a · b", 4)} каждый. Каждый из них (<em>△AOB</em>, <em>△BOC</em>, <em>△COD</em>, <em>△DOA</em>) является <strong>равнобедренным треугольником</strong>.`,
+          thCircleText: `<strong>Описанная окружность:</strong> Так как <em>OA = OB = OC = OD = R</em>, все четыре вершины прямоугольника лежат на окружности с центром <em>O</em> и радиусом <em>R =</em> ${fracHTML("d", 2)}.`,
+          simStageTitle: "2D модель прямоугольника в стиле GeoGebra",
+          stageHint: "Перетаскивайте вершину C для изменения длины a и ширины b",
+          stepPrevTitle: "Предыдущий шаг",
+          stepNextTitle: "Следующий шаг",
+          play: "▶ Старт",
+          pause: "⏸ Пауза",
+          tileModelTitle: "Модель 5 класса: Сетка единичных квадратов (S = a · b)",
+          tileCountBadgeFmt: (a, b, s) => `S = ${a} × ${b} = ${s} ед. квадратов`,
+          tileHintText: "Нажимайте на квадратные клетки, чтобы выделить их — в каждом ряду a клеток, всего b рядов!",
+          tileSelFmt: (sel, tot) => `Выделено клеток: ${sel} / ${tot}`,
+          ctrlPanelTitle: "Параметры и готовые пресеты",
+          slidersPill: "Ползунки",
+          lblSideA: "Длина a = AB = DC:",
+          lblSideB: "Ширина b = AD = BC:",
+          presets: ["Пифагор (4×3, d=5)", "Классика (8×6, d=10)", "12×5 (d=13)", "Квадрат (6×6)", "Широкий (10×4)"],
+          toggles: ["Диагонали AC = BD", "Прямые углы 90°", "Описанная окружность", "Координатная сетка"],
+          mPerimeterLbl: "Периметр P",
+          mAreaLbl: "Площадь S",
+          mDiagLbl: "Диагональ d = AC = BD",
+          mHalfDiagLbl: "Отрезок AO = R",
+          mTriAreaLbl: "Треугольник S<sub>△</sub>",
+          mAnglesLbl: "Углы",
+          inspectorTitle: "Карточки свойств и расчётов с дробями",
+          fracBadge: "Числитель / Знаменатель",
+          card1Title: "1. Обратные формулы в виде дробей (5 класс)",
+          card2Title: "2. Равенство диагоналей и точка пересечения O (8 класс)",
+          card3Title: "3. Доля площади треугольника, образованного диагоналями",
+          card4Title: "4. Отношение сторон и доля периметра",
+          types: {
+            square: "Квадрат (a = b, 90° × 4)",
+            rect: "Прямоугольник (90° × 4)"
+          },
+          steps: [
+            "Шаг 1: Противоположные стороны AB = DC = a и AD = BC = b построены параллельными и равными.",
+            "Шаг 2: Все четыре внутренних угла прямые: ∠A = ∠B = ∠C = ∠D = 90°.",
+            "Шаг 3: Проведены диагонали AC и BD — они равны между собой: AC = BD = √(a² + b²).",
+            "Шаг 4: Диагонали пересекаются в точке O и делятся на 4 равных отрезка: AO = OC = BO = OD = d/2.",
+            "Шаг 5: Проверены площадь S = a · b, периметр P = 2(a + b) и радиус описанной окружности R = d/2."
+          ],
+          expTitle: "Эксперимент: У какого прямоугольника наибольшая площадь при постоянном периметре?",
+          recordExpBtn: "+ Записать текущее состояние",
+          clearExpBtn: "Очистить",
+          expDesc: "Чтобы периметр оставался равным P = 20, сохраняйте условие a + b = 10 (например: 8×2, 7×3, 6×4, 5×5), меняйте стороны в разделе «Симуляция» и записывайте результаты в таблицу!",
+          expEmpty: "Записей пока нет — нажмите кнопку выше, чтобы добавить строку эксперимента.",
+          tasksTitle: "Практические задания (5 и 8 классы)",
+          tasksScoreFmt: (done, total) => `Выполнено: ${done} из ${total}`,
+          taskPlaceholder: "Ответ...",
+          taskCheckBtn: "Проверить",
+          taskEmptyErr: "Введите числовой ответ!",
+          taskOkPrefix: "✓ Верно! ",
+          taskErrPrefix: "✗ Неверно. Подсказка: ",
+          tasks: [
+            {
+              id: "t1",
+              q: "Задание 1 (5 класс): Длина прямоугольника <em>a = 9 см</em>, ширина <em>b = 4 см</em>. Чему равен его периметр <em>P</em> (в см)?",
+              ans: 26,
+              hint: "P = 2(a + b) = 2(9 + 4) = 26."
+            },
+            {
+              id: "t2",
+              q: `Задание 2 (5 класс): Площадь прямоугольника <em>S = 54 см²</em>, длина <em>a = 9 см</em>. Чему равна ширина <em>b =</em> ${fracHTML("S", "a")} (в см)?`,
+              ans: 6,
+              hint: "b = 54 ÷ 9 = 6 см."
+            },
+            {
+              id: "t3",
+              q: "Задание 3 (8 класс): Стороны прямоугольника равны <em>a = 8 см</em> и <em>b = 6 см</em>. Чему равна диагональ <em>BD</em> (в см)?",
+              ans: 10,
+              hint: "AC = BD = √(8² + 6²) = √(64 + 36) = √100 = 10."
+            },
+            {
+              id: "t4",
+              q: `Задание 4 (8 класс): Диагональ AC прямоугольника равна <em>14 см</em>. Чему равна длина отрезка <em>BO =</em> ${fracHTML("AC", 2)} от вершины B до точки пересечения диагоналей O (в см)?`,
+              ans: 7,
+              hint: "AC = BD = 14 см, поэтому BO = 14 ÷ 2 = 7 см."
+            }
+          ],
+          assessTitle: "Тест для проверки знаний (5 вопросов)",
+          submitQuizBtn: "Проверить результат",
+          quizResultFmt: (score, total, pct) => `<strong>Результат:</strong> ${score} из ${total} (${pct}%) — ${score >= 4 ? "Отлично!" : "Рекомендуем повторить раздел «Теория»."}`,
+          quiz: [
+            {
+              q: "1. Какое утверждение о диагоналях прямоугольника всегда верно?",
+              opts: [
+                "Они равны (AC = BD) и точкой пересечения делятся пополам",
+                "Они всегда перпендикулярны (AC ⊥ BD)",
+                "Одна диагональ вдвое длиннее другой"
+              ],
+              correct: 0
+            },
+            {
+              q: "2. Как найти длину a прямоугольника по известной площади S и ширине b?",
+              opts: [
+                `a = ${fracHTML("S", "b")}`,
+                `a = ${fracHTML("b", "S")}`,
+                `a = ${fracHTML("S", "2b")}`
+              ],
+              correct: 0
+            },
+            {
+              q: "3. Диагонали делят прямоугольник на 4 треугольника. Какую часть площади прямоугольника составляет один такой треугольник?",
+              opts: [
+                `${fracHTML(1, 2)}`,
+                `${fracHTML(1, 3)}`,
+                `${fracHTML(1, 4)}`
+              ],
+              correct: 2
+            },
+            {
+              q: "4. Чему равен радиус R окружности, описанной около прямоугольника со сторонами a = 3 см и b = 4 см?",
+              opts: [
+                `R = ${fracHTML(5, 2)} = 2.5 см`,
+                "R = 5 см",
+                "R = 7 см"
+              ],
+              correct: 0
+            },
+            {
+              q: "5. Какой из прямоугольников с периметром P = 24 см имеет наибольшую площадь?",
+              opts: [
+                "10 × 2 (S = 20 см²)",
+                "8 × 4 (S = 32 см²)",
+                "Квадрат 6 × 6 (S = 36 см²)"
+              ],
+              correct: 2
+            }
+          ],
+          teacherGuideTitle: "Методические рекомендации (5 и 8 классы)",
+          teacherGoalText: `<strong>Тема:</strong> Прямоугольник, его периметр, площадь и диагонали.<br><strong>Цель:</strong> Наглядно показать учащимся 5 класса смысл площади (<em>S = a · b</em>) и периметра (<em>P = 2(a+b)</em>) через единичные квадраты, а учащимся 8 класса — равенство диагоналей (<em>AC = BD = √(a² + b²)</em>), деление их пополам в точке O (${fracHTML("d", 2)}) и свойство описанной окружности.`,
+          teacherPlanBox: `<strong>Рекомендуемый ход урока (10–15 минут):</strong><br>1. Для 5 класса: посчитайте ряды и столбцы в «Сетке единичных квадратов» и выведите формулу <em>S = a · b</em>.<br>2. Для 8 класса: запустите 5-шаговый анимационный плеер, демонстрируя равенство <em>AC = BD</em> и 4 равнобедренных треугольника.<br>3. Включите «Описанная окружность», чтобы наглядно показать <em>OA = OB = OC = OD = R</em>.`,
+          teacherReportTitle: "Отчёт проверки (MathKAA Standard)",
+          teacherStdPill: "UTF-8 • Офлайн",
+          teacherReportText: `<strong>ID:</strong> LAB-073 — Прямоугольник (5, 8 классы), автор: Байниязов Абдикадир.<br><strong>Математика и дроби:</strong> <em>P = 2(a+b)</em>, <em>S = a·b</em>, <em>a = ${fracHTML("S", "b")}</em>, <em>AC = BD = √(a² + b²)</em>, <em>AO = ${fracHTML("d", 2)}</em>, <em>S<sub>△</sub> = ${fracHTML("S", 4)}</em> и дроби .frac-box (числитель/знаменатель) — <strong>PASS</strong>.<br><strong>Статический офлайн / 6 вкладок / 3 языка (kaa/uz/ru) / звук / плеер:</strong> <strong>PASS</strong>.<br><strong>Проверка в браузере и на сенсорном экране:</strong> <strong>NOT TESTED</strong>.`,
+          toastReset: "Параметры сброшены по умолчанию",
+          toastRecorded: "Строка эксперимента добавлена в таблицу"
+        }
+      };
+
+      /* -------------------- State -------------------- */
+      const state = {
+        lang: initialLang,
+        theme: initialTheme,
+        a: 8,
+        b: 6,
+        showDiagonals: true,
+        showRightAngles: true,
+        showCircle: false,
+        showGrid: true,
+        animStep: 4,
+        playing: false,
+        timerId: null,
+        draggingC: false,
+        coordMap: null,
+        highlightedTiles: new Set(),
+        expRows: []
+      };
+
+      /* -------------------- DOM References -------------------- */
+      const rectStage = document.getElementById("rectStage");
+      const ctx = rectStage.getContext("2d");
+      const sliderA = document.getElementById("sliderA");
+      const sliderB = document.getElementById("sliderB");
+
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(box._t);
+        box._t = setTimeout(() => box.classList.remove("show"), 2200);
+      }
+
+      /* -------------------- Mathematical Computation -------------------- */
+      function computeGeometry() {
+        const a = state.a;
+        const b = state.b;
+        const perimeter = 2 * (a + b);
+        const area = a * b;
+        const dSq = a * a + b * b;
+        const d = Math.sqrt(dSq);
+        const isExactD = Math.abs(d - Math.round(d)) < 1e-6;
+        const halfD = d / 2;
+        const triArea = area / 4;
+
+        return {
+          a, b, perimeter, area,
+          dSq, d, isExactD, halfD, triArea
+        };
+      }
+
+      /* -------------------- Render Stacked Fraction Cards -------------------- */
+      function renderFractionCards(g) {
+        const dict = I18N[state.lang];
+        const dDisp = g.isExactD ? String(Math.round(g.d)) : `√${g.dSq} ≈ ${g.d.toFixed(2)}`;
+        const halfDDisp = g.isExactD
+          ? formatExactDiv(Math.round(g.d), 2)
+          : `${fracHTML(`√${g.dSq}`, 2)} ≈ ${g.halfD.toFixed(2)}`;
+
+        const triAreaFrac = formatExactDiv(g.area, 4);
+        const abGcd = gcd(g.a, g.b);
+        const ratioAB = fracHTML(g.a / abGcd, g.b / abGcd);
+        const sidePerimFrac = formatExactDiv(g.a, g.perimeter);
+
+        const html = `
+          <div class="calc-card">
+            <h4>${dict.card1Title}</h4>
+            <div>
+              <em>a =</em> ${fracHTML("S", "b")} = ${fracHTML(g.area, g.b)} = <strong>${g.a}</strong>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <em>b =</em> ${fracHTML("S", "a")} = ${fracHTML(g.area, g.a)} = <strong>${g.b}</strong>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <h4>${dict.card2Title}</h4>
+            <div>
+              <em>AC = BD = d = ${dDisp}</em>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <em>AO = OC = BO = OD =</em> ${fracHTML("d", 2)} = <strong>${halfDDisp}</strong>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <h4>${dict.card3Title}</h4>
+            <div>
+              <em>S<sub>△</sub> =</em> ${fracHTML("S", 4)} = ${fracHTML(g.area, 4)} = <strong>${triAreaFrac}</strong>
+              &nbsp;(${fracHTML(1, 4)} <em>S</em>)
+            </div>
+          </div>
+
+          <div class="calc-card" style="margin-bottom:0;">
+            <h4>${dict.card4Title}</h4>
+            <div>
+              ${fracHTML("a", "b")} = ${fracHTML(g.a, g.b)} = <strong>${ratioAB}</strong>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              ${fracHTML("a", "P")} = ${fracHTML(g.a, g.perimeter)} = <strong>${sidePerimFrac}</strong>
+            </div>
+          </div>
+        `;
+        document.getElementById("fractionCardsContainer").innerHTML = html;
+      }
+
+      /* -------------------- Render 5th-Grade Interactive Unit Tile Matrix -------------------- */
+      function renderTileMatrix(g) {
+        const dict = I18N[state.lang];
+        const matrix = document.getElementById("tileMatrix");
+        matrix.style.gridTemplateColumns = `repeat(${g.a}, minmax(0, 1fr))`;
+
+        // Remove out-of-range tile keys when a or b shrinks
+        const validKeys = new Set();
+        let cellsHTML = "";
+        let idx = 1;
+        for (let r = 0; r < g.b; r++) {
+          for (let c = 0; c < g.a; c++) {
+            const key = `${r}-${c}`;
+            validKeys.add(key);
+            const isSel = state.highlightedTiles.has(key);
+            cellsHTML += `<div class="unit-tile ${isSel ? "highlighted" : ""}" data-tile="${key}">${idx}</div>`;
+            idx++;
+          }
+        }
+        state.highlightedTiles.forEach((k) => { if (!validKeys.has(k)) state.highlightedTiles.delete(k); });
+
+        matrix.innerHTML = cellsHTML;
+        document.getElementById("tileCountBadge").textContent = dict.tileCountBadgeFmt(g.a, g.b, g.area);
+        document.getElementById("tileSelectedSummary").textContent = dict.tileSelFmt(state.highlightedTiles.size, g.area);
+
+        matrix.querySelectorAll(".unit-tile").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            const key = cell.dataset.tile;
+            if (state.highlightedTiles.has(key)) state.highlightedTiles.delete(key);
+            else state.highlightedTiles.add(key);
+            cell.classList.toggle("highlighted");
+            document.getElementById("tileSelectedSummary").textContent = I18N[state.lang].tileSelFmt(state.highlightedTiles.size, g.area);
+            SFX.click();
+          });
+        });
+      }
+
+      /* -------------------- 2D Stage Drawing -------------------- */
+      function resizeStage() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = rectStage.parentElement.getBoundingClientRect();
+        rectStage.width = Math.max(280, Math.floor(rect.width * dpr));
+        rectStage.height = Math.max(180, Math.floor(rect.height * dpr));
+        drawAll();
+      }
+
+      function drawStage(g) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = rectStage.width;
+        const h = rectStage.height;
+        const isDark = state.theme === "dark";
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Leave generous room around rectangle (including circumscribed circle if toggled)
+        const pad = state.showCircle ? Math.max(1.8, (g.d - Math.min(g.a, g.b)) / 2 + 1.2) : 1.8;
+        const minX = -pad;
+        const maxX = g.a + pad;
+        const minY = -pad;
+        const maxY = g.b + pad;
+
+        const scaleX = (w - 36 * dpr) / (maxX - minX);
+        const scaleY = (h - 36 * dpr) / (maxY - minY);
+        const scale = Math.min(scaleX, scaleY);
+
+        const offsetX = (w - (maxX - minX) * scale) / 2 - minX * scale;
+        const offsetY = h - (h - (maxY - minY) * scale) / 2 + minY * scale;
+
+        const toPx = (wx, wy) => ({
+          x: offsetX + wx * scale,
+          y: offsetY - wy * scale
+        });
+
+        state.coordMap = { scale, offsetX, offsetY, toPx };
+
+        // 1. Coordinate Grid
+        if (state.showGrid) {
+          ctx.strokeStyle = isDark ? "rgba(148,163,184,0.14)" : "rgba(100,116,139,0.16)";
+          ctx.lineWidth = 1 * dpr;
+          for (let gx = Math.floor(minX); gx <= Math.ceil(maxX); gx++) {
+            const p1 = toPx(gx, minY);
+            const p2 = toPx(gx, maxY);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+          for (let gy = Math.floor(minY); gy <= Math.ceil(maxY); gy++) {
+            const p1 = toPx(minX, gy);
+            const p2 = toPx(maxX, gy);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        const pA = toPx(0, 0);
+        const pB = toPx(g.a, 0);
+        const pC = toPx(g.a, g.b);
+        const pD = toPx(0, g.b);
+        const pO = toPx(g.a / 2, g.b / 2);
+
+        // Filled Interior
+        ctx.beginPath();
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.lineTo(pC.x, pC.y);
+        ctx.lineTo(pD.x, pD.y);
+        ctx.closePath();
+        ctx.fillStyle = isDark ? "rgba(37, 99, 235, 0.22)" : "rgba(37, 99, 235, 0.13)";
+        ctx.fill();
+
+        // Highlight one of the 4 isosceles triangles (△AOB) when step >= 3 and diagonals visible
+        if (state.showDiagonals && state.animStep >= 3) {
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.lineTo(pO.x, pO.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(245, 158, 11, 0.22)";
+          ctx.fill();
+        }
+
+        // Circumscribed Circle (Step 4 or checkbox)
+        if (state.showCircle && state.animStep >= 4) {
+          const radPx = g.halfD * scale;
+          ctx.save();
+          ctx.setLineDash([6 * dpr, 5 * dpr]);
+          ctx.strokeStyle = "#F59E0B";
+          ctx.lineWidth = 2 * dpr;
+          ctx.beginPath();
+          ctx.arc(pO.x, pO.y, radPx, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Right-angle 90° square markers at A, B, C, D (Step >= 1)
+        if (state.showRightAngles && state.animStep >= 1) {
+          const sq = 12 * dpr;
+          ctx.strokeStyle = "#F59E0B";
+          ctx.lineWidth = 1.8 * dpr;
+          // A (bottom-left)
+          ctx.strokeRect(pA.x, pA.y - sq, sq, sq);
+          // B (bottom-right)
+          ctx.strokeRect(pB.x - sq, pB.y - sq, sq, sq);
+          // C (top-right)
+          ctx.strokeRect(pC.x - sq, pC.y, sq, sq);
+          // D (top-left)
+          ctx.strokeRect(pD.x, pD.y, sq, sq);
+        }
+
+        // Diagonals AC = BD and midpoint O (Step >= 2)
+        if (state.showDiagonals && state.animStep >= 2) {
+          ctx.save();
+          ctx.setLineDash([7 * dpr, 5 * dpr]);
+          ctx.lineWidth = 2.3 * dpr;
+
+          ctx.strokeStyle = "#0D9488";
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pC.x, pC.y);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#7C3AED";
+          ctx.beginPath();
+          ctx.moveTo(pB.x, pB.y);
+          ctx.lineTo(pD.x, pD.y);
+          ctx.stroke();
+          ctx.restore();
+
+          // Center O
+          ctx.beginPath();
+          ctx.arc(pO.x, pO.y, 5 * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = "#F59E0B";
+          ctx.fill();
+          ctx.font = `bold ${13 * dpr}px sans-serif`;
+          ctx.fillStyle = isDark ? "#FDE68A" : "#B45309";
+          ctx.fillText("O", pO.x + 7 * dpr, pO.y - 6 * dpr);
+        }
+
+        // Sides AB & DC (blue) and AD & BC (teal)
+        ctx.lineWidth = 3.2 * dpr;
+        ctx.strokeStyle = "#2563EB";
+        ctx.beginPath();
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.moveTo(pD.x, pD.y);
+        ctx.lineTo(pC.x, pC.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#0D9488";
+        ctx.beginPath();
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pD.x, pD.y);
+        ctx.moveTo(pB.x, pB.y);
+        ctx.lineTo(pC.x, pC.y);
+        ctx.stroke();
+
+        // Side Labels
+        ctx.font = `bold ${13 * dpr}px sans-serif`;
+        ctx.fillStyle = isDark ? "#93C5FD" : "#1D4ED8";
+        ctx.fillText(`a = ${g.a}`, (pA.x + pB.x) / 2 - 16 * dpr, pA.y + 20 * dpr);
+        ctx.fillText(`a = ${g.a}`, (pD.x + pC.x) / 2 - 16 * dpr, pD.y - 10 * dpr);
+
+        ctx.fillStyle = isDark ? "#5EEAD4" : "#0F766E";
+        ctx.fillText(`b = ${g.b}`, pA.x - 42 * dpr, (pA.y + pD.y) / 2);
+        ctx.fillText(`b = ${g.b}`, pB.x + 10 * dpr, (pB.y + pC.y) / 2);
+
+        // Vertices A, B, C (draggable), D
+        const verts = [
+          { p: pA, name: "A", ox: -16, oy: 16, drag: false },
+          { p: pB, name: "B", ox: 8, oy: 16, drag: false },
+          { p: pC, name: "C", ox: 10, oy: -10, drag: true },
+          { p: pD, name: "D", ox: -16, oy: -10, drag: false }
+        ];
+        verts.forEach((v) => {
+          if (v.drag) {
+            ctx.beginPath();
+            ctx.arc(v.p.x, v.p.y, 12 * dpr, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(245, 158, 11, 0.28)";
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(v.p.x, v.p.y, (v.drag ? 6.5 : 5) * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = v.drag ? "#F59E0B" : "#0F172A";
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.stroke();
+
+          ctx.font = `bold ${14 * dpr}px sans-serif`;
+          ctx.fillStyle = isDark ? "#F8FAFC" : "#0F172A";
+          ctx.fillText(v.name, v.p.x + v.ox * dpr, v.p.y + v.oy * dpr);
+        });
+      }
+
+      /* -------------------- Update UI & Metrics -------------------- */
+      function drawAll() {
+        const g = computeGeometry();
+        const dict = I18N[state.lang];
+
+        document.getElementById("valA").textContent = g.a;
+        document.getElementById("valB").textContent = g.b;
+
+        document.getElementById("mPerimeter").textContent = g.perimeter;
+        document.getElementById("mArea").textContent = g.area;
+        document.getElementById("mDiag").textContent = g.isExactD ? Math.round(g.d) : g.d.toFixed(2);
+        document.getElementById("mHalfDiag").textContent = g.isExactD ? (g.d / 2) : g.halfD.toFixed(2);
+        document.getElementById("mTriArea").textContent = g.triArea;
+
+        document.getElementById("shapeTypeBadge").textContent = g.a === g.b ? dict.types.square : dict.types.rect;
+
+        document.getElementById("stepCaption").textContent = dict.steps[state.animStep];
+        document.querySelectorAll(".step-dot").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === state.animStep);
+        });
+
+        renderFractionCards(g);
+        renderTileMatrix(g);
+        drawStage(g);
+      }
+
+      /* -------------------- Pointer Drag on Vertex C -------------------- */
+      function handlePointerDown(clientX, clientY) {
+        if (!state.coordMap) return;
+        const rect = rectStage.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const pxX = (clientX - rect.left) * dpr;
+        const pxY = (clientY - rect.top) * dpr;
+
+        const pC = state.coordMap.toPx(state.a, state.b);
+        const dist = Math.hypot(pxX - pC.x, pxY - pC.y);
+        if (dist <= 28 * dpr) {
+          state.draggingC = true;
+        }
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (!state.draggingC || !state.coordMap) return;
+        const rect = rectStage.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const pxX = (clientX - rect.left) * dpr;
+        const pxY = (clientY - rect.top) * dpr;
+
+        const wx = Math.round((pxX - state.coordMap.offsetX) / state.coordMap.scale);
+        const wy = Math.round((state.coordMap.offsetY - pxY) / state.coordMap.scale);
+
+        const clampedA = Math.min(12, Math.max(2, wx));
+        const clampedB = Math.min(10, Math.max(2, wy));
+
+        if (clampedA !== state.a || clampedB !== state.b) {
+          state.a = clampedA;
+          state.b = clampedB;
+          sliderA.value = clampedA;
+          sliderB.value = clampedB;
+          drawAll();
+        }
+      }
+
+      function handlePointerUp() {
+        if (state.draggingC) {
+          state.draggingC = false;
+          SFX.click();
+        }
+      }
+
+      rectStage.addEventListener("mousedown", (e) => handlePointerDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => handlePointerMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", handlePointerUp);
+
+      rectStage.addEventListener("touchstart", (e) => {
+        if (e.touches[0]) handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      rectStage.addEventListener("touchmove", (e) => {
+        if (state.draggingC && e.touches[0]) {
+          e.preventDefault();
+          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      window.addEventListener("touchend", handlePointerUp);
+
+      /* -------------------- Sliders, Presets & Toggles -------------------- */
+      sliderA.addEventListener("input", () => { state.a = Number(sliderA.value); drawAll(); });
+      sliderB.addEventListener("input", () => { state.b = Number(sliderB.value); drawAll(); });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = btn.dataset.preset;
+          if (p === "pifagor34") { state.a = 4; state.b = 3; }
+          else if (p === "pifagor86") { state.a = 8; state.b = 6; }
+          else if (p === "pifagor125") { state.a = 12; state.b = 5; }
+          else if (p === "square") { state.a = 6; state.b = 6; }
+          else if (p === "golden") { state.a = 10; state.b = 4; }
+          sliderA.value = state.a;
+          sliderB.value = state.b;
+          SFX.click();
+          drawAll();
+        });
+      });
+
+      document.getElementById("chkDiagonals").addEventListener("change", (e) => { state.showDiagonals = e.target.checked; drawAll(); });
+      document.getElementById("chkRightAngles").addEventListener("change", (e) => { state.showRightAngles = e.target.checked; drawAll(); });
+      document.getElementById("chkCircle").addEventListener("change", (e) => { state.showCircle = e.target.checked; drawAll(); });
+      document.getElementById("chkGrid").addEventListener("change", (e) => { state.showGrid = e.target.checked; drawAll(); });
+
+      /* -------------------- 5-Step Animation Player -------------------- */
+      function stopAnimation() {
+        state.playing = false;
+        clearInterval(state.timerId);
+        document.getElementById("playPauseBtn").textContent = I18N[state.lang].play;
+      }
+
+      function startAnimation() {
+        state.playing = true;
+        document.getElementById("playPauseBtn").textContent = I18N[state.lang].pause;
+        const speed = Number(document.getElementById("speedSelect").value) || 1200;
+        clearInterval(state.timerId);
+        state.timerId = setInterval(() => {
+          state.animStep = (state.animStep + 1) % 5;
+          SFX.step();
+          drawAll();
+        }, speed);
+      }
+
+      document.getElementById("playPauseBtn").addEventListener("click", () => {
+        if (state.playing) stopAnimation();
+        else startAnimation();
+      });
+      document.getElementById("stepPrevBtn").addEventListener("click", () => {
+        stopAnimation();
+        state.animStep = (state.animStep + 4) % 5;
+        SFX.step();
+        drawAll();
+      });
+      document.getElementById("stepNextBtn").addEventListener("click", () => {
+        stopAnimation();
+        state.animStep = (state.animStep + 1) % 5;
+        SFX.step();
+        drawAll();
+      });
+      document.querySelectorAll(".step-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          stopAnimation();
+          state.animStep = Number(dot.dataset.step);
+          SFX.step();
+          drawAll();
+        });
+      });
+      document.getElementById("speedSelect").addEventListener("change", () => {
+        if (state.playing) startAnimation();
+      });
+
+      /* -------------------- Experiment Table -------------------- */
+      function renderExperimentTable() {
+        const d = I18N[state.lang];
+        const tbody = document.getElementById("expTableBody");
+        if (state.expRows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="color:var(--text-muted);">${d.expEmpty}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.expRows.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${r.a}</td>
+            <td>${r.b}</td>
+            <td>${r.perimeter}</td>
+            <td><strong>${r.area}</strong></td>
+            <td>${r.isExactD ? Math.round(r.d) : r.d.toFixed(2)}</td>
+            <td>${r.isExactD ? (r.d / 2) : r.halfD.toFixed(2)}</td>
+            <td>${r.triArea}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("recordExpBtn").addEventListener("click", () => {
+        const g = computeGeometry();
+        state.expRows.push(g);
+        renderExperimentTable();
+        SFX.success();
+        showToast(I18N[state.lang].toastRecorded);
+      });
+      document.getElementById("clearExpBtn").addEventListener("click", () => {
+        state.expRows = [];
+        renderExperimentTable();
+        SFX.click();
+      });
+
+      /* -------------------- Interactive Tasks Tab -------------------- */
+      const solvedTasks = new Set();
+
+      function renderTasks() {
+        const d = I18N[state.lang];
+        const box = document.getElementById("tasksList");
+        const prevValues = {};
+        d.tasks.forEach((t) => {
+          const oldInp = document.getElementById("inp-" + t.id);
+          if (oldInp) prevValues[t.id] = oldInp.value;
+        });
+
+        box.innerHTML = d.tasks.map((t) => `
+          <div class="task-item">
+            <div>${t.q}</div>
+            <div class="input-row">
+              <input type="number" class="num-input" id="inp-${t.id}" placeholder="${d.taskPlaceholder}" value="${prevValues[t.id] || ""}" />
+              <button type="button" class="p-btn primary" data-check="${t.id}">${d.taskCheckBtn}</button>
+            </div>
+            <div class="feedback-msg" id="fb-${t.id}">${solvedTasks.has(t.id) ? `<span class="ok-text">${d.taskOkPrefix}${t.hint}</span>` : ""}</div>
+          </div>
+        `).join("");
+
+        document.getElementById("tasksScorePill").textContent = d.tasksScoreFmt(solvedTasks.size, d.tasks.length);
+
+        box.querySelectorAll("[data-check]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const curD = I18N[state.lang];
+            const id = btn.dataset.check;
+            const task = curD.tasks.find((x) => x.id === id);
+            const rawVal = document.getElementById("inp-" + id).value;
+            const val = Number(rawVal);
+            const fb = document.getElementById("fb-" + id);
+            if (!Number.isFinite(val) || rawVal.trim() === "") {
+              fb.innerHTML = `<span class="err-text">${curD.taskEmptyErr}</span>`;
+              SFX.error();
+              return;
+            }
+            if (Math.abs(val - task.ans) < 0.01) {
+              fb.innerHTML = `<span class="ok-text">${curD.taskOkPrefix}${task.hint}</span>`;
+              solvedTasks.add(id);
+              document.getElementById("tasksScorePill").textContent = curD.tasksScoreFmt(solvedTasks.size, curD.tasks.length);
+              SFX.success();
+            } else {
+              fb.innerHTML = `<span class="err-text">${curD.taskErrPrefix}${task.hint}</span>`;
+              SFX.error();
+            }
+          });
+        });
+      }
+
+      /* -------------------- Assessment Quiz Tab -------------------- */
+      const quizAnswers = {};
+      let quizSubmitted = false;
+
+      function renderQuiz() {
+        const d = I18N[state.lang];
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = d.quiz.map((item, qi) => `
+          <div class="quiz-card" data-qi="${qi}">
+            <div style="font-weight:700; margin-bottom:6px;">${item.q}</div>
+            ${item.opts.map((opt, oi) => {
+              let cls = "quiz-opt";
+              if (quizSubmitted) {
+                if (oi === item.correct) cls += " correct";
+                else if (quizAnswers[qi] === oi) cls += " wrong";
+              } else if (quizAnswers[qi] === oi) {
+                cls += " selected";
+              }
+              return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}">${opt}</button>`;
+            }).join("")}
+          </div>
+        `).join("");
+
+        container.querySelectorAll(".quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            quizSubmitted = false;
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            quizAnswers[qi] = oi;
+            container.querySelectorAll(`.quiz-opt[data-qi="${qi}"]`).forEach((b) => {
+              b.classList.remove("selected", "correct", "wrong");
+            });
+            btn.classList.add("selected");
+            SFX.click();
+          });
+        });
+
+        if (quizSubmitted) {
+          let score = 0;
+          d.quiz.forEach((item, qi) => { if (quizAnswers[qi] === item.correct) score++; });
+          const resBox = document.getElementById("quizResultBox");
+          resBox.style.display = "block";
+          resBox.innerHTML = d.quizResultFmt(score, d.quiz.length, Math.round((score / d.quiz.length) * 100));
+        }
+      }
+
+      document.getElementById("submitQuizBtn").addEventListener("click", () => {
+        const d = I18N[state.lang];
+        quizSubmitted = true;
+        let score = 0;
+        d.quiz.forEach((item, qi) => {
+          const chosen = quizAnswers[qi];
+          document.querySelectorAll(`.quiz-opt[data-qi="${qi}"]`).forEach((btn) => {
+            const oi = Number(btn.dataset.oi);
+            btn.classList.remove("selected");
+            if (oi === item.correct) btn.classList.add("correct");
+            else if (oi === chosen) btn.classList.add("wrong");
+          });
+          if (chosen === item.correct) score++;
+        });
+        const resBox = document.getElementById("quizResultBox");
+        resBox.style.display = "block";
+        resBox.innerHTML = d.quizResultFmt(score, d.quiz.length, Math.round((score / d.quiz.length) * 100));
+        if (score >= 4) SFX.success();
+        else SFX.error();
+      });
+
+      /* -------------------- Tab Switching, Language, Theme, Reset & Fullscreen -------------------- */
+      function setTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + tabName));
+        if (tabName === "simulation") {
+          setTimeout(resizeStage, 30);
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          SFX.click();
+          setTab(btn.dataset.tab);
+        });
+      });
+
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        state.lang = lang;
+        SafeStorage.set("mathkaa_lang", lang);
+        document.documentElement.lang = lang;
+        document.getElementById("langSelect").value = lang;
+
+        const d = I18N[lang];
+        document.title = d.docTitle;
+        document.getElementById("hdrTitle").textContent = d.hdrTitle;
+        document.getElementById("hdrSubtitle").textContent = d.hdrSubtitle;
+        document.getElementById("soundBtn").textContent = soundEnabled ? d.soundOn : d.soundOff;
+        document.getElementById("themeBtn").textContent = d.themeBtn;
+        document.getElementById("resetBtn").textContent = d.resetBtn;
+        document.getElementById("fsBtn").textContent = d.fsBtn;
+
+        const tabIds = ["tabTheory", "tabSim", "tabExp", "tabTasks", "tabAssess", "tabTeacher"];
+        tabIds.forEach((id, idx) => { document.getElementById(id).textContent = d.tabs[idx]; });
+
+        // Theory tab
+        document.getElementById("thDefTitle").textContent = d.thDefTitle;
+        document.getElementById("thPill1").textContent = d.thPill1;
+        document.getElementById("thDefText").innerHTML = d.thDefText;
+        document.getElementById("thProp1").innerHTML = d.thProp1;
+        document.getElementById("thSquareNote").innerHTML = d.thSquareNote;
+        document.getElementById("thDiagTitle").textContent = d.thDiagTitle;
+        document.getElementById("thPill2").textContent = d.thPill2;
+        document.getElementById("thDiagProp").innerHTML = d.thDiagProp;
+        document.getElementById("thIsoTriText").innerHTML = d.thIsoTriText;
+        document.getElementById("thCircleText").innerHTML = d.thCircleText;
+
+        // Simulation tab
+        document.getElementById("simStageTitle").textContent = d.simStageTitle;
+        document.getElementById("stageHint").textContent = d.stageHint;
+        document.getElementById("stepPrevBtn").title = d.stepPrevTitle;
+        document.getElementById("stepNextBtn").title = d.stepNextTitle;
+        document.getElementById("playPauseBtn").textContent = state.playing ? d.pause : d.play;
+        document.getElementById("tileModelTitle").textContent = d.tileModelTitle;
+        document.getElementById("tileHintText").textContent = d.tileHintText;
+        document.getElementById("ctrlPanelTitle").textContent = d.ctrlPanelTitle;
+        document.getElementById("slidersPill").textContent = d.slidersPill;
+        document.getElementById("lblSideA").textContent = d.lblSideA;
+        document.getElementById("lblSideB").textContent = d.lblSideB;
+
+        document.querySelectorAll(".preset-btn").forEach((btn, i) => {
+          if (d.presets[i]) btn.textContent = d.presets[i];
+        });
+        const togIds = ["togDiag", "togAngles", "togCircle", "togGrid"];
+        togIds.forEach((id, i) => {
+          if (d.toggles[i]) document.getElementById(id).textContent = d.toggles[i];
+        });
+
+        document.getElementById("mPerimeterLbl").textContent = d.mPerimeterLbl;
+        document.getElementById("mAreaLbl").textContent = d.mAreaLbl;
+        document.getElementById("mDiagLbl").textContent = d.mDiagLbl;
+        document.getElementById("mHalfDiagLbl").textContent = d.mHalfDiagLbl;
+        document.getElementById("mTriAreaLbl").innerHTML = d.mTriAreaLbl;
+        document.getElementById("mAnglesLbl").textContent = d.mAnglesLbl;
+        document.getElementById("inspectorTitle").textContent = d.inspectorTitle;
+        document.getElementById("fracBadge").textContent = d.fracBadge;
+
+        // Experiment tab
+        document.getElementById("expTitle").textContent = d.expTitle;
+        document.getElementById("recordExpBtn").textContent = d.recordExpBtn;
+        document.getElementById("clearExpBtn").textContent = d.clearExpBtn;
+        document.getElementById("expDesc").textContent = d.expDesc;
+        renderExperimentTable();
+
+        // Tasks & Assessment tabs
+        document.getElementById("tasksTitle").textContent = d.tasksTitle;
+        renderTasks();
+        document.getElementById("assessTitle").textContent = d.assessTitle;
+        document.getElementById("submitQuizBtn").textContent = d.submitQuizBtn;
+        renderQuiz();
+
+        // Teacher tab
+        document.getElementById("teacherGuideTitle").textContent = d.teacherGuideTitle;
+        document.getElementById("teacherGoalText").innerHTML = d.teacherGoalText;
+        document.getElementById("teacherPlanBox").innerHTML = d.teacherPlanBox;
+        document.getElementById("teacherReportTitle").textContent = d.teacherReportTitle;
+        document.getElementById("teacherStdPill").textContent = d.teacherStdPill;
+        document.getElementById("teacherReportText").innerHTML = d.teacherReportText;
+
+        drawAll();
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme === "dark" ? "dark" : "light";
+        SafeStorage.set("mathkaa_theme", state.theme);
+        document.documentElement.setAttribute("data-theme", state.theme);
+        drawAll();
+      }
+
+      document.getElementById("langSelect").addEventListener("change", (e) => {
+        applyLanguage(e.target.value);
+        SFX.click();
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+        SFX.click();
+      });
+
+      document.getElementById("soundBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        const d = I18N[state.lang];
+        document.getElementById("soundBtn").textContent = soundEnabled ? d.soundOn : d.soundOff;
+        if (soundEnabled) SFX.click();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        stopAnimation();
+        state.a = 8;
+        state.b = 6;
+        state.animStep = 4;
+        state.showDiagonals = true;
+        state.showRightAngles = true;
+        state.showCircle = false;
+        state.showGrid = true;
+        state.highlightedTiles.clear();
+        sliderA.value = 8;
+        sliderB.value = 6;
+        document.getElementById("chkDiagonals").checked = true;
+        document.getElementById("chkRightAngles").checked = true;
+        document.getElementById("chkCircle").checked = false;
+        document.getElementById("chkGrid").checked = true;
+        SFX.click();
+        drawAll();
+        showToast(I18N[state.lang].toastReset);
+      });
+
+      document.getElementById("fsBtn").addEventListener("click", () => {
+        try {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          } else if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (e) {}
+      });
+
+      /* -------------------- Origin-Checked Host Integration Hooks -------------------- */
+      window.addEventListener("message", (event) => {
+        if (event.origin !== window.location.origin && window.location.origin !== "null") return;
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "setLang" && I18N[data.lang]) applyLanguage(data.lang);
+        if (data.type === "setTheme" && (data.theme === "light" || data.theme === "dark")) applyTheme(data.theme);
+      });
+
+      /* -------------------- Initialization -------------------- */
+      window.addEventListener("resize", resizeStage);
+      window.onload = function () {
+        renderTasks();
+        renderQuiz();
+        renderExperimentTable();
+        applyTheme(state.theme);
+        applyLanguage(state.lang);
+        setTab("simulation");
+        resizeStage();
+      };
+    })();
+  </script>
+</body>
+</html>

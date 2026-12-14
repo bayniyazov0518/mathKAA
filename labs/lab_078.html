@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB-078: Kópmúyeshliktiń ishki múyeshleri (8–9-klasslar) — MathKAA</title>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --secondary: #0D9488;
+      --secondary-soft: rgba(13, 148, 136, 0.12);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --dark: #0F172A;
+
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --canvas-bg: #FFFFFF;
+      --grid-line: rgba(148, 163, 184, 0.22);
+      --grid-major: rgba(100, 116, 139, 0.34);
+      --success: #059669;
+      --danger: #DC2626;
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #0F172A;
+      --surface-alt: #1E293B;
+      --border: #334155;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --canvas-bg: #0F172A;
+      --grid-line: rgba(148, 163, 184, 0.12);
+      --grid-major: rgba(148, 163, 184, 0.24);
+      --primary-soft: rgba(37, 99, 235, 0.22);
+      --secondary-soft: rgba(13, 148, 136, 0.22);
+      --accent-soft: rgba(245, 158, 11, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 16px 32px;
+    }
+
+    /* Header */
+    .studio-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tricolor-dot {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .tricolor-dot span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .lab-title {
+      font-size: clamp(1.05rem, 2.1vw, 1.42rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn.active-toggle {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      flex: 1 1 130px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Stacked Fraction Box (.frac-box) */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .frac-num {
+      padding: 0 5px 2px;
+      border-bottom: 2px solid currentColor;
+      width: 100%;
+    }
+    .frac-den {
+      padding: 2px 5px 0;
+      width: 100%;
+    }
+
+    /* Simulation Layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mode & Preset Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-pill {
+      flex: 1 1 78px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .preset-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .preset-pill.teal.active {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Canvas Stage */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+      max-height: 460px;
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .canvas-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+      opacity: 0.94;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    /* Animation Step Player */
+    .player-bar {
+      margin-top: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .p-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .p-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .speed-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .step-dot.active {
+      background: var(--primary);
+    }
+
+    .step-dot.done {
+      background: var(--secondary);
+    }
+
+    .step-caption {
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Sliders & Controls */
+    .control-group {
+      margin-bottom: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .val-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      accent-color: var(--secondary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Angle List Chips */
+    .angle-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .angle-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* Secondary Visual Model: Triangulation SVG */
+    .tri-model-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .tri-svg-wrap {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px;
+      margin-top: 8px;
+    }
+
+    /* Calculation Cards with Stacked Fractions */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .calc-card.teal {
+      border-top-color: var(--secondary);
+    }
+
+    .calc-card.amber {
+      border-top-color: var(--accent);
+    }
+
+    .calc-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .calc-formula {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .calc-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Theory, Experiment, Tasks, Assessment, Teacher */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .formula-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 800;
+    }
+
+    .task-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .task-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .num-input {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      width: 145px;
+    }
+
+    .feedback-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+    .feedback-pill.ok {
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--success);
+    }
+    .feedback-pill.err {
+      background: rgba(220, 38, 38, 0.14);
+      color: var(--danger);
+    }
+
+    .quiz-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-opt {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.selected-ok {
+      border-color: var(--success);
+      background: rgba(5, 150, 105, 0.15);
+      color: var(--success);
+    }
+
+    .quiz-opt.selected-err {
+      border-color: var(--danger);
+      background: rgba(220, 38, 38, 0.15);
+      color: var(--danger);
+    }
+
+    .studio-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="studio-header">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">078</div>
+        <div class="brand-titles">
+          <div class="brand-kicker">
+            <span class="tricolor-dot" aria-hidden="true">
+              <span style="background:#2563EB"></span>
+              <span style="background:#0D9488"></span>
+              <span style="background:#F59E0B"></span>
+            </span>
+            <span>KAALab · MathKAA</span>
+            <span id="gradeBadge">8–9-klasslar</span>
+          </div>
+          <h1 class="lab-title" id="labTitle">LAB-078: Kópmúyeshliktiń ishki múyeshleri (8–9-klasslar)</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="kaa">KAA</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button type="button" class="icon-btn active-toggle" id="soundBtn" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Dawıs</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeBtn">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Tema</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="resetBtn">
+          <span>↺</span>
+          <span id="resetLabel">Baslapqı</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="fullscreenBtn">
+          <span>⛶</span>
+          <span id="fsLabel">Tolıq ekran</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 6 Studio Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sim" id="tabSim">📐 Simulyaciya</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="theory" id="tabTheory">📘 Teoriya</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exp" id="tabExp">🧪 Tájiriybe</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tasks" id="tabTasks">✍️ Tapsırmalar</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="assess" id="tabAssess">✅ Bahalaw</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="teacher" id="tabTeacher">🎓 Muǵallim ushın</button>
+    </nav>
+
+    <!-- TAB 1: SIMULATION -->
+    <section id="panel-sim" class="tab-panel active" role="tabpanel">
+      <div class="sim-grid">
+        <!-- Left: Visual Canvas + Step Player -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="simCanvasHeading">Interaktiv 2D Kópmúyeshlik Triangulyaciya Modeli</h2>
+            <span class="val-badge" id="sumStatusBadge">S₅ = 540°</span>
+          </div>
+
+          <!-- Shape Mode Switch -->
+          <div class="pill-row" role="group">
+            <button type="button" class="preset-pill teal active" data-shape="convex" id="shapeConvex">Dóńes kópmúyeshlik</button>
+            <button type="button" class="preset-pill teal" data-shape="regular" id="shapeRegular">Durıs kópmúyeshlik</button>
+          </div>
+
+          <!-- Quick n Presets -->
+          <div class="pill-row" role="group">
+            <button type="button" class="preset-pill" data-n="3">n = 3</button>
+            <button type="button" class="preset-pill" data-n="4">n = 4</button>
+            <button type="button" class="preset-pill active" data-n="5">n = 5</button>
+            <button type="button" class="preset-pill" data-n="6">n = 6</button>
+            <button type="button" class="preset-pill" data-n="7">n = 7</button>
+            <button type="button" class="preset-pill" data-n="8">n = 8</button>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="polyAnglesCanvas"></canvas>
+            <div class="canvas-badge" id="canvasStatusBadge">Sₙ = 180° · (n − 2)</div>
+            <div class="canvas-hint" id="canvasDragHint">Tóbelerdi súyrep múyeshlerdi ózgertiń</div>
+          </div>
+
+          <!-- Step-by-Step Animation Player -->
+          <div class="player-bar">
+            <div class="player-top">
+              <div class="player-controls">
+                <button type="button" class="p-btn" id="prevStepBtn">⏮ <span id="prevStepTxt">Aldıńǵı</span></button>
+                <button type="button" class="p-btn primary" id="playPauseBtn">▶ <span id="playPauseTxt">Oynatıw</span></button>
+                <button type="button" class="p-btn" id="nextStepBtn"><span id="nextStepTxt">Keyingi</span> ⏭</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <label for="speedSelect" style="font-size:12.5px;font-weight:700;" id="speedLabel">Tezlik:</label>
+                <select id="speedSelect" class="speed-select">
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                </select>
+              </div>
+            </div>
+            <div class="step-dots" id="stepDots"></div>
+            <div class="step-caption" id="stepCaption"></div>
+          </div>
+        </div>
+
+        <!-- Right: Sliders, Overlays & Triangulation Visual Model -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="controlsHeading">Parametrler hám Úshmúyeshliklerge bóliw</h2>
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <span id="lblSidesN">Tóbeler (tárepler) sanı (n):</span>
+              <span class="val-badge" id="valSidesN">5</span>
+            </div>
+            <input type="range" id="sliderN" min="3" max="12" step="1" value="5" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <span id="lblDiagVertex">Diagonallar shıǵatuǵın tóbe (Aₖ):</span>
+              <span class="val-badge" id="valDiagVertex">A₁</span>
+            </div>
+            <input type="range" id="sliderDiagV" min="0" max="4" step="1" value="0" />
+          </div>
+
+          <div class="toggle-grid">
+            <label class="check-pill">
+              <input type="checkbox" id="chkDiags" checked />
+              <span id="lblChkDiags">Bir tóbeden diagonallar</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chkIntAngles" checked />
+              <span id="lblChkInt">Ishki múyeshler (αᵢ)</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chkExtAngles" />
+              <span id="lblChkExt">Sırtqı múyeshler (βᵢ)</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="chkTriShade" checked />
+              <span id="lblChkTriShade">(n − 2) úshmúyeshlik</span>
+            </label>
+          </div>
+
+          <!-- Live Measured Interior Angles Chip List -->
+          <div class="control-group">
+            <div class="control-row" style="margin-bottom:2px;">
+              <span id="lblMeasuredAngles">Ólshengen ishki múyeshler qosındısı:</span>
+              <span class="val-badge" id="valLiveSum">540°</span>
+            </div>
+            <div class="angle-chips" id="angleChipsContainer"></div>
+          </div>
+
+          <!-- Secondary Visual Model: (n - 2) x 180° Triangle Blocks -->
+          <div class="tri-model-box">
+            <div class="control-row" style="margin-bottom:4px;">
+              <span id="lblTriBlocks">Úshmúyeshlikler qosındısı modeli:</span>
+              <span class="val-badge" id="valTriCount">3 × 180° = 540°</span>
+            </div>
+            <div class="tri-svg-wrap">
+              <svg id="triBlocksSvg" viewBox="0 0 360 118" width="100%" height="auto" aria-label="Polygon triangulation sum blocks"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stacked Fraction Calculation Cards -->
+      <div class="calc-grid" id="calcCardsContainer"></div>
+    </section>
+
+    <!-- TAB 2: THEORY -->
+    <section id="panel-theory" class="tab-panel" role="tabpanel">
+      <div class="theory-grid" id="theoryContainer"></div>
+    </section>
+
+    <!-- TAB 3: EXPERIMENT -->
+    <section id="panel-exp" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="expTitle">Ólshewler jurnalı hám tájiriybe kestesi</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="p-btn primary" id="recordExpBtn">+ <span id="recordExpTxt">Házirgi jaǵdaydı jazıw</span></button>
+            <button type="button" class="p-btn" id="clearExpBtn"><span id="clearExpTxt">Kesteni tazalaw</span></button>
+          </div>
+        </div>
+        <p id="expDesc" style="font-size:14px;color:var(--text-muted);margin-bottom:10px;"></p>
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr id="expTableHead"></tr>
+            </thead>
+            <tbody id="expTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS -->
+    <section id="panel-tasks" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="tasksTitle">Ámeliy shınıǵıwlar</h2>
+        </div>
+        <div id="tasksContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ASSESSMENT -->
+    <section id="panel-assess" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="assessTitle">Bilimdi tekseriw testi</h2>
+          <span class="val-badge" id="quizScoreBadge">0 / 5</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TEACHER -->
+    <section id="panel-teacher" class="tab-panel" role="tabpanel">
+      <div class="card" id="teacherContainer"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="studio-footer">
+      <span id="footerAuthor">MathKAA · LAB-078: Kópmúyeshliktiń ishki múyeshleri (8–9-klasslar)</span>
+      <button type="button" class="icon-btn" id="returnLab" hidden>← <span id="returnTxt">Laboratoriyaǵa qaytıw</span></button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. COMPLETE TRILINGUAL LOCALIZATION DICTIONARY (KAA / UZ / RU)
+         ========================================================= */
+      const I18N = {
+        kaa: {
+          grade: "8–9-klasslar",
+          title: "LAB-078: Kópmúyeshliktiń ishki múyeshleri (8–9-klasslar)",
+          sound: "Dawıs",
+          theme: "Tema",
+          reset: "Baslapqı",
+          fullscreen: "Tolıq ekran",
+          tabs: {
+            sim: "Simulyaciya",
+            theory: "Teoriya",
+            exp: "Tájiriybe",
+            tasks: "Tapsırmalar",
+            assess: "Bahalaw",
+            teacher: "Muǵallim ushın"
+          },
+          simCanvasHeading: "Interaktiv 2D Kópmúyeshlik Triangulyaciya Modeli",
+          controlsHeading: "Parametrler hám Úshmúyeshliklerge bóliw",
+          shapeConvex: "Dóńes kópmúyeshlik",
+          shapeRegular: "Durıs kópmúyeshlik",
+          canvasStatus: "Sₙ = 180° · (n − 2) — Tóbeler jıljısa da qosındı ózgermeydi",
+          canvasDragHint: "Tóbelerdi súyrep múyeshlerdi ózgertiń",
+          prevStep: "Aldıńǵı",
+          play: "Oynatıw",
+          pause: "Toqtatıw",
+          nextStep: "Keyingi",
+          speed: "Tezlik:",
+          steps: [
+            "1-qádem: Dóńes n-múyeshliktiń tóbeleri A₁, A₂, ..., Aₙ belgilenedi.",
+            "2-qádem: Bir tóbeden (mısalı A₁) qońsı bolmaǵan tóbelerge (n − 3) dana diagonal júrgiziledi.",
+            "3-qádem: Bul diagonallar kópmúyeshlikti (n − 2) dana óz-ara kesilispeytuǵın úshmúyeshlikke bóledi.",
+            "4-qádem: Hár bir úshmúyeshliktiń ishki múyeshler qosındısı 180° bolǵanlıqtan, Sₙ = 180° · (n − 2).",
+            "5-qádem: Sırtqı múyeshler qosındısı hár qanday dóńes kópmúyeshlik ushın 360°-qa teń (∑βᵢ = 360°)."
+          ],
+          lblSidesN: "Tóbeler (tárepler) sanı (n):",
+          lblDiagVertex: "Diagonallar shıǵatuǵın tóbe (Aₖ):",
+          lblChkDiags: "Bir tóbeden diagonallar",
+          lblChkInt: "Ishki múyeshler (αᵢ)",
+          lblChkExt: "Sırtqı múyeshler (βᵢ)",
+          lblChkTriShade: "(n − 2) úshmúyeshlik",
+          lblMeasuredAngles: "Ólshengen ishki múyeshler qosındısı:",
+          lblTriBlocks: "Úshmúyeshlikler qosındısı modeli:",
+          triCaption: "1 tóbeden (n − 3) diagonal ⇒ (n − 2) úshmúyeshlik ⇒ Sₙ = 180°(n − 2)",
+          calcCards: {
+            sumTitle: "1. Ishki múyeshler qosındısı (Sₙ)",
+            sumNote: "Tóbelerdi súyrep múyeshlerdi ózgertseńiz de, olardıń qosındısı Sₙ turaqlı qaladı.",
+            diagTitle: "2. Bir tóbeden shıǵatuǵın diagonallar hám úshmúyeshlikler",
+            diagNote: "Ózine hám eki qońsı tóbege diagonal júrgizilmeydi, sonlıqtan (n − 3) diagonal shıǵadı.",
+            regTitle: "3. Durıs n-múyeshliktiń bir ishki múyeshi (α)",
+            regNote: "Tek barlıq múyeshleri teń bolǵan durıs kópmúyeshlikte hár bir múyesh Sₙ / n boladı.",
+            extTitle: "4. Sırtqı múyeshler qosındısı (∑βᵢ)",
+            extNote: "Hár bir tóbede αᵢ + βᵢ = 180°, al barlıq sırtqı múyeshler qosındısı 360° boladı."
+          },
+          theory: [
+            {
+              title: "1. Ishki múyeshler qosındısı teoreması",
+              body: "Dóńes n-múyeshliktiń ishki múyeshleriniń qosındısı Sₙ = 180° · (n − 2) formulası menen esaplanadı. Bul formula úshmúyeshlik (n=3 ⇒ 180°) hám tórtmúyeshlik (n=4 ⇒ 360°) ushın da orınlı.",
+              formulaType: "sum"
+            },
+            {
+              title: "2. Úshmúyeshliklerge ajıratıw (Triangulyaciya)",
+              body: "Kópmúyeshliktiń bir tóbesinen (n − 3) diagonal júrgizilse, ol (n − 2) dana úshmúyeshlikke ajıraladı. Úshmúyeshlikler múyeshleriniń barlıq qosındısı kópmúyeshliktiń ishki múyeshler qosındısına teń.",
+              formulaType: "tri"
+            },
+            {
+              title: "3. Durıs kópmúyeshliktiń múyeshi",
+              body: "Eger n-múyeshlik durıs bolsa (barlıq tárepleri hám múyeshleri óz-ara teń), onda onıń hár bir ishki múyeshi ulıwma qosındını n-ge bóliw arqalı tabıladı.",
+              formulaType: "reg"
+            },
+            {
+              title: "4. Sırtqı múyeshler qosındısı teoreması",
+              body: "Hár bir tóbede bittadan alınǵan dóńes n-múyeshliktiń sırtqı múyeshleriniń qosındısı tárepler sanı n-ge ǵárezsiz túrde hár dayım 360°-qa teń.",
+              formulaType: "ext"
+            }
+          ],
+          expTitle: "Ólshewler jurnalı hám tájiriybe kestesi",
+          expDesc: "Tóbe sanı n-di ózgertip hám tóbelerdi súyrep «Házirgi jaǵdaydı jazıw» túymesin basıń; diagonallar sanı (n−3), úshmúyeshlikler sanı (n−2) hám Sₙ baylanısın baqlań.",
+          recordExp: "Házirgi jaǵdaydı jazıw",
+          clearExp: "Kesteni tazalaw",
+          expHeaders: ["#", "n", "Diagonallar (n−3)", "Úshmúyeshlik (n−2)", "Sₙ = 180°(n−2)", "Ólshengen ∑αᵢ"],
+          tasksTitle: "Ámeliy shınıǵıwlar",
+          checkBtn: "Tekseriw",
+          inputPlaceholder: "Juwap...",
+          correctMsg: "✓ Durıs! Barakalla!",
+          wrongMsg: "✗ Qáte. Formulanı jáne bir ret tekseriń.",
+          tasks: [
+            {
+              q: "1-tapsırma: Dóńes jetimúyeshliktiń (n = 7) ishki múyeshleriniń qosındısı S₇ neshe gradusqa teń?",
+              ans: 900,
+              hint: "S₇ = 180° · (7 − 2)"
+            },
+            {
+              q: "2-tapsırma: Ishki múyeshleriniń qosındısı 1260° bolǵan dóńes kópmúyeshliktiń neshe tárepi (n) bar?",
+              ans: 9,
+              hint: "180° · (n − 2) = 1260° ⇒ n − 2 = 7"
+            },
+            {
+              q: "3-tapsırma: Dóńes onmúyeshliktiń (n = 10) bir tóbesinen neshe diagonal júrgiziwge boladı?",
+              ans: 7,
+              hint: "n − 3 = 10 − 3"
+            },
+            {
+              q: "4-tapsırma: Besmúyeshliktiń tórt ishki múyeshi 100°, 110°, 115° hám 95° bolsa, besinshi ishki múyeshi neshe gradus boladı?",
+              ans: 120,
+              hint: "540° − (100° + 110° + 115° + 95°)"
+            }
+          ],
+          assessTitle: "Bilimdi tekseriw testi",
+          quizScorePrefix: "Nátiyje:",
+          quiz: [
+            {
+              q: "1. Dóńes n-múyeshliktiń ishki múyeshleriniń qosındısı qaysı formula menen tabıladı?",
+              opts: ["180° · (n − 2)", "360° · (n − 2)", "180° · n", "90° · (n − 2)"],
+              correct: 0
+            },
+            {
+              q: "2. Dóńes altımúyeshliktiń (n = 6) ishki múyeshleriniń qosındısı neshe gradus?",
+              opts: ["540°", "720°", "900°", "1080°"],
+              correct: 1
+            },
+            {
+              q: "3. Kópmúyeshliktiń bir tóbesinen júrgizilgen diagonallar onı neshe úshmúyeshlikke bóledi?",
+              opts: ["n", "n − 1", "n − 2", "n − 3"],
+              correct: 2
+            },
+            {
+              q: "4. Dóńes 20-múyeshliktiń sırtqı múyeshleriniń qosındısı neshe gradusqa teń?",
+              opts: ["360°", "1800°", "3240°", "3600°"],
+              correct: 0
+            },
+            {
+              q: "5. Ishki múyeshler qosındısı 1080° bolǵan kópmúyeshliktiń tárepler sanın tabıń.",
+              opts: ["6", "7", "8", "9"],
+              correct: 2
+            }
+          ],
+          teacherHTML: `
+            <div class="card-header"><h2 class="card-title">Muǵallim ushın metodikalıq kórsetpe (LAB-078)</h2></div>
+            <p style="margin-bottom:10px;"><strong>Tema:</strong> Kópmúyeshliktiń ishki hám sırtqı múyeshleri qosındısı (8–9-klasslar Geometriya).</p>
+            <p style="margin-bottom:10px;"><strong>Sabaq maqseti:</strong> Oqıwshılarǵa Sₙ = 180°(n − 2) formulasın yadlatıp emes, al kópmúyeshlikti bir tóbeden (n − 3) diagonal arqalı (n − 2) úshmúyeshlikke ajıratıw arqalı keltirip shıǵarıwdı úyretiw; sonday-aq durıs emes dóńes kópmúyeshliklerde de bul qosındınıń ózgermeytuǵının kórsetiw.</p>
+            <ul style="padding-left:20px;display:grid;gap:6px;">
+              <li><strong>1-basqısh (7 min):</strong> n = 3, 4, 5, 6, 7, 8 túymelerin basıp, bir tóbeden shıǵatuǵın diagonallar hám payda bolǵan úshmúyeshlikler sanın kestege jazıń.</li>
+              <li><strong>2-basqısh (10 min):</strong> «Dóńes kópmúyeshlik» rejiminde tóbelerdi súyrep, jeke múyeshler ózgerse de ∑αᵢ = 180°(n − 2) turaqlı qalıwın kórsetiń.</li>
+              <li><strong>3-basqısh (8 min):</strong> «Sırtqı múyeshler (βᵢ)» belgisini qosıp, n ózgergende de ∑βᵢ = 360° ekenin dálilleń.</li>
+              <li><strong>4-basqısh (15 min):</strong> «Tapsırmalar» hám «Bahalaw» bólimlerinde óz betinshe esaplar shıǵarıw.</li>
+            </ul>
+          `,
+          footerAuthor: "MathKAA · LAB-078: Kópmúyeshliktiń ishki múyeshleri (8–9-klasslar)",
+          returnTxt: "Laboratoriyaǵa qaytıw"
+        },
+
+        uz: {
+          grade: "8–9-sinflar",
+          title: "LAB-078: Ko‘pburchakning ichki burchaklari (8–9-sinflar)",
+          sound: "Ovoz",
+          theme: "Mavzu",
+          reset: "Boshlang‘ich",
+          fullscreen: "To‘liq ekran",
+          tabs: {
+            sim: "Simulyatsiya",
+            theory: "Nazariya",
+            exp: "Tajriba",
+            tasks: "Topshiriqlar",
+            assess: "Baholash",
+            teacher: "O‘qituvchi uchun"
+          },
+          simCanvasHeading: "Interaktiv 2D Ko‘pburchak Triangulyatsiya Modeli",
+          controlsHeading: "Parametrlar va Uchburchaklarga bo‘lish",
+          shapeConvex: "Qavariq ko‘pburchak",
+          shapeRegular: "Muntazam ko‘pburchak",
+          canvasStatus: "Sₙ = 180° · (n − 2) — Uchlar siljisa ham yig‘indi o‘zgarmaydi",
+          canvasDragHint: "Uchlarni surib burchaklarni o‘zgartiring",
+          prevStep: "Oldingi",
+          play: "Ijro etish",
+          pause: "To‘xtatish",
+          nextStep: "Keyingi",
+          speed: "Tezlik:",
+          steps: [
+            "1-qadam: Qavariq n-burchakning uchlari A₁, A₂, ..., Aₙ belgilanadi.",
+            "2-qadam: Bitta uchdan (masalan A₁) qo‘shni bo‘lmagan uchlarga (n − 3) ta diagonal o‘tkaziladi.",
+            "3-qadam: Bu diagonallar ko‘pburchakni (n − 2) ta o‘zaro kesishmaydigan uchburchakka ajratadi.",
+            "4-qadam: Har bir uchburchakning ichki burchaklari yig‘indisi 180° bo‘lgani uchun Sₙ = 180° · (n − 2).",
+            "5-qadam: Tashqi burchaklar yig‘indisi har qanday qavariq ko‘pburchak uchun 360° ga teng (∑βᵢ = 360°)."
+          ],
+          lblSidesN: "Uchlar (tomonlar) soni (n):",
+          lblDiagVertex: "Diagonallar chiquvchi uch (Aₖ):",
+          lblChkDiags: "Bir uchdan diagonallar",
+          lblChkInt: "Ichki burchaklar (αᵢ)",
+          lblChkExt: "Tashqi burchaklar (βᵢ)",
+          lblChkTriShade: "(n − 2) uchburchak",
+          lblMeasuredAngles: "O‘lchangan ichki burchaklar yig‘indisi:",
+          lblTriBlocks: "Uchburchaklar yig‘indisi modeli:",
+          triCaption: "1 uchdan (n − 3) diagonal ⇒ (n − 2) uchburchak ⇒ Sₙ = 180°(n − 2)",
+          calcCards: {
+            sumTitle: "1. Ichki burchaklar yig‘indisi (Sₙ)",
+            sumNote: "Uchlarni surib burchaklarni o‘zgartirsangiz ham, ularning yig‘indisi Sₙ o‘zgarmaydi.",
+            diagTitle: "2. Bir uchdan chiquvchi diagonallar va uchburchaklar",
+            diagNote: "O‘ziga va ikki qo‘shni uchga diagonal o‘tkazilmaydi, shuning uchun (n − 3) diagonal chiqadi.",
+            regTitle: "3. Muntazam n-burchakning bitta ichki burchagi (α)",
+            regNote: "Faqat barcha burchaklari teng bo‘lgan muntazam ko‘pburchakda har bir burchak Sₙ / n bo‘ladi.",
+            extTitle: "4. Tashqi burchaklar yig‘indisi (∑βᵢ)",
+            extNote: "Har bir uchda αᵢ + βᵢ = 180°, barcha tashqi burchaklar yig‘indisi esa 360° ga teng."
+          },
+          theory: [
+            {
+              title: "1. Ichki burchaklar yig‘indisi teoremasi",
+              body: "Qavariq n-burchakning ichki burchaklari yig‘indisi Sₙ = 180° · (n − 2) formulasi bilan hisoblanadi. Bu formula uchburchak (n=3 ⇒ 180°) va to‘rtburchak (n=4 ⇒ 360°) uchun ham o‘rinli.",
+              formulaType: "sum"
+            },
+            {
+              title: "2. Uchburchaklarga ajratish (Triangulyatsiya)",
+              body: "Ko‘pburchakning bitta uchidan (n − 3) diagonal o‘tkazilsa, u (n − 2) ta uchburchakka ajraladi. Uchburchaklar burchaklarining barcha yig‘indisi ko‘pburchakning ichki burchaklari yig‘indisiga teng.",
+              formulaType: "tri"
+            },
+            {
+              title: "3. Muntazam ko‘pburchak burchagi",
+              body: "Agar n-burchak muntazam bo‘lsa (barcha tomonlari va burchaklari o‘zaro teng), uning har bir ichki burchagi umumiy yig‘indini n ga bo‘lish orqali topiladi.",
+              formulaType: "reg"
+            },
+            {
+              title: "4. Tashqi burchaklar yig‘indisi teoremasi",
+              body: "Har bir uchda bittadan olingan qavariq n-burchakning tashqi burchaklari yig‘indisi tomonlar soni n ga bog‘liq bo‘lmagan holda doimo 360° ga teng.",
+              formulaType: "ext"
+            }
+          ],
+          expTitle: "O‘lchovlar jurnali va tajriba jadvali",
+          expDesc: "Uchlar soni n ni o‘zgartirib va uchlarni surib «Joriy holatni yozish» tugmasini bosing; diagonallar soni (n−3), uchburchaklar soni (n−2) va Sₙ bog‘lanishini kuzating.",
+          recordExp: "Joriy holatni yozish",
+          clearExp: "Jadvalni tozalash",
+          expHeaders: ["#", "n", "Diagonallar (n−3)", "Uchburchak (n−2)", "Sₙ = 180°(n−2)", "O‘lchangan ∑αᵢ"],
+          tasksTitle: "Amaliy mashqlar",
+          checkBtn: "Tekshirish",
+          inputPlaceholder: "Javob...",
+          correctMsg: "✓ To‘g‘ri! Barakalla!",
+          wrongMsg: "✗ Xato. Formulani yana bir bor tekshiring.",
+          tasks: [
+            {
+              q: "1-topshiriq: Qavariq yettiburchakning (n = 7) ichki burchaklari yig‘indisi S₇ necha gradusga teng?",
+              ans: 900,
+              hint: "S₇ = 180° · (7 − 2)"
+            },
+            {
+              q: "2-topshiriq: Ichki burchaklari yig‘indisi 1260° bo‘lgan qavariq ko‘pburchakning nechta tomoni (n) bor?",
+              ans: 9,
+              hint: "180° · (n − 2) = 1260° ⇒ n − 2 = 7"
+            },
+            {
+              q: "3-topshiriq: Qavariq o‘nburchakning (n = 10) bitta uchidan nechta diagonal o‘tkazish mumkin?",
+              ans: 7,
+              hint: "n − 3 = 10 − 3"
+            },
+            {
+              q: "4-topshiriq: Beshburchakning to‘rtta ichki burchagi 100°, 110°, 115° va 95° bo‘lsa, beshinchi ichki burchagi necha gradus bo‘ladi?",
+              ans: 120,
+              hint: "540° − (100° + 110° + 115° + 95°)"
+            }
+          ],
+          assessTitle: "Bilimni tekshirish testi",
+          quizScorePrefix: "Natija:",
+          quiz: [
+            {
+              q: "1. Qavariq n-burchakning ichki burchaklari yig‘indisi qaysi formula bilan topiladi?",
+              opts: ["180° · (n − 2)", "360° · (n − 2)", "180° · n", "90° · (n − 2)"],
+              correct: 0
+            },
+            {
+              q: "2. Qavariq oltiburchakning (n = 6) ichki burchaklari yig‘indisi necha gradus?",
+              opts: ["540°", "720°", "900°", "1080°"],
+              correct: 1
+            },
+            {
+              q: "3. Ko‘pburchakning bitta uchidan o‘tkazilgan diagonallar uni nechta uchburchakka bo‘ladi?",
+              opts: ["n", "n − 1", "n − 2", "n − 3"],
+              correct: 2
+            },
+            {
+              q: "4. Qavariq 20-burchakning tashqi burchaklari yig‘indisi necha gradusga teng?",
+              opts: ["360°", "1800°", "3240°", "3600°"],
+              correct: 0
+            },
+            {
+              q: "5. Ichki burchaklar yig‘indisi 1080° bo‘lgan ko‘pburchakning tomonlar sonini toping.",
+              opts: ["6", "7", "8", "9"],
+              correct: 2
+            }
+          ],
+          teacherHTML: `
+            <div class="card-header"><h2 class="card-title">O‘qituvchi uchun metodik ko‘rsatma (LAB-078)</h2></div>
+            <p style="margin-bottom:10px;"><strong>Mavzu:</strong> Ko‘pburchakning ichki va tashqi burchaklari yig‘indisi (8–9-sinflar Geometriya).</p>
+            <p style="margin-bottom:10px;"><strong>Dars maqsadi:</strong> O‘quvchilarga Sₙ = 180°(n − 2) formulasini yodlatib emas, balki ko‘pburchakni bir uchdan (n − 3) diagonal orqali (n − 2) uchburchakka ajratish orqali keltirib chiqarishni o‘rgatish; shuningdek muntazam bo‘lmagan qavariq ko‘pburchaklarda ham bu yig‘indi o‘zgarmasligini ko‘rsatish.</p>
+            <ul style="padding-left:20px;display:grid;gap:6px;">
+              <li><strong>1-bosqich (7 daq):</strong> n = 3, 4, 5, 6, 7, 8 tugmalarini bosib, bir uchdan chiquvchi diagonallar va hosil bo‘lgan uchburchaklar sonini jadvalga yozing.</li>
+              <li><strong>2-bosqich (10 daq):</strong> «Qavariq ko‘pburchak» rejimida uchlarni surib, alohida burchaklar o‘zgarsa ham ∑αᵢ = 180°(n − 2) doimiy qolishini ko‘rsating.</li>
+              <li><strong>3-bosqich (8 daq):</strong> «Tashqi burchaklar (βᵢ)» belgisini yoqib, n o‘zgarganda ham ∑βᵢ = 360° ekanini isbotlang.</li>
+              <li><strong>4-bosqich (15 daq):</strong> «Topshiriqlar» va «Baholash» bo‘limlarida mustaqil masalalar yechish.</li>
+            </ul>
+          `,
+          footerAuthor: "MathKAA · LAB-078: Ko‘pburchakning ichki burchaklari (8–9-sinflar)",
+          returnTxt: "Laboratoriyaga qaytish"
+        },
+
+        ru: {
+          grade: "8–9 классы",
+          title: "LAB-078: Внутренние углы многоугольника (8–9 классы)",
+          sound: "Звук",
+          theme: "Тема",
+          reset: "Сброс",
+          fullscreen: "Полный экран",
+          tabs: {
+            sim: "Симуляция",
+            theory: "Теория",
+            exp: "Эксперимент",
+            tasks: "Задания",
+            assess: "Оценка",
+            teacher: "Учителю"
+          },
+          simCanvasHeading: "Интерактивная 2D модель триангуляции многоугольника",
+          controlsHeading: "Параметры и Разбиение на треугольники",
+          shapeConvex: "Выпуклый многоугольник",
+          shapeRegular: "Правильный многоугольник",
+          canvasStatus: "Sₙ = 180° · (n − 2) — При перетаскивании вершин сумма неизменна",
+          canvasDragHint: "Перетаскивайте вершины для изменения углов",
+          prevStep: "Назад",
+          play: "Пуск",
+          pause: "Пауза",
+          nextStep: "Вперёд",
+          speed: "Скорость:",
+          steps: [
+            "Шаг 1: Отмечаются вершины выпуклого n-угольника A₁, A₂, ..., Aₙ.",
+            "Шаг 2: Из одной вершины (например A₁) проводятся (n − 3) диагонали к несоседним вершинам.",
+            "Шаг 3: Эти диагонали разбивают многоугольник на (n − 2) непересекающихся треугольника.",
+            "Шаг 4: Так как сумма углов каждого треугольника равна 180°, получаем Sₙ = 180° · (n − 2).",
+            "Шаг 5: Сумма внешних углов любого выпуклого многоугольника всегда равна 360° (∑βᵢ = 360°)."
+          ],
+          lblSidesN: "Число вершин (сторон) n:",
+          lblDiagVertex: "Вершина проведения диагоналей (Aₖ):",
+          lblChkDiags: "Диагонали из 1 вершины",
+          lblChkInt: "Внутренние углы (αᵢ)",
+          lblChkExt: "Внешние углы (βᵢ)",
+          lblChkTriShade: "(n − 2) треугольника",
+          lblMeasuredAngles: "Сумма измеренных внутренних углов:",
+          lblTriBlocks: "Модель суммы треугольников:",
+          triCaption: "Из 1 вершины (n − 3) диагонали ⇒ (n − 2) треугольника ⇒ Sₙ = 180°(n − 2)",
+          calcCards: {
+            sumTitle: "1. Сумма внутренних углов (Sₙ)",
+            sumNote: "Даже если перетаскивать вершины, сумма всех внутренних углов Sₙ остаётся постоянной.",
+            diagTitle: "2. Диагонали из одной вершины и треугольники",
+            diagNote: "К самой вершине и двум соседним диагонали не проводятся, поэтому их (n − 3).",
+            regTitle: "3. Один угол правильного n-угольника (α)",
+            regNote: "Только у правильного многоугольника все углы равны между собой и составляют Sₙ / n.",
+            extTitle: "4. Сумма внешних углов (∑βᵢ)",
+            extNote: "При каждой вершине αᵢ + βᵢ = 180°, а сумма всех внешних углов равна 360°."
+          },
+          theory: [
+            {
+              title: "1. Теорема о сумме внутренних углов",
+              body: "Сумма внутренних углов выпуклого n-угольника вычисляется по формуле Sₙ = 180° · (n − 2). Эта формула справедлива и для треугольника (n=3 ⇒ 180°), и для четырёхугольника (n=4 ⇒ 360°).",
+              formulaType: "sum"
+            },
+            {
+              title: "2. Разбиение на треугольники (Триангуляция)",
+              body: "Если из одной вершины многоугольника провести (n − 3) диагонали, он разобьётся на (n − 2) треугольника. Сумма всех углов этих треугольников равна сумме внутренних углов многоугольника.",
+              formulaType: "tri"
+            },
+            {
+              title: "3. Угол правильного многоугольника",
+              body: "Если n-угольник правильный (все его стороны и углы равны), то каждый его внутренний угол находится делением общей суммы на n.",
+              formulaType: "reg"
+            },
+            {
+              title: "4. Теорема о сумме внешних углов",
+              body: "Сумма внешних углов выпуклого n-угольника, взятых по одному при каждой вершине, не зависит от числа сторон n и всегда равна 360°.",
+              formulaType: "ext"
+            }
+          ],
+          expTitle: "Журнал измерений и таблица экспериментов",
+          expDesc: "Изменяйте число вершин n и перетаскивайте вершины, нажимая «Записать текущее состояние»; проследите связь между числом диагоналей (n−3), треугольников (n−2) и суммой Sₙ.",
+          recordExp: "Записать текущее состояние",
+          clearExp: "Очистить таблицу",
+          expHeaders: ["#", "n", "Диагонали (n−3)", "Треугольники (n−2)", "Sₙ = 180°(n−2)", "Измерено ∑αᵢ"],
+          tasksTitle: "Практические упражнения",
+          checkBtn: "Проверить",
+          inputPlaceholder: "Ответ...",
+          correctMsg: "✓ Верно! Молодец!",
+          wrongMsg: "✗ Ошибка. Проверьте формулу ещё раз.",
+          tasks: [
+            {
+              q: "Задание 1: Чему равна сумма внутренних углов S₇ выпуклого семиугольника (n = 7) в градусах?",
+              ans: 900,
+              hint: "S₇ = 180° · (7 − 2)"
+            },
+            {
+              q: "Задание 2: Сколько сторон (n) имеет выпуклый многоугольник, если сумма его внутренних углов равна 1260°?",
+              ans: 9,
+              hint: "180° · (n − 2) = 1260° ⇒ n − 2 = 7"
+            },
+            {
+              q: "Задание 3: Сколько диагоналей можно провести из одной вершины выпуклого десятиугольника (n = 10)?",
+              ans: 7,
+              hint: "n − 3 = 10 − 3"
+            },
+            {
+              q: "Задание 4: Четыре внутренних угла пятиугольника равны 100°, 110°, 115° и 95°. Чему равен пятый внутренний угол (в градусах)?",
+              ans: 120,
+              hint: "540° − (100° + 110° + 115° + 95°)"
+            }
+          ],
+          assessTitle: "Тест для проверки знаний",
+          quizScorePrefix: "Результат:",
+          quiz: [
+            {
+              q: "1. По какой формуле вычисляется сумма внутренних углов выпуклого n-угольника?",
+              opts: ["180° · (n − 2)", "360° · (n − 2)", "180° · n", "90° · (n − 2)"],
+              correct: 0
+            },
+            {
+              q: "2. Чему равна сумма внутренних углов выпуклого шестиугольника (n = 6)?",
+              opts: ["540°", "720°", "900°", "1080°"],
+              correct: 1
+            },
+            {
+              q: "3. На сколько треугольников разбивают многоугольник диагонали, проведённые из одной вершины?",
+              opts: ["n", "n − 1", "n − 2", "n − 3"],
+              correct: 2
+            },
+            {
+              q: "4. Чему равна сумма внешних углов выпуклого 20-угольника?",
+              opts: ["360°", "1800°", "3240°", "3600°"],
+              correct: 0
+            },
+            {
+              q: "5. Найдите число сторон многоугольника, сумма внутренних углов которого равна 1080°.",
+              opts: ["6", "7", "8", "9"],
+              correct: 2
+            }
+          ],
+          teacherHTML: `
+            <div class="card-header"><h2 class="card-title">Методические указания для учителя (LAB-078)</h2></div>
+            <p style="margin-bottom:10px;"><strong>Тема:</strong> Сумма внутренних и внешних углов многоугольника (8–9 классы, Геометрия).</p>
+            <p style="margin-bottom:10px;"><strong>Цель урока:</strong> Научить учащихся выводить формулу Sₙ = 180°(n − 2) через разбиение многоугольника диагоналями из одной вершины на (n − 2) треугольника, а также продемонстрировать инвариантность этой суммы при деформации любого выпуклого многоугольника.</p>
+            <ul style="padding-left:20px;display:grid;gap:6px;">
+              <li><strong>Этап 1 (7 мин):</strong> Переключайте кнопки n = 3, 4, 5, 6, 7, 8, фиксируя в таблице число диагоналей (n − 3) и треугольников (n − 2).</li>
+              <li><strong>Этап 2 (10 мин):</strong> В режиме «Выпуклый многоугольник» перетаскивайте вершины, показывая, что индивидуальные углы меняются, но ∑αᵢ = 180°(n − 2) остаётся неизменной.</li>
+              <li><strong>Этап 3 (8 мин):</strong> Включите слой «Внешние углы (βᵢ)» и убедитесь, что при любом n сумма ∑βᵢ = 360°.</li>
+              <li><strong>Этап 4 (15 мин):</strong> Самостоятельная работа учащихся в разделах «Задания» и «Оценка».</li>
+            </ul>
+          `,
+          footerAuthor: "MathKAA · LAB-078: Внутренние углы многоугольника (8–9 классы)",
+          returnTxt: "Вернуться в лабораторию"
+        }
+      };
+
+      /* =========================================================
+         2. STATE & POLYGON VERTEX GENERATOR
+         ========================================================= */
+      const state = {
+        lang: "kaa",
+        theme: "light",
+        tab: "sim",
+        shapeMode: "convex", // convex | regular
+        n: 5,
+        diagVertex: 0,
+        showDiags: true,
+        showIntAngles: true,
+        showExtAngles: false,
+        showTriShade: true,
+        step: 4, // 0..4
+        playing: false,
+        speed: 1,
+        sound: true,
+        normVerts: [], // normalized coordinates in [-1, 1]
+        experiments: [],
+        quizAnswers: {}
+      };
+
+      let playTimer = null;
+      let draggingIdx = -1;
+
+      function generateVertices(n, mode) {
+        const verts = [];
+        // Slightly varied radii for "convex" mode so angles look naturally distinct while remaining strictly convex
+        const jitter = [1.0, 0.88, 1.04, 0.91, 1.02, 0.89, 1.03, 0.92, 1.01, 0.90, 1.02, 0.93];
+        for (let i = 0; i < n; i++) {
+          const ang = -Math.PI / 2 - Math.PI / n + (i * 2 * Math.PI) / n;
+          const r = mode === "regular" ? 0.95 : 0.93 * jitter[i % jitter.length];
+          verts.push({
+            x: r * Math.cos(ang),
+            y: r * Math.sin(ang)
+          });
+        }
+        return verts;
+      }
+
+      state.normVerts = generateVertices(state.n, state.shapeMode);
+
+      function fracHTML(num, den) {
+        return `<span class="frac-box"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+      }
+
+      function fmtNum(val) {
+        return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(/\.0$/, "");
+      }
+
+      /* =========================================================
+         3. OFFLINE WEB AUDIO SOUND EFFECTS
+         ========================================================= */
+      let audioCtx = null;
+      function playTone(freq, duration = 0.08, type = "sine", gainVal = 0.06) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // Silent fallback
+        }
+      }
+
+      /* =========================================================
+         4. CONVEXITY GUARD & INTERIOR/EXTERIOR ANGLE CALCULATOR
+         ========================================================= */
+      function isStrictlyConvex(pts) {
+        const n = pts.length;
+        if (n < 3) return false;
+        let sign = 0;
+        for (let i = 0; i < n; i++) {
+          const p0 = pts[i];
+          const p1 = pts[(i + 1) % n];
+          const p2 = pts[(i + 2) % n];
+          const cross = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x);
+          if (Math.abs(cross) < 1e-4) return false;
+          const s = cross > 0 ? 1 : -1;
+          if (sign === 0) sign = s;
+          else if (sign !== s) return false;
+        }
+        return true;
+      }
+
+      function computeAngles(pts) {
+        const n = pts.length;
+        const interior = [];
+        const exterior = [];
+        for (let i = 0; i < n; i++) {
+          const prev = pts[(i - 1 + n) % n];
+          const curr = pts[i];
+          const next = pts[(i + 1) % n];
+
+          const v1x = prev.x - curr.x;
+          const v1y = prev.y - curr.y;
+          const v2x = next.x - curr.x;
+          const v2y = next.y - curr.y;
+
+          const dot = v1x * v2x + v1y * v2y;
+          const mag1 = Math.hypot(v1x, v1y);
+          const mag2 = Math.hypot(v2x, v2y);
+          const cosA = Math.max(-1, Math.min(1, dot / (mag1 * mag2 || 1)));
+          const deg = (Math.acos(cosA) * 180) / Math.PI;
+          interior.push(deg);
+          exterior.push(180 - deg);
+        }
+        const measuredSum = interior.reduce((acc, v) => acc + v, 0);
+        const formulaSum = 180 * (n - 2);
+        return { n, interior, exterior, measuredSum, formulaSum };
+      }
+
+      /* =========================================================
+         5. INTERACTIVE 2D CANVAS RENDERER
+         ========================================================= */
+      const canvas = document.getElementById("polyAnglesCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const wrap = document.getElementById("canvasWrap");
+        if (!wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+        drawCanvas();
+      }
+
+      function getScreenVerts() {
+        const w = canvas.width;
+        const hPx = canvas.height;
+        const cx = w * 0.5;
+        const cy = hPx * 0.52;
+        const rad = Math.min(w, hPx) * 0.37;
+        return state.normVerts.map((v) => ({
+          x: cx + v.x * rad,
+          y: cy - v.y * rad
+        }));
+      }
+
+      function drawCanvas() {
+        const w = canvas.width;
+        const hPx = canvas.height;
+        const dpr = window.devicePixelRatio || 1;
+        ctx.save();
+        ctx.clearRect(0, 0, w, hPx);
+
+        const isDark = state.theme === "dark";
+        const gridMinor = isDark ? "rgba(148,163,184,0.10)" : "rgba(148,163,184,0.22)";
+        const textColor = isDark ? "#F8FAFC" : "#0F172A";
+
+        // Coordinate Grid
+        const gridStep = 28 * dpr;
+        ctx.lineWidth = 1 * dpr;
+        for (let gx = (w * 0.5) % gridStep; gx < w; gx += gridStep) {
+          ctx.strokeStyle = gridMinor;
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, hPx);
+          ctx.stroke();
+        }
+        for (let gy = (hPx * 0.52) % gridStep; gy < hPx; gy += gridStep) {
+          ctx.strokeStyle = gridMinor;
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        const pts = getScreenVerts();
+        const n = pts.length;
+        const data = computeAngles(state.normVerts);
+        const step = state.step;
+        const dv = state.diagVertex % n;
+
+        const triPalette = [
+          "rgba(37, 99, 235, 0.16)",
+          "rgba(13, 148, 136, 0.18)",
+          "rgba(245, 158, 11, 0.18)",
+          "rgba(139, 92, 246, 0.16)",
+          "rgba(16, 185, 129, 0.16)",
+          "rgba(236, 72, 153, 0.15)"
+        ];
+
+        // 1. Triangulation Shaded Triangles from vertex dv (Step >= 2)
+        if (state.showTriShade && step >= 2) {
+          for (let k = 1; k <= n - 2; k++) {
+            const i1 = (dv + k) % n;
+            const i2 = (dv + k + 1) % n;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(pts[dv].x, pts[dv].y);
+            ctx.lineTo(pts[i1].x, pts[i1].y);
+            ctx.lineTo(pts[i2].x, pts[i2].y);
+            ctx.closePath();
+            ctx.fillStyle = triPalette[(k - 1) % triPalette.length];
+            ctx.fill();
+
+            // Label "180°" inside each triangle when step >= 3
+            if (step >= 3 && n <= 9) {
+              const gx = (pts[dv].x + pts[i1].x + pts[i2].x) / 3;
+              const gy = (pts[dv].y + pts[i1].y + pts[i2].y) / 3;
+              ctx.fillStyle = isDark ? "#CBD5E1" : "#334155";
+              ctx.font = `700 ${11 * dpr}px sans-serif`;
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("180°", gx, gy);
+            }
+            ctx.restore();
+          }
+        } else {
+          // Base polygon fill
+          ctx.save();
+          ctx.beginPath();
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = isDark ? "rgba(37, 99, 235, 0.15)" : "rgba(37, 99, 235, 0.09)";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Diagonals from selected vertex dv (Step >= 1)
+        if (state.showDiags && step >= 1 && n >= 4) {
+          ctx.save();
+          ctx.setLineDash([6 * dpr, 5 * dpr]);
+          ctx.strokeStyle = "#0D9488";
+          ctx.lineWidth = 2.4 * dpr;
+          for (let k = 2; k <= n - 2; k++) {
+            const targetIdx = (dv + k) % n;
+            ctx.beginPath();
+            ctx.moveTo(pts[dv].x, pts[dv].y);
+            ctx.lineTo(pts[targetIdx].x, pts[targetIdx].y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 3. Polygon Outer Perimeter Edges
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = "#2563EB";
+        ctx.lineWidth = 3.2 * dpr;
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Interior & Exterior Angles
+        for (let i = 0; i < n; i++) {
+          const prev = pts[(i - 1 + n) % n];
+          const curr = pts[i];
+          const next = pts[(i + 1) % n];
+
+          const angPrev = Math.atan2(prev.y - curr.y, prev.x - curr.x);
+          const angNext = Math.atan2(next.y - curr.y, next.x - curr.x);
+
+          // Interior angle sector
+          if (state.showIntAngles) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(curr.x, curr.y);
+            // Determine shortest arc inside polygon (CCW in math coords = CW in screen coords)
+            ctx.arc(curr.x, curr.y, 20 * dpr, angNext, angPrev, false);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
+            ctx.fill();
+
+            if (n <= 9) {
+              const cx = w * 0.5;
+              const cy = hPx * 0.52;
+              const inwardX = curr.x + (cx - curr.x) * 0.22;
+              const inwardY = curr.y + (cy - curr.y) * 0.22;
+              ctx.fillStyle = "#2563EB";
+              ctx.font = `800 ${11 * dpr}px sans-serif`;
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText(`${Math.round(data.interior[i])}°`, inwardX, inwardY);
+            }
+            ctx.restore();
+          }
+
+          // Exterior extension ray & angle (Step >= 4 or toggled)
+          if (state.showExtAngles && step >= 4) {
+            ctx.save();
+            const dx = curr.x - prev.x;
+            const dy = curr.y - prev.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const extEndX = curr.x + (dx / len) * 44 * dpr;
+            const extEndY = curr.y + (dy / len) * 44 * dpr;
+
+            ctx.setLineDash([4 * dpr, 4 * dpr]);
+            ctx.strokeStyle = "#F59E0B";
+            ctx.lineWidth = 2 * dpr;
+            ctx.beginPath();
+            ctx.moveTo(curr.x, curr.y);
+            ctx.lineTo(extEndX, extEndY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const angExt = Math.atan2(extEndY - curr.y, extEndX - curr.x);
+            ctx.beginPath();
+            ctx.moveTo(curr.x, curr.y);
+            ctx.arc(curr.x, curr.y, 18 * dpr, angExt, angNext, false);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(245, 158, 11, 0.34)";
+            ctx.fill();
+
+            if (n <= 8) {
+              ctx.fillStyle = "#D97706";
+              ctx.font = `800 ${10.5 * dpr}px sans-serif`;
+              ctx.fillText(`${Math.round(data.exterior[i])}°`, extEndX + 8 * dpr, extEndY);
+            }
+            ctx.restore();
+          }
+        }
+
+        // 5. Vertices A1..An
+        const cx = w * 0.5;
+        const cy = hPx * 0.52;
+        pts.forEach((p, idx) => {
+          ctx.save();
+          const isDiagSource = idx === dv;
+          if (isDiagSource) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 10 * dpr, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(13, 148, 136, 0.25)";
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (isDiagSource ? 6.5 : 5) * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = isDiagSource ? "#0D9488" : "#2563EB";
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.6 * dpr;
+          ctx.stroke();
+
+          const lx = cx + (p.x - cx) * 1.15;
+          const ly = cy + (p.y - cy) * 1.15;
+          ctx.fillStyle = textColor;
+          ctx.font = `800 ${12 * dpr}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(`A${idx + 1}`, lx, ly);
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      /* =========================================================
+         6. SECONDARY VISUAL MODEL: (n - 2) TRIANGLE SUM BLOCKS SVG
+         ========================================================= */
+      function renderTriBlocksSvg() {
+        const svg = document.getElementById("triBlocksSvg");
+        if (!svg) return;
+        const n = state.n;
+        const triCount = n - 2;
+        const sumDeg = 180 * triCount;
+        const dict = I18N[state.lang];
+
+        document.getElementById("valTriCount").textContent = `${triCount} × 180° = ${sumDeg}°`;
+
+        const boxW = Math.min(34, 310 / triCount);
+        const boxH = 44;
+        const gap = 3;
+        const totalW = triCount * boxW + (triCount - 1) * gap;
+        const startX = (360 - totalW) / 2;
+        const topY = 22;
+
+        let blocks = "";
+        for (let i = 0; i < triCount; i++) {
+          const x = startX + i * (boxW + gap);
+          const color = i % 2 === 0 ? "#2563EB" : "#0D9488";
+          blocks += `
+            <rect x="${x.toFixed(1)}" y="${topY}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6"
+                  fill="${i % 2 === 0 ? "rgba(37,99,235,0.16)" : "rgba(13,148,136,0.18)"}"
+                  stroke="${color}" stroke-width="1.5" />
+            <text x="${(x + boxW / 2).toFixed(1)}" y="${topY + 26}" fill="${color}"
+                  font-size="${triCount > 8 ? 8.5 : 10}" font-weight="800" text-anchor="middle">180°</text>
+          `;
+        }
+
+        blocks += `
+          <text x="180" y="88" fill="currentColor" font-size="11" font-weight="800" text-anchor="middle">
+            S${n} = (${n} − 2) × 180° = ${triCount} × 180° = ${sumDeg}°
+          </text>
+          <text x="180" y="106" fill="#0D9488" font-size="9.8" font-weight="700" text-anchor="middle">
+            ${dict.triCaption}
+          </text>
+        `;
+
+        svg.innerHTML = blocks;
+      }
+
+      /* =========================================================
+         7. ANGLE CHIPS & STACKED FRACTION CARDS (.frac-box)
+         ========================================================= */
+      function renderAngleChips() {
+        const container = document.getElementById("angleChipsContainer");
+        if (!container) return;
+        const data = computeAngles(state.normVerts);
+        document.getElementById("valLiveSum").textContent = `${Math.round(data.measuredSum)}°`;
+
+        container.innerHTML = data.interior.map((ang, idx) =>
+          `<span class="angle-chip">∠A${idx + 1} = ${fmtNum(ang)}°</span>`
+        ).join("");
+      }
+
+      function renderCalcCards() {
+        const container = document.getElementById("calcCardsContainer");
+        if (!container) return;
+        const n = state.n;
+        const triCount = n - 2;
+        const diagCount = n - 3;
+        const sumDeg = 180 * triCount;
+        const regAlpha = sumDeg / n;
+        const regBeta = 360 / n;
+        const dict = I18N[state.lang].calcCards;
+
+        container.innerHTML = `
+          <div class="calc-card">
+            <div class="calc-card-title">${dict.sumTitle}</div>
+            <div class="calc-formula">
+              <span>Sₙ = 180° · (n − 2) = 180° · (${n} − 2) = <strong>${sumDeg}°</strong></span>
+            </div>
+            <div class="calc-note">${dict.sumNote}</div>
+          </div>
+
+          <div class="calc-card teal">
+            <div class="calc-card-title">${dict.diagTitle}</div>
+            <div class="calc-formula" style="font-size:13.5px;">
+              <span>d₁ = n − 3 = <strong>${diagCount}</strong>, &nbsp; △ = n − 2 = <strong>${triCount}</strong></span>
+            </div>
+            <div class="calc-note">${dict.diagNote}</div>
+          </div>
+
+          <div class="calc-card amber">
+            <div class="calc-card-title">${dict.regTitle}</div>
+            <div class="calc-formula">
+              <span>α =</span>
+              ${fracHTML("180° · (n − 2)", "n")}
+              <span>=</span>
+              ${fracHTML(`${sumDeg}°`, `${n}`)}
+              <span>= <strong>${fmtNum(regAlpha)}°</strong></span>
+            </div>
+            <div class="calc-note">${dict.regNote}</div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-card-title">${dict.extTitle}</div>
+            <div class="calc-formula">
+              <span>∑βᵢ = <strong>360°</strong>, &nbsp; β =</span>
+              ${fracHTML("360°", "n")}
+              <span>=</span>
+              ${fracHTML("360°", `${n}`)}
+              <span>= <strong>${fmtNum(regBeta)}°</strong></span>
+            </div>
+            <div class="calc-note">${dict.extNote}</div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         8. RENDER THEORY, EXPERIMENT, TASKS, ASSESSMENT, TEACHER
+         ========================================================= */
+      function renderTheory() {
+        const container = document.getElementById("theoryContainer");
+        if (!container) return;
+        const items = I18N[state.lang].theory;
+
+        const formulaMap = {
+          sum: `<span>Sₙ = 180° · (n − 2)</span>`,
+          tri: `<span>d₁ = n − 3, &nbsp; N△ = n − 2</span>`,
+          reg: `<span>α =</span> ${fracHTML("180° · (n − 2)", "n")}`,
+          ext: `<span>β₁ + β₂ + ... + βₙ = 360°, &nbsp; β =</span> ${fracHTML("360°", "n")}`
+        };
+
+        container.innerHTML = items.map((it) => `
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px;">${it.title}</h3>
+            <p style="font-size:14px;color:var(--text-muted);">${it.body}</p>
+            <div class="formula-banner">${formulaMap[it.formulaType]}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderExperiments() {
+        const dict = I18N[state.lang];
+        document.getElementById("expTitle").textContent = dict.expTitle;
+        document.getElementById("expDesc").textContent = dict.expDesc;
+        document.getElementById("recordExpTxt").textContent = dict.recordExp;
+        document.getElementById("clearExpTxt").textContent = dict.clearExp;
+
+        const thead = document.getElementById("expTableHead");
+        thead.innerHTML = dict.expHeaders.map((h) => `<th>${h}</th>`).join("");
+
+        const tbody = document.getElementById("expTableBody");
+        if (state.experiments.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">—</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = state.experiments.map((row, idx) => `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><strong>${row.n}</strong></td>
+            <td>${row.n - 3}</td>
+            <td>${row.n - 2}</td>
+            <td><strong>${row.formulaSum}°</strong></td>
+            <td>${Math.round(row.measuredSum)}°</td>
+          </tr>
+        `).join("");
+      }
+
+      function renderTasks() {
+        const dict = I18N[state.lang];
+        document.getElementById("tasksTitle").textContent = dict.tasksTitle;
+        const container = document.getElementById("tasksContainer");
+
+        container.innerHTML = dict.tasks.map((t, idx) => `
+          <div class="task-card">
+            <div style="font-weight:700;font-size:14.5px;">${t.q}</div>
+            <div class="task-input-row">
+              <input type="number" step="any" class="num-input" id="taskInput-${idx}" placeholder="${dict.inputPlaceholder}" />
+              <button type="button" class="p-btn primary" data-task-idx="${idx}">${dict.checkBtn}</button>
+              <span id="taskFb-${idx}"></span>
+            </div>
+          </div>
+        `).join("");
+
+        container.querySelectorAll("[data-task-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-task-idx"));
+            const inp = document.getElementById(`taskInput-${idx}`);
+            const fb = document.getElementById(`taskFb-${idx}`);
+            const val = parseFloat(inp.value);
+            const expected = I18N[state.lang].tasks[idx].ans;
+            if (!Number.isNaN(val) && Math.abs(val - expected) < 0.05) {
+              fb.className = "feedback-pill ok";
+              fb.textContent = I18N[state.lang].correctMsg;
+              playTone(660, 0.14, "triangle", 0.08);
+            } else {
+              fb.className = "feedback-pill err";
+              fb.textContent = I18N[state.lang].wrongMsg;
+              playTone(220, 0.16, "sawtooth", 0.06);
+            }
+          });
+        });
+      }
+
+      function renderQuiz() {
+        const dict = I18N[state.lang];
+        document.getElementById("assessTitle").textContent = dict.assessTitle;
+        const container = document.getElementById("quizContainer");
+
+        let score = 0;
+        dict.quiz.forEach((item, qIdx) => {
+          if (state.quizAnswers[qIdx] === item.correct) score++;
+        });
+        document.getElementById("quizScoreBadge").textContent = `${dict.quizScorePrefix} ${score} / ${dict.quiz.length}`;
+
+        container.innerHTML = dict.quiz.map((item, qIdx) => {
+          const chosen = state.quizAnswers[qIdx];
+          const optsHTML = item.opts.map((opt, oIdx) => {
+            let cls = "quiz-opt";
+            if (chosen !== undefined) {
+              if (oIdx === item.correct) cls += " selected-ok";
+              else if (oIdx === chosen) cls += " selected-err";
+            }
+            return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>`;
+          }).join("");
+
+          return `
+            <div class="quiz-item">
+              <div style="font-weight:700;font-size:14.5px;">${item.q}</div>
+              <div class="quiz-options">${optsHTML}</div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.getAttribute("data-q"));
+            const oIdx = Number(btn.getAttribute("data-o"));
+            state.quizAnswers[qIdx] = oIdx;
+            const isOk = oIdx === I18N[state.lang].quiz[qIdx].correct;
+            playTone(isOk ? 740 : 210, 0.14, "sine", 0.07);
+            renderQuiz();
+          });
+        });
+      }
+
+      function renderTeacher() {
+        const container = document.getElementById("teacherContainer");
+        if (container) container.innerHTML = I18N[state.lang].teacherHTML;
+      }
+
+      /* =========================================================
+         9. STEP PLAYER & LOCALIZATION SYNC
+         ========================================================= */
+      function renderStepPlayer() {
+        const dict = I18N[state.lang];
+        const dotsEl = document.getElementById("stepDots");
+        dotsEl.innerHTML = dict.steps.map((_, idx) => {
+          let cls = "step-dot";
+          if (idx === state.step) cls += " active";
+          else if (idx < state.step) cls += " done";
+          return `<div class="${cls}" data-step="${idx}" title="Step ${idx + 1}"></div>`;
+        }).join("");
+
+        dotsEl.querySelectorAll(".step-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            state.step = Number(dot.getAttribute("data-step"));
+            playTone(520, 0.07);
+            updateAll();
+          });
+        });
+
+        document.getElementById("stepCaption").textContent = dict.steps[state.step];
+        document.getElementById("playPauseBtn").innerHTML = state.playing
+          ? `⏸ <span>${dict.pause}</span>`
+          : `▶ <span>${dict.play}</span>`;
+      }
+
+      function togglePlay() {
+        state.playing = !state.playing;
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        if (state.playing) {
+          if (state.step >= 4) state.step = 0;
+          const intervalMs = Math.round(1400 / state.speed);
+          playTimer = setInterval(() => {
+            if (state.step < 4) {
+              state.step++;
+              playTone(480 + state.step * 55, 0.07);
+              updateAll();
+            } else {
+              state.playing = false;
+              clearInterval(playTimer);
+              playTimer = null;
+              updateAll();
+            }
+          }, intervalMs);
+        }
+        renderStepPlayer();
+      }
+
+      function applyLocalization() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.getElementById("gradeBadge").textContent = dict.grade;
+        document.getElementById("labTitle").textContent = dict.title;
+        document.getElementById("soundLabel").textContent = dict.sound;
+        document.getElementById("themeLabel").textContent = dict.theme;
+        document.getElementById("resetLabel").textContent = dict.reset;
+        document.getElementById("fsLabel").textContent = dict.fullscreen;
+
+        document.getElementById("tabSim").textContent = `📐 ${dict.tabs.sim}`;
+        document.getElementById("tabTheory").textContent = `📘 ${dict.tabs.theory}`;
+        document.getElementById("tabExp").textContent = `🧪 ${dict.tabs.exp}`;
+        document.getElementById("tabTasks").textContent = `✍️ ${dict.tabs.tasks}`;
+        document.getElementById("tabAssess").textContent = `✅ ${dict.tabs.assess}`;
+        document.getElementById("tabTeacher").textContent = `🎓 ${dict.tabs.teacher}`;
+
+        document.getElementById("simCanvasHeading").textContent = dict.simCanvasHeading;
+        document.getElementById("controlsHeading").textContent = dict.controlsHeading;
+        document.getElementById("shapeConvex").textContent = dict.shapeConvex;
+        document.getElementById("shapeRegular").textContent = dict.shapeRegular;
+        document.getElementById("canvasStatusBadge").textContent = dict.canvasStatus;
+        document.getElementById("canvasDragHint").textContent = dict.canvasDragHint;
+
+        document.getElementById("prevStepTxt").textContent = dict.prevStep;
+        document.getElementById("nextStepTxt").textContent = dict.nextStep;
+        document.getElementById("speedLabel").textContent = dict.speed;
+
+        document.getElementById("lblSidesN").textContent = dict.lblSidesN;
+        document.getElementById("lblDiagVertex").textContent = dict.lblDiagVertex;
+        document.getElementById("lblChkDiags").textContent = dict.lblChkDiags;
+        document.getElementById("lblChkInt").textContent = dict.lblChkInt;
+        document.getElementById("lblChkExt").textContent = dict.lblChkExt;
+        document.getElementById("lblChkTriShade").textContent = dict.lblChkTriShade;
+        document.getElementById("lblMeasuredAngles").textContent = dict.lblMeasuredAngles;
+        document.getElementById("lblTriBlocks").textContent = dict.lblTriBlocks;
+
+        document.getElementById("footerAuthor").textContent = dict.footerAuthor;
+        document.getElementById("returnTxt").textContent = dict.returnTxt;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === state.lang);
+        });
+      }
+
+      function updateAll() {
+        const sumDeg = 180 * (state.n - 2);
+        document.getElementById("sumStatusBadge").textContent = `S${state.n} = ${sumDeg}°`;
+        document.getElementById("valSidesN").textContent = state.n;
+
+        const diagSlider = document.getElementById("sliderDiagV");
+        diagSlider.max = state.n - 1;
+        if (state.diagVertex >= state.n) state.diagVertex = 0;
+        diagSlider.value = state.diagVertex;
+        document.getElementById("valDiagVertex").textContent = `A${state.diagVertex + 1}`;
+
+        document.querySelectorAll("[data-n]").forEach((p) => {
+          p.classList.toggle("active", Number(p.dataset.n) === state.n);
+        });
+        document.querySelectorAll("[data-shape]").forEach((p) => {
+          p.classList.toggle("active", p.dataset.shape === state.shapeMode);
+        });
+
+        applyLocalization();
+        renderStepPlayer();
+        drawCanvas();
+        renderAngleChips();
+        renderTriBlocksSvg();
+        renderCalcCards();
+        renderTheory();
+        renderExperiments();
+        renderTasks();
+        renderQuiz();
+        renderTeacher();
+      }
+
+      /* =========================================================
+         10. EVENT LISTENERS & CONVEX VERTEX DRAGGING
+         ========================================================= */
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.lang;
+          if (I18N[next]) {
+            state.lang = next;
+            playTone(600, 0.06);
+            updateAll();
+          }
+        });
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((t) => {
+            const active = t.dataset.tab === state.tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll(".tab-panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `panel-${state.tab}`);
+          });
+          playTone(540, 0.06);
+          if (state.tab === "sim") resizeCanvas();
+        });
+      });
+
+      document.querySelectorAll("[data-shape]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.shapeMode = btn.dataset.shape;
+          state.normVerts = generateVertices(state.n, state.shapeMode);
+          playTone(580, 0.07);
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll("[data-n]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.n = Number(pill.dataset.n);
+          document.getElementById("sliderN").value = state.n;
+          state.normVerts = generateVertices(state.n, state.shapeMode);
+          playTone(500 + state.n * 18, 0.07);
+          updateAll();
+        });
+      });
+
+      document.getElementById("sliderN").addEventListener("input", (e) => {
+        state.n = Number(e.target.value);
+        state.normVerts = generateVertices(state.n, state.shapeMode);
+        playTone(460 + state.n * 16, 0.04);
+        updateAll();
+      });
+
+      document.getElementById("sliderDiagV").addEventListener("input", (e) => {
+        state.diagVertex = Number(e.target.value);
+        updateAll();
+      });
+
+      document.getElementById("chkDiags").addEventListener("change", (e) => {
+        state.showDiags = e.target.checked;
+        drawCanvas();
+      });
+      document.getElementById("chkIntAngles").addEventListener("change", (e) => {
+        state.showIntAngles = e.target.checked;
+        drawCanvas();
+      });
+      document.getElementById("chkExtAngles").addEventListener("change", (e) => {
+        state.showExtAngles = e.target.checked;
+        if (state.showExtAngles && state.step < 4) state.step = 4;
+        updateAll();
+      });
+      document.getElementById("chkTriShade").addEventListener("change", (e) => {
+        state.showTriShade = e.target.checked;
+        drawCanvas();
+      });
+
+      document.getElementById("prevStepBtn").addEventListener("click", () => {
+        state.step = Math.max(0, state.step - 1);
+        playTone(440, 0.06);
+        updateAll();
+      });
+      document.getElementById("nextStepBtn").addEventListener("click", () => {
+        state.step = Math.min(4, state.step + 1);
+        playTone(560, 0.06);
+        updateAll();
+      });
+      document.getElementById("playPauseBtn").addEventListener("click", togglePlay);
+      document.getElementById("speedSelect").addEventListener("change", (e) => {
+        state.speed = Number(e.target.value);
+        if (state.playing) {
+          togglePlay();
+          togglePlay();
+        }
+      });
+
+      document.getElementById("recordExpBtn").addEventListener("click", () => {
+        const data = computeAngles(state.normVerts);
+        state.experiments.push({
+          n: data.n,
+          formulaSum: data.formulaSum,
+          measuredSum: data.measuredSum
+        });
+        playTone(680, 0.1);
+        renderExperiments();
+      });
+
+      document.getElementById("clearExpBtn").addEventListener("click", () => {
+        state.experiments = [];
+        playTone(320, 0.08);
+        renderExperiments();
+      });
+
+      document.getElementById("soundBtn").addEventListener("click", () => {
+        state.sound = !state.sound;
+        const btn = document.getElementById("soundBtn");
+        btn.classList.toggle("active-toggle", state.sound);
+        btn.setAttribute("aria-pressed", String(state.sound));
+        document.getElementById("soundIcon").textContent = state.sound ? "🔊" : "🔇";
+        if (state.sound) playTone(620, 0.08);
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+        playTone(500, 0.06);
+        drawCanvas();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.shapeMode = "convex";
+        state.n = 5;
+        state.diagVertex = 0;
+        state.step = 4;
+        document.getElementById("sliderN").value = 5;
+        state.normVerts = generateVertices(5, "convex");
+        playTone(460, 0.08);
+        updateAll();
+      });
+
+      document.getElementById("fullscreenBtn").addEventListener("click", () => {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Pointer Dragging for Vertices (preserving strict convexity)
+      canvas.addEventListener("pointerdown", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const px = (e.clientX - rect.left) * dpr;
+        const py = (e.clientY - rect.top) * dpr;
+        const pts = getScreenVerts();
+        const hitR = 22 * dpr;
+        for (let i = 0; i < pts.length; i++) {
+          if (Math.hypot(px - pts[i].x, py - pts[i].y) <= hitR) {
+            draggingIdx = i;
+            canvas.setPointerCapture(e.pointerId);
+            break;
+          }
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (draggingIdx < 0) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const px = (e.clientX - rect.left) * dpr;
+        const py = (e.clientY - rect.top) * dpr;
+
+        const w = canvas.width;
+        const hPx = canvas.height;
+        const cx = w * 0.5;
+        const cy = hPx * 0.52;
+        const rad = Math.min(w, hPx) * 0.37;
+
+        const nx = Math.max(-1.05, Math.min(1.05, (px - cx) / rad));
+        const ny = Math.max(-1.05, Math.min(1.05, (cy - py) / rad));
+
+        const candidate = state.normVerts.map((v, idx) =>
+          idx === draggingIdx ? { x: nx, y: ny } : v
+        );
+
+        // Enforce strict convexity so triangulation and interior angles stay valid
+        if (isStrictlyConvex(candidate)) {
+          state.shapeMode = "convex";
+          state.normVerts = candidate;
+          updateAll();
+        }
+      });
+
+      canvas.addEventListener("pointerup", () => {
+        draggingIdx = -1;
+      });
+
+      // Platform Query & Origin-Checked PostMessage Hooks
+      (function initPlatformHooks() {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang");
+        const qTheme = params.get("theme");
+        if (qLang && I18N[qLang]) state.lang = qLang;
+        if (qTheme === "dark" || qTheme === "light") {
+          state.theme = qTheme;
+          document.documentElement.setAttribute("data-theme", state.theme);
+        }
+
+        const embedded = window.parent !== window;
+        const returnBtn = document.getElementById("returnLab");
+        if (returnBtn) {
+          returnBtn.hidden = !embedded;
+          returnBtn.addEventListener("click", () => {
+            if (embedded) {
+              const targetOrigin = location.origin === "null" ? "*" : location.origin;
+              window.parent.postMessage({ type: "returnToOrigin", labId: "LAB-078" }, targetOrigin);
+            }
+          });
+        }
+
+        window.addEventListener("message", (ev) => {
+          if (location.origin !== "null" && ev.origin !== location.origin) return;
+          const data = ev.data || {};
+          if (data.type === "setLang" && I18N[data.lang]) {
+            state.lang = data.lang;
+            updateAll();
+          } else if (data.type === "setTheme" && (data.theme === "light" || data.theme === "dark")) {
+            state.theme = data.theme;
+            document.documentElement.setAttribute("data-theme", state.theme);
+            updateAll();
+          }
+        });
+      })();
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", () => {
+        updateAll();
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
