@@ -1,1 +1,16 @@
-<!doctype html><html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAAQural · MathKAA</title><link rel="stylesheet" href="shared/style.css"></head><body><main><div class="bar"><div class="brand">Math<span style="color:#2563eb">K</span><span style="color:#0d9488">A</span><span style="color:#d97706">A</span></div><div class="row"><select id="lang" aria-label="Language"><option value="kaa">KAA</option><option value="uz">UZ</option><option value="ru">RU</option></select><button id="theme" aria-label="Light / Dark">◐</button></div></div><section class="panel hero"><div><small>KÓR. ANALIZLE. ANÍQLA.</small><h1>KAAQural</h1><p id="subtitle"></p></div><div class="stats" id="stats"></div></section><section class="panel"><div class="row"><input id="search" type="search" style="flex:1;min-width:160px"><select id="category"></select><select id="status"></select><button id="fav">☆</button></div></section><div id="catalog"></div></main><dialog id="viewer"><div class="bar"><strong id="current"></strong><div class="row"><a id="separate" target="_blank" rel="noopener">↗</a><button id="close" aria-label="Close">×</button></div></div><iframe id="frame" title="KAAQural" allowfullscreen></iframe></dialog><script src="../../core/storage.js"></script><script src="tool-registry.js"></script><script src="shared/catalog.js"></script></body></html>
+<!doctype html><html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAAQural · MathKAA</title><link rel="stylesheet" href="shared/style.css"><link rel="stylesheet" href="shared/catalog-search.css"></head><body><main><div class="bar"><div class="brand">Math<span style="color:#2563eb">K</span><span style="color:#0d9488">A</span><span style="color:#d97706">A</span></div><div class="row"><select id="lang" aria-label="Language"><option value="kaa">KAA</option><option value="uz">UZ</option><option value="ru">RU</option></select><button id="theme" aria-label="Light / Dark">◐</button></div></div><section class="panel hero"><div><small>KÓR. ANALIZLE. ANÍQLA.</small><h1>KAAQural</h1><p id="subtitle"></p></div><div class="stats" id="stats"></div></section><section class="kq-catalog-search kq-standalone-search">
+  <div class="kq-controls-bar">
+    <div class="kq-search-wrap">
+      <span class="kq-search-icon" id="searchIcon"></span>
+      <input id="search" class="kq-search-input" type="search">
+      <button class="kq-clear" type="button" id="clear"></button>
+    </div>
+    <div class="kq-status-group"><select id="status"></select><button class="kq-status-btn" id="fav" type="button"></button></div>
+  </div>
+  <select id="category" hidden></select>
+  <div class="kq-cat-pills" id="categoryChips"></div>
+  <div class="kq-search-footer">
+    <span id="resultCount" role="status" aria-live="polite"></span>
+    <button class="kq-reset" id="reset" type="button"></button>
+  </div>
+</section><div id="catalog"></div></main><dialog id="viewer"><div class="bar"><strong id="current"></strong><div class="row"><a id="separate" target="_blank" rel="noopener">↗</a><button id="close" aria-label="Close">×</button></div></div><iframe id="frame" title="KAAQural" allowfullscreen></iframe></dialog><script src="../../core/storage.js"></script><script src="tool-registry.js"></script><script src="shared/catalog-search.js"></script><script src="shared/catalog.js"></script></body></html>

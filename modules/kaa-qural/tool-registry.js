@@ -430,8 +430,8 @@ window.KAA_TOOLS = [
       "ru": "Снимок"
     },
     "icon": "focus",
-    "status": "coming-soon",
-    "file": null
+    "status": "active",
+    "file": "05/QR-038.html"
   },
   {
     "id": "QR-039",
@@ -444,8 +444,8 @@ window.KAA_TOOLS = [
       "ru": "Сравнение"
     },
     "icon": "grid",
-    "status": "coming-soon",
-    "file": null
+    "status": "active",
+    "file": "05/QR-039.html"
   },
   {
     "id": "QR-041",

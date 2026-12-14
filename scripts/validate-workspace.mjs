@@ -91,7 +91,7 @@ const stableToolIds = expectedToolNumbers.every(number =>
 );
 check("kaaqural_catalog",
   tools.length === expectedToolNumbers.length && toolIds.size === tools.length && categories.size === 6 &&
-  stableToolIds && activeTools.length === 38 && missingTools.length === 0,
+  stableToolIds && activeTools.length === expectedToolNumbers.length && missingTools.length === 0,
   "total=" + tools.length + ", active=" + activeTools.length + ", categories=" + categories.size + ", missingFiles=" + missingTools.length
 );
 
