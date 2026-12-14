@@ -6,16 +6,8 @@
   "use strict";
 
   const FAV_KEY = "kaaqural-favorites";
-  const COLORS = ["#2563EB", "#0D9488", "#D97706", "#7C3AED", "#DB2777", "#0891B2"];
-
-  const CATEGORIES = [
-    { id: 0, icon: "timer", labels: { kaa: "Sabaqtı basqarıw", uz: "Darsni boshqarish", ru: "Управление уроком" } },
-    { id: 1, icon: "calculator", labels: { kaa: "Matematikalıq qurallar", uz: "Matematik vositalar", ru: "Математические инструменты" } },
-    { id: 2, icon: "compass", labels: { kaa: "Geometriyalıq qurallar", uz: "Geometrik vositalar", ru: "Геометрические инструменты" } },
-    { id: 3, icon: "check", labels: { kaa: "Formativ bahalaw", uz: "Formativ baholash", ru: "Формативное оценивание" } },
-    { id: 4, icon: "focus", labels: { kaa: "Dıqqattı basqarıw", uz: "Diqqatni boshqarish", ru: "Управление вниманием" } },
-    { id: 5, icon: "cube", labels: { kaa: "Kreativ qurallar", uz: "Kreativ vositalar", ru: "Творческие инструменты" } }
-  ];
+  const search = window.KAAQuralSearch;
+  const { categories: CATEGORIES, colors: COLORS } = search;
 
   const UI_TEXT = {
     kaa: {
@@ -322,38 +314,71 @@
     const readyCount = tools.filter((t) => t.status === "active").length;
     const soonCount = tools.length - readyCount;
 
-    const query = state.search.trim().toLowerCase();
-    const filtered = tools.filter((tool) => {
-      if (state.category !== "all" && String(tool.category) !== state.category) return false;
-      if (state.status !== "all" && tool.status !== state.status) return false;
-      if (state.favOnly && !state.favorites.includes(tool.id)) return false;
-      if (query) {
-        const hay = [
-          tool.id,
-          tool.name,
-          tool.title?.kaa || "",
-          tool.title?.uz || "",
-          tool.title?.ru || ""
-        ].join(" ").toLowerCase();
-        if (!hay.includes(query)) return false;
-      }
-      return true;
-    });
-
     const catPillsHtml = [
-      `<button type="button" class="kq-filter-pill ${state.category === "all" ? "active" : ""}" data-kq-cat="all">${esc(txt.allCats)} (${tools.length})</button>`,
+      `<button type="button" class="kq-filter-pill ${state.category === "all" ? "active" : ""}" data-kq-cat="all" aria-pressed="${state.category === "all"}">${search.icon("all")}${esc(txt.allCats)} (${tools.length})</button>`,
       ...CATEGORIES.map((cat) => {
         const count = tools.filter((t) => t.category === cat.id).length;
         const active = state.category === String(cat.id) ? "active" : "";
-        return `<button type="button" class="kq-filter-pill ${active}" data-kq-cat="${cat.id}" style="--kq-accent:${COLORS[cat.id]}">${esc(cat.labels[lang] || cat.labels.kaa)} (${count})</button>`;
+        return `<button type="button" class="kq-filter-pill ${active}" data-kq-cat="${cat.id}" aria-pressed="${Boolean(active)}" style="--kq-accent:${COLORS[cat.id]}">${renderIconSvg(cat.icon, cat.id)}${esc(cat.labels[lang] || cat.labels.kaa)} (${count})</button>`;
       })
     ].join("");
 
+    root.innerHTML = `
+      <div class="kq-hero-banner">
+        <div class="kq-hero-info">
+          <span class="kq-hero-badge">${esc(txt.badge)}</span>
+          <h2 class="kq-hero-title">${formatBrandTitle()}</h2>
+          <p class="kq-hero-desc">${esc(txt.brandDesc)}</p>
+          <div class="kq-hero-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="kqOpenToolbarBtn">◫ ${esc(txt.openToolbar)}</button>
+          </div>
+        </div>
+        <div class="kq-stats-row">
+          <div class="kq-stat-pill"><strong>${tools.length}</strong><span>${esc(txt.statTotal)}</span></div>
+          <div class="kq-stat-pill is-ready"><strong>${readyCount}</strong><span>${esc(txt.statReady)}</span></div>
+          <div class="kq-stat-pill is-soon"><strong>${soonCount}</strong><span>${esc(txt.statSoon)}</span></div>
+          <div class="kq-stat-pill"><strong>${CATEGORIES.length}</strong><span>${esc(txt.statCats)}</span></div>
+        </div>
+      </div>
+
+      <section class="kq-catalog-search">
+      <div class="kq-controls-bar">
+        <div class="kq-search-wrap">
+          <span class="kq-search-icon">${search.icon("search")}</span>
+          <input type="search" id="kqSearchInput" class="input kq-search-input" value="${esc(state.search)}" aria-label="${esc(txt.searchPlaceholder)}" placeholder="${esc(txt.searchPlaceholder)}" />
+          <button type="button" class="kq-clear" id="kqClear" aria-label="${esc(search.labels[lang].clear)}">${search.icon("clear")}</button>
+        </div>
+        <div class="kq-status-group">
+          <button type="button" class="kq-status-btn ${state.status === "all" ? "active" : ""}" data-kq-status="all" aria-pressed="${state.status === "all"}">${esc(txt.allStatus)}</button>
+          <button type="button" class="kq-status-btn ${state.status === "active" ? "active" : ""}" data-kq-status="active" aria-pressed="${state.status === "active"}">${esc(txt.readyStatus)} (${readyCount})</button>
+          <button type="button" class="kq-status-btn ${state.status === "coming-soon" ? "active" : ""}" data-kq-status="coming-soon" aria-pressed="${state.status === "coming-soon"}">${esc(txt.soonStatus)} (${soonCount})</button>
+          <button type="button" class="kq-status-btn ${state.favOnly ? "active" : ""}" id="kqFavToggleBtn" aria-pressed="${state.favOnly}">${state.favOnly ? "★ " : "☆ "}${esc(txt.favOnly)} (${tools.filter((tool) => state.favorites.includes(tool.id)).length})</button>
+        </div>
+      </div>
+
+      <div class="kq-cat-pills">${catPillsHtml}</div>
+
+        <div class="kq-search-footer">
+        <span id="kqResultCount" role="status" aria-live="polite"></span>
+        <button type="button" class="kq-reset" id="kqReset">${esc(txt.resetFilters)}</button>
+      </div>
+      </section>
+      <div class="kq-catalog-body"></div>
+    `;
+
+    bindEvents(root);
+    renderResults(root);
+  }
+
+  function renderResults(root) {
+    const lang = state.lang;
+    const txt = UI_TEXT[lang];
+    const filtered = search.filter(getTools(), state);
     let bodyHtml = "";
     if (!filtered.length) {
       bodyHtml = `
         <div class="kq-empty-state">
-          <div class="kq-empty-icon">🔍</div>
+          <div class="kq-empty-icon">${search.icon("search")}</div>
           <h3>${esc(txt.emptyTitle)}</h3>
           <p>${esc(txt.emptyHint)}</p>
           <button type="button" class="btn btn-primary btn-sm" id="kqResetFiltersBtn">${esc(txt.resetFilters)}</button>
@@ -374,7 +399,7 @@
                 <div class="kq-card-icon">${renderIconSvg(tool.icon, tool.category)}</div>
                 <div class="kq-card-meta">
                   <span class="kq-id-badge">${esc(tool.id)}</span>
-                  <button type="button" class="kq-fav-btn ${isFav ? "active" : ""}" data-kq-fav="${esc(tool.id)}" aria-label="${esc(txt.favOnly)}">${isFav ? "★" : "☆"}</button>
+                  <button type="button" class="kq-fav-btn ${isFav ? "active" : ""}" data-kq-fav="${esc(tool.id)}" aria-label="${esc(txt.favOnly)}" aria-pressed="${isFav}">${isFav ? "★" : "☆"}</button>
                 </div>
               </div>
               <div class="kq-card-body">
@@ -405,59 +430,25 @@
       }).join("");
     }
 
-    root.innerHTML = `
-      <div class="kq-hero-banner">
-        <div class="kq-hero-info">
-          <span class="kq-hero-badge">${esc(txt.badge)}</span>
-          <h2 class="kq-hero-title">${formatBrandTitle()}</h2>
-          <p class="kq-hero-desc">${esc(txt.brandDesc)}</p>
-          <div class="kq-hero-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="kqOpenToolbarBtn">◫ ${esc(txt.openToolbar)}</button>
-          </div>
-        </div>
-        <div class="kq-stats-row">
-          <div class="kq-stat-pill"><strong>${tools.length}</strong><span>${esc(txt.statTotal)}</span></div>
-          <div class="kq-stat-pill is-ready"><strong>${readyCount}</strong><span>${esc(txt.statReady)}</span></div>
-          <div class="kq-stat-pill is-soon"><strong>${soonCount}</strong><span>${esc(txt.statSoon)}</span></div>
-          <div class="kq-stat-pill"><strong>${CATEGORIES.length}</strong><span>${esc(txt.statCats)}</span></div>
-        </div>
-      </div>
-
-      <div class="kq-controls-bar">
-        <div class="kq-search-wrap">
-          <span class="kq-search-icon">🔍</span>
-          <input type="search" id="kqSearchInput" class="input kq-search-input" value="${esc(state.search)}" placeholder="${esc(txt.searchPlaceholder)}" />
-        </div>
-        <div class="kq-status-group">
-          <button type="button" class="kq-status-btn ${state.status === "all" && !state.favOnly ? "active" : ""}" data-kq-status="all">${esc(txt.allStatus)}</button>
-          <button type="button" class="kq-status-btn ${state.status === "active" ? "active" : ""}" data-kq-status="active">${esc(txt.readyStatus)} (${readyCount})</button>
-          <button type="button" class="kq-status-btn ${state.status === "coming-soon" ? "active" : ""}" data-kq-status="coming-soon">${esc(txt.soonStatus)} (${soonCount})</button>
-          <button type="button" class="kq-status-btn ${state.favOnly ? "active" : ""}" id="kqFavToggleBtn">${state.favOnly ? "★ " : "☆ "}${esc(txt.favOnly)} (${tools.filter((tool) => state.favorites.includes(tool.id)).length})</button>
-        </div>
-      </div>
-
-      <div class="kq-cat-pills">${catPillsHtml}</div>
-
-      <div class="kq-catalog-body">${bodyHtml}</div>
-    `;
-
-    bindEvents(root);
+    root.querySelector(".kq-catalog-body").innerHTML = bodyHtml;
+    root.querySelector("#kqResultCount").textContent = search.labels[lang].count + " · " + filtered.length;
+    root.querySelector("#kqClear").hidden = !state.search;
+    bindResultEvents(root);
   }
 
   function bindEvents(root) {
     const searchEl = root.querySelector("#kqSearchInput");
-    if (searchEl) {
-      searchEl.addEventListener("input", (e) => {
-        const pos = e.target.selectionStart;
-        state.search = e.target.value;
-        render();
-        const nextSearch = document.getElementById("kqSearchInput");
-        if (nextSearch) {
-          nextSearch.focus();
-          try { nextSearch.setSelectionRange(pos, pos); } catch {}
-        }
-      });
-    }
+    searchEl.addEventListener("input", () => {
+      state.search = searchEl.value;
+      renderResults(root);
+    });
+    root.querySelector("#kqClear").onclick = () => {
+      searchEl.value = "";
+      searchEl.focus();
+      state.search = "";
+      renderResults(root);
+    };
+    root.querySelector("#kqReset").onclick = resetFilters;
 
     const toolbarBtn = root.querySelector("#kqOpenToolbarBtn");
     if (toolbarBtn) {
@@ -473,14 +464,15 @@
       btn.addEventListener("click", () => {
         state.category = btn.getAttribute("data-kq-cat") || "all";
         render();
+        root.querySelector("[data-kq-cat=" + CSS.escape(state.category) + "]").focus();
       });
     });
 
     root.querySelectorAll("[data-kq-status]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.status = btn.getAttribute("data-kq-status") || "all";
-        state.favOnly = false;
         render();
+        root.querySelector("[data-kq-status=" + CSS.escape(state.status) + "]").focus();
       });
     });
 
@@ -489,24 +481,28 @@
       favToggle.addEventListener("click", () => {
         state.favOnly = !state.favOnly;
         render();
+        root.querySelector("#kqFavToggleBtn").focus();
       });
     }
 
+  }
+
+  function resetFilters() {
+    Object.assign(state, { search: "", category: "all", status: "all", favOnly: false });
+    render();
+    document.getElementById("kqSearchInput").focus();
+  }
+
+  function bindResultEvents(root) {
     const resetBtn = root.querySelector("#kqResetFiltersBtn");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        state.search = "";
-        state.category = "all";
-        state.status = "all";
-        state.favOnly = false;
-        render();
-      });
-    }
+    if (resetBtn) resetBtn.onclick = resetFilters;
 
     root.querySelectorAll("[data-kq-fav]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        toggleFavorite(btn.getAttribute("data-kq-fav"));
+        const id = btn.dataset.kqFav;
+        toggleFavorite(id);
+        (root.querySelector('[data-kq-fav="' + CSS.escape(id) + '"]') || root.querySelector("#kqFavToggleBtn")).focus();
       });
     });
 

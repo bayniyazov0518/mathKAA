@@ -314,7 +314,7 @@ try {
     const removed = [26, 27, 28, 34, 35, 36, 37, 40].map(id => 'QR-0' + id);
     await page.goto(origin + catalog + 'index.html?tool=QR-035');
     assert.equal(await page.locator('#viewer').evaluate(dialog => dialog.open), false);
-    assert.deepEqual(await page.locator('#stats strong').allTextContents(), ['40', '38', '2']);
+    assert.deepEqual(await page.locator('#stats strong').allTextContents(), ['40', '40', '0']);
     const all = await page.evaluate(() => KAA_TOOLS);
     assert.equal(all.length, 40);
     assert.deepEqual(Array.from({ length: 6 }, (_, n) => all.filter(x => x.category === n).length), [8, 8, 8, 5, 3, 8]);

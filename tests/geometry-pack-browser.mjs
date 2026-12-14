@@ -413,7 +413,7 @@ try {
     const src=await lesson.getAttribute('src');
     await page.locator('#btnIframeOpenQural').click();
     const dock=page.locator('#kaaquralHostPane select');
-    assert.equal(await dock.locator('option:not([value=""])').count(),38);
+    assert.equal(await dock.locator('option:not([value=""])').count(),40);
     for(const [id,file] of Object.entries(paths)) {
       const tool='QR-0'+id;
       await dock.selectOption(tool);

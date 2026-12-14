@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## Active handoff — VIS-003 Visual & Search Pack 03
+
+VIS-003 integrates QR-038 KAAKadr and QR-039 KAASalıstır and modernizes search in both KAAQural catalogs. The isolated branch is `codex/visual-search-pack-03` from the GEO-002 merge `bca37d2559e75961ff1804cc464102272d2a9347`. The registry contains 40 active tools in six categories. Owner approved the commit and pull request stage. [Release, QA and evidence](docs/ai/VISUAL_SEARCH_PACK_03.md)
+
 ## Active handoff — GEO-002 Geometry Pack 02
 
 Codex integrated QR-021–024 and QR-029 on `codex/geometry-pack-02`, based on the PED-001 merge at `7f3bee05fc9cdb0c9b61a0587839478cf074bb36`. Five math groups, 15 Chrome groups, and the complete Chrome platform suite passed. Four geometry tools import into the Board with one undo. All five return to the active lesson. The assessment fixture issue QA-001 reproduces on baseline and feature. Owner approved the commit and pull request stage. See [release notes, QA and evidence](docs/ai/GEOMETRY_PACK_02.md).
