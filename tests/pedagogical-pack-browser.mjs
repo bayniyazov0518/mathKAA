@@ -344,11 +344,16 @@ try {
 
   await check('Retained QR-029 matching and QR-048 puzzle still resolve by their original IDs', async page => {
     await page.goto(origin + catalog + '04/QR-029.html');
-    assert.match(await page.locator('.brand').textContent(), /KAASáykes/u);
-    const choices = page.locator('.quiz-stage select');
-    for (const [index, answer] of ['6', '12', '25'].entries()) await choices.nth(index).selectOption(answer);
-    await page.locator('.quiz-stage button').first().click();
-    assert.equal(await page.locator('.quiz-stage .feedback').textContent(), '3 / 3');
+    assert.match(await page.locator('h1').textContent(), /KAASáykes/u);
+    await page.locator('summary[data-t=edit]').click();
+    await page.locator('#editor').fill('2 × 3 | 6\n3 × 4 | 12\n5 × 5 | 25');
+    await page.locator('#apply').click();
+    for (const [index, answer] of ['6', '12', '25'].entries()) {
+      await page.locator('#deck button').getByText(answer, { exact: true }).click();
+      await page.locator('[data-slot="' + index + '"]').click();
+    }
+    await page.locator('#check').click();
+    assert.equal(await page.locator('#score').textContent(), '3/3');
     await page.goto(origin + catalog + '06/QR-048.html');
     assert.match(await page.locator('.brand').textContent(), /KAAOyla/u);
     await page.locator('.quiz-stage input').fill('6');

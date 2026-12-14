@@ -25,7 +25,7 @@
 | KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
 | QA & AI Workspace | `AGENTS.md`, `HANDOVER.md`, `TASKS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, `tests/*`, `imports/` | Shared Codex/Antigravity/Gemini workflow, CI tests, batch import & validation scripts |
 
-> KAAQural Bridge v1 accepts QR-009–020, QR-025, and QR-030–033 over same-origin HTTP(S) and inserts one undoable image on the active board page. PED-001 preserves tool IDs across registry gaps and retains historical storage keys. See [PED-001 review notes](PEDAGOGICAL_PACK_01.md) and [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
+> KAAQural Bridge v1 accepts QR-009–025 and QR-030–033 over same-origin HTTP(S) and inserts one undoable image on the active board page. PED-001 preserves tool IDs across registry gaps and retains historical storage keys. See [PED-001 review notes](PEDAGOGICAL_PACK_01.md), [GEO-002 release and QA](GEOMETRY_PACK_02.md), and [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
 
 ## 3. Module Registry (`core/module-registry.js`)
 
