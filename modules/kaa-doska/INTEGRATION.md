@@ -64,7 +64,7 @@ Load `workspace.css` after the platform stylesheet. Its board-scoped styles and 
 
 ## KAAQural export to KAADoska
 
-Package 03 (sender revision 3.0.1) sends bridge v1 exports from QR-009–020 over same-origin HTTP(S).
+Bridge v1 accepts QR-009–025 and QR-030–033 over same-origin HTTP(S). GEO-002 adds the four geometry senders QR-021–024. See [GEO-002 release and QA](../../docs/ai/GEOMETRY_PACK_02.md).
 Open KAADoska once to initialize its workspace. The active page is captured when the request begins.
 The board accepts the visible floating frame, the site tool modal, or the active tool in the floating catalog.
 Standalone files and sandboxed board-library previews retain their local controls. Send exports from the floating tool or tool modal.

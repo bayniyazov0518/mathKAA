@@ -1,10 +1,14 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
+## Active handoff — GEO-002 Geometry Pack 02
+
+Codex integrated QR-021–024 and QR-029 on `codex/geometry-pack-02`, based on the PED-001 merge at `7f3bee05fc9cdb0c9b61a0587839478cf074bb36`. Five math groups, 15 Chrome groups, and the complete Chrome platform suite passed. Four geometry tools import into the Board with one undo. All five return to the active lesson. The assessment fixture issue QA-001 reproduces on baseline and feature. Owner approved the commit and pull request stage. See [release notes, QA and evidence](GEOMETRY_PACK_02.md).
+
 Keep active handoffs compact (<40 lines). Update at the end of every coding session so Codex or Antigravity can resume immediately without re-auditing the repository.
 
-## Active handoff — Pedagogical Pack 01
+## Merged — Pedagogical Pack 01
 
-- Codex, 2026-12-13. Branch `codex/pedagogical-pack-01` from `dca0c6eedb2d60f52de3d1b7901a70df36b37085`. PED-001 integrates the three candidates and keeps the creative phase intact. The pull request requires owner approval before merge. [Inventory, audit, QA and screenshots](PEDAGOGICAL_PACK_01.md).
+- Codex, 2026-12-13. Branch `codex/pedagogical-pack-01` from `dca0c6eedb2d60f52de3d1b7901a70df36b37085`. PED-001 integrates the three candidates and keeps the creative phase intact. GitHub PR #18 merged at `7f3bee0`. [Inventory, audit, QA and screenshots](PEDAGOGICAL_PACK_01.md).
 
 
 ## Active handoff — QURAL-MOD-004 / QR-031

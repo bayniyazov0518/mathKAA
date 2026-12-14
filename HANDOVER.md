@@ -1,8 +1,12 @@
 # MathKAA handover
 
-## Current handoff — Pedagogical Pack 01
+## Active handoff — GEO-002 Geometry Pack 02
 
-Branch `codex/pedagogical-pack-01` at `dca0c6eedb2d60f52de3d1b7901a70df36b37085`. QR-025, QR-032 and QR-033 v3.1.0 are integrated. Eight retirements leave 40 entries across six categories, with stable IDs and preserved user storage. [Inventory, release and QA](docs/ai/PEDAGOGICAL_PACK_01.md). The branch is prepared for PED-001 pull request review.
+Codex integrated QR-021–024 and QR-029 on `codex/geometry-pack-02`, based on the PED-001 merge at `7f3bee05fc9cdb0c9b61a0587839478cf074bb36`. Five math groups, 15 Chrome groups, and the complete Chrome platform suite passed. Four geometry tools import into the Board with one undo. All five return to the active lesson. The assessment fixture issue QA-001 reproduces on baseline and feature. Owner approved the commit and pull request stage. See [release notes, QA and evidence](docs/ai/GEOMETRY_PACK_02.md).
+
+## Merged — Pedagogical Pack 01
+
+Branch `codex/pedagogical-pack-01` at `dca0c6eedb2d60f52de3d1b7901a70df36b37085`. QR-025, QR-032 and QR-033 v3.1.0 are integrated. Eight retirements leave 40 entries across six categories, with stable IDs and preserved user storage. [Inventory, release and QA](docs/ai/PEDAGOGICAL_PACK_01.md). GitHub PR #18 merged at `7f3bee0`.
 
 
 ## Current handoff — QURAL-MOD-004 / QR-031

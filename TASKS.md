@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| GEO-002 Mathematics & Geometry Professional Pack 02 | Pull request review | Codex / `codex/geometry-pack-02` | Integrate QR-021–024 and QR-029 on PED-001. Five math groups, 15 Chrome groups, Bridge v1, lesson return and platform regressions passed. [Release, QA and evidence](docs/ai/GEOMETRY_PACK_02.md). |
 | ORAY-001 Compact Interactive Hero | Reconciling with ASM-003 | Antigravity / `antigravity/oray-001-integrated` | Reconciled onto `1a99c2d` (post-ASM-003). Compact two-tab hero card (`KAAOray v3.1.0`), 10 verified registry models, 100 validated puzzles, 8 Light/Dark desktop & mobile captures, 360px shift `105px → 10px`. [QA report](docs/ai/ORAY-001.md). |
 | QA-001 Assessment Browser Fixture Compatibility | Proposed follow-up | Unassigned | Update `tests/assessment-browser.mjs` local module allowlist regex to include `media.mjs` (added by ASM-002 in `b60f06c`) so the shared assessment browser fixture stops returning HTTP 404. |
 | ASM-003 KAAOyın game relocation | Done | Codex / PR #14 | Merged into `main` at `1a99c2d`. Four localized games in KAAOyın, original assets and launch paths, ASM-002 and KAABaha smoke. |
@@ -36,7 +37,7 @@
 | KAAQural Professional Package 03 | Release QA passed locally | Codex / `feature/kaaqural-v3-pilot-001-005` | QR-009–020 offline and same-origin bridge delivery, image transforms, persistence and regression QA. |
 | QURAL-MOD-004 / QR-030 KAAPikir 3.0.0 Professional | Release review | Codex / `codex/qr-030-kaapikir-professional` | 8 math and 8 Chrome groups passed. Board and lesson flows verified. QA-001 reproduces on the baseline. [QA and evidence](docs/ai/QR-030_QA_REPORT.md). |
 | QURAL-MOD-004 / QR-031 KAABulıt 3.0.0 Professional | Release review | Codex / `codex/qr-031-kaabulit-professional` | Unicode analysis, seeded collision-safe layout, exports, lesson and board integration, and local QA. [QA and screenshots](docs/ai/QR-031_QA_REPORT.md). |
-| PED-001 Pedagogical Pack 01 | Release review | Codex / `codex/pedagogical-pack-01` | Integrate QR-025/032/033, eight scoped retirements, and six categories with stable IDs. [Inventory, audit and QA](docs/ai/PEDAGOGICAL_PACK_01.md). |
+| PED-001 Pedagogical Pack 01 | Merged | Codex / PR #18 | Merged at `7f3bee0`. QR-025/032/033, eight scoped retirements, and six categories with stable IDs. [Inventory, audit and QA](docs/ai/PEDAGOGICAL_PACK_01.md). |
 
 Before starting, record the assigned agent, branch, scope and acceptance checks. Move the task to review when the diff and verification results are ready. Record blockers and unfinished work in [HANDOVER.md](HANDOVER.md).
 
