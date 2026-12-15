@@ -165,7 +165,7 @@
 
   function renderIconSvg(iconName, catIdx) {
     const c = COLORS[catIdx] || "#2563EB";
-    const path = ICON_PATHS[iconName] || ICON_PATHS.grid;
+    const path = search.toolPaths[iconName] || ICON_PATHS[iconName] || ICON_PATHS.grid;
     return `<svg viewBox="0 0 48 48" fill="${c}18" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
   }
 
@@ -352,7 +352,7 @@
           <button type="button" class="kq-status-btn ${state.status === "all" ? "active" : ""}" data-kq-status="all" aria-pressed="${state.status === "all"}">${esc(txt.allStatus)}</button>
           <button type="button" class="kq-status-btn ${state.status === "active" ? "active" : ""}" data-kq-status="active" aria-pressed="${state.status === "active"}">${esc(txt.readyStatus)} (${readyCount})</button>
           <button type="button" class="kq-status-btn ${state.status === "coming-soon" ? "active" : ""}" data-kq-status="coming-soon" aria-pressed="${state.status === "coming-soon"}">${esc(txt.soonStatus)} (${soonCount})</button>
-          <button type="button" class="kq-status-btn ${state.favOnly ? "active" : ""}" id="kqFavToggleBtn" aria-pressed="${state.favOnly}">${state.favOnly ? "★ " : "☆ "}${esc(txt.favOnly)} (${tools.filter((tool) => state.favorites.includes(tool.id)).length})</button>
+          <button type="button" class="kq-status-btn ${state.favOnly ? "active" : ""}" id="kqFavToggleBtn" aria-pressed="${state.favOnly}">${state.favOnly ? "★ " : "☆ "}${esc(txt.favOnly)} (${tools.filter((tool) => state.favorites.includes(search.favoriteKey(tool))).length})</button>
         </div>
       </div>
 
@@ -390,7 +390,7 @@
         if (!items.length) return "";
         const cardsHtml = items.map((tool) => {
           const isReady = tool.status === "active";
-          const isFav = state.favorites.includes(tool.id);
+          const isFav = state.favorites.includes(search.favoriteKey(tool));
           const accent = COLORS[tool.category] || "#2563EB";
           const toolTitle = (tool.title && (tool.title[lang] || tool.title.kaa)) || tool.name;
           return `
@@ -430,7 +430,25 @@
       }).join("");
     }
 
-    root.querySelector(".kq-catalog-body").innerHTML = bodyHtml;
+    const body = root.querySelector(".kq-catalog-body");
+    body.innerHTML = bodyHtml;
+    if (state.favOnly && !state.search.trim() && state.category === "all" && state.status === "all") {
+      const historical = search.historicalFavorites(state.favorites);
+      if (historical.length) {
+        const section = document.createElement("section");
+        const title = document.createElement("h3");
+        title.textContent = search.labels[lang].history;
+        section.append(title);
+        for (const tool of historical) {
+          const link = document.createElement("a");
+          link.className = "btn btn-outline btn-sm";
+          link.href = buildToolUrl(tool);
+          link.textContent = tool.name;
+          section.append(link, " ");
+        }
+        body.prepend(section);
+      }
+    }
     root.querySelector("#kqResultCount").textContent = search.labels[lang].count + " · " + filtered.length;
     root.querySelector("#kqClear").hidden = !state.search;
     bindResultEvents(root);
@@ -501,7 +519,8 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         const id = btn.dataset.kqFav;
-        toggleFavorite(id);
+        const tool = getTools().find(entry => entry.id === id);
+        if (tool) toggleFavorite(search.favoriteKey(tool));
         (root.querySelector('[data-kq-fav="' + CSS.escape(id) + '"]') || root.querySelector("#kqFavToggleBtn")).focus();
       });
     });

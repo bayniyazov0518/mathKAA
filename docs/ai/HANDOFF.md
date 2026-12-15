@@ -1,5 +1,9 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
+## Active handoff — CRE-004A Abacus & Trigonometry Professional
+
+CRE-004A updates the active QR-044 and QR-048 slots while retaining both historical URLs, legacy favorites and KAAOyla’s saved puzzles. The branch is `codex/cre-004a-abacus-trigon` from `8cab20e63e7cd3c834cf6865881a8c28459a472b`, fast-forwarded to `6185ec25f72528bce4a15b00e83d9f44de4bf3d0`. The new tools launch from the catalog and KAASabaq dock. KAAAbak has no export. KAATrigon PNG uses manual KAADoska import. [Release, compatibility, QA and evidence](CREATIVE_PACK_04A.md)
+
 ## Active handoff — VIS-003 Visual & Search Pack 03
 
 VIS-003 integrates QR-038 KAAKadr and QR-039 KAASalıstır and modernizes search in both KAAQural catalogs. The isolated branch is `codex/visual-search-pack-03` from the GEO-002 merge `bca37d2559e75961ff1804cc464102272d2a9347`. The registry contains 40 active tools in six categories. Owner approved the commit and pull request stage. [Release, QA and evidence](VISUAL_SEARCH_PACK_03.md)

@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| CRE-004A Abacus & Trigonometry Professional | Pull request review | Codex / `codex/cre-004a-abacus-trigon` | QR-044 and QR-048 Professional tools, legacy URLs and storage, math and browser QA, KAASabaq dock, and manual PNG import. [Compatibility, release, QA and evidence](docs/ai/CREATIVE_PACK_04A.md). |
 | VIS-003 Visual & Search Professional Pack 03 | Pull request review | Codex / `codex/visual-search-pack-03` | QR-038, QR-039, both catalog search surfaces, offline and locale coverage, manual PNG imports and KAASabaq return. [Release, QA and evidence](docs/ai/VISUAL_SEARCH_PACK_03.md). |
 | GEO-002 Mathematics & Geometry Professional Pack 02 | Pull request review | Codex / `codex/geometry-pack-02` | Integrate QR-021–024 and QR-029 on PED-001. Five math groups, 15 Chrome groups, Bridge v1, lesson return and platform regressions passed. [Release, QA and evidence](docs/ai/GEOMETRY_PACK_02.md). |
 | ORAY-001 Compact Interactive Hero | Reconciling with ASM-003 | Antigravity / `antigravity/oray-001-integrated` | Reconciled onto `1a99c2d` (post-ASM-003). Compact two-tab hero card (`KAAOray v3.1.0`), 10 verified registry models, 100 validated puzzles, 8 Light/Dark desktop & mobile captures, 360px shift `105px → 10px`. [QA report](docs/ai/ORAY-001.md). |
