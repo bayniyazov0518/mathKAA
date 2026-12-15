@@ -158,9 +158,9 @@
   }
 
   function buildToolUrl(tool) {
-    const lang = getLang();
-    const theme = getTheme();
-    return `modules/kaa-qural/${tool.file}?lang=${encodeURIComponent(lang)}&theme=${encodeURIComponent(theme)}`;
+    const params = new URLSearchParams({ lang: getLang(), theme: getTheme() });
+    if (tool.initialMode) params.set("mode", tool.initialMode);
+    return `modules/kaa-qural/${tool.file}?${params}`;
   }
 
   function renderIconSvg(iconName, catIdx) {

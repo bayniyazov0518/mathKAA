@@ -29,6 +29,8 @@
 
 > CRE-004A keeps QR-044 and QR-048 active under new registry paths. Historical URLs and bare catalog links remain compatible. Original puzzle data and favorite keys stay separate from the Professional tools. [CRE-004A compatibility and QA](CREATIVE_PACK_04A.md).
 
+> CRE-004BCD routes QR-042 and QR-043 into one probability page with separate initial modes. QR-041, QR-042, QR-043 and QR-045 retain historical routes and favorites alongside the Professional entries. The KAASabaq dock signals animation activity to the wheel and probability frames. [Integration and compatibility](CREATIVE_PACK_04BCD.md).
+
 ## 3. Module Registry (`core/module-registry.js`)
 
 Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `group: "future"`):

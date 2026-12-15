@@ -605,19 +605,20 @@
         });
       }
     });
-    // 5. KAAQural Classroom Tools
-    (Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS : []).forEach((tl) => {
-      const tt = (tl.title && (tl.title[state.lang] || tl.title.kaa)) || "";
-      if (`${tl.id} ${tl.name} ${tt} ${tl.title?.kaa || ""} ${tl.title?.uz || ""} ${tl.title?.ru || ""}`.toLowerCase().includes(q)) {
-        hits.push({
-          type: "tool",
-          id: tl.id,
-          status: tl.status,
-          title: `${tl.id} — ${tl.name}`,
-          meta: `KAAQural • ${tt}${tl.status !== "active" ? ` • ${t("visuals.catalog.statusSoon") || "Tez arada"}` : ""}`
-        });
-      }
+    // Use the catalog matcher for localized titles, aliases and compact tool IDs.
+    const tools = window.KAAQuralSearch.filter(window.KAA_TOOLS ?? [], {
+      search: q, category: "all", status: "all", favOnly: false, favorites: []
     });
+    for (const tool of tools) {
+      const title = tool.title?.[state.lang] || tool.title?.kaa || "";
+      hits.push({
+        type: "tool",
+        id: tool.id,
+        status: tool.status,
+        title: `${tool.id} — ${tool.name}`,
+        meta: `KAAQural • ${title}${tool.status !== "active" ? ` • ${t("visuals.catalog.statusSoon") || "Tez arada"}` : ""}`
+      });
+    }
 
     const top = hits.slice(0, 10);
     if (!top.length) {
