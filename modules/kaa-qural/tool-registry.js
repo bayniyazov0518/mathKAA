@@ -531,15 +531,19 @@ window.KAA_TOOLS = [
     "id": "QR-046",
     "number": 46,
     "category": 5,
-    "name": "KAATarazı",
+    "name": "KAATárezı",
     "title": {
       "kaa": "Teńleme tarazısı",
       "uz": "Tarozili tenglama",
       "ru": "Весы уравнений"
     },
-    "icon": "formula",
+    "icon": "equationBalance",
     "status": "active",
-    "file": "06/QR-046.html"
+    "file": "06/QR-046-balance.html",
+    "favoriteKey": "QR-046@KAATárezı",
+    "searchAliases": [
+      "KAATarazı"
+    ]
   },
   {
     "id": "QR-047",
@@ -551,9 +555,10 @@ window.KAA_TOOLS = [
       "uz": "Simmetrik naqsh",
       "ru": "Орнамент"
     },
-    "icon": "compass",
+    "icon": "radialOrnament",
     "status": "active",
-    "file": "06/QR-047.html"
+    "file": "06/QR-047-ornament.html",
+    "favoriteKey": "QR-047@KAAOrnament"
   },
   {
     "id": "QR-048",
@@ -574,6 +579,34 @@ window.KAA_TOOLS = [
 
 // Historical URLs and bare catalog deep links retain their original tool metadata.
 window.KAAQuralLegacyTools = {
+  "QR-046": {
+    "id": "QR-046",
+    "number": 46,
+    "category": 5,
+    "name": "KAATarazı",
+    "title": {
+      "kaa": "Teńleme tarazısı",
+      "uz": "Tarozili tenglama",
+      "ru": "Весы уравнений"
+    },
+    "icon": "formula",
+    "status": "active",
+    "file": "06/QR-046.html"
+  },
+  "QR-047": {
+    "id": "QR-047",
+    "number": 47,
+    "category": 5,
+    "name": "KAAOrnament",
+    "title": {
+      "kaa": "Simmetriyalıq naǵıs",
+      "uz": "Simmetrik naqsh",
+      "ru": "Орнамент"
+    },
+    "icon": "compass",
+    "status": "active",
+    "file": "06/QR-047.html"
+  },
   "QR-041": {
     "id": "QR-041",
     "number": 41,

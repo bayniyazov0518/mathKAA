@@ -304,7 +304,7 @@
   function syncFrameActivity() {
     const activeKey = activeToolId || "__index__";
     const active = !pane.hidden && !isMinimized;
-    for (const key of ["QR-005", "QR-041", "QR-042", "QR-043", "QR-048", "__index__"]) {
+    for (const key of ["QR-005", "QR-041", "QR-042", "QR-043", "QR-047", "QR-048", "__index__"]) {
       const frame = iframePool.get(key);
       frame?.contentWindow?.postMessage({ type: "KAAQURAL_ACTIVE", active: active && key === activeKey }, targetOrigin());
     }

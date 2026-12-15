@@ -386,7 +386,7 @@
       `;
     } else {
       bodyHtml = CATEGORIES.map((cat) => {
-        const items = filtered.filter((t) => t.category === cat.id);
+        const items = filtered.filter((t) => t.category === cat.id).sort((a, b) => a.number - b.number);
         if (!items.length) return "";
         const cardsHtml = items.map((tool) => {
           const isReady = tool.status === "active";
@@ -398,7 +398,10 @@
               <div class="kq-card-top">
                 <div class="kq-card-icon">${renderIconSvg(tool.icon, tool.category)}</div>
                 <div class="kq-card-meta">
-                  <span class="kq-id-badge">${esc(tool.id)}</span>
+                  <span class="kq-card-numbers">
+                    ${isReady ? `<span class="kq-display-number">${search.displayNumber(tool.id)}</span>` : ""}
+                    <span class="kq-id-badge">${esc(tool.id)}</span>
+                  </span>
                   <button type="button" class="kq-fav-btn ${isFav ? "active" : ""}" data-kq-fav="${esc(tool.id)}" aria-label="${esc(txt.favOnly)}" aria-pressed="${isFav}">${isFav ? "★" : "☆"}</button>
                 </div>
               </div>

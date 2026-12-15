@@ -31,6 +31,8 @@
 
 > CRE-004BCD routes QR-042 and QR-043 into one probability page with separate initial modes. QR-041, QR-042, QR-043 and QR-045 retain historical routes and favorites alongside the Professional entries. The KAASabaq dock signals animation activity to the wheel and probability frames. [Integration and compatibility](CREATIVE_PACK_04BCD.md).
 
+> CRE-004EF adds separate Professional routes for QR-046 and QR-047 and a shared 01–40 display-order mapping. Canonical IDs, legacy routes and the 40-tool inventory remain stable. [Final inventory and audit](QURAL_FINAL_AUDIT.md).
+
 ## 3. Module Registry (`core/module-registry.js`)
 
 Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `group: "future"`):
