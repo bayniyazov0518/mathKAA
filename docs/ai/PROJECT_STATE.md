@@ -27,6 +27,8 @@
 
 > KAAQural Bridge v1 accepts QR-009–025 and QR-030–033 over same-origin HTTP(S) and inserts one undoable image on the active board page. PED-001 preserves tool IDs across registry gaps and retains historical storage keys. See [PED-001 review notes](PEDAGOGICAL_PACK_01.md), [GEO-002 release and QA](GEOMETRY_PACK_02.md), and [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
 
+> CRE-004A keeps QR-044 and QR-048 active under new registry paths. Historical URLs and bare catalog links remain compatible. Original puzzle data and favorite keys stay separate from the Professional tools. [CRE-004A compatibility and QA](CREATIVE_PACK_04A.md).
+
 ## 3. Module Registry (`core/module-registry.js`)
 
 Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `group: "future"`):

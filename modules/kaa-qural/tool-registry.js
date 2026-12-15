@@ -493,15 +493,16 @@ window.KAA_TOOLS = [
     "id": "QR-044",
     "number": 44,
     "category": 5,
-    "name": "KAAMashina",
+    "name": "KAAAbak",
     "title": {
-      "kaa": "Matematikalıq mashina",
-      "uz": "Matematik mashina",
-      "ru": "Математическая машина"
+      "kaa": "Soroban abakı",
+      "uz": "Soroban abagi",
+      "ru": "Соробан"
     },
-    "icon": "formula",
+    "icon": "soroban",
     "status": "active",
-    "file": "06/QR-044.html"
+    "file": "06/QR-044-abacus.html",
+    "favoriteKey": "QR-044@KAAAbak"
   },
   {
     "id": "QR-045",
@@ -549,6 +550,39 @@ window.KAA_TOOLS = [
     "id": "QR-048",
     "number": 48,
     "category": 5,
+    "name": "KAATrigon",
+    "title": {
+      "kaa": "Birlik sheńber hám trigonometriya",
+      "uz": "Birlik aylana va trigonometriya",
+      "ru": "Единичная окружность и тригонометрия"
+    },
+    "icon": "unitCircle",
+    "status": "active",
+    "file": "06/QR-048-trigon.html",
+    "favoriteKey": "QR-048@KAATrigon"
+  }
+];
+
+// Historical URLs and bare catalog deep links retain their original tool metadata.
+window.KAAQuralLegacyTools = {
+  "QR-044": {
+    "id": "QR-044",
+    "number": 44,
+    "category": 5,
+    "name": "KAAMashina",
+    "title": {
+      "kaa": "Matematikalıq mashina",
+      "uz": "Matematik mashina",
+      "ru": "Математическая машина"
+    },
+    "icon": "formula",
+    "status": "active",
+    "file": "06/QR-044.html"
+  },
+  "QR-048": {
+    "id": "QR-048",
+    "number": 48,
+    "category": 5,
     "name": "KAAOyla",
     "title": {
       "kaa": "Matematikalıq basqatırma",
@@ -559,4 +593,4 @@ window.KAA_TOOLS = [
     "status": "active",
     "file": "06/QR-048.html"
   }
-];
+};
