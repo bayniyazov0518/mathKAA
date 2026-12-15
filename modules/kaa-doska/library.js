@@ -2,6 +2,8 @@
   "use strict";
 
   const folders = { lesson: "kaa-sabaq/lessons/", lab: "kaa-lab/", tool: "kaa-qural/" };
+  const probabilityFile = "06/QR-042-probability.html";
+  const professionalTools = new Set(["06/QR-041-wheel.html", probabilityFile, "06/QR-045-blocks.html"]);
   let lessons = () => [];
 
   function packagedPath(kind, path, base) {
@@ -15,7 +17,7 @@
       if (name.startsWith("modules/" + folders[kind])) name = name.slice(("modules/" + folders[kind]).length);
       else if (kind === "lesson" && name.startsWith("lessons/")) name = name.slice(8);
       else if (kind !== "tool") return null;
-      if (kind === "tool" && !/^\d{2}\/QR-\d{3}\.html$/.test(name)) return null;
+      if (kind === "tool" && !/^\d{2}\/QR-\d{3}\.html$/.test(name) && !professionalTools.has(name)) return null;
       if (kind === "lab" && !/^\d{2}-[a-z-]+\/LAB-\d{3}-[a-z0-9-]+\.html$/.test(name)) return null;
       const url = new URL(name, root);
       return url.origin === root.origin && url.href.startsWith(root.href) ? url : null;
@@ -33,6 +35,9 @@
       if (!validId(entry.id)) return;
       const url = packagedPath(kind, path, base);
       if (!url && !notes.length) return;
+      if (url && kind === "tool" && path === probabilityFile && ["dice", "coin"].includes(entry.initialMode)) {
+        url.searchParams.set("mode", entry.initialMode);
+      }
       const item = { kind, id: entry.id, title: label(entry, lang), url, notes };
       result.set(key(item), item);
     }

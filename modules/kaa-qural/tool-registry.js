@@ -457,37 +457,45 @@ window.KAA_TOOLS = [
       "uz": "Savollar ruletkasi",
       "ru": "Рулетка вопросов"
     },
-    "icon": "shuffle",
+    "icon": "questionWheel",
     "status": "active",
-    "file": "06/QR-041.html"
+    "file": "06/QR-041-wheel.html",
+    "favoriteKey": "QR-041@KAARuletka"
   },
   {
     "id": "QR-042",
     "number": 42,
     "category": 5,
-    "name": "KAAKubik",
+    "name": "KAAItimallıq · KAAKubik",
     "title": {
       "kaa": "Virtual kubik",
       "uz": "Virtual kubik",
       "ru": "Игральные кости"
     },
-    "icon": "cube",
+    "icon": "probabilityDice",
     "status": "active",
-    "file": "06/QR-042.html"
+    "file": "06/QR-042-probability.html",
+    "favoriteKey": "QR-042@KAAItimalliq-dice",
+    "initialMode": "dice"
   },
   {
     "id": "QR-043",
     "number": 43,
     "category": 5,
-    "name": "KAATanga",
+    "name": "KAAItimallıq · KAATańge",
     "title": {
       "kaa": "Tanga taslaw",
       "uz": "Tanga tashlash",
       "ru": "Бросок монеты"
     },
-    "icon": "pie",
+    "icon": "probabilityCoin",
     "status": "active",
-    "file": "06/QR-043.html"
+    "file": "06/QR-042-probability.html",
+    "favoriteKey": "QR-043@KAAItimalliq-coin",
+    "initialMode": "coin",
+    "searchAliases": [
+      "KAATanga"
+    ]
   },
   {
     "id": "QR-044",
@@ -514,9 +522,10 @@ window.KAA_TOOLS = [
       "uz": "Matematik bloklar",
       "ru": "Математические блоки"
     },
-    "icon": "grid",
+    "icon": "decimalBlocks",
     "status": "active",
-    "file": "06/QR-045.html"
+    "file": "06/QR-045-blocks.html",
+    "favoriteKey": "QR-045@KAABlok"
   },
   {
     "id": "QR-046",
@@ -565,6 +574,62 @@ window.KAA_TOOLS = [
 
 // Historical URLs and bare catalog deep links retain their original tool metadata.
 window.KAAQuralLegacyTools = {
+  "QR-041": {
+    "id": "QR-041",
+    "number": 41,
+    "category": 5,
+    "name": "KAARuletka",
+    "title": {
+      "kaa": "Sorawlar ruletkası",
+      "uz": "Savollar ruletkasi",
+      "ru": "Рулетка вопросов"
+    },
+    "icon": "shuffle",
+    "status": "active",
+    "file": "06/QR-041.html"
+  },
+  "QR-042": {
+    "id": "QR-042",
+    "number": 42,
+    "category": 5,
+    "name": "KAAKubik",
+    "title": {
+      "kaa": "Virtual kubik",
+      "uz": "Virtual kubik",
+      "ru": "Игральные кости"
+    },
+    "icon": "cube",
+    "status": "active",
+    "file": "06/QR-042.html"
+  },
+  "QR-043": {
+    "id": "QR-043",
+    "number": 43,
+    "category": 5,
+    "name": "KAATanga",
+    "title": {
+      "kaa": "Tanga taslaw",
+      "uz": "Tanga tashlash",
+      "ru": "Бросок монеты"
+    },
+    "icon": "pie",
+    "status": "active",
+    "file": "06/QR-043.html"
+  },
+  "QR-045": {
+    "id": "QR-045",
+    "number": 45,
+    "category": 5,
+    "name": "KAABlok",
+    "title": {
+      "kaa": "Matematikalıq bloklar",
+      "uz": "Matematik bloklar",
+      "ru": "Математические блоки"
+    },
+    "icon": "grid",
+    "status": "active",
+    "file": "06/QR-045.html"
+  },
   "QR-044": {
     "id": "QR-044",
     "number": 44,

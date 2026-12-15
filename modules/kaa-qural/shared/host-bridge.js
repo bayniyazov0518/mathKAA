@@ -258,6 +258,7 @@
     const url = new URL((toolObj && toolObj.file) || "index.html", base);
     url.searchParams.set("lang", lang);
     url.searchParams.set("theme", theme);
+    if (toolObj?.initialMode) url.searchParams.set("mode", toolObj.initialMode);
     frame.src = url.href;
     frame.addEventListener("load", () => {
       postStateToFrame(frame);
@@ -303,7 +304,7 @@
   function syncFrameActivity() {
     const activeKey = activeToolId || "__index__";
     const active = !pane.hidden && !isMinimized;
-    for (const key of ["QR-005", "QR-048", "__index__"]) {
+    for (const key of ["QR-005", "QR-041", "QR-042", "QR-043", "QR-048", "__index__"]) {
       const frame = iframePool.get(key);
       frame?.contentWindow?.postMessage({ type: "KAAQURAL_ACTIVE", active: active && key === activeKey }, targetOrigin());
     }

@@ -1,6 +1,10 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
-## Active handoff — CRE-004A Abacus & Trigonometry Professional
+## Active handoff — CRE-004BCD Wheel, Probability & Blocks Professional
+
+The four active entries for QR-041, QR-042, QR-043 and QR-045 use Professional 3.1.0 routes. QR-042 and QR-043 share one implementation and keep distinct modes and favorite keys. The branch is `codex/cre-004bcd-wheel-probability-blocks` from `a6f9dbde338174a1c8ffe5d3fa2ee621cb8b1f01`. Explicit legacy import, KAASabaq return and the KAADoska sandbox were verified. QA-001 reproduced on baseline and feature. [Release notes, QA and evidence](CREATIVE_PACK_04BCD.md).
+
+## Previous handoff — CRE-004A Abacus & Trigonometry Professional
 
 CRE-004A updates the active QR-044 and QR-048 slots while retaining both historical URLs, legacy favorites and KAAOyla’s saved puzzles. The branch is `codex/cre-004a-abacus-trigon` from `8cab20e63e7cd3c834cf6865881a8c28459a472b`, fast-forwarded to `6185ec25f72528bce4a15b00e83d9f44de4bf3d0`. The new tools launch from the catalog and KAASabaq dock. KAAAbak has no export. KAATrigon PNG uses manual KAADoska import. [Release, compatibility, QA and evidence](CREATIVE_PACK_04A.md)
 

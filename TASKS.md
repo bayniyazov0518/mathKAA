@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| CRE-004BCD Wheel, Probability & Blocks Professional | Pull request review | Codex / `codex/cre-004bcd-wheel-probability-blocks` | QR-041–043 and QR-045, 40 active tools, historical storage and favorites, offline Chrome, and KAASabaq return. [Release, QA and screenshots](docs/ai/CREATIVE_PACK_04BCD.md). |
 | CRE-004A Abacus & Trigonometry Professional | Pull request review | Codex / `codex/cre-004a-abacus-trigon` | QR-044 and QR-048 Professional tools, legacy URLs and storage, math and browser QA, KAASabaq dock, and manual PNG import. [Compatibility, release, QA and evidence](docs/ai/CREATIVE_PACK_04A.md). |
 | VIS-003 Visual & Search Professional Pack 03 | Pull request review | Codex / `codex/visual-search-pack-03` | QR-038, QR-039, both catalog search surfaces, offline and locale coverage, manual PNG imports and KAASabaq return. [Release, QA and evidence](docs/ai/VISUAL_SEARCH_PACK_03.md). |
 | GEO-002 Mathematics & Geometry Professional Pack 02 | Pull request review | Codex / `codex/geometry-pack-02` | Integrate QR-021–024 and QR-029 on PED-001. Five math groups, 15 Chrome groups, Bridge v1, lesson return and platform regressions passed. [Release, QA and evidence](docs/ai/GEOMETRY_PACK_02.md). |

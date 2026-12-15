@@ -26,6 +26,10 @@
   }
 
   const toolPaths = {
+    questionWheel: '<circle cx="24" cy="26" r="16"/><path d="M24 10v16l14 8M24 26l-14 8M20 3h8l-4 8z"/><circle cx="24" cy="26" r="2"/>',
+    probabilityDice: '<rect x="7" y="7" width="34" height="34" rx="7"/><g fill="currentColor" stroke="none"><circle cx="16" cy="16" r="2.4"/><circle cx="32" cy="16" r="2.4"/><circle cx="24" cy="24" r="2.4"/><circle cx="16" cy="32" r="2.4"/><circle cx="32" cy="32" r="2.4"/></g>',
+    probabilityCoin: '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="13"/><path d="M19 29h10m-5 0V18l-4 3"/>',
+    decimalBlocks: '<rect x="5" y="6" width="23" height="23" rx="2"/><path d="M5 14h23M5 21h23M13 6v23M20 6v23"/><rect x="33" y="6" width="9" height="23" rx="2"/><path d="M33 14h9m-9 7h9"/><rect x="33" y="34" width="9" height="9" rx="2"/>',
     soroban: '<rect x="5" y="6" width="38" height="36" rx="5"/><path d="M5 20h38M14 8v32m10-32v32m10-32v32"/><path d="m9 14 5-3 5 3-5 3zm10 14 5-3 5 3-5 3zm10 7 5-3 5 3-5 3z"/>',
     unitCircle: '<circle cx="24" cy="24" r="17"/><path d="M3 24h42M24 3v42m0-21 12-12v12"/><circle cx="36" cy="12" r="2.5"/>'
   };
@@ -49,7 +53,7 @@
       if (!terms.length) return true;
       const categoryLabels = CATEGORIES.find(cat => cat.id === tool.category)?.labels ?? {};
       const text = normalize([tool.id, tool.id.replace("-", ""), tool.name,
-        ...Object.values(tool.title ?? {}), ...Object.values(categoryLabels)].join(" "));
+        ...(tool.searchAliases ?? []), ...Object.values(tool.title ?? {}), ...Object.values(categoryLabels)].join(" "));
       return terms.every(term => text.includes(term));
     });
   }
