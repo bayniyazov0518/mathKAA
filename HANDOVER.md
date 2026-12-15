@@ -1,6 +1,10 @@
 # MathKAA handover
 
-## Active handoff — CRE-004BCD Wheel, Probability & Blocks Professional
+## Active handoff — CRE-004EF Balance, Ornament & KAAQural Final Audit
+
+QR-046 KAATárezı and QR-047 KAAOrnament use new Professional routes with legacy editions preserved. Both catalogs derive display order from the same active registry. The branch is `codex/cre-004ef-final-qural-audit` from `5abb071963230767193667d24778c0ba45171547`. Forty active tools, six categories and 17 navigation modules passed the inventory check. QA-001 is still open. KAAQural modernization remains in owner review pending an approved merge and post-merge verification. [Release, compatibility and QA](docs/ai/CREATIVE_PACK_04EF.md).
+
+## Previous handoff — CRE-004BCD Wheel, Probability & Blocks Professional
 
 The four active entries for QR-041, QR-042, QR-043 and QR-045 use Professional 3.1.0 routes. QR-042 and QR-043 share one implementation and keep distinct modes and favorite keys. The branch is `codex/cre-004bcd-wheel-probability-blocks` from `a6f9dbde338174a1c8ffe5d3fa2ee621cb8b1f01`. Explicit legacy import, KAASabaq return and the KAADoska sandbox were verified. QA-001 reproduced on baseline and feature. [Release notes, QA and evidence](docs/ai/CREATIVE_PACK_04BCD.md).
 

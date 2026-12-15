@@ -3,7 +3,7 @@
 
   const folders = { lesson: "kaa-sabaq/lessons/", lab: "kaa-lab/", tool: "kaa-qural/" };
   const probabilityFile = "06/QR-042-probability.html";
-  const professionalTools = new Set(["06/QR-041-wheel.html", probabilityFile, "06/QR-045-blocks.html"]);
+  const professionalTools = new Set(["06/QR-041-wheel.html", probabilityFile, "06/QR-045-blocks.html", "06/QR-046-balance.html", "06/QR-047-ornament.html"]);
   let lessons = () => [];
 
   function packagedPath(kind, path, base) {
