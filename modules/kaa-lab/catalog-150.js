@@ -839,22 +839,22 @@
 
   Object.assign(LABS_150[0], {
     status: "active",
-    file: "modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html",
+    file: "./labs/lab_001.html",
     version: "1.0.0",
-    componentReference: "modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html"
+    componentReference: "./labs/lab_001.html"
   });
 
   Object.assign(LABS_150[1], {
     status: "active",
-    file: "modules/kaa-lab/01-arithmetic/LAB-002-butun-sanlar.html",
+    file: "./labs/lab_002.html",
     version: "1.0.0",
-    componentReference: "modules/kaa-lab/01-arithmetic/LAB-002-butun-sanlar.html"
+    componentReference: "./labs/lab_002.html"
   });
 
   const newStudios = [
-    ["LAB-003", "modules/kaa-lab/01-arithmetic/LAB-003-positive-negative.html"],
-    ["LAB-004", "modules/kaa-lab/01-arithmetic/LAB-004-absolute-value.html"],
-    ["LAB-005", "modules/kaa-lab/01-arithmetic/LAB-005-number-comparison.html"],
+    ["LAB-003", "./labs/lab_003.html"],
+    ["LAB-004", "./labs/lab_004.html"],
+    ["LAB-005", "./labs/lab_005.html"],
     ["LAB-006", "./labs/lab_006.html"],
     ["LAB-007", "./labs/lab_007.html"],
     ["LAB-008", "./labs/lab_008.html"],
