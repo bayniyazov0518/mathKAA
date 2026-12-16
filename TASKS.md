@@ -2,7 +2,8 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
-| CRE-004EF + QURAL-QA-FINAL | Owner review | Codex / `codex/cre-004ef-final-qural-audit` | QR-046/047 Professional, safe 01–40 display order and 40-tool audit. Closure requires owner-approved merge and post-merge verification. [Release and QA](docs/ai/CREATIVE_PACK_04EF.md). |
+| SAB-009 | Ready for merge review | Antigravity / `antigravity/sab-009-kaasabaq-v040-release` | Public engine & `MathKAALessonHostV1` integration verified (`validate-workspace`, `tests/static.mjs`, `kaa-sabaq` synthetic unit tests, Chrome checks, GitHub CI). Textbook-derived 37-lesson / 529-slide content stays local pending rights clearance. |
+| CRE-004EF + QURAL-QA-FINAL | Merged in `c1ca068` | Codex / `codex/cre-004ef-final-qural-audit` | QR-046/047 Professional, safe 01–40 display order and 40-tool audit. Closure requires owner-approved merge and post-merge verification. [Release and QA](docs/ai/CREATIVE_PACK_04EF.md). |
 | CRE-004BCD Wheel, Probability & Blocks Professional | Pull request review | Codex / `codex/cre-004bcd-wheel-probability-blocks` | QR-041–043 and QR-045, 40 active tools, historical storage and favorites, offline Chrome, and KAASabaq return. [Release, QA and screenshots](docs/ai/CREATIVE_PACK_04BCD.md). |
 | CRE-004A Abacus & Trigonometry Professional | Pull request review | Codex / `codex/cre-004a-abacus-trigon` | QR-044 and QR-048 Professional tools, legacy URLs and storage, math and browser QA, KAASabaq dock, and manual PNG import. [Compatibility, release, QA and evidence](docs/ai/CREATIVE_PACK_04A.md). |
 | VIS-003 Visual & Search Professional Pack 03 | Pull request review | Codex / `codex/visual-search-pack-03` | QR-038, QR-039, both catalog search surfaces, offline and locale coverage, manual PNG imports and KAASabaq return. [Release, QA and evidence](docs/ai/VISUAL_SEARCH_PACK_03.md). |

@@ -1,6 +1,10 @@
 # MathKAA handover
 
-## Active handoff — CRE-004EF Balance, Ornament & KAAQural Final Audit
+## Active handoff — SAB-009 KAASabaq v0.4.0 Professional (Public Engine Release)
+
+Integrates the KAASabaq v0.4.0 Universal Lesson Engine (`sabaq-v040.mjs`, `sabaq-v040.css`, `engine/*.mjs`, `models/*.mjs`, `host-adapter.mjs`, `LESSON_SCHEMA.json`, `MODEL_REGISTRY.json`), `core/storage.js` persistence, localized `KAA`/`UZ`/`RU` shell synchronization, `#kaasabaqPlayerOverlay`, and the trusted `window.MathKAALessonHostV1` launch/return bridge (`KAADoska`, `KAAQural`, `KAALab`) on top of `origin/main` (`c1ca068`). All textbook-derived Grade 5 Part 1 lessons (`6` chapters, `37` topics, `529` slides) are excluded from the public PR by the publication-rights gate (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`) and remain preserved locally in `D:\Visual math` and `.worktrees/sab-009-kaasabaq-v040`. Branch: `antigravity/sab-009-kaasabaq-v040-release`.
+
+## Prior handoff — CRE-004EF Balance, Ornament & KAAQural Final Audit
 
 QR-046 KAATárezı and QR-047 KAAOrnament use new Professional routes with legacy editions preserved. Both catalogs derive display order from the same active registry. The branch is `codex/cre-004ef-final-qural-audit` from `5abb071963230767193667d24778c0ba45171547`. Forty active tools, six categories and 17 navigation modules passed the inventory check. QA-001 is still open. KAAQural modernization remains in owner review pending an approved merge and post-merge verification. [Release, compatibility and QA](docs/ai/CREATIVE_PACK_04EF.md).
 

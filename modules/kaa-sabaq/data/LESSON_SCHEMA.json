@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mathkaa.local/schemas/kaasabaq/lesson-package.v1.schema.json",
+  "title": "KAASabaq v2.0 Chapter & Topic Presentation Package Schema",
+  "description": "Declarative, zero-code JSON schema for textbook-based interactive mathematics presentations in KAASabaq v2.0. Separates shared mathematical data from KAA/UZ/RU localized strings and forbids executable script strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packageType",
+    "grade",
+    "part",
+    "chapterId",
+    "textbookRefs",
+    "lessons"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "packageType": {
+      "type": "string",
+      "enum": ["chapter_package", "pilot_single_topic"]
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 11
+    },
+    "part": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "chapterId": {
+      "type": "string",
+      "pattern": "^G(0[5-9]|1[01])-P0[1-4]-C0[1-9]$"
+    },
+    "chapterTitles": {
+      "$ref": "#/$defs/localizedString"
+    },
+    "textbookRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kaa", "uz", "ru"],
+      "properties": {
+        "kaa": { "type": "string", "pattern": "^TB-G[0-9]{2}-P[0-9]{2}-KAA-[0-9]{4}$" },
+        "uz": { "type": "string", "pattern": "^TB-G[0-9]{2}-P[0-9]{2}-UZ-[0-9]{4}$" },
+        "ru": { "type": "string", "pattern": "^TB-G[0-9]{2}-P[0-9]{2}-RU-[0-9]{4}$" }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/lessonPresentation"
+      }
+    }
+  },
+  "$defs": {
+    "safeText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2400,
+      "not": {
+        "pattern": "(<script\\b|javascript:|on[a-z]+\\s*=|\\beval\\s*\\(|new\\s+Function\\b)"
+      }
+    },
+    "localizedString": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kaa", "uz", "ru"],
+      "properties": {
+        "kaa": { "$ref": "#/$defs/safeText" },
+        "uz": { "$ref": "#/$defs/safeText" },
+        "ru": { "$ref": "#/$defs/safeText" }
+      }
+    },
+    "localizedStringArray": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kaa", "uz", "ru"],
+      "properties": {
+        "kaa": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/safeText" } },
+        "uz": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/safeText" } },
+        "ru": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/safeText" } }
+      }
+    },
+    "rubricId": {
+      "type": "string",
+      "enum": [
+        "discuss",
+        "recall",
+        "watch_learn",
+        "think",
+        "pair_work",
+        "hands_on",
+        "do_learn",
+        "self_check",
+        "ict",
+        "math_in_life",
+        "play_learn",
+        "share_learned",
+        "calculator_check",
+        "workbook_ref"
+      ]
+    },
+    "templateType": {
+      "type": "string",
+      "enum": [
+        "T01_TITLE_OBJECTIVES",
+        "T02_INTRO_DISCUSSION",
+        "T03_VISUAL_CONCEPT",
+        "T04_DEFINITION_RULE",
+        "T05_WORKED_EXAMPLE",
+        "T06_ERROR_ANALYSIS",
+        "T07_INTERACTIVE_MODEL",
+        "T08_REAL_LIFE_APPLICATION",
+        "T09_INTERACTIVE_EXERCISE",
+        "T10_VIRTUAL_LAB_ACTIVITY",
+        "T11_KNOWLEDGE_CHECK_SUMMARY",
+        "T12_HOMEWORK_REFERENCES"
+      ]
+    },
+    "sourceTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "printedPages", "pdfPages1Based"],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": ["textbook_core", "textbook_prerequisite_bridge", "mathkaa_supplementary"]
+        },
+        "printedPages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1, "maximum": 400 }
+        },
+        "pdfPages1Based": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1, "maximum": 420 }
+        },
+        "exerciseRef": {
+          "type": ["string", "null"],
+          "maxLength": 120
+        },
+        "workbookRef": {
+          "type": ["string", "null"],
+          "maxLength": 60
+        },
+        "companionId": {
+          "type": ["string", "null"],
+          "enum": ["madina", "aziza", "akmal", "sardar", "robi", null]
+        }
+      }
+    },
+    "modelBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelId", "version", "initialParams"],
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "pattern": "^MOD-[A-Z0-9-]+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "initialParams": {
+          "type": "object"
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["presetId", "label", "params"],
+            "properties": {
+              "presetId": { "type": "string", "pattern": "^[a-z0-9_-]{1,40}$" },
+              "label": { "$ref": "#/$defs/localizedString" },
+              "params": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "bridgeAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetModule", "action", "resourceId", "availability"],
+      "properties": {
+        "targetModule": {
+          "type": "string",
+          "enum": ["KAALab", "KAADoska", "KAAQural", "KAABaha", "KAASınaw", "KAAOyın", "KAAKitap", "KAATapsırma"]
+        },
+        "action": {
+          "type": "string",
+          "enum": ["open_lab", "export_svg_to_board", "open_tool_dock", "open_tool_modal", "launch_formative_check", "launch_topic_test", "open_game", "show_homework_ref"]
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["active", "coming-soon", "restricted_rights"]
+        },
+        "params": {
+          "type": "object"
+        },
+        "label": {
+          "$ref": "#/$defs/localizedString"
+        }
+      }
+    },
+    "lessonPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "grade",
+        "part",
+        "chapterId",
+        "topicOrder",
+        "titles",
+        "printedPages",
+        "pdfPages1Based",
+        "pdfPages0Based",
+        "status",
+        "objectives",
+        "slides"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^G(0[5-9]|1[01])-P0[1-4]-C0[1-9]-P[0-9]{3}$"
+        },
+        "grade": { "type": "integer", "minimum": 5, "maximum": 11 },
+        "part": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "chapterId": { "type": "string", "pattern": "^G(0[5-9]|1[01])-P0[1-4]-C0[1-9]$" },
+        "topicOrder": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "titles": { "$ref": "#/$defs/localizedString" },
+        "printedPages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1, "maximum": 400 }
+        },
+        "pdfPages1Based": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1, "maximum": 420 }
+        },
+        "pdfPages0Based": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0, "maximum": 419 }
+        },
+        "workbookRef": {
+          "type": ["string", "null"],
+          "maxLength": 60
+        },
+        "status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["contentReadiness", "mathematicalQa", "localizationQa", "publication"],
+          "properties": {
+            "contentReadiness": { "type": "string", "enum": ["planned", "pilot_fixture_specified", "authored", "verified"] },
+            "mathematicalQa": { "type": "string", "enum": ["pending", "verified_pilot_fixture", "passed", "failed"] },
+            "localizationQa": { "type": "string", "enum": ["pending", "titles_verified", "verified_pilot_fixture", "passed", "failed"] },
+            "publication": { "type": "string", "enum": ["coming-soon", "draft", "approved", "active"] }
+          }
+        },
+        "objectives": { "$ref": "#/$defs/localizedStringArray" },
+        "legacyRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 24,
+          "items": { "$ref": "#/$defs/slide" }
+        }
+      }
+    },
+    "slide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slideId",
+        "order",
+        "template",
+        "cpaPhase",
+        "sourceTrace",
+        "i18n",
+        "mathData",
+        "teacherGuidance",
+        "expectedStudentAction"
+      ],
+      "properties": {
+        "slideId": {
+          "type": "string",
+          "pattern": "^G(0[5-9]|1[01])-P0[1-4]-C0[1-9]-P[0-9]{3}-S[0-9]{2}$"
+        },
+        "order": { "type": "integer", "minimum": 1, "maximum": 24 },
+        "template": { "$ref": "#/$defs/templateType" },
+        "cpaPhase": { "type": "string", "enum": ["concrete", "pictorial", "abstract", "cpa_integrated"] },
+        "rubric": {
+          "anyOf": [{ "$ref": "#/$defs/rubricId" }, { "type": "null" }]
+        },
+        "sourceTrace": { "$ref": "#/$defs/sourceTrace" },
+        "i18n": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["heading"],
+          "properties": {
+            "heading": { "$ref": "#/$defs/localizedString" },
+            "subheading": { "$ref": "#/$defs/localizedString" },
+            "prompt": { "$ref": "#/$defs/localizedString" },
+            "bullets": { "$ref": "#/$defs/localizedStringArray" },
+            "companionSpeech": { "$ref": "#/$defs/localizedString" },
+            "supplementaryBadgeNote": { "$ref": "#/$defs/localizedString" }
+          }
+        },
+        "mathData": {
+          "type": "object",
+          "description": "Language-invariant mathematical quantities, formulas (LaTeX), worked steps, exercise items, and canonical answers."
+        },
+        "model": {
+          "$ref": "#/$defs/modelBinding"
+        },
+        "revealSteps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stepId", "mathLatex", "explanation"],
+            "properties": {
+              "stepId": { "type": "string", "pattern": "^[a-z0-9_-]{1,32}$" },
+              "mathLatex": { "$ref": "#/$defs/safeText" },
+              "explanation": { "$ref": "#/$defs/localizedString" }
+            }
+          }
+        },
+        "interactiveItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["itemId", "kind", "prompt", "expectedAnswer"],
+            "properties": {
+              "itemId": { "type": "string", "pattern": "^[a-z0-9_-]{1,32}$" },
+              "kind": { "type": "string", "enum": ["numeric_exact", "word_form_match", "missing_addend", "multiple_choice", "pair_verification"] },
+              "prompt": { "$ref": "#/$defs/localizedString" },
+              "mathExpression": { "$ref": "#/$defs/safeText" },
+              "options": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/localizedString" }
+              },
+              "expectedAnswer": {
+                "oneOf": [
+                  { "type": "number" },
+                  { "$ref": "#/$defs/localizedString" }
+                ]
+              },
+              "feedbackCorrect": { "$ref": "#/$defs/localizedString" },
+              "feedbackHint": { "$ref": "#/$defs/localizedString" }
+            }
+          }
+        },
+        "bridgeActions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/bridgeAction" }
+        },
+        "teacherGuidance": { "$ref": "#/$defs/localizedString" },
+        "expectedStudentAction": { "$ref": "#/$defs/localizedString" },
+        "testCases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["caseId", "assertion"],
+            "properties": {
+              "caseId": { "type": "string" },
+              "input": {},
+              "expected": {},
+              "assertion": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+import {createRatioModel} from '../models/ratio-models.mjs';
+import {createVolumeModel} from '../models/volume-models.mjs';
+import {createTriangleModel,createCompositeModel} from '../models/geometry-models.mjs';
+import {createFractionModel} from '../models/fraction-models.mjs';
+import {createExpressionModel,createDivisionModel} from '../models/operation-models.mjs';
+import {createNumberModel,createDigitCards,createMultiplicationModel} from '../models/number-models.mjs';
+import {createFractionOperationModel,createRemainderModel} from '../models/fraction-operation-models.mjs';
+const supported=new Set(['MOD-NUM-DISCS','MOD-NUM-PLACE-TABLE','MOD-NUM-DECOMPOSE','MOD-NUM-DIGIT-CARDS','MOD-ARITH-OPS','MOD-FRAC-CIRCLES','MOD-FRAC-BARS','MOD-FRAC-MIXED','MOD-FRAC-AREA','MOD-GEO-TRIANGLE-AREA','MOD-GEO-COMPOSITE','MOD-3D-UNIT-CUBES','MOD-3D-ISO-GRID','MOD-3D-CUBOID','MOD-3D-LIQUID-VOL','MOD-RATIO-BARS']);
+export class ModelHost{mount(root,binding,locale,onChange){this.destroy();if(!supported.has(binding.modelId))return null;this.instance=(binding.modelId==='MOD-RATIO-BARS'?createRatioModel:binding.modelId.startsWith('MOD-3D-')?createVolumeModel:binding.modelId==='MOD-GEO-TRIANGLE-AREA'?createTriangleModel:binding.modelId==='MOD-GEO-COMPOSITE'?createCompositeModel:binding.modelId==='MOD-FRAC-BARS'&&Object.hasOwn(binding.initialParams,'remainderNumerator')?createRemainderModel:['MOD-FRAC-MIXED','MOD-FRAC-AREA'].includes(binding.modelId)?createFractionOperationModel:binding.modelId==='MOD-FRAC-CIRCLES'||binding.modelId==='MOD-FRAC-BARS'?createFractionModel:binding.modelId==='MOD-ARITH-OPS'?(binding.initialParams.subMode==='order_of_operations_tree'?createExpressionModel:binding.initialParams.expressionTokens?.[1]==='÷'?createDivisionModel:createMultiplicationModel):binding.modelId==='MOD-NUM-DIGIT-CARDS'?createDigitCards:createNumberModel)(root,binding,locale,onChange);return this.instance}destroy(){this.instance?.destroy();this.instance=null}}

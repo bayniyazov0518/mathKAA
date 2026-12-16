@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="modules/kaa-oray/hero.css" />
   <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
   <link rel="stylesheet" href="modules/kaa-baha/professional.css" />
+  <link rel="stylesheet" href="modules/kaa-sabaq/sabaq-v040.css" />
 </head>
 <body>
   <div class="mk-app">
@@ -246,9 +247,6 @@
               </p>
             </div>
           </div>
-          <button class="btn btn-emerald" data-goto="constructor" data-i18n="lessons.addNewBtn">
-            + Konstruktorda dars yaratish
-          </button>
         </div>
 
         <!-- Admin Control Bar (visible only in Admin Mode) -->
@@ -275,12 +273,76 @@
 
         <!-- Catalog View Mode Switch -->
         <div class="catalog-mode-bar" id="catalogModeTabs">
-          <button type="button" class="catalog-mode-btn active" data-cview="hierarchy" data-i18n="lessons.hierarchyMode">Iyerarxiyalıq katalog</button>
+          <button type="button" class="catalog-mode-btn active" data-cview="library" data-i18n="lessons.v040LibraryTab">Interaktiv kitapxana (v0.4.0)</button>
+          <button type="button" class="catalog-mode-btn" data-cview="hierarchy" data-i18n="lessons.hierarchyMode">Iyerarxiyalıq katalog</button>
           <button type="button" class="catalog-mode-btn" data-cview="all" data-i18n="lessons.allListMode">Barlıq temalar &amp; izlew</button>
         </div>
 
-        <!-- Hierarchical Navigation Container (Klass -> Bólim -> Bap -> Sabaq/Slayd) -->
-        <div id="hierarchyCatalogView">
+        <!-- KAASabaq Professional v0.4.0 Universal Lesson Engine Catalog -->
+        <div id="kaasabaqV040Catalog" class="ks-v040-scope">
+          <p id="sabaq-launch-notice" class="ks-error" data-i18n="lessons.localServer" hidden></p>
+          <p id="ks-error" class="ks-error" role="alert" hidden></p>
+          <section class="hero">
+            <div>
+              <div class="kicker">MATHKAA / KAASABAQ v0.4.0</div>
+              <h2 id="ks-catalog-title">Interaktiv sabaqlar kitapxanası</h2>
+              <p id="ks-catalog-desc"></p>
+              <div class="hero-meta" id="ks-hero-meta"></div>
+            </div>
+            <svg class="hero-art" viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#7dd3fc" stroke-opacity=".24"><path d="M0 30H300M0 65H300M0 100H300M0 135H300M35 0V180M80 0V180M125 0V180M170 0V180M215 0V180M260 0V180"/></g><g transform="translate(30 27)"><rect width="240" height="126" rx="16" fill="#ffffff" fill-opacity=".09" stroke="#9ccaff" stroke-opacity=".4"/><rect x="16" y="18" width="208" height="28" rx="5" fill="#ffffff" fill-opacity=".13"/><text x="120" y="38" text-anchor="middle" fill="#e0f2fe" font-size="19" font-family="system-ui">MathKAA v0.4.0</text><g fill="#60a5fa"><rect x="20" y="77" width="25" height="30" rx="4"/><rect x="55" y="66" width="25" height="41" rx="4"/><rect x="90" y="53" width="25" height="54" rx="4"/></g><g fill="#5eead4"><rect x="125" y="90" width="25" height="17" rx="4"/><rect x="160" y="60" width="25" height="47" rx="4"/><rect x="195" y="50" width="25" height="57" rx="4"/></g></g></svg>
+          </section>
+          <section class="continue" id="ks-continue-card" hidden>
+            <div>
+              <span id="ks-continue-label" class="kicker"></span>
+              <strong id="ks-continue-title"></strong>
+              <small id="ks-continue-meta"></small>
+            </div>
+            <button type="button" class="primary" id="ks-continue-btn"></button>
+          </section>
+          <section class="filters">
+            <div>
+              <label id="ks-grade-label"></label>
+              <div id="ks-grades" class="pills"></div>
+            </div>
+            <div class="filter-row">
+              <div>
+                <label id="ks-part-label"></label>
+                <div id="ks-parts" class="pills"></div>
+              </div>
+              <div id="ks-subject-wrap" hidden>
+                <label for="ks-subject" id="ks-subject-label"></label>
+                <select id="ks-subject"></select>
+              </div>
+              <div class="search-wrap">
+                <label for="ks-search" id="ks-search-label"></label>
+                <input id="ks-search" type="search" />
+              </div>
+              <div>
+                <label for="ks-status-filter" id="ks-filter-label"></label>
+                <select id="ks-status-filter"></select>
+              </div>
+            </div>
+          </section>
+          <section class="catalog-grid">
+            <aside>
+              <div class="section-heading">
+                <h2 id="ks-chapters-title"></h2>
+                <span id="ks-chapter-count"></span>
+              </div>
+              <div id="ks-chapters"></div>
+            </aside>
+            <div class="topics-section">
+              <div class="section-heading">
+                <h2 id="ks-topics-title"></h2>
+                <span id="ks-topic-count" aria-live="polite"></span>
+              </div>
+              <div id="ks-topics"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Hierarchical Navigation Container (Legacy Klass -> Bólim -> Bap -> Sabaq/Slayd) -->
+        <div id="hierarchyCatalogView" style="display:none;">
           <div class="hierarchy-breadcrumb" id="catalogBreadcrumb"></div>
           <div id="hierarchyContent"></div>
         </div>
@@ -1056,6 +1118,59 @@
         </form>
       </div>
     </div>
+
+    <!-- Dedicated KAASabaq Professional v0.4.0 Interactive Presentation Player Overlay -->
+    <section id="kaasabaqPlayerOverlay" class="ks-v040-scope" hidden aria-labelledby="ks-player-title">
+      <div class="ks-player-shell">
+        <div class="player-top">
+          <button type="button" id="ks-back"></button>
+          <div class="player-titlebox">
+            <div id="ks-player-meta"></div>
+            <strong id="ks-player-title"></strong>
+          </div>
+          <div class="player-chrome-controls">
+            <select id="ks-player-locale" aria-label="KAA / UZ / RU">
+              <option value="kaa">KAA</option>
+              <option value="uz">UZ</option>
+              <option value="ru">RU</option>
+            </select>
+            <button type="button" id="ks-player-theme" aria-label="Theme">🌙</button>
+            <button type="button" id="ks-fullscreen" aria-label="Fullscreen">⛶</button>
+          </div>
+        </div>
+        <nav id="ks-lesson-module-bar" class="lesson-module-bar"><span id="ks-module-label"></span><button id="open-KAADoska" type="button"><svg class="module-original-icon" data-icon="eboard" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="color:#16A34A"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20.5h7M12 17v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="anim-line" d="M6.5 12.8l3.5-3.6 3 2.2 4.5-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> KAADoska</button><button id="open-KAAQural" type="button"><svg class="module-original-icon" data-icon="tools" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="color:#0284C7"><path class="anim-open" d="M12 4.2l5.8 14.5M12 4.2L6.2 18.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="4.2" r="1.6" fill="currentColor"/><path d="M7.5 14.5h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> KAAQural</button><button id="open-KAALab" type="button"><svg class="module-original-icon" data-icon="visuals" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="color:#0D9488"><path d="M9 3h6m-5 0v5.8L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 8.8V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="anim-liquid" d="M6.8 15h10.4l1.6 3a1.4 1.4 0 0 1-1.2 2.1H6.4A1.4 1.4 0 0 1 5.2 18z" fill="currentColor" fill-opacity="0.22"/><circle class="anim-liquid" cx="12" cy="17.5" r="1" fill="currentColor"/></svg> KAALab</button></nav>
+        <div id="ks-progress" class="ks-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"></div>
+        <div class="player-stage">
+          <article id="ks-slide" tabindex="-1"></article>
+        </div>
+        <div class="dock">
+          <div class="dock-actions">
+            <button type="button" id="ks-overview"></button>
+            <button type="button" id="ks-reveal"></button>
+            <button type="button" id="ks-reset"></button>
+          </div>
+          <div class="dock-nav">
+            <button type="button" id="ks-prev"></button>
+            <span id="ks-count" aria-live="polite"></span>
+            <button type="button" id="ks-next" class="primary"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="kaasabaqModal" class="ks-v040-scope">
+      <div class="modal-header">
+        <h2 id="ks-modal-title"></h2>
+        <button type="button" id="ks-modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="ks-modal-body"></div>
+    </dialog>
+
+    <aside id="kaasabaqReturnBanner" class="ks-v040-scope" hidden aria-live="polite">
+      <button type="button" class="primary" id="ks-return-btn"></button>
+      <span class="ks-return-meta" id="ks-return-meta"></span>
+      <button type="button" class="ks-return-dismiss" id="ks-return-dismiss" aria-label="Close">×</button>
+    </aside>
   </div>
 
   <script defer src="core/storage.js"></script>
@@ -1139,6 +1254,17 @@
       const observer = new MutationObserver(launch);
       observer.observe(section, { attributes: true, attributeFilter: ["class"] });
       launch();
+    }
+  </script>
+  <script type="module">
+    const notice = document.getElementById("sabaq-launch-notice");
+    if (location.protocol === "file:") {
+      if (notice) notice.hidden = false;
+    } else {
+      import("./modules/kaa-sabaq/sabaq-v040.mjs").catch(error => {
+        if (notice) notice.hidden = false;
+        console.error(error);
+      });
     }
   </script>
 </body>
