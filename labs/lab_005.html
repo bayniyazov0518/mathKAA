@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAB-005 · Ámellerdiń orınlanıw tártibi | KAALab</title>
+  <style>
+  :root {
+    --geo-page:#f3f6fb; --geo-paper:#fff; --geo-ink:#0f172a; --geo-muted:#475569;
+    --geo-border:#d9e4f1; --geo-grid:#e1eaf6; --geo-stage:#f7faff;
+    --geo-blue:#2563eb; --geo-teal:#0d9488; --geo-amber:#f59e0b;
+    --geo-blue-ink:#1d4ed8; --geo-teal-ink:#0f766e; --geo-amber-ink:#92400e;
+  }
+  :root[data-theme="dark"] {
+    --geo-page:#0b1220; --geo-paper:#111c2f; --geo-ink:#eef4ff; --geo-muted:#becce0;
+    --geo-border:#2d405c; --geo-grid:#233652; --geo-stage:#13223a;
+    --geo-blue-ink:#a3c3ff; --geo-teal-ink:#65d8cc; --geo-amber-ink:#fbbf24;
+  }
+  html.geo-upgraded body { background:var(--geo-page); color:var(--geo-ink); font-family:"Segoe UI",system-ui,sans-serif; }
+  .geo-header { background:var(--geo-paper)!important; border-color:var(--geo-border)!important; }
+  .geo-header h1 { color:var(--geo-ink); font-size:clamp(1.18rem,2.5vw,1.92rem); line-height:1.12; overflow-wrap:anywhere; }
+  .geo-v6 { color:var(--geo-ink); min-width:0; }
+  .geo-workspace { display:grid; grid-template-columns:minmax(0,3.65fr) minmax(13rem,1fr); gap:.85rem; align-items:start; }
+  .geo-stage,.geo-controls { min-width:0; border:1px solid var(--geo-border); background:var(--geo-paper); border-radius:14px; }
+  .geo-stage { overflow:hidden; }
+  .geo-toolbar { display:flex; flex-wrap:wrap; gap:.4rem; padding:.6rem; border-bottom:1px solid var(--geo-border); align-items:center; }
+  .geo-toolbar button,.geo-controls button {
+    appearance:none; margin:0; min-height:2.3rem; padding:.3rem .65rem; border:1px solid var(--geo-border);
+    border-radius:8px; background:var(--geo-paper); color:var(--geo-ink); font:600 .83rem/1.25 'Segoe UI',system-ui,sans-serif; cursor:pointer;
+  }
+  .geo-toolbar button[aria-pressed=true],.geo-controls button[aria-pressed=true] { border-color:var(--geo-blue-ink); color:var(--geo-blue-ink); background:var(--geo-stage); }
+  .geo-toolbar button:disabled { opacity:.5; cursor:default; }
+  .geo-toolbar button:focus-visible,.geo-controls :focus-visible,.geo-legacy summary:focus-visible { outline:2px solid var(--geo-blue-ink); outline-offset:2px; }
+  .geo-surface { position:relative; min-width:0; }
+  .geo-diagram { display:block; width:100%; height:auto; aspect-ratio:720/420; background:var(--geo-stage); color:var(--geo-ink); user-select:none; }
+  .geo-diagram .geo-grid { stroke:var(--geo-grid); stroke-width:1; }
+  .geo-diagram .geo-band { pointer-events:none; fill:var(--geo-paper); stroke:var(--geo-border); }
+  .geo-diagram .geo-line { pointer-events:none; fill:none; stroke:var(--geo-stroke); stroke-width:2; vector-effect:non-scaling-stroke; }
+  .geo-diagram .geo-shape { pointer-events:none; fill:var(--geo-stroke); fill-opacity:.13; stroke:var(--geo-stroke); stroke-width:2; vector-effect:non-scaling-stroke; }
+  .geo-diagram .geo-dash { stroke-dasharray:6 5; }
+  .geo-diagram .geo-move { cursor:grab; touch-action:none; outline:none; }
+  .geo-diagram .geo-hit { fill:transparent; }
+  .geo-diagram .geo-dot { fill:var(--geo-paper); stroke:var(--geo-stroke); stroke-width:3; vector-effect:non-scaling-stroke; }
+  .geo-diagram .geo-move:focus-visible .geo-dot { stroke:var(--geo-amber-ink); stroke-width:4; }
+  .geo-diagram text { font:700 17px "Segoe UI",system-ui,sans-serif; fill:var(--geo-ink); paint-order:stroke; stroke:var(--geo-stage); stroke-width:3px; stroke-linejoin:round; pointer-events:none; }
+  .geo-diagram text.small { font-size:14px; fill:var(--geo-muted); }
+  .geo-diagram .blue { --geo-stroke:var(--geo-blue); } .geo-diagram .teal { --geo-stroke:var(--geo-teal); }
+  .geo-diagram .amber { --geo-stroke:var(--geo-amber); } .geo-diagram .neutral { --geo-stroke:var(--geo-muted); }
+  .geo-controls { padding:.85rem; }
+  .geo-controls h2 { font-size:.97rem; margin:0 0 .65rem; }
+  .geo-controls .geo-field { display:grid; gap:.25rem; margin:.5rem 0; font-size:.85rem; }
+  .geo-field span { display:flex; justify-content:space-between; gap:.5rem; }
+  .geo-controls input[type=range] { width:100%; min-width:0; accent-color:var(--geo-blue); }
+  .geo-controls input[type=checkbox] { accent-color:var(--geo-teal); margin-right:.35rem; }
+  .geo-controls output { color:var(--geo-blue-ink); font-weight:750; }
+  .geo-buttons { display:flex; flex-wrap:wrap; gap:.35rem; margin:.65rem 0; }
+  .geo-note { margin:.65rem 0 0; color:var(--geo-muted); font-size:.83rem; overflow-wrap:anywhere; }
+  .geo-formulas { border-top:1px solid var(--geo-border); padding:.6rem .85rem; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.1rem; min-height:3rem; }
+  .geo-equation { max-width:100%; font:600 clamp(1rem,2.25vw,1.38rem)/1.28 Cambria,"Times New Roman",serif; }
+  .geo-frac { display:inline-grid; grid-template-rows:auto auto; vertical-align:middle; text-align:center; padding:0 .12em; line-height:1.06; }
+  .geo-frac > :first-child { border-bottom:1px solid currentColor; padding:0 .18em .08em; }
+  .geo-frac > :last-child { padding:.08em .18em 0; }
+  .geo-root { display:inline-flex; align-items:flex-start; }
+  .geo-root span { border-top:1px solid currentColor; padding:0 .1em; }
+  .geo-ink { position:absolute; inset:0; display:block; width:100%; height:100%; z-index:2; pointer-events:none; }
+  .geo-ink.geo-drawing { pointer-events:auto; touch-action:none; cursor:crosshair; }
+  .geo-v6.geo-board .geo-workspace { grid-template-columns:minmax(0,1fr); }
+  .geo-v6.geo-board .geo-controls { display:none; }
+  .geo-legacy { margin-top:.85rem; border:1px solid var(--geo-border); background:var(--geo-paper); border-radius:10px; }
+  .geo-legacy summary { cursor:pointer; padding:.7rem 1rem; font-weight:700; color:var(--geo-ink); }
+  .geo-legacy[open] summary { border-bottom:1px solid var(--geo-border); margin-bottom:.7rem; }
+  .geo-original { padding:0 .55rem .55rem; min-width:0; overflow:auto; }
+  @media(max-width:800px) { .geo-workspace { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:480px) { .geo-toolbar,.geo-formulas { padding:.45rem; } .geo-diagram text { font-size:21px; } .geo-diagram text.small { font-size:17px; } .geo-diagram .geo-hit { r:22px; } }
+  @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
+  @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
+
+  body { margin:0; }
+  [hidden] { display:none!important; }
+  .arith-bar { border-bottom:1px solid var(--geo-border); background:var(--geo-paper); }
+  .arith-inner,main { max-width:1470px; margin:0 auto; padding-inline:clamp(12px,2.8vw,38px); }
+  .arith-inner { min-height:62px; display:flex; justify-content:space-between; align-items:center; gap:.55rem 1rem; flex-wrap:wrap; padding-block:.58rem; }
+  .arith-brand { display:flex; gap:.6rem; align-items:center; font-size:1.18rem; font-weight:800; letter-spacing:-.02em; }
+  .arith-brand .b { color:var(--geo-blue-ink); } .arith-brand .t { color:var(--geo-teal-ink); } .arith-brand .a { color:var(--geo-amber-ink); }
+  #lab-number { font:700 .75rem "Segoe UI",system-ui,sans-serif; color:var(--geo-muted); }
+  .arith-settings,.arith-languages { display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; }
+  .arith-languages { padding:2px; border:1px solid var(--geo-border); border-radius:9px; }
+  .arith-settings button {
+    min-height:36px; padding:.35rem .6rem; border:1px solid var(--geo-border); border-radius:8px;
+    background:var(--geo-paper); color:var(--geo-ink); font:700 .81rem "Segoe UI",system-ui,sans-serif; cursor:pointer;
+  }
+  .arith-languages button { min-height:31px; border-color:transparent; }
+  .arith-settings button[aria-pressed=true] { color:var(--geo-blue-ink); background:var(--geo-stage); border-color:var(--geo-blue-ink); }
+  button:focus-visible { outline:2px solid var(--geo-blue-ink); outline-offset:2px; }
+  main { padding-top:1rem; padding-bottom:1.25rem; }
+  h1 { font-size:clamp(1.24rem,3vw,2.25rem); letter-spacing:-.033em; line-height:1.17; margin:0 0 .7rem; }
+  .geo-controls input[type=number] {
+    min-height:35px; padding:.33rem .5rem; width:100%; min-width:0; box-sizing:border-box;
+    border:1px solid var(--geo-border); border-radius:7px; color:var(--geo-ink); background:var(--geo-stage); font:inherit;
+  }
+  .arith-expression {
+    box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.15em;
+    height:68px; color:var(--geo-muted); font:650 32px/1.03 Cambria,"Times New Roman",serif;
+  }
+  .arith-expression.arith-current { color:var(--geo-blue-ink); }
+  .geo-equation { overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<header class="arith-bar">
+  <div class="arith-inner">
+    <div class="arith-brand"><span><span class="b">K</span><span class="t">A</span><span class="a">A</span>Lab</span><span id="lab-number">LAB-005</span></div>
+    <div class="arith-settings">
+      <button type="button" id="returnLab" hidden></button>
+      <button type="button" id="themeBtn"></button>
+      <button type="button" id="soundToggle" aria-pressed="false"></button>
+      <div class="arith-languages" role="group">
+        <button type="button" data-lang="kaa" lang="kaa">KAA</button>
+        <button type="button" data-lang="uz" lang="uz">UZ</button>
+        <button type="button" data-lang="ru" lang="ru">RU</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main><h1 id="arith-title">Ámellerdiń orınlanıw tártibi</h1><section id="arith-simulation" aria-labelledby="arith-title"></section></main>
+<script>(() => {
+"use strict";
+const translations = {
+  "kaa": {
+    "controls": "Parametrler",
+    "diagram": "Interaktiv model",
+    "drag": "Noqattı súyreń yamasa baǵdar túymelerin qollanıń.",
+    "board": "Doska",
+    "pen": "Qálem",
+    "undo": "Sońǵı sızıqtı biykarlaw",
+    "clear": "Sızıqlardı óshiriw",
+    "reset": "Qayta tiklew",
+    "play": "Animaciya",
+    "language": "Til",
+    "themeDark": "Qarańǵı rejim",
+    "themeLight": "Jarıq rejim",
+    "soundOn": "Sesti qosıw",
+    "soundOff": "Sesti óshiriw",
+    "return": "Qaytıw",
+    "number": "San",
+    "title": "Ámellerdiń orınlanıw tártibi",
+    "stepsNote": "Aldın qawsırmalar, soń dáreje hám kvadrat koren, keyin kóbeytiw hám bóliw, aqırında qosıw.",
+    "plain": "Qawsırmasız",
+    "grouped": "Qawsırmalı",
+    "division": "Bóliw",
+    "powers": "Dáreje hám koren",
+    "valueA": "a",
+    "valueB": "b",
+    "valueC": "c",
+    "divisor": "Bóliwshi d",
+    "step": "Qádem",
+    "back": "Artqa",
+    "next": "Aldıǵa"
+  },
+  "uz": {
+    "controls": "Parametrlar",
+    "diagram": "Interaktiv model",
+    "drag": "Nuqtani suring yoki yo‘nalish tugmalaridan foydalaning.",
+    "board": "Doska",
+    "pen": "Qalam",
+    "undo": "Oxirgi chiziqni bekor qilish",
+    "clear": "Chiziqlarni o‘chirish",
+    "reset": "Qayta tiklash",
+    "play": "Animatsiya",
+    "language": "Til",
+    "themeDark": "Qorong‘i rejim",
+    "themeLight": "Yorug‘ rejim",
+    "soundOn": "Ovozni yoqish",
+    "soundOff": "Ovozni o‘chirish",
+    "return": "Qaytish",
+    "number": "Son",
+    "title": "Amallarni bajarish tartibi",
+    "stepsNote": "Avval qavs, keyin daraja va kvadrat ildiz, so‘ng ko‘paytirish va bo‘lish, oxirida qo‘shish.",
+    "plain": "Qavssiz",
+    "grouped": "Qavsli",
+    "division": "Bo‘lish",
+    "powers": "Daraja va ildiz",
+    "valueA": "a",
+    "valueB": "b",
+    "valueC": "c",
+    "divisor": "Bo‘luvchi d",
+    "step": "Qadam",
+    "back": "Orqaga",
+    "next": "Oldinga"
+  },
+  "ru": {
+    "controls": "Параметры",
+    "diagram": "Интерактивная модель",
+    "drag": "Перетащите точку или используйте клавиши со стрелками.",
+    "board": "Доска",
+    "pen": "Перо",
+    "undo": "Отменить последний штрих",
+    "clear": "Стереть штрихи",
+    "reset": "Сбросить",
+    "play": "Анимация",
+    "language": "Язык",
+    "themeDark": "Тёмная тема",
+    "themeLight": "Светлая тема",
+    "soundOn": "Включить звук",
+    "soundOff": "Выключить звук",
+    "return": "Вернуться",
+    "number": "Число",
+    "title": "Порядок действий",
+    "stepsNote": "Сначала скобки, затем степени и квадратные корни, потом умножение и деление, в конце сложение.",
+    "plain": "Без скобок",
+    "grouped": "Со скобками",
+    "division": "С делением",
+    "powers": "Степень и корень",
+    "valueA": "a",
+    "valueB": "b",
+    "valueC": "c",
+    "divisor": "Делитель d",
+    "step": "Шаг",
+    "back": "Назад",
+    "next": "Далее"
+  }
+};
+function t(key) {return (translations[document.documentElement.lang] || translations.kaa)[key] || key;}
+
+const pageRoot=document.documentElement;
+const labId=document.getElementById("lab-number").textContent;
+const settings=new URLSearchParams(location.search);
+const languageButtons=[...document.querySelectorAll("button[data-lang]")];
+const themeToggle=document.getElementById("themeBtn"), soundToggle=document.getElementById("soundToggle");
+const returnButton=document.getElementById("returnLab");
+const expectedHostOrigin=location.protocol==="file:"?"null":location.origin;
+pageRoot.lang=Object.hasOwn(translations,settings.get("lang"))?settings.get("lang"):"kaa";
+pageRoot.dataset.theme=settings.get("theme")==="dark"?"dark":"light";
+
+function refreshHeader(){
+  document.getElementById("arith-title").textContent=t("title");
+  document.title=labId+" · "+t("title")+" | KAALab";
+  document.querySelector(".arith-languages").setAttribute("aria-label",t("language"));
+  languageButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.lang===pageRoot.lang)));
+  const dark=pageRoot.dataset.theme==="dark", enabled=soundToggle.getAttribute("aria-pressed")==="true";
+  themeToggle.textContent=dark?"☀":"☾";
+  themeToggle.title=t(dark?"themeLight":"themeDark");
+  themeToggle.setAttribute("aria-label",themeToggle.title);
+  soundToggle.textContent=enabled?"♪":"♩";
+  soundToggle.title=t(enabled?"soundOff":"soundOn");
+  soundToggle.setAttribute("aria-label",soundToggle.title);
+  returnButton.textContent=t("return");
+}
+languageButtons.forEach(button=>button.addEventListener("click",()=>{pageRoot.lang=button.dataset.lang;refreshHeader();}));
+themeToggle.addEventListener("click",()=>{pageRoot.dataset.theme=pageRoot.dataset.theme==="dark"?"light":"dark";refreshHeader();});
+soundToggle.addEventListener("click",()=>{
+  const enable=soundToggle.getAttribute("aria-pressed")!=="true";
+  soundToggle.setAttribute("aria-pressed",String(enable));
+  refreshHeader();if(enable)tone();
+});
+returnButton.hidden=parent===window;
+returnButton.addEventListener("click",()=>{
+  if(parent!==window)parent.postMessage({type:"returnToOrigin",labId},expectedHostOrigin==="null"?"*":expectedHostOrigin);
+});
+window.addEventListener("message",event=>{
+  if(parent===window||event.source!==parent||event.origin!==expectedHostOrigin)return;
+  const message=event.data;
+  if(message?.type==="setLang"&&Object.hasOwn(translations,message.lang)) pageRoot.lang=message.lang;
+  else if(message?.type==="setTheme"&&["light","dark"].includes(message.theme)) pageRoot.dataset.theme=message.theme;
+  else return;
+  refreshHeader();
+});
+refreshHeader();
+
+
+/* The display pose is independent of language, theme and annotation state. */
+const colors=["blue","teal","amber"];
+const blend=(a,b,t)=>a+(b-a)*t;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const xy=p=>p.join(",");
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(n,digits=2)=>String(Number(n.toFixed(digits))).replace(".",",").replace(/^-/,"−");
+const fraction=(n,d)=>'<span class="geo-frac"><span>'+n+'</span><span>'+d+'</span></span>';
+const radical=value=>'<span class="geo-root">√<span>'+value+'</span></span>';
+const pow2=value=>value+"<sup>2</sup>";
+const seg=(a,b,color="blue",dashed=false)=>'<path d="M'+xy(a)+'L'+xy(b)+'" class="geo-line '+color+(dashed?' geo-dash':'')+'"/>';
+const band=(x,y,w,h)=>'<rect class="geo-band" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10"/>';
+const label=(p,title,small=false)=>'<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle"'+(small?' class="small"':'')+'>'+esc(title)+'</text>';
+const pointMark=(p,title,color="blue")=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" class="geo-dot '+color+'"/>'+label([p[0]+13,p[1]-13],title,true);
+function handle(p,title,key,color="blue",accessible=title){
+  return '<g class="geo-move '+color+'" data-drag="'+key+'" role="button" tabindex="0" aria-label="'+esc(accessible)+'">'+
+    '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" class="geo-hit"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" class="geo-dot"/>'+label([p[0],p[1]-14],title)+'</g>';
+}
+const initialize=config=>structuredClone(config);
+
+const model = (() => {
+const initial={a:2,b:3,c:4,d:5,mode:"plain",step:0};
+function reduceFraction(n,d){
+  let x=Math.abs(n),y=d;
+  while(y){const r=x%y;x=y;y=r;}
+  return [n/x,d/x];
+}
+function exact(n,d){
+  const [top,bottom]=reduceFraction(n,d);
+  return bottom===1?num(top):fraction(num(top),bottom);
+}
+function mixed(n,d){
+  const [top,den]=reduceFraction(n,d),abs=Math.abs(top),whole=Math.floor(abs/den);
+  return den>1&&whole>0?(top<0?"−":"")+whole+" "+fraction(abs%den,den):"";
+}
+function expressions(s){
+  const {a,b,c,d,mode}=s,A=num(a);
+  if(mode==="grouped"){
+    return ["("+A+" + "+b+") × "+c,num(a+b)+" × "+c,num((a+b)*c)];
+  }
+  if(mode==="division"){
+    const sum=a*d+b*c, final=exact(sum,d), asMixed=mixed(sum,d);
+    return [A+" + "+b+" × "+c+" ÷ "+d,A+" + "+fraction(b*c,d),fraction(num(sum),d),
+      final+(asMixed?" = "+asMixed:"")];
+  }
+  if(mode==="powers"){
+    return [A+" + "+pow2(b)+" × "+radical(c*c),A+" + "+b*b+" × "+c,A+" + "+b*b*c,num(a+b*b*c)];
+  }
+  return [A+" + "+b+" × "+c,A+" + "+b*c,num(a+b*c)];
+}
+return {
+  initial,
+  note(){return t("stepsNote");},
+  controls(api){
+    for(const [key,title] of [["a","valueA"],["b","valueB"],["c","valueC"]])api.number(key,title,key==="a"?-12:0,12);
+    api.number("d","divisor",1,12);
+    api.buttons(["plain","grouped","division","powers"].map(mode=>[mode,s=>{s.mode=mode;s.step=0;},s=>s.mode===mode]));
+    api.range("step","step",0,s=>expressions(s).length-1);
+    api.buttons([["back",s=>{s.step=Math.max(0,s.step-1);}],["next",s=>{s.step=Math.min(expressions(s).length-1,s.step+1);}]]);
+  },
+  render(s){
+    const list=expressions(s),active=Math.min(s.step,list.length-1);
+    const svg=list.map((expr,i)=>{
+      const y=37+88*i;
+      return band(94,y,532,72)+label([62,y+43],String(i+1),i!==active)+
+        '<foreignObject x="105" y="'+y+'" width="510" height="72"><div class="arith-expression'+(i===active?' arith-current':'')+
+        '" xmlns="http://www.w3.org/1999/xhtml">'+(i<=active?(i?"= ":"")+expr:"—")+'</div></foreignObject>';
+    }).join("");
+    return {svg,lines:[t("step")+" "+(active+1)+"/"+list.length,list[active]]};
+  }
+};
+})();
+const panel = document.getElementById("arith-simulation");
+if (!panel) return;
+
+const root = document.documentElement;
+const host = document.createElement("section");
+host.className = "geo-v6";
+host.innerHTML =
+  '<div class="geo-workspace"><div class="geo-stage">'+
+  '<div class="geo-toolbar"><button type="button" data-action="board" aria-pressed="false"></button>'+
+  '<button type="button" data-action="pen" aria-pressed="false"></button>'+
+  '<button type="button" data-action="undo" disabled>↶</button><button type="button" data-action="clear" disabled>×</button>'+
+  '<button type="button" data-action="reset"></button></div>'+
+  '<div class="geo-surface"><svg class="geo-diagram" viewBox="0 0 720 420" role="group"><defs>'+
+  '<pattern id="geo-v6-paper" width="24" height="24" patternUnits="userSpaceOnUse"><path class="geo-grid" fill="none" d="M24 0H0V24"/></pattern>'+
+  '</defs><rect width="720" height="420" fill="url(#geo-v6-paper)"/><g class="geo-content"></g></svg>'+
+  '<canvas class="geo-ink" aria-hidden="true"></canvas></div><div class="geo-formulas" aria-live="polite"></div></div>'+
+  '<aside class="geo-controls"><h2></h2><div class="geo-fields"></div><p class="geo-note"></p></aside></div>';
+panel.append(host);
+root.classList.add("geo-upgraded");
+document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
+
+const svg = host.querySelector("svg"), drawing = svg.querySelector(".geo-content");
+const formulas = host.querySelector(".geo-formulas"), fields = host.querySelector(".geo-fields");
+const canvas = host.querySelector("canvas"), ink = canvas.getContext("2d");
+const actions = Object.fromEntries([...host.querySelectorAll("[data-action]")].map(b=>[b.dataset.action,b]));
+const soundButton = document.querySelector("#soundBtn, #soundToggle");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let state = initialize(model.initial), sync = [], svgDrag, inkDrag, audio, animationFrame;
+const strokes = [];
+let board = false, pen = false, locale = "";
+
+function localize() {
+  locale = root.lang;
+  svg.setAttribute("aria-label",t("diagram"));
+  host.querySelector(".geo-controls h2").textContent = t("controls");
+  host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
+  for (const [name,button] of Object.entries(actions)) {
+    button.setAttribute("aria-label",t(name));
+    button.title=t(name);
+    if (["board","pen","reset"].includes(name)) button.textContent=t(name);
+  }
+  sync = [];
+  fields.replaceChildren();
+  const api = {
+    range(key,title,min,max,step=1) {
+      const group = document.createElement("label");
+      group.className="geo-field";
+      const caption=document.createElement("span"), out=document.createElement("output"), range=document.createElement("input");
+      caption.append(t(title),out);
+      range.type="range"; range.min=min; range.step=step; range.name=key;
+      range.setAttribute("aria-label",t(title));
+      group.append(caption,range);
+      fields.append(group);
+      range.addEventListener("input",()=>{state[key]=range.valueAsNumber; paint();});
+      range.addEventListener("change",tone);
+      sync.push(()=>{range.max=typeof max==="function"?max(state):max;range.value=state[key];out.textContent=num(state[key]);});
+    },
+    number(key,title,min,max,step=1) {
+      const group=document.createElement("label"), input=document.createElement("input");
+      group.className="geo-field";
+      input.type="number";input.name=key;input.min=min;input.max=max;input.step=step;
+      input.inputMode=step===1?"numeric":"decimal";
+      group.append(t(title),input);fields.append(group);
+      input.addEventListener("input",()=>{
+        if(!Number.isFinite(input.valueAsNumber)||!input.validity.valid)return;
+        state[key]=input.valueAsNumber;paint();
+      });
+      input.addEventListener("change",()=>{
+        const value=input.valueAsNumber;
+        if(Number.isFinite(value))state[key]=Number(clamp(Math.round(value/step)*step,min,max).toFixed(8));
+        input.value=state[key];paint();tone();
+      });
+      sync.push(()=>{if(document.activeElement!==input || input.valueAsNumber!==state[key])input.value=state[key];});
+    },
+    toggle(key,title) {
+      const group=document.createElement("label"), input=document.createElement("input");
+      group.className="geo-field";
+      const inline=document.createElement("div");
+      input.type="checkbox";input.name=key;
+      inline.append(input,t(title));
+      group.append(inline);fields.append(group);
+      input.addEventListener("change",()=>{state[key]=input.checked;paint();tone();});
+      sync.push(()=>{input.checked=state[key];});
+    },
+    buttons(items) {
+      const group=document.createElement("div");group.className="geo-buttons";
+      for(const item of items){
+        const [title, change, selected] = item;
+        const b=document.createElement("button");b.type="button";b.textContent=t(title);
+        b.addEventListener("click",()=>{change(state);paint();tone();});
+        if(selected)sync.push(()=>b.setAttribute("aria-pressed",String(selected(state))));
+        group.append(b);
+      }
+      fields.append(group);
+    },
+    animate() {
+      const b=document.createElement("button");b.type="button";b.textContent=t("play");
+      b.dataset.geoPlay="true";
+      b.addEventListener("click",()=>startAnimation());
+      fields.append(b);
+    }
+  };
+  model.controls(api);
+  paint();
+}
+function paint() {
+  const focus = document.activeElement?.closest?.(".geo-content [data-drag]");
+  const picture=model.render(state);
+  drawing.innerHTML=picture.svg;
+  if(focus)drawing.querySelector('[data-drag="'+focus.dataset.drag+'"]')?.focus({preventScroll:true});
+  for(const update of sync) update();
+  const html=picture.lines.map(line=>'<span class="geo-equation">'+line+'</span>').join("");
+  if(formulas.innerHTML!==html)formulas.innerHTML=html;
+}
+function startAnimation(){
+  cancelAnimationFrame(animationFrame);
+  const begin=performance.now();
+  state.progress=reduced.matches?1:0;
+  tone();
+  paint();
+  if(state.progress===1)return;
+  function step(now){
+    state.progress=clamp((now-begin)/1150,0,1);
+    paint();
+    if(state.progress<1)animationFrame=requestAnimationFrame(step);
+  }
+  animationFrame=requestAnimationFrame(step);
+}
+function tone(){
+  if(soundButton?.getAttribute("aria-pressed")!=="true")return;
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context)return;
+  try {
+    audio ||= new Context();
+    if(audio.state==="suspended")void audio.resume().catch(()=>{});
+    const osc=audio.createOscillator(), gain=audio.createGain(), start=audio.currentTime;
+    osc.type="sine"; osc.frequency.value=560;
+    gain.gain.setValueAtTime(.045,start);
+    gain.gain.exponentialRampToValueAtTime(.001,start+.1);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(start);osc.stop(start+.11);
+  } catch { /* Audio is optional in sandboxed embeds. */ }
+}
+function svgPoint(event){
+  const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return [point.x,point.y];
+}
+svg.addEventListener("pointerdown",event=>{
+  const handle=event.target.closest("[data-drag]");
+  if(!handle||event.button!==0||svgDrag)return;
+  event.preventDefault();
+  if(model.select){model.select(state,handle.dataset.drag);paint();tone();return;}
+  svgDrag={id:event.pointerId,key:handle.dataset.drag};
+  svg.setPointerCapture(event.pointerId);
+});
+svg.addEventListener("pointermove",event=>{
+  if(event.pointerId!==svgDrag?.id)return;
+  model.move(state,svgDrag.key,svgPoint(event));
+  paint();
+});
+svg.addEventListener("lostpointercapture",event=>{
+  if(event.pointerId!==svgDrag?.id)return;
+  svgDrag=null;tone();
+});
+svg.addEventListener("keydown",event=>{
+  const handle=event.target.closest("[data-drag]");
+  if(handle&&model.select&&(event.key==="Enter"||event.key===" ")){
+    event.preventDefault();model.select(state,handle.dataset.drag);paint();tone();return;
+  }
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+  if(!handle||!delta)return;
+  event.preventDefault();
+  const key=handle.dataset.drag;
+  if(model.keyboard)model.keyboard(state,key,delta);
+  else if(model.select)model.select(state,key);
+  paint();
+});
+function redrawInk(){
+  if(!ink)return;
+  const bounds=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(!bounds.width||!bounds.height)return;
+  const width=Math.round(bounds.width*dpr),height=Math.round(bounds.height*dpr);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  ink.setTransform(dpr,0,0,dpr,0,0);
+  ink.clearRect(0,0,bounds.width,bounds.height);
+  ink.strokeStyle=getComputedStyle(root).getPropertyValue("--geo-amber-ink").trim();
+  ink.lineWidth=3;ink.lineJoin="round";ink.lineCap="round";
+  for(const points of strokes){
+    ink.beginPath();
+    const [a,...remaining]=points;
+    ink.moveTo(a[0]*bounds.width,a[1]*bounds.height);
+    if(!remaining.length)ink.lineTo(a[0]*bounds.width+.1,a[1]*bounds.height);
+    else for(const p of remaining)ink.lineTo(p[0]*bounds.width,p[1]*bounds.height);
+    ink.stroke();
+  }
+  actions.undo.disabled=actions.clear.disabled=strokes.length===0;
+}
+function inkPoint(event){
+  const r=canvas.getBoundingClientRect();
+  return [(event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height];
+}
+canvas.addEventListener("pointerdown",event=>{
+  if(event.button!==0||inkDrag)return;
+  canvas.setPointerCapture(event.pointerId);
+  inkDrag={id:event.pointerId,points:[inkPoint(event)]};
+  strokes.push(inkDrag.points);
+  redrawInk();
+});
+canvas.addEventListener("pointermove",event=>{
+  if(event.pointerId!==inkDrag?.id)return;
+  inkDrag.points.push(inkPoint(event));
+  redrawInk();
+});
+canvas.addEventListener("lostpointercapture",event=>{if(event.pointerId===inkDrag?.id)inkDrag=null;});
+actions.pen.addEventListener("click",()=>{
+  pen=!pen;
+  canvas.classList.toggle("geo-drawing",pen);
+  actions.pen.setAttribute("aria-pressed",pen);
+});
+actions.board.addEventListener("click",()=>{
+  board=!board;
+  host.classList.toggle("geo-board",board);actions.board.setAttribute("aria-pressed",board);
+});
+actions.undo.addEventListener("click",()=>{strokes.pop();redrawInk();});
+actions.clear.addEventListener("click",()=>{strokes.length=0;redrawInk();});
+actions.reset.addEventListener("click",()=>{cancelAnimationFrame(animationFrame);state=initialize(model.initial);paint();tone();});
+new ResizeObserver(redrawInk).observe(canvas);
+new MutationObserver(()=>{
+  if(locale!==root.lang)localize();
+  redrawInk();
+}).observe(root,{attributes:true,attributeFilter:["lang","data-theme"]});
+localize();
+
+})();
+</script>
+</body>
+</html>
