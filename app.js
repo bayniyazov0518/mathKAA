@@ -134,7 +134,7 @@
     practiceGames: loadPracticeGames(),
     customLessons: loadCustomLessons(),
     filters: { grade: "all", branch: "all", source: "all", search: "" },
-    catalogNav: { viewMode: "hierarchy", gradeId: null, sectionId: null, chapterId: null },
+    catalogNav: { viewMode: "library", gradeId: null, sectionId: null, chapterId: null },
     iframeOpen: false,
     openIframeLessonId: null,
     openIframeGameId: null,
@@ -347,6 +347,7 @@
     if (window.KAALabCatalogUI) window.KAALabCatalogUI.syncViewerContext();
     if (window.KAAQuralHost) window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
     if (window.KAAQuralCatalog) window.KAAQuralCatalog.syncContext();
+    if (window.KAASabaqV040) window.KAASabaqV040.syncShellContext({ lang: state.lang, theme: state.theme });
   }
 
   function toggleTheme() {
@@ -458,6 +459,9 @@
       if (state.activeSection === "tools") window.KAAQuralCatalog.render();
       window.KAAQuralCatalog.syncContext();
     }
+    if (window.KAASabaqV040) {
+      window.KAASabaqV040.syncShellContext({ lang: state.lang, theme: state.theme });
+    }
   }
 
   /* ================= SIDEBAR, REGISTRY & GLOBAL SEARCH ================= */
@@ -567,6 +571,16 @@
       });
     }
     // 2. Lessons
+    if (window.KAASabaqV040 && typeof window.KAASabaqV040.searchTopics === "function") {
+      window.KAASabaqV040.searchTopics(q, state.lang).forEach((topic) => {
+        hits.push({
+          type: "lesson-v040",
+          id: topic.id,
+          title: topic.title,
+          meta: `KAASabaq v0.4.0 • ${topic.id}`
+        });
+      });
+    }
     getAllLessons().forEach((l) => {
       const c = getLessonContent(l);
       if (`${c.title || ""} ${c.objective || ""} ${l.grade}`.toLowerCase().includes(q)) {
@@ -649,6 +663,7 @@
         if (inp) inp.value = "";
         if (!h) return;
         if (h.type === "module") switchSection(h.id);
+        else if (h.type === "lesson-v040" && window.KAASabaqV040) window.KAASabaqV040.openLessonById(h.id);
         else if (h.type === "lesson-iframe") openIframeLessonById(h.id);
         else if (h.type === "lesson") openLessonModal(h.id);
         else if (h.type === "lab") {
@@ -712,7 +727,7 @@
         lang: state.lang,
         t,
         counts: {
-          lessons: allLessons.length,
+          lessons: (window.KAASabaqV040 && window.KAASabaqV040.getTopicCount()) || allLessons.length,
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
           diagnostics: window.APP_DATA.questions.length,
@@ -720,6 +735,10 @@
         },
         openSection: switchSection,
         openLessonById: (id) => {
+          if (window.KAASabaqV040 && window.KAASabaqV040.hasLesson(id)) {
+            window.KAASabaqV040.openLessonById(id);
+            return;
+          }
           const found = getAllLessons().find((l) => l.id === id);
           if (found && (found.lessonUrl || found.htmlContent)) openIframeLessonById(id);
           else openLessonModal(id);
@@ -1197,12 +1216,14 @@
   }
 
   function renderLessons() {
-    const mode = state.catalogNav.viewMode || "hierarchy";
+    const mode = state.catalogNav.viewMode || "library";
     document.querySelectorAll("#catalogModeTabs .catalog-mode-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.cview === mode);
     });
+    const libEl = document.getElementById("kaasabaqV040Catalog");
     const hierEl = document.getElementById("hierarchyCatalogView");
     const allEl = document.getElementById("allCatalogView");
+    if (libEl) libEl.style.display = mode === "library" ? "block" : "none";
     if (hierEl) hierEl.style.display = mode === "hierarchy" ? "block" : "none";
     if (allEl) allEl.style.display = mode === "all" ? "block" : "none";
 
@@ -5320,6 +5341,27 @@
       }
     });
   }
+
+  window.MathKAAShell = Object.freeze({
+    switchSection,
+    getLanguage: () => state.lang,
+    setLanguage,
+    getTheme: () => state.theme,
+    setTheme: (nextTheme) => {
+      if (!["light", "dark"].includes(nextTheme) || state.theme === nextTheme) return;
+      state.theme = nextTheme;
+      storage.setItem(STORAGE_KEYS.THEME, state.theme);
+      applyTheme();
+    },
+    recordLessonActivity: (id, title) => {
+      if (window.MathKAADashboard) {
+        window.MathKAADashboard.recordActivity({ id, type: "lesson", module: "KAASabaq", title });
+      }
+    },
+    refreshDashboard: () => {
+      if (state.activeSection === "home") renderHome();
+    }
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
     initEvents();

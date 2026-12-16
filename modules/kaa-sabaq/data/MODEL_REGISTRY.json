@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "KAASABAQ-MODEL-REGISTRY-V1",
+  "stage": "SAB-001",
+  "status": "proposed_specification",
+  "designPrinciples": {
+    "reuseBeforeRebuild": "Reuse verified pure math logic and rendering primitives from CentralLabRegistry (KAALab LAB-001..LAB-150), KAA_TOOLS (KAAQural QR-001..QR-048), and KAADoska math/geometry modules wherever available; embed lightweight slide-scoped SVG/Canvas models inside KAASabaq and delegate deep open-ended exploration to KAALab/KAAQural via MathKAA Lesson Bridge v1.0.",
+    "lazyLoading": "Models load on demand via dynamic ES module import or deferred registry factory only when a slide referencing modelId becomes active or pre-fetched.",
+    "deterministicState": "Every model exposes init(container, params, context), setState(partial), getState(), reset(), exportSvg(), and destroy() with zero global DOM leaks."
+  },
+  "models": [
+    {
+      "modelId": "MOD-NUM-PLACE-TABLE",
+      "family": "place-value-table",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-001", "status": "active", "reuseMode": "extend_3_to_8_places_and_period_braces" },
+        { "module": "app.js", "id": "g5ch1_place100k", "status": "existing_legacy", "reuseMode": "migrate_color_palette_and_labels" }
+      ],
+      "title": {
+        "kaa": "Razryadlar kestesi hám klasslar",
+        "uz": "Xonalar jadvali va sinflar",
+        "ru": "Таблица разрядов и классов"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["value", "maxPlaces"],
+        "properties": {
+          "value": { "type": "integer", "minimum": 0, "maximum": 99999999 },
+          "maxPlaces": { "type": "integer", "enum": [5, 6, 7, 8] },
+          "showPeriodBraces": { "type": "boolean", "default": true },
+          "highlightPlaces": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 7 } },
+          "editableDigits": { "type": "boolean", "default": false }
+        }
+      },
+      "constraints": ["0 <= value < 10^maxPlaces", "Integer digits 0..9 per column", "Textbook 6-place color coding preserved (100k peach, 10k lavender, 1k green, 100 pink, 10 amber, 1 sky-blue)"],
+      "accessibility": ["role='table' or SVG aria-labelledby summary", "ArrowLeft/ArrowRight column focus, ArrowUp/ArrowDown digit increment when editable", "High-contrast digit text >= 4.5:1"],
+      "testCases": [
+        { "input": { "value": 325146, "maxPlaces": 6 }, "expectedDigits": [3, 2, 5, 1, 4, 6], "expectedPeriods": { "thousands": 325, "units": 146 } },
+        { "input": { "value": 704835, "maxPlaces": 6 }, "expectedDigits": [7, 0, 4, 8, 3, 5], "expectedZeroPlaces": [4] }
+      ]
+    },
+    {
+      "modelId": "MOD-NUM-DISCS",
+      "family": "numerical-discs",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-001", "status": "active", "reuseMode": "adapt_regroup_unbundle_logic_for_1_to_10000000_discs" }
+      ],
+      "title": {
+        "kaa": "Sanlı dóńgelekler (1 den 10 000 000 ǵa shekem)",
+        "uz": "Sonli tugmalar (1 dan 10 000 000 gacha)",
+        "ru": "Числовые кружочки (от 1 до 10 000 000)"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["mode"],
+        "properties": {
+          "mode": { "type": "string", "enum": ["skip_count", "columns", "regroup_10_to_1"] },
+          "denomination": { "type": "integer", "enum": [1, 10, 100, 1000, 10000, 100000, 1000000] },
+          "count": { "type": "integer", "minimum": 0, "maximum": 10 },
+          "value": { "type": "integer", "minimum": 0, "maximum": 10000000 },
+          "interactiveAddRemove": { "type": "boolean", "default": true }
+        }
+      },
+      "constraints": ["Max 9 discs per column in canonical representation; 10th disc triggers explicit regrouping animation into 1 next-place disc", "Skip-count mode supports 1..10 discs of 100 000 (= 1 000 000) and 1 000 000 (= 10 000 000)"],
+      "accessibility": ["+/− buttons per place column with min 44x44px hit area", "aria-live='polite' announces total number and regrouping event", "prefers-reduced-motion replaces fly-animation with instant highlight"],
+      "testCases": [
+        { "input": { "mode": "skip_count", "denomination": 100000, "count": 10 }, "expectedTotal": 1000000, "regroupTarget": { "denomination": 1000000, "count": 1 } },
+        { "input": { "mode": "columns", "value": 800040 }, "expectedColumnCounts": { "100000": 8, "10000": 0, "1000": 0, "100": 0, "10": 4, "1": 0 } }
+      ]
+    },
+    {
+      "modelId": "MOD-NUM-DECOMPOSE",
+      "family": "number-decomposition",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-001", "status": "active", "reuseMode": "extend_decompose_to_additive_multiplicative_and_period_split" }
+      ],
+      "title": {
+        "kaa": "Sandı razryad qosılıwshılarına hám klasslarǵa ajıratıw",
+        "uz": "Sonni xona qo‘shiluvchilariga va sinflarga ajratish",
+        "ru": "Разложение числа по разрядам и классам"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["value", "decompositionMode"],
+        "properties": {
+          "value": { "type": "integer", "minimum": 1, "maximum": 99999999 },
+          "decompositionMode": { "type": "string", "enum": ["overlapping_strips", "additive_expanded", "multiplicative_expanded", "period_split", "missing_part"] },
+          "splitAtPowerOf10": { "type": "integer", "enum": [10, 100, 1000, 10000, 100000, 1000000], "default": 1000 },
+          "hiddenTerm": { "type": "string", "enum": ["none", "total", "high_part", "low_part"], "default": "none" }
+        }
+      },
+      "constraints": ["Zero-digit places are omitted from non-zero additive/multiplicative sum terms per textbook convention (e.g., 704 835 = 700 000 + 4000 + 800 + 30 + 5)", "Sum of parts strictly equals value"],
+      "accessibility": ["Toggleable overlap/expand keyboard button", "Screen-reader math equation text"],
+      "testCases": [
+        { "input": { "value": 325146, "decompositionMode": "additive_expanded" }, "expectedTerms": [300000, 20000, 5000, 100, 40, 6] },
+        { "input": { "value": 704835, "decompositionMode": "period_split", "splitAtPowerOf10": 1000 }, "expectedParts": [704000, 835] },
+        { "input": { "value": 491862, "decompositionMode": "missing_part", "splitAtPowerOf10": 1000, "hiddenTerm": "high_part" }, "expectedMissing": 491000 }
+      ]
+    },
+    {
+      "modelId": "MOD-NUM-LINE",
+      "family": "number-line",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 7],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAAQural", "id": "QR-012", "status": "active", "reuseMode": "align_tick_scaling_and_board_svg_export" },
+        { "module": "KAALab", "id": "LAB-005", "status": "active", "reuseMode": "reuse_comparison_and_interval_markers" }
+      ],
+      "title": { "kaa": "Sanlar nurı hám kósheri", "uz": "Sonlar nuri va o‘qi", "ru": "Числовой луч и ось" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["min", "max", "step"],
+        "properties": {
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number", "exclusiveMinimum": 0 },
+          "markers": { "type": "array", "items": { "type": "number" } },
+          "jumps": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "constraints": ["min < max", "(max - min) / step <= 100"],
+      "accessibility": ["Keyboard Left/Right marker stepping", "ARIA slider semantics for draggable probes"],
+      "testCases": [{ "input": { "min": 0, "max": 1000000, "step": 100000 }, "expectedTicks": 11 }]
+    },
+    {
+      "modelId": "MOD-NUM-SEQUENCE",
+      "family": "number-sequences",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 9],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "app.js", "id": "g5ch1_place100k:sequence", "status": "existing_legacy", "reuseMode": "generalize_step_rule_and_place_borrowing" }
+      ],
+      "title": { "kaa": "Sanlı izbe-izlikler analizatorı", "uz": "Sonli ketma-ketliklar analizatori", "ru": "Анализатор числовых последовательностей" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["start", "delta", "count"],
+        "properties": {
+          "start": { "type": "number" },
+          "delta": { "type": "number" },
+          "count": { "type": "integer", "minimum": 3, "maximum": 10 },
+          "hiddenIndices": { "type": "array", "items": { "type": "integer" } }
+        }
+      },
+      "constraints": ["Finite arithmetic or second-difference progression"],
+      "accessibility": ["Step-by-step jump reveal buttons", "Accessible input slots for missing terms"],
+      "testCases": [{ "input": { "start": 74395, "delta": -1000, "count": 6 }, "expectedLast": 69395 }]
+    },
+    {
+      "modelId": "MOD-NUM-ROUNDING",
+      "family": "number-rounding",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "app.js", "id": "g5ch1_place100k:round", "status": "existing_legacy", "reuseMode": "extract_hill_and_midpoint_numberline_svg" }
+      ],
+      "title": { "kaa": "Sanlardı dóńgeleklew modeli", "uz": "Sonlarni yaxlitlash modeli", "ru": "Модель округления чисел" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["value", "roundTo"],
+        "properties": {
+          "value": { "type": "integer", "minimum": 0, "maximum": 99999999 },
+          "roundTo": { "type": "integer", "enum": [10, 100, 1000, 10000, 100000, 1000000] }
+        }
+      },
+      "constraints": ["Half-up rounding rule for positive natural numbers (neighbor digit >= 5 rounds up)"],
+      "accessibility": ["Highlights target place and right-neighbor decision digit with text badge + color"],
+      "testCases": [
+        { "input": { "value": 2085, "roundTo": 10 }, "expected": 2090 },
+        { "input": { "value": 192759, "roundTo": 1000 }, "expected": 193000 }
+      ]
+    },
+    {
+      "modelId": "MOD-NUM-DIGIT-CARDS",
+      "family": "digit-cards",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "app.js", "id": "g5ch1_tenMillion:cards", "status": "existing_legacy", "reuseMode": "upgrade_with_leading_zero_guard_and_keyboard_swap" }
+      ],
+      "title": { "kaa": "0–9 sanlı kartochkalar", "uz": "0–9 raqamli kartochkalar", "ru": "Цифровые карточки 0–9" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["slotCount", "cards"],
+        "properties": {
+          "slotCount": { "type": "integer", "minimum": 3, "maximum": 8 },
+          "cards": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 9 } },
+          "disallowLeadingZero": { "type": "boolean", "default": true }
+        }
+      },
+      "constraints": ["Leading slot cannot hold 0 when disallowLeadingZero=true (textbook rule p.10: 'Sandı jazıwdı 0 arqalı baslamań')"],
+      "accessibility": ["Click-to-place and keyboard slot assignment without mandatory pointer drag"],
+      "testCases": [{ "input": { "slotCount": 7, "cards": [7, 2, 9, 1, 4, 0, 6], "disallowLeadingZero": true }, "expectedValue": 7291406 }]
+    },
+    {
+      "modelId": "MOD-ARITH-OPS",
+      "family": "arithmetic-operations",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-006", "status": "active", "reuseMode": "reuse_operation_tree_and_place_shift" },
+        { "module": "KAALab", "id": "LAB-021", "status": "active", "reuseMode": "reuse_expression_evaluation_steps" }
+      ],
+      "title": { "kaa": "10/100/1000 ǵa kóbeytiw-bóliw hám ámeller tártibi", "uz": "10/100/1000 ga ko‘paytirish-bo‘lish va amallar tartibi", "ru": "Умножение/деление на 10/100/1000 и порядок действий" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["subMode"],
+        "properties": {
+          "subMode": { "type": "string", "enum": ["shift_10_100_1000", "factor_tens_hundreds", "order_of_operations_tree"] },
+          "expressionTokens": { "type": "array" }
+        }
+      },
+      "constraints": ["No eval(); deterministic AST token evaluator only; division by zero rejected"],
+      "accessibility": ["Step-by-step evaluation node highlight"],
+      "testCases": [
+        { "input": { "subMode": "order_of_operations_tree", "expr": "10 - 4 + 2" }, "expected": 8 },
+        { "input": { "subMode": "order_of_operations_tree", "expr": "5 * (4 + 3)" }, "expected": 35 }
+      ]
+    },
+    {
+      "modelId": "MOD-FRAC-BARS",
+      "family": "fraction-bars",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-011", "status": "active", "reuseMode": "reuse_fraction_partition_math" },
+        { "module": "KAALab", "id": "LAB-014", "status": "active", "reuseMode": "reuse_equivalence_subdivision" },
+        { "module": "KAAQural", "id": "QR-013", "status": "active", "reuseMode": "align_visual_fraction_strip_tokens" }
+      ],
+      "title": { "kaa": "Bólshek jolaqları hám qalǵan bólektiń bólegi", "uz": "Kasr tasmalari va qolgan qismning qismi", "ru": "Дробные полоски и часть от остатка" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["numerator", "denominator"],
+        "properties": {
+          "numerator": { "type": "integer", "minimum": 0, "maximum": 48 },
+          "denominator": { "type": "integer", "minimum": 1, "maximum": 24 },
+          "remainderNumerator": { "type": "integer", "minimum": 0, "maximum": 24 },
+          "remainderDenominator": { "type": "integer", "minimum": 1, "maximum": 24 }
+        }
+      },
+      "constraints": ["denominator >= 1", "Exact rational arithmetic via GCD reduction"],
+      "accessibility": ["ARIA fraction readout 'numerator over denominator'"],
+      "testCases": [{ "input": { "used": [1, 6], "ofRemainder": [2, 5] }, "expectedProduct": [1, 3] }]
+    },
+    {
+      "modelId": "MOD-FRAC-CIRCLES",
+      "family": "fraction-circles",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-011", "status": "active", "reuseMode": "reuse_sector_path_generator" },
+        { "module": "KAAQural", "id": "QR-013", "status": "active", "reuseMode": "reuse_sector_coloring" }
+      ],
+      "title": { "kaa": "Bólshek dóńgelekleri (sektorlar)", "uz": "Kasr doiralari (sektorlar)", "ru": "Дробные круги (секторы)" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["wholes", "numerator", "denominator"],
+        "properties": {
+          "wholes": { "type": "integer", "minimum": 0, "maximum": 6 },
+          "numerator": { "type": "integer", "minimum": 0, "maximum": 24 },
+          "denominator": { "type": "integer", "minimum": 1, "maximum": 16 }
+        }
+      },
+      "constraints": ["denominator in 1..16"],
+      "accessibility": ["Toggleable sector buttons with keyboard Enter/Space"],
+      "testCases": [{ "input": { "pizzas": 1, "children": 3 }, "expectedEach": [1, 3] }]
+    },
+    {
+      "modelId": "MOD-FRAC-AREA",
+      "family": "fraction-area-models",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-015", "status": "active", "reuseMode": "reuse_2d_overlap_grid_for_fraction_multiplication" }
+      ],
+      "title": { "kaa": "Bólsheklerdi kóbeytiwdiń maydanlı modeli", "uz": "Kasrlarni ko‘paytirishning yuzali modeli", "ru": "Площадная модель умножения дробей" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["n1", "d1", "n2", "d2"],
+        "properties": {
+          "n1": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "d1": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "n2": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "d2": { "type": "integer", "minimum": 1, "maximum": 12 }
+        }
+      },
+      "constraints": ["d1 >= 1, d2 >= 1; supports proper × proper, proper × improper, and improper × improper via multi-unit grid"],
+      "accessibility": ["Row/column count and overlap cell count announced in text summary"],
+      "testCases": [
+        { "input": { "n1": 1, "d1": 2, "n2": 1, "d2": 3 }, "expected": [1, 6] },
+        { "input": { "n1": 5, "d1": 4, "n2": 1, "d2": 3 }, "expected": [5, 12] }
+      ]
+    },
+    {
+      "modelId": "MOD-FRAC-MIXED",
+      "family": "mixed-numbers",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-012", "status": "active", "reuseMode": "reuse_improper_to_mixed_conversion" },
+        { "module": "KAALab", "id": "LAB-013", "status": "active", "reuseMode": "reuse_mixed_number_addition_subtraction_LCD" }
+      ],
+      "title": { "kaa": "Aralas sanlar modeli", "uz": "Aralash sonlar modeli", "ru": "Модель смешанных чисел" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["operation", "a", "b"],
+        "properties": {
+          "operation": { "type": "string", "enum": ["add", "subtract", "multiply_int"] },
+          "a": { "type": "object" },
+          "b": { "type": "object" }
+        }
+      },
+      "constraints": ["Exact LCD calculation and whole-borrowing when fractional minuend < subtrahend"],
+      "accessibility": ["Stepwise LCD subdivision and whole-regrouping announcements"],
+      "testCases": [{ "input": { "operation": "add", "a": [1, 1, 2], "b": [1, 1, 3] }, "expected": [2, 5, 6] }]
+    },
+    {
+      "modelId": "MOD-WORD-BAR",
+      "family": "bar-models-word-problems",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 7],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "app.js", "id": "fractionRem", "status": "existing_legacy", "reuseMode": "expand_to_part_whole_comparison_and_before_after_bars" }
+      ],
+      "title": { "kaa": "Tekstli máseleler ushın kesindili (bar) model", "uz": "Matnli masalalar uchun kesmali (bar) model", "ru": "Схемная (ленточная) модель текстовых задач" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["barLayout", "bars"],
+        "properties": {
+          "barLayout": { "type": "string", "enum": ["part_whole", "comparison", "remainder_chain", "before_after"] },
+          "bars": { "type": "array" },
+          "braces": { "type": "array" }
+        }
+      },
+      "constraints": ["Proportional segment widths with minimum readable label threshold"],
+      "accessibility": ["Structured text table equivalent for all bar segments and unknown (?) braces"],
+      "testCases": [{ "input": { "boxes": 18, "perBox": 40, "unitPrice": 3300 }, "expectedTotal": 2376000 }]
+    },
+    {
+      "modelId": "MOD-RATIO-BARS",
+      "family": "ratio-models",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-017", "status": "active", "reuseMode": "reuse_2_and_3_term_ratio_reduction_and_unit_part_solver" }
+      ],
+      "title": { "kaa": "2 hám 3 muǵdar qatnasları modeli", "uz": "2 va 3 miqdor nisbatlari modeli", "ru": "Модель отношений двух и трёх величин" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["terms"],
+        "properties": {
+          "terms": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "integer", "minimum": 1, "maximum": 200 } },
+          "knownKind": { "type": "string", "enum": ["none", "total", "single_term", "difference"] },
+          "knownValue": { "type": "number" }
+        }
+      },
+      "constraints": ["2 or 3 positive integer ratio terms; simplifies by GCD(terms)"],
+      "accessibility": ["Unit-block count and 1-part value clearly labeled"],
+      "testCases": [
+        { "input": { "terms": [48, 16, 36] }, "expectedSimplified": [12, 4, 9] },
+        { "input": { "terms": [5, 4, 2], "knownKind": "difference_0_2", "knownValue": 81000 }, "expectedTerm1": 108000 }
+      ]
+    },
+    {
+      "modelId": "MOD-ALG-BALANCE",
+      "family": "equation-balance",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 7],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAAQural", "id": "QR-046", "status": "active", "reuseMode": "reuse_scale_equilibrium_physics_and_operations" },
+        { "module": "KAAQural", "id": "QR-015", "status": "active", "reuseMode": "reuse_linear_equation_step_solver" }
+      ],
+      "title": { "kaa": "Teńleme tarazısı", "uz": "Tenglama tarozisi", "ru": "Весы уравнений" },
+      "parameterSchema": { "type": "object", "required": ["left", "right"], "properties": { "left": { "type": "object" }, "right": { "type": "object" } } },
+      "constraints": ["Symmetric pan operations preserve solution equivalence"],
+      "accessibility": ["Buttons for +/−/÷ both pans with live balance state announcement"],
+      "testCases": [{ "input": { "a": 3, "b": 4, "c": 19 }, "expectedX": 5 }]
+    },
+    {
+      "modelId": "MOD-COORD-PLANE",
+      "family": "cartesian-coordinates",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [6, 7, 8, 9],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAADoska", "id": "geometry.js", "status": "active", "reuseMode": "reuse_world_to_screen_grid_projection" }
+      ],
+      "title": { "kaa": "Dekart koordinatalar tegisligi", "uz": "Dekart koordinatalar tekisligi", "ru": "Декартова координатная плоскость" },
+      "parameterSchema": { "type": "object", "required": ["xRange", "yRange"], "properties": { "xRange": { "type": "array" }, "yRange": { "type": "array" }, "points": { "type": "array" } } },
+      "constraints": ["Valid finite coordinate bounds"],
+      "accessibility": ["Keyboard point placement via arrow keys"],
+      "testCases": [{ "input": { "point": [3, -2] }, "expectedQuadrant": 4 }]
+    },
+    {
+      "modelId": "MOD-FUNC-GRAPH",
+      "family": "function-graphs",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [7, 8, 9, 10, 11],
+      "renderer": "svg_canvas",
+      "reuseReferences": [
+        { "module": "KAAQural", "id": "QR-011", "status": "active", "reuseMode": "reuse_discontinuity_safe_sampler_and_root_finder" },
+        { "module": "KAADoska", "id": "math.js", "status": "active", "reuseMode": "reuse_safe_expression_compiler_without_eval" }
+      ],
+      "title": { "kaa": "Funkciya grafikleri analizatorı", "uz": "Funksiya grafiklari analizatori", "ru": "Анализатор графиков функций" },
+      "parameterSchema": { "type": "object", "required": ["family", "params"], "properties": { "family": { "type": "string", "enum": ["linear", "quadratic", "rational", "trig"] }, "params": { "type": "object" } } },
+      "constraints": ["Respects k = 0 horizontal line edge case (OX: ∅ when b != 0, OX: ∀x ∈ ℝ when b = 0)"],
+      "accessibility": ["Intercept and extremum summary table"],
+      "testCases": [{ "input": { "family": "linear", "params": { "k": 0, "b": 3 } }, "expectedOx": null, "expectedOy": [0, 3] }]
+    },
+    {
+      "modelId": "MOD-GEO-CONSTRUCT",
+      "family": "geometric-constructions",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 7, 8, 9],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAADoska", "id": "constructions.js", "status": "active", "reuseMode": "reuse_ruler_set_square_protractor_guides" },
+        { "module": "KAAQural", "id": "QR-017..QR-020", "status": "active", "reuseMode": "reuse_instrument_overlays_and_polygon_guard" }
+      ],
+      "title": { "kaa": "Geometriyalıq jasawlar (sızǵısh, múyeshlik, sirkul)", "uz": "Geometrik yasashlar (chizg‘ich, go‘niya, sirkul)", "ru": "Геометрические построения (линейка, угольник, циркуль)" },
+      "parameterSchema": { "type": "object", "required": ["mode"], "properties": { "mode": { "type": "string" }, "vertices": { "type": "array" } } },
+      "constraints": ["Rejects degenerate zero-length bases"],
+      "accessibility": ["Step-by-step construction playback"],
+      "testCases": [{ "input": { "base": [[0, 0], [6, 0]], "apex": [8, 4] }, "expectedFoot": [8, 0], "externalAltitude": true }]
+    },
+    {
+      "modelId": "MOD-GEO-TRIANGLE-AREA",
+      "family": "triangle-area",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 7, 8],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAALab", "id": "LAB-066", "status": "active", "reuseMode": "reuse_altitude_foot_projection_for_acute_right_obtuse" },
+        { "module": "KAALab", "id": "LAB-070", "status": "active", "reuseMode": "reuse_triangle_area_and_enclosing_rectangle" }
+      ],
+      "title": { "kaa": "Úshmúyeshliktiń ultanı, biyikligi hám maydanı", "uz": "Uchburchakning asosi, balandligi va yuzi", "ru": "Основание, высота и площадь треугольника" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["base", "height"],
+        "properties": {
+          "base": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+          "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+          "apexOffset": { "type": "number" },
+          "showEnclosingRectangle": { "type": "boolean", "default": true },
+          "selectedBaseSide": { "type": "string", "enum": ["AB", "BC", "AC"], "default": "BC" }
+        }
+      },
+      "constraints": ["Perpendicular right-angle symbol always anchored at exact orthogonal projection of opposite vertex onto the extended base line (including obtuse external heights, p. 91–95)", "S = 0.5 * base * height"],
+      "accessibility": ["Keyboard vertex horizontal shear demonstrating Cavalieri/equal-area invariance"],
+      "testCases": [{ "input": { "base": 8, "height": 5 }, "expectedArea": 20, "expectedRectArea": 40 }]
+    },
+    {
+      "modelId": "MOD-GEO-COMPOSITE",
+      "family": "composite-figures",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 8],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAAQural", "id": "QR-020", "status": "active", "reuseMode": "reuse_polygon_area_decomposition" },
+        { "module": "KAAQural", "id": "QR-024", "status": "active", "reuseMode": "reuse_grid_area_measurement" }
+      ],
+      "title": { "kaa": "Quramalı figuralar maydanı (qosıw hám alıw usılları)", "uz": "Murakkab shakllar yuzi (qo‘shish va ayirish usullari)", "ru": "Площадь сложных фигур (методы разбиения и дополнения)" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["strategy", "primitives"],
+        "properties": {
+          "strategy": { "type": "string", "enum": ["decompose_sum", "enclose_subtract"] },
+          "primitives": { "type": "array" }
+        }
+      },
+      "constraints": ["Non-negative net area; exact decomposition verification"],
+      "accessibility": ["Toggle sub-region labels (S1, S2, S3) with individual area readouts"],
+      "testCases": [{ "input": { "squareSide": 6, "rectLength": 12, "strategy": "enclose_subtract" }, "expectedPositive": true }]
+    },
+    {
+      "modelId": "MOD-3D-UNIT-CUBES",
+      "family": "unit-cubes",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg_canvas",
+      "reuseReferences": [
+        { "module": "KAAOray", "id": "challenge-engine.js:cubes", "status": "active", "reuseMode": "reuse_isometric_voxel_painter_and_xray_layer_peel" },
+        { "module": "KAAQural", "id": "QR-023", "status": "active", "reuseMode": "reuse_3d_rotation_camera" }
+      ],
+      "title": { "kaa": "Birlik kublardan quralǵan deneler hám 3 kórinis", "uz": "Birlik kublardan tuzilgan jismlar va 3 ko‘rinish", "ru": "Тела из единичных кубов и 3 проекции" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["voxels"],
+        "properties": {
+          "voxels": { "type": "array", "items": { "type": "array", "minItems": 3, "maxItems": 3 } },
+          "showOrthographicViews": { "type": "boolean", "default": true },
+          "layerSlice": { "type": "integer", "minimum": 0, "maximum": 8 }
+        }
+      },
+      "constraints": ["Max 6x6x6 grid (<= 216 unit cubes); generates exact top, front, and side 2D square-grid projections (textbook p. 118–119)"],
+      "accessibility": ["Layer-by-layer slider + orthographic view tab switcher"],
+      "testCases": [{ "input": { "voxels": [[0,0,0],[1,0,0],[0,1,0],[0,0,1]] }, "expectedVolume": 4, "expectedTopCells": 3 }]
+    },
+    {
+      "modelId": "MOD-3D-CUBOID",
+      "family": "interactive-cuboids",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6, 10, 11],
+      "renderer": "canvas_svg",
+      "reuseReferences": [
+        { "module": "KAAQural", "id": "QR-023", "status": "active", "reuseMode": "reuse_3d_cuboid_projection" },
+        { "module": "app.js", "id": "cuboid3d", "status": "existing_legacy", "reuseMode": "upgrade_with_unit_layer_fill_and_unit_labels" }
+      ],
+      "title": { "kaa": "Kuboid hám kubtıń kólemi (V = a × b × c)", "uz": "Kuboid va kubning hajmi (V = a × b × c)", "ru": "Объём кубоида и куба (V = a × b × c)" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["length", "width", "height", "unit"],
+        "properties": {
+          "length": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+          "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+          "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+          "unit": { "type": "string", "enum": ["unit", "cm", "m"] }
+        }
+      },
+      "constraints": ["V = length * width * height; supports cube special case length = width = height"],
+      "accessibility": ["Dimension sliders + formula substitution readout"],
+      "testCases": [{ "input": { "length": 4, "width": 3, "height": 2, "unit": "cm" }, "expectedVolume": 24, "expectedUnit": "cm³" }]
+    },
+    {
+      "modelId": "MOD-3D-ISO-GRID",
+      "family": "isometric-grids",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAAQural", "id": "QR-021", "status": "active", "reuseMode": "adapt_dot_grid_snapping_to_60deg_isometric_lattice" }
+      ],
+      "title": { "kaa": "Úsh ólshemli noqatlı (izometrik) ketekshe", "uz": "Uch o‘lchamli nuqtali (izometrik) panjara", "ru": "Трёхмерная точечная (изометрическая) сетка" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["cols", "rows"],
+        "properties": {
+          "cols": { "type": "integer", "minimum": 5, "maximum": 20 },
+          "rows": { "type": "integer", "minimum": 5, "maximum": 20 },
+          "presetSegments": { "type": "array" },
+          "targetDimensions": { "type": "array" }
+        }
+      },
+      "constraints": ["30°/150°/90° lattice edge snapping matching textbook p. 115–117"],
+      "accessibility": ["Keyboard dot-to-dot cursor navigation + Undo/Clear"],
+      "testCases": [{ "input": { "targetDimensions": [2, 1, 1] }, "expectedEdges": 12 }]
+    },
+    {
+      "modelId": "MOD-3D-LIQUID-VOL",
+      "family": "volume-and-capacity",
+      "version": "1.0.0",
+      "implementationStatus": "proposed",
+      "grades": [5, 6],
+      "renderer": "svg",
+      "reuseReferences": [
+        { "module": "KAAOray", "id": "challenge-engine.js:water", "status": "active", "reuseMode": "reuse_animated_water_level_svg" },
+        { "module": "KAAQural", "id": "QR-014", "status": "active", "reuseMode": "reuse_liter_ml_cm3_m3_unit_conversions" }
+      ],
+      "title": { "kaa": "Suyıqlıqlar kólemi hám sıyımlılıq (ℓ, mℓ, cm³, m³)", "uz": "Suyuqliklar hajmi va sig‘im (ℓ, mℓ, cm³, m³)", "ru": "Объём жидкости и вместимость (ℓ, mℓ, cm³, m³)" },
+      "parameterSchema": {
+        "type": "object",
+        "required": ["tankLengthCm", "tankWidthCm", "tankHeightCm", "waterHeightCm"],
+        "properties": {
+          "tankLengthCm": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+          "tankWidthCm": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+          "tankHeightCm": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+          "waterHeightCm": { "type": "number", "minimum": 0, "maximum": 500 }
+        }
+      },
+      "constraints": ["0 <= waterHeightCm <= tankHeightCm", "1 ℓ = 1000 mℓ = 1000 cm³; 1 mℓ = 1 cm³"],
+      "accessibility": ["Live dual readout in cm³ and ℓ + mℓ; respects prefers-reduced-motion"],
+      "testCases": [
+        { "input": { "tankLengthCm": 30, "tankWidthCm": 16, "tankHeightCm": 23, "waterHeightCm": 15 }, "expectedWaterCm3": 7200, "expectedRemainingCm3": 3840 }
+      ]
+    }
+  ]
+}

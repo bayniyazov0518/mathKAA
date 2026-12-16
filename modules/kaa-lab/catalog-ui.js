@@ -736,6 +736,7 @@
     launchLab,
     openSoonInfoModal,
     openHtmlLabViewer,
+    closeHtmlLabViewer,
     syncViewerContext
   };
 })();
