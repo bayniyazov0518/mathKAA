@@ -15,6 +15,7 @@
     pageSize: 30,
     viewerOpen: false,
     viewerLab: null,
+    viewerOrigin: null,
     viewerFullscreen: false
   };
 
@@ -22,6 +23,7 @@
   let escFn = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let isAdminFn = () => false;
   let toastFn = () => {};
+  let returnToOrigin = null;
   let eventsBound = false;
 
   function lang() {
@@ -365,7 +367,7 @@
     return /^(\.?\/?labs\/|modules\/kaa-lab\/|kaalab\/|\.\/modules\/kaa-lab\/|https?:\/\/)/i.test(trimmed) && /\.html?(\?|$)/i.test(trimmed);
   }
 
-  async function launchLab(lab) {
+  async function launchLab(lab, originCtx) {
     if (!lab || lab.status !== "active") {
       openSoonInfoModal(lab);
       return;
@@ -391,10 +393,10 @@
         return;
       }
     }
-    openHtmlLabViewer(lab);
+    openHtmlLabViewer(lab, originCtx);
   }
 
-  function openHtmlLabViewer(lab) {
+  function openHtmlLabViewer(lab, originCtx = null) {
     const bd = document.getElementById("kaalabHtmlViewerBackdrop");
     const frame = document.getElementById("kaalabViewerFrame");
     const titleEl = document.getElementById("kaalabViewerTitle");
@@ -403,6 +405,7 @@
 
     uiState.viewerOpen = true;
     uiState.viewerLab = lab;
+    uiState.viewerOrigin = originCtx;
     const l = lang();
     const theme = document.documentElement.getAttribute("data-theme") || "light";
     const sep = lab.file.includes("?") ? "&" : "?";
@@ -413,7 +416,7 @@
     frame.onload = () => {
       try {
         if (frame.contentWindow) {
-          const targetOrigin = window.location.origin === "null" ? "*" : window.location.origin;
+          const targetOrigin = window.location.protocol === "file:" ? "*" : window.location.origin;
           frame.contentWindow.postMessage({ type: "setLang", lang: lang() }, targetOrigin);
           frame.contentWindow.postMessage({ type: "setTheme", theme: document.documentElement.getAttribute("data-theme") || "light" }, targetOrigin);
         }
@@ -429,6 +432,7 @@
     const frame = document.getElementById("kaalabViewerFrame");
     uiState.viewerOpen = false;
     uiState.viewerLab = null;
+    uiState.viewerOrigin = null;
     if (frame) frame.src = "about:blank";
     if (bd) {
       bd.classList.remove("open");
@@ -436,12 +440,21 @@
     }
   }
 
+  function returnFromHtmlLab() {
+    if (!uiState.viewerOpen) return;
+    const origin = uiState.viewerOrigin;
+    const launch = document.querySelector(`[data-launch-lab="${CSS.escape(uiState.viewerLab.id)}"]`);
+    closeHtmlLabViewer();
+    if (origin && returnToOrigin) returnToOrigin(origin);
+    else (launch || document.getElementById("labCatalogSearch"))?.focus();
+  }
+
   function syncViewerContext() {
     if (!uiState.viewerOpen) return;
     const frame = document.getElementById("kaalabViewerFrame");
     if (frame && frame.contentWindow) {
       try {
-        const targetOrigin = window.location.origin === "null" ? "*" : window.location.origin;
+        const targetOrigin = window.location.protocol === "file:" ? "*" : window.location.origin;
         frame.contentWindow.postMessage({ type: "setLang", lang: lang() }, targetOrigin);
         frame.contentWindow.postMessage({ type: "setTheme", theme: document.documentElement.getAttribute("data-theme") || "light" }, targetOrigin);
       } catch (_) {}
@@ -611,14 +624,13 @@
       if (e.target.id === "labSoonModalBackdrop") closeSoonInfoModal();
     });
 
-    document.getElementById("kaalabViewerCloseBtn")?.addEventListener("click", closeHtmlLabViewer);
+    document.getElementById("kaalabViewerCloseBtn")?.addEventListener("click", returnFromHtmlLab);
     window.addEventListener("message", event => {
       const frame = document.getElementById("kaalabViewerFrame");
-      if (!uiState.viewerOpen || !frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+      const origin = window.location.protocol === "file:" ? "null" : window.location.origin;
+      if (!uiState.viewerOpen || !frame || event.source !== frame.contentWindow || event.origin !== origin) return;
       if (event.data?.type !== "returnToOrigin" || event.data.labId !== uiState.viewerLab?.id) return;
-      const launch = document.querySelector('[data-launch-lab="' + uiState.viewerLab.id + '"]');
-      closeHtmlLabViewer();
-      (launch || document.getElementById("labCatalogSearch"))?.focus();
+      returnFromHtmlLab();
     });
     document.getElementById("kaalabViewerNewTabBtn")?.addEventListener("click", () => {
       if (uiState.viewerLab && isSafeLabFileUrl(uiState.viewerLab.file)) {
@@ -674,6 +686,7 @@
       if (typeof opts.esc === "function") escFn = opts.esc;
       if (typeof opts.isAdmin === "function") isAdminFn = opts.isAdmin;
       if (typeof opts.toast === "function") toastFn = opts.toast;
+      if (typeof opts.returnToOrigin === "function") returnToOrigin = opts.returnToOrigin;
     }
     bindEvents();
     render();
@@ -721,7 +734,7 @@
     uiState.page = 1;
     render();
     if (lab.status === "active") {
-      launchLab(lab);
+      launchLab(lab, originCtx);
     } else {
       openSoonInfoModal(lab);
     }

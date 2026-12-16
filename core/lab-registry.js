@@ -96,6 +96,12 @@
     return getAllLabs().filter((l) => l.status === "active");
   }
 
+  function getPackagedLab(id) {
+    if (typeof id !== "string" || !/^LAB-\d{3}$/.test(id)) return null;
+    // Packaged consumers must never resolve a file from an admin override or runtime registration.
+    return window.KAALabCatalog150?.LABS_150?.find(lab => lab.id === id && lab.status === "active") || null;
+  }
+
   function getLabsByCategory(catId) {
     const canonical = resolveCategoryId(catId);
     if (!canonical || canonical === "all") return getAllLabs();
@@ -279,6 +285,7 @@
     getAllLabs,
     getRegisteredLabs,
     getActiveLabs,
+    getPackagedLab,
     getLabsByCategory,
     getCategoryStats,
     getStats,

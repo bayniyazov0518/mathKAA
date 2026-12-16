@@ -289,7 +289,7 @@ sup {
 /* Law Mode Selector */
 .law-tabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.4rem;
   background: var(--surface-alt);
   padding: 0.35rem;
@@ -298,6 +298,8 @@ sup {
   margin-bottom: 0.95rem;
 }
 .l-btn {
+  min-width: 0;
+  overflow-wrap: anywhere;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text);
@@ -678,6 +680,88 @@ table.lab-table th {
   border-top: 1px solid var(--border);
 }
 </style>
+<style id="kaalab-professional-style">
+  :root {
+    --v6-paper:#fff; --v6-page:#f3f6fb; --v6-soft:#f6f9ff; --v6-border:#dbe6f2; --v6-grid:#e2ebf6;
+    --v6-ink:#0f172a; --v6-muted:#46576f; --v6-action:#1d4ed8;
+    --v6-blue:#2563eb; --v6-teal:#0d9488; --v6-amber:#f59e0b;
+  }
+  :root[data-theme="dark"] {
+    --v6-paper:#111c2f; --v6-page:#0b1220; --v6-soft:#142238; --v6-border:#2d405c; --v6-grid:#21334e;
+    --v6-ink:#eef4ff; --v6-muted:#c2cfe2; --v6-action:#a3c3ff;
+  }
+  html.v6-professional body { background:var(--v6-page); color:var(--v6-ink); font-family:"Segoe UI",system-ui,sans-serif; }
+  .v6-topbar { background:var(--v6-paper)!important; border-color:var(--v6-border)!important; box-shadow:0 4px 16px #0f172a0b!important; border-radius:12px!important; }
+  .v6-topbar h1 { color:var(--v6-ink); font-size:clamp(1.22rem,2.4vw,1.9rem); line-height:1.15; letter-spacing:-.03em; overflow-wrap:anywhere; }
+  .v6-topbar button { min-height:36px; }
+  .v6-professional [role="tablist"] { scrollbar-width:thin; }
+  .v6-professional .v6-workspace { display:grid; grid-template-columns:minmax(0,3.65fr) minmax(14rem,1fr); grid-template-areas:"visual controls"; gap:.85rem; align-items:start; }
+  .v6-parameters { grid-area:controls; min-width:0; background:var(--v6-paper)!important; border-color:var(--v6-border)!important; border-radius:14px!important; padding:.8rem!important; }
+  .v6-parameters input, .v6-parameters select { max-width:100%; }
+  .v6-models {
+    grid-area:visual; min-width:0; align-self:stretch; border:1px solid var(--v6-border);
+    border-radius:14px; padding:clamp(.5rem,1.4vw,.85rem); background-color:var(--v6-soft);
+    background-image:linear-gradient(var(--v6-grid) 1px,transparent 1px),linear-gradient(90deg,var(--v6-grid) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .v6-models > * { min-width:0; }
+  .v6-models svg, .v6-models canvas { max-width:100%; }
+  .v6-direct {
+    width:100%; grid-column:1/-1; align-self:start; min-width:0; display:grid;
+    grid-template-columns:minmax(5.5rem,auto) minmax(0,1fr) auto;
+    gap:.55rem; align-items:center; border:1px solid var(--v6-border); border-radius:10px;
+    background:var(--v6-paper); color:var(--v6-ink); padding:.4rem .55rem; margin-bottom:.6rem;
+  }
+  .v6-direct select {
+    min-width:0; max-width:10rem; padding:.35rem; background:var(--v6-paper); color:var(--v6-ink);
+    border:1px solid var(--v6-border); border-radius:6px; font:600 .79rem/1.3 "Segoe UI",sans-serif;
+  }
+  .v6-axis { min-width:0; }
+  .v6-track { display:block; width:100%; height:34px; cursor:ew-resize; touch-action:none; }
+  .v6-track .rail { stroke:var(--v6-border); stroke-width:5; }
+  .v6-track .progress { stroke:var(--v6-teal); stroke-width:5; }
+  .v6-track .ticks { stroke:var(--v6-muted); }
+  .v6-track .knob { fill:var(--v6-blue); stroke:var(--v6-paper); stroke-width:2.5; }
+  .v6-scale { display:flex; justify-content:space-between; gap:.2rem; color:var(--v6-muted); padding-inline:9px; font:.7rem/1 "Segoe UI",sans-serif; }
+  .v6-scale output { color:var(--v6-action); font-size:.82rem; font-weight:750; }
+  .v6-tools { display:flex; gap:.3rem; }
+  .v6-tools button {
+    display:grid; place-items:center; padding:.32rem; width:34px; min-height:34px;
+    color:var(--v6-ink); background:var(--v6-paper); border:1px solid var(--v6-border); border-radius:7px; cursor:pointer;
+  }
+  .v6-tools button[aria-pressed="true"] { color:var(--v6-action); border-color:var(--v6-action); background:var(--v6-soft); }
+  .v6-tools button:disabled { cursor:default; opacity:.4; }
+  .v6-icon { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+  .v6-tools button:focus-visible, .v6-direct select:focus-visible, .v6-track:focus-visible { outline:2px solid var(--v6-action); outline-offset:2px; }
+  .v6-professional.v6-focus .v6-workspace { grid-template-columns:minmax(0,1fr); grid-template-areas:"visual"; }
+  .v6-focus .v6-parameters { display:none; }
+  .v6-annotatable { position:relative; }
+  .v6-ink { position:absolute; inset:0; z-index:4; width:100%; height:100%; pointer-events:none; }
+  .v6-ink.v6-active { pointer-events:auto; touch-action:none; cursor:crosshair; }
+  .v6-frac { display:inline-grid; text-align:center; vertical-align:middle; font-size:.83em; line-height:1; }
+  .v6-frac > span { padding:.08em .18em; }
+  .v6-frac > span:first-child { border-bottom:1px solid currentColor; }
+  @media (max-width:780px) {
+    .v6-professional .v6-workspace { grid-template-columns:minmax(0,1fr); grid-template-areas:"visual" "controls"; }
+  }
+  @media (max-width:560px) {
+    .v6-models .step-timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .v6-models .step-pill { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+  }
+  @media (max-width:480px) {
+    .v6-direct { grid-template-columns:minmax(0,1fr) auto; }
+    .v6-axis { grid-row:2; grid-column:1/-1; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .v6-tools button { transition:color .18s,background-color .18s,border-color .18s; }
+    .v6-tools button:not(:disabled):hover .v6-icon { transform:scale(1.1); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .v6-professional *, .v6-professional *::before, .v6-professional *::after {
+      transition-duration:0s!important; animation-duration:0s!important; scroll-behavior:auto!important;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -703,8 +787,8 @@ table.lab-table th {
         <button type="button" class="lang-btn" data-lang="uz">UZ</button>
         <button type="button" class="lang-btn" data-lang="ru">RU</button>
       </div>
-      <button type="button" class="icon-btn active-sound" id="soundBtn" aria-pressed="true">
-        <span id="soundIcon">🔊</span> <span id="soundTxt">Dawıs</span>
+      <button type="button" class="icon-btn " id="soundBtn" aria-pressed="false">
+        <span id="soundIcon">🔇</span> <span id="soundTxt">Dawıs</span>
       </button>
       <button type="button" class="icon-btn" id="themeBtn">
         <span id="themeIcon">🌙</span> <span id="themeTxt">Tema</span>
@@ -890,7 +974,7 @@ table.lab-table th {
   }
 
   function powVal(base, exp) {
-    if (exp === 0) return 1;
+    if (exp === 0) return base === 0 ? NaN : 1;
     if (exp > 0) return Math.pow(base, exp);
     return 1 / Math.pow(base, Math.abs(exp));
   }
@@ -903,7 +987,7 @@ table.lab-table th {
 
   /* ==================== Offline Web Audio Sound Engine ==================== */
   const SoundFX = {
-    enabled: true,
+    enabled: false,
     ctx: null,
     getCtx() {
       if (!this.enabled) return null;
@@ -987,7 +1071,7 @@ table.lab-table th {
         { name: '↩️ Teris dáreje: 2⁻³', l: 'neg', a: 2, m: 3, n: 3 }
       ],
       validBase: (a) => `✓ Tiykar a = ${a} (0 ge teń emes)`,
-      invalidBase: () => `✗ Tiykar a = 0! Teris hám nol dárejede 0 ge bóliwge bolmaydı.`,
+      invalidBase: () => `✗ Tiykar a = 0! 0⁰ hám nól sanınıń teris dárejesi anıqlanbaǵan.`,
       kpiLaw: 'Qásiyet túri',
       kpiExp: 'Kórsetkishler',
       kpiRes: 'Ápiwayı túri',
@@ -1049,7 +1133,7 @@ table.lab-table th {
         { name: '↩️ Manfiy daraja: 2⁻³', l: 'neg', a: 2, m: 3, n: 3 }
       ],
       validBase: (a) => `✓ Asos a = ${a} (nolga teng emas)`,
-      invalidBase: () => `✗ Asos a = 0! Manfiy darajada 0 ga bo‘lish mumkin emas.`,
+      invalidBase: () => `✗ Asos a = 0! 0⁰ va nolning manfiy darajasi aniqlanmagan.`,
       kpiLaw: 'Xossa turi',
       kpiExp: 'Ko‘rsatkichlar',
       kpiRes: 'Soddalashgani',
@@ -1111,7 +1195,7 @@ table.lab-table th {
         { name: '↩️ Отриц. степень: 2⁻³', l: 'neg', a: 2, m: 3, n: 3 }
       ],
       validBase: (a) => `✓ Основание a = ${a} (отлично от нуля)`,
-      invalidBase: () => `✗ Основание a = 0! Деление на ноль недопустимо.`,
+      invalidBase: () => `✗ Основание a = 0! 0⁰ и отрицательная степень нуля не определены.`,
       kpiLaw: 'Свойство',
       kpiExp: 'Показатели',
       kpiRes: 'Упрощение',
@@ -1190,7 +1274,7 @@ table.lab-table th {
       const sumExp = m + n;
       simpExpr = fmtPowHTML(a, sumExp);
       simpSvg = fmtPowSVG(a, sumExp);
-      val = zeroBase && sumExp < 0 ? NaN : powVal(a, sumExp);
+      val = zeroBase && (m <= 0 || n <= 0) ? NaN : powVal(a, sumExp);
       recipHTML = sumExp < 0
         ? fracHTML('1', fmtPowHTML(a, Math.abs(sumExp)))
         : fracHTML(fmtPowHTML(a, sumExp), '1');
@@ -1208,16 +1292,16 @@ table.lab-table th {
       const prodExp = m * n;
       simpExpr = fmtPowHTML(a, prodExp);
       simpSvg = fmtPowSVG(a, prodExp);
-      val = zeroBase && prodExp < 0 ? NaN : powVal(a, prodExp);
+      val = zeroBase && (m <= 0 || n <= 0) ? NaN : powVal(a, prodExp);
       recipHTML = prodExp < 0
         ? fracHTML('1', fmtPowHTML(a, Math.abs(prodExp)))
         : fracHTML(fmtPowHTML(a, prodExp), '1');
     } else {
-      const expN = Math.abs(n) || 1;
-      origExpr = `${fmtBase(a)}<sup>−${expN}</sup>`;
-      origSvg = `${fmtBase(a)}^(-${expN})`;
-      simpExpr = `${fmtBase(a)}<sup>−${expN}</sup>`;
-      simpSvg = `${fmtBase(a)}^(-${expN})`;
+      const expN = Math.abs(n);
+      origExpr = `${fmtBase(a)}<sup>${expN === 0 ? '0' : '−' + expN}</sup>`;
+      origSvg = `${fmtBase(a)}^${-expN}`;
+      simpExpr = `${fmtBase(a)}<sup>${expN === 0 ? '0' : '−' + expN}</sup>`;
+      simpSvg = `${fmtBase(a)}^${-expN}`;
       val = zeroBase ? NaN : powVal(a, -expN);
       recipHTML = fracHTML('1', fmtPowHTML(a, expN));
     }
@@ -1237,7 +1321,7 @@ table.lab-table th {
         ? `m − n = ${ev.m - ev.n}`
         : ev.law === 'pow'
           ? `m · n = ${ev.m * ev.n}`
-          : `−n = −${Math.abs(ev.n) || 1}`;
+          : `−n = −${Math.abs(ev.n)}`;
 
     document.getElementById('kpiStrip').innerHTML = `
       <div class="kpi-card">
@@ -1257,7 +1341,7 @@ table.lab-table th {
       </div>
       <div class="kpi-card slate">
         <div class="kpi-label">${t.kpiVal}</div>
-        <div class="kpi-val">${ev.zeroBase && ev.law !== 'prod' ? `<span style="color:var(--danger)">—</span>` : fmtNum(ev.val)}</div>
+        <div class="kpi-val">${Number.isNaN(ev.val) ? `<span style="color:var(--danger)">—</span>` : fmtNum(ev.val)}</div>
         <div class="kpi-sub">${ev.recipHTML}</div>
       </div>
     `;
@@ -1298,7 +1382,7 @@ table.lab-table th {
       const cls = s === state.step ? 'step-card active' : (s < state.step ? 'step-card done' : 'step-card');
       return `
         <div class="${cls}" data-s="${s}">
-          <div class="step-tag">STEP ${s}</div>
+          <div class="step-tag">${({kaa:'Qádem',uz:'Qadam',ru:'Шаг'})[state.lang]} ${s}</div>
           <div class="step-text">${item[lang]}</div>
         </div>
       `;
@@ -1315,6 +1399,27 @@ table.lab-table th {
   }
 
   /* ==================== Visual Model 1: Factor Blocks SVG ==================== */
+  function visualText(key) {
+    const labels = {
+      "negative": {
+        "kaa": "Teris dáreje",
+        "uz": "Manfiy daraja",
+        "ru": "Отрицательная степень"
+      },
+      "components": {
+        "kaa": "Alım hám bólim",
+        "uz": "Surat va maxraj",
+        "ru": "Числитель и знаменатель"
+      },
+      "holds": {
+        "kaa": "Qásiyet orınlandı ✓",
+        "uz": "Xossa bajarildi ✓",
+        "ru": "Свойство выполнено ✓"
+      }
+    };
+    return labels[key][state.lang];
+  }
+
   function renderExpModel(ev) {
     const countM = Math.min(5, Math.max(1, Math.abs(ev.m)));
     const countN = Math.min(4, Math.max(1, Math.abs(ev.n)));
@@ -1335,15 +1440,15 @@ table.lab-table th {
 
     const svg = `
       <svg viewBox="0 0 720 135" role="img" aria-label="Power factor blocks">
-        <text x="24" y="24" fill="#2563EB" font-size="12" font-weight="800">m = ${ev.m} KÓRSETKISH</text>
+        <text x="24" y="24" fill="#2563EB" font-size="12" font-weight="800">m = ${ev.m} ${({kaa:"kórsetkish",uz:"ko‘rsatkich",ru:"показатель"})[state.lang]}</text>
         ${blocksM}
 
-        <text x="340" y="24" fill="#0D9488" font-size="12" font-weight="800">n = ${ev.n} KÓRSETKISH</text>
+        <text x="340" y="24" fill="#0D9488" font-size="12" font-weight="800">n = ${ev.n} ${({kaa:"kórsetkish",uz:"ko‘rsatkich",ru:"показатель"})[state.lang]}</text>
         ${blocksN}
 
         <rect x="24" y="86" width="672" height="36" rx="9" fill="rgba(245,158,11,0.12)" stroke="#F59E0B"/>
         <text x="40" y="109" fill="currentColor" font-size="13" font-weight="800">
-          ${ev.origSvg}  →  ${ev.simpSvg}  (Sanlı mánis: ${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)})
+          ${ev.origSvg}  →  ${ev.simpSvg}  (${({kaa:"Sanlı mánis",uz:"Son qiymati",ru:"Числовое значение"})[state.lang]}: ${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)})
         </text>
       </svg>
     `;
@@ -1352,19 +1457,20 @@ table.lab-table th {
 
   /* ==================== Visual Model 2: Reciprocal / Fraction SVG ==================== */
   function renderRecipModel(ev) {
-    const expAbs = Math.abs(ev.n) || 1;
-    const denPow = Math.pow(ev.a, expAbs);
+    const expAbs = Math.abs(ev.n);
+    const denPow = powVal(ev.a, expAbs);
     const baseStr = fmtBase(ev.a);
 
     const svg = `
       <svg viewBox="0 0 720 120" role="img" aria-label="Negative exponent fraction model">
         <rect x="20" y="16" width="320" height="88" rx="12" fill="rgba(37,99,235,0.08)" stroke="#2563EB" stroke-opacity="0.35"/>
-        <text x="36" y="42" fill="#2563EB" font-size="12" font-weight="800">TERIS DÁREJE QAǴIYDASI</text>
-        <text x="36" y="74" fill="currentColor" font-size="14" font-weight="800">${baseStr}^(-${expAbs}) = 1 / (${baseStr}^${expAbs})</text>
+        <text x="36" y="42" fill="#2563EB" font-size="12" font-weight="800">${visualText('negative')}</text>
+        <text x="36" y="74" fill="currentColor" font-size="14" font-weight="800">${baseStr}^${-expAbs} ${ev.a === 0 ? '→ —' : '='}</text>
+        <foreignObject x="145" y="52" width="154" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:14px;color:var(--v6-ink)">${ev.a === 0 ? '' : fracHTML('1', fmtPowHTML(ev.a, expAbs))}</div></foreignObject>
 
         <rect x="360" y="16" width="340" height="88" rx="12" fill="rgba(13,148,136,0.09)" stroke="#0D9488" stroke-opacity="0.4"/>
-        <text x="376" y="42" fill="#0D9488" font-size="12" font-weight="800">ALIM HÁM BÓLIM MÁNISI</text>
-        <text x="376" y="74" fill="currentColor" font-size="14" font-weight="800">Alım: 1 · Bólim: ${ev.a === 0 ? '0' : denPow}</text>
+        <text x="376" y="42" fill="#0D9488" font-size="12" font-weight="800">${visualText('components')}</text>
+        <text x="376" y="74" fill="currentColor" font-size="14" font-weight="800">Alım: 1 · Bólim: ${fmtNum(denPow)}</text>
       </svg>
     `;
     document.getElementById('svgRecipStage').innerHTML = svg;
@@ -1374,21 +1480,21 @@ table.lab-table th {
   function renderCmpModel(ev) {
     const val = Number.isNaN(ev.val) ? 0 : ev.val;
     const absV = Math.min(Math.abs(val), 1000);
-    const barW = Math.max(24, Math.round((absV / 1000) * 240));
+    const barW = val === 0 ? 0 : Math.max(2, Math.round((absV / 1000) * 240));
 
     const svg = `
       <svg viewBox="0 0 720 115" role="img" aria-label="LHS and RHS comparison">
-        <text x="20" y="40" fill="currentColor" font-size="13" font-weight="800">Baslanǵısh (${ev.origSvg})</text>
+        <text x="20" y="40" fill="currentColor" font-size="13" font-weight="800">${({kaa:"Baslanǵısh",uz:"Boshlang‘ich",ru:"Исходное"})[state.lang]} (${ev.origSvg})</text>
         <rect x="195" y="22" width="${barW}" height="24" rx="6" fill="#2563EB"/>
         <text x="${205 + barW}" y="39" fill="currentColor" font-size="12.5" font-weight="800">${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)}</text>
 
-        <text x="20" y="80" fill="currentColor" font-size="13" font-weight="800">Ápiwayı (${ev.simpSvg})</text>
+        <text x="20" y="80" fill="currentColor" font-size="13" font-weight="800">${({kaa:"Ápiwayı",uz:"Soddalashtirilgan",ru:"Упрощённое"})[state.lang]} (${ev.simpSvg})</text>
         <rect x="195" y="62" width="${barW}" height="24" rx="6" fill="#0D9488"/>
         <text x="${205 + barW}" y="79" fill="currentColor" font-size="12.5" font-weight="800">${Number.isNaN(ev.val) ? '—' : fmtNum(ev.val)}</text>
 
         <rect x="495" y="24" width="205" height="64" rx="12" fill="rgba(13,148,136,0.12)" stroke="#0D9488"/>
-        <text x="597" y="54" text-anchor="middle" fill="#0D9488" font-size="13.5" font-weight="800">Qásiyet orınlandı ✓</text>
-        <text x="597" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">LHS = RHS</text>
+        <text x="597" y="54" text-anchor="middle" fill="#0D9488" font-size="13.5" font-weight="800">${Number.isNaN(ev.val) ? '—' : visualText('holds')}</text>
+        <text x="597" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${Number.isNaN(ev.val) ? '—' : 'LHS = RHS'}</text>
       </svg>
     `;
     document.getElementById('svgCmpStage').innerHTML = svg;
@@ -1746,10 +1852,6 @@ table.lab-table th {
     document.getElementById('tabTeacher').textContent = t.tabs.teacher;
 
     document.getElementById('ctrlTitle').textContent = t.ctrlTitle;
-    document.querySelectorAll('.l-btn').forEach(btn => {
-      const lk = btn.dataset.law;
-      if (t.laws[lk]) btn.textContent = t.laws[lk];
-    });
     document.getElementById('lblA').textContent = t.lblA;
     document.getElementById('lblM').textContent = t.lblM;
     document.getElementById('lblN').textContent = t.lblN;
@@ -1809,7 +1911,7 @@ table.lab-table th {
 
     const ev = evalPower();
     const bBox = document.getElementById('baseBox');
-    if (ev.zeroBase && ev.law !== 'prod') {
+    if (Number.isNaN(ev.val)) {
       bBox.className = 'domain-alert invalid';
       bBox.textContent = t.invalidBase();
     } else {
@@ -2016,6 +2118,331 @@ table.lab-table th {
   applyUI();
   renderStaticSections();
   updateSim();
+})();
+</script>
+<script id="kaalab-professional-runtime">
+(() => {
+  "use strict";
+
+  // Reuse the native controls and event handlers so every model and host contract shares the same state.
+  const grid = document.querySelector(".studio-grid, .sim-grid");
+  if (!grid || grid.children.length < 2) return;
+  const [parameters, models] = grid.children;
+  const root = document.documentElement;
+  const header = document.querySelector(".studio-header, .lab-header, .studio-heading, .topbar");
+  root.classList.add("v6-professional");
+  header?.classList.add("v6-topbar");
+  grid.classList.add("v6-workspace");
+  parameters.classList.add("v6-parameters");
+  models.classList.add("v6-models");
+
+  const dictionaries = {
+    kaa: ["Parametr", "Sanlar kósheri", "Doska", "Qálem", "Sońǵı sızıqtı biykarlaw", "Sızıqlardı óshiriw"],
+    uz: ["Parametr", "Sonlar o‘qi", "Doska", "Qalam", "Oxirgi chiziqni bekor qilish", "Chiziqlarni o‘chirish"],
+    ru: ["Параметр", "Числовая ось", "Доска", "Перо", "Отменить последний штрих", "Стереть штрихи"]
+  };
+  const tools = document.createElement("div");
+  tools.className = "v6-direct";
+  tools.innerHTML = `
+    <select></select>
+    <div class="v6-axis">
+      <svg class="v6-track" role="slider" tabindex="0" viewBox="0 0 300 34" preserveAspectRatio="none">
+        <path class="rail" d="M12 17H288" fill="none"/>
+        <path class="progress" fill="none"/>
+        <path class="ticks" d="M12 23v4M81 23v4M150 23v4M219 23v4M288 23v4" fill="none"/>
+        <path class="knob" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="v6-scale" aria-hidden="true"><span></span><output></output><span></span></div>
+    </div>
+    <div class="v6-tools">
+      <button type="button" aria-pressed="false"><svg class="v6-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7z"/></svg></button>
+      <button type="button" aria-pressed="false"><svg class="v6-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 11-11a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Zm9-9 4 4M4 16l4 4"/></svg></button>
+      <button type="button" disabled><svg class="v6-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5m-5-5h10a5 5 0 1 1 0 10h-2"/></svg></button>
+      <button type="button" disabled><svg class="v6-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
+    </div>`;
+  const firstModel = [...models.querySelectorAll("canvas, svg, [id^='svg'][id$='Stage']")]
+    .find(element => !element.closest("button"));
+  const surface = firstModel?.parentElement || models;
+  models.prepend(tools);
+  surface.classList.add("v6-annotatable");
+  const canvas = document.createElement("canvas");
+  canvas.className = "v6-ink";
+  canvas.setAttribute("aria-hidden", "true");
+  surface.append(canvas);
+  const ctx = canvas.getContext("2d");
+  const [minText, valueText, maxText] = tools.querySelector(".v6-scale").children;
+  const [focus, pen, undo, clear] = tools.querySelector(".v6-tools").children;
+  const select = tools.querySelector("select");
+  const track = tools.querySelector(".v6-track");
+  const strokes = [];
+  let drawing;
+  let dragging;
+  let active;
+  let signature = "";
+  let frame;
+
+  const text = () => dictionaries[root.lang] || dictionaries.kaa;
+  const number = value => String(value).replace(/^-/, "−").replace(".", ",");
+  function describe(element, label) {
+    element.setAttribute("aria-label", label);
+    element.title = label;
+  }
+  function available(input) {
+    for (let node = input; node !== parameters; node = node.parentElement) {
+      if (node.hidden || node.inert || getComputedStyle(node).display === "none") return false;
+    }
+    return !input.disabled;
+  }
+  function parameterLabel(input, index) {
+    const labelledBy = (input.getAttribute("aria-labelledby") || "").split(/\s+/)
+      .map(id => document.getElementById(id)?.textContent).filter(Boolean).join(" ");
+    const labels = [...(input.labels || [])].map(label => label.textContent).join(" ");
+    const siblings = input.parentElement.parentElement.querySelector("label, .param-label, .control-label")?.textContent;
+    return (labelledBy || input.getAttribute("aria-label") || labels || siblings || text()[0] + " " + (index + 1))
+      .trim().replace(/\s+/g, " ");
+  }
+  function renderTrack() {
+    if (!active) return;
+    const min = Number(active.min || 0);
+    const max = Number(active.max || 100);
+    const value = active.valueAsNumber;
+    const x = 12 + 276 * (value - min) / (max - min || 1);
+    const radius = 2400 / Math.max(100, track.getBoundingClientRect().width);
+    track.querySelector(".knob").setAttribute("d", "M" + (x - radius) + " 17L" + x + " 8L" + (x + radius) + " 17L" + x + " 26Z");
+    track.querySelector(".progress").setAttribute("d", "M12 17H" + x);
+    track.setAttribute("aria-valuemin", min);
+    track.setAttribute("aria-valuemax", max);
+    track.setAttribute("aria-valuenow", value);
+    track.setAttribute("aria-valuetext", number(value));
+    minText.textContent = number(min);
+    valueText.textContent = number(value);
+    maxText.textContent = number(max);
+  }
+  function refresh() {
+    const [parameterText, axisText, ...labels] = text();
+    [focus, pen, undo, clear].forEach((button, index) => describe(button, labels[index]));
+    describe(select, parameterText);
+    const inputs = [...parameters.querySelectorAll("input[type=range][id]")].filter(available);
+    const options = inputs.map((input, index) => [input.id, parameterLabel(input, index)]);
+    const next = JSON.stringify(options);
+    if (next !== signature) {
+      select.replaceChildren(...options.map(([id, label]) => new Option(label, id)));
+      signature = next;
+    }
+    if (!inputs.includes(active)) active = inputs[0];
+    tools.querySelector(".v6-axis").hidden = select.hidden = !active;
+    if (!active) return;
+    select.value = active.id;
+    describe(track, axisText + " · " + select.selectedOptions[0].textContent);
+    renderTrack();
+  }
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; refresh(); });
+  }
+  function applyValue(value) {
+    if (!active || active.valueAsNumber === value) return;
+    active.valueAsNumber = value;
+    active.dispatchEvent(new Event("input", { bubbles:true }));
+    renderTrack();
+  }
+  function setFromPointer(event) {
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, ((event.clientX - rect.left) * 300 / rect.width - 12) / 276));
+    const min = Number(active.min || 0);
+    const max = Number(active.max || 100);
+    const step = active.step === "any" ? .01 : Number(active.step || 1);
+    applyValue(Number(Math.min(max, min + Math.round(ratio * (max - min) / step) * step).toFixed(10)));
+  }
+  select.addEventListener("change", () => { active = document.getElementById(select.value); refresh(); });
+  track.addEventListener("pointerdown", event => {
+    if (!active || event.button !== 0 || dragging !== undefined) return;
+    dragging = event.pointerId;
+    track.setPointerCapture(dragging);
+    setFromPointer(event);
+  });
+  track.addEventListener("pointermove", event => {
+    if (active && event.pointerId === dragging) setFromPointer(event);
+  });
+  track.addEventListener("lostpointercapture", event => {
+    if (event.pointerId !== dragging) return;
+    dragging = undefined;
+    active?.dispatchEvent(new Event("change", { bubbles:true }));
+    schedule();
+  });
+  track.addEventListener("keydown", event => {
+    if (!active) return;
+    const min = Number(active.min || 0);
+    const max = Number(active.max || 100);
+    const step = active.step === "any" ? .01 : Number(active.step || 1);
+    const values = {
+      Home:min, End:max, ArrowLeft:active.valueAsNumber - step, ArrowDown:active.valueAsNumber - step,
+      ArrowRight:active.valueAsNumber + step, ArrowUp:active.valueAsNumber + step
+    };
+    if (!Object.hasOwn(values, event.key)) return;
+    event.preventDefault();
+    applyValue(Math.max(min, Math.min(max, Number(values[event.key].toFixed(10)))));
+    active.dispatchEvent(new Event("change", { bubbles:true }));
+  });
+  parameters.addEventListener("input", schedule);
+  parameters.addEventListener("change", schedule);
+  document.addEventListener("click", schedule);
+  new MutationObserver(schedule).observe(parameters, {
+    subtree:true, attributes:true, attributeFilter:["min","max","value","style","class","inert","disabled","hidden"]
+  });
+  new MutationObserver(schedule).observe(root, { attributes:true, attributeFilter:["lang"] });
+
+  function ink() {
+    if (!ctx) return;
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const density = window.devicePixelRatio || 1;
+    const width = Math.round(bounds.width * density);
+    const height = Math.round(bounds.height * density);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    ctx.clearRect(0, 0, bounds.width, bounds.height);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for (const points of strokes) {
+      ctx.beginPath();
+      const [x, y] = points[0];
+      ctx.moveTo(x * bounds.width, y * bounds.height);
+      if (points.length === 1) ctx.lineTo(x * bounds.width + .1, y * bounds.height);
+      for (const [x, y] of points.slice(1)) ctx.lineTo(x * bounds.width, y * bounds.height);
+      ctx.stroke();
+    }
+    undo.disabled = clear.disabled = strokes.length === 0;
+  }
+  function point(event) {
+    const bounds = canvas.getBoundingClientRect();
+    return [(event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height];
+  }
+  canvas.addEventListener("pointerdown", event => {
+    if (drawing || event.button !== 0) return;
+    canvas.setPointerCapture(event.pointerId);
+    drawing = { id:event.pointerId, points:[point(event)] };
+    strokes.push(drawing.points);
+    ink();
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (event.pointerId !== drawing?.id) return;
+    drawing.points.push(point(event));
+    ink();
+  });
+  canvas.addEventListener("lostpointercapture", event => {
+    if (event.pointerId === drawing?.id) drawing = undefined;
+  });
+  focus.addEventListener("click", () => focus.setAttribute("aria-pressed", root.classList.toggle("v6-focus")));
+  pen.addEventListener("click", () => pen.setAttribute("aria-pressed", canvas.classList.toggle("v6-active")));
+  undo.addEventListener("click", () => { strokes.pop(); ink(); });
+  clear.addEventListener("click", () => { strokes.length = 0; ink(); });
+  new ResizeObserver(() => { ink(); schedule(); }).observe(surface);
+
+  // Present numeric fractions outside existing fraction components. Form and saved values stay untouched.
+  const ratio = /(^|[^\p{L}\d/])([−-]?(?:√?\d+|[abcdnxyN]))\s*\/\s*([−-]?(?:√?\d+|[abcdnxyN]))(?![\p{L}\d/]|[-−]\p{L})/gu;
+  const power = /\^(\([−+mnaexy0-9-]+\)|[−+-]?[mnaexy0-9]+)/g;
+  const superscript = Object.fromEntries([..."0123456789-−+mnaexy"].map((char, index) => [char, "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻⁺ᵐⁿᵃᵉˣʸ"[index]]));
+  const skip = "script,style,select,input,textarea,code,pre,math,.v6-direct,.v6-frac,.v6-svg-fractions,.media-controls,#stepCounter,#stepStatusLabel,#quizProgress,.step-badge,.frac,.fraction,.math-frac,.fraction-stack,.frac-num,.frac-den,.fraction-num,.fraction-den,[contenteditable]";
+  function svgFractions(text, value) {
+    const tokens = [...value.matchAll(ratio)];
+    if (!tokens.length || text.childNodes.length !== 1 || !text.getClientRects().length) return;
+    if (text.firstChild.data !== value) text.firstChild.data = value;
+    if (text.getNumberOfChars() !== value.length) return;
+    const layout = tokens.map(token => {
+      const index = token.index + token[1].length;
+      const length = token[0].length - token[1].length;
+      const point = text.getStartPositionOfChar(index);
+      const width = text.getSubStringLength(index, length);
+      return { index, length, point, width, terms: token.slice(2) };
+    });
+    if (layout.some(item => item.width === 0)) return;
+    const size = Number.parseFloat(getComputedStyle(text).fontSize);
+    const fragment = document.createDocumentFragment();
+    const overlay = [];
+    const makeSpan = (content, attrs) => {
+      const span = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+      for (const [name, value] of Object.entries(attrs)) span.setAttribute(name, value);
+      span.textContent = content;
+      return span;
+    };
+    let end = 0;
+    for (const token of layout) {
+      fragment.append(value.slice(end, token.index), makeSpan(value.slice(token.index, token.index + token.length), { opacity:0 }));
+      end = token.index + token.length;
+      const x = token.point.x + token.width / 2;
+      const y = token.point.y;
+      const common = { x, "text-anchor":"middle", "font-size":size * .74, "aria-hidden":"true" };
+      overlay.push(makeSpan(token.terms[0].replace("-", "−"), { ...common, y:y - size * .44 }),
+        makeSpan("━", { ...common, y:y + size * .06, textLength:token.width * .82, lengthAdjust:"spacingAndGlyphs" }),
+        makeSpan(token.terms[1].replace("-", "−"), { ...common, y:y + size * .58 }));
+    }
+    fragment.append(value.slice(end), ...overlay);
+    text.classList.add("v6-svg-fractions");
+    text.setAttribute("aria-label", value);
+    text.replaceChildren(fragment);
+  }
+  function format(node) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest(skip)) return;
+    const svg = parent.namespaceURI === "http://www.w3.org/2000/svg";
+    if (svg && !["text", "tspan"].includes(parent.localName)) return;
+    const source = node.data;
+    const printed = source.replace(power, (_, exponent) => [...exponent.replace(/[()]/g, "")].map(char => superscript[char]).join(""))
+      .replace(/(^|[^\p{L}\d.])(\d+)\.(\d+)(?![\d.])/gu, "$1$2,$3");
+    if (svg) {
+      if (source !== printed) node.data = printed;
+      if (parent.localName === "text" && printed.includes("/")) svgFractions(parent, printed.trim().replace(/\s+/g, " "));
+      return;
+    }
+    const matches = printed.includes("/") ? [...printed.matchAll(ratio)] : [];
+    if (!matches.length) {
+      if (source !== printed) node.data = printed;
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    let end = 0;
+    for (const match of matches) {
+      const start = match.index + match[1].length;
+      const terms = match.slice(2).map(value => value.replace("-", "−"));
+      const fraction = document.createElement("span");
+      fraction.className = "v6-frac";
+      fraction.setAttribute("aria-label", terms.join(" ÷ "));
+      for (const term of terms) {
+        const row = document.createElement("span");
+        row.textContent = term;
+        fraction.append(row);
+      }
+      fragment.append(printed.slice(end, start), fraction);
+      end = match.index + match[0].length;
+    }
+    fragment.append(printed.slice(end));
+    node.replaceWith(fragment);
+  }
+  function formatTree(element) {
+    if (element.nodeType === Node.TEXT_NODE) { format(element); return; }
+    if (element.nodeType !== Node.ELEMENT_NODE || element.closest(skip)) return;
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(format);
+  }
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === "characterData") format(record.target);
+      else record.addedNodes.forEach(formatTree);
+    }
+  });
+  for (const panel of document.querySelectorAll("section[id]")) {
+    formatTree(panel);
+    observer.observe(panel, { subtree:true, childList:true, characterData:true });
+  }
+  refresh();
 })();
 </script>
 </body>

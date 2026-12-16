@@ -6,19 +6,30 @@
   const professionalTools = new Set(["06/QR-041-wheel.html", probabilityFile, "06/QR-045-blocks.html", "06/QR-046-balance.html", "06/QR-047-ornament.html"]);
   let lessons = () => [];
 
-  function packagedPath(kind, path, base) {
+  function packagedPath(kind, path, base, labId) {
     if (!Object.hasOwn(folders, kind) || typeof path !== "string" || !path || path.length > 500) return null;
     try {
       const relative = decodeURIComponent(path).replace(/^\.\//, "");
       if (!/^[\p{L}\p{N} _./(),'’–-]+\.html$/iu.test(relative) || relative.includes("..")
           || relative.split("/").some(part => !part || part === ".")) return null;
+      if (kind === "lab") {
+        const number = /^(?:modules\/kaa-lab\/\d{2}-[a-z-]+\/LAB-(\d{3})-[a-z0-9-]+|labs\/lab_(\d{3}))\.html$/.exec(relative);
+        if (!number) return null;
+        const id = `LAB-${number[1] || number[2]}`;
+        if (labId !== undefined && labId !== id) return null;
+        const entry = window.CentralLabRegistry?.getPackagedLab(id);
+        if (typeof entry?.file !== "string" || entry.file.replace(/^\.\//, "") !== relative) return null;
+        const root = new URL("./", base);
+        if (!["http:", "https:", "file:"].includes(root.protocol)) return null;
+        const url = new URL(relative, root);
+        return url.origin === root.origin && url.href.startsWith(root.href) ? url : null;
+      }
       const root = new URL("modules/" + folders[kind], base);
       let name = relative;
       if (name.startsWith("modules/" + folders[kind])) name = name.slice(("modules/" + folders[kind]).length);
       else if (kind === "lesson" && name.startsWith("lessons/")) name = name.slice(8);
       else if (kind !== "tool") return null;
       if (kind === "tool" && !/^\d{2}\/QR-\d{3}\.html$/.test(name) && !professionalTools.has(name)) return null;
-      if (kind === "lab" && !/^\d{2}-[a-z-]+\/LAB-\d{3}-[a-z0-9-]+\.html$/.test(name)) return null;
       const url = new URL(name, root);
       return url.origin === root.origin && url.href.startsWith(root.href) ? url : null;
     } catch { return null; }
@@ -33,7 +44,7 @@
     const result = new Map();
     function add(kind, entry, path, notes = []) {
       if (!validId(entry.id)) return;
-      const url = packagedPath(kind, path, base);
+      const url = packagedPath(kind, path, base, entry.id);
       if (!url && !notes.length) return;
       if (url && kind === "tool" && path === probabilityFile && ["dice", "coin"].includes(entry.initialMode)) {
         url.searchParams.set("mode", entry.initialMode);
@@ -166,6 +177,13 @@
       if (!viewing || frame.hidden) return;
       status();
       syncFrame();
+    });
+    window.addEventListener("message", event => {
+      if (!panel.open || frame.hidden || event.source !== frame.contentWindow || event.origin !== "null") return;
+      const item = entries.get(viewing);
+      if (item?.kind === "lab" && event.data?.type === "returnToOrigin" && event.data.labId === item.id) {
+        panel.close();
+      }
     });
 
     function group() {

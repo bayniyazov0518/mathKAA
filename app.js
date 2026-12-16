@@ -710,7 +710,7 @@
       renderHome();
     } else if (state.activeSection === "visuals") {
       if (window.KAALabCatalogUI) {
-        requestAnimationFrame(() => window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast }));
+        requestAnimationFrame(renderVisualWorkspace);
       }
     } else if (state.activeSection === "tools" && window.KAAQuralCatalog) {
       requestAnimationFrame(() => window.KAAQuralCatalog.init());
@@ -1602,7 +1602,7 @@
 
   function renderVisualWorkspace() {
     if (window.KAALabCatalogUI) {
-      window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast });
+      window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast, returnToOrigin: handleReturnFromLabOrigin });
     }
   }
 
@@ -4961,9 +4961,7 @@
         return;
       }
       switchSection("visuals");
-      if (window.KAALabCatalogUI) {
-        window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast });
-      }
+      renderVisualWorkspace();
     });
     document.getElementById("eboardOpenQuralBtn")?.addEventListener("click", () => {
       if (window.KAAQuralHost) {

@@ -15,6 +15,9 @@ const context = vm.createContext({ window, TextEncoder, URL, Blob,
 for (const file of ['math.js', 'constructions.js', 'formulas.js', 'board-files.js', 'library.js', 'board-data.js', 'geometry.js', 'recorder.js']) {
   vm.runInContext(readFileSync(new URL('../modules/kaa-doska/' + file, import.meta.url), 'utf8'), context);
 }
+for (const file of ['modules/kaa-lab/catalog-150.js', 'core/lab-registry.js']) {
+  vm.runInContext(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), context);
+}
 const { compile, trace, zeros } = window.KAADoskaMath;
 const data = window.KAADoskaData;
 const geo = window.KAADoskaGeometry;
@@ -201,6 +204,20 @@ test('library admits packaged HTML only and project resources cannot supply URLs
   const source = 'https://board.invalid/demo/index.html';
   const resolve = window.KAADoskaLibrary.packagedPath;
   assert.equal(resolve('lab', 'modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html', source).hostname, 'board.invalid');
+  for (const lab of window.KAALabCatalog150.LABS_150.filter(item => item.status === 'active' && item.file)) {
+    const expected = new URL(lab.file, source);
+    assert.equal(resolve('lab', lab.file, source, lab.id)?.href, expected.href, lab.id);
+    assert.equal(resolve('lab', lab.file, 'file:///MathKAA/index.html', lab.id)?.href,
+      new URL(lab.file, 'file:///MathKAA/index.html').href, lab.id);
+  }
+  assert.equal(resolve('lab', './labs/lab_006.html', source, 'LAB-007'), null);
+  for (const url of ['labs/lab_031.html', 'labs/lab_999.html', 'modules/kaa-lab/01-arithmetic/LAB-001-other.html',
+    'labs/%2e%2e/labs/lab_006.html', 'labs/%5clab_006.html', 'https://board.invalid/demo/labs/lab_006.html',
+    '//board.invalid/demo/labs/lab_006.html', 'labs/lab_006.html?x=1', 'labs/lab_006.html#x']) {
+    assert.equal(resolve('lab', url, source), null, url);
+  }
+  window.CentralLabRegistry.registerLab({ id: 'LAB-999', status: 'active', file: './labs/lab_999.html' });
+  assert.equal(resolve('lab', './labs/lab_999.html', source, 'LAB-999'), null);
   assert.equal(resolve('tool', '01/QR-001.html', source).pathname, '/demo/modules/kaa-qural/01/QR-001.html');
   assert.match(resolve('lesson', 'lessons/Karakalpak sabaq.html', 'file:///MathKAA/index.html').href, /Karakalpak%20sabaq/);
   for (const url of ['https://else.invalid/lessons/x.html', 'javascript:alert(1)', '../modules/kaa-sabaq/lessons/x.html',
