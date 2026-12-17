@@ -18,8 +18,8 @@ const MODULE_TO_ROUTE = Object.freeze({
 
 const VALID_LOCALES = new Set(["kaa", "uz", "ru"]);
 const VALID_THEMES = new Set(["light", "dark"]);
-const TOPIC_ID_RE = /^G(0[5-9]|1[01])-P0[1-4]-C0[1-9]-P\d{3}$/;
-const SLIDE_ID_RE = /^G(0[5-9]|1[01])-P0[1-4]-C0[1-9]-P\d{3}-S\d{2}$/;
+const TOPIC_ID_RE = /^G(0[5-9]|1[01])-P0[1-4]-C(0[1-9]|1[0-9])-P\d{3}$/;
+const SLIDE_ID_RE = /^G(0[5-9]|1[01])-P0[1-4]-C(0[1-9]|1[0-9])-P\d{3}-S\d{2}$/;
 const LAB_ID_RE = /^LAB-\d{3}$/;
 const TOOL_ID_RE = /^QR-\d{3}$/;
 
