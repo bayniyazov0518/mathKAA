@@ -72,7 +72,7 @@
       $("message").textContent=t[state.lang].tryAgain;
     }
   }
-  document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{window.parent.postMessage({type:"setLang",lang:b.dataset.lang},"*")});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{const msg={type:"setLang",lang:b.dataset.lang};window.postMessage(msg,"*");if(window.parent&&window.parent!==window)window.parent.postMessage(msg,"*");});
   $("applyBtn").onclick=()=>set(Number($("numberInput").value));$("numberInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("applyBtn").click()});
   $("numberLine").oninput=()=>set(Number($("numberLine").value),false);
   $("randomBtn").onclick=()=>set(1+Math.floor(Math.random()*999));$("resetBtn").onclick=()=>set(1);
@@ -82,7 +82,7 @@
   $("redoBtn").onclick=()=>{if(state.future.length){state.preview=null;$("exchange").textContent="";state.history.push(state.value);state.value=state.future.pop();render()}};
   $("fullscreenBtn").hidden=window.parent!==window || !document.fullscreenEnabled;
   $("fullscreenBtn").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-  $("returnBtn").onclick=()=>window.parent.postMessage({type:"returnToOrigin",labId:"LAB-001"},"*");
+  $("returnBtn").onclick=()=>{if(window.parent===window){window.location.href="../../../index.html#visuals";return;}window.parent.postMessage({type:"returnToOrigin",labId:"LAB-001"},"*");};
   $("nextStep").onclick=()=>{$("stepStatus").textContent=state.step++%2===0?t[state.lang].step1:t[state.lang].step2};
   let challengeFeedback = null;
   for (const [lang, label] of Object.entries({kaa:"Jáne bir ret sınap kóriń.",uz:"Yana bir bor urinib ko‘ring.",ru:"Попробуйте ещё раз."})) t[lang].tryAgain = label;
