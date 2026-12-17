@@ -1,7 +1,7 @@
 # MathKAA Project State (`docs/ai/PROJECT_STATE.md`)
 
 **Workspace Version:** Unified AI Workspace v1.0  
-**Last Verified:** 2026-12-16 (PR candidate `antigravity/sab-009-kaasabaq-v040-release` on `origin/main` `c1ca068`)
+**Last Verified:** 2026-12-17 (Release candidate `antigravity/sab-release-001-v059` on `origin/main` `9d0bb07`)
 
 ## 1. Platform Overview & Tech Stack
 
@@ -18,7 +18,7 @@
 | Curriculum & Quiz Data | `data.js`, `math.js`, `curriculum.json` | `window.APP_DATA` (lessons, diagnostics quiz questions, math parser) |
 | Localization | `translations.js`, `locales/{kaa,uz,ru}.json` | Canonical `window.TRANSLATIONS` + mirrored JSON files |
 | Core Engines | `core/icons.js`, `core/module-registry.js`, `core/lab-registry.js`, `core/dashboard.js` | `MathKAAIcons`, `ModuleRegistry`, `CentralLabRegistry`, `MathKAADashboard` |
-| KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/{LESSON_SCHEMA,MODEL_REGISTRY,CURRICULUM_MAP,manifest}.json,generator.js,exporter.js,lessons/*.html}` | KAASabaq `v0.4.0` Universal Lesson Engine, `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), legacy 20 HTML decks & archive (`37` textbook lessons remain local pending rights clearance) |
+| KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/{LESSON_SCHEMA,MODEL_REGISTRY,CURRICULUM_MAP,manifest}.json,generator.js,exporter.js,lessons/*.html}` | KAASabaq `v0.5.9` Universal Lesson Engine, `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs, legacy 20 HTML decks & archive (textbook-derived lessons remain local pending rights clearance) |
 | KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`5` active: `LAB-001`–`LAB-005`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
 | KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,catalog-search,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (40 entries, all active), draggable/resizable `KAAQuralHost` |
 | KAADoska (Board) | `modules/kaa-doska/` | Multipage canvas, classroom tools, KAASabaq/KAALab/KAAQural library, recording and project files |
@@ -33,7 +33,7 @@
 
 > CRE-004EF adds separate Professional routes for QR-046 and QR-047 and a shared 01–40 display-order mapping. Canonical IDs, legacy routes and the 40-tool inventory remain stable. [Final inventory and audit](QURAL_FINAL_AUDIT.md).
 
-> SAB-009 integrates the `KAASabaq v0.4.0` Universal Lesson Engine (`#kaasabaqV040Catalog`, `#kaasabaqPlayerOverlay`, `window.MathKAALessonHostV1`, `core/storage.js`) cleanly alongside preserved `20` legacy HTML lessons. Restricted Grade 5 Part 1 textbook lesson JSONs (`6` chapters, `37` topics, `529` slides) stay local pending publication-rights clearance (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`).
+> SAB-009 through SAB-020 (`SAB-RELEASE-001`) provide the `KAASabaq v0.5.9` Universal Lesson Engine (`#kaasabaqV040Catalog`, `#kaasabaqPlayerOverlay` flex-column viewport shell with non-overlapping `.dock`, focused Part 2 player, `window.MathKAALessonHostV1`, `core/storage.js` multi-item `slideId:itemId` persistence, Ch 07–13 accessible SVG models, classic `file://` HTTP-launch notice, `LESSON_SCHEMA.json` `C01–C19` & `28`-slide support) cleanly alongside preserved `20` legacy HTML lessons. Restricted textbook-derived lesson JSONs stay outside public Git commits pending publication-rights clearance (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`).
 
 ## 3. Module Registry (`core/module-registry.js`)
 

@@ -1,6 +1,10 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
-## Active handoff — SAB-009 KAASabaq v0.4.0 Professional (Public Engine Release)
+## Active handoff — SAB-RELEASE-001 (`KAASabaq v0.5.9` Public Release)
+
+Reconciles publication-safe `KAASabaq v0.5.9` engine, schema (`C01–C19`, `maxItems`/`order` `28`, `uniqueItems`), `MODEL_REGISTRY.json` (`46` model specs), eligible parameterized models (`decimal-models.mjs`, `ch07-models.mjs`–`ch12-13-models.mjs`), focused full-width player, non-overlapping flex-column footer (`UIX-001`), classic `file://` notice (`UIX-002`), validated `slideId:itemId` persistence (`UIX-003`), localized Ch 07–13 SVG ARIA labels (`UIX-004`), and `44/48 px` classroom touch/typography improvements (`UIX-005`) onto `origin/main` (`9d0bb07`, preserving all KAALab v6.0 updates). All textbook-derived lesson JSONs, private audit reports, and source mappings remain excluded (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`). Branch: `antigravity/sab-release-001-v059`.
+
+## Prior handoff — SAB-009 KAASabaq v0.4.0 Professional (Public Engine Release)
 
 Integrates the KAASabaq v0.4.0 Universal Lesson Engine (`sabaq-v040.mjs`, `sabaq-v040.css`, `engine/*.mjs`, `models/*.mjs`, `host-adapter.mjs`, `LESSON_SCHEMA.json`, `MODEL_REGISTRY.json`), `core/storage.js` persistence, localized `KAA`/`UZ`/`RU` shell synchronization, `#kaasabaqPlayerOverlay`, and the trusted `window.MathKAALessonHostV1` launch/return bridge (`KAADoska`, `KAAQural`, `KAALab`) on top of `origin/main` (`c1ca068`). All textbook-derived Grade 5 Part 1 lessons (`6` chapters, `37` topics, `529` slides) are excluded from the public PR by the publication-rights gate (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`) and remain preserved locally in `D:\Visual math` and `.worktrees/sab-009-kaasabaq-v040`. Branch: `antigravity/sab-009-kaasabaq-v040-release`.
 

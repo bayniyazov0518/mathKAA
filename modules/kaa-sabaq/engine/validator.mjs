@@ -6,7 +6,7 @@ import {multiplicationStages} from '../models/number-models.mjs';
 import {mixedStages,areaStages,remainderStages} from '../models/fraction-operation-models.mjs';
 // Closed subset of Draft 2020-12: every keyword used by the supplied schema is implemented.
 // New schema keywords fail closed. This is not a general-purpose JSON Schema validator.
-const known=new Set('$schema $id $defs $ref title description default type const enum required properties additionalProperties items minItems maxItems minimum maximum exclusiveMinimum exclusiveMaximum minLength maxLength pattern not anyOf oneOf'.split(' '));
+const known=new Set('$schema $id $defs $ref title description default type const enum required properties additionalProperties items minItems maxItems uniqueItems minimum maximum exclusiveMinimum exclusiveMaximum minLength maxLength pattern not anyOf oneOf'.split(' '));
 const own=(o,k)=>Object.hasOwn(o,k);
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -19,7 +19,7 @@ export function compile(schema){
  if(s.type&&![s.type].flat().some(type))fail('type');if(own(s,'const')&&!eq(v,s.const))fail('const');if(s.enum&&!s.enum.some(x=>eq(x,v)))fail('enum');
  if(typeof v==='string'){let n=[...v].length;if(n<(s.minLength??0)||n>(s.maxLength??Infinity))fail('length');if(s.pattern&&!new RegExp(s.pattern,'u').test(v))fail('pattern');}
  if(typeof v==='number'&&(v<(s.minimum??-Infinity)||v>(s.maximum??Infinity)||v<=(s.exclusiveMinimum??-Infinity)||v>=(s.exclusiveMaximum??Infinity)))fail('range');
- if(Array.isArray(v)){if(v.length<(s.minItems??0)||v.length>(s.maxItems??Infinity))fail('array length');if(s.items)v.forEach((x,i)=>walk(s.items,x,p+'/'+i));}
+ if(Array.isArray(v)){if(v.length<(s.minItems??0)||v.length>(s.maxItems??Infinity))fail('array length');if(s.uniqueItems&&new Set(v.map(x=>JSON.stringify(x))).size!==v.length)fail('uniqueItems');if(s.items)v.forEach((x,i)=>walk(s.items,x,p+'/'+i));}
  if(obj(v)){for(const k of s.required||[])if(!own(v,k))fail('missing '+k);for(const [k,x] of Object.entries(v)){if(own(s.properties||{},k))walk(s.properties[k],x,p+'/'+k);else if(s.additionalProperties===false)fail('extra '+k);}}
  }
  return v=>{walk(schema,v,'$');return v;};

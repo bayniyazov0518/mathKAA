@@ -19,7 +19,7 @@ const strings = {
   kaa: {
     title: "Interaktiv sabaqlar kitapxanası",
     desc: "Sabaqlıq tiykarında tayarlanǵan prezentaciyalar. Klasstı, baptı hám temanı tańlań.",
-    private: "v0.4.0 · Jeke sınaq nusqası",
+    private: "v0.5.9 · Jeke sınaq nusqası",
     chapters: "Baplar",
     topics: "Temalar",
     grade: "Klass",
@@ -31,7 +31,7 @@ const strings = {
     search: "Tema, bet yamasa ID izlew",
     filter: "Jaǵdayı",
     all: "Barlıǵı",
-    draft: "Tayar (v0.4.0)",
+    draft: "Tayar (v0.5.9)",
     soon: "Tez arada",
     start: "Ashıw",
     info: "Maǵlıwmat",
@@ -60,7 +60,7 @@ const strings = {
   uz: {
     title: "Interaktiv darslar kutubxonasi",
     desc: "Darslik asosida tayyorlangan taqdimotlar. Sinf, bob va mavzuni tanlang.",
-    private: "v0.4.0 · Shaxsiy sinov nusxasi",
+    private: "v0.5.9 · Shaxsiy sinov nusxasi",
     chapters: "Boblar",
     topics: "Mavzular",
     grade: "Sinf",
@@ -72,7 +72,7 @@ const strings = {
     search: "Mavzu, bet yoki ID izlash",
     filter: "Holati",
     all: "Barchasi",
-    draft: "Tayyor (v0.4.0)",
+    draft: "Tayyor (v0.5.9)",
     soon: "Tez orada",
     start: "Ochish",
     info: "Ma’lumot",
@@ -101,7 +101,7 @@ const strings = {
   ru: {
     title: "Библиотека интерактивных уроков",
     desc: "Презентации по учебнику. Выберите класс, главу и тему.",
-    private: "v0.4.0 · Закрытая тестовая версия",
+    private: "v0.5.9 · Закрытая тестовая версия",
     chapters: "Главы",
     topics: "Темы",
     grade: "Класс",
@@ -113,7 +113,7 @@ const strings = {
     search: "Поиск темы, страницы или ID",
     filter: "Статус",
     all: "Все",
-    draft: "Готово (v0.4.0)",
+    draft: "Готово (v0.5.9)",
     soon: "Скоро",
     start: "Открыть",
     info: "Информация",
@@ -504,8 +504,9 @@ function renderContinue() {
 
 function renderLists() {
   const a = t();
-  const loaded = grade === 5 && part === 1;
-  const chapters = loaded ? map.chapters : [];
+  const loaded = grade === 5 && (part === 1 || part === 2);
+  const partPrefix = part === 1 ? "G05-P01-" : "G05-P02-";
+  const chapters = loaded ? map.chapters.filter((ch) => ch.chapterId.startsWith(partPrefix)) : [];
   $("ks-chapter-count").textContent = String(chapters.length);
   const c = $("ks-chapters");
   c.replaceChildren();
@@ -529,6 +530,7 @@ function renderLists() {
   const list = loaded
     ? map.topics.filter(
         (x) =>
+          x.chapterId.startsWith(partPrefix) &&
           (!chapter || x.chapterId === chapter) &&
           (!q ||
             [
@@ -654,6 +656,8 @@ function updatePlayer(s) {
   if (lastSlideId !== s.slide.slideId) {
     lastSlideId = s.slide.slideId;
     if (overlay) overlay.scrollTop = 0;
+    const stageEl = overlay?.querySelector(".player-stage");
+    if (stageEl) stageEl.scrollTop = 0;
   }
   locale = s.value.locale;
   theme = s.value.theme;
@@ -670,9 +674,12 @@ function updatePlayer(s) {
   $("ks-progress").setAttribute("aria-valuenow", String(pct));
   $("ks-prev").disabled = s.index === 0;
   $("ks-next").disabled = s.index === s.lesson.slides.length - 1;
+  const isPart2 = s.lesson.part === 2 || s.lesson.id.startsWith("G05-P02-");
+  overlay?.classList.toggle("ks-focused-part2", isPart2);
   $("ks-prev").textContent = "← " + u.back;
   $("ks-next").textContent = u.next + " →";
   $("ks-overview").textContent = a.overview;
+  $("ks-overview").hidden = isPart2;
   $("ks-reveal").textContent = u.reveal;
   $("ks-reset").textContent = u.reset;
   $("ks-fullscreen").title = a.fullscreen;
@@ -843,7 +850,10 @@ async function closePlayer() {
   suspendedForHandoff = false;
   window.kaasabaqEngine = null;
   const overlay = $("kaasabaqPlayerOverlay");
-  if (overlay) overlay.hidden = true;
+  if (overlay) {
+    overlay.classList.remove("ks-focused-part2");
+    overlay.hidden = true;
+  }
   document.body.style.overflow = "";
   renderCatalog();
   const target =
@@ -901,8 +911,12 @@ function handleKeyboard(e) {
     pagedown: () => engine.action("next"),
     pageup: () => engine.action("prev"),
     " ": () => ($("ks-reveal").disabled ? engine.action("next") : engine.action("reveal")),
-    o: openOverview,
-    g: openOverview,
+    o: () => {
+      if (engine?.state?.lesson?.part !== 2) openOverview();
+    },
+    g: () => {
+      if (engine?.state?.lesson?.part !== 2) openOverview();
+    },
     a: () => {
       if (!$("ks-reveal").disabled) engine.action("reveal");
     },
@@ -1020,7 +1034,9 @@ async function start() {
     Array.isArray(map?.topics);
 
   if (!isRightsRestrictedPublic) {
-    if (map.topics.length !== 37 || map.chapters.length !== 6 || manifest.lessons[PILOT_ID]?.publication !== "draft") {
+    const p1Chapters = map.chapters.filter((ch) => ch.chapterId.startsWith("G05-P01-"));
+    const p1Topics = map.topics.filter((topic) => topic.part === 1);
+    if (p1Topics.length !== 37 || p1Chapters.length !== 6 || manifest.lessons[PILOT_ID]?.publication !== "draft") {
       throw new Error("Unexpected KAASabaq v0.4.0 curriculum manifest");
     }
     const uniquePaths = [...new Set(lessonEntries.filter((x) => x.publication === "draft").map((x) => x.path))];
@@ -1048,7 +1064,7 @@ async function start() {
 
   window.KAASabaqV040 = Object.freeze({
     ready: true,
-    version: "0.4.0",
+    version: "0.5.9",
     getTopicCount: () => loadedLessons.length,
     getSlideCount: () => loadedLessons.reduce((sum, item) => sum + item.slides.length, 0),
     hasLesson: (id) => loadedLessons.some((item) => item.id === id),

@@ -273,23 +273,23 @@
 
         <!-- Catalog View Mode Switch -->
         <div class="catalog-mode-bar" id="catalogModeTabs">
-          <button type="button" class="catalog-mode-btn active" data-cview="library" data-i18n="lessons.v040LibraryTab">Interaktiv kitapxana (v0.4.0)</button>
+          <button type="button" class="catalog-mode-btn active" data-cview="library" data-i18n="lessons.v040LibraryTab">Interaktiv kitapxana (v0.5.9)</button>
           <button type="button" class="catalog-mode-btn" data-cview="hierarchy" data-i18n="lessons.hierarchyMode">Iyerarxiyalıq katalog</button>
           <button type="button" class="catalog-mode-btn" data-cview="all" data-i18n="lessons.allListMode">Barlıq temalar &amp; izlew</button>
         </div>
 
         <!-- KAASabaq Professional v0.4.0 Universal Lesson Engine Catalog -->
         <div id="kaasabaqV040Catalog" class="ks-v040-scope">
-          <p id="sabaq-launch-notice" class="ks-error" data-i18n="lessons.localServer" hidden></p>
+          <p id="sabaq-launch-notice" class="ks-error" data-i18n="lessons.localServer" hidden>Interaktiv sabaqlar kitapxanasın (v0.5.9) ashıw ushın platformanı lokal HTTP server arqalı iske túsiriń: python -m http.server 8000 --bind 127.0.0.1 → http://127.0.0.1:8000/</p>
           <p id="ks-error" class="ks-error" role="alert" hidden></p>
           <section class="hero">
             <div>
-              <div class="kicker">MATHKAA / KAASABAQ v0.4.0</div>
+              <div class="kicker">MATHKAA / KAASABAQ v0.5.9</div>
               <h2 id="ks-catalog-title">Interaktiv sabaqlar kitapxanası</h2>
               <p id="ks-catalog-desc"></p>
               <div class="hero-meta" id="ks-hero-meta"></div>
             </div>
-            <svg class="hero-art" viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#7dd3fc" stroke-opacity=".24"><path d="M0 30H300M0 65H300M0 100H300M0 135H300M35 0V180M80 0V180M125 0V180M170 0V180M215 0V180M260 0V180"/></g><g transform="translate(30 27)"><rect width="240" height="126" rx="16" fill="#ffffff" fill-opacity=".09" stroke="#9ccaff" stroke-opacity=".4"/><rect x="16" y="18" width="208" height="28" rx="5" fill="#ffffff" fill-opacity=".13"/><text x="120" y="38" text-anchor="middle" fill="#e0f2fe" font-size="19" font-family="system-ui">MathKAA v0.4.0</text><g fill="#60a5fa"><rect x="20" y="77" width="25" height="30" rx="4"/><rect x="55" y="66" width="25" height="41" rx="4"/><rect x="90" y="53" width="25" height="54" rx="4"/></g><g fill="#5eead4"><rect x="125" y="90" width="25" height="17" rx="4"/><rect x="160" y="60" width="25" height="47" rx="4"/><rect x="195" y="50" width="25" height="57" rx="4"/></g></g></svg>
+            <svg class="hero-art" viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#7dd3fc" stroke-opacity=".24"><path d="M0 30H300M0 65H300M0 100H300M0 135H300M35 0V180M80 0V180M125 0V180M170 0V180M215 0V180M260 0V180"/></g><g transform="translate(30 27)"><rect width="240" height="126" rx="16" fill="#ffffff" fill-opacity=".09" stroke="#9ccaff" stroke-opacity=".4"/><rect x="16" y="18" width="208" height="28" rx="5" fill="#ffffff" fill-opacity=".13"/><text x="120" y="38" text-anchor="middle" fill="#e0f2fe" font-size="19" font-family="system-ui">MathKAA v0.5.9</text><g fill="#60a5fa"><rect x="20" y="77" width="25" height="30" rx="4"/><rect x="55" y="66" width="25" height="41" rx="4"/><rect x="90" y="53" width="25" height="54" rx="4"/></g><g fill="#5eead4"><rect x="125" y="90" width="25" height="17" rx="4"/><rect x="160" y="60" width="25" height="47" rx="4"/><rect x="195" y="50" width="25" height="57" rx="4"/></g></g></svg>
           </section>
           <section class="continue" id="ks-continue-card" hidden>
             <div>
@@ -1210,6 +1210,14 @@
   <script defer src="modules/kaa-oray/hero-controller.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="app.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      for (var id of ["sinaw-launch-notice", "baha-launch-notice", "sabaq-launch-notice"]) {
+        var elNotice = document.getElementById(id);
+        if (elNotice) elNotice.hidden = false;
+      }
+    }
+  </script>
   <script type="module">
     const notice = document.getElementById("sinaw-launch-notice");
     if (location.protocol === "file:") {
