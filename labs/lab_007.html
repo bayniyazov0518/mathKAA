@@ -916,6 +916,58 @@
     }
   }
 </style>
+<style id="kaa-adapt-002-css">
+#kaa-adapt-002{margin:12px 0;border:1px solid #94a3b880;border-radius:14px;padding:12px;background:transparent;min-width:0}#kaa-adapt-002 summary{cursor:pointer;font-weight:750;color:inherit;padding:5px}#kaa-adapt-002 select{max-width:100%;margin:8px 0;font:inherit}#kaa-adapt-002 .kaa2-content{display:grid;gap:10px;min-width:0}#kaa-adapt-002 .kaa2-formula{font-size:clamp(1rem,2vw,1.35rem);overflow-wrap:anywhere;color:inherit}#kaa-adapt-002 .kaa2-array{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:2px;max-width:100%}#kaa-adapt-002 .kaa2-array svg{width:100%;max-width:48px;height:auto}#kaa-adapt-002 .kaa2-row{display:flex;flex-wrap:wrap;gap:2px;min-width:0}#kaa-adapt-002 .kaa2-row svg{width:clamp(16px,3vw,36px);height:auto}#kaa-adapt-002 .kaa2-groups,#kaa-adapt-002 .kaa2-digits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}#kaa-adapt-002 .kaa2-groups>div,#kaa-adapt-002 .kaa2-digits>div{display:grid;gap:6px;padding:8px;border:1px solid #94a3b880;border-radius:10px;min-width:0}#kaa-adapt-002 .kaa2-root svg{width:100%;max-width:360px}#kaa-adapt-002 p{margin:0;overflow-wrap:anywhere}#kaa-adapt-002 summary:focus-visible,#kaa-adapt-002 select:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#kaa-adapt-002 .kaa2-array{grid-template-columns:repeat(var(--cols),minmax(14px,1fr));overflow-x:auto;padding-bottom:4px}#kaa-adapt-002 .kaa2-array svg{justify-self:center}#kaa-adapt-002 .kaa2-row svg{flex-shrink:0}
+
+</style>
+<script id="kaa-adapt-002-js">
+/* Original vector assets, no external files or network. */
+(function(g){'use strict';
+const shapes={
+ bear:'<g stroke="#794a2c" stroke-width="2"><circle cx="20" cy="19" r="11" fill="#c58a52"/><circle cx="60" cy="19" r="11" fill="#c58a52"/><ellipse cx="40" cy="58" rx="22" ry="18" fill="#c58a52"/><ellipse cx="40" cy="59" rx="12" ry="11" fill="#efd0a6"/><circle cx="40" cy="32" r="24" fill="#d5a06a"/><ellipse cx="40" cy="40" rx="12" ry="8" fill="#efd0a6"/><circle cx="31" cy="28" r="2.5" fill="#342014"/><circle cx="49" cy="28" r="2.5" fill="#342014"/><ellipse cx="40" cy="37" rx="4" ry="3" fill="#342014"/></g><path d="M29 52l11 5 11-5v12l-11-5-11 5z" fill="#2563eb"/>',
+ apple:'<path d="M40 22C10 4 3 41 20 64Q30 79 40 68Q55 80 66 61C81 30 60 12 40 22Z" fill="#dc4651" stroke="#9f2639" stroke-width="2"/><path d="M40 23Q34 12 43 5" fill="none" stroke="#69422a" stroke-width="5"/><path d="M42 17Q53 0 68 11Q58 24 42 17Z" fill="#0d9488"/><path d="M21 31Q13 43 22 49" stroke="#ffb6b6" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ block:'<path d="M8 24L40 7 72 24 40 42Z" fill="#93c5fd"/><path d="M8 24L40 42V76L8 58Z" fill="#2563eb"/><path d="M72 24L40 42V76L72 58Z" fill="#1d4ed8"/><path d="M8 24L40 7 72 24V58L40 76 8 58Z M8 24L40 42 72 24M40 42V76" fill="none" stroke="#1e3a8a" stroke-width="2"/>',
+ ball:'<circle cx="40" cy="40" r="33" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><path d="M13 21Q40 50 67 21M10 53Q40 25 70 53M40 7Q20 40 40 73M40 7Q60 40 40 73" fill="none" stroke="#fff1bf" stroke-width="3"/>',
+ pizza:'<path d="M9 67L38 7Q65 17 73 37Z" fill="#f9cf70" stroke="#b66a2d" stroke-width="3"/><path d="M38 7Q64 16 73 37" fill="none" stroke="#ba732f" stroke-width="9"/><g fill="#c24132"><circle cx="38" cy="30" r="6"/><circle cx="27" cy="47" r="6"/><circle cx="53" cy="35" r="6"/></g>',
+ chocolate:'<rect x="13" y="6" width="54" height="68" rx="5" fill="#623821"/><g fill="#a56843" stroke="#d39b68" stroke-width="1">'+Array.from({length:6},(_,i)=>`<rect x="${17+i%2*24}" y="${10+Math.floor(i/2)*21}" width="22" height="19" rx="3"/>`).join('')+'</g>',
+ coin:'<circle cx="40" cy="40" r="32" fill="#e9a72a" stroke="#a96b12" stroke-width="3"/><circle cx="40" cy="40" r="25" fill="#ffd66b" stroke="#c18724" stroke-width="2"/><text x="40" y="51" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#85520a">1</text>',
+ car:'<path d="M8 46L17 43 26 25H53L66 43 73 47V61H8Z" fill="#2563eb" stroke="#1e40af" stroke-width="2"/><path d="M29 29H50L60 43H22Z" fill="#c8e7ff"/><circle cx="23" cy="61" r="9" fill="#253247"/><circle cx="59" cy="61" r="9" fill="#253247"/><circle cx="23" cy="61" r="4" fill="#b7c9dc"/><circle cx="59" cy="61" r="4" fill="#b7c9dc"/>',
+ dice:'<rect x="9" y="9" width="62" height="62" rx="13" fill="#fff" stroke="#94a3b8" stroke-width="2"/><g fill="#0d9488"><circle cx="23" cy="23" r="6"/><circle cx="57" cy="23" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="23" cy="57" r="6"/><circle cx="57" cy="57" r="6"/></g>',
+ ruler:'<g transform="rotate(-35 40 40)"><rect x="5" y="29" width="70" height="22" rx="3" fill="#f8d479" stroke="#a16207" stroke-width="2"/>'+Array.from({length:13},(_,i)=>`<path d="M${10+i*5} 30v${i%2?7:12}" stroke="#80500d"/>`).join('')+'</g>',
+ triangle:'<path d="M40 8L74 68H6Z" fill="#2dd4bf" fill-opacity=".55" stroke="#0d9488" stroke-width="3"/><g fill="#0d9488"><circle cx="40" cy="8" r="4"/><circle cx="74" cy="68" r="4"/><circle cx="6" cy="68" r="4"/></g>',
+ house:'<path d="M13 36L40 11 67 36V70H13Z" fill="#f4d9a8" stroke="#85552b" stroke-width="2"/><path d="M6 38L40 7 74 38" fill="none" stroke="#b45339" stroke-width="8"/><rect x="33" y="47" width="15" height="23" fill="#98663e"/><rect x="19" y="40" width="10" height="11" fill="#60a5fa"/>'};
+const ids=Object.freeze(Object.keys(shapes));function svg(id){if(!ids.includes(id))throw new RangeError('Unknown asset');return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="kaa-asset" aria-hidden="true" focusable="false">${shapes[id]}</svg>`}g.KAAAssets=Object.freeze({ids,svg});
+})(globalThis);
+
+(function(g){'use strict';
+const words={kaa:['Qosımsha vizual model','Oyınshıq','Alma','Kubik','Top','Qatar','Bóliwshi','Qaldıq','Tolıq topar','Cifrlar qosındısı','Birlik','Qatlam','Birinshi ulıwma eselik','Tek bir úles','Tolıq esaplaw'],uz:['Qo‘shimcha vizual model','Ayiqcha','Olma','Kubik','To‘p','Qator','Bo‘luvchi','Qoldiq','To‘liq guruh','Raqamlar yig‘indisi','Birlik','Qatlam','Birinchi umumiy karrali','Bitta ulush','To‘liq hisoblash'],ru:['Дополнительная модель','Мишка','Яблоко','Кубик','Мяч','Ряд','Делитель','Остаток','Полная группа','Сумма цифр','Единица','Слой','Первое общее кратное','Одна доля','Полный расчёт']};
+const product=(a,b)=>a*b;
+function describe(id,r){
+ if(id==='007'){const [a,b]=r.activePair;return {a,b,n:r.n,formula:`${a} × ${b} = ${r.n}`};}
+ if(id==='008')return {n:r.n,d:r.d,q:r.quotient,rem:r.remainder,digits:r.digits.map(x=>x.val),sum:r.digitSum,formula:`${r.n} = ${r.d} × ${r.quotient} + ${r.remainder}`};
+ if(id==='009')return {a:r.a,b:r.b,d:r.gcdVal,l:r.lcmVal,na:r.a/r.gcdVal,nb:r.b/r.gcdVal,ja:r.lcmVal/r.a,jb:r.lcmVal/r.b,formula:`${r.gcdVal} × ${r.lcmVal} = ${r.a} × ${r.b}`};
+ if(id==='010')return {mode:r.mode,a:r.base,e:r.exp,n:r.powerVal,S:r.areaS,root:r.rootVal,exact:r.isExactRoot,lo:r.lowerInt,hi:r.upperInt,formula:r.mode==='cube'?`${r.base}³ = ${r.powerVal}`:r.mode==='square'?`${r.base}² = ${r.powerVal}`:`${r.base}^${r.exp} = ${r.powerVal}`};
+ throw new RangeError('Unknown lab');
+}
+const assetIds=['bear','apple','block','ball'];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=(n,asset)=>`<span class="kaa2-row">${Array.from({length:n},()=>g.KAAAssets.svg(asset)).join('')}</span>`;
+function markup(id,m,t,asset){
+ let s=`<small>${t[14]}</small><strong class="kaa2-formula">${esc(m.formula)}</strong>`;
+ if(id==='007'){s+=`<div class="kaa2-array" style="--cols:${m.b}">${Array.from({length:m.n},()=>g.KAAAssets.svg(asset)).join('')}</div>`;}
+ if(id==='008'){s+=`<div class="kaa2-digits">${m.digits.map((d,i)=>`<div><strong>${d} × ${10**(m.digits.length-1-i)}</strong>${row(d,asset)}</div>`).join('')}</div><p>${t[9]}: ${m.digits.join(' + ')} = ${m.sum}</p><div class="kaa2-groups"><div>${row(m.d,asset)}<strong>× ${m.q}</strong><small>${t[8]}</small></div><div>${row(m.rem,asset)}<strong>${m.rem}</strong><small>${t[7]}</small></div></div>`;}
+ if(id==='009'){s+=`<div class="kaa2-groups"><div><strong>${m.a} = ${m.na} × ${m.d}</strong>${row(m.d,asset)}<small>× ${m.na}</small></div><div><strong>${m.b} = ${m.nb} × ${m.d}</strong>${row(m.d,asset)}<small>× ${m.nb}</small></div></div><p>${t[12]}: ${m.l}</p><p>${m.ja} × ${m.a} = ${m.jb} × ${m.b} = ${m.l}</p>`;}
+ if(id==='010'){
+ if(m.mode==='square'||m.mode==='cube'){s+=`<div class="kaa2-array" style="--cols:${m.a}">${Array.from({length:m.a*m.a},()=>g.KAAAssets.svg('block')).join('')}</div><p>${m.a} × ${m.a} = ${m.a*m.a}${m.mode==='cube'?` · ${m.a} ${t[11]} = ${m.n}`:''}</p>`;}
+ else {const root=Math.sqrt(m.S);const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4,useGrouping:false});s+=`<div class="kaa2-root"><svg viewBox="0 0 240 150" role="img" aria-label="${esc('√'+m.S)}"><rect x="20" y="10" width="${120*m.hi/Math.max(1,m.hi)}" height="120" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/><rect x="20" y="10" width="${120*root/m.hi}" height="${120*root/m.hi}" fill="#2563eb55" stroke="#2563eb"/><rect x="20" y="10" width="${120*m.lo/m.hi}" height="${120*m.lo/m.hi}" fill="none" stroke="#0d9488"/><text x="150" y="65" fill="currentColor" font-size="13">S = ${m.S}</text></svg></div><p>√${m.S} ${m.exact?'=':'≈'} ${fmt.format(root)}</p><p>${m.exact?`${m.lo} = √${m.S}`:`${m.lo} &lt; √${m.S} &lt; ${m.hi}`}</p>`;}}
+ return s;
+}
+function render(id,r,lang){const p=document.getElementById('kaa-adapt-002');if(!p)return;const t=words[lang]||words.kaa;const m=describe(id,r);p.querySelector('summary').textContent=t[0];const select=p.querySelector('select');if(!select.options.length){assetIds.forEach((x,i)=>{const o=document.createElement('option');o.value=x;select.append(o);});}Array.from(select.options).forEach((o,i)=>o.textContent=t[i+1]);select.setAttribute('aria-label',t[0]);select.hidden=id==='010';const content=p.querySelector('.kaa2-content');const refresh=()=>{content.innerHTML=markup(id,m,t,assetIds.includes(select.value)?select.value:'bear');};select.onchange=refresh;refresh();}
+g.KAAAdapt002=Object.freeze({describe,markup,render,words});
+})(globalThis);
+
+</script>
 </head>
 <body>
   <main class="kaalab-shell" id="labRoot">
@@ -1023,7 +1075,8 @@
               <svg id="svgStage" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Interactive visual model" hidden></svg>
             </div>
 
-            <!-- Interactive Media Player Bar -->
+            <details id="kaa-adapt-002"><summary>Qosımsha vizual model</summary><select></select><div class="kaa2-content"></div></details>
+<!-- Interactive Media Player Bar -->
             <div class="media-bar" id="mediaBar">
               <div class="action-bar">
                 <button type="button" class="teal-btn" id="playAnimBtn" data-text="playAnim">▶ Animaciyanı baslaw</button>
@@ -2079,6 +2132,7 @@
     }
 
     function renderVisualStage() {
+      KAAAdapt002.render("007", analysis, lang);
       if (state.mode === "sieve") renderSieveGrid();
       else if (state.mode === "grid") renderRectangularGrid();
       else renderFactorTree();
