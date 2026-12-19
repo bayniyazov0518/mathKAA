@@ -1,5 +1,9 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
+## LAB-ADAPT-002 — Owner review
+
+Branch `codex/lab-adapt-002` is based on `94b612ac70f5cc8ae9484c460579826816a87a3d`. LAB-007–010 add optional supplemental models at their existing routes. Pilot QA covered original modes, animation, SVG/CSV, localization, responsive layouts and host returns. A targeted rerun after the final LAB-009 Uzbek wording correction verified all three GCD definitions and the tiles and supplemental models. The inherited LAB-010 KAA “Koren (koren)” label remains a copy follow-up.
+
 ## LAB-ADAPT-PILOT v0.2 — Owner review
 
 Branch `antigravity/lab-adapt-pilot-v02` is based on `43ba233a436bd9d921f3e969b89420ded142fc65`. LAB-006 and LAB-011 match their verified candidate SHA-256 hashes. Pilot Chrome QA covered six arithmetic modes, 143 fraction pairs per model, 4,004 rendered animation states, and return through KAALab, KAADoska and the synthetic KAASabaq lesson. The KAADoska unit test asserts the restored LAB-001 catalog path and rejects the alternate direct URL as an iframe source.
