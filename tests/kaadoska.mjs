@@ -203,7 +203,9 @@ test('editable projects round-trip images, viewport and legacy version 2', () =>
 test('library admits packaged HTML only and project resources cannot supply URLs', () => {
   const source = 'https://board.invalid/demo/index.html';
   const resolve = window.KAADoskaLibrary.packagedPath;
-  assert.equal(resolve('lab', 'modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html', source).hostname, 'board.invalid');
+  const lab001Path = 'modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html';
+  assert.equal(resolve('lab', lab001Path, source, 'LAB-001')?.href, new URL(lab001Path, source).href);
+  assert.equal(resolve('lab', './labs/lab_001.html', source, 'LAB-001'), null);
   for (const lab of window.KAALabCatalog150.LABS_150.filter(item => item.status === 'active' && item.file)) {
     const expected = new URL(lab.file, source);
     assert.equal(resolve('lab', lab.file, source, lab.id)?.href, expected.href, lab.id);

@@ -976,6 +976,33 @@
     }
   }
 </style>
+<style id="kaa-pilot-css">
+/* Scoped additive pilot UI; existing canvas, tabs and host untouched. */
+.kaa-pilot { --kp-border:#d9e3ef; --kp-paper:#fff; --kp-ink:#0f172a; border:1px solid var(--kp-border);background:var(--kp-paper);color:var(--kp-ink);border-radius:14px;padding:14px;margin:12px 0;min-width:0; }
+html[data-theme=dark] .kaa-pilot {--kp-border:#34445d;--kp-paper:#111a2e;--kp-ink:#eef4ff;}
+.kaa-pilot h2{margin:0 0 8px;font-size:1rem}.kaa-pilot-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.kaa-pilot-tools button{min-height:44px; border:1px solid var(--kp-border);background:var(--kp-paper);color:var(--kp-ink);border-radius:9px;padding:6px 10px;font:inherit;cursor:pointer}.kaa-pilot-tools button[aria-pressed=true]{background:#2563eb;color:white}.kaa-pilot-tools button:focus-visible,.kaa-pilot-piece:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.kaa-pilot-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px}.kaa-pilot-group{border:1px solid var(--kp-border);border-radius:9px;padding:7px;min-width:0}.kaa-pilot-group strong{display:block;font-size:.85rem;margin-bottom:4px}.kaa-pilot-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:3px}.kaa-pilot-items svg{width:100%;height:auto;max-height:42px;display:block}.kaa-pilot-removed{opacity:.38;text-decoration:line-through}.kaa-pilot-fraction{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.1}.kaa-pilot-fraction span:first-child{border-bottom:1px solid currentColor}.kaa-pilot-piece:focus{outline:none}.kaa-pilot-piece:focus-visible rect{stroke:#f59e0b;stroke-width:3}
+
+</style>
+<script id="kaa-pilot-assets">
+/* Original vector assets, no external files or network. */
+(function(g){'use strict';
+const shapes={
+ bear:'<g stroke="#794a2c" stroke-width="2"><circle cx="20" cy="19" r="11" fill="#c58a52"/><circle cx="60" cy="19" r="11" fill="#c58a52"/><ellipse cx="40" cy="58" rx="22" ry="18" fill="#c58a52"/><ellipse cx="40" cy="59" rx="12" ry="11" fill="#efd0a6"/><circle cx="40" cy="32" r="24" fill="#d5a06a"/><ellipse cx="40" cy="40" rx="12" ry="8" fill="#efd0a6"/><circle cx="31" cy="28" r="2.5" fill="#342014"/><circle cx="49" cy="28" r="2.5" fill="#342014"/><ellipse cx="40" cy="37" rx="4" ry="3" fill="#342014"/></g><path d="M29 52l11 5 11-5v12l-11-5-11 5z" fill="#2563eb"/>',
+ apple:'<path d="M40 22C10 4 3 41 20 64Q30 79 40 68Q55 80 66 61C81 30 60 12 40 22Z" fill="#dc4651" stroke="#9f2639" stroke-width="2"/><path d="M40 23Q34 12 43 5" fill="none" stroke="#69422a" stroke-width="5"/><path d="M42 17Q53 0 68 11Q58 24 42 17Z" fill="#0d9488"/><path d="M21 31Q13 43 22 49" stroke="#ffb6b6" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ block:'<path d="M8 24L40 7 72 24 40 42Z" fill="#93c5fd"/><path d="M8 24L40 42V76L8 58Z" fill="#2563eb"/><path d="M72 24L40 42V76L72 58Z" fill="#1d4ed8"/><path d="M8 24L40 7 72 24V58L40 76 8 58Z M8 24L40 42 72 24M40 42V76" fill="none" stroke="#1e3a8a" stroke-width="2"/>',
+ ball:'<circle cx="40" cy="40" r="33" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><path d="M13 21Q40 50 67 21M10 53Q40 25 70 53M40 7Q20 40 40 73M40 7Q60 40 40 73" fill="none" stroke="#fff1bf" stroke-width="3"/>',
+ pizza:'<path d="M9 67L38 7Q65 17 73 37Z" fill="#f9cf70" stroke="#b66a2d" stroke-width="3"/><path d="M38 7Q64 16 73 37" fill="none" stroke="#ba732f" stroke-width="9"/><g fill="#c24132"><circle cx="38" cy="30" r="6"/><circle cx="27" cy="47" r="6"/><circle cx="53" cy="35" r="6"/></g>',
+ chocolate:'<rect x="13" y="6" width="54" height="68" rx="5" fill="#623821"/><g fill="#a56843" stroke="#d39b68" stroke-width="1">'+Array.from({length:6},(_,i)=>`<rect x="${17+i%2*24}" y="${10+Math.floor(i/2)*21}" width="22" height="19" rx="3"/>`).join('')+'</g>',
+ coin:'<circle cx="40" cy="40" r="32" fill="#e9a72a" stroke="#a96b12" stroke-width="3"/><circle cx="40" cy="40" r="25" fill="#ffd66b" stroke="#c18724" stroke-width="2"/><text x="40" y="51" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#85520a">1</text>',
+ car:'<path d="M8 46L17 43 26 25H53L66 43 73 47V61H8Z" fill="#2563eb" stroke="#1e40af" stroke-width="2"/><path d="M29 29H50L60 43H22Z" fill="#c8e7ff"/><circle cx="23" cy="61" r="9" fill="#253247"/><circle cx="59" cy="61" r="9" fill="#253247"/><circle cx="23" cy="61" r="4" fill="#b7c9dc"/><circle cx="59" cy="61" r="4" fill="#b7c9dc"/>',
+ dice:'<rect x="9" y="9" width="62" height="62" rx="13" fill="#fff" stroke="#94a3b8" stroke-width="2"/><g fill="#0d9488"><circle cx="23" cy="23" r="6"/><circle cx="57" cy="23" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="23" cy="57" r="6"/><circle cx="57" cy="57" r="6"/></g>',
+ ruler:'<g transform="rotate(-35 40 40)"><rect x="5" y="29" width="70" height="22" rx="3" fill="#f8d479" stroke="#a16207" stroke-width="2"/>'+Array.from({length:13},(_,i)=>`<path d="M${10+i*5} 30v${i%2?7:12}" stroke="#80500d"/>`).join('')+'</g>',
+ triangle:'<path d="M40 8L74 68H6Z" fill="#2dd4bf" fill-opacity=".55" stroke="#0d9488" stroke-width="3"/><g fill="#0d9488"><circle cx="40" cy="8" r="4"/><circle cx="74" cy="68" r="4"/><circle cx="6" cy="68" r="4"/></g>',
+ house:'<path d="M13 36L40 11 67 36V70H13Z" fill="#f4d9a8" stroke="#85552b" stroke-width="2"/><path d="M6 38L40 7 74 38" fill="none" stroke="#b45339" stroke-width="8"/><rect x="33" y="47" width="15" height="23" fill="#98663e"/><rect x="19" y="40" width="10" height="11" fill="#60a5fa"/>'};
+const ids=Object.freeze(Object.keys(shapes));function svg(id){if(!ids.includes(id))throw new RangeError('Unknown asset');return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="kaa-asset" aria-hidden="true" focusable="false">${shapes[id]}</svg>`}g.KAAAssets=Object.freeze({ids,svg});
+})(globalThis);
+
+</script>
 </head>
 <body>
   <div class="kaalab-standalone-shell" id="appShell">
@@ -1117,6 +1144,7 @@
               <button type="button" class="model-tab" data-model="circle" aria-pressed="true" data-i18n="modelCircle">🍕 Dóńgelek (Sektorlar)</button>
               <button type="button" class="model-tab" data-model="bar" aria-pressed="false" data-i18n="modelBar">🍫 Shokolad lentası</button>
               <button type="button" class="model-tab" data-model="line" aria-pressed="false" data-i18n="modelLine">📏 San kósheri</button>
+<button type="button" class="model-tab" data-model="toys" aria-pressed="false" id="kaa-pilot-toys">Oyınshıqlar</button>
             </div>
 
             <!-- Interactive SVG Stage -->
@@ -1350,17 +1378,18 @@
           tScenarioTitle: "Sabaq scenariyi (10 minut)",
           tScenarioBody: "1) Dóńgelek modelde 3/8 di animaciya menen kórsetiw; 2) San kósherinde 1/4, 2/4, 3/4, 4/4 sekiriwlerin baqlaw; 3) Oqıwshılarǵa «Tapsırmalar» bólimindegi 4 missiyanı óz betinshe orınlatıw.",
           returnBtn: "← Laboratorıyaǵa qaytıw",
-          partsInfo: (a, b) => `${a} teń bólek alındı (${b} bólekten)`,
+          partsInfo: (a, b) => `${a} teń bólek alındı. Hár bir pútin ${b} teń bólekke bólinedi.`,
           unitInfo: (b) => `1 úles = 1/${b}`,
           stepInfo: (cur, tot) => `Qádem: ${cur} / ${tot}`,
           typeZero: "Nól bólshek (a = 0)",
           typeZeroDesc: "Hesh bir bólek alınbaǵan, mánisi 0 ge teń.",
           typeProper: "Durıs bólshek (a < b)",
           typeProperDesc: "Alımı bóliminen kishi, mánisi 1 pútinnen kishi.",
-          typeWhole: "Pútin birlik (a = b = 1)",
+          typeWhole: "Pútin birlik (a = b)",
           typeWholeDesc: "Barlıq teń bólekler alındı — 1 pútin payda boldı!",
           typeImproper: "Nadurıs bólshek (a > b)",
-          typeImproperDesc: "1 pútinnen artıq bólek alındı (1 pútin hám qaldıq).",
+          typeImproperDesc: (whole, remainder, b) => remainder
+            ? `${whole} pútin hám ${remainder}/${b}.` : `Dál ${whole} pútin.`,
           halfLess: (a, b) => `${a}/${b} < 1/2 (Yarımnan kishi)`,
           halfEqual: (a, b) => `${a}/${b} = 1/2 (Dál yarım!)`,
           halfGreater: (a, b) => `${a}/${b} > 1/2 (Yarımnan úlken)`,
@@ -1446,17 +1475,18 @@
           tScenarioTitle: "Dars ssenariysi (10 daqiqa)",
           tScenarioBody: "1) Doira modelida 3/8 ni animatsiya bilan ko‘rsatish; 2) Son o‘qida 1/4, 2/4, 3/4, 4/4 sakrashlarini kuzatish; 3) O‘quvchilarga «Topshiriqlar» bo‘limidagi 4 missiyani mustaqil bajartirish.",
           returnBtn: "← Laboratoriyaga qaytish",
-          partsInfo: (a, b) => `${a} ta teng bo‘lak olindi (${b} bo‘lakdan)`,
+          partsInfo: (a, b) => `${a} ta teng bo‘lak olindi. Har bir butun ${b} ta teng bo‘lakka bo‘linadi.`,
           unitInfo: (b) => `1 ulush = 1/${b}`,
           stepInfo: (cur, tot) => `Qadam: ${cur} / ${tot}`,
           typeZero: "Nol kasr (a = 0)",
           typeZeroDesc: "Hech bir bo‘lak olinmagan, qiymati 0 ga teng.",
           typeProper: "To‘g‘ri kasr (a < b)",
           typeProperDesc: "Surati maxrajidan kichik, qiymati 1 butundan kichik.",
-          typeWhole: "Butun birlik (a = b = 1)",
+          typeWhole: "Butun birlik (a = b)",
           typeWholeDesc: "Barcha teng bo‘laklar olindi — 1 butun hosil bo‘ldi!",
           typeImproper: "Noto‘g‘ri kasr (a > b)",
-          typeImproperDesc: "1 butundan ortiq bo‘lak olindi.",
+          typeImproperDesc: (whole, remainder, b) => remainder
+            ? `${whole} butun va ${remainder}/${b}.` : `Rosa ${whole} ta butun.`,
           halfLess: (a, b) => `${a}/${b} < 1/2 (Yarimdan kichik)`,
           halfEqual: (a, b) => `${a}/${b} = 1/2 (Roppa-rosa yarim!)`,
           halfGreater: (a, b) => `${a}/${b} > 1/2 (Yarimdan katta)`,
@@ -1542,17 +1572,18 @@
           tScenarioTitle: "Сценарий урока (10 минут)",
           tScenarioBody: "1) Покажите 3/8 с анимацией на круговой модели; 2) Проследите шаги по 1/4 на числовом луче; 3) Предложите ученикам выполнить 4 миссии во вкладке «Задания».",
           returnBtn: "← Вернуться в лабораторию",
-          partsInfo: (a, b) => `Взято ${a} равных долей из ${b}`,
+          partsInfo: (a, b) => `Взято ${a} равных долей. Каждое целое разделено на ${b} равных долей.`,
           unitInfo: (b) => `1 доля = 1/${b}`,
           stepInfo: (cur, tot) => `Шаг: ${cur} / ${tot}`,
           typeZero: "Нулевая дробь (a = 0)",
           typeZeroDesc: "Ни одной доли не взято, значение равно 0.",
           typeProper: "Правильная дробь (a < b)",
           typeProperDesc: "Числитель меньше знаменателя, дробь меньше 1 целого.",
-          typeWhole: "Целая единица (a = b = 1)",
+          typeWhole: "Целая единица (a = b)",
           typeWholeDesc: "Взяты все равные доли — получилось 1 целое!",
           typeImproper: "Неправильная дробь (a > b)",
-          typeImproperDesc: "Взято больше 1 целого.",
+          typeImproperDesc: (whole, remainder, b) => remainder
+            ? `Целых: ${whole}, дробная часть: ${remainder}/${b}.` : `Целых: ${whole}, без остатка.`,
           halfLess: (a, b) => `${a}/${b} < 1/2 (Меньше половины)`,
           halfEqual: (a, b) => `${a}/${b} = 1/2 (Ровно половина!)`,
           halfGreater: (a, b) => `${a}/${b} > 1/2 (Больше половины)`,
@@ -1699,6 +1730,185 @@
           }
           return el;
         }
+
+        if (a > 2 * b && ["circle", "bar", "line"].includes(model)) {
+          const wholeCount = Math.ceil(a / b);
+          const choosePart = {
+            kaa: "Úlesti tańlaw", uz: "Ulushni tanlash", ru: "Выбрать долю"
+          }[state.lang];
+          const activeColor = "#2563eb";
+          const add = (tag, attrs, value) => {
+            const el = createEl(tag, attrs);
+            if (value !== undefined) el.textContent = String(value);
+            svg.append(el);
+            return el;
+          };
+          const label = (x, y, value, size = 12, fill = textCol, attrs = {}) =>
+            add("text", { x, y, fill, "font-size": size, "font-weight": 700,
+              "text-anchor": "middle", "pointer-events": "none", ...attrs }, value);
+          const frac = (x, y, numerator, size, fill, attrs = {}) => {
+            label(x, y - 2, numerator, size, fill, attrs);
+            add("line", {
+              x1: x - size, x2: x + size, y1: y + 1, y2: y + 1,
+              stroke: fill, "stroke-width": 1.2, "pointer-events": "none"
+            });
+            label(x, y + size + 2, b, size, fill);
+          };
+          const bind = (el, index, filled, target = index + 1) => {
+            el.setAttribute("data-kaa-extended-piece", index);
+            el.setAttribute("role", "button");
+            el.setAttribute("tabindex", target <= 12 ? "0" : "-1");
+            el.setAttribute("aria-disabled", String(target > 12));
+            el.setAttribute("aria-pressed", String(filled));
+            el.setAttribute("aria-label", `${choosePart} ${target}/${b}`);
+            el.classList.add("kaa-pilot-piece");
+            const select = () => {
+              if (target > 12) return;
+              stopAnimation();
+              setFraction(model === "line" || a !== target ? target : target - 1, b, true, true);
+              svg.querySelector(`[data-kaa-extended-piece="${index}"]`)?.focus();
+            };
+            el.addEventListener("click", select);
+            el.addEventListener("keydown", event => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                select();
+              }
+            });
+          };
+          const countIn = whole => Math.max(0, Math.min(b, shownA - whole * b));
+
+          if (model === "circle") {
+            const cols = 3, rows = Math.ceil(wholeCount / cols);
+            const cellWidth = 648 / cols, cellHeight = 272 / rows;
+            for (let whole = 0; whole < wholeCount; whole++) {
+              const cx = 16 + (whole % cols + .5) * cellWidth;
+              const cy = 4 + Math.floor(whole / cols) * cellHeight + cellHeight * .42;
+              const radius = Math.min(cellWidth * .37, cellHeight * .34, 87);
+              add("circle", { cx, cy, r: radius + 3, fill: "none", stroke: strokeCol, "stroke-opacity": .3 });
+              for (let part = 0; part < b; part++) {
+                const index = whole * b + part, filled = index < shownA;
+                const start = -Math.PI / 2 + part * 2 * Math.PI / b;
+                const end = start + 2 * Math.PI / b;
+                const x1 = cx + radius * Math.cos(start), y1 = cy + radius * Math.sin(start);
+                const x2 = cx + radius * Math.cos(end), y2 = cy + radius * Math.sin(end);
+                const el = add("path", {
+                  d: `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2} Z`,
+                  fill: filled ? activeColor : emptyFill, stroke: strokeCol,
+                  "stroke-width": 1.5, "data-kaa-whole": whole
+                });
+                bind(el, index, filled);
+                const angle = (start + end) / 2;
+                const x = cx + radius * .58 * Math.cos(angle);
+                const y = cy + radius * .58 * Math.sin(angle);
+                frac(x, y, 1, 11, filled ? "#fff" : textCol, { "data-kaa-unit-label": index });
+              }
+              frac(cx, cy + radius + 14, countIn(whole), 11, textCol);
+            }
+          } else if (model === "bar") {
+            const cols = 2, rows = Math.ceil(wholeCount / cols);
+            const cellWidth = 324, barWidth = 292, rowHeight = 226 / rows;
+            const height = Math.min(46, rowHeight - 34);
+            add("rect", {
+              x: 24, y: 12, width: barWidth, height: 30, rx: 7,
+              fill: isDark ? "rgba(13,148,136,0.18)" : "rgba(13,148,136,0.12)",
+              stroke: "#0d9488", "stroke-width": 2, "data-kaa-whole-reference": "true"
+            });
+            label(24 + barWidth / 2, 32, "1", 14);
+            label(375, 32, `1 = ${b}/${b}`, 16);
+            for (let whole = 0; whole < wholeCount; whole++) {
+              const x = 24 + (whole % cols) * cellWidth;
+              const y = 55 + Math.floor(whole / cols) * rowHeight;
+              const cell = barWidth / b;
+              for (let part = 0; part < b; part++) {
+                const index = whole * b + part, filled = index < shownA;
+                const left = x + part * cell;
+                const el = add("rect", {
+                  x: left + 1, y, width: cell - 2, height, rx: 4,
+                  fill: filled ? "#92532e" : emptyFill, stroke: strokeCol,
+                  "stroke-width": 1.3, "data-kaa-whole": whole
+                });
+                bind(el, index, filled);
+                if (filled) {
+                  add("rect", {
+                    x: left + 5, y: y + 4, width: cell - 10, height: height - 8,
+                    rx: 3, fill: "#744023", "pointer-events": "none"
+                  });
+                }
+                frac(left + cell / 2, y + height / 2, 1, 11, filled ? "#fff" : textCol,
+                  { "data-kaa-unit-label": index });
+              }
+              frac(x + barWidth / 2, y + height + 12, countIn(whole), 10, textCol);
+            }
+            label(340, 291, `${shownA}/${b} = ${shownA} × (1/${b})`, 15, textCol,
+              { "data-kaa-multiplication-summary": "true" });
+            return;
+          } else {
+            const start = 36, end = 644, base = 156, total = wholeCount * b;
+            const stepWidth = (end - start) / total;
+            const marker = start + shownA * stepWidth;
+            add("line", { x1: start - 12, x2: end + 14, y1: base, y2: base, stroke: strokeCol, "stroke-width": 3 });
+            add("polygon", { points: `${end + 18},${base} ${end + 8},${base - 5} ${end + 8},${base + 5}`, fill: strokeCol });
+            if (shownA > 0) {
+              add("line", { x1: start, x2: marker, y1: base, y2: base,
+                stroke: activeColor, "stroke-width": 7, "stroke-linecap": "round" });
+            }
+            for (let step = 0; step < shownA; step++) {
+              const x = start + step * stepWidth;
+              const top = base - Math.min(48, Math.max(22, stepWidth * .65));
+              const latest = step === shownA - 1;
+              add("path", {
+                d: `M ${x} ${base - 6} Q ${x + stepWidth / 2} ${top} ${x + stepWidth} ${base - 6}`,
+                fill: "none", stroke: latest ? "#f59e0b" : "#0d9488",
+                "stroke-width": latest ? 3 : 2, "stroke-dasharray": latest ? "none" : "4 3",
+                "pointer-events": "none"
+              });
+            }
+            for (let tick = 0; tick <= total; tick++) {
+              const x = start + tick * stepWidth, major = tick % b === 0;
+              add("line", { x1: x, x2: x, y1: base - (major ? 15 : 8),
+                y2: base + (major ? 15 : 8), stroke: textCol, "stroke-width": major ? 2 : 1 });
+              if (major) label(x, base + 35, tick / b, 15);
+              else frac(x, base + 29, tick, 11, textCol);
+              const el = add("rect", { x: x - stepWidth * .45, y: base - 24,
+                width: stepWidth * .9, height: 48, fill: "transparent", stroke: "none" });
+              bind(el, tick, tick === shownA, tick);
+            }
+            add("circle", { cx: marker, cy: base, r: 6, fill: "#f59e0b",
+              stroke: textCol, "pointer-events": "none" });
+            frac(marker, base - 54, shownA, 14, textCol);
+          }
+          frac(340, 287, shownA, 12, textCol);
+          return;
+        }
+
+/* Insert at the beginning of original SVG renderer after createEl declaration. */
+if (model === 'toys') {
+  const tr=({kaa:['Oyınshıqlar','Pútin','Úles','Tańlaw'],uz:['O‘yinchoqlar','Butun','Ulush','Tanlash'],ru:['Игрушки','Целое','Доля','Выбрать']})[state.lang];
+  const wholes=Math.max(1,Math.ceil(a/b));
+  const columns=Math.min(3,wholes), rows=Math.ceil(wholes/columns);
+  const gw=640/columns, gh=260/rows;
+  const focusIdx=svg.contains(document.activeElement)?document.activeElement.getAttribute('data-kaa-piece'):null;
+  for(let w=0;w<wholes;w++){
+    const x=20+(w%columns)*gw,y=14+Math.floor(w/columns)*gh;
+    svg.append(createEl('rect',{x:x+3,y:y+3,width:gw-6,height:gh-6,rx:10,fill:emptyFill,stroke:strokeCol}));
+    const heading=createEl('text',{x:x+gw/2,y:y+19,'text-anchor':'middle',fill:textCol,'font-size':12,'font-weight':700});heading.textContent=`${tr[1]} ${w+1}`;svg.append(heading);
+    const cols=Math.min(6,b),rr=Math.ceil(b/cols),cell=Math.min((gw-16)/cols,(gh-30)/rr,56);
+    for(let j=0;j<b;j++){
+      const idx=w*b+j,active=idx<shownA,px=x+(gw-cols*cell)/2+j%cols*cell,py=y+23+Math.floor(j/cols)*cell;
+      const g=createEl('g',{transform:`translate(${px} ${py})`,class:'kaa-pilot-piece','data-kaa-piece':idx,role:'button',tabindex:idx<12?'0':'-1','aria-label':`${tr[3]} ${idx+1}; ${tr[2]} ${b}`,'aria-pressed':String(active),'aria-disabled':String(idx>=12)});
+      g.append(createEl('rect',{x:1,y:1,width:cell-2,height:cell-2,rx:4,fill:active?'#0d9488':'none','fill-opacity':'.15',stroke:active?'#0d9488':strokeCol}));
+      const icon=new DOMParser().parseFromString(KAAAssets.svg('bear'),'image/svg+xml').documentElement;icon.setAttribute('width',cell-6);icon.setAttribute('height',cell-6);icon.setAttribute('x',3);icon.setAttribute('y',3);icon.setAttribute('opacity',active?'1':'.28');g.append(document.importNode(icon,true));
+      const select=()=>{if(idx>=12)return;stopAnimation();setFraction(a===idx+1?idx:idx+1,b,true,true);const next=svg.querySelector(`[data-kaa-piece="${idx}"]`);if(next)next.focus();};
+      g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});svg.append(g);
+    }
+  }
+  const summary=createEl('text',{x:340,y:281,'text-anchor':'middle',fill:textCol,'font-size':14,'font-weight':700});summary.textContent=String(shownA);svg.append(summary);
+  svg.append(createEl('line',{x1:323,x2:357,y1:286,y2:286,stroke:textCol,'stroke-width':1.5}));
+  const denominator=createEl('text',{x:340,y:302,'text-anchor':'middle',fill:textCol,'font-size':14,'font-weight':700});denominator.textContent=String(b);svg.append(denominator);
+  if(focusIdx!==null)svg.querySelector(`[data-kaa-piece="${focusIdx}"]`)?.focus();
+  return;
+}
 
         // Defs for crisp gradients
         const defs = createEl("defs");
@@ -2073,7 +2283,7 @@
           $("insightTypeDesc").textContent = dict.typeWholeDesc;
         } else {
           $("insightTypeVal").textContent = dict.typeImproper;
-          $("insightTypeDesc").textContent = dict.typeImproperDesc;
+          $("insightTypeDesc").textContent = dict.typeImproperDesc(Math.floor(a / b), a % b, b);
         }
 
         // Insight 2: Comparison with 1/2
@@ -2333,6 +2543,7 @@
       function applyLanguage(lang) {
         if (!I18N[lang]) return;
         state.lang = lang;
+        $("kaa-pilot-toys").textContent = ({kaa:"Oyınshıqlar",uz:"O‘yinchoqlar",ru:"Игрушки"})[lang];
         document.documentElement.lang = lang;
         const dict = I18N[lang];
 

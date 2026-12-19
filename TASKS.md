@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| LAB-ADAPT-PILOT v0.2 | Owner review | Codex / `antigravity/lab-adapt-pilot-v02` | Adaptive object grouping in LAB-006 and four fraction models in LAB-011. Pilot QA covered 143 fraction pairs per model, 4,004 rendered animation states, canonical routes and host returns. |
 | SAB-RELEASE-001 (SAB-020 `v0.5.9`) | Release candidate ready | Antigravity / `antigravity/sab-release-001-v059` | Publication-safe `KAASabaq v0.5.9` engine, Ch 07–13 models (`46` specs), focused player, `C10–C19` & `28`-slide schema, `uniqueItems`, `slideId:itemId` restore, `UIX-001`..`005`; restricted textbook content excluded (`manifest.json` empty). |
 | SAB-009 | Merged PR #24 (`2effc755`) | Antigravity / `antigravity/sab-009-kaasabaq-v040-release` | Public engine & `MathKAALessonHostV1` integration verified (`validate-workspace`, `tests/static.mjs`, `kaa-sabaq` synthetic unit tests, Chrome checks, GitHub CI). Textbook-derived content stays local pending rights clearance. |
 | CRE-004EF + QURAL-QA-FINAL | Merged in `c1ca068` | Codex / `codex/cre-004ef-final-qural-audit` | QR-046/047 Professional, safe 01–40 display order and 40-tool audit. Closure requires owner-approved merge and post-merge verification. [Release and QA](docs/ai/CREATIVE_PACK_04EF.md). |

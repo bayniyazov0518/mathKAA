@@ -19,7 +19,7 @@
 | Localization | `translations.js`, `locales/{kaa,uz,ru}.json` | Canonical `window.TRANSLATIONS` + mirrored JSON files |
 | Core Engines | `core/icons.js`, `core/module-registry.js`, `core/lab-registry.js`, `core/dashboard.js` | `MathKAAIcons`, `ModuleRegistry`, `CentralLabRegistry`, `MathKAADashboard` |
 | KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/{LESSON_SCHEMA,MODEL_REGISTRY,CURRICULUM_MAP,manifest}.json,generator.js,exporter.js,lessons/*.html}` | KAASabaq `v0.5.9` Universal Lesson Engine, `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs, legacy 20 HTML decks & archive (textbook-derived lessons remain local pending rights clearance) |
-| KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`5` active: `LAB-001`–`LAB-005`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
+| KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`50` active), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
 | KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,catalog-search,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (40 entries, all active), draggable/resizable `KAAQuralHost` |
 | KAADoska (Board) | `modules/kaa-doska/` | Multipage canvas, classroom tools, KAASabaq/KAALab/KAAQural library, recording and project files |
 | KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
@@ -51,7 +51,8 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 ## 4. KAALab Catalog & Integration Contract
 
-- **Current Readiness (`modules/kaa-lab/catalog-150.js`):** **15** categories × **10** labs = **150** entries (`LAB-001`..`LAB-150`). Currently **5 `active`** (`LAB-001`..`LAB-005` in `modules/kaa-lab/01-arithmetic/`), **145 `coming-soon`**.
+- **Current Readiness (`modules/kaa-lab/catalog-150.js`):** **15** categories × **10** labs = **150** entries (`LAB-001`..`LAB-150`). Currently **50 `active`** and **100 `coming-soon`**. LAB-001–005 use their studios in `modules/kaa-lab/01-arithmetic/`.
+- **Adaptive Studio pilot (owner review):** Existing routes `./labs/lab_006.html` and `./labs/lab_011.html` add object grouping and fraction representations, respectively. LAB-011 handles up to six wholes while retaining the number-line hops and unit-whole reference. Both retain the current viewer and host contracts.
 - **Approved Reference Labs:** `modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html` and `LAB-002-butun-sanlar.html` (plus shared studio helpers `modules/kaa-lab/shared/lab-studio.js` and `lab-common.{css,js}`). Note: for Gemini offline single-file generation, inline `lab-common.{css,js}` equivalents when delivering 1-file HTML, or integrate cleanly against `shared/` during import.
 - **Viewer Contract (`modules/kaa-lab/catalog-ui.js` <-> `modules/kaa-lab/shared/lab-common.js`):**
   - Launches iframe at `<lab.file>?lang=kaa|uz|ru&theme=light|dark`.
