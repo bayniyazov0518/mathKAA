@@ -1,5 +1,9 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
+## LAB-ADAPT-PILOT v0.2 — Owner review
+
+Branch `antigravity/lab-adapt-pilot-v02` is based on `43ba233a436bd9d921f3e969b89420ded142fc65`. LAB-006 and LAB-011 match their verified candidate SHA-256 hashes. Pilot Chrome QA covered six arithmetic modes, 143 fraction pairs per model, 4,004 rendered animation states, and return through KAALab, KAADoska and the synthetic KAASabaq lesson. The KAADoska unit test asserts the restored LAB-001 catalog path and rejects the alternate direct URL as an iframe source.
+
 ## Active handoff — SAB-RELEASE-001 (`KAASabaq v0.5.9` Public Release)
 
 Reconciles publication-safe `KAASabaq v0.5.9` engine, schema (`C01–C19`, `maxItems`/`order` `28`, `uniqueItems`), `MODEL_REGISTRY.json` (`46` model specs), eligible parameterized models (`decimal-models.mjs`, `ch07-models.mjs`–`ch12-13-models.mjs`), focused full-width player, non-overlapping flex-column footer (`UIX-001`), classic `file://` notice (`UIX-002`), validated `slideId:itemId` persistence (`UIX-003`), localized Ch 07–13 SVG ARIA labels (`UIX-004`), and `44/48 px` classroom touch/typography improvements (`UIX-005`) onto `origin/main` (`9d0bb07`, preserving all KAALab v6.0 updates). All textbook-derived lesson JSONs, private audit reports, and source mappings remain excluded (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`). Branch: `antigravity/sab-release-001-v059`.

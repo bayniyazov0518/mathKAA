@@ -725,6 +725,33 @@
     }
   }
 </style>
+<style id="kaa-pilot-css">
+/* Scoped additive pilot UI; existing canvas, tabs and host untouched. */
+.kaa-pilot { --kp-border:#d9e3ef; --kp-paper:#fff; --kp-ink:#0f172a; border:1px solid var(--kp-border);background:var(--kp-paper);color:var(--kp-ink);border-radius:14px;padding:14px;margin:12px 0;min-width:0; }
+html[data-theme=dark] .kaa-pilot {--kp-border:#34445d;--kp-paper:#111a2e;--kp-ink:#eef4ff;}
+.kaa-pilot h2{margin:0 0 8px;font-size:1rem}.kaa-pilot-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.kaa-pilot-tools button{min-height:44px; border:1px solid var(--kp-border);background:var(--kp-paper);color:var(--kp-ink);border-radius:9px;padding:6px 10px;font:inherit;cursor:pointer}.kaa-pilot-tools button[aria-pressed=true]{background:#2563eb;color:white}.kaa-pilot-tools button:focus-visible,.kaa-pilot-piece:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.kaa-pilot-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px}.kaa-pilot-group{border:1px solid var(--kp-border);border-radius:9px;padding:7px;min-width:0}.kaa-pilot-group strong{display:block;font-size:.85rem;margin-bottom:4px}.kaa-pilot-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:3px}.kaa-pilot-items svg{width:100%;height:auto;max-height:42px;display:block}.kaa-pilot-removed{opacity:.38;text-decoration:line-through}.kaa-pilot-fraction{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.1}.kaa-pilot-fraction span:first-child{border-bottom:1px solid currentColor}.kaa-pilot-piece:focus{outline:none}.kaa-pilot-piece:focus-visible rect{stroke:#f59e0b;stroke-width:3}
+
+</style>
+<script id="kaa-pilot-assets">
+/* Original vector assets, no external files or network. */
+(function(g){'use strict';
+const shapes={
+ bear:'<g stroke="#794a2c" stroke-width="2"><circle cx="20" cy="19" r="11" fill="#c58a52"/><circle cx="60" cy="19" r="11" fill="#c58a52"/><ellipse cx="40" cy="58" rx="22" ry="18" fill="#c58a52"/><ellipse cx="40" cy="59" rx="12" ry="11" fill="#efd0a6"/><circle cx="40" cy="32" r="24" fill="#d5a06a"/><ellipse cx="40" cy="40" rx="12" ry="8" fill="#efd0a6"/><circle cx="31" cy="28" r="2.5" fill="#342014"/><circle cx="49" cy="28" r="2.5" fill="#342014"/><ellipse cx="40" cy="37" rx="4" ry="3" fill="#342014"/></g><path d="M29 52l11 5 11-5v12l-11-5-11 5z" fill="#2563eb"/>',
+ apple:'<path d="M40 22C10 4 3 41 20 64Q30 79 40 68Q55 80 66 61C81 30 60 12 40 22Z" fill="#dc4651" stroke="#9f2639" stroke-width="2"/><path d="M40 23Q34 12 43 5" fill="none" stroke="#69422a" stroke-width="5"/><path d="M42 17Q53 0 68 11Q58 24 42 17Z" fill="#0d9488"/><path d="M21 31Q13 43 22 49" stroke="#ffb6b6" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ block:'<path d="M8 24L40 7 72 24 40 42Z" fill="#93c5fd"/><path d="M8 24L40 42V76L8 58Z" fill="#2563eb"/><path d="M72 24L40 42V76L72 58Z" fill="#1d4ed8"/><path d="M8 24L40 7 72 24V58L40 76 8 58Z M8 24L40 42 72 24M40 42V76" fill="none" stroke="#1e3a8a" stroke-width="2"/>',
+ ball:'<circle cx="40" cy="40" r="33" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><path d="M13 21Q40 50 67 21M10 53Q40 25 70 53M40 7Q20 40 40 73M40 7Q60 40 40 73" fill="none" stroke="#fff1bf" stroke-width="3"/>',
+ pizza:'<path d="M9 67L38 7Q65 17 73 37Z" fill="#f9cf70" stroke="#b66a2d" stroke-width="3"/><path d="M38 7Q64 16 73 37" fill="none" stroke="#ba732f" stroke-width="9"/><g fill="#c24132"><circle cx="38" cy="30" r="6"/><circle cx="27" cy="47" r="6"/><circle cx="53" cy="35" r="6"/></g>',
+ chocolate:'<rect x="13" y="6" width="54" height="68" rx="5" fill="#623821"/><g fill="#a56843" stroke="#d39b68" stroke-width="1">'+Array.from({length:6},(_,i)=>`<rect x="${17+i%2*24}" y="${10+Math.floor(i/2)*21}" width="22" height="19" rx="3"/>`).join('')+'</g>',
+ coin:'<circle cx="40" cy="40" r="32" fill="#e9a72a" stroke="#a96b12" stroke-width="3"/><circle cx="40" cy="40" r="25" fill="#ffd66b" stroke="#c18724" stroke-width="2"/><text x="40" y="51" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#85520a">1</text>',
+ car:'<path d="M8 46L17 43 26 25H53L66 43 73 47V61H8Z" fill="#2563eb" stroke="#1e40af" stroke-width="2"/><path d="M29 29H50L60 43H22Z" fill="#c8e7ff"/><circle cx="23" cy="61" r="9" fill="#253247"/><circle cx="59" cy="61" r="9" fill="#253247"/><circle cx="23" cy="61" r="4" fill="#b7c9dc"/><circle cx="59" cy="61" r="4" fill="#b7c9dc"/>',
+ dice:'<rect x="9" y="9" width="62" height="62" rx="13" fill="#fff" stroke="#94a3b8" stroke-width="2"/><g fill="#0d9488"><circle cx="23" cy="23" r="6"/><circle cx="57" cy="23" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="23" cy="57" r="6"/><circle cx="57" cy="57" r="6"/></g>',
+ ruler:'<g transform="rotate(-35 40 40)"><rect x="5" y="29" width="70" height="22" rx="3" fill="#f8d479" stroke="#a16207" stroke-width="2"/>'+Array.from({length:13},(_,i)=>`<path d="M${10+i*5} 30v${i%2?7:12}" stroke="#80500d"/>`).join('')+'</g>',
+ triangle:'<path d="M40 8L74 68H6Z" fill="#2dd4bf" fill-opacity=".55" stroke="#0d9488" stroke-width="3"/><g fill="#0d9488"><circle cx="40" cy="8" r="4"/><circle cx="74" cy="68" r="4"/><circle cx="6" cy="68" r="4"/></g>',
+ house:'<path d="M13 36L40 11 67 36V70H13Z" fill="#f4d9a8" stroke="#85552b" stroke-width="2"/><path d="M6 38L40 7 74 38" fill="none" stroke="#b45339" stroke-width="8"/><rect x="33" y="47" width="15" height="23" fill="#98663e"/><rect x="19" y="40" width="10" height="11" fill="#60a5fa"/>'};
+const ids=Object.freeze(Object.keys(shapes));function svg(id){if(!ids.includes(id))throw new RangeError('Unknown asset');return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="kaa-asset" aria-hidden="true" focusable="false">${shapes[id]}</svg>`}g.KAAAssets=Object.freeze({ids,svg});
+})(globalThis);
+
+</script>
 </head>
 <body>
   <main class="kaalab-shell" id="labRoot">
@@ -864,7 +891,8 @@
             </div>
           </article>
 
-          <div class="compare-grid">
+          <section class="kaa-pilot" id="kaa-pilot-arithmetic"><h2>Obyektler menen model</h2><div class="kaa-pilot-tools"><button type="button" data-asset="bear">Ayıwsha</button><button type="button" data-asset="apple">Alma</button><button type="button" data-asset="block">Kubik</button><button type="button" data-asset="ball">Top</button></div><div class="kaa-pilot-groups"></div></section>
+<div class="compare-grid">
             <article class="card stat-card lhs">
               <h2 data-text="lhsTitle">Shep tárep (LHS)</h2>
               <output class="stat-value" id="lhsValue"></output>
@@ -1891,10 +1919,41 @@
       ];
     }
 
-    function renderUI(syncInputs = true) {
+    /* Insert in original LAB-006 closure immediately before renderUI. */
+let kaaPilotAsset = 'bear';
+function kaaPilotGroups(r) {
+  switch(r.law){
+    case 'dist_add':return Array.from({length:r.a},()=>[{n:r.b},{n:r.c}]);
+    case 'dist_sub':return Array.from({length:r.a},()=>[{n:r.b-r.c},{n:r.c,removed:true}]);
+    case 'div_part':return [...Array.from({length:r.quotient},()=>[{n:r.b}]),...(r.remainder?[ [{n:r.remainder,remainder:true}] ]:[])];
+    case 'comm_add':return [[{n:r.a}],[{n:r.b}]];
+    case 'comm_mul':return Array.from({length:r.a},()=>[{n:r.b}]);
+    case 'assoc_add':return [[{n:r.a}],[{n:r.b}],[{n:r.c}]];
+    default:return [];
+  }
+}
+function kaaPilotRender(r) {
+  const root=document.getElementById('kaa-pilot-arithmetic');
+  const tr=({kaa:['Obyektler menen model','Ayıwsha','Alma','Kubik','Top','Alınǵan','Qaldıq','Topar'],uz:['Buyumlar bilan model','Ayiqcha','Olma','Kubik','To‘p','Ayirilgan','Qoldiq','Guruh'],ru:['Модель с предметами','Мишка','Яблоко','Кубик','Мяч','Вычтено','Остаток','Группа']})[lang]||[];
+  if(!root||!tr.length||!globalThis.KAAAssets)return;
+  root.querySelector('h2').textContent=tr[0];
+  root.querySelectorAll('button').forEach((btn,i)=>{btn.textContent=tr[i+1];btn.setAttribute('aria-pressed',String(btn.dataset.asset===kaaPilotAsset));});
+  const list=root.querySelector('.kaa-pilot-groups');list.replaceChildren();
+  kaaPilotGroups(r).forEach((parts,i)=>{
+    const group=document.createElement('div');group.className='kaa-pilot-group';
+    const title=document.createElement('strong');title.textContent=`${tr[7]} ${i+1}: ${parts.map(p=>p.removed?`${p.n} (${tr[5]})`:p.remainder?`${p.n} (${tr[6]})`:String(p.n)).join(' + ')}`;group.append(title);
+    const items=document.createElement('div');items.className='kaa-pilot-items';
+    parts.forEach(p=>{for(let j=0;j<p.n;j++){const item=document.createElement('span');item.className=p.removed?'kaa-pilot-removed':'';item.innerHTML=KAAAssets.svg(kaaPilotAsset);if(p.removed)item.style.opacity='.28';items.append(item);}});group.append(items);list.append(group);
+  });
+}
+function kaaPilotBind(){document.querySelectorAll('#kaa-pilot-arithmetic button[data-asset]').forEach(btn=>btn.addEventListener('click',()=>{kaaPilotAsset=btn.dataset.asset;kaaPilotRender(currentRes);}));}
+kaaPilotBind();
+
+function renderUI(syncInputs = true) {
       const t = i18n[lang];
       syncBounds(state.law);
       currentRes = evaluateModel(state.law, state.a, state.b, state.c);
+      kaaPilotRender(currentRes);
 
       if (syncInputs) {
         $("lawSelect").value = state.law;
