@@ -321,19 +321,19 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
     const data = await response.json();
     const rawText = stripJsonFence(extractGeminiText(data));
     if (!rawText) {
-      throw Object.assign(new Error('Empty response from AI model.'), { httpStatus: 502 });
+      throw Object.assign(new Error(`Empty response from ${model}.`), { httpStatus: 502, safeMessage: true });
     }
 
     try {
       return JSON.parse(rawText);
     } catch {
-      throw Object.assign(new Error('AI returned invalid JSON structure.'), { httpStatus: 502 });
+      throw Object.assign(new Error(`Invalid JSON from ${model}.`), { httpStatus: 502, safeMessage: true });
     }
   }
 
   throw Object.assign(
     new Error(lastDetail || `No supported Gemini model responded (status ${lastStatus}).`),
-    { httpStatus: 502 }
+    { httpStatus: 502, safeMessage: true }
   );
 }
 
@@ -703,6 +703,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
+          version: '2.1',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
