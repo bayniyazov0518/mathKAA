@@ -750,6 +750,20 @@ html, body {
     }
   }
 </style>
+<style id="kaa-factory-b-css">#kaa-factory-b{margin:12px 0;padding:12px;border:1px solid #94a3b8;border-radius:12px;color:inherit;max-width:100%;box-sizing:border-box}#kaa-factory-b summary{cursor:pointer;font-weight:700}#kaa-factory-b svg{display:block;width:100%;max-width:480px;height:auto}#kaa-factory-b .kfb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px}#kaa-factory-b .kfb-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;padding:0 4px}#kaa-factory-b .kfb-frac span:first-child{border-bottom:1px solid currentColor}
+</style>
+<script>(function(root){'use strict';
+const L={kaa:['Qosımsha vizual model','Nátiyje','Dáslepki','Birinshi qádem','Sońǵı','Tuwrı','Keri'],uz:['Qo‘shimcha vizual model','Natija','Dastlabki','Birinchi qadam','Yakuniy','To‘g‘ri','Teskari'],ru:['Дополнительная модель','Результат','Исходное','Первый шаг','Итог','Прямая','Обратная']};
+const frac=(a,b)=>`<span class="kfb-frac"><span>${a}</span><span>${b}</span></span>`;
+const dec=n=>String(Number(n.toFixed(8))).replace('.',',');
+function model(id,s,r){const {a,b,c,d}=s;switch(id){case '015':return {n:r.simpNum,d:r.simpDen};case '016':return {n:s.w*100+s.t*10+s.h,d:100};case '017':return {left:a*d,right:b*c};case '018':return {n:s.mode==='direct'?s.k*s.x:s.k,d:s.mode==='direct'?1:s.x};case '019':return {n:s.p*s.base,d:100};case '020':return {values:r.mode==='seq'?[r.B,r.B1,r.N]:[r.B,r.N],n:r.numRaw,d:r.denRaw};}}
+function grid(n,total){return `<svg viewBox="0 0 200 200" aria-hidden="true">${Array.from({length:total},(_,i)=>`<rect x="${i%10*20+1}" y="${Math.floor(i/10)*20+1}" width="18" height="18" rx="2" fill="${i<n?'#0D9488':'#CBD5E1'}"/>`).join('')}</svg>`;}
+function bars(values){const max=Math.max(1,...values);return `<svg viewBox="0 0 320 ${values.length*38}" aria-hidden="true">${values.map((v,i)=>`<rect x="0" y="${i*38+3}" width="${280*v/max}" height="30" rx="4" fill="${i?'#0D9488':'#2563EB'}"/>`).join('')}</svg>`;}
+function strip(n,d){return `<svg viewBox="0 0 320 30" aria-hidden="true"><rect width="320" height="30" rx="4" fill="#CBD5E1"/><rect width="${320*n/d}" height="30" rx="4" fill="#2563EB"/></svg>`;}
+function render(id,s,lang,r){try{const m=model(id,s,r),l=L[lang]||L.kaa;let el=document.getElementById('kaa-factory-b');if(!el){el=document.createElement('details');el.id='kaa-factory-b';el.innerHTML='<summary></summary><div class="kfb-content"></div>';const anchor=document.getElementById(id==='016'||id==='019'?'gridStageSvg':'mainStageSvg');if(anchor)anchor.insertAdjacentElement('afterend',el);else (document.getElementById('labRoot')||document.body).append(el);}el.querySelector('summary').textContent=l[0];let html='';switch(id){case '015':{const q=Math.floor(m.n/m.d),rem=m.n%m.d;html=`<p>${frac(s.a,s.b)} ${ {add:'+',sub:'−',mul:'×',div:'÷'}[s.op]} ${frac(s.c,s.d)} = ${frac(m.n,m.d)}</p><p>${q} ${rem?'+ '+frac(rem,m.d):''}</p>${strip(rem,m.d)}`;break;}case '016':html=`<p>${dec(m.n/100)} = ${frac(m.n,100)}</p><div class="kfb-grid">${Array.from({length:Math.max(1,Math.ceil(m.n/100))},(_,i)=>grid(Math.max(0,Math.min(100,m.n-i*100)),100)).join('')}</div>`;break;case '017':html=`<p>${frac(s.a,s.b)} ${m.left===m.right?'=':'≠'} ${frac(s.c,s.d)}</p><p>${s.a} × ${s.d} = ${m.left}; ${s.b} × ${s.c} = ${m.right}</p>${bars([m.left,m.right])}`;break;case '018':html=`<p>${s.mode==='direct'?l[5]:l[6]}: y = ${frac(m.n,m.d)}</p>${bars(Array.from({length:6},(_,i)=>s.mode==='direct'?s.k*(i+1):s.k/(i+1)))}<p>x = 1, 2, 3, 4, 5, 6</p>`;break;case '019':html=`<p>${s.p}% · ${s.base} = ${dec(m.n/100)}</p>${grid(s.p,100)}`;break;case '020':html=`<p>${m.values.map(dec).join(' → ')}</p>${bars(m.values)}<p>${l[1]}: ${frac(m.n,m.d)} × ${dec(r.B)} = ${dec(r.N)}</p>`;break;}el.querySelector('.kfb-content').innerHTML=html;}catch(e){console.error('KAAFactoryB',e);}}
+root.KAAFactoryB=Object.freeze({model,render});if(typeof module==='object')module.exports=root.KAAFactoryB;
+})(globalThis);
+</script>
 </head>
 <body>
   <main class="kaalab-standalone-shell ratio-studio" id="labRoot">
@@ -1921,6 +1935,7 @@ html, body {
   function render(syncInputs = true) {
     const t = i18n[lang];
     const res = RatioProportionLab.analyze(state.a, state.b, state.c, state.d);
+    KAAFactoryB.render("017", state, lang, res);
 
     if (syncInputs) {
       $("numA").value = $("numARange").value = state.a;
