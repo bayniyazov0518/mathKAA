@@ -17,7 +17,13 @@
  */
 
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-const DEFAULT_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+const DEFAULT_GEMINI_MODELS = [
+  'gemini-flash-latest',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-3-flash-preview',
+];
+let cachedDiscoveredModel = null;
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -270,11 +276,45 @@ function stripJsonFence(text) {
     .trim();
 }
 
+async function discoverGeminiModel(apiKey) {
+  if (cachedDiscoveredModel) return cachedDiscoveredModel;
+  const res = await fetch(`${GEMINI_API_BASE}?pageSize=50`, {
+    headers: { 'x-goog-api-key': apiKey },
+  });
+  if (!res.ok) return null;
+  const data = await res.json().catch(() => ({}));
+  const models = Array.isArray(data.models) ? data.models : [];
+  const candidates = models
+    .filter(
+      (m) =>
+        m &&
+        typeof m.name === 'string' &&
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent')
+    )
+    .map((m) => m.name.replace(/^models\//, ''));
+  const preferred =
+    candidates.find((n) => /gemini.*flash/i.test(n) && !/embedding|tts|image|audio|live|thinking/i.test(n)) ||
+    candidates.find((n) => /gemini/i.test(n) && !/embedding|tts|image|audio|live/i.test(n)) ||
+    candidates[0] ||
+    null;
+  if (preferred) cachedDiscoveredModel = preferred;
+  return preferred;
+}
+
 async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema }) {
   let lastStatus = 502;
   let lastDetail = '';
+  const tried = new Set();
+  const queue = cachedDiscoveredModel
+    ? [cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS]
+    : [...DEFAULT_GEMINI_MODELS];
 
-  for (const model of DEFAULT_GEMINI_MODELS) {
+  for (let idx = 0; idx < queue.length; idx++) {
+    const model = queue[idx];
+    if (!model || tried.has(model)) continue;
+    tried.add(model);
+
     const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
     const response = await fetch(url, {
       method: 'POST',
@@ -302,6 +342,10 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
 
     if (response.status === 404) {
       lastStatus = 404;
+      if (idx === queue.length - 1 && !cachedDiscoveredModel) {
+        const discovered = await discoverGeminiModel(apiKey);
+        if (discovered && !tried.has(discovered)) queue.push(discovered);
+      }
       continue;
     }
 
@@ -318,6 +362,7 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
       throw Object.assign(new Error(message), { httpStatus: lastStatus, safeMessage: true });
     }
 
+    cachedDiscoveredModel = model;
     const data = await response.json();
     const rawText = stripJsonFence(extractGeminiText(data));
     if (!rawText) {
@@ -703,7 +748,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.1',
+          version: '2.2',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
