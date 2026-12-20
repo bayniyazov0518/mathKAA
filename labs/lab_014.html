@@ -1005,6 +1005,18 @@
     }
   }
 </style>
+<style id="kaa-factory-a-css">#kaa-factory-a{margin:12px 0;padding:12px;border:1px solid #94A3B8;border-radius:14px;color:inherit}#kaa-factory-a summary{cursor:pointer;font-weight:700}#kaa-factory-a .kfa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px}#kaa-factory-a .kfa-grid>div{text-align:center}#kaa-factory-a svg{display:block;width:100%;max-height:100px}#kaa-factory-a .kfa-frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;padding:0 4px}#kaa-factory-a .kfa-frac>span:first-child{border-bottom:1px solid currentColor}
+</style>
+<script>(function(root){'use strict';
+const labels={kaa:['Qosımsha vizual model','Kórsetilgen úlesler','Dáslepki','Keńeytilgen'],uz:['Qo‘shimcha vizual model','Ko‘rsatilgan ulushlar','Dastlabki','Kengaytirilgan'],ru:['Дополнительная модель','Показанные доли','Исходная','Расширенная']};
+function model(id,s){const {a,b,k,animStep}=s;if(id==='014'){const m=Math.max(1,Math.min(k,animStep));return {a,b,m,n:a*m,d:b*m};}const n=id==='013'?k*b+a:a;return {n,b,shown:Math.max(0,Math.min(n,animStep)),wholes:Math.max(1,Math.ceil(n/b))};}
+const frac=(a,b)=>`<span class="kfa-frac"><span>${a}</span><span>${b}</span></span>`;
+function strip(a,b){return `<svg viewBox="0 0 480 48" aria-hidden="true">${Array.from({length:b},(_,i)=>`<rect x="${i*480/b}" y="3" width="${480/b}" height="42" fill="${i<a?'#0D9488':'#CBD5E1'}" stroke="#64748B"/>`).join('')}</svg>`;}
+function pizza(a,b){return `<svg viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:b},(_,i)=>{const p=t=>[50+43*Math.cos(t),50+43*Math.sin(t)].join(' '),t=i*2*Math.PI/b-Math.PI/2,u=t+2*Math.PI/b;return `<path d="M50 50 L${p(t)} A43 43 0 0 1 ${p(u)} Z" fill="${i<a?'#F5BE63':'#CBD5E1'}" stroke="#956749" stroke-width="1.5"/>`;}).join('')}</svg>`;}
+function render(id,s){const el=document.getElementById('kaa-factory-a');if(!el)return;const l=labels[s.lang]||labels.kaa,m=model(id,s);el.querySelector('summary').textContent=l[0];const body=el.querySelector('.kfa-content');if(id==='014'){body.innerHTML=`<p>${l[2]} ${frac(m.a,m.b)}</p>${strip(m.a,m.b)}<p>${l[3]} ${frac(m.n,m.d)}</p>${strip(m.n,m.d)}`;}else{body.innerHTML=`<p>${l[1]}: ${frac(m.shown,m.b)} · ${m.shown} → ${m.n}</p><div class="kfa-grid">${Array.from({length:m.wholes},(_,j)=>{const count=Math.max(0,Math.min(m.b,m.shown-j*m.b));return `<div>${pizza(count,m.b)}${frac(count,m.b)}</div>`;}).join('')}</div>`;}}
+root.KAAFactoryA=Object.freeze({model,render});if(typeof module==='object')module.exports=root.KAAFactoryA;
+})(globalThis);
+</script>
 </head>
 <body>
   <div class="kaalab-standalone-shell" id="appShell">
@@ -1182,7 +1194,8 @@
               <svg id="equivSvg" viewBox="0 0 680 315" role="img" aria-label="Bólsheklerdi qısqartıw hám keńeytiw modeli"></svg>
             </div>
 
-            <!-- Media Timeline & Animation Player -->
+            <details id="kaa-factory-a"><summary></summary><div class="kfa-content"></div></details>
+<!-- Media Timeline & Animation Player -->
             <div class="media-bar" style="margin-top:0.75rem;">
               <div class="media-top-row">
                 <div class="media-controls">
@@ -1720,6 +1733,7 @@
          4. SVG VISUALIZATION ENGINE (Circles, Area Grid, Dual Number Line)
          ======================================================================== */
       function renderSvgStage() {
+        KAAFactoryA.render("014", state);
         const svg = $("equivSvg");
         const dict = I18N[state.lang];
         const { a, b, k, animStep, model, theme } = state;
