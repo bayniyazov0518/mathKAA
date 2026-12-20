@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## MathKAA browser tab logo
+
+The `codex/mathkaa-favicon` branch from `97d130e` adds the existing brand SVG as the platform favicon. The relative link supports the GitHub Pages `/mathKAA/` path. Awaiting publication approval.
+
 ## Active handoff — SAB-009 KAASabaq v0.4.0 Professional (Public Engine Release)
 
 Integrates the KAASabaq v0.4.0 Universal Lesson Engine (`sabaq-v040.mjs`, `sabaq-v040.css`, `engine/*.mjs`, `models/*.mjs`, `host-adapter.mjs`, `LESSON_SCHEMA.json`, `MODEL_REGISTRY.json`), `core/storage.js` persistence, localized `KAA`/`UZ`/`RU` shell synchronization, `#kaasabaqPlayerOverlay`, and the trusted `window.MathKAALessonHostV1` launch/return bridge (`KAADoska`, `KAAQural`, `KAALab`) on top of `origin/main` (`c1ca068`). All textbook-derived Grade 5 Part 1 lessons (`6` chapters, `37` topics, `529` slides) are excluded from the public PR by the publication-rights gate (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`) and remain preserved locally in `D:\Visual math` and `.worktrees/sab-009-kaasabaq-v040`. Branch: `antigravity/sab-009-kaasabaq-v040-release`.
