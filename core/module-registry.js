@@ -266,18 +266,18 @@
       id: "ai",
       brandSuffix: "Aqıl",
       brandName: "KAAAqıl",
-      group: "future",
-      status: "soon",
-      route: "soon:ai",
+      group: "core",
+      status: "active",
+      route: "ai",
       icon: "ai",
       color: "#2563EB",
-      permissions: ["student", "teacher"],
-      componentReference: null,
-      version: "planned",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-ai",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "Aqıllı járdemshi", desc: "Oqıwshılar ushın qádemlik másláhát beriwshi" },
-        uz: { label: "Aqlli yordamchi", desc: "O‘quvchilar uchun bosqichma-bosqich maslahatchi" },
-        ru: { label: "ИИ-помощник", desc: "Пошаговый интеллектуальный помощник по задачам" }
+        kaa: { label: "Aqıllı járdemshi", desc: "Basqıshpa-basqısh oflayn matematika sheshiwshi, vizualizator hám trenajyor" },
+        uz: { label: "Aqlli yordamchi", desc: "Bosqichma-bosqich oflayn matematika yechuvchi, vizualizator va trenajyor" },
+        ru: { label: "ИИ-помощник", desc: "Пошаговый офлайн-решатель задач, визуализатор и тренажёр" }
       }
     },
     {

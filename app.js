@@ -308,6 +308,7 @@
     state.lang = lang;
     storage.setItem(STORAGE_KEYS.LANG, lang);
     applyLanguage();
+    syncKaaAqilContext(false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -348,6 +349,32 @@
     if (window.KAAQuralHost) window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
     if (window.KAAQuralCatalog) window.KAAQuralCatalog.syncContext();
     if (window.KAASabaqV040) window.KAASabaqV040.syncShellContext({ lang: state.lang, theme: state.theme });
+    syncKaaAqilContext(false);
+  }
+
+  function syncKaaAqilContext(ensureLoaded) {
+    const frame = document.getElementById("kaaaqilFrame");
+    if (!frame) return;
+    const baseSrc = "modules/kaa-aqil/app/index.html";
+    if (!frame.getAttribute("src")) {
+      if (!ensureLoaded) return;
+      const params = new URLSearchParams({
+        lang: state.lang || "kaa",
+        theme: state.theme || "light",
+        embed: "1"
+      });
+      frame.setAttribute("src", `${baseSrc}?${params.toString()}`);
+      return;
+    }
+    try {
+      if (frame.contentWindow) {
+        const targetOrigin = location.origin === "null" ? "*" : location.origin;
+        frame.contentWindow.postMessage({ type: "setLang", lang: state.lang }, targetOrigin);
+        frame.contentWindow.postMessage({ type: "setTheme", theme: state.theme }, targetOrigin);
+      }
+    } catch (_err) {
+      // Ignore cross-origin frame errors
+    }
   }
 
   function toggleTheme() {
@@ -716,6 +743,8 @@
       requestAnimationFrame(() => window.KAAQuralCatalog.init());
     } else if (state.activeSection === "eboard" && window.EBoard) {
       requestAnimationFrame(() => window.EBoard.init(t));
+    } else if (state.activeSection === "ai") {
+      syncKaaAqilContext(true);
     }
   }
 
@@ -5367,6 +5396,7 @@
     const gLang = document.getElementById("gLang");
     if (gLang) gLang.value = state.lang;
     if (location.hash === "#visuals") switchSection("visuals");
+    else if (location.hash === "#ai") switchSection("ai");
   });
 
   window.addEventListener("load", () => {
