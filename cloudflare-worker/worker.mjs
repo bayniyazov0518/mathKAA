@@ -17,7 +17,7 @@
  */
 
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-const DEFAULT_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+const DEFAULT_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -313,9 +313,9 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
         response.status === 429
           ? 'Upstream AI quota temporarily reached. Please retry shortly.'
           : lastDetail
-            ? `AI service error: ${lastDetail}`
-            : 'AI service failed to process the request.';
-      throw Object.assign(new Error(message), { httpStatus: lastStatus });
+            ? `Gemini HTTP ${response.status} (${model}): ${lastDetail}`
+            : `Gemini HTTP ${response.status} (${model}).`;
+      throw Object.assign(new Error(message), { httpStatus: lastStatus, safeMessage: true });
     }
 
     const data = await response.json();
@@ -794,7 +794,7 @@ export default {
           ? err.httpStatus
           : 500;
       const message =
-        err instanceof Error && status < 500
+        err instanceof Error && (status < 500 || err.safeMessage)
           ? err.message
           : 'AI proxy encountered an error. Please try again.';
       return jsonResponse({ error: message }, status, responseHeaders);
