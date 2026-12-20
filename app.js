@@ -308,7 +308,8 @@
     state.lang = lang;
     storage.setItem(STORAGE_KEYS.LANG, lang);
     applyLanguage();
-    syncKaaAqilContext(false);
+    syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", false);
+    syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -349,13 +350,13 @@
     if (window.KAAQuralHost) window.KAAQuralHost.configure({ lang: state.lang, theme: state.theme });
     if (window.KAAQuralCatalog) window.KAAQuralCatalog.syncContext();
     if (window.KAASabaqV040) window.KAASabaqV040.syncShellContext({ lang: state.lang, theme: state.theme });
-    syncKaaAqilContext(false);
+    syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", false);
+    syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
   }
 
-  function syncKaaAqilContext(ensureLoaded) {
-    const frame = document.getElementById("kaaaqilFrame");
+  function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
+    const frame = document.getElementById(frameId);
     if (!frame) return;
-    const baseSrc = "modules/kaa-aqil/app/index.html";
     if (!frame.getAttribute("src")) {
       if (!ensureLoaded) return;
       const params = new URLSearchParams({
@@ -363,6 +364,8 @@
         theme: state.theme || "light",
         embed: "1"
       });
+      const proxyUrl = typeof window.MATHKAA_AI_PROXY_URL === "string" ? window.MATHKAA_AI_PROXY_URL.trim() : "";
+      if (proxyUrl) params.set("aiProxy", proxyUrl);
       frame.setAttribute("src", `${baseSrc}?${params.toString()}`);
       return;
     }
@@ -744,7 +747,9 @@
     } else if (state.activeSection === "eboard" && window.EBoard) {
       requestAnimationFrame(() => window.EBoard.init(t));
     } else if (state.activeSection === "ai") {
-      syncKaaAqilContext(true);
+      syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", true);
+    } else if (state.activeSection === "task") {
+      syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", true);
     }
   }
 
@@ -5395,8 +5400,18 @@
     applyLanguage();
     const gLang = document.getElementById("gLang");
     if (gLang) gLang.value = state.lang;
-    if (location.hash === "#visuals") switchSection("visuals");
-    else if (location.hash === "#ai") switchSection("ai");
+    const hashSection = (location.hash || "").replace(/^#/, "").trim();
+    if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
+      switchSection(hashSection);
+    }
+    window.addEventListener("message", (event) => {
+      if (location.origin !== "null" && event.origin && event.origin !== location.origin) return;
+      if (event.data && event.data.type === "navigateModule" && typeof event.data.moduleId === "string") {
+        if (window.ModuleRegistry && window.ModuleRegistry.getById(event.data.moduleId)) {
+          switchSection(event.data.moduleId);
+        }
+      }
+    });
   });
 
   window.addEventListener("load", () => {
