@@ -789,6 +789,21 @@
     }
   }
 </style>
+<style>#kaa-factory-c{margin:12px 0;padding:14px;border:1px solid #94a3b8;border-radius:12px;max-width:100%;box-sizing:border-box}#kaa-factory-c summary{font-weight:700;cursor:pointer}#kaa-factory-c .kc-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#kaa-factory-c .kc-tile{padding:7px 10px;border-radius:5px;background:#2563eb;color:white;min-width:28px;text-align:center}#kaa-factory-c .kc-neg{background:#f59e0b;color:#0f172a}#kaa-factory-c .kc-zero{background:#64748b}#kaa-factory-c .kc-cancel{opacity:.45;text-decoration:line-through}#kaa-factory-c .kc-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}#kaa-factory-c .kc-frac span:first-child{border-bottom:1px solid currentColor}#kaa-factory-c table{width:100%;border-collapse:collapse}#kaa-factory-c td,#kaa-factory-c th{padding:6px;border:1px solid #94a3b8;text-align:center}
+</style>
+<script>(function(root){'use strict';
+const labels={kaa:['Qosımsha vizual model','Nátiyje','Oń','Teris','Qısqarǵan jup','Dáreje','Koefficient'],uz:['Qo‘shimcha vizual model','Natija','Musbat','Manfiy','Qisqargan juft','Daraja','Koeffitsiyent'],ru:['Дополнительная модель','Результат','Положительные','Отрицательные','Сокращённые пары','Степень','Коэффициент']};
+const anchors={'021':'boxBlocksSvg','022':'tilesSvg','023':'factorTileSvg','024':'tilesBoardSvg','025':'areaGridSvg'};
+const frac=(n,d)=>`<span class="kc-frac"><span>${n}</span><span>${d}</span></span>`;
+const term=(c,d)=>c===0?'0':`${c}${d===0?'':d===1?'x':'x'+['⁰','¹','²','³','⁴'][d]}`;
+function pairs(a,b){return {cancel:a*b<0?Math.min(Math.abs(a),Math.abs(b)):0,sum:a+b};}
+function tiles(v,label,cancel=0){return Array.from({length:Math.abs(v)},(_,i)=>`<span class="kc-tile ${v<0?'kc-neg':''} ${i<cancel?'kc-cancel':''}">${v<0?'−':'+'}${label}</span>`).join('')||'<span class="kc-tile kc-zero">0</span>';}
+function row(a,b,label,l){const p=pairs(a,b);return `<div class="kc-row">${tiles(a,label,p.cancel)} + ${tiles(b,label,p.cancel)}</div><div>${l[4]}: ${p.cancel}</div><div class="kc-row">${l[1]}: ${tiles(p.sum,label)}</div>`;}
+function content(id,m,lang){const l=labels[lang]||labels.kaa;switch(id){case '021':return `<p>y = ${frac(`(${m.a}+${m.c})·(${m.x})+(${m.b})`,m.d)} = ${frac(m.numVal,m.d)}</p><div class="kc-row">${tiles(m.a,'x')} + ${tiles(m.c,'x')} + ${tiles(m.b,'1')}</div>`;case '022':return row(m.a,m.c,'x',l)+row(m.b,m.d,'1',l)+`<p>${l[1]}: ${m.coeffX}x + (${m.constSum})</p>`;case '023':return `<p>(${m.c})·(${m.d}) = ${m.prodCoeff}</p><div class="kc-row">${m.p?tiles(m.p,'x'):''}${m.r?tiles(m.r,'x'):''}</div><div class="kc-row">${m.q?tiles(m.q,'y'):''}${m.s?tiles(m.s,'y'):''}</div><p>${m.prodCoeff===0?'0':`${m.prodCoeff}x<sup>${m.prodP}</sup>y<sup>${m.prodQ}</sup>`}</p>`;case '024':return m.op==='mul'?`<p>(${m.a1}x + (${m.a0})) · (${m.b1}x + (${m.b0}))</p><p>${m.r2}x² + (${m.r1})x + (${m.r0})</p>`:row(m.a2,m.subQ2,'x²',l)+row(m.a1,m.subQ1,'x',l)+row(m.a0,m.subQ0,'1',l);case '025':return `<table><thead><tr><th>${l[5]}</th><th>${l[6]}</th></tr></thead><tbody>${m.partials.map(p=>`<tr><td>${p.deg}</td><td>${p.coeff}</td></tr>`).join('')}</tbody></table><div class="kc-row">${m.coeffs.map((c,d)=>`<span class="kc-tile ${c<0?'kc-neg':c===0?'kc-zero':''}">${term(c,d)}</span>`).join('')}</div>`;default:throw Error('unknown lab');}}
+function render(id,m,lang){const anchor=document.getElementById(anchors[id]);if(!anchor)return;let el=document.getElementById('kaa-factory-c');if(!el){el=document.createElement('details');el.id='kaa-factory-c';el.innerHTML='<summary></summary><div></div>';anchor.insertAdjacentElement('afterend',el);}el.firstElementChild.textContent=(labels[lang]||labels.kaa)[0];el.lastElementChild.innerHTML=content(id,m,lang);}
+const api={pairs,content,render};if(typeof module==='object')module.exports=api;else root.KAAFactoryC=api;
+})(typeof window==='undefined'?globalThis:window);
+</script>
 </head>
 <body>
   <div class="lab-shell" id="labShell">
@@ -1297,6 +1312,7 @@
           flowX: "Bólshek x mánisi",
           flowEval: "Kóbeyme mánisi P(x)",
           degLabel: "Dárejesi",
+          undefinedDegree: "anıqlanbaǵan",
           stepOf: "Qádem",
           stepNames: [
             "1-qádem: Kóbeytiwshilerdi jaylastırıw",
@@ -1389,6 +1405,7 @@
           flowX: "Kasr x qiymati",
           flowEval: "Ko‘paytma qiymati P(x)",
           degLabel: "Darajasi",
+          undefinedDegree: "aniqlanmagan",
           stepOf: "Qadam",
           stepNames: [
             "1-qadam: Ko‘paytuvchilarni joylashtirish",
@@ -1481,6 +1498,7 @@
           flowX: "Дробь x",
           flowEval: "Значение P(x)",
           degLabel: "Степень",
+          undefinedDegree: "не определена",
           stepOf: "Шаг",
           stepNames: [
             "Шаг 1: Расположение множителей",
@@ -1576,7 +1594,7 @@
       }
 
       function formatTerm(coeff, deg) {
-        if (coeff === 0) return "";
+        if (coeff === 0) return null;
         const abs = Math.abs(coeff);
         const sign = coeff < 0 ? "−" : "+";
         let body = "";
@@ -1584,6 +1602,11 @@
         else if (deg === 1) body = abs === 1 ? "x" : `${abs}x`;
         else body = abs === 1 ? `x${toSup(deg)}` : `${abs}x${toSup(deg)}`;
         return { sign: sign, body: body, abs: abs, coeff: coeff, deg: deg };
+      }
+
+      function formatSignedTerm(coeff, deg) {
+        const term = formatTerm(coeff, deg);
+        return term ? (coeff < 0 ? term.sign + term.body : term.body) : "0";
       }
 
       // coeffsByDeg is an array indexed by degree: [c0, c1, c2, c3, c4]
@@ -1603,10 +1626,10 @@
       }
 
       function getDegree(coeffsByDeg) {
-        for (let d = coeffsByDeg.length - 1; d >= 1; d--) {
+        for (let d = coeffsByDeg.length - 1; d >= 0; d--) {
           if ((coeffsByDeg[d] || 0) !== 0) return d;
         }
-        return 0;
+        return null;
       }
 
       function gcdInt(a, b) {
@@ -1683,12 +1706,12 @@
           leftStr = formatPolyFromCoeffs([st.a0, st.a1]);
           rightStr = formatPolyFromCoeffs([st.b0, st.b1]);
           const rowTerms = [
-            { coeff: st.a1, deg: 1, label: formatTerm(st.a1, 1).body || "0" },
-            { coeff: st.a0, deg: 0, label: formatTerm(st.a0, 0).body || "0" }
+            { coeff: st.a1, deg: 1, label: formatSignedTerm(st.a1, 1) },
+            { coeff: st.a0, deg: 0, label: formatSignedTerm(st.a0, 0) }
           ];
           const colTerms = [
-            { coeff: st.b1, deg: 1, label: formatTerm(st.b1, 1).body || "0" },
-            { coeff: st.b0, deg: 0, label: formatTerm(st.b0, 0).body || "0" }
+            { coeff: st.b1, deg: 1, label: formatSignedTerm(st.b1, 1) },
+            { coeff: st.b0, deg: 0, label: formatSignedTerm(st.b0, 0) }
           ];
 
           rowTerms.forEach(function (rt) {
@@ -1696,8 +1719,7 @@
               const pCoeff = rt.coeff * ct.coeff;
               const pDeg = rt.deg + ct.deg;
               coeffs[pDeg] = (coeffs[pDeg] || 0) + pCoeff;
-              const item = formatTerm(pCoeff, pDeg);
-              const expr = item ? (pCoeff < 0 ? "−" + item.body : item.body) : "0";
+              const expr = formatSignedTerm(pCoeff, pDeg);
               partials.push({
                 pairLabel: `(${rt.label})·(${ct.label})`,
                 coeff: pCoeff,
@@ -1707,19 +1729,18 @@
             });
           });
         } else {
-          leftStr = formatTerm(st.mk, st.mp) ? (st.mk < 0 ? "−" + formatTerm(st.mk, st.mp).body : formatTerm(st.mk, st.mp).body) : "0";
+          leftStr = formatSignedTerm(st.mk, st.mp);
           rightStr = formatPolyFromCoeffs([st.t0, st.t1, st.t2]);
           const triTerms = [
-            { coeff: st.t2, deg: 2, label: formatTerm(st.t2, 2).body || "0" },
-            { coeff: st.t1, deg: 1, label: formatTerm(st.t1, 1).body || "0" },
-            { coeff: st.t0, deg: 0, label: formatTerm(st.t0, 0).body || "0" }
+            { coeff: st.t2, deg: 2, label: formatSignedTerm(st.t2, 2) },
+            { coeff: st.t1, deg: 1, label: formatSignedTerm(st.t1, 1) },
+            { coeff: st.t0, deg: 0, label: formatSignedTerm(st.t0, 0) }
           ];
           triTerms.forEach(function (tt) {
             const pCoeff = st.mk * tt.coeff;
             const pDeg = st.mp + tt.deg;
             coeffs[pDeg] = (coeffs[pDeg] || 0) + pCoeff;
-            const item = formatTerm(pCoeff, pDeg);
-            const expr = item ? (pCoeff < 0 ? "−" + item.body : item.body) : "0";
+            const expr = formatSignedTerm(pCoeff, pDeg);
             partials.push({
               pairLabel: `(${leftStr})·(${tt.label})`,
               coeff: pCoeff,
@@ -1837,7 +1858,7 @@
         const stages = [
           { title: t.flowRaw, body: calc.partials.map(function (p) { return p.expr; }).join("  "), stroke: "#2563eb" },
           { title: t.flowStd, body: calc.stdStr, stroke: "#0d9488" },
-          { title: `${t.degLabel}: ${calc.deg}`, body: `x = ${calc.xFrac.n} / ${calc.xFrac.d}  ⇒  ${calc.evalFrac.n} / ${calc.evalFrac.d}`, stroke: "#f59e0b" }
+          { title: `${t.degLabel}: ${calc.deg ?? t.undefinedDegree}`, body: `x = ${calc.xFrac.n} / ${calc.xFrac.d}  ⇒  ${calc.evalFrac.n} / ${calc.evalFrac.d}`, stroke: "#f59e0b" }
         ];
 
         stages.forEach(function (stItem, idx) {
@@ -1863,7 +1884,7 @@
             x: x0 + 117, y: 142, fill: mutedCol,
             "font-size": 12, "font-weight": 700, "text-anchor": "middle"
           });
-          sub.textContent = `${t.degLabel}: ${calc.deg}`;
+          sub.textContent = `${t.degLabel}: ${calc.deg ?? t.undefinedDegree}`;
 
           gFlow.append(h, v, sub);
         });
@@ -1994,6 +2015,7 @@
       function renderAll(doSync) {
         if (doSync !== false) syncInputs();
         const calc = computeMultiplication(state);
+        KAAFactoryC.render("025", calc, lang);
         const t = TEXTS[lang] || TEXTS.kaa;
 
         const hero = document.getElementById("heroProductExpr");
@@ -2011,7 +2033,7 @@
         if (pCount) pCount.textContent = `${calc.partials.length} terms`;
 
         const degBadge = document.getElementById("degreeResultBadge");
-        if (degBadge) degBadge.textContent = `${t.degLabel}: ${calc.deg}`;
+        if (degBadge) degBadge.textContent = `${t.degLabel}: ${calc.deg ?? t.undefinedDegree}`;
 
         const flowRaw = document.getElementById("flowRawVal");
         if (flowRaw) flowRaw.textContent = calc.partials.map(function (p) { return p.expr; }).join(" ");
