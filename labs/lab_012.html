@@ -1033,6 +1033,18 @@
     }
   }
 </style>
+<style id="kaa-factory-a-css">#kaa-factory-a{margin:12px 0;padding:12px;border:1px solid #94A3B8;border-radius:14px;color:inherit}#kaa-factory-a summary{cursor:pointer;font-weight:700}#kaa-factory-a .kfa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px}#kaa-factory-a .kfa-grid>div{text-align:center}#kaa-factory-a svg{display:block;width:100%;max-height:100px}#kaa-factory-a .kfa-frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;padding:0 4px}#kaa-factory-a .kfa-frac>span:first-child{border-bottom:1px solid currentColor}
+</style>
+<script>(function(root){'use strict';
+const labels={kaa:['Qosımsha vizual model','Kórsetilgen úlesler','Dáslepki','Keńeytilgen'],uz:['Qo‘shimcha vizual model','Ko‘rsatilgan ulushlar','Dastlabki','Kengaytirilgan'],ru:['Дополнительная модель','Показанные доли','Исходная','Расширенная']};
+function model(id,s){const {a,b,k,animStep}=s;if(id==='014'){const m=Math.max(1,Math.min(k,animStep));return {a,b,m,n:a*m,d:b*m};}const n=id==='013'?k*b+a:a;return {n,b,shown:Math.max(0,Math.min(n,animStep)),wholes:Math.max(1,Math.ceil(n/b))};}
+const frac=(a,b)=>`<span class="kfa-frac"><span>${a}</span><span>${b}</span></span>`;
+function strip(a,b){return `<svg viewBox="0 0 480 48" aria-hidden="true">${Array.from({length:b},(_,i)=>`<rect x="${i*480/b}" y="3" width="${480/b}" height="42" fill="${i<a?'#0D9488':'#CBD5E1'}" stroke="#64748B"/>`).join('')}</svg>`;}
+function pizza(a,b){return `<svg viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:b},(_,i)=>{const p=t=>[50+43*Math.cos(t),50+43*Math.sin(t)].join(' '),t=i*2*Math.PI/b-Math.PI/2,u=t+2*Math.PI/b;return `<path d="M50 50 L${p(t)} A43 43 0 0 1 ${p(u)} Z" fill="${i<a?'#F5BE63':'#CBD5E1'}" stroke="#956749" stroke-width="1.5"/>`;}).join('')}</svg>`;}
+function render(id,s){const el=document.getElementById('kaa-factory-a');if(!el)return;const l=labels[s.lang]||labels.kaa,m=model(id,s);el.querySelector('summary').textContent=l[0];const body=el.querySelector('.kfa-content');if(id==='014'){body.innerHTML=`<p>${l[2]} ${frac(m.a,m.b)}</p>${strip(m.a,m.b)}<p>${l[3]} ${frac(m.n,m.d)}</p>${strip(m.n,m.d)}`;}else{body.innerHTML=`<p>${l[1]}: ${frac(m.shown,m.b)} · ${m.shown} → ${m.n}</p><div class="kfa-grid">${Array.from({length:m.wholes},(_,j)=>{const count=Math.max(0,Math.min(m.b,m.shown-j*m.b));return `<div>${pizza(count,m.b)}${frac(count,m.b)}</div>`;}).join('')}</div>`;}}
+root.KAAFactoryA=Object.freeze({model,render});if(typeof module==='object')module.exports=root.KAAFactoryA;
+})(globalThis);
+</script>
 </head>
 <body>
   <div class="kaalab-standalone-shell" id="appShell">
@@ -1179,7 +1191,7 @@
             <div class="model-switcher" role="group" aria-label="Visual Model">
               <button type="button" class="model-tab" data-model="ruler" aria-pressed="true" data-i18n="modelRuler">📏 1 birlik shegarası</button>
               <button type="button" class="model-tab" data-model="circle" aria-pressed="false" data-i18n="modelCircle">🍕 Pútinler hám bólekler</button>
-              <button type="button" class="model-tab" data-model="line" aria-pressed="false" data-i18n="modelLine">📐 San kósheri [0..3]</button>
+              <button type="button" class="model-tab" data-model="line" aria-pressed="false" data-i18n="modelLine">📐 San kósheri</button>
             </div>
 
             <!-- Interactive SVG Stage -->
@@ -1188,7 +1200,8 @@
               <svg id="fractionSvg" viewBox="0 0 680 315" role="img" aria-label="Durıs hám nadurıs bólshekler modeli"></svg>
             </div>
 
-            <!-- Media Timeline & Animation Player -->
+            <details id="kaa-factory-a"><summary></summary><div class="kfa-content"></div></details>
+<!-- Media Timeline & Animation Player -->
             <div class="media-bar" style="margin-top:0.75rem;">
               <div class="media-top-row">
                 <div class="media-controls">
@@ -1380,7 +1393,7 @@
           presetsLabel: "Kategoriya boyınsha úlgiler:",
           modelRuler: "📏 1 birlik shegarası",
           modelCircle: "🍕 Pútinler hám bólekler",
-          modelLine: "📐 San kósheri [0..3]",
+          modelLine: "📐 San kósheri",
           stageHint: "Bóleklerge tikkeley basıp alımdı ózgertiń yamasa animaciya pleyeri menen 1 pútinnen ótiwdi baqlań!",
           playAnim: "▶ Animaciya",
           pauseAnim: "⏸ Toqtatıw",
@@ -1483,7 +1496,7 @@
           presetsLabel: "Kategoriya bo‘yicha namunalar:",
           modelRuler: "📏 1 birlik chegarasi",
           modelCircle: "🍕 Butunlar va bo‘laklar",
-          modelLine: "📐 Son o‘qi [0..3]",
+          modelLine: "📐 Son o‘qi",
           stageHint: "Bo‘laklarga bevosita bosib suratni o‘zgartiring yoki animatsiya pleyeri bilan 1 butundan o‘tishni kuzating!",
           playAnim: "▶ Animatsiya",
           pauseAnim: "⏸ To‘xtatish",
@@ -1586,7 +1599,7 @@
           presetsLabel: "Примеры по категориям:",
           modelRuler: "📏 Граница 1 единицы",
           modelCircle: "🍕 Целые и доли",
-          modelLine: "📐 Числовой луч [0..3]",
+          modelLine: "📐 Числовой луч",
           stageHint: "Нажимайте на доли для изменения числителя или включите анимацию перехода через 1 целое!",
           playAnim: "▶ Анимация",
           pauseAnim: "⏸ Пауза",
@@ -1753,6 +1766,7 @@
          4. SVG VISUALIZATION ENGINE (Unit Threshold Ruler, Circles, Number Line)
          ======================================================================== */
       function renderSvgStage() {
+        KAAFactoryA.render("012", state);
         const svg = $("fractionSvg");
         const dict = I18N[state.lang];
         const { a, b, animStep, model, theme } = state;
@@ -1793,9 +1807,10 @@
         defs.appendChild(gAmber);
         svg.appendChild(defs);
 
-        const wholesCapacity = Math.max(1, Math.min(3, Math.ceil(Math.max(a, b) / b)));
+        const extent = Math.max(3, Math.ceil(a / b));
 
         if (model === "ruler") {
+          const wholesCapacity = Math.min(3, Math.max(1, Math.ceil(a / b)));
           // MODEL 1: 1-Unit Threshold Comparison Bar (0 to wholesCapacity)
           const marginX = 48;
           const totalW = 584;
@@ -1938,14 +1953,16 @@
             svg.appendChild(z2);
           }
         } else if (model === "circle") {
-          // MODEL 2: Multiple Wholes & Remainder Circles (1 to 3 circles)
-          const count = wholesCapacity;
-          const r = count === 1 ? 114 : (count === 2 ? 96 : 78);
-          const spacing = 680 / (count + 1);
+          // MODEL 2: Multiple Wholes & Remainder Circles
+          const columns = Math.min(extent, 4);
+          const rows = Math.ceil(extent / columns);
+          const spacing = 680 / (columns + 1);
+          const rowHeight = 300 / rows;
+          const r = Math.min(78, spacing / 2 - 11, rowHeight / 2 - 19);
 
-          for (let wIdx = 0; wIdx < count; wIdx++) {
-            const cx = spacing * (wIdx + 1);
-            const cy = 152;
+          for (let wIdx = 0; wIdx < extent; wIdx++) {
+            const cx = spacing * (wIdx % columns + 1);
+            const cy = rows === 1 ? 152 : (Math.floor(wIdx / columns) + 0.5) * rowHeight - 8;
             const offsetIdx = wIdx * b;
             const filledInThisWhole = Math.max(0, Math.min(b, shownA - offsetIdx));
             const isCompleteWhole = filledInThisWhole === b;
@@ -2006,7 +2023,7 @@
             // Caption below circle
             const cap = createEl("text", {
               x: cx,
-              y: cy + r + 26,
+              y: cy + r + (rows === 1 ? 26 : 17),
               "text-anchor": "middle",
               fill: isCompleteWhole ? "#0D9488" : textCol,
               "font-size": "14",
@@ -2016,12 +2033,11 @@
             svg.appendChild(cap);
           }
         } else {
-          // MODEL 3: Number Line [0..3] showing Proper [0, 1) vs Improper [1, 3]
-          const maxWhole = 3;
+          // MODEL 3: Number Line with proper and improper fraction zones
           const startX = 56;
           const endX = 624;
           const lineY = 185;
-          const totalTicks = b * maxWhole;
+          const totalTicks = b * extent;
           const stepPx = (endX - startX) / totalTicks;
           const oneX = startX + b * stepPx;
 
@@ -2035,7 +2051,7 @@
             fill: isDark ? "rgba(37,99,235,0.12)" : "rgba(37,99,235,0.07)"
           }));
 
-          // Improper zone highlight [1, 3]
+          // Improper zone highlight [1, extent]
           svg.appendChild(createEl("rect", {
             x: oneX,
             y: lineY - 26,
@@ -2070,8 +2086,9 @@
             }));
           }
 
-          // Ticks & Interactive Targets
-          for (let t = 0; t <= Math.min(totalTicks, 24); t++) {
+          // Draw the full axis. Keep hit targets within the numerator input range.
+          const maxNumerator = Number($("numRange").max);
+          for (let t = 0; t <= totalTicks; t++) {
             const tx = startX + t * stepPx;
             const isMajor = (t % b === 0);
             const tickH = isMajor ? 20 : 10;
@@ -2098,6 +2115,7 @@
               svg.appendChild(lbl);
             }
 
+            if (t > maxNumerator) continue;
             const hit = createEl("circle", {
               cx: tx.toFixed(1),
               cy: lineY,
