@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| Browser tab logo | Owner review | Codex / `codex/mathkaa-favicon` | Use the official SVG favicon at the GitHub Pages project path. |
 | LAB-ADAPT-002 | PR review | Codex / `codex/lab-adapt-002` | Supplemental models for LAB-007–010. Existing engine and host contracts preserved. LAB-009 GCD definitions checked in KAA, UZ and RU after the wording correction. |
 | LAB-ADAPT-PILOT v0.2 | Owner review | Codex / `antigravity/lab-adapt-pilot-v02` | Adaptive object grouping in LAB-006 and four fraction models in LAB-011. Pilot QA covered 143 fraction pairs per model, 4,004 rendered animation states, canonical routes and host returns. |
 | SAB-RELEASE-001 (SAB-020 `v0.5.9`) | Release candidate ready | Antigravity / `antigravity/sab-release-001-v059` | Publication-safe `KAASabaq v0.5.9` engine, Ch 07–13 models (`46` specs), focused player, `C10–C19` & `28`-slide schema, `uniqueItems`, `slideId:itemId` restore, `UIX-001`..`005`; restricted textbook content excluded (`manifest.json` empty). |
