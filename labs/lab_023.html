@@ -737,6 +737,21 @@
     }
   }
 </style>
+<style>#kaa-factory-c{margin:12px 0;padding:14px;border:1px solid #94a3b8;border-radius:12px;max-width:100%;box-sizing:border-box}#kaa-factory-c summary{font-weight:700;cursor:pointer}#kaa-factory-c .kc-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#kaa-factory-c .kc-tile{padding:7px 10px;border-radius:5px;background:#2563eb;color:white;min-width:28px;text-align:center}#kaa-factory-c .kc-neg{background:#f59e0b;color:#0f172a}#kaa-factory-c .kc-zero{background:#64748b}#kaa-factory-c .kc-cancel{opacity:.45;text-decoration:line-through}#kaa-factory-c .kc-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}#kaa-factory-c .kc-frac span:first-child{border-bottom:1px solid currentColor}#kaa-factory-c table{width:100%;border-collapse:collapse}#kaa-factory-c td,#kaa-factory-c th{padding:6px;border:1px solid #94a3b8;text-align:center}
+</style>
+<script>(function(root){'use strict';
+const labels={kaa:['Qosımsha vizual model','Nátiyje','Oń','Teris','Qısqarǵan jup','Dáreje','Koefficient'],uz:['Qo‘shimcha vizual model','Natija','Musbat','Manfiy','Qisqargan juft','Daraja','Koeffitsiyent'],ru:['Дополнительная модель','Результат','Положительные','Отрицательные','Сокращённые пары','Степень','Коэффициент']};
+const anchors={'021':'boxBlocksSvg','022':'tilesSvg','023':'factorTileSvg','024':'tilesBoardSvg','025':'areaGridSvg'};
+const frac=(n,d)=>`<span class="kc-frac"><span>${n}</span><span>${d}</span></span>`;
+const term=(c,d)=>c===0?'0':`${c}${d===0?'':d===1?'x':'x'+['⁰','¹','²','³','⁴'][d]}`;
+function pairs(a,b){return {cancel:a*b<0?Math.min(Math.abs(a),Math.abs(b)):0,sum:a+b};}
+function tiles(v,label,cancel=0){return Array.from({length:Math.abs(v)},(_,i)=>`<span class="kc-tile ${v<0?'kc-neg':''} ${i<cancel?'kc-cancel':''}">${v<0?'−':'+'}${label}</span>`).join('')||'<span class="kc-tile kc-zero">0</span>';}
+function row(a,b,label,l){const p=pairs(a,b);return `<div class="kc-row">${tiles(a,label,p.cancel)} + ${tiles(b,label,p.cancel)}</div><div>${l[4]}: ${p.cancel}</div><div class="kc-row">${l[1]}: ${tiles(p.sum,label)}</div>`;}
+function content(id,m,lang){const l=labels[lang]||labels.kaa;switch(id){case '021':return `<p>y = ${frac(`(${m.a}+${m.c})·(${m.x})+(${m.b})`,m.d)} = ${frac(m.numVal,m.d)}</p><div class="kc-row">${tiles(m.a,'x')} + ${tiles(m.c,'x')} + ${tiles(m.b,'1')}</div>`;case '022':return row(m.a,m.c,'x',l)+row(m.b,m.d,'1',l)+`<p>${l[1]}: ${m.coeffX}x + (${m.constSum})</p>`;case '023':return `<p>(${m.c})·(${m.d}) = ${m.prodCoeff}</p><div class="kc-row">${m.p?tiles(m.p,'x'):''}${m.r?tiles(m.r,'x'):''}</div><div class="kc-row">${m.q?tiles(m.q,'y'):''}${m.s?tiles(m.s,'y'):''}</div><p>${m.prodCoeff===0?'0':`${m.prodCoeff}x<sup>${m.prodP}</sup>y<sup>${m.prodQ}</sup>`}</p>`;case '024':return m.op==='mul'?`<p>(${m.a1}x + (${m.a0})) · (${m.b1}x + (${m.b0}))</p><p>${m.r2}x² + (${m.r1})x + (${m.r0})</p>`:row(m.a2,m.subQ2,'x²',l)+row(m.a1,m.subQ1,'x',l)+row(m.a0,m.subQ0,'1',l);case '025':return `<table><thead><tr><th>${l[5]}</th><th>${l[6]}</th></tr></thead><tbody>${m.partials.map(p=>`<tr><td>${p.deg}</td><td>${p.coeff}</td></tr>`).join('')}</tbody></table><div class="kc-row">${m.coeffs.map((c,d)=>`<span class="kc-tile ${c<0?'kc-neg':c===0?'kc-zero':''}">${term(c,d)}</span>`).join('')}</div>`;default:throw Error('unknown lab');}}
+function render(id,m,lang){const anchor=document.getElementById(anchors[id]);if(!anchor)return;let el=document.getElementById('kaa-factory-c');if(!el){el=document.createElement('details');el.id='kaa-factory-c';el.innerHTML='<summary></summary><div></div>';anchor.insertAdjacentElement('afterend',el);}el.firstElementChild.textContent=(labels[lang]||labels.kaa)[0];el.lastElementChild.innerHTML=content(id,m,lang);}
+const api={pairs,content,render};if(typeof module==='object')module.exports=api;else root.KAAFactoryC=api;
+})(typeof window==='undefined'?globalThis:window);
+</script>
 </head>
 <body>
   <div class="lab-shell" id="labShell">
@@ -1129,6 +1144,7 @@
           statProd: "Kóbeymesi M₁ · M₂",
           statRecip: "Keri dáreje (1 / xᵖ)",
           degreeLabel: "Dárejesi",
+          undefinedDegree: "anıqlanbaǵan",
           stepNames: [
             "1-qádem: Koeffitsient hám hárip bólegi",
             "2-qádem: Qaytalalanıwshı kóbeytiwshiler",
@@ -1204,6 +1220,7 @@
           statProd: "Ko‘paytmasi M₁ · M₂",
           statRecip: "Teskari daraja (1 / xᵖ)",
           degreeLabel: "Darajasi",
+          undefinedDegree: "aniqlanmagan",
           stepNames: [
             "1-qadam: Koeffitsiyent va harf qismi",
             "2-qadam: Takroriy ko‘paytuvchilar",
@@ -1279,6 +1296,7 @@
           statProd: "Произведение M₁ · M₂",
           statRecip: "Обратная степень (1 / xᵖ)",
           degreeLabel: "Степень",
+          undefinedDegree: "не определена",
           stepNames: [
             "Шаг 1: Коэффициент и буквенная часть",
             "Шаг 2: Повторяющиеся множители",
@@ -1405,15 +1423,15 @@
       function computeMonomials(st) {
         const m1Str = formatMonomial(st.c, st.p, st.q);
         const m2Str = formatMonomial(st.d, st.r, st.s);
-        const deg1 = st.p + st.q;
-        const deg2 = st.r + st.s;
+        const deg1 = st.c === 0 ? null : st.p + st.q;
+        const deg2 = st.d === 0 ? null : st.r + st.s;
         const isLike = (st.p === st.r) && (st.q === st.s) && st.c !== 0 && st.d !== 0;
 
         const prodCoeff = st.c * st.d;
         const prodP = st.p + st.r;
         const prodQ = st.q + st.s;
         const prodStr = formatMonomial(prodCoeff, prodP, prodQ);
-        const prodDeg = prodP + prodQ;
+        const prodDeg = prodCoeff === 0 ? null : prodP + prodQ;
 
         return {
           c: st.c, p: st.p, q: st.q,
@@ -1461,7 +1479,7 @@
         const topLbl = svgEl("text", {
           x: 20, y: 26, fill: textCol, "font-size": 13, "font-weight": 800
         });
-        topLbl.textContent = `M₁ = ${m.m1Str}   (${t.degreeLabel}: ${m.deg1})`;
+        topLbl.textContent = `M₁ = ${m.m1Str}   (${t.degreeLabel}: ${m.deg1 ?? t.undefinedDegree})`;
         svg.appendChild(topLbl);
 
         // Coefficient block
@@ -1507,7 +1525,7 @@
         const foot = svgEl("text", {
           x: 20, y: 162, fill: mutedCol, "font-size": 13, "font-weight": 750
         });
-        foot.textContent = `${t.legCoeff}: ${m.c}  |  ${t.legX}: ${m.p}  |  ${t.legY}: ${m.q}  |  ${t.degreeLabel}: ${m.p} + ${m.q} = ${m.deg1}`;
+        foot.textContent = `${t.legCoeff}: ${m.c}  |  ${t.legX}: ${m.p}  |  ${t.legY}: ${m.q}  |  ${t.degreeLabel}: ${m.deg1 === null ? t.undefinedDegree : `${m.p} + ${m.q} = ${m.deg1}`}`;
         svg.appendChild(foot);
       }
 
@@ -1535,7 +1553,7 @@
         const vM1 = svgEl("text", { x: 132, y: 98, fill: textCol, "font-size": 24, "font-weight": 900, "text-anchor": "middle" });
         vM1.textContent = m.m1Str;
         const dM1 = svgEl("text", { x: 132, y: 135, fill: mutedCol, "font-size": 13, "font-weight": 750, "text-anchor": "middle" });
-        dM1.textContent = `x${toSup(m.p)} y${toSup(m.q)}  ·  ${t.degreeLabel} ${m.deg1}`;
+        dM1.textContent = `x${toSup(m.p)} y${toSup(m.q)}  ·  ${t.degreeLabel} ${m.deg1 ?? t.undefinedDegree}`;
         gCards.append(tM1, vM1, dM1);
 
         // Card 2: M2
@@ -1561,7 +1579,7 @@
         const vPr = svgEl("text", { x: 627, y: 98, fill: textCol, "font-size": 24, "font-weight": 900, "text-anchor": "middle" });
         vPr.textContent = m.prodStr;
         const dPr = svgEl("text", { x: 627, y: 135, fill: mutedCol, "font-size": 13, "font-weight": 750, "text-anchor": "middle" });
-        dPr.textContent = `${t.degreeLabel}: ${m.prodDeg}`;
+        dPr.textContent = `${t.degreeLabel}: ${m.prodDeg ?? t.undefinedDegree}`;
         gCards.append(tPr, vPr, dPr);
       }
 
@@ -1628,7 +1646,7 @@
           } else if (stepIdx === 2) {
             formEl.textContent = `M₁ = ${m.m1Str}`;
           } else {
-            formEl.textContent = `${t.degreeLabel}: ${m.deg1}  ·  ${m.isLike ? t.likeYes : t.likeNo}`;
+            formEl.textContent = `${t.degreeLabel}: ${m.deg1 ?? t.undefinedDegree}  ·  ${m.isLike ? t.likeYes : t.likeNo}`;
           }
         }
 
@@ -1662,6 +1680,7 @@
       function renderAll(doSync) {
         if (doSync !== false) syncInputs();
         const m = computeMonomials(state);
+        KAAFactoryC.render("023", m, lang);
         const t = TEXTS[lang] || TEXTS.kaa;
 
         const heroExpr = document.getElementById("monomialHeroExpr");
@@ -1671,12 +1690,14 @@
           s.textContent = `M₁ = ${m.m1Str}`;
           heroExpr.appendChild(s);
           if (m.c < 0) {
-            heroExpr.appendChild(buildFractionEl("1", formatMonomial(Math.abs(m.c), m.p, m.q) || "1", "reciprocal"));
+            const reciprocal = document.createElement("span");
+            reciprocal.append(buildFractionEl("1", "M₁"), " = ", buildFractionEl("1", m.m1Str));
+            heroExpr.appendChild(reciprocal);
           }
         }
 
         const degPill = document.getElementById("degreeHeroPill");
-        if (degPill) degPill.textContent = `${t.degreeLabel}: ${m.deg1}`;
+        if (degPill) degPill.textContent = `${t.degreeLabel}: ${m.deg1 ?? t.undefinedDegree}`;
 
         const stdBadge = document.getElementById("stdFormBadge");
         if (stdBadge) stdBadge.textContent = m.m1Str;
@@ -1991,7 +2012,8 @@
 
         document.getElementById("recordTrialBtn").addEventListener("click", function () {
           const m = computeMonomials(state);
-          trials.unshift(`M₁ = ${m.m1Str} (deg ${m.deg1}), M₂ = ${m.m2Str} (deg ${m.deg2}) · M₁·M₂ = ${m.prodStr}`);
+          const t = TEXTS[lang] || TEXTS.kaa;
+          trials.unshift(`M₁ = ${m.m1Str} (deg ${m.deg1 ?? t.undefinedDegree}), M₂ = ${m.m2Str} (deg ${m.deg2 ?? t.undefinedDegree}) · M₁·M₂ = ${m.prodStr}`);
           renderTrials();
           SoundFX.ok();
         });

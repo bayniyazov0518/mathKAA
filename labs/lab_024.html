@@ -821,6 +821,21 @@
     }
   }
 </style>
+<style>#kaa-factory-c{margin:12px 0;padding:14px;border:1px solid #94a3b8;border-radius:12px;max-width:100%;box-sizing:border-box}#kaa-factory-c summary{font-weight:700;cursor:pointer}#kaa-factory-c .kc-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#kaa-factory-c .kc-tile{padding:7px 10px;border-radius:5px;background:#2563eb;color:white;min-width:28px;text-align:center}#kaa-factory-c .kc-neg{background:#f59e0b;color:#0f172a}#kaa-factory-c .kc-zero{background:#64748b}#kaa-factory-c .kc-cancel{opacity:.45;text-decoration:line-through}#kaa-factory-c .kc-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}#kaa-factory-c .kc-frac span:first-child{border-bottom:1px solid currentColor}#kaa-factory-c table{width:100%;border-collapse:collapse}#kaa-factory-c td,#kaa-factory-c th{padding:6px;border:1px solid #94a3b8;text-align:center}
+</style>
+<script>(function(root){'use strict';
+const labels={kaa:['Qosımsha vizual model','Nátiyje','Oń','Teris','Qısqarǵan jup','Dáreje','Koefficient'],uz:['Qo‘shimcha vizual model','Natija','Musbat','Manfiy','Qisqargan juft','Daraja','Koeffitsiyent'],ru:['Дополнительная модель','Результат','Положительные','Отрицательные','Сокращённые пары','Степень','Коэффициент']};
+const anchors={'021':'boxBlocksSvg','022':'tilesSvg','023':'factorTileSvg','024':'tilesBoardSvg','025':'areaGridSvg'};
+const frac=(n,d)=>`<span class="kc-frac"><span>${n}</span><span>${d}</span></span>`;
+const term=(c,d)=>c===0?'0':`${c}${d===0?'':d===1?'x':'x'+['⁰','¹','²','³','⁴'][d]}`;
+function pairs(a,b){return {cancel:a*b<0?Math.min(Math.abs(a),Math.abs(b)):0,sum:a+b};}
+function tiles(v,label,cancel=0){return Array.from({length:Math.abs(v)},(_,i)=>`<span class="kc-tile ${v<0?'kc-neg':''} ${i<cancel?'kc-cancel':''}">${v<0?'−':'+'}${label}</span>`).join('')||'<span class="kc-tile kc-zero">0</span>';}
+function row(a,b,label,l){const p=pairs(a,b);return `<div class="kc-row">${tiles(a,label,p.cancel)} + ${tiles(b,label,p.cancel)}</div><div>${l[4]}: ${p.cancel}</div><div class="kc-row">${l[1]}: ${tiles(p.sum,label)}</div>`;}
+function content(id,m,lang){const l=labels[lang]||labels.kaa;switch(id){case '021':return `<p>y = ${frac(`(${m.a}+${m.c})·(${m.x})+(${m.b})`,m.d)} = ${frac(m.numVal,m.d)}</p><div class="kc-row">${tiles(m.a,'x')} + ${tiles(m.c,'x')} + ${tiles(m.b,'1')}</div>`;case '022':return row(m.a,m.c,'x',l)+row(m.b,m.d,'1',l)+`<p>${l[1]}: ${m.coeffX}x + (${m.constSum})</p>`;case '023':return `<p>(${m.c})·(${m.d}) = ${m.prodCoeff}</p><div class="kc-row">${m.p?tiles(m.p,'x'):''}${m.r?tiles(m.r,'x'):''}</div><div class="kc-row">${m.q?tiles(m.q,'y'):''}${m.s?tiles(m.s,'y'):''}</div><p>${m.prodCoeff===0?'0':`${m.prodCoeff}x<sup>${m.prodP}</sup>y<sup>${m.prodQ}</sup>`}</p>`;case '024':return m.op==='mul'?`<p>(${m.a1}x + (${m.a0})) · (${m.b1}x + (${m.b0}))</p><p>${m.r2}x² + (${m.r1})x + (${m.r0})</p>`:row(m.a2,m.subQ2,'x²',l)+row(m.a1,m.subQ1,'x',l)+row(m.a0,m.subQ0,'1',l);case '025':return `<table><thead><tr><th>${l[5]}</th><th>${l[6]}</th></tr></thead><tbody>${m.partials.map(p=>`<tr><td>${p.deg}</td><td>${p.coeff}</td></tr>`).join('')}</tbody></table><div class="kc-row">${m.coeffs.map((c,d)=>`<span class="kc-tile ${c<0?'kc-neg':c===0?'kc-zero':''}">${term(c,d)}</span>`).join('')}</div>`;default:throw Error('unknown lab');}}
+function render(id,m,lang){const anchor=document.getElementById(anchors[id]);if(!anchor)return;let el=document.getElementById('kaa-factory-c');if(!el){el=document.createElement('details');el.id='kaa-factory-c';el.innerHTML='<summary></summary><div></div>';anchor.insertAdjacentElement('afterend',el);}el.firstElementChild.textContent=(labels[lang]||labels.kaa)[0];el.lastElementChild.innerHTML=content(id,m,lang);}
+const api={pairs,content,render};if(typeof module==='object')module.exports=api;else root.KAAFactoryC=api;
+})(typeof window==='undefined'?globalThis:window);
+</script>
 </head>
 <body>
   <div class="lab-shell" id="labShell">
@@ -1228,6 +1243,7 @@
           modeSub: "− Alıw (Q tańbaları ózgeredi)",
           modeMul: "× Kóbeytiw",
           degPrefix: "deg",
+          undefinedDegree: "anıqlanbaǵan",
           stepNames: [
             "1-qádem: Kóp aǵzalılardı jazıw",
             "2-qádem: Qawsılardı ashıw / tańba",
@@ -1308,6 +1324,7 @@
           modeSub: "− Ayirish (Q ishoralari o‘zgaradi)",
           modeMul: "× Ko‘paytirish",
           degPrefix: "daraja",
+          undefinedDegree: "aniqlanmagan",
           stepNames: [
             "1-qadam: Ko‘phadlarni yozish",
             "2-qadam: Qavslarni ochish / ishora",
@@ -1388,6 +1405,7 @@
           modeSub: "− Вычитание (знаки Q меняются)",
           modeMul: "× Умножение",
           degPrefix: "степень",
+          undefinedDegree: "не определена",
           stepNames: [
             "Шаг 1: Запись многочленов",
             "Шаг 2: Раскрытие скобок / знак",
@@ -1497,7 +1515,7 @@
       function polyDegree(c2, c1, c0) {
         if (c2 !== 0) return 2;
         if (c1 !== 0) return 1;
-        return 0;
+        return c0 !== 0 ? 0 : null;
       }
 
       function buildFrac(numStr, denStr, aria) {
@@ -1535,30 +1553,30 @@
       }
 
       function computeSystem(st) {
-        const pStr = formatPoly(st.a2, st.a1, st.a0);
-        const qStr = formatPoly(st.b2, st.b1, st.b0);
-        const degP = polyDegree(st.a2, st.a1, st.a0);
-        const degQ = polyDegree(st.b2, st.b1, st.b0);
+        const linearOnly = st.op === "mul";
+        const a2 = linearOnly ? 0 : st.a2;
+        const b2 = linearOnly ? 0 : st.b2;
+        const pStr = formatPoly(a2, st.a1, st.a0);
+        const qStr = formatPoly(b2, st.b1, st.b0);
+        const degP = polyDegree(a2, st.a1, st.a0);
+        const degQ = polyDegree(b2, st.b1, st.b0);
 
         let r2 = 0, r1 = 0, r0 = 0;
-        let subQ2 = st.b2, subQ1 = st.b1, subQ0 = st.b0;
+        let subQ2 = b2, subQ1 = st.b1, subQ0 = st.b0;
 
         if (st.op === "add") {
-          r2 = st.a2 + st.b2;
+          r2 = a2 + b2;
           r1 = st.a1 + st.b1;
           r0 = st.a0 + st.b0;
         } else if (st.op === "sub") {
-          subQ2 = -st.b2;
+          subQ2 = -b2;
           subQ1 = -st.b1;
           subQ0 = -st.b0;
-          r2 = st.a2 - st.b2;
+          r2 = a2 - b2;
           r1 = st.a1 - st.b1;
           r0 = st.a0 - st.b0;
         } else {
-          // For × (multiplication), in 7th grade classroom we either multiply linear/constant
-          // or show clean quadratic + linear + constant expansion of (a1*x + a0)*(b1*x + b0)
-          // while also supporting a2/b2 if set. Standard 7th grade (a1 x + a0)(b1 x + b0):
-          // (a1 x + a0)(b1 x + b0) = (a1*b1)x^2 + (a1*b0 + a0*b1)x + (a0*b0)
+          // Multiplication uses only the two linear factors.
           r2 = st.a1 * st.b1;
           r1 = st.a1 * st.b0 + st.a0 * st.b1;
           r0 = st.a0 * st.b0;
@@ -1569,8 +1587,8 @@
 
         return {
           op: st.op,
-          a2: st.a2, a1: st.a1, a0: st.a0,
-          b2: st.b2, b1: st.b1, b0: st.b0,
+          a2: a2, a1: st.a1, a0: st.a0,
+          b2: b2, b1: st.b1, b0: st.b0,
           subQ2: subQ2, subQ1: subQ1, subQ0: subQ0,
           r2: r2, r1: r1, r0: r0,
           pStr: pStr,
@@ -1665,12 +1683,12 @@
           drawRow(gQ, 86, `+Q(x) = ${sys.qStr}`, sys.b2, sys.b1, sys.b0, "#0d9488");
         }
 
-        drawRow(gR, 160, `${t.degPrefix} ${sys.degR}: ${sys.resStr}`, sys.r2, sys.r1, sys.r0, "#2563eb");
+        drawRow(gR, 160, `${t.degPrefix} ${sys.degR ?? t.undefinedDegree}: ${sys.resStr}`, sys.r2, sys.r1, sys.r0, "#2563eb");
 
         const note = elSvg("text", {
           x: 18, y: 238, fill: mutedCol, "font-size": 12, "font-weight": 700
         });
-        note.textContent = `P(x) = ${sys.pStr}  |  Q(x) = ${sys.qStr}  |  ${t.degPrefix}(P)=${sys.degP}, ${t.degPrefix}(Q)=${sys.degQ}, ${t.degPrefix}(${sys.resStr})=${sys.degR}`;
+        note.textContent = `P(x) = ${sys.pStr}  |  Q(x) = ${sys.qStr}  |  ${t.degPrefix}(P)=${sys.degP ?? t.undefinedDegree}, ${t.degPrefix}(Q)=${sys.degQ ?? t.undefinedDegree}, ${t.degPrefix}(${sys.resStr})=${sys.degR ?? t.undefinedDegree}`;
         svg.appendChild(note);
       }
 
@@ -1765,9 +1783,17 @@
           const rng = document.getElementById(k + "Range");
           const num = document.getElementById(k + "Num");
           const badge = document.getElementById(k + "Badge");
-          if (rng) rng.value = String(state[k]);
-          if (num) num.value = String(state[k]);
-          if (badge) badge.textContent = `${k} = ${state[k]}`;
+          const excluded = state.op === "mul" && (k === "a2" || k === "b2");
+          const value = excluded ? 0 : state[k];
+          if (rng) {
+            rng.disabled = excluded;
+            rng.value = String(value);
+          }
+          if (num) {
+            num.disabled = excluded;
+            num.value = String(value);
+          }
+          if (badge) badge.textContent = `${k} = ${value}`;
         });
 
         document.querySelectorAll("[data-op]").forEach(function (btn) {
@@ -1819,7 +1845,7 @@
           } else if (stepIdx === 2) {
             math.textContent = `[${sys.r2}x²] + [${sys.r1}x] + [${sys.r0}]`;
           } else {
-            math.textContent = `${sys.resStr}  (${t.degPrefix}: ${sys.degR})`;
+            math.textContent = `${sys.resStr}  (${t.degPrefix}: ${sys.degR ?? t.undefinedDegree})`;
           }
         }
 
@@ -1860,7 +1886,7 @@
         t3.append("x = ");
         t3.appendChild(buildFrac("1", "2", "1 over 2"));
         t3.append(" ⇒ ");
-        t3.append(lang === "ru" ? "Результат" : "Nátiyje");
+        t3.append(lang === "ru" ? "Результат" : lang === "uz" ? "Natija" : "Nátiyje");
         const v3 = document.createElement("div");
         v3.className = "eval-val";
         v3.appendChild(buildFrac(String(halfR.n), String(halfR.d), "Result at one half"));
@@ -1883,6 +1909,7 @@
       function renderAll(doSync) {
         if (doSync !== false) syncControls();
         const sys = computeSystem(state);
+        KAAFactoryC.render("024", sys, lang);
         const t = TEXTS[lang] || TEXTS.kaa;
 
         const hero = document.getElementById("heroExprText");
@@ -1901,7 +1928,7 @@
         const degRow = document.getElementById("degreeBadgesRow");
         if (degRow) {
           degRow.replaceChildren();
-          [`P: ${t.degPrefix} ${sys.degP}`, `Q: ${t.degPrefix} ${sys.degQ}`, `⇒ ${t.degPrefix} ${sys.degR}`].forEach(function (txt) {
+          [`P: ${t.degPrefix} ${sys.degP ?? t.undefinedDegree}`, `Q: ${t.degPrefix} ${sys.degQ ?? t.undefinedDegree}`, `⇒ ${t.degPrefix} ${sys.degR ?? t.undefinedDegree}`].forEach(function (txt) {
             const p = document.createElement("span");
             p.className = "degree-pill";
             p.textContent = txt;
@@ -2246,7 +2273,8 @@
 
         document.getElementById("logExpBtn").addEventListener("click", function () {
           const sys = computeSystem(state);
-          expLogs.unshift(`[${sys.op.toUpperCase()}] P=${sys.pStr}, Q=${sys.qStr} ⇒ ${sys.resStr} (deg ${sys.degR})`);
+          const t = TEXTS[lang] || TEXTS.kaa;
+          expLogs.unshift(`[${sys.op.toUpperCase()}] P=${sys.pStr}, Q=${sys.qStr} ⇒ ${sys.resStr} (deg ${sys.degR ?? t.undefinedDegree})`);
           renderLogs();
           SoundFX.ok();
         });
