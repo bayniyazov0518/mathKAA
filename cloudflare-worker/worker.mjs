@@ -16,8 +16,8 @@
  *   - Strict payload size limit (16 KB) & schema validation
  */
 
-const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
-const GEMINI_MODEL = 'gemini-helium';
+const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
+const DEFAULT_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -245,25 +245,19 @@ async function parseJsonBody(request) {
   }
 }
 
-function extractInteractionText(payload) {
+function extractGeminiText(payload) {
   if (!payload || typeof payload !== 'object') return '';
-  if (typeof payload.output_text === 'string' && payload.output_text.trim()) {
-    return payload.output_text.trim();
-  }
-  if (Array.isArray(payload.outputs)) {
-    const chunks = [];
-    for (const part of payload.outputs) {
-      if (part && typeof part.text === 'string') {
-        chunks.push(part.text);
-      } else if (part && Array.isArray(part.content)) {
-        for (const inner of part.content) {
-          if (inner && typeof inner.text === 'string') {
-            chunks.push(inner.text);
-          }
-        }
-      }
+  const candidates = Array.isArray(payload.candidates) ? payload.candidates : [];
+  for (const cand of candidates) {
+    const parts = cand?.content?.parts;
+    if (Array.isArray(parts)) {
+      const text = parts
+        .filter((p) => p && typeof p.text === 'string')
+        .map((p) => p.text)
+        .join('\n')
+        .trim();
+      if (text) return text;
     }
-    if (chunks.length > 0) return chunks.join('\n').trim();
   }
   return '';
 }
@@ -277,49 +271,70 @@ function stripJsonFence(text) {
 }
 
 async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema }) {
-  const response = await fetch(GEMINI_INTERACTIONS_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
-      'User-Agent': 'aistudio-build',
-    },
-    body: JSON.stringify({
-      model: GEMINI_MODEL,
-      input: userPrompt,
-      system_instruction: systemInstruction,
-      store: false,
-      generation_config: {
-        thinking_level: 'low',
+  let lastStatus = 502;
+  let lastDetail = '';
+
+  for (const model of DEFAULT_GEMINI_MODELS) {
+    const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema,
-      },
-    }),
-  });
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: systemInstruction }],
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: userPrompt }],
+          },
+        ],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: schema,
+          temperature: 0.2,
+        },
+      }),
+    });
 
-  if (!response.ok) {
-    const status = response.status === 429 ? 429 : 502;
-    const message =
-      response.status === 429
-        ? 'Upstream AI quota temporarily reached. Please retry shortly.'
-        : 'AI service failed to process the request.';
-    throw Object.assign(new Error(message), { httpStatus: status });
+    if (response.status === 404) {
+      lastStatus = 404;
+      continue;
+    }
+
+    if (!response.ok) {
+      lastStatus = response.status === 429 ? 429 : 502;
+      const errBody = await response.json().catch(() => ({}));
+      lastDetail = errBody?.error?.message || '';
+      const message =
+        response.status === 429
+          ? 'Upstream AI quota temporarily reached. Please retry shortly.'
+          : lastDetail
+            ? `AI service error: ${lastDetail}`
+            : 'AI service failed to process the request.';
+      throw Object.assign(new Error(message), { httpStatus: lastStatus });
+    }
+
+    const data = await response.json();
+    const rawText = stripJsonFence(extractGeminiText(data));
+    if (!rawText) {
+      throw Object.assign(new Error('Empty response from AI model.'), { httpStatus: 502 });
+    }
+
+    try {
+      return JSON.parse(rawText);
+    } catch {
+      throw Object.assign(new Error('AI returned invalid JSON structure.'), { httpStatus: 502 });
+    }
   }
 
-  const data = await response.json();
-  const rawText = stripJsonFence(extractInteractionText(data));
-  if (!rawText) {
-    throw Object.assign(new Error('Empty response from AI model.'), { httpStatus: 502 });
-  }
-
-  try {
-    return JSON.parse(rawText);
-  } catch {
-    throw Object.assign(new Error('AI returned invalid JSON structure.'), { httpStatus: 502 });
-  }
+  throw Object.assign(
+    new Error(lastDetail || `No supported Gemini model responded (status ${lastStatus}).`),
+    { httpStatus: 502 }
+  );
 }
 
 /* ============================================================================
