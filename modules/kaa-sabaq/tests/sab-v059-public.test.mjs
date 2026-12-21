@@ -58,7 +58,7 @@ test("Schema & Validator: supports C10-C19 chapters, 28 slides, uniqueItems, 46 
         assert.equal(slide.sourceTrace.exerciseRef, null);
         assert.equal(slide.sourceTrace.workbookRef, null);
         const text = JSON.stringify(slide.i18n || {}) + JSON.stringify(slide.teacherGuidance || {});
-        assert.doesNotMatch(text, /Shınıǵıw dápter|Mashq daftari|Рабочая тетрад|Sabaqlıqtıń|Darslikning/i);
+        assert.doesNotMatch(text, /Shınıǵıw dápter|Mashq daftari|Рабочая тетрад|Sabaqlıqtıń|Darslikning|\d+[–-]\d+-betl[ea]r|стр\.\s*\d+/i);
       }
     }
   }
