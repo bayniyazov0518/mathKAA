@@ -51,6 +51,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 ## 4. KAALab Catalog & Integration Contract
 
+- **Professional Geometry Studio (LAB-FACTORY-004A, release review):** The existing LAB-061–070 routes use `labs/geometry-professional-pilot.{css,js}` for workspace and player controls and `labs/geometry-professional-models.js` for the extended SVG renderers. The original lab state supplies the geometry and animation step. Registry entries and host contracts remain the same.
 - **Current Readiness (`modules/kaa-lab/catalog-150.js`):** **15** categories × **10** labs = **150** entries (`LAB-001`..`LAB-150`). Currently **50 `active`** (`LAB-001`..`LAB-005` 6-tab studios in `modules/kaa-lab/01-arithmetic/`, `LAB-006`..`LAB-030` & `LAB-061`..`LAB-080` in `labs/`), **100 `coming-soon`**.
 - **Adaptive Studio pilot (owner review):** Existing routes `./labs/lab_006.html` and `./labs/lab_011.html` add object grouping and fraction representations, respectively. LAB-011 handles up to six wholes while retaining the number-line hops and unit-whole reference. Both retain the current viewer and host contracts.
 - **Approved Reference Labs:** `modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html` and `LAB-002-butun-sanlar.html` (plus shared studio helpers `modules/kaa-lab/shared/lab-studio.js` and `lab-common.{css,js}`). Note: for Gemini offline single-file generation, inline `lab-common.{css,js}` equivalents when delivering 1-file HTML, or integrate cleanly against `shared/` during import.

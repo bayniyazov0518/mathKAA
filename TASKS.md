@@ -2,6 +2,7 @@
 
 | Task | Status | Agent / branch | Acceptance check |
 | --- | --- | --- | --- |
+| LAB-FACTORY-004A Professional Geometry | Release PR review | Codex / `codex/lab-factory-004a` | Owner-review QA passed for LAB-061–070. Verified candidate hashes, synchronized SVG and original players, KAA/UZ/RU, Chromium responsive and offline operation, SVG exports, and three host returns. |
 | SAB-RELEASE-002 (Grade 5 Public Content) | Release PR ready | Antigravity / `antigravity/sab-release-002-public-content` | Audited & remediated all `13` chapters / `65` lessons / `1,073` slides (`37` P1 + `28` P2) for public release (`original_mathkaa_public_verified`), `0` textbook citations/stories, `39/39` public `KAASabaq` tests, Chrome QA, `validate-content.mjs`, `static.mjs`. |
 | Browser tab logo | Owner review | Codex / `codex/mathkaa-favicon` | Use the official SVG favicon at the GitHub Pages project path. |
 | LAB-ADAPT-002 | PR review | Codex / `codex/lab-adapt-002` | Supplemental models for LAB-007–010. Existing engine and host contracts preserved. LAB-009 GCD definitions checked in KAA, UZ and RU after the wording correction. |

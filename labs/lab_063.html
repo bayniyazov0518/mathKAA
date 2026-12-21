@@ -620,6 +620,7 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
 </head>
 <body>
   <main class="kaalab-shell" id="labRoot">
@@ -823,6 +824,8 @@
     </footer>
   </main>
 
+  <script src="./geometry-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1199,6 +1202,7 @@
       const expLog = [];
       const quizAnswers = new Map();
       let playTimer = null;
+      let professional;
       let draggingA = false;
       let canvasGeom = null;
 
@@ -1259,12 +1263,14 @@
           playTimer = null;
         }
         $("playPauseBtn").textContent = "▶";
+        professional?.setPlaying(false);
       }
 
       function startPlayer() {
         stopPlayer();
         state.playing = true;
         $("playPauseBtn").textContent = "⏸";
+        professional?.setPlaying(true);
         const delay = Math.round(1300 / state.speed);
         playTimer = setInterval(() => {
           if (state.step < 3) {
@@ -1615,6 +1621,11 @@
         $("redoBtn").disabled = future.length === 0;
 
         drawExteriorCanvas(ev);
+        professional?.render({
+          lang: state.lang, step: state.step, playing: state.playing, caption: t.steps[state.step],
+          geometry: ev, transfer: state.showTransfer,
+          points: Object.values(ExteriorAngleMath.triangleCoords(ev.alpha, ev.beta, ev.gamma))
+        });
       }
 
       function renderLog() {
@@ -1786,6 +1797,19 @@
       }
 
       function initControls() {
+        professional = window.KAAGeometryPilot?.mount({
+          id: "063",
+          panel: $("panelSimulation"),
+          seek(step) {
+            stopPlayer();
+            state.step = step;
+            renderSimulation();
+          },
+          togglePlayback() {
+            togglePlayer();
+            renderSimulation();
+          }
+        });
         initTabs();
 
         document.querySelectorAll("[data-lang]").forEach((btn) => {
@@ -2183,7 +2207,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const freeExploration = document.createElement("details");
+freeExploration.className = "geo-legacy";
+const freeSummary = document.createElement("summary");
+freeExploration.append(freeSummary, host);
+panel.append(legacy, freeExploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2201,7 +2230,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  freeSummary.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

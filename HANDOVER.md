@@ -1,5 +1,9 @@
 # MathKAA handover
 
+## LAB-FACTORY-004A — Professional Geometry
+
+Owner-review QA passed for LAB-061–070 at baseline `6ebc2e74802f7a392118fd387874b415a297bbfa`. [Release scope, QA evidence and pending checks](docs/ai/HANDOFF.md#lab-factory-004a--professional-geometry-release-review)
+
 ## MathKAA browser tab logo
 
 The `codex/mathkaa-favicon` branch from `97d130e` adds the existing brand SVG as the platform favicon. The relative link supports the GitHub Pages `/mathKAA/` path. Awaiting publication approval.
