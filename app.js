@@ -311,6 +311,7 @@
     syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", false);
     syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
     syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
+    syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -354,6 +355,7 @@
     syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", false);
     syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
     syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
+    syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
   }
 
   function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
@@ -713,10 +715,28 @@
     });
   }
 
+  function setModuleFullscreen(moduleId, active) {
+    document.querySelectorAll(".view-section.is-module-fullscreen").forEach((sec) => {
+      if (!active || sec.id !== `section-${moduleId}`) {
+        sec.classList.remove("is-module-fullscreen");
+      }
+    });
+    const targetSec = moduleId ? document.getElementById(`section-${moduleId}`) : null;
+    if (active && targetSec) {
+      targetSec.classList.add("is-module-fullscreen");
+      document.body.classList.add("module-fullscreen-open");
+    } else {
+      document.body.classList.remove("module-fullscreen-open");
+    }
+  }
+
   /* ================= NAVIGATION ================= */
   function switchSection(sectionName) {
+    setModuleFullscreen(null, false);
     if (sectionName === "motion" || sectionName === "soon:motion") {
       sectionName = "formula";
+    } else if (sectionName === "turmis" || sectionName === "kaaturmis" || sectionName === "soon:life") {
+      sectionName = "life";
     }
     const mod = window.ModuleRegistry ? window.ModuleRegistry.getById(sectionName) : null;
     if (mod && mod.status === "soon") {
@@ -757,6 +777,8 @@
       syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", true);
     } else if (state.activeSection === "formula") {
       syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", true);
+    } else if (state.activeSection === "life") {
+      syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", true);
     }
   }
 
@@ -5409,6 +5431,7 @@
     if (gLang) gLang.value = state.lang;
     let hashSection = (location.hash || "").replace(/^#/, "").trim();
     if (hashSection === "motion" || hashSection === "soon:motion") hashSection = "formula";
+    if (hashSection === "turmis" || hashSection === "kaaturmis" || hashSection === "soon:life") hashSection = "life";
     if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
       switchSection(hashSection);
     }
@@ -5418,6 +5441,8 @@
         if (window.ModuleRegistry && window.ModuleRegistry.getById(event.data.moduleId)) {
           switchSection(event.data.moduleId);
         }
+      } else if (event.data && event.data.type === "setModuleFullscreen" && typeof event.data.moduleId === "string") {
+        setModuleFullscreen(event.data.moduleId, Boolean(event.data.active));
       }
     });
   });
