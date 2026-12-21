@@ -732,6 +732,99 @@ table.lab-table th {
     }
   }
 </style>
+<style>#kaa-factory-d{margin:12px 0;padding:14px;border:1px solid #94a3b8;border-radius:12px;max-width:100%;box-sizing:border-box}#kaa-factory-d summary{font-weight:700;cursor:pointer}#kaa-factory-d .kc-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#kaa-factory-d .kc-tile{padding:7px 10px;border-radius:5px;background:#2563eb;color:white;min-width:28px;text-align:center}#kaa-factory-d .kc-neg{background:#f59e0b;color:#0f172a}#kaa-factory-d .kc-zero{background:#64748b}#kaa-factory-d .kc-cancel{opacity:.45;text-decoration:line-through}#kaa-factory-d .kc-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}#kaa-factory-d .kc-frac span:first-child{border-bottom:1px solid currentColor}#kaa-factory-d table{width:100%;border-collapse:collapse}#kaa-factory-d td,#kaa-factory-d th{padding:6px;border:1px solid #94a3b8;text-align:center}
+#kaa-factory-d .kc-frac{max-width:100%}#kaa-factory-d .kc-frac>span{overflow-wrap:anywhere}</style>
+<script>
+(function () {
+  "use strict";
+  const labels = {
+    kaa: ["Qosımsha vizual model", "Ulıwma kóbeytiwshi", "Anıqlanıw oblastı", "Anıqlanbaǵan", "Maydan", "Dáreje", "Nátiyje"],
+    uz: ["Qo‘shimcha vizual model", "Umumiy ko‘paytuvchi", "Aniqlanish sohasi", "Aniqlanmagan", "Yuza", "Daraja", "Natija"],
+    ru: ["Дополнительная модель", "Общий множитель", "Область определения", "Не определено", "Площадь", "Степень", "Результат"]
+  };
+  const anchors = { "026": "factorSvg", "027": "svgGeoStage", "028": "svgDomStage", "029": "svgExpStage", "030": "svgAreaStage" };
+  const frac = (a, b) => `<span class="kc-frac"><span>${a}</span><span>${b}</span></span>`;
+  const sign = value => String(value).replace(/^-/, "−");
+  const tile = (value, coefficient = value) => `<span class="kc-tile ${coefficient < 0 ? "kc-neg" : coefficient === 0 ? "kc-zero" : ""}">${value}</span>`;
+  const pow = (base, exponent) => `${base < 0 ? "(" + sign(base) + ")" : base}<sup>${sign(exponent)}</sup>`;
+  const result = (label, value) => `<p class="kc-result">${label}: ${value}</p>`;
+  const row = html => `<div class="kc-row">${html}</div>`;
+
+  function content(id, state, model) {
+    const l = labels[state.lang] || labels.kaa;
+    switch (id) {
+      case "026":
+        if (model.mode === "common") {
+          const copies = Array.from({ length: model.g }, () => tile(model.bracketStr));
+          return `<p>${l[1]}: ${model.commonStr}</p>${row(copies.join(" "))}${result(l[6], model.factoredStr + " = " + model.expandedStr)}`;
+        }
+        return `<p>${model.pair1Factored}${model.pair2Factored} = ${model.factoredStr}</p>${row([
+          tile(model.t1 + "x²", model.t1), tile(sign(model.t2) + "x", model.t2),
+          tile(sign(model.t3) + "x", model.t3), tile(sign(model.t4), model.t4)
+        ].join(" "))}${result(l[6], model.fourTermStr + " = " + model.quadraticStr)}`;
+      case "027": {
+        let terms = [model.t1, model.t2, model.t3];
+        if (model.f === "sqDiff") terms = [model.t1, model.t3];
+        if (model.f === "sumCube") {
+          const cube = model.b ** 3;
+          terms = [model.t1, model.t2, model.t3 - cube, cube];
+        }
+        const pieces = terms.map((value, index) => index === 0 ? tile(sign(value), value) :
+          `${value < 0 ? "−" : "+"} ${tile(Math.abs(value), value)}`);
+        return `<p>${model.lhsExpr} = ${model.rhsExpr}</p>${row(pieces.join(" "))}${result(l[6], sign(model.rhsVal))}`;
+      }
+      case "028": {
+        const tiles = Array.from({ length: 15 }, (_, i) => i - 6).map(value => {
+          const blocked = model.excludedX.includes(value);
+          const selected = value === model.x ? ' style="outline:3px solid #0d9488;outline-offset:2px"' : "";
+          return `<span class="kc-tile${blocked ? " kc-neg" : ""}"${selected}>${blocked ? "× " : ""}${sign(value)}</span>`;
+        });
+        const value = model.isZeroDen ? l[3] :
+          `${frac(sign(model.rawNumVal), sign(model.rawDenVal))} = ${frac(sign(model.simpNumVal), sign(model.simpDenVal))}`;
+        const divisor = model.mode === "div" ? `<p>(${model.origNumSym}) ÷ (${model.origDenSym})</p>` : "";
+        return `<p class="kc-domain">${l[2]}: ${model.domain}</p>${divisor}${row(tiles.join(" "))}${result(l[6], value)}`;
+      }
+      case "029": {
+        const exponent = model.exponent;
+        if (!Number.isFinite(model.val)) return `<p>${model.origExpr}</p>${result(l[6], l[3])}`;
+        const factors = Array.from({ length: Math.abs(exponent) }, () => tile(model.a < 0 ? "(" + sign(model.a) + ")" : model.a)).join(" · ");
+        const expansion = exponent < 0 ? frac(1, factors) : (factors || "1");
+        const exact = exponent < 0 ? frac(model.val < 0 ? "−1" : "1", Math.abs(model.a) ** -exponent) : sign(model.val);
+        return `<p>${l[5]}: ${sign(exponent)}</p><p>${model.origExpr} = ${pow(model.a, exponent)}</p>${row([expansion])}${result(l[6], exact)}`;
+      }
+      case "030": {
+        const area = model.mode === "mul" ? model.a * model.b : model.a;
+        if (!Number.isFinite(model.approxVal)) return `<p>${model.radLabel} (a &gt; 0)</p>${result(l[6], l[3])}`;
+        const root = Math.sqrt(area);
+        const units = Math.floor(root);
+        const unit = Math.min(20, 220 / Math.max(1, root));
+        const side = root * unit;
+        const grid = Array.from({ length: units * units }, (_, i) => `<rect x="${10 + i % units * unit}" y="${10 + Math.floor(i / units) * unit}" width="${unit}" height="${unit}" fill="#0d9488" fill-opacity=".5" stroke="#0d9488"/>`).join("");
+        const rounded = Number(model.approxVal.toFixed(3));
+        const approx = rounded === model.approxVal ? "" : " ≈ " + String(rounded).replace(".", ",");
+        const relation = Number.isInteger(root) ? `√${area} = ${units}` : `${units}² &lt; ${area} &lt; ${units + 1}²`;
+        return `${result(l[6], model.radLabel + " = " + model.simpLabel + approx)}<svg viewBox="0 0 240 240" style="width:100%;max-width:300px" role="img" aria-label="${l[4]} ${area}"><rect x="10" y="10" width="${side}" height="${side}" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>${grid}</svg><p>${l[4]}: ${area}; ${relation}</p>`;
+      }
+    }
+  }
+
+  function render(id, state, model) {
+    const anchor = document.getElementById(anchors[id]);
+    if (!anchor) return;
+    let panel = document.getElementById("kaa-factory-d");
+    if (!panel) {
+      panel = document.createElement("details");
+      panel.id = "kaa-factory-d";
+      panel.innerHTML = "<summary></summary><div></div>";
+      anchor.insertAdjacentElement("afterend", panel);
+    }
+    panel.firstElementChild.textContent = (labels[state.lang] || labels.kaa)[0];
+    panel.lastElementChild.innerHTML = content(id, state, model);
+  }
+
+  window.KAAFactoryD = Object.freeze({ render });
+})();
+</script>
 </head>
 <body>
 
@@ -1223,8 +1316,8 @@ table.lab-table th {
         t1Sym: 'a²', t2Sym: '− 2ab', t3Sym: '+ b²',
         numSym: '(a − b)²', denSym: 'a − b',
         simpSym: 'a − b',
-        numVal: lhsVal, denVal: Math.max(1, Math.abs(a - b)),
-        simpVal: Math.abs(a - b),
+        numVal: lhsVal, denVal: a - b,
+        simpVal: a - b,
         g, sa, sb
       };
     }
@@ -1240,7 +1333,7 @@ table.lab-table th {
         t1Sym: 'a²', t2Sym: '', t3Sym: '− b²',
         numSym: 'a² − b²', denSym: 'a − b',
         simpSym: 'a + b',
-        numVal: lhsVal, denVal: Math.max(1, Math.abs(a - b)),
+        numVal: lhsVal, denVal: a - b,
         simpVal: a + b,
         g, sa, sb
       };
@@ -1275,7 +1368,7 @@ table.lab-table th {
     };
     const isZeroDen = (m.f === 'diffSq' || m.f === 'sqDiff') && m.a === m.b;
     const fracBlock = isZeroDen
-      ? `<span style="color:var(--danger);font-size:0.9rem;">0 ≠ 0 (a ≠ b)</span>`
+      ? `<span style="color:var(--danger);font-size:0.9rem;">a ≠ b</span>`
       : fracHTML(m.numSym, m.denSym);
 
     document.getElementById('kpiStrip').innerHTML = `
@@ -1296,7 +1389,7 @@ table.lab-table th {
       </div>
       <div class="kpi-card slate">
         <div class="kpi-label">${t.kpiFrac}</div>
-        <div class="kpi-val">${fracBlock} = ${m.simpSym}</div>
+        <div class="kpi-val">${fracBlock}${isZeroDen ? "" : " = " + m.simpSym}</div>
         <div class="kpi-sub">${isZeroDen ? '—' : `${fracHTML(m.numVal, m.denVal)} = ${m.simpVal}`}</div>
       </div>
     `;
@@ -1424,8 +1517,9 @@ table.lab-table th {
 
   /* ==================== Visual Model 1: SVG Geometry ==================== */
   function renderGeoModel(m) {
-    const aPx = 105;
-    const bPx = Math.max(36, Math.round((m.b / Math.max(m.a, 1)) * 72));
+    const scale = 150 / (m.a + m.b);
+    const aPx = m.a * scale;
+    const bPx = m.b * scale;
     const x0 = 55;
     const y0 = 28;
     const showExtra = state.step >= 2;
@@ -1456,19 +1550,21 @@ table.lab-table th {
             <text x="16" y="60" fill="#2563EB" font-size="13" font-weight="700">• a = ${m.a}, b = ${m.b} → a + b = ${m.a + m.b}</text>
             <text x="16" y="88" fill="#0D9488" font-size="13" font-weight="700">• ${showTerms ? `a²=${m.a * m.a}, 2ab=${2 * m.a * m.b}, b²=${m.b * m.b}` : '2-3-qádemlerdi kórsetiń'}</text>
             <text x="16" y="118" fill="currentColor" font-size="14" font-weight="800">• Sanlı mánis: ${m.lhsVal}</text>
-            <text x="16" y="144" fill="#B45309" font-size="12.5" font-weight="700">• Qısqaratuǵın bólshek: (a + b)² / (a + b) = ${m.a + m.b}</text>
+            <text x="16" y="144" fill="#B45309" font-size="12.5" font-weight="700">• (${m.numSym}) / (${m.denSym}) = ${m.simpVal}</text>
           </g>
         </svg>
       `;
     } else if (m.f === 'diffSq') {
-      const rem = Math.max(24, aPx - bPx);
+      const rem = Math.abs(aPx - bPx);
+      const smaller = Math.min(aPx, bPx);
+      const larger = Math.max(aPx, bPx);
       svg = `
         <svg viewBox="0 0 720 220" role="img" aria-label="Difference square model">
-          <rect x="${x0}" y="${y0}" width="${aPx}" height="${aPx}" rx="5" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="2"/>
+          <rect x="${x0}" y="${y0}" width="${larger}" height="${larger}" rx="5" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="2"/>
           <rect x="${x0}" y="${y0}" width="${rem}" height="${rem}" rx="4" fill="#2563EB"/>
-          <text x="${x0 + rem / 2}" y="${y0 + rem / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">(a−b)²</text>
-          <rect x="${x0 + rem}" y="${y0 + rem}" width="${bPx}" height="${bPx}" rx="3" fill="#F59E0B" opacity="${showExtra ? 0.9 : 0.3}"/>
-          <text x="${x0 + rem + bPx / 2}" y="${y0 + rem + bPx / 2 + 4}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">b²</text>
+          ${rem >= 40 ? `<text x="${x0 + rem / 2}" y="${y0 + rem / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">(a−b)²</text>` : ""}
+          <rect x="${x0 + rem}" y="${y0 + rem}" width="${smaller}" height="${smaller}" rx="3" fill="#F59E0B" opacity="${showExtra ? 0.9 : 0.3}"/>
+          <text x="${x0 + rem + smaller / 2}" y="${y0 + rem + smaller / 2 + 4}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">${m.a >= m.b ? "b²" : "a²"}</text>
 
           <g transform="translate(310, 32)">
             <rect x="0" y="0" width="385" height="162" rx="12" fill="rgba(245,158,11,0.1)" stroke="#F59E0B" stroke-opacity="0.5"/>
@@ -1481,18 +1577,18 @@ table.lab-table th {
       `;
     } else {
       // sqDiff: a^2 - b^2 = (a - b)(a + b)
-      const wRect = Math.max(40, (aPx - bPx) * 1.4);
-      const hRect = Math.min(125, aPx + bPx * 0.6);
+      const wRect = Math.abs(aPx - bPx);
+      const hRect = aPx + bPx;
       svg = `
         <svg viewBox="0 0 720 220" role="img" aria-label="Difference of squares model">
           <rect x="${x0}" y="${y0}" width="${aPx}" height="${aPx}" rx="5" fill="#2563EB"/>
           <text x="${x0 + aPx / 2}" y="${y0 + aPx / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">a² (${m.a * m.a})</text>
-          <rect x="${x0 + aPx - bPx}" y="${y0}" width="${bPx}" height="${bPx}" rx="3" fill="#F59E0B"/>
-          <text x="${x0 + aPx - bPx / 2}" y="${y0 + bPx / 2 + 4}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">−b²</text>
+          <rect x="${x0 + aPx + 12}" y="${y0}" width="${bPx}" height="${bPx}" rx="3" fill="#F59E0B"/>
+          <text x="${x0 + aPx + 12 + bPx / 2}" y="${y0 + bPx / 2 + 4}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">−b²</text>
 
           <rect x="275" y="45" width="${wRect}" height="${hRect}" rx="6" fill="#0D9488"/>
-          <text x="${275 + wRect / 2}" y="${45 + hRect / 2 - 4}" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">(a−b)(a+b)</text>
-          <text x="${275 + wRect / 2}" y="${45 + hRect / 2 + 16}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">= ${m.rhsVal}</text>
+          <text x="340" y="${45 + hRect / 2 - 4}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">(a−b)(a+b)</text>
+          <text x="340" y="${45 + hRect / 2 + 16}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">= ${m.rhsVal}</text>
 
           <g transform="translate(455, 32)">
             <rect x="0" y="0" width="245" height="162" rx="12" fill="rgba(13,148,136,0.1)" stroke="#0D9488" stroke-opacity="0.5"/>
@@ -1514,7 +1610,10 @@ table.lab-table th {
     const isSqDiffOverDiff = m.f === 'sqDiff' && state.denIdx === 1 && m.a !== m.b;
     const isSumSqOverSum = m.f === 'sumSq' && state.denIdx === 0 && (m.a + m.b) !== 0;
 
-    let simpText = `${m.numSym} / (${chosenDen})`;
+    const denValue = [m.a + m.b, m.a - m.b, m.a ** 2 + m.a * m.b + m.b ** 2, 1][state.denIdx];
+    let simpText = denValue === 0
+      ? ({ kaa: 'Anıqlanbaǵan (bólim: 0)', uz: 'Aniqlanmagan (maxraj: 0)', ru: 'Не определено (знаменатель: 0)' })[state.lang]
+      : `${m.numSym} / (${chosenDen})`;
     if (isSqDiffOverDiff) simpText = `(a² − b²) / (a − b) = a + b = ${m.a + m.b}`;
     else if (isSumSqOverSum) simpText = `(a + b)² / (a + b) = a + b = ${m.a + m.b}`;
 
@@ -1972,6 +2071,7 @@ table.lab-table th {
     document.getElementById('valDen').textContent = DICT[state.lang].denOptions[state.denIdx];
 
     const model = evalFormula();
+    KAAFactoryD.render("027", state, model);
     renderKPIs(model);
     renderSteps(model);
     renderGeoModel(model);

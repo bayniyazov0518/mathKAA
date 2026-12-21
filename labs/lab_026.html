@@ -848,6 +848,99 @@
     }
   }
 </style>
+<style>#kaa-factory-d{margin:12px 0;padding:14px;border:1px solid #94a3b8;border-radius:12px;max-width:100%;box-sizing:border-box}#kaa-factory-d summary{font-weight:700;cursor:pointer}#kaa-factory-d .kc-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#kaa-factory-d .kc-tile{padding:7px 10px;border-radius:5px;background:#2563eb;color:white;min-width:28px;text-align:center}#kaa-factory-d .kc-neg{background:#f59e0b;color:#0f172a}#kaa-factory-d .kc-zero{background:#64748b}#kaa-factory-d .kc-cancel{opacity:.45;text-decoration:line-through}#kaa-factory-d .kc-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}#kaa-factory-d .kc-frac span:first-child{border-bottom:1px solid currentColor}#kaa-factory-d table{width:100%;border-collapse:collapse}#kaa-factory-d td,#kaa-factory-d th{padding:6px;border:1px solid #94a3b8;text-align:center}
+#kaa-factory-d .kc-frac{max-width:100%}#kaa-factory-d .kc-frac>span{overflow-wrap:anywhere}</style>
+<script>
+(function () {
+  "use strict";
+  const labels = {
+    kaa: ["Qosımsha vizual model", "Ulıwma kóbeytiwshi", "Anıqlanıw oblastı", "Anıqlanbaǵan", "Maydan", "Dáreje", "Nátiyje"],
+    uz: ["Qo‘shimcha vizual model", "Umumiy ko‘paytuvchi", "Aniqlanish sohasi", "Aniqlanmagan", "Yuza", "Daraja", "Natija"],
+    ru: ["Дополнительная модель", "Общий множитель", "Область определения", "Не определено", "Площадь", "Степень", "Результат"]
+  };
+  const anchors = { "026": "factorSvg", "027": "svgGeoStage", "028": "svgDomStage", "029": "svgExpStage", "030": "svgAreaStage" };
+  const frac = (a, b) => `<span class="kc-frac"><span>${a}</span><span>${b}</span></span>`;
+  const sign = value => String(value).replace(/^-/, "−");
+  const tile = (value, coefficient = value) => `<span class="kc-tile ${coefficient < 0 ? "kc-neg" : coefficient === 0 ? "kc-zero" : ""}">${value}</span>`;
+  const pow = (base, exponent) => `${base < 0 ? "(" + sign(base) + ")" : base}<sup>${sign(exponent)}</sup>`;
+  const result = (label, value) => `<p class="kc-result">${label}: ${value}</p>`;
+  const row = html => `<div class="kc-row">${html}</div>`;
+
+  function content(id, state, model) {
+    const l = labels[state.lang] || labels.kaa;
+    switch (id) {
+      case "026":
+        if (model.mode === "common") {
+          const copies = Array.from({ length: model.g }, () => tile(model.bracketStr));
+          return `<p>${l[1]}: ${model.commonStr}</p>${row(copies.join(" "))}${result(l[6], model.factoredStr + " = " + model.expandedStr)}`;
+        }
+        return `<p>${model.pair1Factored}${model.pair2Factored} = ${model.factoredStr}</p>${row([
+          tile(model.t1 + "x²", model.t1), tile(sign(model.t2) + "x", model.t2),
+          tile(sign(model.t3) + "x", model.t3), tile(sign(model.t4), model.t4)
+        ].join(" "))}${result(l[6], model.fourTermStr + " = " + model.quadraticStr)}`;
+      case "027": {
+        let terms = [model.t1, model.t2, model.t3];
+        if (model.f === "sqDiff") terms = [model.t1, model.t3];
+        if (model.f === "sumCube") {
+          const cube = model.b ** 3;
+          terms = [model.t1, model.t2, model.t3 - cube, cube];
+        }
+        const pieces = terms.map((value, index) => index === 0 ? tile(sign(value), value) :
+          `${value < 0 ? "−" : "+"} ${tile(Math.abs(value), value)}`);
+        return `<p>${model.lhsExpr} = ${model.rhsExpr}</p>${row(pieces.join(" "))}${result(l[6], sign(model.rhsVal))}`;
+      }
+      case "028": {
+        const tiles = Array.from({ length: 15 }, (_, i) => i - 6).map(value => {
+          const blocked = model.excludedX.includes(value);
+          const selected = value === model.x ? ' style="outline:3px solid #0d9488;outline-offset:2px"' : "";
+          return `<span class="kc-tile${blocked ? " kc-neg" : ""}"${selected}>${blocked ? "× " : ""}${sign(value)}</span>`;
+        });
+        const value = model.isZeroDen ? l[3] :
+          `${frac(sign(model.rawNumVal), sign(model.rawDenVal))} = ${frac(sign(model.simpNumVal), sign(model.simpDenVal))}`;
+        const divisor = model.mode === "div" ? `<p>(${model.origNumSym}) ÷ (${model.origDenSym})</p>` : "";
+        return `<p class="kc-domain">${l[2]}: ${model.domain}</p>${divisor}${row(tiles.join(" "))}${result(l[6], value)}`;
+      }
+      case "029": {
+        const exponent = model.exponent;
+        if (!Number.isFinite(model.val)) return `<p>${model.origExpr}</p>${result(l[6], l[3])}`;
+        const factors = Array.from({ length: Math.abs(exponent) }, () => tile(model.a < 0 ? "(" + sign(model.a) + ")" : model.a)).join(" · ");
+        const expansion = exponent < 0 ? frac(1, factors) : (factors || "1");
+        const exact = exponent < 0 ? frac(model.val < 0 ? "−1" : "1", Math.abs(model.a) ** -exponent) : sign(model.val);
+        return `<p>${l[5]}: ${sign(exponent)}</p><p>${model.origExpr} = ${pow(model.a, exponent)}</p>${row([expansion])}${result(l[6], exact)}`;
+      }
+      case "030": {
+        const area = model.mode === "mul" ? model.a * model.b : model.a;
+        if (!Number.isFinite(model.approxVal)) return `<p>${model.radLabel} (a &gt; 0)</p>${result(l[6], l[3])}`;
+        const root = Math.sqrt(area);
+        const units = Math.floor(root);
+        const unit = Math.min(20, 220 / Math.max(1, root));
+        const side = root * unit;
+        const grid = Array.from({ length: units * units }, (_, i) => `<rect x="${10 + i % units * unit}" y="${10 + Math.floor(i / units) * unit}" width="${unit}" height="${unit}" fill="#0d9488" fill-opacity=".5" stroke="#0d9488"/>`).join("");
+        const rounded = Number(model.approxVal.toFixed(3));
+        const approx = rounded === model.approxVal ? "" : " ≈ " + String(rounded).replace(".", ",");
+        const relation = Number.isInteger(root) ? `√${area} = ${units}` : `${units}² &lt; ${area} &lt; ${units + 1}²`;
+        return `${result(l[6], model.radLabel + " = " + model.simpLabel + approx)}<svg viewBox="0 0 240 240" style="width:100%;max-width:300px" role="img" aria-label="${l[4]} ${area}"><rect x="10" y="10" width="${side}" height="${side}" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>${grid}</svg><p>${l[4]}: ${area}; ${relation}</p>`;
+      }
+    }
+  }
+
+  function render(id, state, model) {
+    const anchor = document.getElementById(anchors[id]);
+    if (!anchor) return;
+    let panel = document.getElementById("kaa-factory-d");
+    if (!panel) {
+      panel = document.createElement("details");
+      panel.id = "kaa-factory-d";
+      panel.innerHTML = "<summary></summary><div></div>";
+      anchor.insertAdjacentElement("afterend", panel);
+    }
+    panel.firstElementChild.textContent = (labels[state.lang] || labels.kaa)[0];
+    panel.lastElementChild.innerHTML = content(id, state, model);
+  }
+
+  window.KAAFactoryD = Object.freeze({ render });
+})();
+</script>
 </head>
 <body>
   <div class="lab-shell" id="labRoot">
@@ -2811,6 +2904,7 @@
 
     function renderAll() {
       const res = getCurrentResult();
+    KAAFactoryD.render("026", state, res);
       const t = I18N[state.lang];
 
       syncInputsFromState();
