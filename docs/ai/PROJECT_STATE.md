@@ -1,7 +1,7 @@
 # MathKAA Project State (`docs/ai/PROJECT_STATE.md`)
 
 **Workspace Version:** Unified AI Workspace v1.0  
-**Last Verified:** 2026-12-17 (Release candidate `antigravity/sab-release-001-v059` on `origin/main` `9d0bb07`)
+**Last Verified:** 2026-12-21 (Release candidate `antigravity/sab-release-002-public-content` merged with `origin/main` `4273eb9`)
 
 ## 1. Platform Overview & Tech Stack
 
@@ -18,8 +18,8 @@
 | Curriculum & Quiz Data | `data.js`, `math.js`, `curriculum.json` | `window.APP_DATA` (lessons, diagnostics quiz questions, math parser) |
 | Localization | `translations.js`, `locales/{kaa,uz,ru}.json` | Canonical `window.TRANSLATIONS` + mirrored JSON files |
 | Core Engines | `core/icons.js`, `core/module-registry.js`, `core/lab-registry.js`, `core/dashboard.js` | `MathKAAIcons`, `ModuleRegistry`, `CentralLabRegistry`, `MathKAADashboard` |
-| KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/{LESSON_SCHEMA,MODEL_REGISTRY,CURRICULUM_MAP,manifest}.json,generator.js,exporter.js,lessons/*.html}` | KAASabaq `v0.5.9` Universal Lesson Engine, `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs, legacy 20 HTML decks & archive (textbook-derived lessons remain local pending rights clearance) |
-| KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`50` active), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
+| KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/*.json,generator.js,exporter.js,lessons/*.html}` | KAASabaq `v0.5.9` Universal Lesson Engine (`13` chapters / `65` lessons / `1,073` slides public MathKAA catalog), `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs, legacy 20 HTML decks |
+| KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`50` active: `LAB-001`–`005` 6-tab studios, `LAB-006`–`030`, `LAB-061`–`080`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
 | KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,catalog-search,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (40 entries, all active), draggable/resizable `KAAQuralHost` |
 | KAADoska (Board) | `modules/kaa-doska/` | Multipage canvas, classroom tools, KAASabaq/KAALab/KAAQural library, recording and project files |
 | KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
@@ -33,7 +33,7 @@
 
 > CRE-004EF adds separate Professional routes for QR-046 and QR-047 and a shared 01–40 display-order mapping. Canonical IDs, legacy routes and the 40-tool inventory remain stable. [Final inventory and audit](QURAL_FINAL_AUDIT.md).
 
-> SAB-009 through SAB-020 (`SAB-RELEASE-001`) provide the `KAASabaq v0.5.9` Universal Lesson Engine (`#kaasabaqV040Catalog`, `#kaasabaqPlayerOverlay` flex-column viewport shell with non-overlapping `.dock`, focused Part 2 player, `window.MathKAALessonHostV1`, `core/storage.js` multi-item `slideId:itemId` persistence, Ch 07–13 accessible SVG models, classic `file://` HTTP-launch notice, `LESSON_SCHEMA.json` `C01–C19` & `28`-slide support) cleanly alongside preserved `20` legacy HTML lessons. Restricted textbook-derived lesson JSONs stay outside public Git commits pending publication-rights clearance (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`).
+> SAB-009 through SAB-020 + SAB-RELEASE-002 provide the `KAASabaq v0.5.9` Universal Lesson Engine (`#kaasabaqV040Catalog`, `#kaasabaqPlayerOverlay` flex-column viewport shell with non-overlapping `.dock`, focused Part 2 player, `window.MathKAALessonHostV1`, `core/storage.js` multi-item `slideId:itemId` persistence, Ch 07–13 accessible SVG models, classic `file://` HTTP-launch notice, `LESSON_SCHEMA.json` `C01–C19` & `28`-slide support) and the audited public Grade 5 curriculum (`13` chapters / `65` lessons / `1,073` slides, `rightsStatus: "original_mathkaa_public_verified"`) cleanly alongside preserved `20` legacy HTML lessons. `LAB-RESTORE-001` (merged PR #26 at `77602b7`) restored the original 6-tab studios for `LAB-001`–`LAB-005`.
 
 ## 3. Module Registry (`core/module-registry.js`)
 
@@ -51,7 +51,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 ## 4. KAALab Catalog & Integration Contract
 
-- **Current Readiness (`modules/kaa-lab/catalog-150.js`):** **15** categories × **10** labs = **150** entries (`LAB-001`..`LAB-150`). Currently **50 `active`** and **100 `coming-soon`**. LAB-001–005 use their studios in `modules/kaa-lab/01-arithmetic/`.
+- **Current Readiness (`modules/kaa-lab/catalog-150.js`):** **15** categories × **10** labs = **150** entries (`LAB-001`..`LAB-150`). Currently **50 `active`** (`LAB-001`..`LAB-005` 6-tab studios in `modules/kaa-lab/01-arithmetic/`, `LAB-006`..`LAB-030` & `LAB-061`..`LAB-080` in `labs/`), **100 `coming-soon`**.
 - **Adaptive Studio pilot (owner review):** Existing routes `./labs/lab_006.html` and `./labs/lab_011.html` add object grouping and fraction representations, respectively. LAB-011 handles up to six wholes while retaining the number-line hops and unit-whole reference. Both retain the current viewer and host contracts.
 - **Approved Reference Labs:** `modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html` and `LAB-002-butun-sanlar.html` (plus shared studio helpers `modules/kaa-lab/shared/lab-studio.js` and `lab-common.{css,js}`). Note: for Gemini offline single-file generation, inline `lab-common.{css,js}` equivalents when delivering 1-file HTML, or integrate cleanly against `shared/` during import.
 - **Viewer Contract (`modules/kaa-lab/catalog-ui.js` <-> `modules/kaa-lab/shared/lab-common.js`):**
@@ -62,7 +62,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 ## 5. Localization & Persistence Contracts
 
-- **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**749** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
+- **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**1030** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
 - The FND-003 candidate routes shell and packaged storage through `core/storage.js`. A fault isolates that key in page memory and surfaces a localized warning. The assessment modules share the fallback while retaining revision checks. Board recovery remains owned by its versioned adapter.
 - **`localStorage` Keys:** `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_admin_pin`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `vm_kaalab_registry_overrides_v1`, `mk_recent_activity_v1`, `kaaqural-favorites`.
 - **KAADoska persistence:** `mathkaa.kaadoska` uses schema version 4 for pages, viewports, embedded images, resource IDs and prepared answers. It accepts versions 1–3. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).

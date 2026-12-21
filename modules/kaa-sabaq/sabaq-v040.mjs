@@ -19,7 +19,9 @@ const strings = {
   kaa: {
     title: "Interaktiv sabaqlar kitapxanası",
     desc: "Sabaqlıq tiykarında tayarlanǵan prezentaciyalar. Klasstı, baptı hám temanı tańlań.",
+    publicDesc: "MathKAA original interaktiv matematika prezentaciyaları. Klasstı, baptı hám temanı tańlań.",
     private: "v0.5.9 · Jeke sınaq nusqası",
+    publicMode: "v0.5.9 · Ashıq kitapxana",
     chapters: "Baplar",
     topics: "Temalar",
     grade: "Klass",
@@ -29,9 +31,11 @@ const strings = {
     algebra: "Algebra",
     geometry: "Geometriya",
     search: "Tema, bet yamasa ID izlew",
+    publicSearch: "Tema yamasa ID izlew",
     filter: "Jaǵdayı",
     all: "Barlıǵı",
     draft: "Tayar (v0.5.9)",
+    approved: "Tastıyıqlanǵan (v0.5.9)",
     soon: "Tez arada",
     start: "Ashıw",
     info: "Maǵlıwmat",
@@ -60,7 +64,9 @@ const strings = {
   uz: {
     title: "Interaktiv darslar kutubxonasi",
     desc: "Darslik asosida tayyorlangan taqdimotlar. Sinf, bob va mavzuni tanlang.",
+    publicDesc: "MathKAA original interaktiv matematika taqdimotlari. Sinf, bob va mavzuni tanlang.",
     private: "v0.5.9 · Shaxsiy sinov nusxasi",
+    publicMode: "v0.5.9 · Ochiq kutubxona",
     chapters: "Boblar",
     topics: "Mavzular",
     grade: "Sinf",
@@ -70,9 +76,11 @@ const strings = {
     algebra: "Algebra",
     geometry: "Geometriya",
     search: "Mavzu, bet yoki ID izlash",
+    publicSearch: "Mavzu yoki ID izlash",
     filter: "Holati",
     all: "Barchasi",
     draft: "Tayyor (v0.5.9)",
+    approved: "Tasdiqlangan (v0.5.9)",
     soon: "Tez orada",
     start: "Ochish",
     info: "Ma’lumot",
@@ -101,7 +109,9 @@ const strings = {
   ru: {
     title: "Библиотека интерактивных уроков",
     desc: "Презентации по учебнику. Выберите класс, главу и тему.",
+    publicDesc: "Авторские интерактивные презентации MathKAA. Выберите класс, главу и тему.",
     private: "v0.5.9 · Закрытая тестовая версия",
+    publicMode: "v0.5.9 · Открытая библиотека",
     chapters: "Главы",
     topics: "Темы",
     grade: "Класс",
@@ -111,9 +121,11 @@ const strings = {
     algebra: "Алгебра",
     geometry: "Геометрия",
     search: "Поиск темы, страницы или ID",
+    publicSearch: "Поиск темы или ID",
     filter: "Статус",
     all: "Все",
     draft: "Готово (v0.5.9)",
+    approved: "Опубликовано (v0.5.9)",
     soon: "Скоро",
     start: "Открыть",
     info: "Информация",
@@ -185,7 +197,9 @@ let map = null;
 let registry = null;
 let manifest = null;
 let validate = null;
+let bootLoader = null;
 let packages = null;
+let pageUnloading = false;
 let engine = null;
 let loadedLessons = [];
 let resumeId = null;
@@ -251,12 +265,21 @@ function opts(select, items, value) {
   select.value = value;
 }
 
+function isPublicCatalog() {
+  return manifest?.rightsStatus === "original_mathkaa_public_verified";
+}
+
+function isPublishedStatus(statusValue) {
+  return statusValue === "approved" || statusValue === "active" || statusValue === "draft";
+}
+
 function pages(a) {
   return a.join("–") + " " + t().pages;
 }
 
 function available(topic) {
-  return manifest?.lessons?.[topic.id]?.publication === "draft";
+  const entry = manifest?.lessons?.[topic.id];
+  return Boolean(entry && isPublishedStatus(entry.publication) && entry.rights !== "restricted_rights");
 }
 
 async function exitOverlayFullscreen() {
@@ -415,30 +438,32 @@ function setTheme(nextTheme, notifyShell = true) {
 function renderCatalog() {
   if (!map || !$("kaasabaqV040Catalog")) return;
   const a = t();
+  const publicMode = isPublicCatalog();
   const slideTotal = loadedLessons.reduce((sum, item) => sum + (item.slides?.length || 0), 0);
-  const draftCount = Object.keys(manifest?.lessons || {}).length;
+  const publishedCount = loadedLessons.length;
   const rightsLimited =
-    draftCount === 0 &&
+    publishedCount === 0 &&
     manifest?.rightsStatus === "restricted_textbook_content_excluded_pending_clearance";
+  const statusLabel = publicMode ? a.approved : a.draft;
   $("ks-catalog-title").textContent = a.title;
-  $("ks-catalog-desc").textContent = a.desc;
+  $("ks-catalog-desc").textContent = publicMode ? a.publicDesc : a.desc;
   $("ks-hero-meta").replaceChildren(
     ...[
-      `${loadedLessons.length} ${a.topicWord} · ${slideTotal} ${a.slideWord}`,
-      `${draftCount} · ${a.draft}`,
+      `${publishedCount} ${a.topicWord} · ${slideTotal} ${a.slideWord}`,
+      `${publishedCount} · ${statusLabel}`,
       a.languages,
-      rightsLimited ? a.rights : a.private
+      rightsLimited ? a.rights : publicMode ? a.publicMode : a.private
     ].map((x) => el("span", x))
   );
   $("ks-grade-label").textContent = a.grade;
   $("ks-part-label").textContent = a.part;
   $("ks-subject-label").textContent = a.subject;
-  $("ks-search-label").textContent = a.search;
-  $("ks-search").placeholder = a.search;
+  $("ks-search-label").textContent = publicMode ? a.publicSearch : a.search;
+  $("ks-search").placeholder = publicMode ? a.publicSearch : a.search;
   $("ks-filter-label").textContent = a.filter;
   $("ks-chapters-title").textContent = a.chapters;
   $("ks-topics-title").textContent = a.topics;
-  opts($("ks-status-filter"), [["all", a.all], ["draft", a.draft], ["soon", a.soon]], status);
+  opts($("ks-status-filter"), [["all", a.all], ["draft", statusLabel], ["soon", a.soon]], status);
 
   const gradesEl = $("ks-grades");
   gradesEl.replaceChildren();
@@ -498,7 +523,9 @@ function renderContinue() {
   resumeId = last.lesson.id;
   $("ks-continue-label").textContent = a.resume;
   $("ks-continue-title").textContent = l(last.lesson.titles);
-  $("ks-continue-meta").textContent = `${a.slide} ${last.index + 1} / ${last.lesson.slides.length} · ${pages(last.lesson.printedPages)}`;
+  $("ks-continue-meta").textContent = `${a.slide} ${last.index + 1} / ${last.lesson.slides.length} · ${
+    isPublicCatalog() ? last.lesson.id : pages(last.lesson.printedPages)
+  }`;
   $("ks-continue-btn").textContent = a.resume;
 }
 
@@ -522,7 +549,7 @@ function renderLists() {
       }, c, "chapter");
       el("span", String(x.chapterNumber).padStart(2, "0"), "chapter-no", b);
       const d = el("span", l(x.titles), "chapter-text", b);
-      el("small", `${x.mainTopicCount} · ${pages(x.printedPageRange)}`, "", d);
+      el("small", isPublicCatalog() ? `${x.mainTopicCount} ${a.topicWord}` : `${x.mainTopicCount} · ${pages(x.printedPageRange)}`, "", d);
     }
   }
 
@@ -565,9 +592,10 @@ function renderLists() {
     const content = el("div", "", "", row);
     el("h3", l(x.titles), "", content);
     const meta = el("div", "", "meta-line", content);
-    el("span", pages(x.printedPages), "", meta);
+    if (!isPublicCatalog()) el("span", pages(x.printedPages), "", meta);
     el("span", x.id, "", meta);
-    el("span", available(x) ? a.draft : a.soon, available(x) ? "tag draft" : "tag", meta);
+    const statusLabel = isPublicCatalog() ? a.approved : a.draft;
+    el("span", available(x) ? statusLabel : a.soon, available(x) ? "tag draft" : "tag", meta);
     const b = button(
       available(x) ? a.start + " →" : a.info,
       () => (available(x) ? openLesson(x.id, b) : openInfo(x, b)),
@@ -593,7 +621,7 @@ function renderInfo(x) {
   $("ks-modal-title").textContent = l(x.titles);
   const b = $("ks-modal-body");
   b.replaceChildren();
-  el("p", `${x.id} · ${pages(x.printedPages)}`, "note", b);
+  el("p", isPublicCatalog() ? x.id : `${x.id} · ${pages(x.printedPages)}`, "note", b);
   el("p", a.preview, "", b);
   el("h3", a.planned, "", b);
   const ul = el("ul", "", "", b);
@@ -667,7 +695,9 @@ function updatePlayer(s) {
   const u = ui[locale] || ui.kaa;
   $("ks-back").textContent = a.back;
   $("ks-player-title").textContent = l(s.lesson.titles);
-  $("ks-player-meta").textContent = `${s.lesson.grade} · ${a.grade} / ${s.lesson.part} · ${a.partWord} / ${pages(s.lesson.printedPages)}`;
+  $("ks-player-meta").textContent = `${s.lesson.grade} · ${a.grade} / ${s.lesson.part} · ${a.partWord} / ${
+    isPublicCatalog() ? s.lesson.id : pages(s.lesson.printedPages)
+  }`;
   $("ks-count").textContent = `${s.index + 1} / ${s.lesson.slides.length}`;
   const pct = Math.round((100 * (s.index + 1)) / s.lesson.slides.length);
   $("ks-progress").style.setProperty("--progress", `${pct}%`);
@@ -775,7 +805,18 @@ async function openModuleDialog(mod, origin) {
   }
 }
 
+function abortPendingLoads() {
+  pageUnloading = true;
+  bootLoader?.clear();
+  packages?.clear();
+}
+
+function isExpectedAbort(err) {
+  return pageUnloading || err?.name === "AbortError";
+}
+
 function showError(err) {
+  if (isExpectedAbort(err)) return;
   const errEl = $("ks-error");
   if (errEl) {
     errEl.hidden = false;
@@ -785,7 +826,7 @@ function showError(err) {
 }
 
 async function openLesson(topicId, originBtn = null) {
-  if (busy || manifest?.lessons?.[topicId]?.publication !== "draft") return false;
+  if (busy || !available({ id: topicId })) return false;
   busy = true;
   focusReturn = originBtn;
   try {
@@ -1016,37 +1057,41 @@ function wireEvents() {
 
 async function start() {
   if (!$("kaasabaqV040Catalog") || !$("kaasabaqPlayerOverlay")) return;
-  const loader = new LessonLoader({ base: DATA_BASE });
+  bootLoader = new LessonLoader({ base: DATA_BASE });
   const [schema, reg, m, cm] = await Promise.all(
-    ["LESSON_SCHEMA.json", "MODEL_REGISTRY.json", "manifest.json", "CURRICULUM_MAP.json"].map((x) => loader.load(x))
+    ["LESSON_SCHEMA.json", "MODEL_REGISTRY.json", "manifest.json", "CURRICULUM_MAP.json"].map((x) => bootLoader.load(x))
   );
+  if (pageUnloading) return;
   registry = reg;
   manifest = m;
   map = cm;
   validate = createValidator(schema, registry);
   packages = new LessonLoader({ base: DATA_BASE, decode: validate });
 
-  const lessonEntries = Object.values(manifest?.lessons || {});
+  const lessonEntries = Object.entries(manifest?.lessons || {});
+  const publishedEntries = lessonEntries.filter(
+    ([, entry]) => isPublishedStatus(entry?.publication) && entry?.rights !== "restricted_rights"
+  );
   const isRightsRestrictedPublic =
-    lessonEntries.length === 0 &&
+    publishedEntries.length === 0 &&
     manifest?.rightsStatus === "restricted_textbook_content_excluded_pending_clearance" &&
     Array.isArray(map?.chapters) &&
     Array.isArray(map?.topics);
 
   if (!isRightsRestrictedPublic) {
-    const p1Chapters = map.chapters.filter((ch) => ch.chapterId.startsWith("G05-P01-"));
-    const p1Topics = map.topics.filter((topic) => topic.part === 1);
-    if (p1Topics.length !== 37 || p1Chapters.length !== 6 || manifest.lessons[PILOT_ID]?.publication !== "draft") {
-      throw new Error("Unexpected KAASabaq v0.4.0 curriculum manifest");
+    if (!Array.isArray(map?.chapters) || !Array.isArray(map?.topics) || publishedEntries.length === 0) {
+      throw new Error("Unexpected KAASabaq curriculum manifest");
     }
-    const uniquePaths = [...new Set(lessonEntries.filter((x) => x.publication === "draft").map((x) => x.path))];
+    const uniquePaths = [...new Set(publishedEntries.map(([, entry]) => entry.path))];
     const loadedPkgs = await Promise.all(uniquePaths.map((p) => packages.load(p)));
-    loadedLessons = loadedPkgs.flatMap((x) => x.lessons);
-    for (const lesson of loadedLessons) {
-      if (manifest.lessons[lesson.id]?.publication !== "draft") {
-        throw new Error("Invalid lesson publication state: " + lesson.id);
-      }
-    }
+    if (pageUnloading) return;
+    const allFromPackages = loadedPkgs.flatMap((x) => x.lessons);
+    const byId = new Map(allFromPackages.map((lesson) => [lesson.id, lesson]));
+    loadedLessons = publishedEntries.map(([id]) => {
+      const found = byId.get(id);
+      if (!found) throw new Error("Missing published lesson package entry: " + id);
+      return found;
+    });
   } else {
     loadedLessons = [];
   }
@@ -1109,4 +1154,6 @@ async function start() {
   window.MathKAAShell?.refreshDashboard?.();
 }
 
+window.addEventListener("beforeunload", abortPendingLoads, { once: true });
+window.addEventListener("pagehide", abortPendingLoads, { once: true });
 start().catch(showError);
