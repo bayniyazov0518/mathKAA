@@ -16,7 +16,7 @@ All navigation menus, dashboard cards, header breadcrumbs, and global search que
 ## Future Planned Modules (`group: "future"`, `status: "soon"`)
 
 Marked with localized status pills (`Tez arada` / `Tez orada` / `Скоро`):
-- `KAATapsırma` (`task`), `KAAOyın` (`play`), `KAAQural` (`tools`), `KAAJarat` (`studio`), `KAAHáreket` (`motion`), `KAATurmıs` (`life`), `KAAKlass` (`live`), `KAAKitap` (`library`), `KAAAqıl` (`ai`), `KAATallaw` (`analytics`), `KAAJámaat` (`community`).
+- `KAATapsırma` (`task`), `KAAOyın` (`play`), `KAAQural` (`tools`), `KAAJarat` (`studio`), `KAAFormula` (`formula`), `KAATurmıs` (`life`), `KAAKlass` (`live`), `KAAKitap` (`library`), `KAAAqıl` (`ai`), `KAATallaw` (`analytics`), `KAAJámaat` (`community`).
 
 ## Registering a New Module
 

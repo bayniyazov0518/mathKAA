@@ -11,7 +11,7 @@
 
 ## Phase C — Engagement, Analytics & Library
 - `KAAOyın` — Cross-grade math tournaments & leaderboards
-- `KAAHáreket` — Step-by-step animated theorem library
+- `KAAFormula` — School & Olympiad formula encyclopedia, proofs & interactive calculator
 - `KAATurmıs` — PISA & real-life math scenario collection
 - `KAAKitap` — Digital textbooks, formula sheets & study guides
 - `KAATallaw` — Student mastery analytics & topic heatmaps

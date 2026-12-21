@@ -310,6 +310,7 @@
     applyLanguage();
     syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", false);
     syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
+    syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -352,6 +353,7 @@
     if (window.KAASabaqV040) window.KAASabaqV040.syncShellContext({ lang: state.lang, theme: state.theme });
     syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", false);
     syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
+    syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
   }
 
   function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
@@ -713,6 +715,9 @@
 
   /* ================= NAVIGATION ================= */
   function switchSection(sectionName) {
+    if (sectionName === "motion" || sectionName === "soon:motion") {
+      sectionName = "formula";
+    }
     const mod = window.ModuleRegistry ? window.ModuleRegistry.getById(sectionName) : null;
     if (mod && mod.status === "soon") {
       state.activeSection = "soon";
@@ -750,6 +755,8 @@
       syncEmbeddedModuleFrame("kaaaqilFrame", "modules/kaa-aqil/app/index.html", true);
     } else if (state.activeSection === "task") {
       syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", true);
+    } else if (state.activeSection === "formula") {
+      syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", true);
     }
   }
 
@@ -5400,7 +5407,8 @@
     applyLanguage();
     const gLang = document.getElementById("gLang");
     if (gLang) gLang.value = state.lang;
-    const hashSection = (location.hash || "").replace(/^#/, "").trim();
+    let hashSection = (location.hash || "").replace(/^#/, "").trim();
+    if (hashSection === "motion" || hashSection === "soon:motion") hashSection = "formula";
     if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
       switchSection(hashSection);
     }

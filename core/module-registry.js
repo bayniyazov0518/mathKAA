@@ -191,21 +191,21 @@
       }
     },
     {
-      id: "motion",
-      brandSuffix: "Háreket",
-      brandName: "KAAHáreket",
-      group: "future",
-      status: "soon",
-      route: "soon:motion",
-      icon: "motion",
-      color: "#9333EA",
-      permissions: ["student", "teacher"],
-      componentReference: null,
-      version: "planned",
+      id: "formula",
+      brandSuffix: "Formula",
+      brandName: "KAAFormula",
+      group: "core",
+      status: "active",
+      route: "formula",
+      icon: "formula",
+      color: "#2563EB",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-formula",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "Matematikalıq animaciyalar", desc: "Teoremalardıń basqıshpa-basqısh video-animaciyası" },
-        uz: { label: "Matematik animatsiyalar", desc: "Teoremalarning bosqichma-bosqich animatsiyasi" },
-        ru: { label: "Математические анимации", desc: "Пошаговые визуальные анимации теорем" }
+        kaa: { label: "Formulalar enciklopediyası", desc: "Mektep hám olimpiada formulaları, ispatlawlar hám interaktiv esaplaǵısh" },
+        uz: { label: "Formulalar ensiklopediyasi", desc: "Maktab va olimpiada formulalari, isbotlar va interaktiv kalkulyator" },
+        ru: { label: "Энциклопедия формул", desc: "Школьные и олимпиадные формулы, доказательства и интерактивный калькулятор" }
       }
     },
     {
