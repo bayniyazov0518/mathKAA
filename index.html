@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MathKAA — Kór. Analizle. Anıqla.</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/logos/MathKAA-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" />
@@ -59,6 +60,7 @@
             <button type="button" class="lang-btn" data-lang="uz">UZ</button>
             <button type="button" class="lang-btn" data-lang="ru">RU</button>
           </div>
+          <button type="button" class="theme-toggle-btn snow-toggle-btn" id="btnToggleSnow" aria-label="Qar effekti" aria-pressed="true" data-tooltip="Qar effekti">❄️</button>
           <button type="button" class="theme-toggle-btn" id="btnToggleTheme" aria-label="Toggle Theme" data-tooltip="Light / Dark">🌙</button>
           <button type="button" class="btn btn-sm admin-toggle-btn" id="btnToggleAdmin" data-i18n="admin.topBtn">⚙️ Admin</button>
         </div>
@@ -812,6 +814,32 @@
 
         <div class="games-grid" id="practiceGamesGrid"></div>
       </section>
+
+      <!-- KAAAqıl (Oflayn basqıshpa-basqısh matematika sheshiwshi hám vizualizator) -->
+      <section id="section-ai" class="view-section">
+        <div class="kaaaqil-shell">
+          <iframe
+            id="kaaaqilFrame"
+            class="kaaaqil-frame"
+            title="KAAAqıl — MathKAA"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- KAATapsırma (28 tema boyınsha oflayn hám AI tapsırmalar konstruktorı) -->
+      <section id="section-task" class="view-section">
+        <div class="kaaaqil-shell">
+          <iframe
+            id="kaatapsirmaFrame"
+            class="kaaaqil-frame"
+            title="KAATapsırma — MathKAA"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
       </main>
 
       <footer class="mk-footer">
@@ -1208,7 +1236,9 @@
   <script defer src="modules/kaa-oray/challenge-bank.js"></script>
   <script defer src="modules/kaa-oray/challenge-engine.js"></script>
   <script defer src="modules/kaa-oray/hero-controller.js"></script>
+  <script defer src="core/ai-proxy-config.js"></script>
   <script defer src="core/dashboard.js"></script>
+  <script defer src="core/snow-effect.js"></script>
   <script defer src="app.js"></script>
   <script>
     if (location.protocol === "file:") {

@@ -2,7 +2,15 @@
 
 ## Active handoff — SAB-RELEASE-002 (Grade 5 Public Content Release)
 
-Audits and publishes the verified public Grade 5 `KAASabaq v0.5.9` curriculum (`13` chapters, `65` lessons, `1,073` slides: `37` Part 1 / `529` slides + `28` Part 2 / `544` slides) on `origin/main` (`43ba233`) via branch `antigravity/sab-release-002-public-content`. Replaces all third-party textbook wording, stories, and workbook/page citations with independently authored MathKAA content, adds manifest-driven publication-status handling (`approved`/`active`/`draft` vs `restricted_rights`/`coming-soon`) in `sabaq-v040.mjs`, `renderer.mjs`, and `validate-content.mjs`, and passes `validate-content.mjs` (`65/1073`), `39/39` public `KAASabaq` tests, `5/5` `LAB-001`–`005` math tests, `40/40` platform tests, `validate-workspace.mjs`, `tests/static.mjs`, and Chromium verification. Textbook PDFs and private audit logs stay local.
+Audits and publishes the verified public Grade 5 `KAASabaq v0.5.9` curriculum (`13` chapters, `65` lessons, `1,073` slides: `37` Part 1 / `529` slides + `28` Part 2 / `544` slides) on `origin/main` (`4273eb9`) via branch `antigravity/sab-release-002-public-content`. Replaces all third-party textbook wording, stories, and workbook/page citations with independently authored MathKAA content, adds manifest-driven publication-status handling (`approved`/`active`/`draft` vs `restricted_rights`/`coming-soon`) in `sabaq-v040.mjs`, `renderer.mjs`, and `validate-content.mjs`, and passes `validate-content.mjs` (`65/1073`), `39/39` public `KAASabaq` tests, `5/5` `LAB-001`–`005` math tests, `40/40` platform tests, `validate-workspace.mjs`, `tests/static.mjs`, and Chromium verification. Textbook PDFs and private audit logs stay local.
+
+## LAB-ADAPT-002 — Owner review
+
+Branch `codex/lab-adapt-002` is based on `94b612ac70f5cc8ae9484c460579826816a87a3d`. LAB-007–010 add optional supplemental models at their existing routes. Pilot QA covered original modes, animation, SVG/CSV, localization, responsive layouts and host returns. A targeted rerun after the final LAB-009 Uzbek wording correction verified all three GCD definitions and the tiles and supplemental models. The inherited LAB-010 KAA “Koren (koren)” label remains a copy follow-up.
+
+## LAB-ADAPT-PILOT v0.2 — Owner review
+
+Branch `antigravity/lab-adapt-pilot-v02` is based on `43ba233a436bd9d921f3e969b89420ded142fc65`. LAB-006 and LAB-011 match their verified candidate SHA-256 hashes. Pilot Chrome QA covered six arithmetic modes, 143 fraction pairs per model, 4,004 rendered animation states, and return through KAALab, KAADoska and the synthetic KAASabaq lesson. The KAADoska unit test asserts the restored LAB-001 catalog path and rejects the alternate direct URL as an iframe source.
 
 ## Prior handoff — SAB-RELEASE-001 (`KAASabaq v0.5.9` Public Release, PR #25 `43ba233`)
 

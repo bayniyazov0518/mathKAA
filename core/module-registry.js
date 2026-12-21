@@ -140,18 +140,18 @@
       id: "task",
       brandSuffix: "Tapsırma",
       brandName: "KAATapsırma",
-      group: "future",
-      status: "soon",
-      route: "soon:task",
+      group: "core",
+      status: "active",
+      route: "task",
       icon: "task",
       color: "#6366F1",
-      permissions: ["teacher", "admin"],
-      componentReference: null,
-      version: "planned",
+      permissions: ["teacher", "admin", "student"],
+      componentReference: "section-task",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "Tapsırmalar konstruktorı", desc: "Sabaqlar ushın óz betinshe tapsırmalar dúziw" },
-        uz: { label: "Topshiriqlar konstruktori", desc: "Darslar uchun mustaqil topshiriqlar tuzish" },
-        ru: { label: "Конструктор заданий", desc: "Создание индивидуальных заданий для уроков" }
+        kaa: { label: "Tapsırmalar konstruktorı", desc: "28 tema boyınsha oflayn hám AI járdeminde A4 jumıs betleri hám variantlar dúziw" },
+        uz: { label: "Topshiriqlar konstruktori", desc: "28 mavzu bo‘yicha oflayn va AI yordamida A4 ish varaqlari hamda variantlar tuzish" },
+        ru: { label: "Конструктор заданий", desc: "Офлайн и AI-генератор рабочих листов A4 и вариантов по 28 темам" }
       }
     },
     {
@@ -266,18 +266,18 @@
       id: "ai",
       brandSuffix: "Aqıl",
       brandName: "KAAAqıl",
-      group: "future",
-      status: "soon",
-      route: "soon:ai",
+      group: "core",
+      status: "active",
+      route: "ai",
       icon: "ai",
       color: "#2563EB",
-      permissions: ["student", "teacher"],
-      componentReference: null,
-      version: "planned",
+      permissions: ["student", "teacher", "admin"],
+      componentReference: "section-ai",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "Aqıllı járdemshi", desc: "Oqıwshılar ushın qádemlik másláhát beriwshi" },
-        uz: { label: "Aqlli yordamchi", desc: "O‘quvchilar uchun bosqichma-bosqich maslahatchi" },
-        ru: { label: "ИИ-помощник", desc: "Пошаговый интеллектуальный помощник по задачам" }
+        kaa: { label: "Aqıllı járdemshi", desc: "Basqıshpa-basqısh oflayn matematika sheshiwshi, vizualizator hám trenajyor" },
+        uz: { label: "Aqlli yordamchi", desc: "Bosqichma-bosqich oflayn matematika yechuvchi, vizualizator va trenajyor" },
+        ru: { label: "ИИ-помощник", desc: "Пошаговый офлайн-решатель задач, визуализатор и тренажёр" }
       }
     },
     {

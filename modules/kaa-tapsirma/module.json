@@ -1,31 +1,33 @@
 {
-    "id":  "task",
-    "brandSuffix":  "Tapsırma",
-    "brandName":  "KAATapsırma",
-    "group":  "future",
-    "status":  "soon",
-    "route":  "soon:task",
-    "icon":  "task",
-    "color":  "#6366F1",
-    "permissions":  [
-                        "teacher",
-                        "admin"
-                    ],
-    "componentReference":  null,
-    "version":  "planned",
-    "translations":  {
-                         "kaa":  {
-                                     "label":  "Tapsırmalar konstruktorı",
-                                     "desc":  "Sabaqlar ushın óz betinshe tapsırmalar dúziw"
-                                 },
-                         "uz":  {
-                                    "label":  "Topshiriqlar konstruktori",
-                                    "desc":  "Darslar uchun mustaqil topshiriqlar tuzish"
-                                },
-                         "ru":  {
-                                    "label":  "Конструктор заданий",
-                                    "desc":  "Создание индивидуальных заданий для уроков"
-                                }
-                     },
-    "modulePath":  "modules/kaa-tapsirma"
+  "id": "task",
+  "brandSuffix": "Tapsırma",
+  "brandName": "KAATapsırma",
+  "group": "core",
+  "status": "active",
+  "route": "task",
+  "icon": "task",
+  "color": "#6366F1",
+  "permissions": [
+    "teacher",
+    "admin",
+    "student"
+  ],
+  "componentReference": "section-task",
+  "entry": "modules/kaa-tapsirma/app/index.html",
+  "version": "1.0.0",
+  "translations": {
+    "kaa": {
+      "label": "Tapsırmalar konstruktorı",
+      "desc": "28 tema boyınsha oflayn hám AI járdeminde A4 jumıs betleri hám variantlar dúziw"
+    },
+    "uz": {
+      "label": "Topshiriqlar konstruktori",
+      "desc": "28 mavzu bo‘yicha oflayn va AI yordamida A4 ish varaqlari hamda variantlar tuzish"
+    },
+    "ru": {
+      "label": "Конструктор заданий",
+      "desc": "Офлайн и AI-генератор рабочих листов A4 и вариантов по 28 темам"
+    }
+  },
+  "modulePath": "modules/kaa-tapsirma"
 }

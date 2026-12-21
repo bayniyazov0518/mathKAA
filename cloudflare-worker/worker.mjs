@@ -1,0 +1,849 @@
+/**
+ * MathKAA Shared AI Proxy — Cloudflare Worker
+ *
+ * Shared backend proxy for BOTH static GitHub Pages modules:
+ *   1. KAATapsırma  -> POST /api/worksheets/generate-custom
+ *                   -> POST /api/worksheets/ai-problems
+ *   2. KAAAqıl      -> POST /api/aqil/solve
+ *   3. Health check -> GET  /health
+ *
+ * Security controls:
+ *   - GEMINI_API_KEY stored exclusively in Cloudflare Worker Secrets
+ *   - Strict Origin CORS allowlist (env.ALLOWED_ORIGINS, never '*')
+ *   - Per-IP dual fixed-window rate limiting (minute + daily) via CF-Connecting-IP
+ *     using Cloudflare KV (env.RATE_LIMIT_KV) with automatic Cache API + isolate fallback
+ *   - Privacy-preserving SHA-256 hashed IP keys
+ *   - Strict payload size limit (16 KB) & schema validation
+ */
+
+const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
+const DEFAULT_GEMINI_MODELS = [
+  'gemini-flash-latest',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-3-flash-preview',
+];
+let cachedDiscoveredModel = null;
+const MAX_BODY_BYTES = 16 * 1024; // 16 KB
+
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://bayniyazov0518.github.io',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://localhost:5173',
+];
+
+const LANGUAGE_LABELS = {
+  kaa: 'Karakalpak (Latin script, e.g. Qaraqalpaqsha using á, ǵ, ı, ń, ó, ú)',
+  uz: 'Uzbek (Latin script)',
+  ru: 'Russian',
+};
+
+const VALID_GRADE_BANDS = new Set(['5-6', '7-9', '10-11']);
+
+const DIFFICULTY_GUIDANCE = {
+  easy: 'Easy / introductory level: 1-2 direct arithmetic or algebraic steps, clean integer or simple fraction answers.',
+  medium: 'Medium / standard school exam level: 2-3 clear logical steps, relatable real-life school or everyday context.',
+  hard: 'Hard / advanced olympiad-lite level: multi-step reasoning combining equations, percentages, or geometry with clean exact answers.',
+  mixed: 'Balanced mix of easy, medium, and hard problems in increasing order of difficulty.',
+};
+
+const RATE_LIMIT_MESSAGES = {
+  kaa: {
+    minute: 'Sorawlar júdá tez jiberildi. Bir minut kútıp jáne háreket etip kóriń.',
+    day: 'Búgingi AI soraw limiti tawsıldı. Erteń jáne paydalana alasız (oflayn rejim sheksiz isleydi).',
+  },
+  uz: {
+    minute: 'Soʻrovlar juda tez yuborildi. Bir daqiqa kutib qayta urinib koʻring.',
+    day: 'Bugungi AI soʻrov limiti tugadi. Ertaga yana foydalanishingiz mumkin (oflayn rejim cheksiz ishlaydi).',
+  },
+  ru: {
+    minute: 'Слишком много запросов. Подождите одну минуту и попробуйте снова.',
+    day: 'Дневной лимит AI-запросов исчерпан. Попробуйте завтра (офлайн-режим работает без ограничений).',
+  },
+};
+
+// Isolate-local fallback map when KV is not bound and Cache API is unavailable (e.g. local dev)
+const memoryRateStore = new Map();
+
+function parseAllowedOrigins(env) {
+  const raw = typeof env?.ALLOWED_ORIGINS === 'string' && env.ALLOWED_ORIGINS.trim()
+    ? env.ALLOWED_ORIGINS
+    : DEFAULT_ALLOWED_ORIGINS.join(',');
+  return new Set(
+    raw
+      .split(',')
+      .map((item) => item.trim().replace(/\/+$/, '').toLowerCase())
+      .filter(Boolean)
+  );
+}
+
+function getCorsHeaders(origin, allowedOrigins) {
+  const headers = {
+    Vary: 'Origin',
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'no-store',
+  };
+  if (origin) {
+    const normalized = origin.trim().replace(/\/+$/, '').toLowerCase();
+    if (allowedOrigins.has(normalized)) {
+      headers['Access-Control-Allow-Origin'] = origin;
+      headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS';
+      headers['Access-Control-Allow-Headers'] = 'Content-Type';
+      headers['Access-Control-Max-Age'] = '86400';
+      headers['Access-Control-Expose-Headers'] =
+        'Retry-After, X-RateLimit-Limit-Minute, X-RateLimit-Remaining-Minute, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day';
+    }
+  }
+  return headers;
+}
+
+function jsonResponse(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...extraHeaders,
+    },
+  });
+}
+
+function parsePositiveInt(value, fallback, min, max) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(Math.max(Math.floor(num), min), max);
+}
+
+async function sha256Hex(input) {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 32);
+}
+
+/**
+ * Increment a fixed-window counter using:
+ *   1. Cloudflare KV (env.RATE_LIMIT_KV) when configured (global consistency)
+ *   2. Cloudflare Cache API + in-isolate Map fallback (works with zero KV setup)
+ */
+async function incrementCounter(key, ttlSeconds, env) {
+  if (env?.RATE_LIMIT_KV && typeof env.RATE_LIMIT_KV.get === 'function') {
+    const currentRaw = await env.RATE_LIMIT_KV.get(key);
+    const next = (Number.parseInt(currentRaw || '0', 10) || 0) + 1;
+    await env.RATE_LIMIT_KV.put(key, String(next), {
+      expirationTtl: Math.max(60, ttlSeconds),
+    });
+    return next;
+  }
+
+  // Fallback 1: Cloudflare Edge Cache API
+  try {
+    const cache = typeof caches !== 'undefined' ? caches.default : null;
+    if (cache) {
+      const cacheKey = new Request(`https://rate-limit.mathkaa.internal/${encodeURIComponent(key)}`);
+      const cached = await cache.match(cacheKey);
+      const prev = cached ? Number.parseInt(await cached.text(), 10) || 0 : 0;
+      const next = prev + 1;
+      await cache.put(
+        cacheKey,
+        new Response(String(next), {
+          headers: { 'Cache-Control': `public, max-age=${Math.max(60, ttlSeconds)}` },
+        })
+      );
+      return next;
+    }
+  } catch {
+    // Fall through to in-isolate memory map
+  }
+
+  // Fallback 2: In-isolate memory store
+  const now = Date.now();
+  const existing = memoryRateStore.get(key);
+  if (!existing || existing.expiresAt <= now) {
+    memoryRateStore.set(key, { count: 1, expiresAt: now + ttlSeconds * 1000 });
+    return 1;
+  }
+  existing.count += 1;
+  return existing.count;
+}
+
+async function enforceIpRateLimit(request, env) {
+  const limitPerMin = parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120);
+  const limitPerDay = parsePositiveInt(env?.RATE_LIMIT_PER_DAY, 60, 1, 5000);
+
+  const rawIp =
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+    'unknown';
+  const salt = typeof env?.RATE_LIMIT_SALT === 'string' ? env.RATE_LIMIT_SALT : 'mathkaa-rl-v1';
+  const ipHash = await sha256Hex(`${salt}:${rawIp}`);
+
+  const nowMs = Date.now();
+  const minuteBucket = Math.floor(nowMs / 60_000);
+  const secondsLeftInMinute = Math.max(1, 60 - Math.floor((nowMs % 60_000) / 1000));
+
+  const nowDate = new Date(nowMs);
+  const dayBucket = nowDate.toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
+  const nextUtcMidnight = Date.UTC(
+    nowDate.getUTCFullYear(),
+    nowDate.getUTCMonth(),
+    nowDate.getUTCDate() + 1
+  );
+  const secondsLeftInDay = Math.max(60, Math.ceil((nextUtcMidnight - nowMs) / 1000));
+
+  const minCount = await incrementCounter(`rl:m:${minuteBucket}:${ipHash}`, 90, env);
+  const dayCount = await incrementCounter(`rl:d:${dayBucket}:${ipHash}`, secondsLeftInDay + 300, env);
+
+  const headers = {
+    'X-RateLimit-Limit-Minute': String(limitPerMin),
+    'X-RateLimit-Remaining-Minute': String(Math.max(0, limitPerMin - minCount)),
+    'X-RateLimit-Limit-Day': String(limitPerDay),
+    'X-RateLimit-Remaining-Day': String(Math.max(0, limitPerDay - dayCount)),
+  };
+
+  if (minCount > limitPerMin) {
+    return {
+      allowed: false,
+      reason: 'minute',
+      retryAfter: secondsLeftInMinute,
+      headers: { ...headers, 'Retry-After': String(secondsLeftInMinute) },
+    };
+  }
+
+  if (dayCount > limitPerDay) {
+    return {
+      allowed: false,
+      reason: 'day',
+      retryAfter: secondsLeftInDay,
+      headers: { ...headers, 'Retry-After': String(secondsLeftInDay) },
+    };
+  }
+
+  return { allowed: true, headers };
+}
+
+async function parseJsonBody(request) {
+  const contentType = request.headers.get('Content-Type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return { error: 'Content-Type must be application/json.', status: 415 };
+  }
+
+  const contentLength = Number(request.headers.get('Content-Length') || '0');
+  if (contentLength > MAX_BODY_BYTES) {
+    return { error: 'Request payload is too large (max 16 KB).', status: 413 };
+  }
+
+  const rawText = await request.text();
+  if (new TextEncoder().encode(rawText).byteLength > MAX_BODY_BYTES) {
+    return { error: 'Request payload is too large (max 16 KB).', status: 413 };
+  }
+
+  try {
+    const parsed = JSON.parse(rawText);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { error: 'JSON body must be an object.', status: 400 };
+    }
+    return { body: parsed };
+  } catch {
+    return { error: 'Malformed JSON body.', status: 400 };
+  }
+}
+
+function extractGeminiText(payload) {
+  if (!payload || typeof payload !== 'object') return '';
+  const candidates = Array.isArray(payload.candidates) ? payload.candidates : [];
+  for (const cand of candidates) {
+    const parts = cand?.content?.parts;
+    if (Array.isArray(parts)) {
+      const text = parts
+        .filter((p) => p && typeof p.text === 'string')
+        .map((p) => p.text)
+        .join('\n')
+        .trim();
+      if (text) return text;
+    }
+  }
+  return '';
+}
+
+function stripJsonFence(text) {
+  return text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+}
+
+async function discoverGeminiModel(apiKey) {
+  if (cachedDiscoveredModel) return cachedDiscoveredModel;
+  const res = await fetch(`${GEMINI_API_BASE}?pageSize=50`, {
+    headers: { 'x-goog-api-key': apiKey },
+  });
+  if (!res.ok) return null;
+  const data = await res.json().catch(() => ({}));
+  const models = Array.isArray(data.models) ? data.models : [];
+  const candidates = models
+    .filter(
+      (m) =>
+        m &&
+        typeof m.name === 'string' &&
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent')
+    )
+    .map((m) => m.name.replace(/^models\//, ''));
+  const preferred =
+    candidates.find((n) => /gemini.*flash/i.test(n) && !/embedding|tts|image|audio|live|thinking/i.test(n)) ||
+    candidates.find((n) => /gemini/i.test(n) && !/embedding|tts|image|audio|live/i.test(n)) ||
+    candidates[0] ||
+    null;
+  if (preferred) cachedDiscoveredModel = preferred;
+  return preferred;
+}
+
+async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema }) {
+  let lastStatus = 502;
+  let lastDetail = '';
+  const tried = new Set();
+  const queue = cachedDiscoveredModel
+    ? [cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS]
+    : [...DEFAULT_GEMINI_MODELS];
+
+  for (let idx = 0; idx < queue.length; idx++) {
+    const model = queue[idx];
+    if (!model || tried.has(model)) continue;
+    tried.add(model);
+
+    const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: systemInstruction }],
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: userPrompt }],
+          },
+        ],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: schema,
+          temperature: 0.2,
+        },
+      }),
+    });
+
+    if (response.status === 404) {
+      lastStatus = 404;
+      if (idx === queue.length - 1 && !cachedDiscoveredModel) {
+        const discovered = await discoverGeminiModel(apiKey);
+        if (discovered && !tried.has(discovered)) queue.push(discovered);
+      }
+      continue;
+    }
+
+    if (!response.ok) {
+      lastStatus = response.status === 429 ? 429 : 502;
+      const errBody = await response.json().catch(() => ({}));
+      lastDetail = errBody?.error?.message || '';
+      const message =
+        response.status === 429
+          ? 'Upstream AI quota temporarily reached. Please retry shortly.'
+          : lastDetail
+            ? `Gemini HTTP ${response.status} (${model}): ${lastDetail}`
+            : `Gemini HTTP ${response.status} (${model}).`;
+      throw Object.assign(new Error(message), { httpStatus: lastStatus, safeMessage: true });
+    }
+
+    cachedDiscoveredModel = model;
+    const data = await response.json();
+    const rawText = stripJsonFence(extractGeminiText(data));
+    if (!rawText) {
+      throw Object.assign(new Error(`Empty response from ${model}.`), { httpStatus: 502, safeMessage: true });
+    }
+
+    try {
+      return JSON.parse(rawText);
+    } catch {
+      throw Object.assign(new Error(`Invalid JSON from ${model}.`), { httpStatus: 502, safeMessage: true });
+    }
+  }
+
+  throw Object.assign(
+    new Error(lastDetail || `No supported Gemini model responded (status ${lastStatus}).`),
+    { httpStatus: 502, safeMessage: true }
+  );
+}
+
+/* ============================================================================
+ * Route 1 (KAATapsırma): POST /api/worksheets/ai-problems
+ * ========================================================================== */
+async function handleWorksheetAiProblems(body, apiKey) {
+  const gradeBand =
+    typeof body.gradeBand === 'string' && VALID_GRADE_BANDS.has(body.gradeBand)
+      ? body.gradeBand
+      : '5-6';
+  const locale =
+    typeof body.locale === 'string' && LANGUAGE_LABELS[body.locale] ? body.locale : 'kaa';
+  const difficulty =
+    typeof body.difficulty === 'string' && DIFFICULTY_GUIDANCE[body.difficulty]
+      ? body.difficulty
+      : 'medium';
+  const count = parsePositiveInt(body.count, 2, 1, 6);
+  const topicTitles = Array.isArray(body.topicTitles)
+    ? body.topicTitles
+        .filter((t) => typeof t === 'string' && t.trim().length > 0)
+        .map((t) => t.trim().slice(0, 120))
+        .slice(0, 6)
+    : ['Mathematics'];
+  const topicIds = Array.isArray(body.topicIds)
+    ? body.topicIds
+        .filter((t) => typeof t === 'string' && t.trim().length > 0)
+        .map((t) => t.trim().slice(0, 64))
+        .slice(0, 6)
+    : ['custom'];
+  const customContext =
+    typeof body.customContext === 'string' ? body.customContext.trim().slice(0, 240) : '';
+
+  const systemInstruction = [
+    'You are a senior school mathematics teacher creating verified, unambiguous worksheet word problems for the MathKAA educational platform.',
+    `Write ALL prompt text and solution step descriptions strictly in ${LANGUAGE_LABELS[locale]}.`,
+    'Double-check every single arithmetic and algebraic step so the answer is 100% mathematically exact.',
+    'For formulaLatex and answerLatex, output valid KaTeX/LaTeX WITHOUT wrapping in $ or $$. Leave formulaLatex empty string if the problem is purely verbal.',
+    'For solutionSteps, write 2 to 4 concise, clear steps combining short text or simple expressions.',
+    'Keep problems engaging, realistic, and culturally natural for students in Karakalpakstan / Central Asia when appropriate.',
+  ].join(' ');
+
+  const userPrompt = [
+    `Generate exactly ${count} original mathematics word problems.`,
+    `Grade band: ${gradeBand}.`,
+    `Topics: ${topicTitles.join(', ')}.`,
+    `Difficulty requirement: ${DIFFICULTY_GUIDANCE[difficulty]}`,
+    customContext ? `Teacher context / theme hint: ${customContext}` : '',
+    'Return strictly valid JSON matching the schema.',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const schema = {
+    type: 'object',
+    properties: {
+      problems: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            prompt: { type: 'string' },
+            formulaLatex: { type: 'string' },
+            answerLatex: { type: 'string' },
+            solutionSteps: { type: 'array', items: { type: 'string' } },
+            difficulty: { type: 'string', enum: ['easy', 'medium', 'hard'] },
+            points: { type: 'integer' },
+          },
+          required: ['prompt', 'answerLatex', 'solutionSteps', 'difficulty', 'points'],
+        },
+      },
+    },
+    required: ['problems'],
+  };
+
+  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+
+  const problems = (Array.isArray(parsed.problems) ? parsed.problems : [])
+    .slice(0, count)
+    .map((item, idx) => {
+      const diffVal =
+        item.difficulty === 'easy' || item.difficulty === 'medium' || item.difficulty === 'hard'
+          ? item.difficulty
+          : difficulty === 'mixed'
+            ? 'medium'
+            : difficulty;
+      return {
+        id: `ai-${Date.now().toString(36)}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        topicId: topicIds[idx % topicIds.length] || 'ai-word-problem',
+        difficulty: diffVal,
+        source: 'ai',
+        prompt: String(item.prompt || '').trim(),
+        formulaLatex:
+          typeof item.formulaLatex === 'string' && item.formulaLatex.trim()
+            ? item.formulaLatex.trim()
+            : undefined,
+        answerLatex: String(item.answerLatex || '').trim(),
+        solutionSteps: Array.isArray(item.solutionSteps)
+          ? item.solutionSteps.map((s) => String(s).trim()).filter(Boolean)
+          : [],
+        points:
+          typeof item.points === 'number' && item.points >= 1 && item.points <= 10
+            ? Math.round(item.points)
+            : diffVal === 'easy'
+              ? 2
+              : diffVal === 'medium'
+                ? 3
+                : 5,
+      };
+    });
+
+  return { problems };
+}
+
+/* ============================================================================
+ * Route 2 (KAATapsırma): POST /api/worksheets/generate-custom
+ * ========================================================================== */
+async function handleWorksheetGenerateCustom(body, apiKey) {
+  const customTopic =
+    typeof body.customTopic === 'string' ? body.customTopic.trim().slice(0, 200) : '';
+  if (!customTopic) {
+    throw Object.assign(new Error('Topic name is required.'), { httpStatus: 400 });
+  }
+
+  const gradeBand =
+    typeof body.gradeBand === 'string' && VALID_GRADE_BANDS.has(body.gradeBand)
+      ? body.gradeBand
+      : '7-9';
+  const locale =
+    typeof body.locale === 'string' && LANGUAGE_LABELS[body.locale] ? body.locale : 'kaa';
+  const difficulty =
+    typeof body.difficulty === 'string' && DIFFICULTY_GUIDANCE[body.difficulty]
+      ? body.difficulty
+      : 'mixed';
+  const questionCount = parsePositiveInt(body.questionCount, 6, 1, 20);
+  const variantCount = parsePositiveInt(body.variantCount, 1, 1, 4);
+  const mix = body.difficultyMix && typeof body.difficultyMix === 'object' ? body.difficultyMix : {};
+  const easyPct = parsePositiveInt(mix.easy, 35, 0, 100);
+  const mediumPct = parsePositiveInt(mix.medium, 40, 0, 100);
+  const hardPct = parsePositiveInt(mix.hard, 25, 0, 100);
+
+  const difficultyDetail =
+    difficulty === 'mixed'
+      ? `Mixed difficulty distribution approximately: ${easyPct}% easy, ${mediumPct}% medium, ${hardPct}% hard, ordered from easier to harder.`
+      : DIFFICULTY_GUIDANCE[difficulty];
+
+  const systemInstruction = [
+    'You are an expert school mathematics teacher and curriculum editor for the MathKAA platform.',
+    `Write ALL question prompts and solution step explanations in natural, grammatically accurate ${LANGUAGE_LABELS[locale]}.`,
+    'Verify every single calculation carefully so each answer is 100% mathematically accurate.',
+    'Format mathematical expressions in clean KaTeX/LaTeX inside formulaLatex and answerLatex WITHOUT wrapping them in $ or $$. Leave formulaLatex empty string only when the question is purely verbal.',
+    'When generating multiple variants, each variant MUST cover the exact same topic and difficulty structure, but with DIFFERENT numbers, expressions, or scenarios so students cannot copy from each other.',
+    'Provide 1 to 3 concise, clear solutionSteps per question.',
+  ].join(' ');
+
+  const codes = ['A', 'B', 'C', 'D'];
+  const userPrompt = [
+    `Create a complete mathematics worksheet on the topic: "${customTopic}".`,
+    `Grade band: ${gradeBand}.`,
+    `Number of variants: ${variantCount} (codes: ${codes.slice(0, variantCount).join(', ')}).`,
+    `Exact number of questions per variant: ${questionCount}.`,
+    `Difficulty requirement: ${difficultyDetail}`,
+    'Return strictly valid JSON matching the schema.',
+  ].join('\n');
+
+  const schema = {
+    type: 'object',
+    properties: {
+      variants: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            code: { type: 'string' },
+            questions: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  prompt: { type: 'string' },
+                  formulaLatex: { type: 'string' },
+                  answerLatex: { type: 'string' },
+                  solutionSteps: { type: 'array', items: { type: 'string' } },
+                  difficulty: { type: 'string', enum: ['easy', 'medium', 'hard'] },
+                  points: { type: 'integer' },
+                },
+                required: ['prompt', 'answerLatex', 'solutionSteps', 'difficulty', 'points'],
+              },
+            },
+          },
+          required: ['code', 'questions'],
+        },
+      },
+    },
+    required: ['variants'],
+  };
+
+  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+
+  const variants = (Array.isArray(parsed.variants) ? parsed.variants : [])
+    .slice(0, variantCount)
+    .map((variant, vIdx) => ({
+      id: `var-${codes[vIdx] || vIdx + 1}-${Date.now().toString(36)}-${vIdx}`,
+      code: codes[vIdx] || variant.code || String(vIdx + 1),
+      questions: (Array.isArray(variant.questions) ? variant.questions : [])
+        .slice(0, questionCount)
+        .map((item, qIdx) => {
+          const diffVal =
+            item.difficulty === 'easy' || item.difficulty === 'medium' || item.difficulty === 'hard'
+              ? item.difficulty
+              : difficulty === 'mixed'
+                ? 'medium'
+                : difficulty;
+          return {
+            id: `ct-${Date.now().toString(36)}-${vIdx}-${qIdx}-${Math.random().toString(36).slice(2, 5)}`,
+            topicId: 'custom-topic',
+            difficulty: diffVal,
+            source: 'ai',
+            prompt: String(item.prompt || '').trim(),
+            formulaLatex:
+              typeof item.formulaLatex === 'string' && item.formulaLatex.trim()
+                ? item.formulaLatex.trim()
+                : undefined,
+            answerLatex: String(item.answerLatex || '').trim(),
+            solutionSteps: Array.isArray(item.solutionSteps)
+              ? item.solutionSteps.map((s) => String(s).trim()).filter(Boolean)
+              : [],
+            points:
+              typeof item.points === 'number' && item.points >= 1 && item.points <= 20
+                ? Math.round(item.points)
+                : diffVal === 'easy'
+                  ? 2
+                  : diffVal === 'medium'
+                    ? 3
+                    : 5,
+          };
+        }),
+    }));
+
+  if (variants.length === 0 || variants[0].questions.length === 0) {
+    throw Object.assign(new Error('Model returned no questions. Please try again.'), {
+      httpStatus: 502,
+    });
+  }
+
+  return { variants };
+}
+
+/* ============================================================================
+ * Route 3 (KAAAqıl): POST /api/aqil/solve
+ *   Supports mode: 'explain' | 'hint' | 'check'
+ * ========================================================================== */
+async function handleAqilSolve(body, apiKey) {
+  const problem = typeof body.problem === 'string' ? body.problem.trim().slice(0, 600) : '';
+  if (!problem) {
+    throw Object.assign(new Error('Math problem text or expression is required.'), {
+      httpStatus: 400,
+    });
+  }
+
+  const locale =
+    typeof body.locale === 'string' && LANGUAGE_LABELS[body.locale] ? body.locale : 'kaa';
+  const mode =
+    body.mode === 'hint' || body.mode === 'check' || body.mode === 'explain'
+      ? body.mode
+      : 'explain';
+  const gradeBand =
+    typeof body.gradeBand === 'string' && VALID_GRADE_BANDS.has(body.gradeBand)
+      ? body.gradeBand
+      : '7-9';
+  const studentAnswer =
+    typeof body.studentAnswer === 'string' ? body.studentAnswer.trim().slice(0, 200) : '';
+
+  const modeGuidance = {
+    explain:
+      'Solve the problem step-by-step clearly for a school student. Show 2 to 6 concise pedagogical steps and the exact finalAnswerLatex.',
+    hint:
+      'Do NOT spoil the entire final answer immediately in the hint. Give a clear guiding hint and only the first 1-2 setup steps so the student can finish it themselves. Still include the verified finalAnswerLatex in the JSON field.',
+    check:
+      'Check the student answer against the exact mathematical solution. Set isCorrect to true or false, write supportive feedback explaining any mistake if incorrect, and provide the clear step-by-step solution.',
+  };
+
+  const systemInstruction = [
+    'You are KAAAqıl, a patient, accurate school mathematics tutor for the MathKAA platform.',
+    `Write ALL text (summary, step titles, explanations, hint, feedback) strictly in natural, grammatically accurate ${LANGUAGE_LABELS[locale]}.`,
+    'Verify all arithmetic and algebra carefully so every step and the final answer are 100% mathematically correct.',
+    'Write valid KaTeX/LaTeX inside formulaLatex and finalAnswerLatex WITHOUT wrapping in $ or $$.',
+    modeGuidance[mode],
+  ].join(' ');
+
+  const userPrompt = [
+    `Problem: ${problem}`,
+    `Grade band: ${gradeBand}.`,
+    `Tutor mode: ${mode}.`,
+    mode === 'check' && studentAnswer ? `Student's proposed answer: ${studentAnswer}` : '',
+    'Return strictly valid JSON matching the schema.',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const schema = {
+    type: 'object',
+    properties: {
+      summary: { type: 'string' },
+      finalAnswerLatex: { type: 'string' },
+      hint: { type: 'string' },
+      isCorrect: { type: 'boolean' },
+      feedback: { type: 'string' },
+      steps: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            title: { type: 'string' },
+            explanation: { type: 'string' },
+            formulaLatex: { type: 'string' },
+          },
+          required: ['title', 'explanation'],
+        },
+      },
+    },
+    required: ['summary', 'finalAnswerLatex', 'steps'],
+  };
+
+  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+
+  return {
+    mode,
+    summary: String(parsed.summary || '').trim(),
+    finalAnswerLatex: String(parsed.finalAnswerLatex || '').trim(),
+    hint: typeof parsed.hint === 'string' ? parsed.hint.trim() : '',
+    isCorrect: typeof parsed.isCorrect === 'boolean' ? parsed.isCorrect : undefined,
+    feedback: typeof parsed.feedback === 'string' ? parsed.feedback.trim() : '',
+    steps: Array.isArray(parsed.steps)
+      ? parsed.steps.slice(0, 8).map((step) => ({
+          title: String(step.title || '').trim(),
+          explanation: String(step.explanation || '').trim(),
+          formulaLatex:
+            typeof step.formulaLatex === 'string' && step.formulaLatex.trim()
+              ? step.formulaLatex.trim()
+              : undefined,
+        }))
+      : [],
+  };
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get('Origin') || '';
+    const allowedOrigins = parseAllowedOrigins(env);
+    const corsHeaders = getCorsHeaders(origin, allowedOrigins);
+    const isOriginAllowed =
+      Boolean(origin) && allowedOrigins.has(origin.trim().replace(/\/+$/, '').toLowerCase());
+
+    // Preflight CORS
+    if (request.method === 'OPTIONS') {
+      if (!isOriginAllowed) {
+        return jsonResponse({ error: 'Origin not allowed.' }, 403, corsHeaders);
+      }
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    // Health check
+    if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/health')) {
+      return jsonResponse(
+        {
+          ok: true,
+          service: 'mathkaa-ai-proxy',
+          version: '2.2',
+          storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
+          limits: {
+            perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
+            perDay: parsePositiveInt(env?.RATE_LIMIT_PER_DAY, 60, 1, 5000),
+          },
+          routes: [
+            'POST /api/worksheets/generate-custom',
+            'POST /api/worksheets/ai-problems',
+            'POST /api/aqil/solve',
+          ],
+        },
+        200,
+        corsHeaders
+      );
+    }
+
+    // Only allow known POST API endpoints
+    const isSupportedPost =
+      request.method === 'POST' &&
+      (url.pathname === '/api/worksheets/ai-problems' ||
+        url.pathname === '/api/worksheets/generate-custom' ||
+        url.pathname === '/api/aqil/solve');
+
+    if (!isSupportedPost) {
+      return jsonResponse({ error: 'Not found.' }, 404, corsHeaders);
+    }
+
+    // Enforce strict Origin allowlist on POST requests
+    if (!isOriginAllowed) {
+      return jsonResponse({ error: 'Forbidden origin.' }, 403, corsHeaders);
+    }
+
+    // Check API key secret
+    const apiKey = typeof env?.GEMINI_API_KEY === 'string' ? env.GEMINI_API_KEY.trim() : '';
+    if (!apiKey) {
+      return jsonResponse(
+        { error: 'GEMINI_API_KEY secret is not configured on this Worker.' },
+        503,
+        corsHeaders
+      );
+    }
+
+    // Parse & validate JSON body (max 16 KB) before calling AI
+    const parsedReq = await parseJsonBody(request);
+    if (parsedReq.error) {
+      return jsonResponse({ error: parsedReq.error }, parsedReq.status, corsHeaders);
+    }
+
+    // Per-IP rate limiting (minute + daily)
+    const rate = await enforceIpRateLimit(request, env);
+    const responseHeaders = { ...corsHeaders, ...rate.headers };
+
+    if (!rate.allowed) {
+      const reqLocale =
+        typeof parsedReq.body?.locale === 'string' && RATE_LIMIT_MESSAGES[parsedReq.body.locale]
+          ? parsedReq.body.locale
+          : 'kaa';
+      return jsonResponse(
+        {
+          error: RATE_LIMIT_MESSAGES[reqLocale][rate.reason],
+          retryAfter: rate.retryAfter,
+          code: 'RATE_LIMITED',
+        },
+        429,
+        responseHeaders
+      );
+    }
+
+    try {
+      if (url.pathname === '/api/worksheets/ai-problems') {
+        const result = await handleWorksheetAiProblems(parsedReq.body, apiKey);
+        return jsonResponse(result, 200, responseHeaders);
+      }
+
+      if (url.pathname === '/api/worksheets/generate-custom') {
+        const result = await handleWorksheetGenerateCustom(parsedReq.body, apiKey);
+        return jsonResponse(result, 200, responseHeaders);
+      }
+
+      if (url.pathname === '/api/aqil/solve') {
+        const result = await handleAqilSolve(parsedReq.body, apiKey);
+        return jsonResponse(result, 200, responseHeaders);
+      }
+
+      return jsonResponse({ error: 'Not found.' }, 404, responseHeaders);
+    } catch (err) {
+      const status =
+        err && typeof err === 'object' && typeof err.httpStatus === 'number'
+          ? err.httpStatus
+          : 500;
+      const message =
+        err instanceof Error && (status < 500 || err.safeMessage)
+          ? err.message
+          : 'AI proxy encountered an error. Please try again.';
+      return jsonResponse({ error: message }, status, responseHeaders);
+    }
+  },
+};

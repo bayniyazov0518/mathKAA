@@ -847,6 +847,21 @@
     }
   }
 </style>
+<style>#kaa-factory-c{margin:12px 0;padding:14px;border:1px solid #94a3b8;border-radius:12px;max-width:100%;box-sizing:border-box}#kaa-factory-c summary{font-weight:700;cursor:pointer}#kaa-factory-c .kc-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#kaa-factory-c .kc-tile{padding:7px 10px;border-radius:5px;background:#2563eb;color:white;min-width:28px;text-align:center}#kaa-factory-c .kc-neg{background:#f59e0b;color:#0f172a}#kaa-factory-c .kc-zero{background:#64748b}#kaa-factory-c .kc-cancel{opacity:.45;text-decoration:line-through}#kaa-factory-c .kc-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}#kaa-factory-c .kc-frac span:first-child{border-bottom:1px solid currentColor}#kaa-factory-c table{width:100%;border-collapse:collapse}#kaa-factory-c td,#kaa-factory-c th{padding:6px;border:1px solid #94a3b8;text-align:center}
+</style>
+<script>(function(root){'use strict';
+const labels={kaa:['Qosımsha vizual model','Nátiyje','Oń','Teris','Qısqarǵan jup','Dáreje','Koefficient'],uz:['Qo‘shimcha vizual model','Natija','Musbat','Manfiy','Qisqargan juft','Daraja','Koeffitsiyent'],ru:['Дополнительная модель','Результат','Положительные','Отрицательные','Сокращённые пары','Степень','Коэффициент']};
+const anchors={'021':'boxBlocksSvg','022':'tilesSvg','023':'factorTileSvg','024':'tilesBoardSvg','025':'areaGridSvg'};
+const frac=(n,d)=>`<span class="kc-frac"><span>${n}</span><span>${d}</span></span>`;
+const term=(c,d)=>c===0?'0':`${c}${d===0?'':d===1?'x':'x'+['⁰','¹','²','³','⁴'][d]}`;
+function pairs(a,b){return {cancel:a*b<0?Math.min(Math.abs(a),Math.abs(b)):0,sum:a+b};}
+function tiles(v,label,cancel=0){return Array.from({length:Math.abs(v)},(_,i)=>`<span class="kc-tile ${v<0?'kc-neg':''} ${i<cancel?'kc-cancel':''}">${v<0?'−':'+'}${label}</span>`).join('')||'<span class="kc-tile kc-zero">0</span>';}
+function row(a,b,label,l){const p=pairs(a,b);return `<div class="kc-row">${tiles(a,label,p.cancel)} + ${tiles(b,label,p.cancel)}</div><div>${l[4]}: ${p.cancel}</div><div class="kc-row">${l[1]}: ${tiles(p.sum,label)}</div>`;}
+function content(id,m,lang){const l=labels[lang]||labels.kaa;switch(id){case '021':return `<p>y = ${frac(`(${m.a}+${m.c})·(${m.x})+(${m.b})`,m.d)} = ${frac(m.numVal,m.d)}</p><div class="kc-row">${tiles(m.a,'x')} + ${tiles(m.c,'x')} + ${tiles(m.b,'1')}</div>`;case '022':return row(m.a,m.c,'x',l)+row(m.b,m.d,'1',l)+`<p>${l[1]}: ${m.coeffX}x + (${m.constSum})</p>`;case '023':return `<p>(${m.c})·(${m.d}) = ${m.prodCoeff}</p><div class="kc-row">${m.p?tiles(m.p,'x'):''}${m.r?tiles(m.r,'x'):''}</div><div class="kc-row">${m.q?tiles(m.q,'y'):''}${m.s?tiles(m.s,'y'):''}</div><p>${m.prodCoeff===0?'0':`${m.prodCoeff}x<sup>${m.prodP}</sup>y<sup>${m.prodQ}</sup>`}</p>`;case '024':return m.op==='mul'?`<p>(${m.a1}x + (${m.a0})) · (${m.b1}x + (${m.b0}))</p><p>${m.r2}x² + (${m.r1})x + (${m.r0})</p>`:row(m.a2,m.subQ2,'x²',l)+row(m.a1,m.subQ1,'x',l)+row(m.a0,m.subQ0,'1',l);case '025':return `<table><thead><tr><th>${l[5]}</th><th>${l[6]}</th></tr></thead><tbody>${m.partials.map(p=>`<tr><td>${p.deg}</td><td>${p.coeff}</td></tr>`).join('')}</tbody></table><div class="kc-row">${m.coeffs.map((c,d)=>`<span class="kc-tile ${c<0?'kc-neg':c===0?'kc-zero':''}">${term(c,d)}</span>`).join('')}</div>`;default:throw Error('unknown lab');}}
+function render(id,m,lang){const anchor=document.getElementById(anchors[id]);if(!anchor)return;let el=document.getElementById('kaa-factory-c');if(!el){el=document.createElement('details');el.id='kaa-factory-c';el.innerHTML='<summary></summary><div></div>';anchor.insertAdjacentElement('afterend',el);}el.firstElementChild.textContent=(labels[lang]||labels.kaa)[0];el.lastElementChild.innerHTML=content(id,m,lang);}
+const api={pairs,content,render};if(typeof module==='object')module.exports=api;else root.KAAFactoryC=api;
+})(typeof window==='undefined'?globalThis:window);
+</script>
 </head>
 <body>
   <main class="kaalab-shell" id="labRoot">
@@ -2070,7 +2085,9 @@
         fracSlot.replaceChildren();
         fracSlot.appendChild(makeFrac(m.fracNum, m.fracDen, "fraction value"));
         const eqSpan = document.createElement("span");
-        eqSpan.textContent = `= ${fmtNum(Number(m.fracNum) / Number(m.fracDen))}`;
+        const quotient = Number(m.fracNum) / Number(m.fracDen);
+        const display = fmtNum(quotient);
+        eqSpan.textContent = `${Number(display) === quotient ? "=" : "≈"} ${display}`;
         fracSlot.appendChild(eqSpan);
       }
 
@@ -2178,13 +2195,13 @@
       function render(doSync) {
         if (doSync !== false) syncInputs();
         const m = computeModel(state);
+        KAAFactoryC.render("022", m, lang);
 
         const exprBanner = document.getElementById("exprBanner");
         exprBanner.replaceChildren();
         const s1 = document.createElement("span");
-        s1.textContent = `${m.rawExpr}  =  ${m.simplified}  =`;
+        s1.textContent = `${m.rawExpr}  =  ${m.simplified}`;
         exprBanner.appendChild(s1);
-        exprBanner.appendChild(makeFrac(m.fracNum, m.fracDen, "fraction"));
 
         document.getElementById("valBanner").textContent = `x = ${m.x} ⇒ ${m.evalStr}`;
         document.getElementById("simplifiedPill").textContent = m.simplified;

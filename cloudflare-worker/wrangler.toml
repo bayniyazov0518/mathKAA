@@ -1,0 +1,19 @@
+name = "mathkaa-ai-proxy"
+main = "worker.mjs"
+compatibility_date = "2025-05-01"
+
+[vars]
+# Comma-separated exact origins allowed to call this Worker (never use *)
+ALLOWED_ORIGINS = "https://bayniyazov0518.github.io,http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173"
+
+# Per-IP rate limits (enforced via CF-Connecting-IP)
+RATE_LIMIT_PER_MIN = "8"
+RATE_LIMIT_PER_DAY = "60"
+
+# Optional: For globally consistent rate limiting across all Cloudflare edge regions,
+# run: npx wrangler kv namespace create RATE_LIMIT_KV
+# then uncomment the block below and paste the generated id:
+#
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

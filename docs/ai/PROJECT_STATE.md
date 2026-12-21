@@ -1,7 +1,7 @@
 # MathKAA Project State (`docs/ai/PROJECT_STATE.md`)
 
 **Workspace Version:** Unified AI Workspace v1.0  
-**Last Verified:** 2026-12-21 (Release candidate `antigravity/sab-release-002-public-content` on `origin/main` `43ba233`)
+**Last Verified:** 2026-12-21 (Release candidate `antigravity/sab-release-002-public-content` merged with `origin/main` `4273eb9`)
 
 ## 1. Platform Overview & Tech Stack
 
@@ -52,6 +52,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 ## 4. KAALab Catalog & Integration Contract
 
 - **Current Readiness (`modules/kaa-lab/catalog-150.js`):** **15** categories × **10** labs = **150** entries (`LAB-001`..`LAB-150`). Currently **50 `active`** (`LAB-001`..`LAB-005` 6-tab studios in `modules/kaa-lab/01-arithmetic/`, `LAB-006`..`LAB-030` & `LAB-061`..`LAB-080` in `labs/`), **100 `coming-soon`**.
+- **Adaptive Studio pilot (owner review):** Existing routes `./labs/lab_006.html` and `./labs/lab_011.html` add object grouping and fraction representations, respectively. LAB-011 handles up to six wholes while retaining the number-line hops and unit-whole reference. Both retain the current viewer and host contracts.
 - **Approved Reference Labs:** `modules/kaa-lab/01-arithmetic/LAB-001-natural-numbers.html` and `LAB-002-butun-sanlar.html` (plus shared studio helpers `modules/kaa-lab/shared/lab-studio.js` and `lab-common.{css,js}`). Note: for Gemini offline single-file generation, inline `lab-common.{css,js}` equivalents when delivering 1-file HTML, or integrate cleanly against `shared/` during import.
 - **Viewer Contract (`modules/kaa-lab/catalog-ui.js` <-> `modules/kaa-lab/shared/lab-common.js`):**
   - Launches iframe at `<lab.file>?lang=kaa|uz|ru&theme=light|dark`.
