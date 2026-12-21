@@ -877,6 +877,7 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
 </head>
 <body>
   <div class="lab-shell" id="labRoot">
@@ -1209,6 +1210,8 @@
 
   <div class="toast-msg" id="toastBox" role="status" aria-live="polite"></div>
 
+  <script src="./geometry-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1247,6 +1250,7 @@
             "Qádem 4/4: Pifagor formulası arqalı belgisiz tárepti tabıw."
           ],
           typeRight: "Tuwrı múyeshli (90°)",
+          invalidTriangle: "Berilgen táreplerden úshmúyeshlik qurılmaydı.",
           typeAcute: "Súyir múyeshli (< 90°)",
           typeObtuse: "Keń múyeshli (> 90°)",
           boundaryOk: "Shegara tekserildi: a > 0, b > 0, c > 0 hám úshmúyeshlik teńsizligi (a + b > c) orınlanadı.",
@@ -1284,6 +1288,7 @@
             "4-qadam/4: Pifagor formulasi orqali noma’lum tomonni topish."
           ],
           typeRight: "To‘g‘ri burchakli (90°)",
+          invalidTriangle: "Berilgan tomonlardan uchburchak yasab bo‘lmaydi.",
           typeAcute: "O‘tkir burchakli (< 90°)",
           typeObtuse: "O‘tmas burchakli (> 90°)",
           boundaryOk: "Chegara tekshirildi: a > 0, b > 0, c > 0 va uchburchak tengsizligi (a + b > c) bajariladi.",
@@ -1321,6 +1326,7 @@
             "Шаг 4/4: Нахождение неизвестной стороны по теореме Пифагора."
           ],
           typeRight: "Прямоугольный (90°)",
+          invalidTriangle: "Из заданных сторон треугольник не строится.",
           typeAcute: "Остроугольный (< 90°)",
           typeObtuse: "Тупоугольный (> 90°)",
           boundaryOk: "Границы проверены: a > 0, b > 0, c > 0 и неравенство треугольника (a + b > c) выполнено.",
@@ -1426,6 +1432,7 @@
       };
 
       const state = Object.assign({}, DEFAULT_STATE);
+      let professional;
       let audioCtx = null;
       let animTimer = null;
 
@@ -1514,6 +1521,7 @@
           }
         }
 
+        const valid = Math.abs(a - b) < c && c < a + b;
         const sqA = a * a;
         const sqB = b * b;
         const sqSum = sqA + sqB;
@@ -1522,9 +1530,9 @@
 
         // Classify angle opposite to side c using law of cosines: c^2 = a^2 + b^2 - 2ab cos(gamma)
         let triType = "right";
-        if (Math.abs(diff) <= 0.04) {
+        if (Math.abs(diff) <= 1e-7) {
           triType = "right";
-        } else if (diff > 0.04) {
+        } else if (diff > 0) {
           triType = "acute";
         } else {
           triType = "obtuse";
@@ -1533,8 +1541,8 @@
         // Triangle vertices in 2D: C at (0,0), A along +x at (b, 0), B placed at distance a from C and c from A
         const C = { x: 0, y: 0 };
         const A = { x: b, y: 0 };
-        const cosGamma = Math.max(-0.98, Math.min(0.98, (a * a + b * b - c * c) / (2 * a * b)));
-        const sinGamma = Math.sqrt(Math.max(0.02, 1 - cosGamma * cosGamma));
+        const cosGamma = Math.max(-1, Math.min(1, (a * a + b * b - c * c) / (2 * a * b)));
+        const sinGamma = Math.sqrt(Math.max(0, 1 - cosGamma * cosGamma));
         const B = { x: a * cosGamma, y: a * sinGamma };
 
         // Outward square on side CB (leg a): normal pointing away from A
@@ -1579,7 +1587,7 @@
         return {
           a, b, c,
           sqA, sqB, sqSum, sqC, diff,
-          triType, clipped,
+          triType, clipped, valid,
           A, B, C,
           sqCB, sqCA, sqAB
         };
@@ -1650,6 +1658,16 @@
           ctx.stroke();
         }
         ctx.restore();
+
+        if (!geo.valid) {
+          ctx.save();
+          ctx.fillStyle = textMain;
+          ctx.textAlign = "center";
+          ctx.font = "600 14px system-ui";
+          ctx.fillText(I18N[state.lang].invalidTriangle, w / 2, h / 2, w - 28);
+          ctx.restore();
+          return;
+        }
 
         const allPts = [geo.A, geo.B, geo.C, ...geo.sqCB, ...geo.sqCA, ...geo.sqAB];
         const minX = Math.min(...allPts.map((p) => p.x));
@@ -1765,7 +1783,8 @@
          ===================================================================== */
       function renderInspectorAndCards(geo) {
         const t = I18N[state.lang];
-        const typeText = geo.triType === "right" ? t.typeRight : (geo.triType === "acute" ? t.typeAcute : t.typeObtuse);
+        const angleLabel = geo.triType === "right" ? "γ = 90°" : (geo.triType === "acute" ? "γ < 90°" : "γ > 90°");
+        const typeText = geo.valid ? angleLabel : t.invalidTriangle;
 
         const rows = [
           {
@@ -1789,7 +1808,7 @@
             len: geo.c.toFixed(2),
             sq: geo.sqC.toFixed(2),
             rel: `a²+b² = ${geo.sqSum.toFixed(2)}`,
-            badge: geo.triType === "right" ? "90°" : (geo.triType === "acute" ? "<90°" : ">90°"),
+            badge: geo.valid ? angleLabel : "—",
             cls: "mid"
           }
         ];
@@ -1804,7 +1823,11 @@
           </tr>
         `).join("");
 
-        document.getElementById("inspectorFractionBox").innerHTML = `
+        document.getElementById("inspectorFractionBox").innerHTML = !geo.valid
+          ? t.invalidTriangle
+          : geo.triType !== "right"
+            ? `<span>cos γ =</span> ${fmtFrac("a² + b² − c²", "2ab", false)}`
+            : `
           <span>sin θ =</span>
           ${fmtFrac(geo.a.toFixed(2), geo.c.toFixed(2), false)}
           <span>|</span>
@@ -1843,7 +1866,10 @@
         document.getElementById("hudSqCBadge").textContent = `c² = ${geo.sqC.toFixed(2)}`;
 
         const banner = document.getElementById("boundaryBanner");
-        if (geo.clipped) {
+        if (!geo.valid) {
+          banner.textContent = t.invalidTriangle;
+          banner.className = "boundary-banner warn";
+        } else if (geo.clipped) {
           banner.textContent = t.boundaryClipped;
           banner.className = "boundary-banner warn";
         } else {
@@ -1871,6 +1897,7 @@
         clearInterval(animTimer);
         animTimer = null;
         document.getElementById("playBtnLabel").textContent = I18N[state.lang].play;
+        professional?.setPlaying(false);
       }
 
       function togglePlayback() {
@@ -1879,6 +1906,7 @@
         } else {
           state.playing = true;
           document.getElementById("playBtnLabel").textContent = I18N[state.lang].pause;
+          professional?.setPlaying(true);
           const intervalMs = Math.round(1150 / state.speed);
           animTimer = setInterval(() => {
             setStep(state.step + 1);
@@ -2065,6 +2093,11 @@
         drawCanvasModel(geo);
         renderInspectorAndCards(geo);
         renderExperimentTable();
+        professional?.render({
+          lang: state.lang, step: state.step, playing: state.playing,
+          geometry: geo,
+          caption: document.getElementById("stepCaptionText").textContent
+        });
       }
 
       /* =====================================================================
@@ -2194,7 +2227,7 @@
             sqSum: geo.sqSum,
             sqC: geo.sqC,
             diff: geo.diff,
-            triType: geo.triType === "right" ? t.typeRight : (geo.triType === "acute" ? t.typeAcute : t.typeObtuse)
+            triType: !geo.valid ? t.invalidTriangle : geo.triType === "right" ? "γ = 90°" : geo.triType === "acute" ? "γ < 90°" : "γ > 90°"
           });
           playTone(740, 90, "sine");
           showToast(I18N[state.lang].toastLogged);
@@ -2270,6 +2303,21 @@
       }
 
       window.addEventListener("DOMContentLoaded", () => {
+        professional = window.KAAGeometryPilot?.mount({
+          id: "068",
+          panel: document.getElementById("panel-simulation"),
+          gridSelector: ".sim-grid",
+          controlsSelector: ":scope > :last-child",
+          visualSelector: ":scope > :first-child",
+          seek(step) {
+            stopPlayback();
+            setStep(step);
+          },
+          togglePlayback() {
+            togglePlayback();
+            professional?.setPlaying(state.playing);
+          }
+        });
         bindEvents();
         applyLocalization();
         resizeCanvas();
@@ -2486,7 +2534,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const freeExploration = document.createElement("details");
+freeExploration.className = "geo-legacy";
+const freeSummary = document.createElement("summary");
+freeExploration.append(freeSummary, host);
+panel.append(legacy, freeExploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2504,7 +2557,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  freeSummary.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

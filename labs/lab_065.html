@@ -868,6 +868,7 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
 </head>
 <body>
   <div class="lab-shell" id="labRoot">
@@ -1218,6 +1219,8 @@
 
   <div class="toast-msg" id="toastBox" role="status" aria-live="polite"></div>
 
+  <script src="./geometry-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1260,6 +1263,8 @@
           boundaryClipped: "Shegara qorǵawı isledi: múyeshler qosındısı 180° bolıwı ushın múyesh mánisi avtomat sheklendi.",
           similarYes: "Uqsas (ΔABC ~ ΔA′B′C′)",
           similarNo: "Uqsas emes",
+          invalidImage: "Berilgen táreplerden úshmúyeshlik qurılmaydı.",
+          ratioMismatch: "Sınaq qatnası k ge teń emes.",
           checkQuiz: "Nátiyjeni tekseriw",
           toastReset: "Laboratoriya dáslepki jaǵdayǵa qaytarıldı.",
           toastLogged: "Eksperiment ólshewi jurnalǵa jazıldı."
@@ -1298,6 +1303,8 @@
           boundaryClipped: "Chegara himoyasi ishladi: burchaklar yig‘indisi 180° bo‘lishi uchun qiymat avtomatik chegaralandi.",
           similarYes: "O‘xshash (ΔABC ~ ΔA′B′C′)",
           similarNo: "O‘xshash emas",
+          invalidImage: "Berilgan tomonlardan uchburchak yasab bo‘lmaydi.",
+          ratioMismatch: "Sinov nisbati k ga teng emas.",
           checkQuiz: "Natijani tekshirish",
           toastReset: "Laboratoriya boshlang‘ich holatga qaytarildi.",
           toastLogged: "Eksperiment o‘lchovi jurnalga yozildi."
@@ -1336,6 +1343,8 @@
           boundaryClipped: "Сработала защита границ: угол скорректирован так, чтобы сумма углов оставалась 180°.",
           similarYes: "Подобны (ΔABC ~ ΔA′B′C′)",
           similarNo: "Не подобны",
+          invalidImage: "Из заданных сторон треугольник не строится.",
+          ratioMismatch: "Проверяемое отношение не равно k.",
           checkQuiz: "Проверить результат",
           toastReset: "Лаборатория сброшена в исходное состояние.",
           toastLogged: "Измерение добавлено в журнал."
@@ -1440,6 +1449,7 @@
       };
 
       const state = Object.assign({}, DEFAULT_STATE);
+      let professional;
       let audioCtx = null;
       let animTimer = null;
 
@@ -1516,8 +1526,8 @@
         const c = 10;                          // opposite C (AB)
 
         const k = Number(state.k.toFixed(2));
-        const isSimilar = state.mode !== "NON_SIM";
-        const ratioC = isSimilar ? k : Number(state.testRatio.toFixed(2));
+        const ratioC = state.mode === "NON_SIM" ? Number(state.testRatio.toFixed(2)) : k;
+        const isSimilar = ratioC === k;
 
         const aPrime = a * k;
         const bPrime = b * k;
@@ -1550,9 +1560,13 @@
         const cosR = Math.cos(rotRad);
         const sinR = Math.sin(rotRad);
 
-        const imgPts = basePts.map((pt, idx) => {
-          const sx = idx === 0 ? pt.x * ratioC : pt.x * k;
-          const sy = (idx === 0 ? pt.y * ratioC : pt.y * k) * mirrorSign;
+        const validImage = Math.abs(aPrime - bPrime) < cPrime && cPrime < aPrime + bPrime;
+        const cosPrime = Math.max(-1, Math.min(1, (aPrime ** 2 + bPrime ** 2 - cPrime ** 2) / (2 * aPrime * bPrime)));
+        const primeB = { x: aPrime * cosPrime, y: -aPrime * Math.sqrt(Math.max(0, 1 - cosPrime ** 2)) };
+        const primeRaw = [{ x: bPrime, y: 0, label: "A" }, { ...primeB, label: "B" }, { x: 0, y: 0, label: "C" }];
+        const imgPts = primeRaw.map(pt => {
+          const sx = pt.x - (bPrime + primeB.x) / 3;
+          const sy = (pt.y - primeB.y / 3) * mirrorSign;
           return {
             x: sx * cosR - sy * sinR,
             y: sx * sinR + sy * cosR,
@@ -1563,7 +1577,7 @@
         return {
           alpha, beta, gamma,
           a, b, c,
-          k, ratioC, isSimilar,
+          k, ratioC, isSimilar, validImage,
           aPrime, bPrime, cPrime,
           areaBase, areaPrime,
           kSq: Number((k * k).toFixed(4)),
@@ -1712,7 +1726,7 @@
         ctx.globalAlpha = imgAlpha;
         const imgStroke = geo.isSimilar ? "#0D9488" : "#F59E0B";
         const imgFill = geo.isSimilar ? "rgba(13, 148, 136, 0.14)" : "rgba(245, 158, 11, 0.14)";
-        drawTriangleShape(imgScreen, imgStroke, imgFill, 2.5, step === 1, true);
+        if (geo.validImage) drawTriangleShape(imgScreen, imgStroke, imgFill, 2.5, step === 1, true);
         ctx.restore();
 
         if (state.showAngles) {
@@ -1834,7 +1848,8 @@
         `;
 
         // Update badges & boundary notice
-        const critLabel = state.mode === "NON_SIM" ? t.similarNo : `${state.mode} • ${t.similarYes}`;
+        const critLabel = !geo.validImage ? t.invalidImage
+          : geo.isSimilar ? t.similarYes : t.similarNo;
         document.getElementById("simCriterionBadge").textContent = state.mode;
         document.getElementById("hudKBadge").textContent = `k = ${geo.k.toFixed(2)} | k² = ${geo.kSq.toFixed(2)}`;
         const stateBadge = document.getElementById("hudSimStateBadge");
@@ -1842,8 +1857,9 @@
         stateBadge.className = "badge-chip " + (geo.isSimilar ? "teal" : "red");
 
         const banner = document.getElementById("boundaryBanner");
-        if (!geo.isSimilar) {
-          banner.textContent = "Dıqqat! Sınaq qatnası c′/c = " + geo.ratioC.toFixed(2) + " koefficient k = " + geo.k.toFixed(2) + " menen teń emes — úshmúyeshlikler uqsas emes.";
+        if (!geo.validImage || !geo.isSimilar) {
+          banner.textContent = !geo.validImage ? t.invalidImage
+            : `${t.ratioMismatch} c′/c = ${geo.ratioC.toFixed(2)}, k = ${geo.k.toFixed(2)}.`;
           banner.className = "boundary-banner err";
         } else if (geo.clipped) {
           banner.textContent = t.boundaryClipped;
@@ -1873,6 +1889,7 @@
         clearInterval(animTimer);
         animTimer = null;
         document.getElementById("playBtnLabel").textContent = I18N[state.lang].play;
+        professional?.setPlaying(false);
       }
 
       function togglePlayback() {
@@ -1881,6 +1898,7 @@
         } else {
           state.playing = true;
           document.getElementById("playBtnLabel").textContent = I18N[state.lang].pause;
+          professional?.setPlaying(true);
           const intervalMs = Math.round(1100 / state.speed);
           animTimer = setInterval(() => {
             setStep(state.step + 1);
@@ -2049,6 +2067,11 @@
         drawCanvasModel(geo);
         renderInspectorAndProportions(geo);
         renderExperimentTable();
+        professional?.render({
+          lang: state.lang, step: state.step, playing: state.playing,
+          geometry: geo,
+          caption: document.getElementById("stepCaptionText").textContent
+        });
       }
 
       /* =====================================================================
@@ -2305,6 +2328,21 @@
       }
 
       window.addEventListener("DOMContentLoaded", () => {
+        professional = window.KAAGeometryPilot?.mount({
+          id: "065",
+          panel: document.getElementById("panel-simulation"),
+          gridSelector: ".sim-grid",
+          controlsSelector: ":scope > :last-child",
+          visualSelector: ":scope > :first-child",
+          seek(step) {
+            stopPlayback();
+            setStep(step);
+          },
+          togglePlayback() {
+            togglePlayback();
+            professional?.setPlaying(state.playing);
+          }
+        });
         bindEvents();
         applyLocalization();
         resizeCanvas();
@@ -2497,7 +2535,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const freeExploration = document.createElement("details");
+freeExploration.className = "geo-legacy";
+const freeSummary = document.createElement("summary");
+freeExploration.append(freeSummary, host);
+panel.append(legacy, freeExploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2515,7 +2558,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  freeSummary.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

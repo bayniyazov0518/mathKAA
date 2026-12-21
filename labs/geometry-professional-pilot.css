@@ -1,0 +1,68 @@
+
+.geometry-pilot {
+  min-width: 0;
+  color: var(--lab-text);
+}
+
+.geometry-pilot .geometry-pilot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.geometry-pilot .geometry-pilot-toolbar h2 {
+  flex: 1 1 11rem;
+  margin: 0;
+}
+
+.geometry-pilot .geometry-pilot-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: .7rem;
+  border: 1px solid var(--lab-border);
+  border-radius: .65rem;
+  background-color: var(--lab-surface-2);
+}
+
+.geometry-pilot [data-pilot="timeline"] {
+  flex: 1 1 6rem;
+  min-width: 5rem;
+}
+
+.geometry-pilot .geometry-pilot-caption {
+  margin-block: .75rem;
+  border-inline-start: .25rem solid var(--lab-teal);
+  padding-inline-start: .65rem;
+}
+
+.geometry-pilot-grid.geometry-pilot-focus {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.geometry-pilot-grid.geometry-pilot-focus > #geometry-pilot-parameters {
+  display: none;
+}
+
+.geometry-pilot:fullscreen {
+  box-sizing: border-box;
+  overflow: auto;
+  background-color: var(--lab-surface);
+}
+
+.geometry-pilot:fullscreen .geometry-pilot-figure {
+  max-height: 66vh;
+}
+
+.geometry-pilot .geometry-pilot-status {
+  overflow-wrap: anywhere;
+}
+
+.geometry-pilot-grid > * {
+  min-width: 0;
+}
+
+.geometry-pilot .geometry-pilot-figure {
+  background-color: var(--lab-surface-2, var(--surface-alt, var(--geo-paper, #fff)));
+}

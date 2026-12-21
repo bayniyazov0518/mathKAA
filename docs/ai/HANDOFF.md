@@ -1,5 +1,9 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
+## LAB-FACTORY-004A — Professional Geometry release review
+
+Branch `codex/lab-factory-004a` from `6ebc2e74802f7a392118fd387874b415a297bbfa` includes LAB-061–070 and three geometry assets in `labs/`. All candidate SHA-256 hashes match owner-review QA, including the retained LAB-061/062 HTML. The existing QA covers mathematical boundaries, original controls, animations, exports, KAA/UZ/RU, Chromium responsiveness, HTTP and `file://`, and KAALab, KAADoska and KAASabaq launch and return with a synthetic lesson. LAB-068 uses the current legs for the area rearrangement. Audible narration, physical touch, Firefox, Safari and private lessons remain untested. Merge requires owner approval.
+
 ## Active handoff — SAB-RELEASE-002 (Grade 5 Public Content Release)
 
 Audits and publishes the verified public Grade 5 `KAASabaq v0.5.9` curriculum (`13` chapters, `65` lessons, `1,073` slides: `37` Part 1 / `529` slides + `28` Part 2 / `544` slides) on `origin/main` (`4273eb9`) via branch `antigravity/sab-release-002-public-content`. Replaces all third-party textbook wording, stories, and workbook/page citations with independently authored MathKAA content, adds manifest-driven publication-status handling (`approved`/`active`/`draft` vs `restricted_rights`/`coming-soon`) in `sabaq-v040.mjs`, `renderer.mjs`, and `validate-content.mjs`, and passes `validate-content.mjs` (`65/1073`), `39/39` public `KAASabaq` tests, `5/5` `LAB-001`–`005` math tests, `40/40` platform tests, `validate-workspace.mjs`, `tests/static.mjs`, and Chromium verification. Textbook PDFs and private audit logs stay local.
