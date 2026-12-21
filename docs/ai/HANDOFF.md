@@ -1,6 +1,10 @@
 # MathKAA Task Handoff (`docs/ai/HANDOFF.md`)
 
-## Active handoff — SAB-RELEASE-001 (`KAASabaq v0.5.9` Public Release)
+## Active handoff — SAB-RELEASE-002 (Grade 5 Public Content Release)
+
+Audits and publishes the verified public Grade 5 `KAASabaq v0.5.9` curriculum (`13` chapters, `65` lessons, `1,073` slides: `37` Part 1 / `529` slides + `28` Part 2 / `544` slides) on `origin/main` (`43ba233`) via branch `antigravity/sab-release-002-public-content`. Replaces all third-party textbook wording, stories, and workbook/page citations with independently authored MathKAA content, adds manifest-driven publication-status handling (`approved`/`active`/`draft` vs `restricted_rights`/`coming-soon`) in `sabaq-v040.mjs`, `renderer.mjs`, and `validate-content.mjs`, and passes `validate-content.mjs` (`65/1073`), `39/39` public `KAASabaq` tests, `5/5` `LAB-001`–`005` math tests, `40/40` platform tests, `validate-workspace.mjs`, `tests/static.mjs`, and Chromium verification. Textbook PDFs and private audit logs stay local.
+
+## Prior handoff — SAB-RELEASE-001 (`KAASabaq v0.5.9` Public Release, PR #25 `43ba233`)
 
 Reconciles publication-safe `KAASabaq v0.5.9` engine, schema (`C01–C19`, `maxItems`/`order` `28`, `uniqueItems`), `MODEL_REGISTRY.json` (`46` model specs), eligible parameterized models (`decimal-models.mjs`, `ch07-models.mjs`–`ch12-13-models.mjs`), focused full-width player, non-overlapping flex-column footer (`UIX-001`), classic `file://` notice (`UIX-002`), validated `slideId:itemId` persistence (`UIX-003`), localized Ch 07–13 SVG ARIA labels (`UIX-004`), and `44/48 px` classroom touch/typography improvements (`UIX-005`) onto `origin/main` (`9d0bb07`, preserving all KAALab v6.0 updates). All textbook-derived lesson JSONs, private audit reports, and source mappings remain excluded (`manifest.json` -> `rightsStatus: "restricted_textbook_content_excluded_pending_clearance"`). Branch: `antigravity/sab-release-001-v059`.
 

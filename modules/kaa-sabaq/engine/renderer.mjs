@@ -111,7 +111,9 @@ function renderFocusedPart2Slide(root, state, host) {
 
   el(
     "div",
-    `${t.source} ${s.sourceTrace.printedPages[0]} · ${s.sourceTrace.origin === "mathkaa_supplementary" ? t.supp : s.template.slice(0, 3)}`,
+    s.sourceTrace.origin === "mathkaa_supplementary"
+      ? `${s.template.slice(0, 3)} · ${t.supp}`
+      : `${t.source} ${s.sourceTrace.printedPages[0]} · ${s.template.slice(0, 3)}`,
     "eyebrow"
   );
   el("h1", loc(s.i18n.heading));
@@ -268,8 +270,13 @@ export function renderSlide(root, state) {
   };
   const loc = (v) => v?.[l] || "";
 
-  el("div", `${s.template.slice(0, 3)} · ${t.source} ${s.sourceTrace.printedPages.join("–")}`, "eyebrow");
-  if (s.sourceTrace.origin === "mathkaa_supplementary") el("span", t.supp, "supp");
+  el(
+    "div",
+    s.sourceTrace.origin === "mathkaa_supplementary"
+      ? `${s.template.slice(0, 3)} · ${t.supp}`
+      : `${s.template.slice(0, 3)} · ${t.source} ${s.sourceTrace.printedPages.join("–")}`,
+    "eyebrow"
+  );
   el("h1", loc(s.i18n.heading));
   for (const k of ["subheading", "prompt", "companionSpeech"]) if (s.i18n[k]) el("p", loc(s.i18n[k]), k);
   if (s.i18n.bullets) {
