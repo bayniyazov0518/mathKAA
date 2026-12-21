@@ -197,7 +197,9 @@ let map = null;
 let registry = null;
 let manifest = null;
 let validate = null;
+let bootLoader = null;
 let packages = null;
+let pageUnloading = false;
 let engine = null;
 let loadedLessons = [];
 let resumeId = null;
@@ -803,7 +805,18 @@ async function openModuleDialog(mod, origin) {
   }
 }
 
+function abortPendingLoads() {
+  pageUnloading = true;
+  bootLoader?.clear();
+  packages?.clear();
+}
+
+function isExpectedAbort(err) {
+  return pageUnloading || err?.name === "AbortError";
+}
+
 function showError(err) {
+  if (isExpectedAbort(err)) return;
   const errEl = $("ks-error");
   if (errEl) {
     errEl.hidden = false;
@@ -1044,10 +1057,11 @@ function wireEvents() {
 
 async function start() {
   if (!$("kaasabaqV040Catalog") || !$("kaasabaqPlayerOverlay")) return;
-  const loader = new LessonLoader({ base: DATA_BASE });
+  bootLoader = new LessonLoader({ base: DATA_BASE });
   const [schema, reg, m, cm] = await Promise.all(
-    ["LESSON_SCHEMA.json", "MODEL_REGISTRY.json", "manifest.json", "CURRICULUM_MAP.json"].map((x) => loader.load(x))
+    ["LESSON_SCHEMA.json", "MODEL_REGISTRY.json", "manifest.json", "CURRICULUM_MAP.json"].map((x) => bootLoader.load(x))
   );
+  if (pageUnloading) return;
   registry = reg;
   manifest = m;
   map = cm;
@@ -1070,6 +1084,7 @@ async function start() {
     }
     const uniquePaths = [...new Set(publishedEntries.map(([, entry]) => entry.path))];
     const loadedPkgs = await Promise.all(uniquePaths.map((p) => packages.load(p)));
+    if (pageUnloading) return;
     const allFromPackages = loadedPkgs.flatMap((x) => x.lessons);
     const byId = new Map(allFromPackages.map((lesson) => [lesson.id, lesson]));
     loadedLessons = publishedEntries.map(([id]) => {
@@ -1139,4 +1154,6 @@ async function start() {
   window.MathKAAShell?.refreshDashboard?.();
 }
 
+window.addEventListener("beforeunload", abortPendingLoads, { once: true });
+window.addEventListener("pagehide", abortPendingLoads, { once: true });
 start().catch(showError);
