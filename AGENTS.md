@@ -32,6 +32,7 @@ These standards apply to MathKAA contributors and AI agents, including Gemini in
 ## 3. Module & SVG Standards
 - Register every module in `core/module-registry.js` — never hardcode duplicate navigation labels in HTML.
 - KAAQural tool numbers and IDs are stable and can have gaps. Resolve launches by ID or number, derive display counts from the registry, and retain historical storage when a tool retires.
+- **Separately built modules:** `modules/kaa-{aqil,tapsirma,formula,turmis}/app/` is build output from separate source repositories. Never edit it by hand, and exclude `modules/*/app/**` from searches and reads unless verifying a build. Make changes in the source repository, rebuild, then replace the whole `app/` folder with `dist/`, leaving out `dist/src/`. Update the `Source build` table in the module's `README.md` in the same change.
 - Planned modules not yet implemented must use `status: "soon"` and display `Tez arada` / `Tez orada` / `Скоро`.
 - All icons belong in `core/icons.js` with `viewBox="0 0 24 24"`, duotone subtle fills, hover (`180–250ms`) & click micro-animations, and full `prefers-reduced-motion: reduce` support.
 
