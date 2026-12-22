@@ -19,11 +19,17 @@
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const DEFAULT_GEMINI_MODELS = [
   'gemini-flash-latest',
+  'gemini-3.6-flash',
   'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
   'gemini-2.5-flash-lite',
   'gemini-3-flash-preview',
 ];
 let cachedDiscoveredModel = null;
+// Upstream failures that are specific to one model at one moment: try the next model.
+const TRANSIENT_UPSTREAM_STATUSES = new Set([500, 502, 503, 504]);
+// Stop starting new attempts after this long, because KAAAqıl aborts its request at 25 s.
+const FALLBACK_WINDOW_MS = 15_000;
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -61,6 +67,12 @@ const RATE_LIMIT_MESSAGES = {
     minute: 'Слишком много запросов. Подождите одну минуту и попробуйте снова.',
     day: 'Дневной лимит AI-запросов исчерпан. Попробуйте завтра (офлайн-режим работает без ограничений).',
   },
+};
+
+const UPSTREAM_BUSY_MESSAGES = {
+  kaa: 'AI serveri házir júdá bánt. Bir-eki minuttan keyin qayta urınıp kóriń (oflayn rejim isley beredi).',
+  uz: 'AI serveri hozir juda band. Bir-ikki daqiqadan keyin qayta urinib koʻring (oflayn rejim ishlayveradi).',
+  ru: 'AI-сервер сейчас перегружен. Повторите попытку через одну-две минуты (офлайн-режим продолжает работать).',
 };
 
 // Isolate-local fallback map when KV is not bound and Cache API is unavailable (e.g. local dev)
@@ -305,6 +317,8 @@ async function discoverGeminiModel(apiKey) {
 async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema }) {
   let lastStatus = 502;
   let lastDetail = '';
+  let upstreamBusy = false;
+  const startedAt = Date.now();
   const tried = new Set();
   const queue = cachedDiscoveredModel
     ? [cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS]
@@ -313,6 +327,7 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
   for (let idx = 0; idx < queue.length; idx++) {
     const model = queue[idx];
     if (!model || tried.has(model)) continue;
+    if (upstreamBusy && Date.now() - startedAt > FALLBACK_WINDOW_MS) break;
     tried.add(model);
 
     const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
@@ -349,6 +364,13 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
       continue;
     }
 
+    if (TRANSIENT_UPSTREAM_STATUSES.has(response.status)) {
+      upstreamBusy = true;
+      await response.body?.cancel();
+      console.warn(`Gemini HTTP ${response.status} (${model}), trying the next model.`);
+      continue;
+    }
+
     if (!response.ok) {
       lastStatus = response.status === 429 ? 429 : 502;
       const errBody = await response.json().catch(() => ({}));
@@ -362,7 +384,8 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
       throw Object.assign(new Error(message), { httpStatus: lastStatus, safeMessage: true });
     }
 
-    cachedDiscoveredModel = model;
+    // A fallback used only because another model is overloaded must not become the default.
+    if (!upstreamBusy) cachedDiscoveredModel = model;
     const data = await response.json();
     const rawText = stripJsonFence(extractGeminiText(data));
     if (!rawText) {
@@ -374,6 +397,13 @@ async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema })
     } catch {
       throw Object.assign(new Error(`Invalid JSON from ${model}.`), { httpStatus: 502, safeMessage: true });
     }
+  }
+
+  if (upstreamBusy) {
+    throw Object.assign(new Error('All Gemini models are busy.'), {
+      httpStatus: 503,
+      code: 'UPSTREAM_BUSY',
+    });
   }
 
   throw Object.assign(
@@ -748,7 +778,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.2',
+          version: '2.3',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
@@ -835,6 +865,14 @@ export default {
 
       return jsonResponse({ error: 'Not found.' }, 404, responseHeaders);
     } catch (err) {
+      if (err?.code === 'UPSTREAM_BUSY') {
+        const message =
+          UPSTREAM_BUSY_MESSAGES[parsedReq.body?.locale] || UPSTREAM_BUSY_MESSAGES.kaa;
+        return jsonResponse({ error: message, code: err.code }, 503, {
+          ...responseHeaders,
+          'Retry-After': '60',
+        });
+      }
       const status =
         err && typeof err === 'object' && typeof err.httpStatus === 'number'
           ? err.httpStatus
