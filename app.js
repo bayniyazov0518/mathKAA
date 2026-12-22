@@ -611,7 +611,7 @@
           type: "lesson-v040",
           id: topic.id,
           title: topic.title,
-          meta: `KAASabaq v0.5.9 • ${topic.id}`
+          meta: `KAASabaq • ${topic.id}`
         });
       });
     }
