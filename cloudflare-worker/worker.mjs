@@ -20,16 +20,18 @@ const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models
 const DEFAULT_GEMINI_MODELS = [
   'gemini-flash-latest',
   'gemini-3.6-flash',
-  'gemini-2.5-flash',
   'gemini-3.5-flash-lite',
+  'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-3-flash-preview',
 ];
 let cachedDiscoveredModel = null;
 // Upstream failures that are specific to one model at one moment: try the next model.
 const TRANSIENT_UPSTREAM_STATUSES = new Set([500, 502, 503, 504]);
-// Stop starting new attempts after this long, because KAAAqıl aborts its request at 25 s.
-const FALLBACK_WINDOW_MS = 15_000;
+// If a model has not answered after hedgeMs, the next one starts in parallel and the first answer wins.
+// KAAAqıl aborts its request at 25 s, so the tutor must finish before that. Worksheets are longer.
+const TUTOR_TIMING = { hedgeMs: 7_000, totalMs: 21_000 };
+const WORKSHEET_TIMING = { hedgeMs: 40_000, totalMs: 90_000 };
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -292,8 +294,9 @@ async function discoverGeminiModel(apiKey) {
   if (cachedDiscoveredModel) return cachedDiscoveredModel;
   const res = await fetch(`${GEMINI_API_BASE}?pageSize=50`, {
     headers: { 'x-goog-api-key': apiKey },
-  });
-  if (!res.ok) return null;
+    signal: AbortSignal.timeout(5_000),
+  }).catch(() => null);
+  if (!res?.ok) return null;
   const data = await res.json().catch(() => ({}));
   const models = Array.isArray(data.models) ? data.models : [];
   const candidates = models
@@ -314,102 +317,144 @@ async function discoverGeminiModel(apiKey) {
   return preferred;
 }
 
-async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema }) {
-  let lastStatus = 502;
-  let lastDetail = '';
-  let upstreamBusy = false;
-  const startedAt = Date.now();
-  const tried = new Set();
-  const queue = cachedDiscoveredModel
-    ? [cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS]
-    : [...DEFAULT_GEMINI_MODELS];
+function lowThinkingConfig(model) {
+  if (/^gemini-2\.5-/.test(model)) return { thinkingBudget: 1024 };
+  if (/^gemini-(3|flash)/.test(model)) return { thinkingLevel: 'low' };
+  return undefined;
+}
 
-  for (let idx = 0; idx < queue.length; idx++) {
-    const model = queue[idx];
-    if (!model || tried.has(model)) continue;
-    if (upstreamBusy && Date.now() - startedAt > FALLBACK_WINDOW_MS) break;
-    tried.add(model);
+/**
+ * Ask one model. Never rejects; the outcome is one of:
+ *   { value }           parsed JSON answer
+ *   { missing: true }   the model does not exist for this key
+ *   { busy: true }      overloaded or unreachable, so another model may still answer
+ *   { error }           quota, request or answer error, so no further model is started
+ */
+async function askGemini({ model, apiKey, systemInstruction, userPrompt, schema, lowThinking, signal }) {
+  const fail = (message, httpStatus) => ({
+    error: Object.assign(new Error(message), { httpStatus, safeMessage: true }),
+  });
+  const thinkingConfig = lowThinking ? lowThinkingConfig(model) : undefined;
 
-    const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
-    const response = await fetch(url, {
+  try {
+    const response = await fetch(`${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-goog-api-key': apiKey,
       },
       body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemInstruction }],
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: userPrompt }],
-          },
-        ],
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
         generationConfig: {
           responseMimeType: 'application/json',
           responseSchema: schema,
           temperature: 0.2,
+          ...(thinkingConfig ? { thinkingConfig } : {}),
         },
       }),
+      signal,
     });
 
     if (response.status === 404) {
-      lastStatus = 404;
-      if (idx === queue.length - 1 && !cachedDiscoveredModel) {
-        const discovered = await discoverGeminiModel(apiKey);
-        if (discovered && !tried.has(discovered)) queue.push(discovered);
-      }
-      continue;
+      await response.body?.cancel();
+      return { missing: true };
     }
-
     if (TRANSIENT_UPSTREAM_STATUSES.has(response.status)) {
-      upstreamBusy = true;
       await response.body?.cancel();
       console.warn(`Gemini HTTP ${response.status} (${model}), trying the next model.`);
-      continue;
+      return { busy: true };
     }
-
+    if (response.status === 429) {
+      return fail('Upstream AI quota temporarily reached. Please retry shortly.', 429);
+    }
     if (!response.ok) {
-      lastStatus = response.status === 429 ? 429 : 502;
-      const errBody = await response.json().catch(() => ({}));
-      lastDetail = errBody?.error?.message || '';
-      const message =
-        response.status === 429
-          ? 'Upstream AI quota temporarily reached. Please retry shortly.'
-          : lastDetail
-            ? `Gemini HTTP ${response.status} (${model}): ${lastDetail}`
-            : `Gemini HTTP ${response.status} (${model}).`;
-      throw Object.assign(new Error(message), { httpStatus: lastStatus, safeMessage: true });
+      const detail = (await response.json().catch(() => ({})))?.error?.message;
+      return fail(`Gemini HTTP ${response.status} (${model})${detail ? `: ${detail}` : '.'}`, 502);
     }
 
-    // A fallback used only because another model is overloaded must not become the default.
-    if (!upstreamBusy) cachedDiscoveredModel = model;
-    const data = await response.json();
-    const rawText = stripJsonFence(extractGeminiText(data));
-    if (!rawText) {
-      throw Object.assign(new Error(`Empty response from ${model}.`), { httpStatus: 502, safeMessage: true });
-    }
-
+    const rawText = stripJsonFence(extractGeminiText(await response.json()));
+    if (!rawText) return fail(`Empty response from ${model}.`, 502);
     try {
-      return JSON.parse(rawText);
+      return { value: JSON.parse(rawText) };
     } catch {
-      throw Object.assign(new Error(`Invalid JSON from ${model}.`), { httpStatus: 502, safeMessage: true });
+      return fail(`Invalid JSON from ${model}.`, 502);
     }
+  } catch (err) {
+    if (!signal.aborted) console.warn(`Gemini request failed (${model}): ${err?.message}`);
+    return { busy: true };
+  }
+}
+
+async function callGeminiJson({ timing, ...request }) {
+  const queue = [...new Set([cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS].filter(Boolean))];
+  const controller = new AbortController();
+  const inFlight = new Map();
+  const deadline = Date.now() + timing.totalMs;
+  let nextStartAt = 0;
+  let next = 0;
+  let upstreamBusy = false;
+  let discoveryTried = false;
+  let firstError = null;
+
+  try {
+    while (Date.now() < deadline) {
+      const canStart = !firstError && next < queue.length;
+      if (canStart && (inFlight.size === 0 || Date.now() >= nextStartAt)) {
+        const model = queue[next++];
+        if (inFlight.size > 0) upstreamBusy = true;
+        inFlight.set(
+          model,
+          askGemini({ ...request, model, signal: controller.signal }).then((outcome) => ({ model, outcome }))
+        );
+        nextStartAt = Date.now() + timing.hedgeMs;
+        continue;
+      }
+
+      if (inFlight.size === 0) {
+        if (firstError || upstreamBusy || discoveryTried) break;
+        discoveryTried = true;
+        const discovered = await discoverGeminiModel(request.apiKey);
+        if (!discovered || queue.includes(discovered)) break;
+        queue.push(discovered);
+        continue;
+      }
+
+      let timer;
+      const wakeAt = canStart ? Math.min(nextStartAt, deadline) : deadline;
+      const pause = new Promise((resolve) => {
+        timer = setTimeout(resolve, Math.max(0, wakeAt - Date.now()));
+      });
+      const settled = await Promise.race([...inFlight.values(), pause]);
+      clearTimeout(timer);
+      if (!settled) continue;
+
+      const { model, outcome } = settled;
+      inFlight.delete(model);
+      if (outcome.value !== undefined) {
+        // A fallback used only because another model is slow or overloaded must not become the default.
+        if (!upstreamBusy) cachedDiscoveredModel = model;
+        return outcome.value;
+      }
+      if (outcome.error) firstError ??= outcome.error;
+      if (outcome.busy) upstreamBusy = true;
+      nextStartAt = 0;
+    }
+  } finally {
+    controller.abort();
   }
 
-  if (upstreamBusy) {
+  if (firstError) throw firstError;
+  if (upstreamBusy || inFlight.size > 0) {
     throw Object.assign(new Error('All Gemini models are busy.'), {
       httpStatus: 503,
       code: 'UPSTREAM_BUSY',
     });
   }
-
-  throw Object.assign(
-    new Error(lastDetail || `No supported Gemini model responded (status ${lastStatus}).`),
-    { httpStatus: 502, safeMessage: true }
-  );
+  throw Object.assign(new Error('No supported Gemini model responded (status 404).'), {
+    httpStatus: 502,
+    safeMessage: true,
+  });
 }
 
 /* ============================================================================
@@ -484,7 +529,13 @@ async function handleWorksheetAiProblems(body, apiKey) {
     required: ['problems'],
   };
 
-  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction,
+    userPrompt,
+    schema,
+    timing: WORKSHEET_TIMING,
+  });
 
   const problems = (Array.isArray(parsed.problems) ? parsed.problems : [])
     .slice(0, count)
@@ -606,7 +657,13 @@ async function handleWorksheetGenerateCustom(body, apiKey) {
     required: ['variants'],
   };
 
-  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction,
+    userPrompt,
+    schema,
+    timing: WORKSHEET_TIMING,
+  });
 
   const variants = (Array.isArray(parsed.variants) ? parsed.variants : [])
     .slice(0, variantCount)
@@ -733,15 +790,23 @@ async function handleAqilSolve(body, apiKey) {
     required: ['summary', 'finalAnswerLatex', 'steps'],
   };
 
-  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction,
+    userPrompt,
+    schema,
+    timing: TUTOR_TIMING,
+    lowThinking: true,
+  });
 
   return {
     mode,
     summary: String(parsed.summary || '').trim(),
     finalAnswerLatex: String(parsed.finalAnswerLatex || '').trim(),
     hint: typeof parsed.hint === 'string' ? parsed.hint.trim() : '',
-    isCorrect: typeof parsed.isCorrect === 'boolean' ? parsed.isCorrect : undefined,
-    feedback: typeof parsed.feedback === 'string' ? parsed.feedback.trim() : '',
+    // The model fills these in even when there is no student answer to judge.
+    isCorrect: mode === 'check' && typeof parsed.isCorrect === 'boolean' ? parsed.isCorrect : undefined,
+    feedback: mode === 'check' && typeof parsed.feedback === 'string' ? parsed.feedback.trim() : '',
     steps: Array.isArray(parsed.steps)
       ? parsed.steps.slice(0, 8).map((step) => ({
           title: String(step.title || '').trim(),
@@ -778,7 +843,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.3',
+          version: '2.4',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
