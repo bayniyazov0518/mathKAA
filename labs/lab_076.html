@@ -825,6 +825,16 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
+  <style>
+    .geometry-pilot {
+      --lab-text: var(--text);
+      --lab-border: var(--border);
+      --lab-surface: var(--surface, var(--card));
+      --lab-surface-2: var(--surface-2, var(--card-alt));
+      --lab-teal: #0d9488;
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -994,7 +1004,7 @@
             </div>
             <input type="range" id="sliderMorph" min="0" max="100" step="5" value="0" />
             <div class="area-svg-wrap">
-              <svg id="areaSvg" viewBox="0 0 360 135" width="100%" height="auto" aria-label="Area transformation diagram"></svg>
+              <svg id="areaSvg" viewBox="0 0 360 135" width="100%" style="height:auto" aria-label="Area transformation diagram"></svg>
             </div>
           </div>
         </div>
@@ -1064,6 +1074,8 @@
     </footer>
   </div>
 
+  <script src="./polygon-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1544,6 +1556,7 @@
       /* =========================================================
          2. APPLICATION STATE & HELPERS
          ========================================================= */
+      let paintProfessional;
       const state = {
         lang: "kaa",
         theme: "light",
@@ -1999,23 +2012,14 @@
         const t = state.morph / 100; // 0..1
         const dict = I18N[state.lang];
 
-        // Scale to SVG viewBox (360 x 135)
-        const maxTotalW = g.a + g.b + 4;
-        const sc = Math.min(270 / maxTotalW, 74 / Math.max(4, g.h));
-        const ox = 28;
+        const [first, second] = window.KAAPolygonBatch.trapezoidCopies(g, 1);
+        const left = Math.min(0, g.shift);
+        const span = g.a + g.b + Math.max(0, g.shift) - left;
+        const sc = Math.min(272 / span, 74 / g.h);
         const oy = 104;
-
-        // First trapezoid ABCD
-        const pA = [ox, oy];
-        const pD = [ox + g.a * sc, oy];
-        const pB = [ox + Math.max(0, g.shift) * sc, oy - g.h * sc];
-        const pC = [ox + (Math.max(0, g.shift) + g.b) * sc, oy - g.h * sc];
-
-        // Second rotated trapezoid attached to CD -> forms parallelogram of base (a + b) and height h
-        const qBottomLeft = pD;
-        const qBottomRight = [ox + (g.a + g.b) * sc, oy];
-        const qTopLeft = pC;
-        const qTopRight = [ox + (Math.max(0, g.shift) + g.b + g.a) * sc, oy - g.h * sc];
+        const project = p => [28 + (p.x - left) * sc, oy - p.y * sc];
+        const [pA, pD, pC, pB] = first.map(project);
+        const [qTopRight, qTopLeft, qBottomLeft, qBottomRight] = second.map(project);
 
         // Interpolate second copy from offset/rotated position into locked position
         const slideX = (1 - t) * 26;
@@ -2286,6 +2290,7 @@
           }, intervalMs);
         }
         renderStepPlayer();
+        paintProfessional?.();
       }
 
       function applyLocalization() {
@@ -2362,6 +2367,12 @@
         renderTasks();
         renderQuiz();
         renderTeacher();
+        if (!paintProfessional) {
+          paintProfessional = window.KAAPolygonBatch.mount("076", {
+            state, draw: updateAll, stop: () => { if (state.playing) togglePlay(); }, geometry: computeTrapezoid
+          });
+        }
+        paintProfessional();
       }
 
       /* =========================================================
@@ -2439,24 +2450,29 @@
       document.getElementById("sliderMorph").addEventListener("input", (e) => {
         state.morph = Number(e.target.value);
         renderAreaSvg();
+        paintProfessional?.();
         document.getElementById("valMorph").textContent = `${state.morph}%`;
       });
 
       document.getElementById("chkMidsegment").addEventListener("change", (e) => {
         state.showMid = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
       document.getElementById("chkHeight").addEventListener("change", (e) => {
         state.showHeight = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
       document.getElementById("chkDiagonals").addEventListener("change", (e) => {
         state.showDiag = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
       document.getElementById("chkAngles").addEventListener("change", (e) => {
         state.showAngles = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
 
       // Step Player Controls
@@ -2516,6 +2532,7 @@
         document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
         playTone(500, 0.06);
         drawCanvas();
+        paintProfessional?.();
       });
 
       document.getElementById("resetBtn").addEventListener("click", () => {
@@ -2853,7 +2870,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const exploration = document.createElement("details");
+exploration.className = "geo-legacy";
+const explorationLabel = document.createElement("summary");
+exploration.append(explorationLabel, host);
+panel.append(legacy, exploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2871,7 +2893,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  explorationLabel.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

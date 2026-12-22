@@ -848,6 +848,16 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
+  <style>
+    .geometry-pilot {
+      --lab-text: var(--text);
+      --lab-border: var(--border);
+      --lab-surface: var(--surface, var(--card));
+      --lab-surface-2: var(--surface-2, var(--card-alt));
+      --lab-teal: #0d9488;
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1019,7 +1029,7 @@
               <span class="val-badge" id="valTriCount">3 × 180° = 540°</span>
             </div>
             <div class="tri-svg-wrap">
-              <svg id="triBlocksSvg" viewBox="0 0 360 118" width="100%" height="auto" aria-label="Polygon triangulation sum blocks"></svg>
+              <svg id="triBlocksSvg" viewBox="0 0 360 118" width="100%" style="height:auto" aria-label="Polygon triangulation sum blocks"></svg>
             </div>
           </div>
         </div>
@@ -1089,6 +1099,8 @@
     </footer>
   </div>
 
+  <script src="./polygon-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1551,6 +1563,7 @@
       /* =========================================================
          2. STATE & POLYGON VERTEX GENERATOR
          ========================================================= */
+      let paintProfessional;
       const state = {
         lang: "kaa",
         theme: "light",
@@ -1580,7 +1593,9 @@
         const jitter = [1.0, 0.88, 1.04, 0.91, 1.02, 0.89, 1.03, 0.92, 1.01, 0.90, 1.02, 0.93];
         for (let i = 0; i < n; i++) {
           const ang = -Math.PI / 2 - Math.PI / n + (i * 2 * Math.PI) / n;
-          const r = mode === "regular" ? 0.95 : 0.93 * jitter[i % jitter.length];
+          // Reduce radial variation as adjacent vertices get closer.
+          const bend = Math.min(1, 3 * (1 - Math.cos(2 * Math.PI / n)));
+          const r = mode === "regular" ? 0.95 : 0.93 * (1 + bend * (jitter[i % jitter.length] - 1));
           verts.push({
             x: r * Math.cos(ang),
             y: r * Math.sin(ang)
@@ -1632,7 +1647,7 @@
          ========================================================= */
       function isStrictlyConvex(pts) {
         const n = pts.length;
-        if (n < 3) return false;
+        if (!window.KAAPolygonBatch.polygonStatus(pts).convex) return false;
         let sign = 0;
         for (let i = 0; i < n; i++) {
           const p0 = pts[i];
@@ -2215,6 +2230,7 @@
           }, intervalMs);
         }
         renderStepPlayer();
+        paintProfessional?.();
       }
 
       function applyLocalization() {
@@ -2291,6 +2307,12 @@
         renderTasks();
         renderQuiz();
         renderTeacher();
+        if (!paintProfessional) {
+          paintProfessional = window.KAAPolygonBatch.mount("078", {
+            state, draw: updateAll, stop: () => { if (state.playing) togglePlay(); }, geometry: () => computeAngles(state.normVerts)
+          });
+        }
+        paintProfessional();
       }
 
       /* =========================================================
@@ -2357,10 +2379,12 @@
       document.getElementById("chkDiags").addEventListener("change", (e) => {
         state.showDiags = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
       document.getElementById("chkIntAngles").addEventListener("change", (e) => {
         state.showIntAngles = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
       document.getElementById("chkExtAngles").addEventListener("change", (e) => {
         state.showExtAngles = e.target.checked;
@@ -2370,6 +2394,7 @@
       document.getElementById("chkTriShade").addEventListener("change", (e) => {
         state.showTriShade = e.target.checked;
         drawCanvas();
+        paintProfessional?.();
       });
 
       document.getElementById("prevStepBtn").addEventListener("click", () => {
@@ -2423,6 +2448,7 @@
         document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
         playTone(500, 0.06);
         drawCanvas();
+        paintProfessional?.();
       });
 
       document.getElementById("resetBtn").addEventListener("click", () => {
@@ -2738,7 +2764,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const exploration = document.createElement("details");
+exploration.className = "geo-legacy";
+const explorationLabel = document.createElement("summary");
+exploration.append(explorationLabel, host);
+panel.append(legacy, exploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2756,7 +2787,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  explorationLabel.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

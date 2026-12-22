@@ -555,6 +555,16 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
+  <style>
+    .geometry-pilot {
+      --lab-text: var(--text);
+      --lab-border: var(--border);
+      --lab-surface: var(--surface, var(--card));
+      --lab-surface-2: var(--surface-2, var(--card-alt));
+      --lab-teal: #0d9488;
+    }
+  </style>
 </head>
 <body>
 
@@ -758,6 +768,8 @@
 
 </main>
 
+  <script src="./polygon-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
 <script>
 (() => {
   'use strict';
@@ -796,6 +808,11 @@
       pause: "Pauza",
       inspectorTitle: "Múyeshler, Tárepler hám Diagonallar",
       angleSumLabel: "Ishki múyeshler qosındısı",
+      quadInvalid: "Nadurıs tórtmúyeshlik",
+      quadDegenerate: "Buzılǵan tórtmúyeshlik",
+      quadCrossed: "Ózin-ózi kesip ótetuǵın tórtmúyeshlik",
+      proofDiagonal: "Ishki diagonal",
+      proofDiagonals: "Eki diagonal",
       perimAreaLabel: "Perimetr P / Maydan S",
       anglesValLabel: "∠A, ∠B, ∠C, ∠D",
       diagsValLabel: "Diagonallar AC hám BD",
@@ -1012,6 +1029,11 @@
       pause: "Pauza",
       inspectorTitle: "Burchaklar, Tomonlar va Diagonallar",
       angleSumLabel: "Ichki burchaklar yig‘indisi",
+      quadInvalid: "Noto‘g‘ri to‘rtburchak",
+      quadDegenerate: "Aynigan to‘rtburchak",
+      quadCrossed: "O‘zini kesib o‘tuvchi to‘rtburchak",
+      proofDiagonal: "Ichki diagonal",
+      proofDiagonals: "Ikkita diagonal",
       perimAreaLabel: "Perimetr P / Yuza S",
       anglesValLabel: "∠A, ∠B, ∠C, ∠D",
       diagsValLabel: "Diagonallar AC va BD",
@@ -1228,6 +1250,11 @@
       pause: "Пауза",
       inspectorTitle: "Углы, стороны и диагонали",
       angleSumLabel: "Сумма внутренних углов",
+      quadInvalid: "Некорректный четырёхугольник",
+      quadDegenerate: "Вырожденный четырёхугольник",
+      quadCrossed: "Самопересекающийся четырёхугольник",
+      proofDiagonal: "Внутренняя диагональ",
+      proofDiagonals: "Две диагонали",
       perimAreaLabel: "Периметр P / Площадь S",
       anglesValLabel: "∠A, ∠B, ∠C, ∠D",
       diagsValLabel: "Диагонали AC и BD",
@@ -1473,90 +1500,8 @@
   if (['kaa', 'uz', 'ru'].includes(urlParams.get('lang'))) state.lang = urlParams.get('lang');
   if (['light', 'dark'].includes(urlParams.get('theme'))) state.theme = urlParams.get('theme');
 
-  // --- Geometry Math Helpers ---
-  const dist = (p, q) => Math.hypot(q.x - p.x, q.y - p.y);
-  const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y });
-  const cross = (u, v) => u.x * v.y - u.y * v.x;
-  const dot = (u, v) => u.x * v.x + u.y * v.y;
-
-  function analyzeQuad(pts) {
-    const [A, B, C, D] = pts;
-    const sides = [dist(A, B), dist(B, C), dist(C, D), dist(D, A)];
-    const perim = sides.reduce((a, b) => a + b, 0);
-    const diagAC = dist(A, C);
-    const diagBD = dist(B, D);
-
-    let area2 = 0;
-    for (let i = 0; i < 4; i++) {
-      const p = pts[i], q = pts[(i + 1) % 4];
-      area2 += (p.x * q.y - q.x * p.y);
-    }
-    const area = Math.abs(area2) / 2;
-
-    const turns = [];
-    for (let i = 0; i < 4; i++) {
-      const prev = pts[(i + 3) % 4];
-      const curr = pts[i];
-      const next = pts[(i + 1) % 4];
-      const v1 = sub(prev, curr);
-      const v2 = sub(next, curr);
-      turns.push(cross(v1, v2));
-    }
-    const allPos = turns.every(t => t > 0.01);
-    const allNeg = turns.every(t => t < -0.01);
-    const isConvex = allPos || allNeg;
-    const orientation = area2 >= 0 ? 1 : -1;
-
-    const angles = [];
-    for (let i = 0; i < 4; i++) {
-      const prev = pts[(i + 3) % 4];
-      const curr = pts[i];
-      const next = pts[(i + 1) % 4];
-      const v1 = sub(prev, curr);
-      const v2 = sub(next, curr);
-      const cosA = Math.max(-1, Math.min(1, dot(v1, v2) / (dist(curr, prev) * dist(curr, next) || 1)));
-      let deg = Math.acos(cosA) * 180 / Math.PI;
-      const c = cross(v2, v1);
-      if ((orientation > 0 && c < -0.01) || (orientation < 0 && c > 0.01)) {
-        deg = 360 - deg;
-      }
-      angles.push(deg);
-    }
-    const angleSum = angles.reduce((a, b) => a + b, 0);
-
-    const eps = 0.08;
-    const isParallel = (p1, p2, q1, q2) => {
-      const u = sub(p2, p1), v = sub(q2, q1);
-      const len = Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
-      return len > 0.01 && Math.abs(cross(u, v)) / len < eps;
-    };
-
-    const ab_cd = isParallel(A, B, D, C);
-    const bc_da = isParallel(B, C, A, D);
-    const oppParallel = ab_cd && bc_da;
-    const oneParallel = ab_cd || bc_da;
-    const oppEqual = Math.abs(sides[0] - sides[2]) < 0.15 && Math.abs(sides[1] - sides[3]) < 0.15;
-    const allEqual = sides.every(s => Math.abs(s - sides[0]) < 0.15);
-    const allRight = angles.every(a => Math.abs(a - 90) < 2.2);
-    const diagPerp = Math.abs(dot(sub(C, A), sub(D, B))) / ((diagAC * diagBD) || 1) < 0.06;
-
-    let typeKey = 'pGeneral';
-    if (!isConvex) typeKey = 'pConcave';
-    else if (allEqual && allRight) typeKey = 'pSq';
-    else if (allEqual && oppParallel) typeKey = 'pRhom';
-    else if (allRight && oppParallel) typeKey = 'pRect';
-    else if (oppParallel) typeKey = 'pPara';
-    else if (oneParallel) typeKey = 'pTrap';
-    else if ((Math.abs(sides[0] - sides[3]) < 0.15 && Math.abs(sides[1] - sides[2]) < 0.15) ||
-             (Math.abs(sides[0] - sides[1]) < 0.15 && Math.abs(sides[2] - sides[3]) < 0.15)) {
-      typeKey = 'pKite';
-    }
-
-    return {
-      sides, perim, area, diagAC, diagBD, angles, angleSum,
-      isConvex, oppParallel, oneParallel, oppEqual, allEqual, allRight, diagPerp, typeKey
-    };
-  }
+  // The canvas, inspector, and synchronized SVG use the same polygon analysis.
+  const { analyzeQuad, format } = window.KAAPolygonPilot;
 
   // --- Canvas Rendering ---
   const canvas = document.getElementById('quadCanvas');
@@ -1576,7 +1521,7 @@
     };
   }
 
-  function renderCanvas() {
+  function renderCanvas(info = analyzeQuad(state.pts)) {
     const isDark = state.theme === 'dark';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1597,58 +1542,53 @@
     ctx.stroke();
 
     const sPts = state.pts.map(toScreen);
-    const info = analyzeQuad(state.pts);
 
-    if (state.animStep >= 1) {
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.13)';
-      ctx.beginPath();
-      ctx.moveTo(sPts[0].x, sPts[0].y);
-      ctx.lineTo(sPts[1].x, sPts[1].y);
-      ctx.lineTo(sPts[2].x, sPts[2].y);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(13, 148, 136, 0.13)';
-      ctx.beginPath();
-      ctx.moveTo(sPts[0].x, sPts[0].y);
-      ctx.lineTo(sPts[2].x, sPts[2].y);
-      ctx.lineTo(sPts[3].x, sPts[3].y);
-      ctx.closePath();
-      ctx.fill();
+    if (info.valid && state.animStep >= 1) {
+      info.triangles.forEach((triangle, index) => {
+        ctx.fillStyle = index === 0 ? 'rgba(37, 99, 235, 0.13)' : 'rgba(13, 148, 136, 0.13)';
+        ctx.beginPath();
+        triangle.forEach((vertex, i) => {
+          const pt = sPts[vertex];
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.closePath();
+        ctx.fill();
+      });
     }
 
-    ctx.strokeStyle = '#2563EB';
+    ctx.strokeStyle = info.valid ? '#2563EB' : '#DC2626';
     ctx.lineWidth = 3;
     ctx.beginPath();
     sPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
     ctx.closePath();
     ctx.stroke();
 
-    if (state.animStep >= 1) {
-      ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = '#F59E0B';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(sPts[0].x, sPts[0].y);
-      ctx.lineTo(sPts[2].x, sPts[2].y);
-      ctx.stroke();
-      ctx.restore();
+    if (info.valid && state.animStep >= 1) {
+      const drawDiagonal = (first, second, color) => {
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(sPts[first].x, sPts[first].y);
+        ctx.lineTo(sPts[second].x, sPts[second].y);
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawDiagonal(...info.diagonal, '#B45309');
+      if (state.animStep >= 2) {
+        const second = info.diagonal[0] % 2 === 0 ? [1, 3] : [0, 2];
+        drawDiagonal(...second, '#0D9488');
+        if (info.intersection) {
+          const point = toScreen(info.intersection);
+          ctx.fillStyle = isDark ? '#F8FAFC' : '#0F172A';
+          ctx.fillText('O', point.x + 7, point.y - 7);
+        }
+      }
     }
 
-    if (state.animStep >= 2) {
-      ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = '#0D9488';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(sPts[1].x, sPts[1].y);
-      ctx.lineTo(sPts[3].x, sPts[3].y);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (state.animStep >= 3) {
+    if (info.valid && state.animStep >= 3) {
       const mids = [0, 1, 2, 3].map(i => ({
         x: (sPts[i].x + sPts[(i + 1) % 4].x) / 2,
         y: (sPts[i].y + sPts[(i + 1) % 4].y) / 2
@@ -1671,13 +1611,13 @@
       });
     }
 
-    if (state.animStep >= 4) {
+    if (info.valid && state.animStep >= 4) {
       ctx.font = 'bold 12px sans-serif';
       for (let i = 0; i < 4; i++) {
         const p = sPts[i], q = sPts[(i + 1) % 4];
         const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
         ctx.fillStyle = isDark ? '#E2E8F0' : '#1E293B';
-        ctx.fillText(info.sides[i].toFixed(1), mx + 5, my - 5);
+        ctx.fillText(format(info.sides[i], 1), mx + 5, my - 5);
       }
     }
 
@@ -1695,7 +1635,7 @@
       ctx.font = 'bold 14px sans-serif';
       const offsetX = p.x < canvas.width / 2 ? -22 : 12;
       const offsetY = p.y < canvas.height / 2 ? -10 : 18;
-      ctx.fillText(`${labels[idx]} (${info.angles[idx].toFixed(0)}°)`, p.x + offsetX, p.y + offsetY);
+      ctx.fillText(info.valid ? `${labels[idx]} (${format(info.angles[idx], 1)}°)` : labels[idx], p.x + offsetX, p.y + offsetY);
     });
   }
 
@@ -1820,11 +1760,16 @@
     document.getElementById('playPauseBtn').querySelector('span').textContent = state.isPlaying ? t.pause : t.play;
 
     const convexBadge = document.getElementById('convexBadge');
-    convexBadge.textContent = info.isConvex ? t.convex : t.concave;
+    convexBadge.textContent = !info.valid ? t[info.typeKey] : info.isConvex ? t.convex : t.concave;
     convexBadge.className = 'badge-pill ' + (info.isConvex ? 'convex' : 'concave');
+    document.getElementById('typeBadge').hidden = !info.valid;
     document.getElementById('typeBadge').textContent = t[info.typeKey];
 
-    document.getElementById('stepCaption').textContent = t.steps[state.animStep];
+    const caption = !info.valid ? t[info.typeKey]
+      : state.animStep === 1 ? `${t.proofDiagonal} ${info.diagonal.map(i => "ABCD"[i]).join("")}: 180° + 180° = 360°`
+      : state.animStep === 2 ? t.proofDiagonals + (info.intersection ? " · O" : "")
+      : t.steps[state.animStep];
+    document.getElementById('stepCaption').textContent = caption;
     document.querySelectorAll('.step-dot').forEach((d, idx) => {
       d.classList.toggle('active', idx === state.animStep);
     });
@@ -1833,17 +1778,17 @@
     document.getElementById('sliderCy').value = state.pts[2].y;
     document.getElementById('sliderDx').value = state.pts[3].x;
     document.getElementById('sliderDy').value = state.pts[3].y;
-    document.getElementById('valCx').textContent = state.pts[2].x;
-    document.getElementById('valCy').textContent = state.pts[2].y;
-    document.getElementById('valDx').textContent = state.pts[3].x;
-    document.getElementById('valDy').textContent = state.pts[3].y;
+    document.getElementById('valCx').textContent = format(state.pts[2].x);
+    document.getElementById('valCy').textContent = format(state.pts[2].y);
+    document.getElementById('valDx').textContent = format(state.pts[3].x);
+    document.getElementById('valDy').textContent = format(state.pts[3].y);
 
-    document.getElementById('angleSumVal').textContent = `${info.angleSum.toFixed(1)}°`;
-    document.getElementById('perimAreaVal').textContent = `P = ${info.perim.toFixed(1)} • S = ${info.area.toFixed(1)}`;
-    document.getElementById('anglesListVal').textContent =
-      `A:${info.angles[0].toFixed(0)}° B:${info.angles[1].toFixed(0)}° C:${info.angles[2].toFixed(0)}° D:${info.angles[3].toFixed(0)}°`;
-    document.getElementById('diagsVal').textContent =
-      `AC = ${info.diagAC.toFixed(2)}, BD = ${info.diagBD.toFixed(2)}`;
+    document.getElementById('angleSumVal').textContent = info.valid ? '360°' : '—';
+    document.getElementById('perimAreaVal').textContent = info.valid ? `P ≈ ${format(info.perim)} · S ≈ ${format(info.area)}` : '—';
+    document.getElementById('anglesListVal').textContent = info.valid
+      ? info.angles.map((angle, i) => `${"ABCD"[i]} ≈ ${format(angle, 1)}°`).join(' · ') : '—';
+    document.getElementById('diagsVal').textContent = info.valid
+      ? `AC ≈ ${format(info.diagAC)} · BD ≈ ${format(info.diagBD)}` : '—';
 
     const props = [
       { label: t.propOneParallel, ok: info.oneParallel },
@@ -1856,12 +1801,12 @@
     document.getElementById('propList').innerHTML = props.map(p => `
       <li class="prop-item">
         <span>${p.label}</span>
-        <span class="status-chip ${p.ok ? 'status-yes' : 'status-no'}">${p.ok ? t.yes : t.no}</span>
+        <span class="status-chip ${p.ok ? 'status-yes' : 'status-no'}">${!info.valid ? '—' : p.ok ? t.yes : t.no}</span>
       </li>
     `).join('');
 
     const nodes = [
-      { key: 'pGeneral', active: true },
+      { key: 'pGeneral', active: info.valid },
       { key: 'pTrap', active: info.isConvex && info.oneParallel },
       { key: 'pPara', active: info.isConvex && info.oppParallel },
       { key: 'pRect', active: info.isConvex && info.oppParallel && info.allRight },
@@ -1875,46 +1820,41 @@
       </div>
     `).join('');
 
-    const halfArea = (info.area / 2).toFixed(2);
-    const avgAngle = (info.angleSum / 4).toFixed(1);
-    const midTrap = ((info.sides[0] + info.sides[2]) / 2).toFixed(2);
-    document.getElementById('calcCardsContainer').innerHTML = `
-      <div class="calc-card">
-        <h4>${t.calc1Title}</h4>
-        <div>
-          ∠A + ∠B + ∠C + ∠D = ${info.angles.map(a => a.toFixed(0) + '°').join(' + ')} = <strong>${info.angleSum.toFixed(0)}°</strong><br>
-          ${t.calc1Avg} =
-          <span class="frac-box"><span class="num">${info.angleSum.toFixed(0)}°</span><span class="den">4</span></span>
-          = <strong>${avgAngle}°</strong>
+    const cards = document.getElementById('calcCardsContainer');
+    if (!info.valid) {
+      cards.textContent = t[info.typeKey];
+    } else {
+      const bases = info.parallelABCD ? [0, 2] : info.parallelBCDA ? [1, 3] : null;
+      const formula = bases ? `
+        <div class="calc-card">
+          <h4>${t.calc3Title}</h4>
+          <em>m</em> = <span class="frac-box"><span class="num">${["AB", "BC", "CD", "DA"][bases[0]]} + ${["AB", "BC", "CD", "DA"][bases[1]]}</span><span class="den">2</span></span>
+          ≈ <strong>${format((info.sides[bases[0]] + info.sides[bases[1]]) / 2)}</strong>
+        </div>` : '';
+      cards.innerHTML = `
+        <div class="calc-card">
+          <h4>${t.calc1Title}</h4>
+          ∠A + ∠B + ∠C + ∠D = 180° + 180° = <strong>360°</strong><br>
+          ${t.calc1Avg} = <span class="frac-box"><span class="num">360°</span><span class="den">4</span></span> = <strong>90°</strong>
         </div>
-      </div>
-      <div class="calc-card">
-        <h4>${t.calc2Title}</h4>
-        <div>
+        <div class="calc-card">
+          <h4>${t.calc2Title}</h4>
           <em>S<sub>MNPQ</sub></em> =
           <span class="frac-box"><span class="num">S<sub>ABCD</sub></span><span class="den">2</span></span>
-          =
-          <span class="frac-box"><span class="num">${info.area.toFixed(2)}</span><span class="den">2</span></span>
-          = <strong>${halfArea}</strong>
-        </div>
-      </div>
-      <div class="calc-card">
-        <h4>${t.calc3Title}</h4>
-        <div>
-          <em>m</em> =
-          <span class="frac-box"><span class="num">AB + CD</span><span class="den">2</span></span>
-          =
-          <span class="frac-box"><span class="num">${info.sides[0].toFixed(2)} + ${info.sides[2].toFixed(2)}</span><span class="den">2</span></span>
-          = <strong>${midTrap}</strong>
-        </div>
-      </div>
-    `;
+          ≈ <strong>${format(info.area / 2)}</strong>
+        </div>${formula}
+      `;
+    }
 
     renderTheoryAndTeacher();
     renderExperiments();
     renderTasks();
     renderQuiz();
-    renderCanvas();
+    renderCanvas(info);
+    professional.render({
+      lang: state.lang, step: state.animStep, playing: state.isPlaying,
+      points: state.pts, geometry: info, caption, result: t[info.typeKey]
+    });
   }
 
   // --- Drag Interaction ---
@@ -2024,10 +1964,10 @@
     const info = analyzeQuad(state.pts);
     state.experiments.push({
       typeKey: info.typeKey,
-      sum: info.angleSum.toFixed(0) + '°',
-      diags: `${info.diagAC.toFixed(1)} / ${info.diagBD.toFixed(1)}`,
-      area: info.area.toFixed(2),
-      varignon: (info.area / 2).toFixed(2)
+      sum: info.valid ? '360°' : '—',
+      diags: info.valid ? `${format(info.diagAC)} / ${format(info.diagBD)}` : '—',
+      area: info.valid ? format(info.area) : '—',
+      varignon: info.valid ? format(info.area / 2) : '—'
     });
     renderExperiments();
     playSuccessChord();
@@ -2114,6 +2054,23 @@
     if (!data || typeof data !== 'object') return;
     if (data.type === 'setLang') setLang(data.lang);
     if (data.type === 'setTheme') setTheme(data.theme);
+  });
+
+  const professional = window.KAAGeometryPilot.mount({
+    id: '071',
+    panel: document.getElementById('tab-simulation'),
+    gridSelector: '.sim-grid',
+    controlsSelector: ':scope > :first-child',
+    visualSelector: ':scope > :last-child',
+    steps: 5,
+    seek(step) {
+      stopAnim();
+      state.animStep = step;
+      updateUI();
+    },
+    togglePlayback() {
+      document.getElementById('playPauseBtn').click();
+    }
   });
 
   // Initial render
@@ -2334,7 +2291,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const exploration = document.createElement("details");
+exploration.className = "geo-legacy";
+const explorationLabel = document.createElement("summary");
+exploration.append(explorationLabel, host);
+panel.append(legacy, exploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2352,7 +2314,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  explorationLabel.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

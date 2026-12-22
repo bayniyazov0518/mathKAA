@@ -858,6 +858,16 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
+  <style>
+    .geometry-pilot {
+      --lab-text: var(--text);
+      --lab-border: var(--border);
+      --lab-surface: var(--surface, var(--card));
+      --lab-surface-2: var(--surface-2, var(--card-alt));
+      --lab-teal: #0d9488;
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1028,7 +1038,7 @@
               <span class="val-badge" id="valDecompEq">S = 24.5</span>
             </div>
             <div class="decomp-svg-wrap">
-              <svg id="decompSvg" viewBox="0 0 360 124" width="100%" height="auto" aria-label="Polygon area decomposition bar"></svg>
+              <svg id="decompSvg" viewBox="0 0 360 124" width="100%" style="height:auto" aria-label="Polygon area decomposition bar"></svg>
             </div>
           </div>
         </div>
@@ -1098,6 +1108,8 @@
     </footer>
   </div>
 
+  <script src="./polygon-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1646,6 +1658,7 @@
         ]
       };
 
+      let paintProfessional;
       const state = {
         lang: "kaa",
         theme: "light",
@@ -1744,33 +1757,8 @@
         return inside;
       }
 
-      function segmentsIntersectStrict(a, b, c, d) {
-        const ccw = (p1, p2, p3) => (p3.y - p1.y) * (p2.x - p1.x) - (p2.y - p1.y) * (p3.x - p1.x);
-        const d1 = ccw(a, b, c);
-        const d2 = ccw(a, b, d);
-        const d3 = ccw(c, d, a);
-        const d4 = ccw(c, d, b);
-        if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
-          return true;
-        }
-        return false;
-      }
-
       function isSimplePolygon(pts) {
-        const n = pts.length;
-        if (n < 3) return false;
-        for (let i = 0; i < n; i++) {
-          const a = pts[i];
-          const b = pts[(i + 1) % n];
-          if (a.x === b.x && a.y === b.y) return false;
-          for (let j = i + 1; j < n; j++) {
-            if (Math.abs(i - j) <= 1 || (i === 0 && j === n - 1)) continue;
-            const c = pts[j];
-            const d = pts[(j + 1) % n];
-            if (segmentsIntersectStrict(a, b, c, d)) return false;
-          }
-        }
-        return Math.abs(signedPolygonArea(pts)) >= 1;
+        return window.KAAPolygonBatch.polygonStatus(pts).valid;
       }
 
       function signedPolygonArea(pts) {
@@ -2475,6 +2463,7 @@
           }, intervalMs);
         }
         renderStepPlayer();
+        paintProfessional?.();
       }
 
       function applyLocalization() {
@@ -2559,6 +2548,12 @@
         renderTasks();
         renderQuiz();
         renderTeacher();
+        if (!paintProfessional) {
+          paintProfessional = window.KAAPolygonBatch.mount("080", {
+            state, draw: updateAll, stop: () => { if (state.playing) togglePlay(); }, geometry: computePolygonAreaData
+          });
+        }
+        paintProfessional();
       }
 
       /* =========================================================
@@ -2626,18 +2621,22 @@
       document.getElementById("chkLatticePts").addEventListener("change", (e) => {
         state.showLattice = e.target.checked;
         drawAreaStage();
+        paintProfessional?.();
       });
       document.getElementById("chkCoords").addEventListener("change", (e) => {
         state.showCoords = e.target.checked;
         drawAreaStage();
+        paintProfessional?.();
       });
       document.getElementById("chkPartAreas").addEventListener("change", (e) => {
         state.showPartAreas = e.target.checked;
         drawAreaStage();
+        paintProfessional?.();
       });
       document.getElementById("chkPerimeter").addEventListener("change", (e) => {
         state.showPerim = e.target.checked;
         drawAreaStage();
+        paintProfessional?.();
       });
 
       document.getElementById("prevStepBtn").addEventListener("click", () => {
@@ -2694,6 +2693,7 @@
         document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
         playTone(500, 0.06);
         drawAreaStage();
+        paintProfessional?.();
       });
 
       document.getElementById("resetBtn").addEventListener("click", () => {
@@ -3022,7 +3022,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const exploration = document.createElement("details");
+exploration.className = "geo-legacy";
+const explorationLabel = document.createElement("summary");
+exploration.append(explorationLabel, host);
+panel.append(legacy, exploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -3040,7 +3045,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  explorationLabel.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {
