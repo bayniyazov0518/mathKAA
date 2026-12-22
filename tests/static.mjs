@@ -78,7 +78,7 @@ check('JavaScript syntax', () => {
     return !src && ['', 'module', 'text/javascript', 'application/javascript'].includes(kind)
       ? [[file + ': script ' + (index + 1), source, kind === 'module']] : [];
   }));
-  verifyEach(standalone.map(file => [file, read(file), file.endsWith('.mjs')]).concat(inline),
+  verifyEach(standalone.map(file => [file, read(file), file.endsWith('.mjs') || /[\\/]app[\\/]assets[\\/]/.test(file)]).concat(inline),
     ([file, source, module]) => checkJavaScript(file, source, module));
   return standalone.length + ' files and ' + inline.length + ' inline scripts';
 });
