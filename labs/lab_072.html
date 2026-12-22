@@ -693,6 +693,16 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
+  <style>
+    .geometry-pilot {
+      --lab-text: var(--text);
+      --lab-border: var(--border);
+      --lab-surface: var(--surface, var(--card));
+      --lab-surface-2: var(--surface-2, var(--card-alt));
+      --lab-teal: #0d9488;
+    }
+  </style>
 </head>
 <body>
 
@@ -1028,6 +1038,8 @@
 
   <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
+  <script src="./polygon-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1595,6 +1607,86 @@
       const sliderB = document.getElementById("sliderB");
       const sliderAlpha = document.getElementById("sliderAlpha");
       const shearSlider = document.getElementById("shearSlider");
+      const { shearFigure, format } = window.KAAPolygonPilot;
+
+      const professional = window.KAAGeometryPilot.mount({
+        id: "072",
+        panel: document.getElementById("panel-simulation"),
+        gridSelector: ".sim-grid",
+        controlsSelector: ":scope > :last-child",
+        visualSelector: ":scope > :first-child",
+        steps: 5,
+        seek(step) {
+          stopShearProof();
+          stopAnimation();
+          state.animStep = step;
+          drawAll();
+        },
+        togglePlayback() {
+          document.getElementById("playPauseBtn").click();
+        }
+      });
+
+      // Drive the existing shear parameter during an optional proof playback.
+      const shearPlayback = document.createElement("button");
+      shearPlayback.type = "button";
+      shearPlayback.id = "shearProofBtn";
+      document.querySelector("#panel-simulation [data-pilot='play']").after(shearPlayback);
+      const shearText = {
+        kaa: ["Jıljıtıwdı kórsetiw", "Jıljıtıwdı toqtatıw"],
+        uz: ["Siljitishni ko‘rsatish", "Siljitishni to‘xtatish"],
+        ru: ["Показать сдвиг", "Приостановить сдвиг"]
+      };
+      let shearFrame = null;
+
+      function updateShearButton() {
+        shearPlayback.textContent = shearText[state.lang][shearFrame === null ? 0 : 1];
+      }
+
+      function stopShearProof() {
+        if (shearFrame !== null) cancelAnimationFrame(shearFrame);
+        shearFrame = null;
+        updateShearButton();
+      }
+
+      function applyShear(value) {
+        state.shear = value;
+        shearSlider.value = value;
+        drawAll();
+      }
+
+      shearPlayback.addEventListener("click", () => {
+        if (shearFrame !== null) {
+          stopShearProof();
+          return;
+        }
+        stopAnimation();
+        state.animStep = 4;
+        const from = state.shear >= 100 ? 0 : state.shear;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          applyShear(100);
+          return;
+        }
+        const start = performance.now();
+        function tick(now) {
+          const fraction = Math.min(1, (now - start) / 1500);
+          const shear = Math.round(from + (100 - from) * fraction);
+          if (shear !== state.shear) applyShear(shear);
+          if (fraction < 1) shearFrame = requestAnimationFrame(tick);
+          else stopShearProof();
+        }
+        shearFrame = requestAnimationFrame(tick);
+        applyShear(from);
+        updateShearButton();
+      });
+      for (const control of [sliderA, sliderB, sliderAlpha, shearSlider]) {
+        control.addEventListener("input", stopShearProof, { capture: true });
+      }
+      paraCanvas.addEventListener("pointerdown", stopShearProof);
+      document.addEventListener("click", (event) => {
+        if (event.target.closest(".preset-btn, #resetBtn, #playPauseBtn, #stepPrevBtn, #stepNextBtn, .step-dot, .tab-btn")) stopShearProof();
+      }, true);
+      window.addEventListener("pagehide", stopShearProof);
 
       function showToast(msg) {
         const box = document.getElementById("toastBox");
@@ -1633,13 +1725,8 @@
       /* -------------------- Render Stacked Fraction Cards -------------------- */
       function renderFractionCards(g) {
         const d = I18N[state.lang];
-        const halfD1 = (g.d1 / 2).toFixed(2);
-        const halfD2 = (g.d2 / 2).toFixed(2);
-
-        const areaNum = Math.round(g.area * 10);
-        const bDen = g.b * 10;
-        const divGcd = gcd(areaNum, bDen);
-        const hbFrac = fracHTML(areaNum / divGcd, bDen / divGcd);
+        const halfD1 = format(g.d1 / 2);
+        const halfD2 = format(g.d2 / 2);
 
         const abGcd = gcd(g.a, g.b);
         const ratioAB = fracHTML(g.a / abGcd, g.b / abGcd);
@@ -1651,16 +1738,16 @@
           <div class="calc-card">
             <h4>${d.card1Title}</h4>
             <div>
-              <em>AO = OC =</em> ${fracHTML("AC", 2)} = ${fracHTML(g.d1.toFixed(2), 2)} ≈ <strong>${halfD1}</strong>
+              <em>AO = OC =</em> ${fracHTML("AC", 2)} ≈ ${fracHTML(format(g.d1, 2), 2)} ≈ <strong>${halfD1}</strong>
               &nbsp;&nbsp;|&nbsp;&nbsp;
-              <em>BO = OD =</em> ${fracHTML("BD", 2)} = ${fracHTML(g.d2.toFixed(2), 2)} ≈ <strong>${halfD2}</strong>
+              <em>BO = OD =</em> ${fracHTML("BD", 2)} ≈ ${fracHTML(format(g.d2, 2), 2)} ≈ <strong>${halfD2}</strong>
             </div>
           </div>
 
           <div class="calc-card">
             <h4>${d.card2Title}</h4>
             <div>
-              <em>h<sub>b</sub> =</em> ${fracHTML("S", "b")} = ${fracHTML(g.area.toFixed(2), g.b)} ≈ ${hbFrac} ≈ <strong>${g.hb.toFixed(2)}</strong>
+              <em>h<sub>b</sub> =</em> ${fracHTML("S", "b")} ≈ ${fracHTML(format(g.area, 2), g.b)} ≈ <strong>${format(g.hb, 2)}</strong>
             </div>
           </div>
 
@@ -1677,7 +1764,7 @@
           <div class="calc-card" style="margin-bottom:0;">
             <h4>${d.card4Title}</h4>
             <div>
-              <em>${g.d1.toFixed(2)}<sup>2</sup> + ${g.d2.toFixed(2)}<sup>2</sup> = <strong>${g.sumDiagSq.toFixed(1)}</strong></em>
+              <em>d₁² + d₂² = <strong>${format(g.twoSidesSq)}</strong></em>
               &nbsp;=&nbsp;
               <em>2(${g.a}<sup>2</sup> + ${g.b}<sup>2</sup>) = <strong>${g.twoSidesSq}</strong></em>
             </div>
@@ -1871,7 +1958,7 @@
 
           ctx.font = `bold ${13 * dpr}px sans-serif`;
           ctx.fillStyle = "#DC2626";
-          ctx.fillText(`hₐ=${g.ha.toFixed(2)}`, pD.x + 6 * dpr, (pD.y + pH.y) / 2);
+          ctx.fillText(`hₐ=${format(g.ha, 2)}`, pD.x + 6 * dpr, (pD.y + pH.y) / 2);
         }
 
         // Sides AB, BC, CD, DA with parallel tick marks
@@ -1943,91 +2030,44 @@
       /* -------------------- Canvas Drawing: Area Shearing Transformation -------------------- */
       function drawShearCanvas(g) {
         const dpr = window.devicePixelRatio || 1;
-        const w = shearCanvas.width;
-        const h = shearCanvas.height;
+        const { width, height } = shearCanvas;
         const ctx = shearCtx;
-        const isDark = state.theme === "dark";
+        const offset = g.b * Math.cos(g.rad);
+        const moving = shearFigure(g.a, g.ha, offset, state.shear / 100);
+        const target = shearFigure(g.a, g.ha, offset, 1);
+        const extent = [...shearFigure(g.a, g.ha, offset, 0), ...target];
+        const minX = Math.min(...extent.map(p => p.x));
+        const maxX = Math.max(...extent.map(p => p.x));
+        const scale = Math.max(0, Math.min((width - 36 * dpr) / (maxX - minX), (height - 48 * dpr) / g.ha));
+        const x0 = (width - (maxX - minX) * scale) / 2 - minX * scale;
+        const y0 = height - 15 * dpr;
+        ctx.clearRect(0, 0, width, height);
+        if (!scale) return;
 
-        ctx.clearRect(0, 0, w, h);
-
-        const t = state.shear / 100; // 0 = parallelogram, 1 = shifted triangle into rectangle
-        const dx = g.b * Math.cos(g.rad);
-        const minX = Math.min(0, dx) - 1;
-        const maxX = Math.max(g.a, g.a + Math.abs(dx)) + 1.5;
-        const scale = Math.min((w - 30 * dpr) / (maxX - minX), (h - 34 * dpr) / (g.ha + 1.4));
-        const ox = (w - (maxX - minX) * scale) / 2 - minX * scale;
-        const oy = h - 18 * dpr;
-
-        const px = (x, y) => ({ x: ox + x * scale, y: oy - y * scale });
-
-        // Target rectangle outline dashed
-        const r0 = px(0, 0), r1 = px(g.a, 0), r2 = px(g.a, g.ha), r3 = px(0, g.ha);
-        ctx.save();
-        ctx.setLineDash([4 * dpr, 4 * dpr]);
-        ctx.strokeStyle = isDark ? "#64748B" : "#94A3B8";
+        const trace = points => {
+          ctx.beginPath();
+          points.forEach((p, i) => {
+            const x = x0 + p.x * scale, y = y0 - p.y * scale;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.closePath();
+        };
+        trace(target);
+        ctx.setLineDash([5 * dpr, 4 * dpr]);
+        ctx.strokeStyle = "#64748B";
         ctx.lineWidth = 1.5 * dpr;
-        ctx.strokeRect(r3.x, r3.y, r1.x - r0.x, r0.y - r3.y);
-        ctx.restore();
-
-        // Main trapezoid/core body (stays fixed)
-        if (dx >= 0) {
-          // Cut triangle is (0,0)-(dx,0)-(dx,ha) -> shifts right by +a*t
-          const p1 = px(dx, 0), p2 = px(g.a, 0), p3 = px(g.a + dx, g.ha), p4 = px(dx, g.ha);
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.lineTo(p3.x, p3.y);
-          ctx.lineTo(p4.x, p4.y);
-          ctx.closePath();
-          ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
-          ctx.fill();
-          ctx.strokeStyle = "#2563EB";
-          ctx.lineWidth = 2 * dpr;
-          ctx.stroke();
-
-          // Shifting triangle
-          const shift = g.a * t;
-          const t1 = px(0 + shift, 0), t2 = px(dx + shift, 0), t3 = px(dx + shift, g.ha);
-          ctx.beginPath();
-          ctx.moveTo(t1.x, t1.y);
-          ctx.lineTo(t2.x, t2.y);
-          ctx.lineTo(t3.x, t3.y);
-          ctx.closePath();
-          ctx.fillStyle = "rgba(245, 158, 11, 0.42)";
-          ctx.fill();
-          ctx.strokeStyle = "#D97706";
-          ctx.stroke();
-        } else {
-          // Obtuse case dx < 0: shift right triangle to left
-          const p1 = px(0, 0), p2 = px(g.a + dx, 0), p3 = px(g.a + dx, g.ha), p4 = px(dx, g.ha);
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.lineTo(p3.x, p3.y);
-          ctx.lineTo(p4.x, p4.y);
-          ctx.closePath();
-          ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
-          ctx.fill();
-          ctx.strokeStyle = "#2563EB";
-          ctx.lineWidth = 2 * dpr;
-          ctx.stroke();
-
-          const shift = -g.a * t;
-          const t1 = px(g.a + dx + shift, 0), t2 = px(g.a + shift, 0), t3 = px(g.a + dx + shift, g.ha);
-          ctx.beginPath();
-          ctx.moveTo(t1.x, t1.y);
-          ctx.lineTo(t2.x, t2.y);
-          ctx.lineTo(t3.x, t3.y);
-          ctx.closePath();
-          ctx.fillStyle = "rgba(245, 158, 11, 0.42)";
-          ctx.fill();
-          ctx.strokeStyle = "#D97706";
-          ctx.stroke();
-        }
-
+        ctx.stroke();
+        ctx.setLineDash([]);
+        trace(moving);
+        ctx.fillStyle = "rgba(37, 99, 235, 0.24)";
+        ctx.fill();
+        ctx.strokeStyle = "#2563EB";
+        ctx.lineWidth = 2 * dpr;
+        ctx.stroke();
         ctx.font = `bold ${12 * dpr}px sans-serif`;
-        ctx.fillStyle = isDark ? "#F8FAFC" : "#0F172A";
-        ctx.fillText(`S = ${g.a} × ${g.ha.toFixed(2)} = ${g.area.toFixed(2)}`, 12 * dpr, 18 * dpr);
+        ctx.fillStyle = state.theme === "dark" ? "#F8FAFC" : "#0F172A";
+        ctx.fillText(`S = ${g.a} · hₐ ≈ ${format(g.area)}`, 12 * dpr, 18 * dpr);
       }
 
       /* -------------------- Update UI & Metrics -------------------- */
@@ -2042,10 +2082,10 @@
 
         document.getElementById("mPerimeter").textContent = g.perimeter;
         document.getElementById("mBeta").textContent = g.beta + "°";
-        document.getElementById("mHeight").textContent = g.ha.toFixed(2);
-        document.getElementById("mArea").textContent = g.area.toFixed(2);
-        document.getElementById("mD1").textContent = g.d1.toFixed(2);
-        document.getElementById("mD2").textContent = g.d2.toFixed(2);
+        document.getElementById("mHeight").textContent = format(g.ha, 2);
+        document.getElementById("mArea").textContent = format(g.area, 2);
+        document.getElementById("mD1").textContent = format(g.d1, 2);
+        document.getElementById("mD2").textContent = format(g.d2, 2);
 
         // Shape Classification Badge
         let shapeLabel = dict.types.general;
@@ -2063,6 +2103,13 @@
         renderFractionCards(g);
         drawMainCanvas(g);
         drawShearCanvas(g);
+        updateShearButton();
+        professional.render({
+          lang: state.lang, step: state.animStep, playing: state.playing,
+          caption: dict.steps[state.animStep], result: shapeLabel, geometry: g,
+          shear: state.shear, showHeight: state.showHeight,
+          showAngles: state.showAngles, showDiagonals: state.showDiagonals
+        });
       }
 
       /* -------------------- Pointer Drag on Vertex D -------------------- */
@@ -2159,11 +2206,13 @@
         state.playing = false;
         clearInterval(state.timerId);
         document.getElementById("playPauseBtn").textContent = I18N[state.lang].play;
+        professional.setPlaying(false);
       }
 
       function startAnimation() {
         state.playing = true;
         document.getElementById("playPauseBtn").textContent = I18N[state.lang].pause;
+        professional.setPlaying(true);
         const speed = Number(document.getElementById("speedSelect").value) || 1200;
         clearInterval(state.timerId);
         state.timerId = setInterval(() => {
@@ -2410,7 +2459,11 @@
         document.getElementById("stepNextBtn").title = d.stepNextTitle;
         document.getElementById("playPauseBtn").textContent = state.playing ? d.pause : d.play;
         document.getElementById("shearTitle").textContent = d.shearTitle;
-        document.getElementById("lblShearSlider").textContent = d.lblShearSlider;
+        document.getElementById("lblShearSlider").textContent = ({
+          kaa: "Joqarǵı tárepti ultanǵa parallel jıljıtıw",
+          uz: "Yuqori tomonni asosga parallel siljitish",
+          ru: "Сдвиг верхней стороны параллельно основанию"
+        })[state.lang];
         document.getElementById("ctrlPanelTitle").textContent = d.ctrlPanelTitle;
         document.getElementById("slidersPill").textContent = d.slidersPill;
         document.getElementById("lblSideA").textContent = d.lblSideA;
@@ -2742,7 +2795,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const exploration = document.createElement("details");
+exploration.className = "geo-legacy";
+const explorationLabel = document.createElement("summary");
+exploration.append(explorationLabel, host);
+panel.append(legacy, exploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2760,7 +2818,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  explorationLabel.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {

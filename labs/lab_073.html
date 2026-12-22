@@ -719,6 +719,16 @@
   @media(prefers-reduced-motion:no-preference) { .geo-toolbar button,.geo-controls button { transition:background-color .18s,color .18s,border-color .18s; } }
   @media(prefers-reduced-motion:reduce) { .geo-v6 *, .geo-legacy * { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; } }
 </style>
+  <link rel="stylesheet" href="./geometry-professional-pilot.css">
+  <style>
+    .geometry-pilot {
+      --lab-text: var(--text);
+      --lab-border: var(--border);
+      --lab-surface: var(--surface, var(--card));
+      --lab-surface-2: var(--surface-2, var(--card-alt));
+      --lab-teal: #0d9488;
+    }
+  </style>
 </head>
 <body>
 
@@ -1022,6 +1032,8 @@
 
   <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
+  <script src="./polygon-professional-models.js"></script>
+  <script src="./geometry-professional-pilot.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1573,6 +1585,7 @@
       };
 
       /* -------------------- State -------------------- */
+      let paintProfessional;
       const state = {
         lang: initialLang,
         theme: initialTheme,
@@ -1708,6 +1721,7 @@
             cell.classList.toggle("highlighted");
             document.getElementById("tileSelectedSummary").textContent = I18N[state.lang].tileSelFmt(state.highlightedTiles.size, g.area);
             SFX.click();
+            paintProfessional?.();
           });
         });
       }
@@ -1936,6 +1950,12 @@
         renderFractionCards(g);
         renderTileMatrix(g);
         drawStage(g);
+        if (!paintProfessional) {
+          paintProfessional = window.KAAPolygonBatch.mount("073", {
+            state, draw: drawAll, stop: stopAnimation, geometry: computeGeometry
+          });
+        }
+        paintProfessional();
       }
 
       /* -------------------- Pointer Drag on Vertex C -------------------- */
@@ -2028,6 +2048,7 @@
         state.playing = false;
         clearInterval(state.timerId);
         document.getElementById("playPauseBtn").textContent = I18N[state.lang].play;
+        paintProfessional?.();
       }
 
       function startAnimation() {
@@ -2040,6 +2061,7 @@
           SFX.step();
           drawAll();
         }, speed);
+        paintProfessional?.();
       }
 
       document.getElementById("playPauseBtn").addEventListener("click", () => {
@@ -2604,7 +2626,12 @@ const original = document.createElement("div");
 original.className = "geo-original";
 original.append(...panel.childNodes);
 legacy.append(summary,original);
-panel.append(host,legacy);
+legacy.open = true;
+const exploration = document.createElement("details");
+exploration.className = "geo-legacy";
+const explorationLabel = document.createElement("summary");
+exploration.append(explorationLabel, host);
+panel.append(legacy, exploration);
 legacy.addEventListener("toggle",()=>{ if(legacy.open) window.dispatchEvent(new Event("resize")); });
 root.classList.add("geo-upgraded");
 document.querySelector("h1")?.closest("header")?.classList.add("geo-header");
@@ -2622,7 +2649,12 @@ let board = false, pen = false, locale = "";
 function localize() {
   locale = root.lang;
   svg.setAttribute("aria-label",t("diagram"));
-  summary.textContent = t("legacy");
+  summary.textContent = ({
+    kaa: "Simulyaciya hám sinxron model", uz: "Simulyatsiya va sinxron model", ru: "Симуляция и синхронная модель"
+  })[locale];
+  explorationLabel.textContent = ({
+    kaa: "Erkin izertlew hám doska", uz: "Erkin tadqiqot va doska", ru: "Свободное исследование и доска"
+  })[locale];
   host.querySelector(".geo-controls h2").textContent = t("controls");
   host.querySelector(".geo-note").textContent = typeof model.note === "function" ? model.note() : t("drag");
   for (const [name,button] of Object.entries(actions)) {
