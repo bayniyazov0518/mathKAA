@@ -71,7 +71,7 @@
   function resolveModuleResourcePath(rawPath, kind) {
     if (!rawPath || typeof rawPath !== "string") return rawPath;
     const trimmed = rawPath.trim();
-    if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+    if (/^https?:/i.test(trimmed)) return trimmed;
     const clean = trimmed.replace(/^\.\//, "");
     if (kind === "game" && clean.startsWith("games/")) {
       return `./modules/kaa-sinaw/${clean}`;
@@ -80,6 +80,47 @@
       return `./modules/kaa-sabaq/${clean}`;
     }
     return trimmed;
+  }
+
+  // Lesson and game addresses can come from the Admin form or an imported curriculum file.
+  // Returns the decoded and re-encoded address, or null unless it loads over http(s)
+  // (or file: when the platform itself is opened from disk).
+  function toSafeFrameUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return null;
+    try {
+      const encoded = encodeURI(decodeURI(rawUrl.trim()));
+      // Check after decoding: "%6Aavascript:" becomes a script address only then.
+      const { protocol } = new URL(encoded, window.location.href);
+      const allowed = protocol === "http:" || protocol === "https:"
+        || (protocol === "file:" && window.location.protocol === "file:");
+      return allowed ? encoded : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Uploaded HTML runs without access to platform storage. Give it temporary in-memory
+  // storage so lessons that call localStorage directly keep working.
+  const SANDBOX_STORAGE_SHIM = `<script>(() => {
+  for (const name of ["localStorage", "sessionStorage"]) {
+    try { window[name].length; continue; } catch { /* Blocked by the sandbox. */ }
+    const values = new Map();
+    Object.defineProperty(window, name, { configurable: true, value: {
+      getItem: key => values.has(String(key)) ? values.get(String(key)) : null,
+      setItem: (key, value) => { values.set(String(key), String(value)); },
+      removeItem: key => { values.delete(String(key)); },
+      clear: () => values.clear(),
+      key: index => [...values.keys()][index] ?? null,
+      get length() { return values.size; }
+    } });
+  }
+})();</script>`;
+
+  function withSandboxStorage(html) {
+    // Keep the doctype first, otherwise the page falls into quirks mode.
+    const doctype = /^\uFEFF?(?:\s|<!--[\s\S]*?-->)*<!doctype[^>]*>/i.exec(html);
+    const at = doctype ? doctype[0].length : 0;
+    return html.slice(0, at) + SANDBOX_STORAGE_SHIM + html.slice(at);
   }
 
   function normalizeCurriculum(raw) {
@@ -915,6 +956,14 @@
     const backBtn = document.getElementById("btnCloseIframeLesson");
     if (!overlay || !frame) return;
 
+    const safeBaseUrl = isInlineHtml ? null : toSafeFrameUrl(urlOrHtml);
+    if (!isInlineHtml && !safeBaseUrl) {
+      state.openIframeLessonId = null;
+      state.openIframeGameId = null;
+      showToast(t("visuals.catalog.invalidFileToast"));
+      return;
+    }
+
     if (backBtn) {
       backBtn.textContent = isGame ? t("lessons.returnToSection") : t("lessons.returnToPlatform");
     }
@@ -939,11 +988,14 @@
     };
 
     if (isInlineHtml) {
-      const blob = new Blob([urlOrHtml], { type: "text/html;charset=utf-8" });
+      // Uploaded HTML must not read the PIN, results or lessons saved by the platform.
+      // Never add allow-same-origin here: a blob: page shares the platform's origin.
+      frame.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-downloads");
+      const blob = new Blob([withSandboxStorage(urlOrHtml)], { type: "text/html;charset=utf-8" });
       state.activeBlobUrl = URL.createObjectURL(blob);
       frame.src = state.activeBlobUrl;
     } else {
-      const safeBaseUrl = encodeURI(decodeURI(urlOrHtml));
+      frame.removeAttribute("sandbox");
       const sep = safeBaseUrl.includes("?") ? "&" : "?";
       frame.src = `${safeBaseUrl}${sep}lang=${encodeURIComponent(state.lang)}`;
     }
@@ -4795,6 +4847,16 @@
     const desc = (document.getElementById("adminDescInput").value || "").trim();
     const uid = Date.now().toString(36);
     const grades = state.curriculum.grades;
+
+    if (ctx.type === "lesson" || ctx.type === "game") {
+      const pathInp = document.getElementById("adminFilePathInput");
+      const rawPath = (pathInp.value || "").trim();
+      if (rawPath && !toSafeFrameUrl(resolveModuleResourcePath(rawPath, ctx.type))) {
+        showToast(t("visuals.catalog.invalidFileToast"));
+        pathInp.focus();
+        return;
+      }
+    }
 
     if (ctx.type === "grade") {
       const gNum = numVal || String(grades.length + 5);
