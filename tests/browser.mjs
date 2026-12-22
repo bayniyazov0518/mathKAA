@@ -274,7 +274,8 @@ async function runScenarios(browser, origin, width) {
       for (const lang of ['Kaa', 'Uz', 'Ru']) await page.locator('#adminTitle' + lang).fill('Unsafe address');
       for (const address of unsafe) {
         await page.locator('#adminFilePathInput').fill(address);
-        await page.locator('#adminNodeForm button[type="submit"]').click();
+        // Stacked toasts can cover the Save button, so submit from the keyboard.
+        await page.locator('#adminFilePathInput').press('Enter');
         assert.equal(await page.locator('#adminFormModalBackdrop').getAttribute('aria-hidden'), 'false', address);
       }
       await page.locator('#adminFormCancelBtn').click();
