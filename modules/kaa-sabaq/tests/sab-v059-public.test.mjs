@@ -111,7 +111,9 @@ test("UIX-002: classic non-module file:// launch notice and KAA/UZ/RU server gui
     const loc = j(`../../../locales/${lc}.json`);
     assert.match(loc.lessons.localServer, /python -m http\.server 8000 --bind 127\.0\.0\.1/);
     assert.match(loc.lessons.localServer, /http:\/\/127\.0\.0\.1:8000\//);
-    assert.match(loc.lessons.v040LibraryTab, /v0\.5\.9/);
+    assert.ok(loc.lessons.v040LibraryTab.length > 0);
+    assert.doesNotMatch(loc.lessons.v040LibraryTab, /\bv0\.\d+\.\d+/);
+    assert.doesNotMatch(loc.lessons.localServer, /\bv0\.\d+\.\d+/);
   }
 });
 
@@ -204,6 +206,8 @@ test("UIX-005 & v0.5.9: touch targets >= 44/48px, companion speech >= 15px, rele
   assert.match(css, /#kaasabaqPlayerOverlay \.dock button\s*\{[^}]*min-height:\s*48px/s);
   assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*#kaasabaqPlayerOverlay #ks-fullscreen\s*\{[^}]*min-height:\s*44px;[^}]*min-width:\s*44px/s);
   assert.match(css, /\.ks-p2-speech\s*\{[^}]*font-size:\s*clamp\(15px,/s);
-  assert.match(ctrl, /Tayar \(v0\.5\.9\)/);
+  assert.match(ctrl, /draft:\s*"Tayar"/);
+  assert.match(ctrl, /approved:\s*"Tastıyıqlanǵan"/);
+  assert.doesNotMatch(ctrl, /(?:draft|approved|private|publicMode):\s*"[^"]*\bv0\.\d+\.\d+/);
   assert.match(ctrl, /version:\s*"0\.5\.9"/);
 });
