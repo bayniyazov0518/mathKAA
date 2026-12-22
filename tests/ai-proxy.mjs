@@ -7,14 +7,16 @@ const realWarn = console.warn;
 let loads = 0;
 
 // Each case loads a fresh worker, so the remembered model never leaks between cases.
-async function withWorker(statusFor, run) {
+async function withWorker(statusFor, run, solution = SOLUTION) {
   const { default: worker } = await import(`../cloudflare-worker/worker.mjs?case=${loads++}`);
   const called = [];
   const aborted = [];
+  const sent = [];
   globalThis.fetch = async (url, init) => {
     const model = /models\/([^:?]+):generateContent/.exec(String(url))?.[1];
     if (!model) return Response.json({ models: [] });
     called.push(model);
+    sent.push(JSON.parse(init.body));
     const status = statusFor(model, called.length);
     if (status === 'hang') {
       return new Promise((_, reject) => init.signal.addEventListener('abort', () => {
@@ -23,7 +25,7 @@ async function withWorker(statusFor, run) {
       }));
     }
     if (status !== 200) return Response.json({ error: { message: 'upstream detail' } }, { status });
-    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(SOLUTION) }] } }] });
+    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(solution) }] } }] });
   };
   console.warn = () => {};
   const solve = async (locale = 'kaa', extra = {}) => {
@@ -35,7 +37,7 @@ async function withWorker(statusFor, run) {
     return { response, body: await response.json() };
   };
   try {
-    await run({ solve, called, aborted });
+    await run({ solve, called, aborted, sent });
   } finally {
     globalThis.fetch = realFetch;
     console.warn = realWarn;
@@ -121,3 +123,26 @@ await withWorker(() => 200, async ({ solve }) => {
   assert.equal((await solve('kaa', { mode: 'check', studentAnswer: '6' })).body.isCorrect, true);
 });
 console.log('PASS AI proxy grades only when a student answer is being checked');
+
+await withWorker(() => 200, async ({ solve, sent }) => {
+  for (const locale of ['kaa', 'uz', 'ru']) await solve(locale);
+  const [kaa, uz, ru] = sent.map(body => body.systemInstruction.parts[0].text);
+  assert.match(kaa, /equation = teńleme/);
+  for (const other of [uz, ru]) assert.doesNotMatch(other, /KARAKALPAK LANGUAGE RULES/);
+});
+console.log('PASS AI proxy sends Karakalpak spelling rules and terms only for KAA');
+
+const MISSPELLED = {
+  ...SOLUTION,
+  summary: "Kvadrat ten'lemenin' koreni 5 ke ten' boladı.",
+  hint: "Tuwındı: (uv)' = u'v + uv', f'(x), sin'x, 'san' sózi.",
+  steps: [{ title: 'Teñleme', explanation: 'Sanlardıń qosındısı', formulaLatex: "f'(x) = u'v" }],
+};
+await withWorker(() => 200, async ({ solve }) => {
+  const { body } = await solve('kaa');
+  assert.equal(body.summary, 'Kvadrat teńlemeniń koreni 5 ke teń boladı.');
+  assert.equal(body.hint, MISSPELLED.hint);
+  assert.deepEqual(body.steps, [{ ...MISSPELLED.steps[0], title: 'Teńleme' }]);
+  assert.equal((await solve('uz')).body.summary, MISSPELLED.summary);
+}, MISSPELLED);
+console.log('PASS AI proxy repairs Karakalpak letters without touching formulas or Uzbek');
