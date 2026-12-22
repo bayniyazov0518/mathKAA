@@ -31,7 +31,7 @@ Shıqqan `id` mánisin `wrangler.toml` faylındaǵı `[[kv_namespaces]]` bólimi
 
 ### B-usıl: Cloudflare Dashboard arqalı (terminal kerek emes)
 1. `dash.cloudflare.com` → **Workers & Pages** → **Create Worker** (`mathkaa-ai-proxy`).
-2. `worker.js` faylınıń kodın kóshirip qoyıń hám **Deploy** basıń.
+2. `worker.mjs` faylınıń kodın kóshirip qoyıń hám **Deploy** basıń.
 3. **Settings → Variables and Secrets**:
    - **Secret** qosıń: `GEMINI_API_KEY` = sizdiń Gemini API gildińiz.
    - **Variables** qosıń (qálewińizge qaray): `ALLOWED_ORIGINS`, `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`.
