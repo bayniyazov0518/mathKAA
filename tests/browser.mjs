@@ -244,6 +244,8 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#adminPinInput').press('Enter');
       await goToModule(page, 'play');
       await page.locator('#btnAdminAddGameSection').click();
+      // The form moves focus to this field after opening; filling earlier can hit the wrong field.
+      await page.locator('#adminTitleKaa:focus').waitFor();
       for (const lang of ['Kaa', 'Uz', 'Ru']) await page.locator('#adminTitle' + lang).fill('Isolated upload');
       await page.locator('#adminHtmlFilePicker').setInputFiles({ name: 'upload.html', mimeType: 'text/html', buffer: Buffer.from(upload) });
       await page.locator('#adminHtmlFileHint').filter({ hasText: 'upload.html' }).waitFor();
@@ -266,16 +268,23 @@ async function runScenarios(browser, origin, width) {
     ['Script addresses are rejected for lessons and games', async page => {
       const unsafe = ['javascript:parent.pwned=1', ' JavaScript:parent.pwned=1',
         '%6Aavascript:parent.pwned=1', 'data:text/html,<p>x', 'blob:' + origin + '/x', 'vbscript:x'];
+      // Every rejection shows a notice. Remove it, because stacked notices cover the buttons.
+      const dismissNotice = async () => {
+        await page.locator('#toastContainer .toast').first().waitFor();
+        await page.locator('#toastContainer').evaluate(container => container.replaceChildren());
+      };
       await page.locator('#btnToggleAdmin').click();
       await page.locator('#adminPinInput').fill('2026');
       await page.locator('#adminPinInput').press('Enter');
       await goToModule(page, 'play');
       await page.locator('#btnAdminAddGameSection').click();
+      // The form moves focus to this field after opening; filling earlier can hit the wrong field.
+      await page.locator('#adminTitleKaa:focus').waitFor();
       for (const lang of ['Kaa', 'Uz', 'Ru']) await page.locator('#adminTitle' + lang).fill('Unsafe address');
       for (const address of unsafe) {
         await page.locator('#adminFilePathInput').fill(address);
-        // Stacked toasts can cover the Save button, so submit from the keyboard.
-        await page.locator('#adminFilePathInput').press('Enter');
+        await page.locator('#adminNodeForm button[type="submit"]').click();
+        await dismissNotice();
         assert.equal(await page.locator('#adminFormModalBackdrop').getAttribute('aria-hidden'), 'false', address);
       }
       await page.locator('#adminFormCancelBtn').click();
@@ -292,9 +301,9 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await launch.count(), unsafe.length);
       for (let i = 0; i < unsafe.length; i++) {
         await launch.nth(i).click();
+        await dismissNotice();
         assert.notEqual(await page.locator('#iframeLessonOverlay').getAttribute('aria-hidden'), 'false', unsafe[i]);
       }
-      await page.locator('#toastContainer .toast').first().waitFor();
       assert.equal(await page.evaluate(() => window.pwned), undefined);
     }],
     ['KAADoska draws, undoes and redoes a stroke', async page => {
