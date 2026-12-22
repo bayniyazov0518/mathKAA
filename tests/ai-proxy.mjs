@@ -28,8 +28,8 @@ async function withWorker(statusFor, run, solution = SOLUTION) {
     return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(solution) }] } }] });
   };
   console.warn = () => {};
-  const solve = async (locale = 'kaa', extra = {}) => {
-    const response = await worker.fetch(new Request('https://proxy.test/api/aqil/solve', {
+  const solve = async (locale = 'kaa', extra = {}, route = 'aqil/solve') => {
+    const response = await worker.fetch(new Request(`https://proxy.test/api/${route}`, {
       method: 'POST',
       headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
       body: JSON.stringify({ problem: '2x + 5 = 17', locale, ...extra }),
@@ -44,7 +44,7 @@ async function withWorker(statusFor, run, solution = SOLUTION) {
   }
 }
 
-for (const status of [500, 502, 503, 504]) {
+for (const status of [429, 500, 502, 503, 504]) {
   await withWorker(model => (model === 'gemini-flash-latest' ? status : 200), async ({ solve, called }) => {
     const { response, body } = await solve();
     assert.equal(response.status, 200);
@@ -74,13 +74,11 @@ await withWorker(() => 503, async ({ solve, called }) => {
 });
 console.log('PASS AI proxy reports a full overload in KAA, UZ and RU');
 
-for (const [upstream, expected] of [[429, 429], [400, 502]]) {
-  await withWorker(() => upstream, async ({ solve, called }) => {
-    assert.equal((await solve()).response.status, expected);
-    assert.equal(called.length, 1);
-  });
-}
-console.log('PASS AI proxy still stops on quota and request errors');
+await withWorker(() => 400, async ({ solve, called }) => {
+  assert.equal((await solve()).response.status, 502);
+  assert.equal(called.length, 1);
+});
+console.log('PASS AI proxy still stops on request errors');
 
 // Run the worker's clock 100 times faster, so the real time limits are tested in milliseconds.
 async function withFastClock(run) {
@@ -146,3 +144,25 @@ await withWorker(() => 200, async ({ solve }) => {
   assert.equal((await solve('uz')).body.summary, MISSPELLED.summary);
 }, MISSPELLED);
 console.log('PASS AI proxy repairs Karakalpak letters without touching formulas or Uzbek');
+
+const question = (prompt, formulaLatex, answerLatex, solutionSteps) =>
+  ({ prompt, formulaLatex, answerLatex, solutionSteps, difficulty: 'easy', points: 2 });
+const QUESTIONS = [
+  question('Kitaptıń \\frac{2}{9} bólegin, soń $\\frac{x+1}{9}$ bólegin oqıdı.', '\\frac{2}{9} + \\frac{4}{9} = \\frac{2}{3}', '\\frac{2}{3}',
+    ['Bólsheklerdi qosamız: \\frac{2}{9} + \\frac{4}{9}.', '\\frac{6}{9} = \\frac{2}{3}']),
+  question('Teńlemeni sheshiń.', 'x - 4 = 3', '3', ['x = 7']),
+];
+for (const [route, extra, pick] of [
+  ['worksheets/ai-problems', { count: 2 }, body => body.problems],
+  ['worksheets/generate-custom', { customTopic: 'Bólshekler', questionCount: 2 }, body => body.variants[0].questions],
+]) {
+  await withWorker(() => 200, async ({ solve }) => {
+    const [verbal, equation] = pick((await solve('kaa', extra, route)).body);
+    assert.equal(verbal.prompt, 'Kitaptıń 2/9 bólegin, soń (x+1)/9 bólegin oqıdı.');
+    assert.equal(verbal.formulaLatex, '\\frac{2}{9} + \\frac{4}{9}');
+    assert.equal(verbal.answerLatex, '\\frac{2}{3}');
+    assert.deepEqual(verbal.solutionSteps, ['Bólsheklerdi qosamız: 2/9 + 4/9.', '\\frac{6}{9} = \\frac{2}{3}']);
+    assert.equal(equation.formulaLatex, 'x - 4 = 3');
+  }, { problems: QUESTIONS, variants: [{ code: 'A', questions: QUESTIONS }] });
+}
+console.log('PASS AI worksheets hide the answer and show readable math in text');

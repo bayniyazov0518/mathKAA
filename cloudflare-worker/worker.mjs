@@ -26,12 +26,12 @@ const DEFAULT_GEMINI_MODELS = [
   'gemini-3-flash-preview',
 ];
 let cachedDiscoveredModel = null;
-// Upstream failures that are specific to one model at one moment: try the next model.
-const TRANSIENT_UPSTREAM_STATUSES = new Set([500, 502, 503, 504]);
+// Upstream failures that are specific to one model at one moment (quotas are per model): try the next model.
+const TRANSIENT_UPSTREAM_STATUSES = new Set([429, 500, 502, 503, 504]);
 // If a model has not answered after hedgeMs, the next one starts in parallel and the first answer wins.
 // KAAAqıl aborts its request at 25 s, so the tutor must finish before that. Worksheets are longer.
 const TUTOR_TIMING = { hedgeMs: 7_000, totalMs: 21_000 };
-const WORKSHEET_TIMING = { hedgeMs: 40_000, totalMs: 90_000 };
+const WORKSHEET_TIMING = { hedgeMs: 20_000, totalMs: 90_000 };
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -80,6 +80,7 @@ const KAA_LANGUAGE_GUIDE = [
   "Never write an apostrophe for a letter (wrong: ten'leme, so'raw; right: teńleme, soraw) and never use ä, ö, ü, ğ, ñ, ş, ç.",
   'Distinguish ı from i, and make suffixes follow vowel harmony (sanlar, sanǵa, sannıń; teńlemeler, teńlemege, teńlemeniń).',
   'Write Karakalpak, not Uzbek, Kazakh or Turkish: hám (not va), menen (not bilan), ushın (not uchun), emes (not emas), bolıp tabıladı.',
+  'Never use Cyrillic letters. Frequent mistakes: write anıqlaw (not anyklau), qáte (not qate), korenge iye (not iyisiz).',
   'Use short, plain sentences with first person plural verbs (tabamız, bólemiz, tekseremiz). Do not invent words; if unsure, choose a simpler sentence.',
   `Use exactly these terms: ${KAA_TERMS.join('; ')}.`,
   `Follow the style of these sentences: ${KAA_MODEL_SENTENCES.join(' ')}`,
@@ -107,6 +108,46 @@ function cleanText(value, locale) {
       if (letters.length < 3 || /^['’‘ʻʼ]/.test(token) || /^sin['’‘ʻʼ]/i.test(token)) return token;
       return token.replace(/([agnouAGNOU])['’‘ʻʼ]/g, (_, letter) => KAA_LETTERS[letter]);
     });
+}
+
+const WORKSHEET_FORMAT_RULES = [
+  'The prompt and the formulaLatex are printed on the student sheet, so they must never contain the answer or an evaluated result. For a verbal problem leave formulaLatex empty.',
+  'Inside prompt, and inside any solution step that contains words, write mathematics as plain text (2/9, 3 · 4, x², √5) without LaTeX commands, because that text is shown as it is.',
+].join(' ');
+
+/** Worksheet prompts and worded steps are shown as plain text, so turn leftover LaTeX into readable math. */
+function plainMath(value, locale) {
+  const text = cleanText(value, locale);
+  // A step that is only a formula is rendered by KaTeX and must stay LaTeX.
+  if (!/\p{L}{3,}/u.test(text.replace(/\\[a-zA-Z]+/g, ' '))) return text;
+  const group = (part) => (/^[\p{L}\p{N}.,]+$/u.test(part.trim()) ? part.trim() : `(${part.trim()})`);
+  let result = text.replace(/\$/g, '').replace(/\\(?:left|right)(?![a-zA-Z])/g, '');
+  for (let previous = ''; previous !== result; ) {
+    previous = result;
+    result = result
+      .replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, top, bottom) => `${group(top)}/${group(bottom)}`)
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, (_, inner) => `√${group(inner)}`)
+      .replace(/\\text\s*\{([^{}]*)\}/g, '$1');
+  }
+  const symbols = { cdot: '·', times: '×', div: ':', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pi: 'π', circ: '°' };
+  return result
+    .replace(/\\([a-zA-Z]+)/g, (command, name) => symbols[name] ?? command)
+    .replace(/\\%/g, '%')
+    .replace(/\^2(?!\d)/g, '²')
+    .replace(/\^3(?!\d)/g, '³');
+}
+
+/** Cut "= answer" from a purely numeric formula. Equations with a variable are left alone. */
+function hideAnswer(formula, answer) {
+  const latex = typeof formula === 'string' ? formula.trim() : '';
+  const compact = (part) => part.replace(/\s+/g, '');
+  const split = latex.lastIndexOf('=');
+  if (split > 0) {
+    const left = latex.slice(0, split).trim();
+    const hasVariable = /[a-zA-Z]/.test(left.replace(/\\[a-zA-Z]+/g, ''));
+    if (!hasVariable && compact(latex.slice(split + 1)) === compact(String(answer || ''))) return left;
+  }
+  return latex || undefined;
 }
 
 const VALID_GRADE_BANDS = new Set(['5-6', '7-9', '10-11']);
@@ -389,8 +430,8 @@ function lowThinkingConfig(model) {
  * Ask one model. Never rejects; the outcome is one of:
  *   { value }           parsed JSON answer
  *   { missing: true }   the model does not exist for this key
- *   { busy: true }      overloaded or unreachable, so another model may still answer
- *   { error }           quota, request or answer error, so no further model is started
+ *   { busy: true }      overloaded, out of quota or unreachable, so another model may still answer
+ *   { error }           request or answer error, so no further model is started
  */
 async function askGemini({ model, apiKey, systemInstruction, userPrompt, schema, lowThinking, signal }) {
   const fail = (message, httpStatus) => ({
@@ -426,9 +467,6 @@ async function askGemini({ model, apiKey, systemInstruction, userPrompt, schema,
       await response.body?.cancel();
       console.warn(`Gemini HTTP ${response.status} (${model}), trying the next model.`);
       return { busy: true };
-    }
-    if (response.status === 429) {
-      return fail('Upstream AI quota temporarily reached. Please retry shortly.', 429);
     }
     if (!response.ok) {
       const detail = (await response.json().catch(() => ({})))?.error?.message;
@@ -555,6 +593,7 @@ async function handleWorksheetAiProblems(body, apiKey) {
     languageGuide(locale),
     'Double-check every single arithmetic and algebraic step so the answer is 100% mathematically exact.',
     'For formulaLatex and answerLatex, output valid KaTeX/LaTeX WITHOUT wrapping in $ or $$. Leave formulaLatex empty string if the problem is purely verbal.',
+    WORKSHEET_FORMAT_RULES,
     'For solutionSteps, write 2 to 4 concise, clear steps combining short text or simple expressions.',
     'Keep problems engaging, realistic, and culturally natural for students in Karakalpakstan / Central Asia when appropriate.',
   ]
@@ -616,14 +655,11 @@ async function handleWorksheetAiProblems(body, apiKey) {
         topicId: topicIds[idx % topicIds.length] || 'ai-word-problem',
         difficulty: diffVal,
         source: 'ai',
-        prompt: cleanText(item.prompt, locale),
-        formulaLatex:
-          typeof item.formulaLatex === 'string' && item.formulaLatex.trim()
-            ? item.formulaLatex.trim()
-            : undefined,
+        prompt: plainMath(item.prompt, locale),
+        formulaLatex: hideAnswer(item.formulaLatex, item.answerLatex),
         answerLatex: String(item.answerLatex || '').trim(),
         solutionSteps: Array.isArray(item.solutionSteps)
-          ? item.solutionSteps.map((s) => cleanText(s, locale)).filter(Boolean)
+          ? item.solutionSteps.map((s) => plainMath(s, locale)).filter(Boolean)
           : [],
         points:
           typeof item.points === 'number' && item.points >= 1 && item.points <= 10
@@ -677,6 +713,7 @@ async function handleWorksheetGenerateCustom(body, apiKey) {
     languageGuide(locale),
     'Verify every single calculation carefully so each answer is 100% mathematically accurate.',
     'Format mathematical expressions in clean KaTeX/LaTeX inside formulaLatex and answerLatex WITHOUT wrapping them in $ or $$. Leave formulaLatex empty string only when the question is purely verbal.',
+    WORKSHEET_FORMAT_RULES,
     'When generating multiple variants, each variant MUST cover the exact same topic and difficulty structure, but with DIFFERENT numbers, expressions, or scenarios so students cannot copy from each other.',
     'Provide 1 to 3 concise, clear solutionSteps per question.',
   ]
@@ -752,14 +789,11 @@ async function handleWorksheetGenerateCustom(body, apiKey) {
             topicId: 'custom-topic',
             difficulty: diffVal,
             source: 'ai',
-            prompt: cleanText(item.prompt, locale),
-            formulaLatex:
-              typeof item.formulaLatex === 'string' && item.formulaLatex.trim()
-                ? item.formulaLatex.trim()
-                : undefined,
+            prompt: plainMath(item.prompt, locale),
+            formulaLatex: hideAnswer(item.formulaLatex, item.answerLatex),
             answerLatex: String(item.answerLatex || '').trim(),
             solutionSteps: Array.isArray(item.solutionSteps)
-              ? item.solutionSteps.map((s) => cleanText(s, locale)).filter(Boolean)
+              ? item.solutionSteps.map((s) => plainMath(s, locale)).filter(Boolean)
               : [],
             points:
               typeof item.points === 'number' && item.points >= 1 && item.points <= 20
@@ -914,7 +948,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.5',
+          version: '2.6',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
