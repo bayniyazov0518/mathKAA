@@ -20,16 +20,18 @@ const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models
 const DEFAULT_GEMINI_MODELS = [
   'gemini-flash-latest',
   'gemini-3.6-flash',
-  'gemini-2.5-flash',
   'gemini-3.5-flash-lite',
+  'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-3-flash-preview',
 ];
 let cachedDiscoveredModel = null;
 // Upstream failures that are specific to one model at one moment: try the next model.
 const TRANSIENT_UPSTREAM_STATUSES = new Set([500, 502, 503, 504]);
-// Stop starting new attempts after this long, because KAAAqıl aborts its request at 25 s.
-const FALLBACK_WINDOW_MS = 15_000;
+// If a model has not answered after hedgeMs, the next one starts in parallel and the first answer wins.
+// KAAAqıl aborts its request at 25 s, so the tutor must finish before that. Worksheets are longer.
+const TUTOR_TIMING = { hedgeMs: 7_000, totalMs: 21_000 };
+const WORKSHEET_TIMING = { hedgeMs: 40_000, totalMs: 90_000 };
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 const DEFAULT_ALLOWED_ORIGINS = [
@@ -44,6 +46,68 @@ const LANGUAGE_LABELS = {
   uz: 'Uzbek (Latin script)',
   ru: 'Russian',
 };
+
+// Terms and model sentences come from the texts already used in KAAAqıl and KAASabaq.
+// Keep them in step with the platform: the same idea must not get two names.
+const KAA_TERMS = [
+  'equation = teńleme', 'inequality = teńsizlik', 'system of equations = teńlemeler sisteması',
+  'root of an equation = koren', 'square root = kvadrat túbir', 'solution = sheshim', 'answer = juwap',
+  'unknown = belgisiz', 'variable = ózgeriwshi', 'coefficient = koefficient', 'constant term = bos aǵza',
+  'term = aǵza', 'polynomial = kópaǵzalı', 'expression = ańlatpa', 'value = mánis', 'power = dáreje',
+  'exponent = dáreje kórsetkishi', 'discriminant = diskriminant', "Vieta's theorem = Viet teoreması",
+  'sum = qosındı', 'difference = ayırma', 'product = kóbeyme', 'addition = qosıw', 'subtraction = ayırıw',
+  'multiplication = kóbeytiw', 'division = bóliw', 'fraction = bólshek', 'numerator = alım',
+  'denominator = bólim', 'percent = payız', 'ratio = qatnas', 'proportion = proporciya', 'natural number = natural san',
+  'integer = pútin san', 'positive = oń', 'negative = teris', 'parentheses = qawsırma', 'left side = shep tárep',
+  'right side = oń tárep', 'interval = aralıq', 'function = funkciya', 'derivative = tuwındı',
+  'integral = integral', 'logarithm = logarifm', 'progression = progressiya', 'triangle = úshmúyeshlik',
+  'rectangle = tuwrı tórtmúyeshlik', 'angle = múyesh', 'side = tárep', 'circle line = sheńber', 'disk = dóńgelek',
+  'perimeter = perimetr', 'area = maydan', 'volume = kólem', 'hypotenuse = gipotenuza', 'leg = katet',
+  'to simplify = ápiwayılastırıw', 'to reduce = qısqartıw', 'to check = tekseriw', 'step = qádem',
+];
+
+const KAA_MODEL_SENTENCES = [
+  'Belgisizdi shep tárepke, sanlardı oń tárepke ótkeremiz.',
+  'Hár eki tárepti koefficientke bólemiz.',
+  'Kvadrat teńlemeniń diskriminantın tabamız.',
+  'Tabılǵan mánisti shep hám oń tárepke qoyıp, teńlikti tekseremiz.',
+  'Eki tárepti teris sanǵa bólemiz, sonlıqtan teńsizlik belgisi qarama-qarsısına ózgeredi.',
+];
+
+const KAA_LANGUAGE_GUIDE = [
+  'KARAKALPAK LANGUAGE RULES.',
+  'Use the current Karakalpak Latin alphabet with the single letters á, ǵ, ı, ń, ó, ú and the digraphs sh, ch.',
+  "Never write an apostrophe for a letter (wrong: ten'leme, so'raw; right: teńleme, soraw) and never use ä, ö, ü, ğ, ñ, ş, ç.",
+  'Distinguish ı from i, and make suffixes follow vowel harmony (sanlar, sanǵa, sannıń; teńlemeler, teńlemege, teńlemeniń).',
+  'Write Karakalpak, not Uzbek, Kazakh or Turkish: hám (not va), menen (not bilan), ushın (not uchun), emes (not emas), bolıp tabıladı.',
+  'Use short, plain sentences with first person plural verbs (tabamız, bólemiz, tekseremiz). Do not invent words; if unsure, choose a simpler sentence.',
+  `Use exactly these terms: ${KAA_TERMS.join('; ')}.`,
+  `Follow the style of these sentences: ${KAA_MODEL_SENTENCES.join(' ')}`,
+  'Before answering, reread every Karakalpak sentence and correct its spelling and grammar.',
+].join(' ');
+
+function languageGuide(locale) {
+  return locale === 'kaa' ? KAA_LANGUAGE_GUIDE : '';
+}
+
+const KAA_LETTERS = { a: 'á', g: 'ǵ', n: 'ń', o: 'ó', u: 'ú', A: 'Á', G: 'Ǵ', N: 'Ń', O: 'Ó', U: 'Ú' };
+const KAA_FOREIGN_LETTERS = { ä: 'á', ğ: 'ǵ', ñ: 'ń', ö: 'ó', ü: 'ú', Ä: 'Á', Ğ: 'Ǵ', Ñ: 'Ń', Ö: 'Ó', Ü: 'Ú' };
+
+/**
+ * Trim model text and, for Karakalpak, repair letters the model still writes the old way (ten'leme -> teńleme).
+ * Short tokens, sin' and quoted words stay as they are, so derivatives such as u'v are not damaged.
+ */
+function cleanText(value, locale) {
+  const text = String(value || '').trim();
+  if (locale !== 'kaa') return text;
+  return text
+    .replace(/[äğñöüÄĞÑÖÜ]/g, (letter) => KAA_FOREIGN_LETTERS[letter])
+    .replace(/[\p{L}'’‘ʻʼ]+/gu, (token) => {
+      const letters = token.replace(/['’‘ʻʼ]/g, '');
+      if (letters.length < 3 || /^['’‘ʻʼ]/.test(token) || /^sin['’‘ʻʼ]/i.test(token)) return token;
+      return token.replace(/([agnouAGNOU])['’‘ʻʼ]/g, (_, letter) => KAA_LETTERS[letter]);
+    });
+}
 
 const VALID_GRADE_BANDS = new Set(['5-6', '7-9', '10-11']);
 
@@ -292,8 +356,9 @@ async function discoverGeminiModel(apiKey) {
   if (cachedDiscoveredModel) return cachedDiscoveredModel;
   const res = await fetch(`${GEMINI_API_BASE}?pageSize=50`, {
     headers: { 'x-goog-api-key': apiKey },
-  });
-  if (!res.ok) return null;
+    signal: AbortSignal.timeout(5_000),
+  }).catch(() => null);
+  if (!res?.ok) return null;
   const data = await res.json().catch(() => ({}));
   const models = Array.isArray(data.models) ? data.models : [];
   const candidates = models
@@ -314,102 +379,144 @@ async function discoverGeminiModel(apiKey) {
   return preferred;
 }
 
-async function callGeminiJson({ apiKey, systemInstruction, userPrompt, schema }) {
-  let lastStatus = 502;
-  let lastDetail = '';
-  let upstreamBusy = false;
-  const startedAt = Date.now();
-  const tried = new Set();
-  const queue = cachedDiscoveredModel
-    ? [cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS]
-    : [...DEFAULT_GEMINI_MODELS];
+function lowThinkingConfig(model) {
+  if (/^gemini-2\.5-/.test(model)) return { thinkingBudget: 1024 };
+  if (/^gemini-(3|flash)/.test(model)) return { thinkingLevel: 'low' };
+  return undefined;
+}
 
-  for (let idx = 0; idx < queue.length; idx++) {
-    const model = queue[idx];
-    if (!model || tried.has(model)) continue;
-    if (upstreamBusy && Date.now() - startedAt > FALLBACK_WINDOW_MS) break;
-    tried.add(model);
+/**
+ * Ask one model. Never rejects; the outcome is one of:
+ *   { value }           parsed JSON answer
+ *   { missing: true }   the model does not exist for this key
+ *   { busy: true }      overloaded or unreachable, so another model may still answer
+ *   { error }           quota, request or answer error, so no further model is started
+ */
+async function askGemini({ model, apiKey, systemInstruction, userPrompt, schema, lowThinking, signal }) {
+  const fail = (message, httpStatus) => ({
+    error: Object.assign(new Error(message), { httpStatus, safeMessage: true }),
+  });
+  const thinkingConfig = lowThinking ? lowThinkingConfig(model) : undefined;
 
-    const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
-    const response = await fetch(url, {
+  try {
+    const response = await fetch(`${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-goog-api-key': apiKey,
       },
       body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemInstruction }],
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: userPrompt }],
-          },
-        ],
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
         generationConfig: {
           responseMimeType: 'application/json',
           responseSchema: schema,
           temperature: 0.2,
+          ...(thinkingConfig ? { thinkingConfig } : {}),
         },
       }),
+      signal,
     });
 
     if (response.status === 404) {
-      lastStatus = 404;
-      if (idx === queue.length - 1 && !cachedDiscoveredModel) {
-        const discovered = await discoverGeminiModel(apiKey);
-        if (discovered && !tried.has(discovered)) queue.push(discovered);
-      }
-      continue;
+      await response.body?.cancel();
+      return { missing: true };
     }
-
     if (TRANSIENT_UPSTREAM_STATUSES.has(response.status)) {
-      upstreamBusy = true;
       await response.body?.cancel();
       console.warn(`Gemini HTTP ${response.status} (${model}), trying the next model.`);
-      continue;
+      return { busy: true };
     }
-
+    if (response.status === 429) {
+      return fail('Upstream AI quota temporarily reached. Please retry shortly.', 429);
+    }
     if (!response.ok) {
-      lastStatus = response.status === 429 ? 429 : 502;
-      const errBody = await response.json().catch(() => ({}));
-      lastDetail = errBody?.error?.message || '';
-      const message =
-        response.status === 429
-          ? 'Upstream AI quota temporarily reached. Please retry shortly.'
-          : lastDetail
-            ? `Gemini HTTP ${response.status} (${model}): ${lastDetail}`
-            : `Gemini HTTP ${response.status} (${model}).`;
-      throw Object.assign(new Error(message), { httpStatus: lastStatus, safeMessage: true });
+      const detail = (await response.json().catch(() => ({})))?.error?.message;
+      return fail(`Gemini HTTP ${response.status} (${model})${detail ? `: ${detail}` : '.'}`, 502);
     }
 
-    // A fallback used only because another model is overloaded must not become the default.
-    if (!upstreamBusy) cachedDiscoveredModel = model;
-    const data = await response.json();
-    const rawText = stripJsonFence(extractGeminiText(data));
-    if (!rawText) {
-      throw Object.assign(new Error(`Empty response from ${model}.`), { httpStatus: 502, safeMessage: true });
-    }
-
+    const rawText = stripJsonFence(extractGeminiText(await response.json()));
+    if (!rawText) return fail(`Empty response from ${model}.`, 502);
     try {
-      return JSON.parse(rawText);
+      return { value: JSON.parse(rawText) };
     } catch {
-      throw Object.assign(new Error(`Invalid JSON from ${model}.`), { httpStatus: 502, safeMessage: true });
+      return fail(`Invalid JSON from ${model}.`, 502);
     }
+  } catch (err) {
+    if (!signal.aborted) console.warn(`Gemini request failed (${model}): ${err?.message}`);
+    return { busy: true };
+  }
+}
+
+async function callGeminiJson({ timing, ...request }) {
+  const queue = [...new Set([cachedDiscoveredModel, ...DEFAULT_GEMINI_MODELS].filter(Boolean))];
+  const controller = new AbortController();
+  const inFlight = new Map();
+  const deadline = Date.now() + timing.totalMs;
+  let nextStartAt = 0;
+  let next = 0;
+  let upstreamBusy = false;
+  let discoveryTried = false;
+  let firstError = null;
+
+  try {
+    while (Date.now() < deadline) {
+      const canStart = !firstError && next < queue.length;
+      if (canStart && (inFlight.size === 0 || Date.now() >= nextStartAt)) {
+        const model = queue[next++];
+        if (inFlight.size > 0) upstreamBusy = true;
+        inFlight.set(
+          model,
+          askGemini({ ...request, model, signal: controller.signal }).then((outcome) => ({ model, outcome }))
+        );
+        nextStartAt = Date.now() + timing.hedgeMs;
+        continue;
+      }
+
+      if (inFlight.size === 0) {
+        if (firstError || upstreamBusy || discoveryTried) break;
+        discoveryTried = true;
+        const discovered = await discoverGeminiModel(request.apiKey);
+        if (!discovered || queue.includes(discovered)) break;
+        queue.push(discovered);
+        continue;
+      }
+
+      let timer;
+      const wakeAt = canStart ? Math.min(nextStartAt, deadline) : deadline;
+      const pause = new Promise((resolve) => {
+        timer = setTimeout(resolve, Math.max(0, wakeAt - Date.now()));
+      });
+      const settled = await Promise.race([...inFlight.values(), pause]);
+      clearTimeout(timer);
+      if (!settled) continue;
+
+      const { model, outcome } = settled;
+      inFlight.delete(model);
+      if (outcome.value !== undefined) {
+        // A fallback used only because another model is slow or overloaded must not become the default.
+        if (!upstreamBusy) cachedDiscoveredModel = model;
+        return outcome.value;
+      }
+      if (outcome.error) firstError ??= outcome.error;
+      if (outcome.busy) upstreamBusy = true;
+      nextStartAt = 0;
+    }
+  } finally {
+    controller.abort();
   }
 
-  if (upstreamBusy) {
+  if (firstError) throw firstError;
+  if (upstreamBusy || inFlight.size > 0) {
     throw Object.assign(new Error('All Gemini models are busy.'), {
       httpStatus: 503,
       code: 'UPSTREAM_BUSY',
     });
   }
-
-  throw Object.assign(
-    new Error(lastDetail || `No supported Gemini model responded (status ${lastStatus}).`),
-    { httpStatus: 502, safeMessage: true }
-  );
+  throw Object.assign(new Error('No supported Gemini model responded (status 404).'), {
+    httpStatus: 502,
+    safeMessage: true,
+  });
 }
 
 /* ============================================================================
@@ -445,11 +552,14 @@ async function handleWorksheetAiProblems(body, apiKey) {
   const systemInstruction = [
     'You are a senior school mathematics teacher creating verified, unambiguous worksheet word problems for the MathKAA educational platform.',
     `Write ALL prompt text and solution step descriptions strictly in ${LANGUAGE_LABELS[locale]}.`,
+    languageGuide(locale),
     'Double-check every single arithmetic and algebraic step so the answer is 100% mathematically exact.',
     'For formulaLatex and answerLatex, output valid KaTeX/LaTeX WITHOUT wrapping in $ or $$. Leave formulaLatex empty string if the problem is purely verbal.',
     'For solutionSteps, write 2 to 4 concise, clear steps combining short text or simple expressions.',
     'Keep problems engaging, realistic, and culturally natural for students in Karakalpakstan / Central Asia when appropriate.',
-  ].join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const userPrompt = [
     `Generate exactly ${count} original mathematics word problems.`,
@@ -484,7 +594,13 @@ async function handleWorksheetAiProblems(body, apiKey) {
     required: ['problems'],
   };
 
-  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction,
+    userPrompt,
+    schema,
+    timing: WORKSHEET_TIMING,
+  });
 
   const problems = (Array.isArray(parsed.problems) ? parsed.problems : [])
     .slice(0, count)
@@ -500,14 +616,14 @@ async function handleWorksheetAiProblems(body, apiKey) {
         topicId: topicIds[idx % topicIds.length] || 'ai-word-problem',
         difficulty: diffVal,
         source: 'ai',
-        prompt: String(item.prompt || '').trim(),
+        prompt: cleanText(item.prompt, locale),
         formulaLatex:
           typeof item.formulaLatex === 'string' && item.formulaLatex.trim()
             ? item.formulaLatex.trim()
             : undefined,
         answerLatex: String(item.answerLatex || '').trim(),
         solutionSteps: Array.isArray(item.solutionSteps)
-          ? item.solutionSteps.map((s) => String(s).trim()).filter(Boolean)
+          ? item.solutionSteps.map((s) => cleanText(s, locale)).filter(Boolean)
           : [],
         points:
           typeof item.points === 'number' && item.points >= 1 && item.points <= 10
@@ -558,11 +674,14 @@ async function handleWorksheetGenerateCustom(body, apiKey) {
   const systemInstruction = [
     'You are an expert school mathematics teacher and curriculum editor for the MathKAA platform.',
     `Write ALL question prompts and solution step explanations in natural, grammatically accurate ${LANGUAGE_LABELS[locale]}.`,
+    languageGuide(locale),
     'Verify every single calculation carefully so each answer is 100% mathematically accurate.',
     'Format mathematical expressions in clean KaTeX/LaTeX inside formulaLatex and answerLatex WITHOUT wrapping them in $ or $$. Leave formulaLatex empty string only when the question is purely verbal.',
     'When generating multiple variants, each variant MUST cover the exact same topic and difficulty structure, but with DIFFERENT numbers, expressions, or scenarios so students cannot copy from each other.',
     'Provide 1 to 3 concise, clear solutionSteps per question.',
-  ].join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const codes = ['A', 'B', 'C', 'D'];
   const userPrompt = [
@@ -606,7 +725,13 @@ async function handleWorksheetGenerateCustom(body, apiKey) {
     required: ['variants'],
   };
 
-  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction,
+    userPrompt,
+    schema,
+    timing: WORKSHEET_TIMING,
+  });
 
   const variants = (Array.isArray(parsed.variants) ? parsed.variants : [])
     .slice(0, variantCount)
@@ -627,14 +752,14 @@ async function handleWorksheetGenerateCustom(body, apiKey) {
             topicId: 'custom-topic',
             difficulty: diffVal,
             source: 'ai',
-            prompt: String(item.prompt || '').trim(),
+            prompt: cleanText(item.prompt, locale),
             formulaLatex:
               typeof item.formulaLatex === 'string' && item.formulaLatex.trim()
                 ? item.formulaLatex.trim()
                 : undefined,
             answerLatex: String(item.answerLatex || '').trim(),
             solutionSteps: Array.isArray(item.solutionSteps)
-              ? item.solutionSteps.map((s) => String(s).trim()).filter(Boolean)
+              ? item.solutionSteps.map((s) => cleanText(s, locale)).filter(Boolean)
               : [],
             points:
               typeof item.points === 'number' && item.points >= 1 && item.points <= 20
@@ -694,10 +819,13 @@ async function handleAqilSolve(body, apiKey) {
   const systemInstruction = [
     'You are KAAAqıl, a patient, accurate school mathematics tutor for the MathKAA platform.',
     `Write ALL text (summary, step titles, explanations, hint, feedback) strictly in natural, grammatically accurate ${LANGUAGE_LABELS[locale]}.`,
+    languageGuide(locale),
     'Verify all arithmetic and algebra carefully so every step and the final answer are 100% mathematically correct.',
     'Write valid KaTeX/LaTeX inside formulaLatex and finalAnswerLatex WITHOUT wrapping in $ or $$.',
     modeGuidance[mode],
-  ].join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const userPrompt = [
     `Problem: ${problem}`,
@@ -733,19 +861,27 @@ async function handleAqilSolve(body, apiKey) {
     required: ['summary', 'finalAnswerLatex', 'steps'],
   };
 
-  const parsed = await callGeminiJson({ apiKey, systemInstruction, userPrompt, schema });
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction,
+    userPrompt,
+    schema,
+    timing: TUTOR_TIMING,
+    lowThinking: true,
+  });
 
   return {
     mode,
-    summary: String(parsed.summary || '').trim(),
+    summary: cleanText(parsed.summary, locale),
     finalAnswerLatex: String(parsed.finalAnswerLatex || '').trim(),
-    hint: typeof parsed.hint === 'string' ? parsed.hint.trim() : '',
-    isCorrect: typeof parsed.isCorrect === 'boolean' ? parsed.isCorrect : undefined,
-    feedback: typeof parsed.feedback === 'string' ? parsed.feedback.trim() : '',
+    hint: cleanText(parsed.hint, locale),
+    // The model fills these in even when there is no student answer to judge.
+    isCorrect: mode === 'check' && typeof parsed.isCorrect === 'boolean' ? parsed.isCorrect : undefined,
+    feedback: mode === 'check' ? cleanText(parsed.feedback, locale) : '',
     steps: Array.isArray(parsed.steps)
       ? parsed.steps.slice(0, 8).map((step) => ({
-          title: String(step.title || '').trim(),
-          explanation: String(step.explanation || '').trim(),
+          title: cleanText(step.title, locale),
+          explanation: cleanText(step.explanation, locale),
           formulaLatex:
             typeof step.formulaLatex === 'string' && step.formulaLatex.trim()
               ? step.formulaLatex.trim()
@@ -778,7 +914,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.3',
+          version: '2.5',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
