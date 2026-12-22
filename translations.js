@@ -145,7 +145,6 @@ window.TRANSLATIONS = {
     },
     lessons: {
       title: "Temalar hám sabaq scenariyleri",
-      subtitle: "Tayın metodikalıq islenbeler katalogı hám konstruktor arqalı qosılǵan avtorlıq sabaq kartochkaları",
       addNewBtn: "+ Konstruktorda sabaq jaratıw",
       filterGradeLabel: "Klass",
       filterBranchLabel: "Baǵdar",
@@ -168,6 +167,7 @@ window.TRANSLATIONS = {
       modalAttachment: "Biriktirilgen metodikalıq resurs",
       deleteConfirm: "Usı avtorlıq sabaq kartochkasın katalogtan óshiriwdi qáleysiz be?",
       v040LibraryTab: "Interaktiv kitapxana",
+      textbookNotice: "Temalar mektep sabaqlıǵınıń tártibine sáykeslendirilgen. Bul rásmiy sabaqlıq emes.",
       localServer: "Interaktiv sabaqlar kitapxanasın ashıw ushın platformanı lokal HTTP server arqalı iske túsiriń (python -m http.server 8000 --bind 127.0.0.1 → http://127.0.0.1:8000/) yamasa tómendegi Arxiv HTML sabaqlardan paydalanıń.",
       hierarchyMode: "Arxiv katalog (Iyerarxiya)",
       allListMode: "Barlıq temalar & izlew",
@@ -1280,7 +1280,6 @@ window.TRANSLATIONS = {
     },
     lessons: {
       title: "Mavzular va dars ssenariylari",
-      subtitle: "Tayyor metodik ishlanmalar katalogi va konstruktor orqali qo‘shilgan mualliflik dars kartochkalari",
       addNewBtn: "+ Konstruktorda dars yaratish",
       filterGradeLabel: "Sinf",
       filterBranchLabel: "Yo‘nalish",
@@ -1303,6 +1302,7 @@ window.TRANSLATIONS = {
       modalAttachment: "Biriktirilgan metodik resurs",
       deleteConfirm: "Ushbu mualliflik dars kartochkasini katalogdan o‘chirmoqchimisiz?",
       v040LibraryTab: "Interaktiv kutubxona",
+      textbookNotice: "Mavzular maktab darsligi tartibiga moslashtirilgan. Bu rasmiy darslik emas.",
       localServer: "Interaktiv darslar kutubxonasini ochish uchun platformani lokal HTTP server orqali ishga tushiring (python -m http.server 8000 --bind 127.0.0.1 → http://127.0.0.1:8000/) yoki quyidagi Arxiv HTML darslardan foydalaning.",
       hierarchyMode: "Arxiv katalog (Iyerarxiya)",
       allListMode: "Barcha mavzular & qidiruv",
@@ -2415,7 +2415,6 @@ window.TRANSLATIONS = {
     },
     lessons: {
       title: "Темы и сценарии уроков",
-      subtitle: "Каталог готовых методических разработок и авторских карточек, добавленных через конструктор",
       addNewBtn: "+ Создать урок в конструкторе",
       filterGradeLabel: "Класс",
       filterBranchLabel: "Раздел",
@@ -2438,6 +2437,7 @@ window.TRANSLATIONS = {
       modalAttachment: "Прикреплённый методический ресурс",
       deleteConfirm: "Удалить эту авторскую карточку урока из каталога?",
       v040LibraryTab: "Интерактивная библиотека",
+      textbookNotice: "Темы согласованы с порядком школьного учебника. Это не официальный учебник.",
       localServer: "Для запуска интерактивной библиотеки уроков откройте платформу через локальный HTTP-сервер (python -m http.server 8000 --bind 127.0.0.1 → http://127.0.0.1:8000/) либо воспользуйтесь архивными HTML-уроками.",
       hierarchyMode: "Архивный каталог (Иерархия)",
       allListMode: "Все темы и поиск",
