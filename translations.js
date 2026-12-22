@@ -145,7 +145,6 @@ window.TRANSLATIONS = {
     },
     lessons: {
       title: "Temalar hám sabaq scenariyleri",
-      subtitle: "Tayın metodikalıq islenbeler katalogı hám konstruktor arqalı qosılǵan avtorlıq sabaq kartochkaları",
       addNewBtn: "+ Konstruktorda sabaq jaratıw",
       filterGradeLabel: "Klass",
       filterBranchLabel: "Baǵdar",
@@ -1281,7 +1280,6 @@ window.TRANSLATIONS = {
     },
     lessons: {
       title: "Mavzular va dars ssenariylari",
-      subtitle: "Tayyor metodik ishlanmalar katalogi va konstruktor orqali qo‘shilgan mualliflik dars kartochkalari",
       addNewBtn: "+ Konstruktorda dars yaratish",
       filterGradeLabel: "Sinf",
       filterBranchLabel: "Yo‘nalish",
@@ -2417,7 +2415,6 @@ window.TRANSLATIONS = {
     },
     lessons: {
       title: "Темы и сценарии уроков",
-      subtitle: "Каталог готовых методических разработок и авторских карточек, добавленных через конструктор",
       addNewBtn: "+ Создать урок в конструкторе",
       filterGradeLabel: "Класс",
       filterBranchLabel: "Раздел",
