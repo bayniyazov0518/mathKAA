@@ -1974,3 +1974,260 @@ dialog#kaasabaqModal .module-resource-meta small {
     font-size: 13px;
   }
 }
+
+
+/* =========================================================
+ * SAB-025A + SAB-026 — Grade 6 Focused Player & Algebra Model CSS
+ * ========================================================= */
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-subheading {
+  margin: 0 0 8px;
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 700;
+  color: var(--teal);
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-steps {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-step {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-step p {
+  margin: 4px 0 0;
+  font-size: clamp(14px, 1.3vw, 17px);
+  color: var(--fg);
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls {
+  margin-top: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls button,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls select,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls input[type="number"],
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-expr-form input[type="text"],
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-expr-form button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 16px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-var-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-var-wrap input[type="range"] {
+  min-height: 44px;
+  width: clamp(120px, 20vw, 220px);
+  accent-color: #2563eb;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-num {
+  width: 78px;
+  text-align: center;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-expr-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-status {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-status.bad {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(14px, 1.3vw, 17px);
+  background: var(--panel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-caption {
+  caption-side: top;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table th,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table thead th {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--fg);
+  font-weight: 800;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table tr.is-active {
+  background: rgba(13, 148, 136, 0.14);
+  font-weight: 800;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls button:focus-visible,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls select:focus-visible,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-controls input:focus-visible,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-expr-form input:focus-visible,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-expr-form button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+ * SAB-028 — Fraction Division Model Controls CSS
+ * ========================================================= */
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-fracdiv-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-fracdiv-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-fracdiv-grp label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-fracdiv-grp input[type="number"] {
+  min-height: 44px;
+  width: 68px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-fracdiv-grp input[type="number"]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-ratio-model .ch07-ledger {
+  margin-top: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-perc-model .g6-perc-slider,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-geo-model .g6-perc-slider {
+  min-height: 44px;
+  min-width: 120px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-geo-model button,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-geo-model select {
+  min-height: 44px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-geo-model svg [data-drag-vertex],
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-circle-model svg [data-drag-target] {
+  touch-action: none;
+}
+
+/* =========================================================
+ * SAB-032 — Chapter VI Circle Models CSS
+ * ========================================================= */
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-circle-model input[type="number"] {
+  min-height: 44px;
+  min-width: 72px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 8px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-circle-model .g6-geo-err {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid #dc2626;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-circle-model button[aria-pressed="true"] {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.14);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kaasabaqPlayerOverlay.ks-focused-part2 .g6-circle-model * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

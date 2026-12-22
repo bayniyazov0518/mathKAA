@@ -117,6 +117,7 @@ function renderFocusedPart2Slide(root, state, host) {
     "eyebrow"
   );
   el("h1", loc(s.i18n.heading));
+  if (s.i18n.subheading) el("p", loc(s.i18n.subheading), "ks-p2-subheading");
   if (s.i18n.prompt) el("p", loc(s.i18n.prompt), "ks-p2-prompt");
 
   const companionId = s.sourceTrace.companionId;
@@ -153,6 +154,22 @@ function renderFocusedPart2Slide(root, state, host) {
       const span = d.createElement("span");
       writeMathText(span, itemText);
       card.append(span);
+    }
+  }
+
+  if (s.mathData?.identitiesLatex?.length) {
+    const eqWrap = el("div", "", "ks-p2-formulas");
+    for (const eq of s.mathData.identitiesLatex) {
+      el("div", pilotMath(eq), "ks-p2-formula", eqWrap);
+    }
+  }
+
+  if (s.revealSteps?.length && r > 0) {
+    const stepWrap = el("div", "", "ks-p2-steps");
+    for (const step of s.revealSteps.slice(0, r)) {
+      const card = el("div", "", "ks-p2-step", stepWrap);
+      if (step.mathLatex) el("div", pilotMath(step.mathLatex), "ks-p2-formula", card);
+      if (loc(step.explanation)) el("p", loc(step.explanation), "", card);
     }
   }
 
@@ -248,7 +265,7 @@ export function renderSlide(root, state) {
   root.replaceChildren();
   const s = state.slide;
   const host = new ModelHost();
-  if (state.lesson.part === 2 || s.slideId.startsWith("G05-P02-")) {
+  if (state.lesson.grade >= 6 || state.lesson.part === 2 || s.slideId.startsWith("G05-P02-")) {
     return renderFocusedPart2Slide(root, state, host);
   }
 

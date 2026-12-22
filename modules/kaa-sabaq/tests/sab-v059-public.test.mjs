@@ -36,15 +36,20 @@ test("Schema & Validator: supports C10-C19 chapters, 28 slides, uniqueItems, 46 
   const manifest = j("../data/manifest.json");
   const validate = createValidator(schema, reg);
 
-  assert.equal(reg.models.length, 46);
+  assert.equal(reg.models.length, 54);
   assert.equal(manifest.rightsStatus, "original_mathkaa_public_verified");
   assert.equal(cm.publicationRightsStatus, "original_mathkaa_public_verified");
-  assert.equal(Object.keys(manifest.lessons).length, 65);
-  assert.equal(cm.chapters.length, 13);
-  assert.equal(cm.topics.length, 65);
+  assert.equal(Object.keys(manifest.lessons).length, 87);
+  assert.equal(cm.chapters.length, 19);
+  assert.equal(cm.topics.length, 87);
+
+  // Preserve exact Grade 5 baseline alongside Grade 6 catalog additions
+  assert.equal(cm.chapters.filter((c) => c.chapterId.startsWith("G05-")).length, 13);
+  assert.equal(cm.topics.filter((t) => t.grade === 5).length, 65);
 
   // Verify every published lesson package validates and contains only public-safe original MathKAA provenance
   let slideCount = 0;
+  let g5SlideCount = 0;
   const packagePaths = [...new Set(Object.values(manifest.lessons).map((e) => e.path))];
   for (const pkgPath of packagePaths) {
     const pkg = validate(j(`../data/${pkgPath}`));
@@ -54,6 +59,7 @@ test("Schema & Validator: supports C10-C19 chapters, 28 slides, uniqueItems, 46 
       assert.equal(manifest.lessons[lesson.id]?.publication, "approved");
       for (const slide of lesson.slides) {
         slideCount++;
+        if (lesson.grade === 5) g5SlideCount++;
         assert.equal(slide.sourceTrace.origin, "mathkaa_supplementary");
         assert.equal(slide.sourceTrace.exerciseRef, null);
         assert.equal(slide.sourceTrace.workbookRef, null);
@@ -62,7 +68,8 @@ test("Schema & Validator: supports C10-C19 chapters, 28 slides, uniqueItems, 46 
       }
     }
   }
-  assert.equal(slideCount, 1073);
+  assert.equal(g5SlideCount, 1073);
+  assert.equal(slideCount, 1518);
 
   // Strict uniqueItems keyword enforced by validator.mjs
   const checkUnique = compile({ type: "array", uniqueItems: true });
