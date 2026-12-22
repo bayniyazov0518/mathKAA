@@ -13,7 +13,7 @@
       "modelId": "MOD-NUM-PLACE-TABLE",
       "family": "place-value-table",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -129,7 +129,7 @@
       "modelId": "MOD-NUM-DISCS",
       "family": "numerical-discs",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -231,7 +231,7 @@
       "modelId": "MOD-NUM-DECOMPOSE",
       "family": "number-decomposition",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -566,7 +566,7 @@
       "modelId": "MOD-NUM-DIGIT-CARDS",
       "family": "digit-cards",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -640,7 +640,7 @@
       "modelId": "MOD-ARITH-OPS",
       "family": "arithmetic-operations",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -711,7 +711,7 @@
       "modelId": "MOD-FRAC-BARS",
       "family": "fraction-bars",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -801,7 +801,7 @@
       "modelId": "MOD-FRAC-CIRCLES",
       "family": "fraction-circles",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -874,7 +874,7 @@
       "modelId": "MOD-FRAC-AREA",
       "family": "fraction-area-models",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -961,7 +961,7 @@
       "modelId": "MOD-FRAC-MIXED",
       "family": "mixed-numbers",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -1043,7 +1043,7 @@
       "modelId": "MOD-WORD-BAR",
       "family": "bar-models-word-problems",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6,
@@ -1069,6 +1069,7 @@
           "barLayout",
           "bars"
         ],
+        "additionalProperties": false,
         "properties": {
           "barLayout": {
             "type": "string",
@@ -1079,11 +1080,317 @@
               "before_after"
             ]
           },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "unit": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
           "bars": {
-            "type": "array"
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "segments"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "totalValue": {
+                  "type": "number"
+                },
+                "segments": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "label": {
+                        "type": "object",
+                        "required": [
+                          "kaa",
+                          "uz",
+                          "ru"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "kaa": {
+                            "type": "string",
+                            "maxLength": 140
+                          },
+                          "uz": {
+                            "type": "string",
+                            "maxLength": 140
+                          },
+                          "ru": {
+                            "type": "string",
+                            "maxLength": 140
+                          }
+                        }
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "weight": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 100000000
+                      },
+                      "unknown": {
+                        "type": "boolean"
+                      },
+                      "tone": {
+                        "type": "string",
+                        "enum": [
+                          "blue",
+                          "teal",
+                          "amber",
+                          "purple",
+                          "slate"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "braces": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "barIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "fromIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 7
+                },
+                "toIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 7
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "top",
+                    "bottom"
+                  ]
+                },
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "stages": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": [
+                "expr",
+                "result"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "expr": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "result": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              }
+            }
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "barLayout",
+                "bars"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "barLayout": {
+                  "type": "string",
+                  "enum": [
+                    "part_whole",
+                    "comparison",
+                    "remainder_chain",
+                    "before_after"
+                  ]
+                },
+                "unit": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "bars": {
+                  "type": "array"
+                },
+                "braces": {
+                  "type": "array"
+                },
+                "stages": {
+                  "type": "array"
+                }
+              }
+            }
           }
         }
       },
@@ -1108,7 +1415,7 @@
       "modelId": "MOD-RATIO-BARS",
       "family": "ratio-models",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -1196,7 +1503,7 @@
       "modelId": "MOD-ALG-BALANCE",
       "family": "equation-balance",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6,
@@ -1228,12 +1535,203 @@
           "left",
           "right"
         ],
+        "additionalProperties": false,
         "properties": {
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "solve",
+              "simplify"
+            ]
+          },
+          "varName": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]$"
+          },
           "left": {
-            "type": "object"
+            "type": "object",
+            "required": [
+              "varCoeff",
+              "constant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "varCoeff": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "constant": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              },
+              "varName": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]$"
+              }
+            }
           },
           "right": {
-            "type": "object"
+            "type": "object",
+            "required": [
+              "varCoeff",
+              "constant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "varCoeff": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "constant": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              },
+              "varName": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]$"
+              }
+            }
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "left",
+                "right"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "varName": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "left": {
+                  "type": "object",
+                  "required": [
+                    "varCoeff",
+                    "constant"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "varCoeff": {
+                      "type": "number",
+                      "minimum": -1000,
+                      "maximum": 1000
+                    },
+                    "constant": {
+                      "type": "number",
+                      "minimum": -10000,
+                      "maximum": 10000
+                    },
+                    "varName": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z]$"
+                    }
+                  }
+                },
+                "right": {
+                  "type": "object",
+                  "required": [
+                    "varCoeff",
+                    "constant"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "varCoeff": {
+                      "type": "number",
+                      "minimum": -1000,
+                      "maximum": 1000
+                    },
+                    "constant": {
+                      "type": "number",
+                      "minimum": -10000,
+                      "maximum": 10000
+                    },
+                    "varName": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z]$"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -1473,7 +1971,7 @@
       "modelId": "MOD-GEO-TRIANGLE-AREA",
       "family": "triangle-area",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6,
@@ -1557,7 +2055,7 @@
       "modelId": "MOD-GEO-COMPOSITE",
       "family": "composite-figures",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6,
@@ -1623,7 +2121,7 @@
       "modelId": "MOD-3D-UNIT-CUBES",
       "family": "unit-cubes",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -1714,7 +2212,7 @@
       "modelId": "MOD-3D-CUBOID",
       "family": "interactive-cuboids",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6,
@@ -1798,7 +2296,7 @@
       "modelId": "MOD-3D-ISO-GRID",
       "family": "isometric-grids",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -1865,7 +2363,7 @@
       "modelId": "MOD-3D-LIQUID-VOL",
       "family": "volume-and-capacity",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5,
         6
@@ -1945,7 +2443,7 @@
       "modelId": "MOD-DEC-SCALE",
       "family": "decimal-place-value-scaling",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2019,7 +2517,7 @@
       "modelId": "MOD-DEC-FACTOR",
       "family": "chapter-07-stepwise",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2120,7 +2618,7 @@
       "modelId": "MOD-DEC-DIVIDE",
       "family": "chapter-07-stepwise",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2221,7 +2719,7 @@
       "modelId": "MOD-UNIT-CONVERT",
       "family": "chapter-07-stepwise",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2322,7 +2820,7 @@
       "modelId": "MOD-DEC-WORD",
       "family": "chapter-07-stepwise",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2427,7 +2925,7 @@
       "modelId": "MOD-UNIT-RATE",
       "family": "chapter-08-rate",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2529,7 +3027,7 @@
       "modelId": "MOD-RATE-GRAPH",
       "family": "chapter-08-rate",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2628,7 +3126,7 @@
       "modelId": "MOD-RATE-TARIFF",
       "family": "chapter-08-rate",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2728,7 +3226,7 @@
       "modelId": "MOD-PERCENT-GRID",
       "family": "chapter-09-percent",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2829,7 +3327,7 @@
       "modelId": "MOD-PERCENT-AMOUNT",
       "family": "chapter-09-percent",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -2931,7 +3429,7 @@
       "modelId": "MOD-PERCENT-FINANCE",
       "family": "chapter-09-percent",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -3032,7 +3530,7 @@
       "modelId": "MOD-MEAN-BALANCE",
       "family": "chapter-10-mean",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -3184,7 +3682,7 @@
       "modelId": "MOD-MEAN-RELATION",
       "family": "chapter-10-mean",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -3336,7 +3834,7 @@
       "modelId": "MOD-ANGLE-DYNAMIC",
       "family": "chapter-11-angles",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -3498,7 +3996,7 @@
       "modelId": "MOD-ANGLE-VERTICAL",
       "family": "chapter-11-angles",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -3660,7 +4158,7 @@
       "modelId": "MOD-ANGLE-SOLVE",
       "family": "chapter-11-angles",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -3822,7 +4320,7 @@
       "modelId": "MOD-TRI-CLASSIFY",
       "family": "chapter-12-13-geometry",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -4096,7 +4594,7 @@
       "modelId": "MOD-TRI-CONSTRUCT",
       "family": "chapter-12-13-geometry",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -4370,7 +4868,7 @@
       "modelId": "MOD-TRI-ANGLES",
       "family": "chapter-12-13-geometry",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -4644,7 +5142,7 @@
       "modelId": "MOD-QUAD-PROPERTIES",
       "family": "chapter-12-13-geometry",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -4918,7 +5416,7 @@
       "modelId": "MOD-QUAD-CONSTRUCT",
       "family": "chapter-12-13-geometry",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -5192,7 +5690,7 @@
       "modelId": "MOD-QUAD-ANGLES",
       "family": "chapter-12-13-geometry",
       "version": "1.0.0",
-      "implementationStatus": "proposed",
+      "implementationStatus": "implemented",
       "grades": [
         5
       ],
@@ -5459,6 +5957,1788 @@
       ],
       "accessibility": [
         "Keyboard controls, visible labels, reduced motion; no color-only classification."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-ALG-EXPR-TABLE",
+      "family": "algebraic-expression-table",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAALab",
+          "id": "LAB-021",
+          "status": "active",
+          "reuseMode": "companion_exploration"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-015",
+          "status": "active",
+          "reuseMode": "companion_tool"
+        }
+      ],
+      "title": {
+        "kaa": "Algebralıq ańlatpalar hám mánisler kestesi",
+        "uz": "Algebraik ifodalar va qiymatlar jadvali",
+        "ru": "Алгебраические выражения и таблица значений"
+      },
+      "pedagogicalPurpose": "Explore letter variables, bar and partition diagrams, non-commutative expression pairs, order of operations, and live substitution tables without arbitrary eval.",
+      "parameterSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "varName",
+          "expressions"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "table",
+              "bar",
+              "compare",
+              "step"
+            ]
+          },
+          "varName": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]$"
+          },
+          "varMin": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "varMax": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 1000
+          },
+          "varStep": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100
+          },
+          "initialValue": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 1000
+          },
+          "initialStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "editableExpression": {
+            "type": "boolean"
+          },
+          "barRepeat": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "barConstant": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "barDivisor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "sampleValues": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 1000
+            }
+          },
+          "expressions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "expr"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "expr": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^[0-9a-zA-Z.+*/(), \\-]+$"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "compare",
+                    "unit"
+                  ]
+                },
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 120
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "expressions"
+              ],
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  }
+                },
+                "expressions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "expr"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "expr": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "^[0-9a-zA-Z.+*/(), \\-]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        "Evaluated strictly by recursive-descent AST rational evaluator without eval() or Function().",
+        "Zero and negative inputs supported; division by zero prevented and reported with localized error feedback.",
+        "Pure SVG export complies with KAADoska SVG sanitizer."
+      ],
+      "accessibility": [
+        "Slider, numeric input, step and reset controls meet >= 44x44 CSS px touch targets.",
+        "Localized SVG role='img', title, and aria-label under 240 chars across KAA/UZ/RU."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-FRAC-DIVIDE",
+      "family": "fraction-division",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAALab",
+          "id": "LAB-014",
+          "status": "active",
+          "reuseMode": "companion_exploration"
+        },
+        {
+          "module": "KAALab",
+          "id": "LAB-015",
+          "status": "active",
+          "reuseMode": "companion_exploration"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-013",
+          "status": "active",
+          "reuseMode": "companion_tool"
+        }
+      ],
+      "title": {
+        "kaa": "Ápiwayı bólsheklerdi bóliw modeli",
+        "uz": "Oddiy kasrlarni bo‘lish modeli",
+        "ru": "Модель деления обыкновенных дробей"
+      },
+      "pedagogicalPurpose": "Visualize fraction division across measurement, equal sharing, bar partitioning, common denominator, reciprocal multiplication, mixed-number conversion, and simplification using exact BigInt rational arithmetic.",
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode",
+          "a",
+          "b"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "measure",
+              "share",
+              "bar",
+              "common_denom",
+              "reciprocal",
+              "mixed",
+              "simplify",
+              "scenario"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "a": {
+            "type": "object",
+            "required": [
+              "num",
+              "den"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "whole": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12
+              },
+              "num": {
+                "type": "integer",
+                "minimum": -24,
+                "maximum": 24
+              },
+              "den": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              }
+            }
+          },
+          "b": {
+            "type": "object",
+            "required": [
+              "num",
+              "den"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "whole": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12
+              },
+              "num": {
+                "type": "integer",
+                "minimum": -24,
+                "maximum": 24
+              },
+              "den": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              }
+            }
+          },
+          "initialStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          },
+          "showMixedInputs": {
+            "type": "boolean"
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "a",
+                "b"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "measure",
+                    "share",
+                    "bar",
+                    "common_denom",
+                    "reciprocal",
+                    "mixed",
+                    "simplify",
+                    "scenario"
+                  ]
+                },
+                "a": {
+                  "type": "object",
+                  "required": [
+                    "num",
+                    "den"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "whole": {
+                      "type": "integer",
+                      "minimum": -12,
+                      "maximum": 12
+                    },
+                    "num": {
+                      "type": "integer",
+                      "minimum": -24,
+                      "maximum": 24
+                    },
+                    "den": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 16
+                    }
+                  }
+                },
+                "b": {
+                  "type": "object",
+                  "required": [
+                    "num",
+                    "den"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "whole": {
+                      "type": "integer",
+                      "minimum": -12,
+                      "maximum": 12
+                    },
+                    "num": {
+                      "type": "integer",
+                      "minimum": -24,
+                      "maximum": 24
+                    },
+                    "den": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 16
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        "Exact BigInt rational arithmetic: (a*d)/(b*c) with b!=0, c!=0, d!=0 and GCD reduction.",
+        "Zero dividend yields 0; zero divisor/denominator rejected with localized error status.",
+        "Bounded visual cells prevent excessive SVG DOM generation and export cleanly via KAADoska."
+      ],
+      "accessibility": [
+        "Bounded numeric inputs >= 44px height; localized SVG role='img', title, and aria-label."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-RATIO-INVARIANT",
+      "family": "ratio-invariant",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAALab",
+          "id": "LAB-017",
+          "status": "active",
+          "reuseMode": "ratio_bar_benchmark"
+        },
+        {
+          "module": "KAALab",
+          "id": "LAB-018",
+          "status": "active",
+          "reuseMode": "unitary_proportion_benchmark"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-009",
+          "status": "active",
+          "reuseMode": "table_and_unit_conversion"
+        }
+      ],
+      "title": {
+        "kaa": "Qatnaslar kestesi hám ózgeriwsheń qatnaslar (3 invariant)",
+        "uz": "Nisbatlar jadvali va o‘zgaruvchan nisbatlar (3 invariant)",
+        "ru": "Таблица отношений и переменные отношения (3 инварианта)"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "single_constant",
+              "constant_sum",
+              "constant_difference",
+              "table_scale",
+              "divide_ratio",
+              "unit_convert"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "labelA": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          },
+          "labelB": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          },
+          "labelC": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          },
+          "unit": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          },
+          "unit1": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          },
+          "unit2": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          },
+          "baseUnit": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          },
+          "a1": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "b1": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "a2": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "b2": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "c1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "delta": {
+            "type": "integer",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "factor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "scale1": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 10000
+          },
+          "scale2": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 10000
+          },
+          "keepSide": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "initialStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "mode",
+                "a1",
+                "b1"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "single_constant",
+                    "constant_sum",
+                    "constant_difference",
+                    "table_scale",
+                    "divide_ratio",
+                    "unit_convert"
+                  ]
+                },
+                "a1": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000
+                },
+                "b1": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000
+                },
+                "a2": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "b2": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "c1": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "delta": {
+                  "type": "integer",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "factor": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "scale1": {
+                  "type": "number",
+                  "minimum": 0.001,
+                  "maximum": 10000
+                },
+                "scale2": {
+                  "type": "number",
+                  "minimum": 0.001,
+                  "maximum": 10000
+                },
+                "keepSide": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        "Exact BigInt rational arithmetic for single_constant, constant_sum, constant_difference, table_scale, divide_ratio, and unit_convert.",
+        "Zero terms, undefined ratios, and invariant-violating sign shifts rejected cleanly with localized error status.",
+        "Proportional bounded SVG geometry with KAADoska-safe SVG export."
+      ],
+      "accessibility": [
+        "Numeric inputs >= 44px height; localized SVG role='img', title, and aria-label."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-PERC-CHANGE",
+      "family": "percent-change",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAALab",
+          "id": "LAB-019",
+          "status": "active",
+          "reuseMode": "fraction_decimal_percent_grid"
+        },
+        {
+          "module": "KAALab",
+          "id": "LAB-020",
+          "status": "active",
+          "reuseMode": "percentage_increase_decrease_multiplier"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-009",
+          "status": "active",
+          "reuseMode": "ratio_and_percent_table"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-042",
+          "status": "active",
+          "reuseMode": "probability_percent_comparison"
+        }
+      ],
+      "title": {
+        "kaa": "Payızlıq ósiw, kemeyiw hám izbe-iz ózgeris modeli",
+        "uz": "Foizli o‘sish, kamayish va ketma-ket o‘zgarish modeli",
+        "ru": "Модель процентного роста, снижения и последовательных изменений"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "increase",
+              "decrease",
+              "pct_change",
+              "reverse_inc",
+              "reverse_dec",
+              "successive"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "unit": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          },
+          "a": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "b": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "p1": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 1000
+          },
+          "p2": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 1000
+          },
+          "initialStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "mode"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "increase",
+                    "decrease",
+                    "pct_change",
+                    "reverse_inc",
+                    "reverse_dec",
+                    "successive"
+                  ]
+                },
+                "a": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "b": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "p1": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 1000
+                },
+                "p2": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 1000
+                }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        "Exact BigInt rational arithmetic for A*(1+p/100), A*(1-p/100), (A_new-A)/A*100, reverse percentage division, and successive multiplicative factors.",
+        "Allows increases above 100% (e.g., 125% increase); rejects zero reference bases, zero reverse multipliers, and decreases beyond 100%.",
+        "Proportional SVG geometry with KAADoska-safe SVG export and localized error feedback."
+      ],
+      "accessibility": [
+        "Touch-friendly >=44px sliders and inputs; localized SVG role='img', title, and aria-label."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+      "family": "g6-ch05-geometry",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "ch11-models.mjs",
+          "id": "MOD-ANGLE-SOLVE",
+          "status": "implemented",
+          "reuseMode": "reference_straight_vertical_and_point_angles"
+        },
+        {
+          "module": "ch12-13-models.mjs",
+          "id": "MOD-TRI-ANGLES",
+          "status": "implemented",
+          "reuseMode": "reference_triangle_interior_and_isosceles_angles"
+        },
+        {
+          "module": "ch12-13-models.mjs",
+          "id": "MOD-QUAD-ANGLES",
+          "status": "implemented",
+          "reuseMode": "reference_parallelogram_rhombus_trapezium_angles"
+        }
+      ],
+      "title": {
+        "kaa": "Quramalı figuralardaǵı belgisiz múyeshler",
+        "uz": "Murakkab shakllardagi noma’lum burchaklar",
+        "ru": "Неизвестные углы в составных фигурах"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "triangle_iso",
+              "straight_vertical",
+              "parallel_transversal",
+              "para_rhombus_tri",
+              "trapezium_iso",
+              "quad_playground"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "alpha": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 175
+          },
+          "beta": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 165
+          },
+          "cx": {
+            "type": "number",
+            "minimum": -5,
+            "maximum": 12
+          },
+          "cy": {
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 10
+          },
+          "aux": {
+            "type": "boolean"
+          },
+          "initialStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          },
+          "quad": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -20,
+                "maximum": 20
+              }
+            }
+          },
+          "presets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "mode"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "required": [
+                    "kaa",
+                    "uz",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kaa": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "uz": {
+                      "type": "string",
+                      "maxLength": 140
+                    },
+                    "ru": {
+                      "type": "string",
+                      "maxLength": 140
+                    }
+                  }
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "triangle_iso",
+                    "straight_vertical",
+                    "parallel_transversal",
+                    "para_rhombus_tri",
+                    "trapezium_iso",
+                    "quad_playground"
+                  ]
+                },
+                "alpha": {
+                  "type": "number",
+                  "minimum": 5,
+                  "maximum": 175
+                },
+                "beta": {
+                  "type": "number",
+                  "minimum": 5,
+                  "maximum": 165
+                },
+                "cx": {
+                  "type": "number",
+                  "minimum": -5,
+                  "maximum": 12
+                },
+                "cy": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 10
+                },
+                "aux": {
+                  "type": "boolean"
+                },
+                "quad": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": -20,
+                      "maximum": 20
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        "All lengths and angles derived strictly from Euclidean vertex coordinates using dot products, atan2, and clamped acos.",
+        "Explicitly validates collinearity, triangle inequality, parallelism, and simple convex quadrilaterals without silent fake angles."
+      ],
+      "accessibility": [
+        "Touch/mouse draggable vertices with keyboard slider fallbacks (>=44px), localized SVG role='img', title, aria-label."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-CIRCLE-ELEMENTS",
+      "family": "g6-ch06-circle",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAAQural",
+          "id": "QR-017",
+          "status": "active",
+          "reuseMode": "circle_radius_diameter_measurement"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-018",
+          "status": "active",
+          "reuseMode": "compass_circle_construction"
+        },
+        {
+          "module": "KAASabaq",
+          "id": "MOD-FRAC-CIRCLES",
+          "status": "proposed",
+          "reuseMode": "sector_and_equal_partitions"
+        }
+      ],
+      "title": {
+        "kaa": "Sheńber hám dóńgelek elementleri",
+        "uz": "Aylana va doira elementlari",
+        "ru": "Элементы окружности и круга"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "distinction",
+              "elements",
+              "folds"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "r": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "angleA": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "angleB": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "px": {
+            "type": "number",
+            "minimum": -1.5,
+            "maximum": 1.5
+          },
+          "py": {
+            "type": "number",
+            "minimum": -1.5,
+            "maximum": 1.5
+          },
+          "foldStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "showLabels": {
+            "type": "boolean"
+          },
+          "show": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "radius": {
+                "type": "boolean"
+              },
+              "diameter": {
+                "type": "boolean"
+              },
+              "chord": {
+                "type": "boolean"
+              },
+              "arc": {
+                "type": "boolean"
+              },
+              "centralAngle": {
+                "type": "boolean"
+              }
+            }
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m"
+            ]
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          }
+        }
+      },
+      "constraints": [
+        "r > 0 required; circumference points A and B strictly constrained to circle via polar angles",
+        "d = 2r strictly holds through center O; any non-center chord AB satisfies |AB| < d"
+      ],
+      "accessibility": [
+        "Draggable circumference points with keyboard range sliders >=44px and localized aria-label/title"
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-CIRCLE-MEASURE",
+      "family": "g6-ch06-circle",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAAQural",
+          "id": "QR-009",
+          "status": "active",
+          "reuseMode": "pi_calculation_verification"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-020",
+          "status": "active",
+          "reuseMode": "perimeter_and_arc_geometry"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-024",
+          "status": "active",
+          "reuseMode": "area_measurement_and_ring_check"
+        }
+      ],
+      "title": {
+        "kaa": "Sheńber uzınlıǵı hám dóńgelek maydanı",
+        "uz": "Aylana uzunligi va doira yuzi",
+        "ru": "Длина окружности и площадь круга"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "circumference",
+              "sector_perimeter",
+              "area_rearrange",
+              "sector_area"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "r": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "r2": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 199
+          },
+          "theta": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "piMode": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "dec",
+              "frac"
+            ]
+          },
+          "measureScope": {
+            "type": "string",
+            "enum": [
+              "closed",
+              "arc"
+            ]
+          },
+          "progress": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sectors": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 36
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m"
+            ]
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          }
+        }
+      },
+      "constraints": [
+        "Distinguishes exact symbolic k·pi from decimal approximation (pi ≈ 3,14) and fractional approximation (pi ≈ 22/7)",
+        "Closed perimeter adds 2r ONLY when 0 < theta < 360; finite sector rearrangement explicitly marked as wavy approximation, not an exact rectangle"
+      ],
+      "accessibility": [
+        "Play/Pause/Reset animation controls with prefers-reduced-motion compliance and >=44px touch targets"
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-CIRCLE-COMPOSITE",
+      "family": "g6-ch06-circle",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAALab",
+          "id": "LAB-063",
+          "status": "active",
+          "reuseMode": "geometry_shape_exploration"
+        },
+        {
+          "module": "KAAQural",
+          "id": "QR-020",
+          "status": "active",
+          "reuseMode": "outer_boundary_and_interior_cut_distinction"
+        }
+      ],
+      "title": {
+        "kaa": "Quramalı sheńber hám dóńgelek figuraları",
+        "uz": "Murakkab aylana va doira shakllari",
+        "ru": "Составные фигуры с кругами и дугами"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rect_plus_semi",
+              "square_cut_corners",
+              "stadium_track",
+              "annulus_ring",
+              "sector_minus_triangle",
+              "half_leaf_move"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "kaa",
+              "uz",
+              "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kaa": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "uz": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          },
+          "a": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "b": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "r": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "r2": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 199
+          },
+          "piMode": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "dec",
+              "frac"
+            ]
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m"
+            ]
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowCustomInputs": {
+            "type": "boolean"
+          }
+        }
+      },
+      "constraints": [
+        "Excludes internal shared edges from exterior perimeter computation; guards against non-positive dimensions and negative/overlapping cutout areas"
+      ],
+      "accessibility": [
+        "Stepwise boundary highlighting and localized aria-label/alert error reporting"
       ],
       "testCases": []
     }

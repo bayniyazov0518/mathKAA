@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "pilot_single_topic",
+  "grade": 6,
+  "part": 1,
+  "chapterId": "G06-P01-C01",
+  "chapterTitles": {
+    "kaa": "Algebra",
+    "uz": "Algebra",
+    "ru": "Алгебра"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P01-KAA-2024",
+    "uz": "TB-G06-P01-UZ-2024",
+    "ru": "TB-G06-P01-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P01-C01-P010",
+      "grade": 6,
+      "part": 1,
+      "chapterId": "G06-P01-C01",
+      "topicOrder": 2,
+      "titles": {
+        "kaa": "Algebralıq ańlatpalardı ápiwayılastırıw",
+        "uz": "Algebraik ifodalarni soddalashtirish",
+        "ru": "Упрощение алгебраических выражений"
+      },
+      "printedPages": [10, 12],
+      "pdfPages1Based": [14, 16],
+      "pdfPages0Based": [13, 15],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Uqsas háripli aǵzalardı qosıw hám alıw: ay + by = (a + b)y, ay − by = (a − b)y",
+          "Háripli aǵzalardı turaqlı sanlardan bólek jıynap, qısqasha túrde jazıw (5q + 3 − 2q + 2 = 3q + 5)",
+          "4q + 1 ≠ 5q sıyaqlı klassikalıq qátelerdi qarsı mısal arqalı ajıratıw"
+        ],
+        "uz": [
+          "O‘xshash harfli hadlarni qo‘shish va ayirish: ay + by = (a + b)y, ay − by = (a − b)y",
+          "Harfli hadlarni o‘zgarmas sonlardan alohida ixchamlash (5q + 3 − 2q + 2 = 3q + 5)",
+          "4q + 1 ≠ 5q kabi keng tarqalgan xatolarni qarshi misol bilan ajratish"
+        ],
+        "ru": [
+          "Приводить подобные буквенные слагаемые: ay + by = (a + b)y, ay − by = (a − b)y",
+          "Группировать переменные и числа отдельно: 5q + 3 − 2q + 2 = 3q + 5",
+          "Распознавать и исправлять частую ошибку 4q + 1 ≠ 5q на контрпримерах"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P01-C01-P010-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "6-klass · 1.2: Algebralıq ańlatpalardı ápiwayılastırıw",
+              "uz": "6-sinf · 1.2: Algebraik ifodalarni soddalashtirish",
+              "ru": "6 класс · 1.2: Упрощение алгебраических выражений"
+            },
+            "subheading": {
+              "kaa": "Uqsas aǵzalardı jıynaw hám qısqa túrge keltiriw",
+              "uz": "O‘xshash hadlarni ixchamlash va qisqa shaklga keltirish",
+              "ru": "Приведение подобных слагаемых"
+            },
+            "prompt": {
+              "kaa": "Uzın algebralıq ańlatpalardı qalay tez hám ıqsham jazıwǵa boladı? Búgin uqsas aǵzalardı jıynaw qaǵıydasın ashıp shıǵamız.",
+              "uz": "Uzun algebraik ifodalarni qanday qilib ixcham yozish mumkin? Bugun o‘xshash hadlarni jamlash qoidasini o‘rganamiz.",
+              "ru": "Как превратить длинное выражение в компактное? Сегодня мы изучим приведение подобных слагаемых."
+            },
+            "bullets": {
+              "kaa": [
+                "Birdey háripli aǵzalardı (mısalı 3y hám 4y) biriktiriw",
+                "Qosıw hám alıwda koefficientler ústinen ámel orınlaw",
+                "Ózgeriwshi bólek penen turaqlı sandı shatastırmaw"
+              ],
+              "uz": [
+                "Bir xil harfli hadlarni (masalan 3y va 4y) birlashtirish",
+                "Qo‘shish va ayirishda koeffitsiyentlar ustida amal bajarish",
+                "Harfli had bilan o‘zgarmas sonni adashtirmaslik"
+              ],
+              "ru": [
+                "Объединять слагаемые с одинаковой буквенной частью (3y и 4y)",
+                "Складывать и вычитать коэффициенты при одинаковых переменных",
+                "Не смешивать буквенные слагаемые и постоянные числа"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Birdey predmetlerdi bir qorapqa jıynaǵanday, birdey háriplerdi de biriktire alamız!",
+              "uz": "Bir xil narsalarni bir savatga yiqqandek, bir xil harflarni ham birlashtiramiz!",
+              "ru": "Одинаковые буквенные блоки можно объединять, как одинаковые коробки!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["3y + 4y = 7y", "5q + 3 − 2q + 2 = 3q + 5"]
+          },
+          "teacherGuidance": {
+            "kaa": "Ápiwayılastırıw ańlatpanıń mánisin ózgertpey, tek jazılıwın jeńillestiretuǵının atap ótiń.",
+            "uz": "Soddalashtirish ifodaning qiymatini o‘zgartirmasligini, faqat yozuvini ixchamlashini ta’kidlang.",
+            "ru": "Подчеркните, что упрощение не меняет значение выражения, а лишь делает запись короче."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sabaqtıń úsh maqsetin oqıydı hám ápiwayılastırıw mánisin túsinedi.",
+            "uz": "Dars maqsadlari bilan tanishadi va soddalashtirish g‘oyasini anglaydi.",
+            "ru": "Знакомятся с целями урока."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq jaǵday: Qutıdaǵı dápterler",
+              "uz": "Hayotiy vaziyat: Qutidagi daftarlar",
+              "ru": "Жизненная ситуация: Тетради в коробках"
+            },
+            "prompt": {
+              "kaa": "Birinshi sórede q dápterden 3 qutı, ekinshi sórede sol qutılardan 2 dana bar. Jámi neshe q dápter boladı: 3q + 2q = 5q!",
+              "uz": "Birinchi javonda har birida q ta daftar bor 3 ta quti, ikkinchisida 2 ta xuddi shunday quti bor. Jami 3q + 2q = 5q daftar!",
+              "ru": "На первой полке 3 коробки по q тетрадей, на второй — ещё 2 такие коробки. Вместе 3q + 2q = 5q!"
+            },
+            "companionSpeech": {
+              "kaa": "q nı qálegen sanǵa ózgertip, 3q + 2q hám 5q baǵanaları bárqulla teń ekenin kóriń!",
+              "uz": "q ni o‘zgartirib, 3q + 2q va 5q ustunlari har doim teng ekanini tekshiring!",
+              "ru": "Проверьте в таблице, что 3q + 2q и 5q дают равные результаты для любого q!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["3q + 2q = 5q"]
+          },
+          "model": {
+            "modelId": "MOD-ALG-EXPR-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "compare",
+              "varName": "q",
+              "varMin": 1,
+              "varMax": 15,
+              "varStep": 1,
+              "initialValue": 4,
+              "editableExpression": false,
+              "title": {
+                "kaa": "3q + 2q = 5q teńligi",
+                "uz": "3q + 2q = 5q tengligi",
+                "ru": "Равенство 3q + 2q = 5q"
+              },
+              "sampleValues": [1, 2, 4, 7, 10],
+              "expressions": [
+                { "id": "a", "expr": "3*q + 2*q", "role": "primary" },
+                { "id": "b", "expr": "5*q", "role": "compare" }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "3 dana q + 2 dana q = 5 dana q bolıwın qutılar sanın qosıw menen baylanıstırıń.",
+            "uz": "3 ta q + 2 ta q = 5 ta q ekanini qutilar sonini qo‘shish bilan tushuntiring.",
+            "ru": "Свяжите сложение 3q + 2q со сложением количества одинаковых коробок."
+          },
+          "expectedStudentAction": {
+            "kaa": "q mánislerin ózgertip, eki ańlatpanıń bárqulla teń ekenin baqlaydı.",
+            "uz": "q qiymatlarini o‘zgartirib, ikkala ifodaning tengligini tasdiqlaydi.",
+            "ru": "Убеждаются в тождественном равенстве 3q + 2q и 5q."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kesindili model: 4y + 3y = 7y",
+              "uz": "Kesmali model: 4y + 3y = 7y",
+              "ru": "Ленточная модель: 4y + 3y = 7y"
+            },
+            "prompt": {
+              "kaa": "4 teń y kesindisine jáne 3 teń y kesindisi jalǵansa, uzınlıǵı 7y bolǵan bir tutas kesindi alınadı.",
+              "uz": "4 ta teng y kesmaga yana 3 ta y kesma ulansa, uzunligi 7y bo‘lgan yaxlit kesma hosil bo‘ladi.",
+              "ru": "К 4 равным отрезкам y приставим ещё 3 таких же отрезка — получится общий отрезок длиной 7y."
+            },
+            "companionSpeech": {
+              "kaa": "Kesindiniń hár bólegi birdey y uzınlıǵına iye!",
+              "uz": "Kesmaning barcha qismlari bir xil y uzunlikka ega!",
+              "ru": "Все 7 частей имеют одинаковую длину y!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["4y + 3y = 7y"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Uqsas aǵzalardı jalǵaw: 4y + 3y",
+                "uz": "O‘xshash hadlarni ulash: 4y + 3y",
+                "ru": "Сложение подобных отрезков: 4y + 3y"
+              },
+              "unit": { "kaa": "birlik", "uz": "birlik", "ru": "ед." },
+              "bars": [
+                {
+                  "id": "sum",
+                  "label": { "kaa": "Jámi", "uz": "Jami", "ru": "Всего" },
+                  "segments": [
+                    { "label": { "kaa": "4y (4 bólek)", "uz": "4y (4 qism)", "ru": "4y (4 части)" }, "weight": 4, "tone": "blue" },
+                    { "label": { "kaa": "3y (3 bólek)", "uz": "3y (3 qism)", "ru": "3y (3 части)" }, "weight": 3, "tone": "teal" }
+                  ]
+                },
+                {
+                  "id": "simp",
+                  "label": { "kaa": "Ápiwayı", "uz": "Sodda", "ru": "Кратко" },
+                  "segments": [
+                    { "label": { "kaa": "7y", "uz": "7y", "ru": "7y" }, "weight": 7, "tone": "purple" }
+                  ]
+                }
+              ],
+              "braces": [
+                {
+                  "barIndex": 0,
+                  "fromIndex": 0,
+                  "toIndex": 1,
+                  "position": "bottom",
+                  "label": { "kaa": "(4 + 3)y = 7y", "uz": "(4 + 3)y = 7y", "ru": "(4 + 3)y = 7y" }
+                }
+              ],
+              "stages": [
+                { "expr": "4y + 3y", "result": "4 + 3" },
+                { "expr": "(4 + 3)y", "result": "7y" }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eki qatardıń uzınlıqları teń ekenin kesteden hám barlardan kórsetiń.",
+            "uz": "Ikkala qator uzunligi teng ekanini jadval va kesmalardan ko‘rsating.",
+            "ru": "Покажите визуальное совпадение длин 4y + 3y и 7y."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qádem túymesin basıp, (4 + 3)y = 7y shıǵarıwın kóredi.",
+            "uz": "Qadam tugmasini bosib, (4 + 3)y = 7y natijasini ochadi.",
+            "ru": "Раскрывают шаг приведения подобных слагаемых."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qaǵıyda: Uqsas aǵzalar hám koefficient",
+              "uz": "Qoida: O‘xshash hadlar va koeffitsiyent",
+              "ru": "Правило: Подобные слагаемые и коэффициент"
+            },
+            "prompt": {
+              "kaa": "Birdey háripli bólimge iye ańlatpa bólekleri uqsas aǵzalar (hádler) delinedi. Olardı ápiwayılastırıw ushın aldındaǵı san koefficientlerin qosamız yamasa alamız.",
+              "uz": "Bir xil harfli qismga ega hadlar o‘xshash hadlar deyiladi. Ularni soddalashtirish uchun oldidagi son koeffitsiyentlarini qo‘shamiz yoki ayiramiz.",
+              "ru": "Слагаемые с одинаковой буквенной частью называются подобными. Чтобы их привести, складывают или вычитают их числовые коэффициенты."
+            },
+            "bullets": {
+              "kaa": [
+                "ay + by = (a + b)y, mısalı: 6y + 5y = 11y",
+                "ay − by = (a − b)y, mısalı: 9m − 4m = 5m",
+                "Hár túrli háripler (3x + 2y) yamasa hárip penen san (4x + 5) biriktirilmeydi!"
+              ],
+              "uz": [
+                "ay + by = (a + b)y, masalan: 6y + 5y = 11y",
+                "ay − by = (a − b)y, masalan: 9m − 4m = 5m",
+                "Har xil harflar (3x + 2y) yoki harf bilan son (4x + 5) qo‘shilmaydi!"
+              ],
+              "ru": [
+                "ay + by = (a + b)y, например: 6y + 5y = 11y",
+                "ay − by = (a − b)y, например: 9m − 4m = 5m",
+                "Разные буквы (3x + 2y) и букву с числом (4x + 5) складывать нельзя!"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Birewdiń kórinbewi 0 emes — x háribiniń aldında bárqulla 1 koefficienti turadı (1x = x).",
+              "uz": "Harf oldida son yozilmasa, uning koeffitsiyenti 1 ga teng (1x = x).",
+              "ru": "Если перед буквой нет числа, её коэффициент равен 1 (1x = x)."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["ay + by = (a + b)y", "ay − by = (a − b)y", "1x = x"]
+          },
+          "teacherGuidance": {
+            "kaa": "«Koefficient» terminin kórsetip, 7m daǵı 7 sanı koefficient ekenin esletiń.",
+            "uz": "«Koeffitsiyent» atamasini ta’kidlab, 7m dagi 7 soni koeffitsiyent ekanini tushuntiring.",
+            "ru": "Закрепите термин «коэффициент» на примере 7m."
+          },
+          "expectedStudentAction": {
+            "kaa": "Uqsas aǵzalardı anıqlaw hám koefficientlerdi qosıw qaǵıydasın túsinedi.",
+            "uz": "O‘xshash hadlarni topish va koeffitsiyentlarni qo‘shish qoidasini o‘zlashtiradi.",
+            "ru": "Запоминают правило приведения подобных слагаемых."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Alıw hám birlik koefficient: 8x − x = 7x",
+              "uz": "Ayirish va birlik koeffitsiyent: 8x − x = 7x",
+              "ru": "Вычитание и единичный коэффициент: 8x − x = 7x"
+            },
+            "prompt": {
+              "kaa": "x ózi jalǵız jazılsa, ol 1x degendi bildiredi. Sonlıqtan 8x ten 1x ti alǵanda 8 − 1 = 7 qaladı: 8x − x = 7x!",
+              "uz": "x yolg‘iz yozilganda 1x ni bildiradi. Shuning uchun 8x dan 1x ni ayirsak 8 − 1 = 7 qoladi: 8x − x = 7x!",
+              "ru": "Запись x означает 1x. Поэтому при вычитании x из 8x получаем (8 − 1)x = 7x!"
+            },
+            "companionSpeech": {
+              "kaa": "8x − x = 8 bolıp qalmaydı! x háribi saqlanadı!",
+              "uz": "8x − x = 8 bo‘lib qolmaydi! x harfi saqlanib qoladi!",
+              "ru": "В 8x − x переменная x никуда не исчезает!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["8x − 1x = 7x"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "st1",
+              "mathLatex": "8x − x = 8x − 1x",
+              "explanation": {
+                "kaa": "x ornına 1x dep kórip alayıq.",
+                "uz": "x ni 1x ko‘rinishida tasavvur qilamiz.",
+                "ru": "Представим x как 1x."
+              }
+            },
+            {
+              "stepId": "st2",
+              "mathLatex": "(8 − 1)x = 7x",
+              "explanation": {
+                "kaa": "Koefficientlerdi alamız: 8 − 1 = 7, juwap 7x.",
+                "uz": "Koeffitsiyentlarni ayiramiz: 8 − 1 = 7, natija 7x.",
+                "ru": "Вычитаем коэффициенты: 8 − 1 = 7, получаем 7x."
+              }
+            }
+          ],
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "11k − k + 3k ańlatpasın ápiwayılastırıń:",
+                "uz": "11k − k + 3k ifodasini soddalashtiring:",
+                "ru": "Упростите выражение 11k − k + 3k:"
+              },
+              "options": [
+                { "kaa": "14k", "uz": "14k", "ru": "14k" },
+                { "kaa": "13k", "uz": "13k", "ru": "13k" },
+                { "kaa": "11k + 2", "uz": "11k + 2", "ru": "11k + 2" }
+              ],
+              "expectedAnswer": 1,
+              "feedbackCorrect": {
+                "kaa": "Durıs! (11 − 1 + 3)k = 13k.",
+                "uz": "To‘g‘ri! (11 − 1 + 3)k = 13k.",
+                "ru": "Верно! (11 − 1 + 3)k = 13k."
+              },
+              "feedbackHint": {
+                "kaa": "11 − 1 + 3 ni esaplań (k = 1k).",
+                "uz": "11 − 1 + 3 ni hisoblang (k = 1k).",
+                "ru": "Помните, что −k это −1k: 11 − 1 + 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "«x ti alıp taslasaq tek san qaladı» degen qáte pikirdi dúzetiń.",
+            "uz": "«x olib tashlansa faqat son qoladi» degan xato tushunchani to‘g‘rilang.",
+            "ru": "Исправьте ошибку, когда ученики думают, что 8x − x = 8."
+          },
+          "expectedStudentAction": {
+            "kaa": "13k variantın tańlaydı hám 1k qaǵıydasın túsindiredi.",
+            "uz": "13k javobini tanlaydi va 1k qoidasini izohlaydi.",
+            "ru": "Выбирают ответ 13k."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S06",
+          "order": 6,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Háripli aǵza hám turaqlını bólek jıynaw",
+              "uz": "Harfli had va sonni alohida ixchamlash",
+              "ru": "Отдельная группировка переменных и чисел"
+            },
+            "prompt": {
+              "kaa": "5q + 3 − 2q + 2 ańlatpasında q lı aǵzalar (5q − 2q = 3q) óz aldına, al turaqlı sanlar (3 + 2 = 5) óz aldına biriktiriledi → 3q + 5.",
+              "uz": "5q + 3 − 2q + 2 ifodasida q li hadlar (5q − 2q = 3q) alohida, sonlar (3 + 2 = 5) alohida ixchamlanadi → 3q + 5.",
+              "ru": "В 5q + 3 − 2q + 2 отдельно собираем переменные (5q − 2q = 3q) и отдельно числа (3 + 2 = 5) → 3q + 5."
+            },
+            "companionSpeech": {
+              "kaa": "Mısallardı almastırıp, uzın hám qısqa túrlerdiń barlıq q mánisinde teń ekenin tekserip kóriń!",
+              "uz": "Misollarni almashtirib, uzun va qisqa shakllar har qanday q da teng chiqishini tekshiring!",
+              "ru": "Сравните исходное и упрощённое выражения при любом q!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["5q + 3 − 2q + 2 = 3q + 5"]
+          },
+          "model": {
+            "modelId": "MOD-ALG-EXPR-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "compare",
+              "varName": "q",
+              "varMin": 0,
+              "varMax": 12,
+              "varStep": 1,
+              "initialValue": 4,
+              "editableExpression": false,
+              "title": {
+                "kaa": "Ápiwayılastırıw ekvivalentligi",
+                "uz": "Soddalashtirish tengligi",
+                "ru": "Тождественность упрощения"
+              },
+              "sampleValues": [0, 2, 4, 6, 9],
+              "presets": [
+                {
+                  "label": { "kaa": "5q + 3 − 2q + 2 = 3q + 5", "uz": "5q + 3 − 2q + 2 = 3q + 5", "ru": "5q + 3 − 2q + 2 = 3q + 5" },
+                  "expressions": [
+                    { "id": "raw", "expr": "5*q + 3 - 2*q + 2" },
+                    { "id": "sim", "expr": "3*q + 5" }
+                  ]
+                },
+                {
+                  "label": { "kaa": "7q − 4 − 3q + 10 = 4q + 6", "uz": "7q − 4 − 3q + 10 = 4q + 6", "ru": "7q − 4 − 3q + 10 = 4q + 6" },
+                  "expressions": [
+                    { "id": "raw", "expr": "7*q - 4 - 3*q + 10" },
+                    { "id": "sim", "expr": "4*q + 6" }
+                  ]
+                }
+              ],
+              "expressions": [
+                { "id": "raw", "expr": "5*q + 3 - 2*q + 2", "role": "primary" },
+                { "id": "sim", "expr": "3*q + 5", "role": "compare" }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Aǵzanı kóshirgende aldındaǵı (+ yamasa −) belgisi menen birge alıp júriw kerek ekenin úyretiń.",
+            "uz": "Hadni ko‘chirishda uning oldidagi (+ yoki −) ishorasi bilan birga olish zarurligini ko‘rsating.",
+            "ru": "При перестановке слагаемое переносится вместе со своим знаком."
+          },
+          "expectedStudentAction": {
+            "kaa": "Slayder arqalı 5q + 3 − 2q + 2 hám 3q + 5 baǵanaları teńligin tastıyıqlaydı.",
+            "uz": "Slayder yordamida 5q + 3 − 2q + 2 va 3q + 5 tengligini tekshiradi.",
+            "ru": "Убеждаются в равенстве длинной и короткой записей."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S07",
+          "order": 7,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "pictorial",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Toparlaw kesindisi: 4m + 3 + 2m + 5",
+              "uz": "Guruhlash kesmasi: 4m + 3 + 2m + 5",
+              "ru": "Группировка отрезков: 4m + 3 + 2m + 5"
+            },
+            "prompt": {
+              "kaa": "Kók bloklar (4m + 2m = 6m) hám jasıl birlikler (3 + 5 = 8) eki bólek toparǵa jıynaladı → 6m + 8.",
+              "uz": "Ko‘k bloklar (4m + 2m = 6m) va yashil birliklar (3 + 5 = 8) ikkita alohida guruhga jamlanadi → 6m + 8.",
+              "ru": "Буквенные блоки (4m + 2m = 6m) и числа (3 + 5 = 8) группируются отдельно → 6m + 8."
+            },
+            "companionSpeech": {
+              "kaa": "Kesteden hám kesindilerden 6m menen 8 nege birikke qosilmaytuǵının kóriń!",
+              "uz": "Jadval va kesmalardan 6m bilan 8 nima uchun birga qo‘shilmasligini ko‘ring!",
+              "ru": "По схеме видно, почему 6m и 8 остаются двумя разными частями."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["4m + 3 + 2m + 5 = 6m + 8"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "before_after",
+              "title": {
+                "kaa": "Toparlaw: dáslep hám keyin",
+                "uz": "Guruhlash: avval va keyin",
+                "ru": "Группировка: до и после"
+              },
+              "bars": [
+                {
+                  "id": "b1",
+                  "label": { "kaa": "Baslanǵı", "uz": "Boshlang‘ich", "ru": "До" },
+                  "segments": [
+                    { "label": { "kaa": "4m", "uz": "4m", "ru": "4m" }, "weight": 4, "tone": "blue" },
+                    { "label": { "kaa": "+ 3", "uz": "+ 3", "ru": "+ 3" }, "weight": 1.5, "tone": "teal" },
+                    { "label": { "kaa": "2m", "uz": "2m", "ru": "2m" }, "weight": 2, "tone": "blue" },
+                    { "label": { "kaa": "+ 5", "uz": "+ 5", "ru": "+ 5" }, "weight": 2.5, "tone": "teal" }
+                  ]
+                },
+                {
+                  "id": "b2",
+                  "label": { "kaa": "Ápiwayı", "uz": "Sodda", "ru": "После" },
+                  "segments": [
+                    { "label": { "kaa": "6m", "uz": "6m", "ru": "6m" }, "weight": 6, "tone": "blue" },
+                    { "label": { "kaa": "+ 8", "uz": "+ 8", "ru": "+ 8" }, "weight": 4, "tone": "teal" }
+                  ]
+                }
+              ],
+              "stages": [
+                { "expr": "(4m + 2m) + (3 + 5)", "result": "6m + 8" },
+                { "expr": "Juwap", "result": "6m + 8" }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Reńli toparlaw arqalı oqıwshılardıń dápterde uqsas aǵzalar astın hár túrli sızıq penen sızıw kónlikpesin qáliplestiriń.",
+            "uz": "O‘quvchilarga daftarda o‘xshash hadlar tagiga bir xil chiziq chizib ajratishni o‘rgating.",
+            "ru": "Предложите подчёркивать разные группы слагаемых разными линиями."
+          },
+          "expectedStudentAction": {
+            "kaa": "Dáslepki hám toparlanǵan kesindilerdiń uzınlıqları teń ekenin anıqlaydı.",
+            "uz": "Boshlang‘ich va guruhlangan kesmalar uzunligi teng ekanini ko‘radi.",
+            "ru": "Сравнивают схемы до и после приведения подобных."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S08",
+          "order": 8,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal: 7t + 9 − 3t − 4",
+              "uz": "Namuna misol: 7t + 9 − 3t − 4",
+              "ru": "Разобранный пример: 7t + 9 − 3t − 4"
+            },
+            "prompt": {
+              "kaa": "Qádemlerdi ashıp, t lı aǵzalar menen sanlardı bólek ápiwayılastırıwdı qadaǵalań hám keyin tómendegi koefficientti tabıń.",
+              "uz": "Qadamlarni ochib, t li hadlar va sonlarni alohida ixchamlashni kuzating hamda koeffitsiyentni toping.",
+              "ru": "Откройте шаги решения и найдите коэффициент в итоговом выражении."
+            },
+            "companionSpeech": {
+              "kaa": "Alıw belgisine itibar beriń: 7t − 3t = 4t hám 9 − 4 = 5!",
+              "uz": "Ayirish ishorasiga diqqat qiling: 7t − 3t = 4t va 9 − 4 = 5!",
+              "ru": "Внимание на знаки: 7t − 3t = 4t и 9 − 4 = 5!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["7t + 9 − 3t − 4"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "st1",
+              "mathLatex": "(7t − 3t) + (9 − 4)",
+              "explanation": {
+                "kaa": "1-qádem: t hám turaqlı sanlardı qatar qoyamız.",
+                "uz": "1-qadam: t li hadlar va sonlarni yonma-yon yozamiz.",
+                "ru": "Шаг 1: группируем слагаемые с t и числа."
+              }
+            },
+            {
+              "stepId": "st2",
+              "mathLatex": "4t + 5",
+              "explanation": {
+                "kaa": "2-qádem: 7 − 3 = 4 hám 9 − 4 = 5 → 4t + 5.",
+                "uz": "2-qadam: 7 − 3 = 4 va 9 − 4 = 5 → 4t + 5.",
+                "ru": "Шаг 2: вычисляем 4t + 5."
+              }
+            }
+          ],
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "9x + 11 − 4x − 5 ańlatpasın ápiwayılastırǵanda x aldındaǵı koefficient neshe boladı?",
+                "uz": "9x + 11 − 4x − 5 ifodasini soddalashtirganda x oldidagi koeffitsiyent necha bo‘ladi?",
+                "ru": "Чему равен коэффициент при x после упрощения 9x + 11 − 4x − 5?"
+              },
+              "expectedAnswer": 5,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 9x − 4x = 5x (turaqlı bólimi 11 − 5 = 6 → 5x + 6).",
+                "uz": "To‘g‘ri! 9x − 4x = 5x (o‘zgarmas qismi 11 − 5 = 6 → 5x + 6).",
+                "ru": "Верно! 9x − 4x = 5x (а 11 − 5 = 6 → 5x + 6)."
+              },
+              "feedbackHint": {
+                "kaa": "9x − 4x ten x aldında qansha koefficient qaladı?",
+                "uz": "9x − 4x da x oldida necha soni qoladi?",
+                "ru": "Вычтите коэффициенты при x: 9 − 4."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılar juwap 5x + 6 bolǵanda x tiń koefficienti 5 ekenin ajırata alıwın tekseriń.",
+            "uz": "5x + 6 ifodasida x koeffitsiyenti 5 ekanini tekshiring.",
+            "ru": "Проверьте умение выделять коэффициент 5 в упрощённом виде 5x + 6."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qádemlerdi ashadı hám 5 juwabın kiritadi.",
+            "uz": "Qadamlarni ochadi va 5 javobini kiritadi.",
+            "ru": "Изучают решение и вводят коэффициент 5."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "ict",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qawsırmanı ashıp ápiwayılastırıw: 2(x + 3) + x",
+              "uz": "Qavsni ochib soddalashtirish: 2(x + 3) + x",
+              "ru": "Раскрытие скобок и упрощение: 2(x + 3) + x"
+            },
+            "prompt": {
+              "kaa": "Eki márte (x + 3) = 2x + 6 boladı. Oǵan jáne x qossaq, 3x + 6 alınadı! Kestede ekewiniń teńligin sınań.",
+              "uz": "Ikki marta (x + 3) = 2x + 6 bo‘ladi. Unga x ni qo‘shsak, 3x + 6 chiqadi!",
+              "ru": "Удвоенное (x + 3) даёт 2x + 6. Прибавим ещё x и получим 3x + 6!"
+            },
+            "companionSpeech": {
+              "kaa": "2 ni qawsırma ishindegi HÁR BIR aǵzaǵa kóbeytiwdi umıtpań: 2 × x hám 2 × 3!",
+              "uz": "2 ni qavs ichidagi HAR BIR hadga ko‘paytirishni unutmang: 2 × x va 2 × 3!",
+              "ru": "Умножайте 2 на КАЖДОЕ слагаемое в скобках: 2 × x и 2 × 3!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["2(x + 3) + x = 2x + 6 + x = 3x + 6"]
+          },
+          "model": {
+            "modelId": "MOD-ALG-EXPR-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "compare",
+              "varName": "x",
+              "varMin": 0,
+              "varMax": 12,
+              "varStep": 1,
+              "initialValue": 3,
+              "editableExpression": false,
+              "title": {
+                "kaa": "Úlestiriw nızamı: 2(x + 3) + x",
+                "uz": "Taqsimot qonuni: 2(x + 3) + x",
+                "ru": "Распределительный закон: 2(x + 3) + x"
+              },
+              "sampleValues": [0, 1, 3, 5, 8],
+              "expressions": [
+                { "id": "a", "expr": "2*(x + 3) + x", "role": "primary" },
+                { "id": "b", "expr": "3*x + 6", "role": "compare" }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "2(x + 3) = 2x + 3 dep qáte jazatuǵın oqıwshılarǵa kesteden x = 3 te salıstırıp kórsetiń.",
+            "uz": "2(x + 3) ni 2x + 3 deb xato yozadigan o‘quvchilarga x = 3 misolida farqni ko‘rsating.",
+            "ru": "Предупредите частую ошибку 2(x + 3) = 2x + 3, показав отличие в таблице."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qawsırma ashılǵannan keyingi 3x + 6 menen teńlikti tastıyıqlaydı.",
+            "uz": "Qavs ochilgandan keyingi 3x + 6 bilan tenglikni tasdiqlaydi.",
+            "ru": "Проверяют тождество 2(x + 3) + x = 3x + 6."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S10",
+          "order": 10,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Nóllik ayırma: 6p + 5 − 6p = 5",
+              "uz": "Nolga teng ayirma: 6p + 5 − 6p = 5",
+              "ru": "Взаимное уничтожение: 6p + 5 − 6p = 5"
+            },
+            "prompt": {
+              "kaa": "Eger háripli aǵzalar óz-ara qısqarıp 0 berse (6p − 6p = 0), juwapta tek turaqlı san qaladı!",
+              "uz": "Agar harfli hadlar o‘zaro ayrilib 0 bersa (6p − 6p = 0), natijada faqat o‘zgarmas son qoladi!",
+              "ru": "Если одинаковые переменные вычитаются (6p − 6p = 0), остаётся только число!"
+            },
+            "companionSpeech": {
+              "kaa": "0 × p = 0 bolǵanlıqtan, 0p dep jazıwdıń keregi joq!",
+              "uz": "0 × p = 0 bo‘lgani uchun 0p deb yozish shart emas!",
+              "ru": "Так как 0 × p = 0, слагаемое 0p не записывается!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["6p − 6p = 0", "6p + 5 − 6p = 5"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "4y + 9 − 4y − 2 ańlatpasınıń ápiwayılasqan túri ne?",
+                "uz": "4y + 9 − 4y − 2 ifodasining soddalashgan shakli nima?",
+                "ru": "Упростите выражение 4y + 9 − 4y − 2:"
+              },
+              "options": [
+                { "kaa": "y + 7", "uz": "y + 7", "ru": "y + 7" },
+                { "kaa": "7", "uz": "7", "ru": "7" },
+                { "kaa": "8y + 7", "uz": "8y + 7", "ru": "8y + 7" }
+              ],
+              "expectedAnswer": 1,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 4y − 4y = 0, al 9 − 2 = 7. Juwap: 7.",
+                "uz": "To‘g‘ri! 4y − 4y = 0, va 9 − 2 = 7. Javob: 7.",
+                "ru": "Верно! 4y − 4y = 0, а 9 − 2 = 7. Ответ: 7."
+              },
+              "feedbackHint": {
+                "kaa": "4y ten 4y ti alsaq neshe qaladı?",
+                "uz": "4y dan 4y ni ayirsak nima qoladi?",
+                "ru": "Сколько даст 4y − 4y?"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "4y − 4y = y emes, 0 bolatuǵının esletip ótiń.",
+            "uz": "4y − 4y = y emas, 0 ekanini ta’kidlang.",
+            "ru": "Поясните, что 4y − 4y равно 0, а не y."
+          },
+          "expectedStudentAction": {
+            "kaa": "4y − 4y = 0 ekenin anıqlap, 7 variantın tańlaydı.",
+            "uz": "4y − 4y = 0 ekanini aniqlab, 7 javobini tanlaydi.",
+            "ru": "Выбирают точный числовой результат 7."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S11",
+          "order": 11,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qáteni tabıw: 4q + 1 hám 5q birdey me?",
+              "uz": "Xatoni topish: 4q + 1 va 5q bir xilmi?",
+              "ru": "Поиск ошибки: равны ли 4q + 1 и 5q?"
+            },
+            "prompt": {
+              "kaa": "Oqıwshı 4q + 1 = 5q dep jazıp jiberdi. Biraq q = 3 bolǵanda 4 × 3 + 1 = 13, al 5 × 3 = 15!",
+              "uz": "O‘quvchi 4q + 1 = 5q deb yozib qo‘ydi. Lekin q = 3 da 4 × 3 + 1 = 13, 5 × 3 esa 15!",
+              "ru": "Ученик написал 4q + 1 = 5q. Но при q = 3 имеем 4 × 3 + 1 = 13, а 5 × 3 = 15!"
+            },
+            "companionSpeech": {
+              "kaa": "Uqsas bolmaǵan bóleklerdi biriktirip bolmaydı — 4q + 1 óz halında qaladı!",
+              "uz": "O‘xshash bo‘lmagan hadlarni qo‘shib bo‘lmaydi — 4q + 1 o‘z holicha qoladi!",
+              "ru": "Неподобные слагаемые не складываются — запись 4q + 1 окончательна!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["4q + 1 ≠ 5q"]
+          },
+          "model": {
+            "modelId": "MOD-ALG-EXPR-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "compare",
+              "varName": "q",
+              "varMin": 0,
+              "varMax": 10,
+              "varStep": 1,
+              "initialValue": 3,
+              "editableExpression": false,
+              "title": {
+                "kaa": "Qarsı mısal: 4q + 1 ≠ 5q",
+                "uz": "Qarshi misol: 4q + 1 ≠ 5q",
+                "ru": "Контрпример: 4q + 1 ≠ 5q"
+              },
+              "sampleValues": [0, 1, 2, 3, 5],
+              "expressions": [
+                { "id": "a", "expr": "4*q + 1", "role": "primary" },
+                { "id": "b", "expr": "5*q", "role": "compare" }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Qaysı ańlatpanı bunnan bılay ÁPIWAYÍLASTÍRÍW múmkin EMES?",
+                "uz": "Qaysi ifodani bundan ortiq SODDALASHTIRIB BO‘LMAYDI?",
+                "ru": "Какое выражение УЖЕ нельзя упростить дальше?"
+              },
+              "options": [
+                { "kaa": "4q + 2q", "uz": "4q + 2q", "ru": "4q + 2q" },
+                { "kaa": "4q + 1", "uz": "4q + 1", "ru": "4q + 1" },
+                { "kaa": "9q − 3q", "uz": "9q − 3q", "ru": "9q − 3q" }
+              ],
+              "expectedAnswer": 1,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 4q hám 1 uqsas aǵzalar emes, sonlıqtan 4q + 1 ózgermeydi.",
+                "uz": "To‘g‘ri! 4q va 1 o‘xshash hadlar emas, shuning uchun 4q + 1 o‘zgarmaydi.",
+                "ru": "Верно! 4q и 1 не подобны, поэтому 4q + 1 дальше не упрощается."
+              },
+              "feedbackHint": {
+                "kaa": "Birdey háripli aǵzalar joq ańlatpanı tańlań.",
+                "uz": "Bir xil harfli hadlar qatnashmagan ifodani tanlang.",
+                "ru": "Выберите выражение, где нет двух подобных слагаемых."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Tek q = 1 de tosınnan ekewi de 5 beriwine qaramastan, q = 0, 2, 3 te hár qıylı ekenin kórsetiń.",
+            "uz": "Faqat q = 1 da tasodifan teng chiqishi, qolgan sonlarda esa farq qilishini ta’kidlang.",
+            "ru": "Подчеркните, что совпадение при q = 1 случайно."
+          },
+          "expectedStudentAction": {
+            "kaa": "4q + 1 variantın belgilaydı.",
+            "uz": "4q + 1 variantini belgilaydi.",
+            "ru": "Выбирают 4q + 1."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S12",
+          "order": 12,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ámeliy másele: Bólimli joldıń uzınlıǵı",
+              "uz": "Amaliy masala: Bo‘limli yo‘l uzunligi",
+              "ru": "Практическая задача: Длина маршрута"
+            },
+            "prompt": {
+              "kaa": "Sárdardıń úyinen mektepke shekemgi jol 4 bólekten ibarat: a km, 2a km, (a + 5) km. Ulıwma jol uzınlıǵı: a + 2a + a + 5 = 4a + 5 km.",
+              "uz": "Sardorning uyidan maktabgacha yo‘l qismlari: a km, 2a km va (a + 5) km. Umumiy yo‘l: a + 2a + a + 5 = 4a + 5 km.",
+              "ru": "Маршрут до школы состоит из участков a км, 2a км и (a + 5) км. Вся длина: a + 2a + a + 5 = 4a + 5 км."
+            },
+            "companionSpeech": {
+              "kaa": "Aldın 4a + 5 ke shekem ápiwayılastırıp alsaq, qálegen a ushın jol tez tabıladı!",
+              "uz": "Avval 4a + 5 gacha soddalashtirsak, har qanday a uchun yo‘l oson topiladi!",
+              "ru": "Упростив до 4a + 5, мы мгновенно находим путь для любого a!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["P = 4a + 5"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "a = 6 km bolǵanda ulıwma jol 4a + 5 neshe kilometr boladı?",
+                "uz": "a = 6 km bo‘lganda umumiy yo‘l 4a + 5 necha kilometr bo‘ladi?",
+                "ru": "Сколько километров составит весь путь 4a + 5 при a = 6 км?"
+              },
+              "expectedAnswer": 29,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 4 × 6 + 5 = 24 + 5 = 29 km.",
+                "uz": "To‘g‘ri! 4 × 6 + 5 = 24 + 5 = 29 km.",
+                "ru": "Верно! 4 × 6 + 5 = 24 + 5 = 29 км."
+              },
+              "feedbackHint": {
+                "kaa": "4 × 6 = 24 ke 5 ti qosıń.",
+                "uz": "4 × 6 = 24 ga 5 ni qo‘shing.",
+                "ru": "Умножьте 4 на 6 и прибавьте 5."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ápiwayılastırıwdıń ámeliy paydasın — bir ret qosıp qoyıp keyin ańsat esaplaw múmkin ekenin kórsetiń.",
+            "uz": "Soddalashtirishning amaliy foydasini — hisoblashni osonlashtirishini ko‘rsating.",
+            "ru": "Покажите практическую пользу упрощения формул."
+          },
+          "expectedStudentAction": {
+            "kaa": "a = 6 ushın 29 juwabın esaplap kiritadi.",
+            "uz": "a = 6 uchun 29 javobini hisoblab kiritadi.",
+            "ru": "Находят длину маршрута 29 км."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv shınıǵıw: Eki tapsırma",
+              "uz": "Interaktiv mashq: Ikki topshiriq",
+              "ru": "Интерактивное упражнение: два задания"
+            },
+            "prompt": {
+              "kaa": "Model arqalı ózińizdi tekserip, tómendegi eki shınıǵıwdı orınlań.",
+              "uz": "Model yordamida o‘zingizni tekshirib, quyidagi ikki mashqni bajaring.",
+              "ru": "Выполните два задания на упрощение выражений."
+            },
+            "companionSpeech": {
+              "kaa": "Belgilerge (+ hám −) saq bolıń!",
+              "uz": "Ishoralarga (+ va −) e’tibor bering!",
+              "ru": "Следите за знаками + и − перед слагаемыми!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["8k + 5 − 3k + 2", "12x − x + 4"]
+          },
+          "model": {
+            "modelId": "MOD-ALG-EXPR-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "table",
+              "varName": "k",
+              "varMin": 0,
+              "varMax": 10,
+              "varStep": 1,
+              "initialValue": 3,
+              "editableExpression": true,
+              "title": {
+                "kaa": "Tekseriw kestesi",
+                "uz": "Tekshirish jadvali",
+                "ru": "Таблица самопроверки"
+              },
+              "sampleValues": [0, 1, 3, 5, 7],
+              "expressions": [
+                { "id": "e1", "expr": "8*k + 5 - 3*k + 2", "role": "primary" },
+                { "id": "e2", "expr": "5*k + 7", "role": "compare" }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "1) 8k + 5 − 3k + 2 ańlatpası neni beredi?",
+                "uz": "1) 8k + 5 − 3k + 2 ifodasi nimaga teng?",
+                "ru": "1) Чему равно упрощение 8k + 5 − 3k + 2?"
+              },
+              "options": [
+                { "kaa": "5k + 3", "uz": "5k + 3", "ru": "5k + 3" },
+                { "kaa": "5k + 7", "uz": "5k + 7", "ru": "5k + 7" },
+                { "kaa": "11k + 7", "uz": "11k + 7", "ru": "11k + 7" }
+              ],
+              "expectedAnswer": 1,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 8k − 3k = 5k hám 5 + 2 = 7 → 5k + 7.",
+                "uz": "To‘g‘ri! 8k − 3k = 5k va 5 + 2 = 7 → 5k + 7.",
+                "ru": "Верно! 8k − 3k = 5k и 5 + 2 = 7 → 5k + 7."
+              },
+              "feedbackHint": {
+                "kaa": "8k − 3k hám 5 + 2 ni bólek esaplań.",
+                "uz": "8k − 3k va 5 + 2 ni alohida hisoblang.",
+                "ru": "Приведите 8k − 3k и отдельно сложите 5 + 2."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) 12x − x + 4 te x aldındaǵı koefficient neshe boladı?",
+                "uz": "2) 12x − x + 4 da x oldidagi koeffitsiyent necha bo‘ladi?",
+                "ru": "2) Чему равен коэффициент при x в выражении 12x − x + 4?"
+              },
+              "expectedAnswer": 11,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 12x − 1x + 4 = 11x + 4 (koefficient 11).",
+                "uz": "Barakalla! 12x − 1x + 4 = 11x + 4 (koeffitsiyent 11).",
+                "ru": "Отлично! 12x − 1x + 4 = 11x + 4 (коэффициент 11)."
+              },
+              "feedbackHint": {
+                "kaa": "12 − 1 = ?",
+                "uz": "12 − 1 = ?",
+                "ru": "Вычислите 12 − 1."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Hár eki sorawdıń juwabın saqlap, bet jańalanǵanda saqlanıp qalıwın baqlań.",
+            "uz": "Har ikki topshiriq javobini tekshiring.",
+            "ru": "Проверьте оба ответа учащихся."
+          },
+          "expectedStudentAction": {
+            "kaa": "5k + 7 ni tańlaydı hám 11 sanın kiritadi.",
+            "uz": "5k + 7 ni tanlaydi va 11 sonini kiritadi.",
+            "ru": "Выбирают 5k + 7 и вводят 11."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Ápiwayılastırıp esaplaw",
+              "uz": "Mustaqil mashq: Soddalashtirib hisoblash",
+              "ru": "Самостоятельное задание: упростить и вычислить"
+            },
+            "prompt": {
+              "kaa": "Aldın 9m + 15 − 4m − 3 ańlatpasın ápiwayılastırıń, keyin m = 5 bolǵanda mánisin tabıń.",
+              "uz": "Avval 9m + 15 − 4m − 3 ifodasini soddalashtiring, so‘ng m = 5 da qiymatini toping.",
+              "ru": "Сначала упростите 9m + 15 − 4m − 3, затем найдите значение при m = 5."
+            },
+            "companionSpeech": {
+              "kaa": "5m + 12 ge m = 5 qoysaq neshe boladı?",
+              "uz": "5m + 12 ga m = 5 qo‘ysak necha chiqadi?",
+              "ru": "Подставьте m = 5 в упрощённое выражение 5m + 12!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["9m + 15 − 4m − 3 = 5m + 12"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "m = 5 bolǵanda 9m + 15 − 4m − 3 neshege teń?",
+                "uz": "m = 5 bo‘lganda 9m + 15 − 4m − 3 nechaga teng?",
+                "ru": "Чему равно 9m + 15 − 4m − 3 при m = 5?"
+              },
+              "expectedAnswer": 37,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 5m + 12 = 5 × 5 + 12 = 25 + 12 = 37.",
+                "uz": "To‘g‘ri! 5m + 12 = 5 × 5 + 12 = 25 + 12 = 37.",
+                "ru": "Верно! 5m + 12 = 5 × 5 + 12 = 25 + 12 = 37."
+              },
+              "feedbackHint": {
+                "kaa": "9m − 4m = 5m, al 15 − 3 = 12; endi 5 × 5 + 12 ni esaplań.",
+                "uz": "9m − 4m = 5m, 15 − 3 = 12; endi 5 × 5 + 12 ni hisoblang.",
+                "ru": "Упростите до 5m + 12 и вычислите 5 × 5 + 12."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ápiwayılastırmay turıp ornına qoyıw menen ápiwayılastırǵannan keyin esaplaw tezligin salıstırıń.",
+            "uz": "Soddalashtirishdan oldingi va keyingi hisoblash tezligini taqqoslang.",
+            "ru": "Сравните трудоёмкость подстановки до и после упрощения."
+          },
+          "expectedStudentAction": {
+            "kaa": "37 juwabın kiritadi.",
+            "uz": "37 javobini kiritadi.",
+            "ru": "Находят значение 37."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S15",
+          "order": 15,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "ict",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Bilimdi tekseriw hám laboratoriya baylanısı",
+              "uz": "Bilimni tekshirish va laboratoriya aloqasi",
+              "ru": "Проверка знаний и переход в лабораторию"
+            },
+            "prompt": {
+              "kaa": "Juwmaqlawshı tekseriwdi orınlań hám LAB-022 yamasa QR-045 te bloklar menen ápiwayılastırıwdı sınań.",
+              "uz": "Yakuniy tekshiruvni bajaring va LAB-022 yoki QR-045 da bloklar bilan soddalashtirishni sinang.",
+              "ru": "Пройдите проверку и при желании откройте LAB-022 или QR-045."
+            },
+            "companionSpeech": {
+              "kaa": "Joqarıdaǵı modul paneli arqalı KAALab hám KAAQuralǵa ótiwge boladı!",
+              "uz": "Yuqoridagi panel orqali KAALab va KAAQural ga o‘tishingiz mumkin!",
+              "ru": "Используйте панель модулей для перехода в KAALab и KAAQural!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["6a + 2b − 2a + 5b = 4a + 7b"]
+          },
+          "model": {
+            "modelId": "MOD-ALG-EXPR-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "table",
+              "varName": "a",
+              "varMin": 0,
+              "varMax": 10,
+              "varStep": 1,
+              "initialValue": 4,
+              "editableExpression": true,
+              "title": {
+                "kaa": "Ápiwayılastırıwdı tekseriw",
+                "uz": "Soddalashtirishni tekshirish",
+                "ru": "Проверка упрощения"
+              },
+              "sampleValues": [0, 2, 4, 6, 8],
+              "expressions": [
+                { "id": "e1", "expr": "8*a + 3 - 5*a + 7", "role": "primary" },
+                { "id": "e2", "expr": "3*a + 10", "role": "compare" }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "7x + 10 + 3x − 4 − 2x neni beredi?",
+                "uz": "7x + 10 + 3x − 4 − 2x nimaga teng?",
+                "ru": "Упростите выражение 7x + 10 + 3x − 4 − 2x:"
+              },
+              "options": [
+                { "kaa": "8x + 6", "uz": "8x + 6", "ru": "8x + 6" },
+                { "kaa": "12x + 6", "uz": "12x + 6", "ru": "12x + 6" },
+                { "kaa": "8x + 14", "uz": "8x + 14", "ru": "8x + 14" }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! (7 + 3 − 2)x + (10 − 4) = 8x + 6.",
+                "uz": "To‘g‘ri! (7 + 3 − 2)x + (10 − 4) = 8x + 6.",
+                "ru": "Верно! (7 + 3 − 2)x + (10 − 4) = 8x + 6."
+              },
+              "feedbackHint": {
+                "kaa": "7 + 3 − 2 = 8 hám 10 − 4 = 6.",
+                "uz": "7 + 3 − 2 = 8 va 10 − 4 = 6.",
+                "ru": "Сложите x: 7 + 3 − 2 = 8 и числа: 10 − 4 = 6."
+              }
+            }
+          ],
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-022",
+              "availability": "active",
+              "label": { "kaa": "KAALab: LAB-022 ashıw", "uz": "KAALab: LAB-022 ochish", "ru": "KAALab: открыть LAB-022" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-045",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-045", "uz": "KAAQural: QR-045", "ru": "KAAQural: QR-045" }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-ALG-EXPR-TABLE",
+              "availability": "active",
+              "label": { "kaa": "KAADoskaǵa jiberiw", "uz": "KAADoska ga yuborish", "ru": "Отправить в KAADoska" }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "LAB-022 hám QR-045 penen baylanıs arqalı qaytıw banneri islep turǵanın kórsetiń.",
+            "uz": "LAB-022 va QR-045 dan qaytish banneri ishlashini ko‘rsating.",
+            "ru": "Проверьте переходы в LAB-022 и QR-045."
+          },
+          "expectedStudentAction": {
+            "kaa": "8x + 6 juwabın tekseredi.",
+            "uz": "8x + 6 javobini tekshiradi.",
+            "ru": "Выбирают ответ 8x + 6."
+          }
+        },
+        {
+          "slideId": "G06-P01-C01-P010-S16",
+          "order": 16,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [10, 12],
+            "pdfPages1Based": [14, 16],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq: Ańlatpalardı ápiwayılastırıw",
+              "uz": "Xulosa: Ifodalarni soddalashtirish",
+              "ru": "Итоги: Упрощение алгебраических выражений"
+            },
+            "prompt": {
+              "kaa": "Sabaqtaǵı tiykarǵı qaǵıydalardı qaytalap, kelesi «Mánisin tabıw» temasına tayarlanıń.",
+              "uz": "Darsdagi asosiy qoidalarni takrorlab, keyingi «Qiymatini topish» mavzusiga tayyorlaning.",
+              "ru": "Закрепим правила урока перед следующей темой о нахождении значения выражений."
+            },
+            "bullets": {
+              "kaa": [
+                "Uqsas aǵzalar (ay + by = (a + b)y) tek birdey háripler menen biriktiriledi",
+                "x = 1x bolǵanlıqtan 8x − x = 7x, al 4y − 4y = 0",
+                "Háripli bólek penen turaqlı san qosılmaydı (4q + 1 ≠ 5q)",
+                "Kelesi sabaq: Algebralıq ańlatpalardıń mánisin tabıw (G06-P01-C01-P013)"
+              ],
+              "uz": [
+                "O‘xshash hadlar (ay + by = (a + b)y) faqat bir xil harflar bilan birlashadi",
+                "x = 1x bo‘lgani uchun 8x − x = 7x, 4y − 4y = 0",
+                "Harfli had bilan o‘zgarmas son qo‘shilmaydi (4q + 1 ≠ 5q)",
+                "Keyingi dars: Algebraik ifodalarning qiymatini topish (G06-P01-C01-P013)"
+              ],
+              "ru": [
+                "Складываются и вычитаются только подобные слагаемые (ay + by = (a + b)y)",
+                "x = 1x, поэтому 8x − x = 7x, а 4y − 4y = 0",
+                "Переменную часть нельзя складывать с числом (4q + 1 ≠ 5q)",
+                "Следующий урок: Нахождение значения выражений (G06-P01-C01-P013)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Endi biz qısqa túrge keltirilgen ańlatpalardıń san mánislerin tez esaplay alamız!",
+              "uz": "Endi soddalashtirilgan ifodalarning son qiymatlarini tez hisoblay olamiz!",
+              "ru": "Теперь мы готовы быстро вычислять значения упрощённых выражений!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["ay + by = (a + b)y", "5q + 3 − 2q + 2 = 3q + 5"]
+          },
+          "teacherGuidance": {
+            "kaa": "Uqsas aǵza neni bildiriwin bir oqıwshıǵa óz sózi menen túsindirtiriń.",
+            "uz": "O‘quvchilardan o‘xshash hadlar nima ekanini o‘z so‘zlari bilan aytib berishni so‘rang.",
+            "ru": "Попросите учеников сформулировать правило приведения подобных слагаемых."
+          },
+          "expectedStudentAction": {
+            "kaa": "Tiykarǵı qaǵıydalardı juwmaqlap aytadı.",
+            "uz": "Asosiy qoidalarni umumlashtiradi.",
+            "ru": "Формулируют итог урока."
+          }
+        }
+      ]
+    }
+  ]
+}

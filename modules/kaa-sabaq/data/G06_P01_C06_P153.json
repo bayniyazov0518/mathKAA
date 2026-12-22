@@ -1,0 +1,2082 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "pilot_single_topic",
+  "grade": 6,
+  "part": 1,
+  "chapterId": "G06-P01-C06",
+  "chapterTitles": {
+    "kaa": "Dóńgelek hám sheńber",
+    "uz": "Doira va aylana",
+    "ru": "Круг и окружность"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P01-KAA-2024",
+    "uz": "TB-G06-P01-UZ-2024",
+    "ru": "TB-G06-P01-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P01-C06-P153",
+      "grade": 6,
+      "part": 1,
+      "chapterId": "G06-P01-C06",
+      "topicOrder": 6,
+      "titles": {
+        "kaa": "Quramalı figuralardıń maydanı hám perimetri",
+        "uz": "Murakkab shakllarning yuzi va perimetri",
+        "ru": "Площадь и периметр сложных фигур"
+      },
+      "printedPages": [
+        153,
+        161
+      ],
+      "pdfPages1Based": [
+        157,
+        165
+      ],
+      "pdfPages0Based": [
+        156,
+        164
+      ],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Quramalı figuranıń sırtqı shegarasın bóleklerge ajıratıp, ISHKI birikken kesindilerdi perimetrge QOSPAW",
+          "Kvadrat, tuwrı tórtmúyeshlik, úshmúyeshlik hám dóńgelek bóleklerinen quralǵan boyalǵan maydanlardı qosıw, alıw hám kóshiriw arqalı tabıw",
+          "1/3 sektor (120°) doǵası menen maydanın hám stadion/jol saqıynasın (#20) esaplaw"
+        ],
+        "uz": [
+          "Murakkab shaklning faqat TASHQI konturini hisoblab, ichki tutash kesmalarni perimetrga QO‘SHMASLIK",
+          "Kvadrat, to‘g‘ri to‘rtburchak, uchburchak va doira bo‘laklaridan tuzilgan yuzalarni qo‘shish, ayirish va ko‘chirish orqali topish",
+          "1/3 sektor (120°) yoyi va yuzini hamda yo‘l/stadion halqasini hisoblash"
+        ],
+        "ru": [
+          "Вычислять периметр составных фигур только по ВНЕШНЕМУ контуру, исключая внутренние линии стыка",
+          "Находить площади закрашенных частей (из квадрата, прямоугольника, треугольника и дуг) сложением, вычитанием и перекладыванием",
+          "Вычислять дугу и площадь сектора 1/3 (120°), а также площадь кольцевой беговой/дорожной полосы"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P01-C06-P153-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Quramalı figuralardıń maydanı hám perimetri",
+              "uz": "Murakkab shakllar yuzi va perimetri",
+              "ru": "Площадь и периметр сложных фигур"
+            },
+            "subheading": {
+              "kaa": "6-klass · 6-bap · Dóńgelek hám sheńber (Juwmaqlawshı tema)",
+              "uz": "6-sinf · 6-bob · Doira va aylana (Yakuniy mavzu)",
+              "ru": "6 класс · Глава 6 · Заключительная тема"
+            },
+            "prompt": {
+              "kaa": "Búgin 5–6-klasslardaǵı barlıq geometriya bilimlerin birlestirip, haqıyqıy quramalı figuralardı — stadion jolı, kvadrat ishinde japıraq, 1/3 sektor hám boyalǵan maydanlardı sheshemiz!",
+              "uz": "Bugun barcha bilimlarimizni birlashtirib, murakkab shakllar, stadion yo‘lagi va 1/3 sektor masalalarini yechamiz!",
+              "ru": "Сегодня объединим круг, квадрат, прямоугольник, треугольник и сектор 1/3 (120°) в задачах на сложные фигуры!"
+            },
+            "bullets": {
+              "kaa": [
+                "Altın qaǵıyda (Perimetr): TEK sırtqı shegara — ishki birikken sızıqlar QOSÍLMAYDÍ!",
+                "Maydan usılları: 1) Qosıw (S₁ + S₂); 2) Alıw (S_sırtqı − S_aq); 3) Qıyıp kóshiriw",
+                "1/3 sektor (120°): Doǵa = (1/3)×2πr, Maydan = (1/3)πr²"
+              ],
+              "uz": [
+                "Oltin qoida (Perimetr): FAQAT tashqi chegara — ichki tutash chiziqlar QO‘SHILMAYDI!",
+                "Yuza usullari: Qo‘shish, Ayirish, Qirqib ko‘chirish",
+                "1/3 sektor (120°): Yoy = (1/3)×2πr, Yuza = (1/3)πr²"
+              ],
+              "ru": [
+                "Золотое правило периметра: только ВНЕШНИЙ контур — внутренние швы не считаются!",
+                "Методы площади: сложение, вычитание, перекладывание частей",
+                "Сектор 1/3 (120°): дуга = (1/3)×2πr, площадь = (1/3)πr²"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Ishki úzik sızıqlar (shovlar) maydandı bóliwi múmkin, biraq PERIMETRGE kirmeydi!",
+              "uz": "Ichki chiziqlar yuzani bo‘ladi, lekin PERIMETRGA kirmaydi!",
+              "ru": "Внутренние пунктирные линии помогают делить площадь, но в ПЕРИМЕТР не входят!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = ∑ sırtqı shegara",
+              "S = S_sırtqı − S_bos",
+              "120° = 1/3 × 360°"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "Qosıw, alıw, kóshiriw hám sırtqı shegara principlerin bayannama retinde kórsetiń.",
+            "uz": "Asosiy prinsiplarni umumlashtiring.",
+            "ru": "Обозначьте три метода площади и правило внешнего контура."
+          },
+          "expectedStudentAction": {
+            "kaa": "Tiypkı qaǵıydalardı eslep qaladı.",
+            "uz": "Qoidalarni yozib oladi.",
+            "ru": "Записывают ключевые правила."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq jaǵday: Mektep sport maydanshası (tuwrı tórtmúyeshlik + yarım dóńgelek)",
+              "uz": "Hayotiy vaziyat: Maktab sport maydonchasi",
+              "ru": "Мотивация: школьная площадка (прямоугольник + полукруг)"
+            },
+            "prompt": {
+              "kaa": "Sport zalınıń janında 12 m × 8 m tuwrı tórtmúyeshlik hám onıń 8 m tárepine japsırılǵan yarım dóńgelekten (r = 4 m) turatuǵın maydansha bar. Qorshaw (perimetr) qoyǵanda ortadaǵı 8 m birikken sızıq qorshalama?",
+              "uz": "12 m × 8 m to‘g‘ri to‘rtburchak va 8 m tomoniga tutash yarim doira maydoncha. O‘rtadagi 8 m chiziqqa to‘siq qo‘yiladimi?",
+              "ru": "К прямоугольнику 12×8 м примыкает полукруг на стороне 8 м. Нужно ли ставить забор вдоль общей внутренней линии длиной 8 м?"
+            },
+            "companionSpeech": {
+              "kaa": "Álbette JOQ! Modelde 4-qádemdi («Qádem 4/4») basıp kóriń — sarı sırtqı shegaradan qızıl ishki sızıq shıǵarıp taslanadı!",
+              "uz": "Albatta YO‘Q! 4-qadamni bosing — sariq tashqi kontur qizil ichki chiziqsiz chiziladi!",
+              "ru": "Конечно НЕТ! Нажмите Шаг 4/4: жёлтый внешний контур не включает красный внутренний стык!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = 12 + 8 + 12 + 4π = 32 + 4π m",
+              "S = 12×8 + (1/2)π×4² = 96 + 8π m²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "rect_plus_semi",
+              "a": 12,
+              "b": 8,
+              "piMode": "exact",
+              "step": 3,
+              "unit": "m",
+              "allowModeSwitch": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modelde Qádem 1/4..4/4 ti awıstırıp S₁, S₂ hám sırtqı perimetrdi kórsetiń.",
+            "uz": "Qadamlarni bosib ko‘rsating.",
+            "ru": "Переключите шаги модели 1..4 и обратите внимание на красный пунктир."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde P = 32 + 4π hám S = 96 + 8π shıǵıwın kóredi.",
+            "uz": "P va S formulalarini modelda tekshiradi.",
+            "ru": "Сверяют P = 32 + 4π и S = 96 + 8π."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Alıw usılı: Kvadrat − 4 sherek dóńgelek (a = 14 sm, r = 7 sm)",
+              "uz": "Ayirish usuli: Kvadrat − 4 chorak doira (a = 14 sm, r = 7 sm)",
+              "ru": "Метод вычитания: квадрат без 4 четвертей круга"
+            },
+            "prompt": {
+              "kaa": "Tárepi a = 14 sm bolǵan kvadrat múyeshlerinen radiusı r = 7 sm bolǵan 4 sherek dóńgelek kesilip taslandı (π ≈ 22/7 dep alıń). 4 sherek birlesip 1 tolıq dóńgelek beredi! Onda qalǵan ortalıq figuranıń maydanı hám perimetri neshe?",
+              "uz": "a = 14 sm kvadrat burchaklaridan r = 7 sm 4 ta chorak doira kesildi (π ≈ 22/7). 4 ta chorak = 1 ta to‘liq doira!",
+              "ru": "Из углов квадрата со стороной 14 см вырезали 4 четверти круга радиусом r = 7 см (π ≈ 22/7). Четыре четверти вместе образуют 1 целый круг!"
+            },
+            "companionSpeech": {
+              "kaa": "Maydan = 14² − (22/7)×7² = 196 − 154 = 42 sm²! Al perimetri — 4 sherek doǵa = 1 tolıq sheńber = 44 sm!",
+              "uz": "Yuza = 196 − 154 = 42 sm²! Perimetri esa 44 sm!",
+              "ru": "Площадь = 196 − 154 = 42 см²! А внешний контур состоит из 4 четвертей дуг — то есть 1 целой окружности = 44 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S = 14² − π×7² ≈ 196 − 154 = 42 sm²",
+              "P = 4 × (1/4)(2π×7) = 14π ≈ 44 sm"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "square_cut_corners",
+              "a": 14,
+              "r": 7,
+              "piMode": "frac",
+              "step": 3,
+              "allowModeSwitch": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Ortada qalǵan figuranıń maydanı (sm², π ≈ 22/7):",
+                "uz": "Qolgan shakl yuzi (sm², π ≈ 22/7):",
+                "ru": "Площадь центральной фигуры (см², π ≈ 22/7):"
+              },
+              "expectedAnswer": 42,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 196 − 154 = 42 sm².",
+                "uz": "To‘g‘ri! 42 sm².",
+                "ru": "Верно! 42 см²."
+              },
+              "feedbackHint": {
+                "kaa": "14×14 − (22/7)×49 = 196 − 154 = ?",
+                "uz": "196 − 154 = ?",
+                "ru": "Вычтите 154 из 196."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "4 sherek dóńgelek bir tolıq dóńgelekke jıynalıwın kórsetiń.",
+            "uz": "4 ta chorak = 1 doira ekanini ko‘rsating.",
+            "ru": "Покажите сборку 4 четвертей в 1 полный круг."
+          },
+          "expectedStudentAction": {
+            "kaa": "42 juwabın jazadı.",
+            "uz": "42 ni kiritadi.",
+            "ru": "Вводят 42."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S04",
+          "order": 4,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              158,
+              162
+            ],
+            "pdfPages1Based": [
+              162,
+              166
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal 1 (#20 jol / stadion halqası): Parallel jollı trek",
+              "uz": "Namuna misol 1: Stadion yugurish yo‘lagi (halqa)",
+              "ru": "Пример 1: беговая дорожка стадиона и дорога с поворотами"
+            },
+            "prompt": {
+              "kaa": "Stadion jolı eki tuwrı bólekten (uzınlıǵı b = 20 m) hám eki yarım saqıyna burılıstan (sırtqı R = 8 m, ishki r₂ = 5 m) ibarat. Joldıń asfaltlanǵan maydanın anıq π túrinde tabıń!",
+              "uz": "Stadion yo‘lagi ikki to‘g‘ri bo‘lak (b = 20 m) va ikki yarim halqa (R = 8 m, r₂ = 5 m) dan iborat. Asfalt yuzini toping.",
+              "ru": "Дорожка состоит из двух прямых полос (длина b = 20 м, ширина 8 − 5 = 3 м) и двух полуколец (R = 8 м, r₂ = 5 м). Найдите точную площадь."
+            },
+            "companionSpeech": {
+              "kaa": "Eki tuwrı jol: 2 × 20 × (8 − 5) = 120 m²! Eki yarım saqıyna = 1 tolıq saqıyna: (64 − 25)π = 39π m²!",
+              "uz": "Ikki to‘g‘ri yo‘lak 120 m², ikki yarim halqa = 39π m²!",
+              "ru": "Две прямые дорожки = 120 м², два полукольца дают полное кольцо 39π м²! Итого 120 + 39π!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_tuwrı = 2 × 20 × 3 = 120 m²",
+              "S_burılıs = (8² − 5²)π = 39π m²",
+              "S = 120 + 39π m²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "stadium_track",
+              "b": 20,
+              "r": 8,
+              "r2": 5,
+              "piMode": "exact",
+              "step": 2,
+              "unit": "m",
+              "allowModeSwitch": true
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Tuwrı bólekler maydanı S_tuwrı = ? m²:",
+                "uz": "To‘g‘ri bo‘laklar yuzi (m²):",
+                "ru": "Площадь прямых полос (м²):"
+              },
+              "expectedAnswer": 120,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 2 × 20 × 3 = 120 m².",
+                "uz": "To‘g‘ri! 120 m².",
+                "ru": "Верно! 120 м²."
+              },
+              "feedbackHint": {
+                "kaa": "Eni 8 − 5 = 3 m; eki jol: 2 × 20 × 3.",
+                "uz": "Kengligi 3 m; 2 × 20 × 3.",
+                "ru": "Ширина полосы 8 − 5 = 3 м; их две по 20 м."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Saqıyna burılıslar maydanı ? × π m² (koeffitsient):",
+                "uz": "Halqa burilishlar yuzi ? × π m²:",
+                "ru": "Коэффициент перед π для закруглений:"
+              },
+              "expectedAnswer": 39,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 64 − 25 = 39π.",
+                "uz": "Barakalla! 39π.",
+                "ru": "Отлично! 39π."
+              },
+              "feedbackHint": {
+                "kaa": "8² − 5² = 64 − 25 = ?",
+                "uz": "64 − 25 = ?",
+                "ru": "Вычтите 25 из 64."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "#20 excluded section (26 m, 4 m parallel jol) sıyaqlı sheńberli jol analiziniń principlerin túsindiriń.",
+            "uz": "Halqali yo‘lak modelini tushuntiring.",
+            "ru": "Покажите расщепление стадионной дорожки на 2 прямоугольника и 1 кольцо."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modeldi kórip 120 hám 39 mánislerin kiritip tekseredi.",
+            "uz": "120 va 39 ni kiritadi.",
+            "ru": "Вводят 120 и 39."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              161,
+              161
+            ],
+            "pdfPages1Based": [
+              165,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal 2 (p.161 keńeytpe): 1/3 sektor (120°) doǵası hám maydanı",
+              "uz": "Namuna misol 2 (kengaytma): 1/3 sektor (120°) yoyi va yuzi",
+              "ru": "Пример 2 (расширение): сектор 1/3 круга (120°)"
+            },
+            "prompt": {
+              "kaa": "Oraylıq múyeshi 120° bolǵan sektor tolıq dóńgelektiń 120° ÷ 360° = 1/3 bólegi! Radius r = 6 sm bolǵan 120° sektordıń doǵasın, jabıq perimetrin hám maydanın anıq π túrinde tabıń!",
+              "uz": "120° sektor — to‘liq doiraning 120°/360° = 1/3 qismi! r = 6 sm bo‘lganda yoy, perimetr va yuzani π bilan toping.",
+              "ru": "Сектор с углом 120° составляет 120° ÷ 360° = 1/3 часть круга! При r = 6 см найдите длину дуги, периметр и площадь в долях π."
+            },
+            "companionSpeech": {
+              "kaa": "Doǵa = (1/3)×12π = 4π; Perimetr = 4π + 12; Maydan = (1/3)×36π = 12π!",
+              "uz": "Yoy = 4π; Perimetr = 4π + 12; Yuza = 12π!",
+              "ru": "Дуга = 4π см; замкнутый периметр = 4π + 12 см; площадь = (1/3)×36π = 12π см²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa (120°) = 4π sm",
+              "P = 4π + 12 sm",
+              "S = (1/3) × 36π = 12π sm²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_area",
+              "r": 6,
+              "theta": 120,
+              "piMode": "exact",
+              "allowModeSwitch": true
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "120° sektor maydanı ? × π sm² (koeffitsientti jazıń):",
+                "uz": "120° sektor yuzi ? × π sm²:",
+                "ru": "Площадь сектора 120° равна ? × π см² (коэффициент):"
+              },
+              "expectedAnswer": 12,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 36 ÷ 3 = 12π sm².",
+                "uz": "To‘g‘ri! 12π sm².",
+                "ru": "Верно! 12π см²."
+              },
+              "feedbackHint": {
+                "kaa": "(1/3) × 6² = 36 ÷ 3 = ?",
+                "uz": "36 ÷ 3 = ?",
+                "ru": "Разделите 36 на 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1/3 (120°) sektor keńeytpesin p.161 tiykarında tolıq kórsetiń.",
+            "uz": "1/3 sektor (120°) xossasini mustahkamlang.",
+            "ru": "Закрепите угол 120° = 1/3 круга для дуги и площади."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde 120° túymesin tekserip 12 jazadı.",
+            "uz": "120° ni tekshirib 12 ni kiritadi.",
+            "ru": "Вводят 12."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal 3: Sherek dóńgelekten úshmúyeshlikti alıw (segment)",
+              "uz": "Namuna misol 3: Chorak doiradan uchburchakni ayirish",
+              "ru": "Пример 3: четверть круга минус прямоугольный треугольник"
+            },
+            "prompt": {
+              "kaa": "Radiusı r = 10 sm bolǵan sherek dóńgelektiń ishinen qaptalları 10 sm hám 10 sm bolǵan tuwrı múyeshli úshmúyeshlik kesilip alındı (π ≈ 3,14). Boyalǵan iymek segmenttiń maydanı neshe sm²?",
+              "uz": "r = 10 sm chorak doiradan tomonlari 10 va 10 sm to‘g‘ri burchakli uchburchak kesildi (π ≈ 3,14). Bo‘yalgan soha yuzi qancha?",
+              "ru": "Из четверти круга радиуса r = 10 см вырезали прямоугольный треугольник с катетами 10 см (π ≈ 3,14). Найдите площадь оставшегося сегмента."
+            },
+            "companionSpeech": {
+              "kaa": "S_sherek = (1/4)×3,14×100 = 78,5 sm². S_úshm = 1/2×10×10 = 50 sm². Ayırması = 78,5 − 50 = 28,5 sm²!",
+              "uz": "78,5 − 50 = 28,5 sm²!",
+              "ru": "Четверть круга = 78,5 см², треугольник = 50 см², разность = 28,5 см²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_sherek ≈ 78,5 sm²",
+              "S_△ = 1/2 × 10 × 10 = 50 sm²",
+              "S = 78,5 − 50 = 28,5 sm²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_minus_triangle",
+              "r": 10,
+              "piMode": "dec",
+              "step": 2,
+              "allowModeSwitch": true
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Boyalǵan maydan (sm², π ≈ 3,14):",
+                "uz": "Bo‘yalgan yuza (sm², π ≈ 3,14):",
+                "ru": "Площадь сегмента (см², π ≈ 3,14):"
+              },
+              "expectedAnswer": 28.5,
+              "feedbackCorrect": {
+                "kaa": "Zor! 28,5 sm².",
+                "uz": "Barakalla! 28,5 sm².",
+                "ru": "Отлично! 28,5 см²."
+              },
+              "feedbackHint": {
+                "kaa": "78,5 − 50 = ?",
+                "uz": "78,5 − 50 = ?",
+                "ru": "Вычтите 50 из 78,5."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Úshmúyeshlik maydanı 1/2 × ultan × biyiklik (5-klass!) qollanılıwın kórsetiń.",
+            "uz": "Uchburchak yuzi formulasini eslating.",
+            "ru": "Напомните формулу площади прямоугольного треугольника."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modeldi kórip 28,5 sanın kiritadi.",
+            "uz": "28,5 ni kiritadi.",
+            "ru": "Вводят 28,5."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S07",
+          "order": 7,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "5-klasstan qayta qollaw: Úshmúyeshlik maydanı (MOD-GEO-TRIANGLE-AREA)",
+              "uz": "5-sinfdan qayta qo‘llash: Uchburchakning asosi va balandligi",
+              "ru": "Связь с треугольником: точная высота и основание"
+            },
+            "prompt": {
+              "kaa": "Quramalı figuralardan úshmúyeshlikti alǵanda (súyrilgen yamasa doǵal múyeshli bolsa da!) biyiklik hám ultan 90° múyesh penen ólshenedi: S = 1/2 × a × h.",
+              "uz": "Uchburchak qismini ayirganda balandlik asosga perpendikulyar bo‘lishi shart.",
+              "ru": "При вычитании треугольников из круга или прямоугольника всегда берём перпендикулярную высоту h: S = (1/2) × a × h."
+            },
+            "companionSpeech": {
+              "kaa": "Tóbeshikti jıljıtsańız da, ultan hám biyiklik ózgermese — maydan ózgermeydi!",
+              "uz": "Uchni sursangiz ham asos va balandlik bir xil bo‘lsa, yuza o‘zgarmaydi!",
+              "ru": "Если основание и высота неизменны, площадь треугольника сохраняется!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_△ = 1/2 × 8 × 5 = 20 sm²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-TRIANGLE-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "base": 8,
+              "height": 5,
+              "apexOffset": 3,
+              "showEnclosingRectangle": true,
+              "selectedBaseSide": "BC"
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Bar MOD-GEO-TRIANGLE-AREA modelin qayta qollanıwdı kórsetiń.",
+            "uz": "MOD-GEO-TRIANGLE-AREA modelini ko‘rsating.",
+            "ru": "Продемонстрируйте знакомую модель площади треугольника."
+          },
+          "expectedStudentAction": {
+            "kaa": "Tóbeshikti jıljıtıp maydan turaqlı qalıwın baqlaydı.",
+            "uz": "Slayder orqali yuzani kuzatadi.",
+            "ru": "Двигают вершину треугольника."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S08",
+          "order": 8,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "5-klasstan qayta qollaw: Kóp múyeshli quramalı figuralar (MOD-GEO-COMPOSITE)",
+              "uz": "5-sinfdan qayta qo‘llash: Ko‘pburchakli murakkab shakllar",
+              "ru": "Связь с многоугольниками: разбиение и дополнение"
+            },
+            "prompt": {
+              "kaa": "L-formalı yamasa úzilgen tegis figuralarda qosıw/alıw usılın (MOD-GEO-COMPOSITE) úyrengen edik. Endi tap sol principke dóńgelek hám sektorlardı qostıq!",
+              "uz": "Ko‘pburchakli shakllarda qo‘shish va ayirish usullarini qo‘llagandek, endi ularga doira qismlarini ham qo‘shamiz!",
+              "ru": "Тот же метод разбиения (S₁ + S₂) и дополнения работает как для многоугольников, так и для кругов!"
+            },
+            "companionSpeech": {
+              "kaa": "«Bóleklerdi kórsetiw» túymesin basıp, S₁ hám S₂ bóliw qádemin kóriń!",
+              "uz": "«Qismlarni ko‘rsatish» tugmasini bosing!",
+              "ru": "Нажмите кнопку «Показать части», чтобы увидеть разбиение!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S = S₁ + S₂ = 32 + 18 = 50 sm²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "strategy": "decompose_sum",
+              "primitives": [
+                {
+                  "op": "add",
+                  "label": "S1",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                },
+                {
+                  "op": "add",
+                  "label": "S2",
+                  "points": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      0,
+                      7
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Kópmúyeshlikler hám dóńgelekler ushın birdey dekompoziciya logikasın atap ótiń.",
+            "uz": "Umumiy dekompozitsiya mantiqini ta’kidlang.",
+            "ru": "Подчеркните единую логику разбиения."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde 3/3 qádemdi basıp 50 sm² nátiyjesin kóredi.",
+            "uz": "Qadamlarni bosib 50 sm² ni ko‘radi.",
+            "ru": "Проверяют разбиение 32 + 18 = 50 см²."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Simmetriya sıyrımı: Kvadrat ishinde japıraq / eki yarım-japıraq",
+              "uz": "Simmetriya siri: Kvadrat ichida barg shakli",
+              "ru": "Красивый приём: перекладывание «половинок листа»"
+            },
+            "prompt": {
+              "kaa": "Tárepi a = 10 sm kvadrat ishinde qarama-qarsı eki tóbelerden sızılǵan sherek dóńgelekler kesilisken «japıraq» (lens) payda etedi. Diagonal arqalı ekige bólsek, hár yarım-japıraq = Sherek dóńgelek − Úshmúyeshlik! Tolıq japıraq maydanı neshe sm² (π ≈ 3,14)?",
+              "uz": "10×10 kvadrat ichidagi «barg» shakli ikkita (chorak doira − uchburchak) dan iborat. To‘liq barg yuzi (π ≈ 3,14) necha sm²?",
+              "ru": "«Лист» внутри квадрата 10×10 см состоит из двух половинок (четверть круга − треугольник). Чему равна его площадь (π ≈ 3,14)?"
+            },
+            "companionSpeech": {
+              "kaa": "1 yarım-japıraq = 78,5 − 50 = 28,5 sm². Onda 2 yarım-japıraq = 2 × 28,5 = 57 sm²!",
+              "uz": "Bitta yarim-barg = 28,5 sm², ikkitasi = 57 sm²!",
+              "ru": "Одна половинка равна 78,5 − 50 = 28,5 см², значит весь «лист» = 2 × 28,5 = 57 см²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_japıraq = 2 × ((1/4)π×10² − 1/2×10²) = 50π − 100 ≈ 57 sm²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "half_leaf_move",
+              "a": 10,
+              "piMode": "dec",
+              "step": 2,
+              "allowModeSwitch": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Tolıq japıraq maydanı (sm², π ≈ 3,14):",
+                "uz": "To‘liq barg yuzi (sm², π ≈ 3,14):",
+                "ru": "Площадь полного «листа» (см², π ≈ 3,14):"
+              },
+              "expectedAnswer": 57,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 157 − 100 = 57 sm².",
+                "uz": "Barakalla! 57 sm².",
+                "ru": "Отлично! 57 см²."
+              },
+              "feedbackHint": {
+                "kaa": "50 × 3,14 − 100 = 157 − 100 = ?",
+                "uz": "157 − 100 = ?",
+                "ru": "Умножьте 28,5 на 2 или 157 − 100."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Diagonal arqalı eki teń bólekke ajıratıw ádisin kórsetiń.",
+            "uz": "Diagonal bo‘yicha bo‘lish usulini ko‘rsating.",
+            "ru": "Покажите разбиение «листа» диагональю квадрата."
+          },
+          "expectedStudentAction": {
+            "kaa": "57 juwabın kiritadi.",
+            "uz": "57 ni kiritadi.",
+            "ru": "Вводят 57."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S10",
+          "order": 10,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eń úlken qáte: Perimetrge ishki birikken sızıqtı qosıw!",
+              "uz": "Eng katta xato: Ichki tutash chiziqni perimetrga qo‘shish!",
+              "ru": "Главная ошибка: учитывать внутренний шов в периметре!"
+            },
+            "prompt": {
+              "kaa": "Tárepi 12 m × 8 m tuwrı tórtmúyeshlikke 8 m tárepinen yarım dóńgelek (r = 4 m) birlesken. Rustam P = P_tuwrı(40) + P_yarım(4π + 8) = 48 + 4π dep esapladı. Onıń qátesi qansha metr artıq shıqtı?",
+              "uz": "12×8 m to‘rtburchakka 8 m tomondan yarim doira ulangan. Rustam ikkala perimetrni qo‘shib 48 + 4π chiqardi. Necha metr ortiqcha qo‘shib yubordi?",
+              "ru": "Рустам сложил два отдельных периметра и получил 48 + 4π вместо правильного ответа. На сколько метров он завысил периметр?"
+            },
+            "companionSpeech": {
+              "kaa": "8 m li ortadaǵı sızıqtı eki figuranıń da perimetri retinde EKI márte qostı (8 + 8 = 16 m artıq)! Durısı = 32 + 4π!",
+              "uz": "O‘rtadagi 8 m chiziqni IKKI marta qo‘shib yubordi (16 m ortiq)! To‘g‘risi: 32 + 4π!",
+              "ru": "Внутренняя граница 8 м исчезла с поверхности: её нельзя считать вообще (лишних 8 + 8 = 16 м)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Qáte: 48 + 4π ❌",
+              "Durıs: 12 + 8 + 12 + 4π = 32 + 4π ✅",
+              "Artıq = 16 m"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Rustam perimetrge neshe metr artıq qosıp jiberdi?",
+                "uz": "Rustam necha metr ortiqcha qo‘shib yubordi?",
+                "ru": "На сколько метров Рустам завысил периметр?"
+              },
+              "expectedAnswer": 16,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! 48 − 32 = 16 m (eki márte esaplanǵan 8 m).",
+                "uz": "To‘g‘ri! 16 m.",
+                "ru": "Верно! 16 м (8 + 8)."
+              },
+              "feedbackHint": {
+                "kaa": "48 − 32 = ? (8 m sızıqtı 2 márte esapladı).",
+                "uz": "48 − 32 = ?",
+                "ru": "Сравните 48 + 4π и 32 + 4π."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Sırtqı shegara boylap qol menen júrip shıǵıwdı shınıqtırıń.",
+            "uz": "Tashqi konturni chizib chiqishni mashq qildiring.",
+            "ru": "Пройдите указкой только по внешнему контуру."
+          },
+          "expectedStudentAction": {
+            "kaa": "16 m artıqshılıqtı anıqlap jazadı.",
+            "uz": "16 ni kiritadi.",
+            "ru": "Вводят 16."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S11",
+          "order": 11,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: Tuwrı tórtmúyeshlik + Yarım dóńgelek (π ≈ 3,14)",
+              "uz": "Birgalikda mashq: To‘rtburchak + Yarim doira (π ≈ 3,14)",
+              "ru": "Совместная практика: прямоугольник + полукруг (π ≈ 3,14)"
+            },
+            "prompt": {
+              "kaa": "12 sm × 8 sm tuwrı tórtmúyeshlikke 8 sm tárepinen yarım dóńgelek (r = 4 sm) japsırılǵan (π ≈ 3,14). Maydan S hám sırtqı perimetr P nı esaplań.",
+              "uz": "12×8 sm to‘rtburchakka r = 4 sm yarim doira ulangan (π ≈ 3,14). Yuza S va tashqi perimetr P ni toping.",
+              "ru": "К прямоугольнику 12×8 см по стороне 8 см пристроен полукруг (r = 4 см, π ≈ 3,14). Найдите площадь S и внешний периметр P."
+            },
+            "companionSpeech": {
+              "kaa": "S = 96 + 8×3,14 = 96 + 25,12 = 121,12 sm²! P = 32 + 4×3,14 = 32 + 12,56 = 44,56 sm!",
+              "uz": "S = 121,12 sm², P = 44,56 sm!",
+              "ru": "S = 96 + 25,12 = 121,12 см², а P = 32 + 12,56 = 44,56 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S ≈ 96 + 25,12 = 121,12 sm²",
+              "P ≈ 32 + 12,56 = 44,56 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Ulıwma maydan S (sm², π ≈ 3,14):",
+                "uz": "Umumiy yuza S (sm²):",
+                "ru": "Общая площадь S (см²):"
+              },
+              "expectedAnswer": 121.12,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 121,12 sm².",
+                "uz": "To‘g‘ri! 121,12 sm².",
+                "ru": "Верно! 121,12 см²."
+              },
+              "feedbackHint": {
+                "kaa": "96 + (1/2)×3,14×16 = 96 + 25,12.",
+                "uz": "96 + 25,12 = ?",
+                "ru": "Прибавьте к 96 площадь полукруга 25,12."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Sırtqı perimetr P (sm, π ≈ 3,14):",
+                "uz": "Tashqi perimetr P (sm):",
+                "ru": "Внешний периметр P (см):"
+              },
+              "expectedAnswer": 44.56,
+              "feedbackCorrect": {
+                "kaa": "Zor! 44,56 sm.",
+                "uz": "Barakalla! 44,56 sm.",
+                "ru": "Отлично! 44,56 см."
+              },
+              "feedbackHint": {
+                "kaa": "12+8+12 + 4×3,14 = 32 + 12,56.",
+                "uz": "32 + 12,56 = ?",
+                "ru": "Сложите 32 и длину дуги 12,56."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eki ólshemdi (S hám P) parallel esaplawdı baqlań.",
+            "uz": "S va P ni ketma-ket tekshiring.",
+            "ru": "Проверьте оба значения."
+          },
+          "expectedStudentAction": {
+            "kaa": "121,12 hám 44,56 sanların kiritadi.",
+            "uz": "121,12 va 44,56 ni kiritadi.",
+            "ru": "Вводят 121,12 и 44,56."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S12",
+          "order": 12,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: 1/3 sektor (120°) penen r = 21 sm (π ≈ 22/7)",
+              "uz": "Birgalikda mashq: 1/3 sektor (120°, r = 21 sm, π ≈ 22/7)",
+              "ru": "Совместная практика: сектор 120° при r = 21 см (π ≈ 22/7)"
+            },
+            "prompt": {
+              "kaa": "Radiusı r = 21 sm bolǵan 1/3 sektor (120°) berilgen (π ≈ 22/7 dep alıń). Sektordıń doǵasın, tolıq perimetrin hám maydanın tabıń.",
+              "uz": "r = 21 sm li 120° sektor (π ≈ 22/7 oling): perimetri va yuzasini toping.",
+              "ru": "Дан сектор 120° радиусом r = 21 см (примите π ≈ 22/7). Найдите его периметр и площадь."
+            },
+            "companionSpeech": {
+              "kaa": "Doǵa = (1/3)×2×(22/7)×21 = 44 sm; + 2×21 = 86 sm! Maydan = (1/3)×(22/7)×21×21 = 462 sm²!",
+              "uz": "Perimetr = 44 + 42 = 86 sm; Yuza = 462 sm²!",
+              "ru": "Дуга 44 см + 42 см = 86 см; площадь = (1/3)×(22/7)×441 = 462 см²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = 44 sm ⇒ P = 44 + 42 = 86 sm",
+              "S = (1/3) × 22 × 3 × 21 = 462 sm²"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "120° sektordıń tolıq perimetri (sm):",
+                "uz": "120° sektor perimetri (sm):",
+                "ru": "Периметр сектора (см):"
+              },
+              "expectedAnswer": 86,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 44 + 42 = 86 sm.",
+                "uz": "To‘g‘ri! 86 sm.",
+                "ru": "Верно! 86 см."
+              },
+              "feedbackHint": {
+                "kaa": "Doǵa 44 + 2×21 = ?",
+                "uz": "44 + 42 = ?",
+                "ru": "Прибавьте два радиуса к дуге 44."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "120° sektordıń maydanı (sm²):",
+                "uz": "120° sektor yuzi (sm²):",
+                "ru": "Площадь сектора (см²):"
+              },
+              "expectedAnswer": 462,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 462 sm².",
+                "uz": "Barakalla! 462 sm².",
+                "ru": "Отлично! 462 см²."
+              },
+              "feedbackHint": {
+                "kaa": "(1/3)×(22/7)×21×21 = 22 × 21 = ?",
+                "uz": "22 × 21 = ?",
+                "ru": "3×7=21 qısqaradı: 22 × 21."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "21 di 3 × 7 menen birden qısqartıwdıń ájayıp jeńilligin kórsetiń!",
+            "uz": "3×7 = 21 birdaniga qisqarishini ko‘rsating.",
+            "ru": "Покажите красивое сокращение 3×7 = 21."
+          },
+          "expectedStudentAction": {
+            "kaa": "86 hám 462 juwapların jazadı.",
+            "uz": "86 va 462 ni kiritadi.",
+            "ru": "Вводят 86 и 462."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S13",
+          "order": 13,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: Tuwrı tórtmúyeshlikten eki yarım dóńgelekti alıw",
+              "uz": "Birgalikda mashq: To‘rtburchakdan ikki yarim doirani ayirish",
+              "ru": "Совместная практика: прямоугольник без двух полукругов"
+            },
+            "prompt": {
+              "kaa": "20 sm × 14 sm tuwrı tórtmúyeshliktiń eki qısqa (14 sm) tárepinen ishke qarap eki yarım dóńgelek (r = 7 sm) oyıp alındı (π ≈ 22/7 dep alıń). Qalǵan bólektiń maydanı neshe sm²?",
+              "uz": "20×14 sm to‘rtburchakning ikki 14 sm tomonidan ichkariga qarab r = 7 sm yarim doiralar qirqildi (π ≈ 22/7). Qolgan yuza qancha?",
+              "ru": "Из прямоугольника 20×14 см с двух коротких сторон вырезали внутрь по полукругу диаметром 14 см (π ≈ 22/7). Найдите оставшуюся площадь."
+            },
+            "companionSpeech": {
+              "kaa": "Eki yarım = 1 tolıq dóńgelek (r = 7, S = 154 sm²)! Qalǵanı = 20×14 − 154 = 280 − 154 = 126 sm²!",
+              "uz": "280 − 154 = 126 sm²!",
+              "ru": "Два полукруга дают 1 целый круг (154 см²). Остаток = 280 − 154 = 126 см²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S = 20 × 14 − (22/7) × 7² = 280 − 154 = 126 sm²"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Qalǵan maydan (sm²):",
+                "uz": "Qolgan yuza (sm²):",
+                "ru": "Оставшаяся площадь (см²):"
+              },
+              "expectedAnswer": 126,
+              "feedbackCorrect": {
+                "kaa": "Zor! 126 sm².",
+                "uz": "Barakalla! 126 sm².",
+                "ru": "Отлично! 126 см²."
+              },
+              "feedbackHint": {
+                "kaa": "280 − 154 = ?",
+                "uz": "280 − 154 = ?",
+                "ru": "Вычтите 154 из 280."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eki oyılǵan yarım dóńgelek bir pútin dóńgelek beretuǵının kórsetiń.",
+            "uz": "Ikkita yarim = 1 doira ekanini ko‘rsating.",
+            "ru": "Покажите объединение двух вырезов в один круг."
+          },
+          "expectedStudentAction": {
+            "kaa": "126 sanın kiritadi.",
+            "uz": "126 ni kiritadi.",
+            "ru": "Вводят 126."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S14",
+          "order": 14,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: Sol figuranıń sırtqı perimetri",
+              "uz": "Birgalikda mashq: O‘sha shaklning tashqi perimetri",
+              "ru": "Совместная практика: внешний периметр фигуры с двумя вырезами"
+            },
+            "prompt": {
+              "kaa": "Aldınǵı oyılǵan 20 sm × 14 sm figurada (eki 14 sm tárepten r = 7 sm yarım dóńgelek oyılǵan, π ≈ 22/7): sırtqı shegara eki 20 sm tuwrı kesindiden hám eki iymek yarım doǵadan (1 tolıq sheńber!) turadı. Perimetri neshe sm?",
+              "uz": "O‘sha shaklning tashqi chegarasi ikkita 20 sm kesma va 1 ta to‘liq aylana (d = 14) dan iborat. Perimetri necha sm?",
+              "ru": "Граница той же фигуры с двумя вырезами состоит из двух прямых 20 см и двух полуокружностей (1 целая окружность, d = 14 см, π ≈ 22/7). Найдите периметр."
+            },
+            "companionSpeech": {
+              "kaa": "P = 20 + 20 + 44 = 84 sm!",
+              "uz": "20 + 20 + 44 = 84 sm!",
+              "ru": "Две прямые по 20 см + целая окружность 44 см = 84 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = 2 × 20 + (22/7) × 14 = 40 + 44 = 84 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Oyılǵan figuranıń perimetri (sm):",
+                "uz": "Shaklning perimetri (sm):",
+                "ru": "Периметр фигуры (см):"
+              },
+              "expectedAnswer": 84,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! 84 sm.",
+                "uz": "To‘g‘ri! 84 sm.",
+                "ru": "Верно! 84 см."
+              },
+              "feedbackHint": {
+                "kaa": "40 + 44 = ?",
+                "uz": "40 + 44 = ?",
+                "ru": "Сложите 2×20 и 44."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oyılǵan figuranıń maydanı kishireyse de, iymek shegara sebebi perimetri artıwı múmkin ekenin kórsetiń!",
+            "uz": "Yuza kamaysa ham perimetr oshishi mumkinligini ko‘rsating!",
+            "ru": "Удивительный факт: площадь уменьшилась, а периметр вырос!"
+          },
+          "expectedStudentAction": {
+            "kaa": "84 juwabın kiritadi.",
+            "uz": "84 ni kiritadi.",
+            "ru": "Вводят 84."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Parallel jollı avtomobil jolı (#20 tiykarında)",
+              "uz": "Mustaqil mashq: Aylanma avtomobil yo‘li yuzi",
+              "ru": "Самостоятельная работа: дорога с прямым участком и поворотом"
+            },
+            "prompt": {
+              "kaa": "26 m uzınlıqtaǵı tuwrı jol qaptalında eni 4 m jol hám sońında 180° burılıwshı yarım saqıyna (r₂ = 4 m, R = 8 m) bar. Burılıs (yarım saqıyna) maydanınıń anıq mánisi ? × π m².",
+              "uz": "26 m to‘g‘ri yo‘lga tutash 180° yarim halqa burilish (R = 8 m, r₂ = 4 m). Burilish yuzi aniq ? × π m².",
+              "ru": "После прямого участка дороги 26 м шириной 4 м следует полукольцевой поворот (R = 8 м, r₂ = 4 м). Найдите точную площадь поворота ? × π м²."
+            },
+            "companionSpeech": {
+              "kaa": "Yarım saqıyna = (1/2) × (8² − 4²)π = (1/2) × (64 − 16)π = 24π m²!",
+              "uz": "(64 − 16) ÷ 2 = 24π m²!",
+              "ru": "Полукольцо равно (1/2) × (64 − 16)π = 24π м²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_burılıs = (1/2) × (8² − 4²)π = 24π m²"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Burılıs maydanı ? × π m² (koeffitsient):",
+                "uz": "Burilish yuzi ? × π m²:",
+                "ru": "Коэффициент перед π для поворота:"
+              },
+              "expectedAnswer": 24,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 24π m².",
+                "uz": "To‘g‘ri! 24π m².",
+                "ru": "Верно! 24π м²."
+              },
+              "feedbackHint": {
+                "kaa": "(64 − 16) ÷ 2 = ?",
+                "uz": "48 ÷ 2 = ?",
+                "ru": "Вычтите 16 из 64 и разделите пополам."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Excluded #20 p.162 ideyasın dóńgelek burılıs penen bekkemleń.",
+            "uz": "Burilish halqasini tekshiring.",
+            "ru": "Закрепите вычисление полукольца."
+          },
+          "expectedStudentAction": {
+            "kaa": "24 juwabın jazadı.",
+            "uz": "24 ni kiritadi.",
+            "ru": "Вводят 24."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S16",
+          "order": 16,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Kvadrat + 2 yarım dóńgelek (gulzar)",
+              "uz": "Mustaqil mashq: Kvadrat + 2 ta yarim doira (gulzor)",
+              "ru": "Самостоятельная работа: клумба (квадрат + 2 полукруга)"
+            },
+            "prompt": {
+              "kaa": "Tárepi 10 sm kvadratqa onıń qarama-qarsı eki tárepine eki birdey yarım dóńgelek (r = 5 sm) qosılǵan (π ≈ 3,14). Ulıwma maydan S hám sırtqı perimetr P neshe sm?",
+              "uz": "10×10 sm kvadratning qarama-qarshi tomonlariga 2 ta yarim doira (r = 5 sm) qo‘shilgan (π ≈ 3,14). S va P ni toping.",
+              "ru": "К двум противоположным сторонам квадрата 10×10 см приставлены два полукруга (r = 5 см, π ≈ 3,14). Найдите площадь S и периметр P."
+            },
+            "companionSpeech": {
+              "kaa": "S = 100 + 25×3,14 = 178,5 sm²! P = 10 + 10 + 10×3,14 = 20 + 31,4 = 51,4 sm!",
+              "uz": "S = 178,5 sm², P = 51,4 sm!",
+              "ru": "S = 100 + 78,5 = 178,5 см², а внешний периметр = 20 + 31,4 = 51,4 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S = 100 + 78,5 = 178,5 sm²",
+              "P = 20 + 31,4 = 51,4 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Ulıwma maydan S (sm²):",
+                "uz": "Umumiy yuza S (sm²):",
+                "ru": "Общая площадь S (см²):"
+              },
+              "expectedAnswer": 178.5,
+              "feedbackCorrect": {
+                "kaa": "Zor! 178,5 sm².",
+                "uz": "Barakalla! 178,5 sm².",
+                "ru": "Отлично! 178,5 см²."
+              },
+              "feedbackHint": {
+                "kaa": "100 + 3,14×25 = ?",
+                "uz": "100 + 78,5 = ?",
+                "ru": "К квадрату 100 добавьте круг 78,5."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Sırtqı perimetr P (sm):",
+                "uz": "Tashqi perimetr P (sm):",
+                "ru": "Внешний периметр P (см):"
+              },
+              "expectedAnswer": 51.4,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! 51,4 sm.",
+                "uz": "To‘g‘ri! 51,4 sm.",
+                "ru": "Верно! 51,4 см."
+              },
+              "feedbackHint": {
+                "kaa": "Eki 10 sm kesindi + 1 tolıq sheńber (31,4).",
+                "uz": "20 + 31,4 = ?",
+                "ru": "Две стороны 10+10 и целая окружность 31,4."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ishki eki 10 sm tárep perimetrge kirmeytuǵının taǵı esletip ótiń.",
+            "uz": "Ichki tomonlar perimetrga kirmasligini tekshiring.",
+            "ru": "Убедитесь, что внутренние две стороны квадрата исключены."
+          },
+          "expectedStudentAction": {
+            "kaa": "178,5 hám 51,4 sanların kiritadi.",
+            "uz": "178,5 va 51,4 ni kiritadi.",
+            "ru": "Вводят 178,5 и 51,4."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S17",
+          "order": 17,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Jıljıtıw — sherekten yarımǵa",
+              "uz": "Mustaqil mashq: Ko‘chirish usuli bilan soddalashtirish",
+              "ru": "Самостоятельная работа: перекладка в полукруг"
+            },
+            "prompt": {
+              "kaa": "Diametri 16 sm bolǵan yarım dóńgelektiń ishinde úlken bólek hám sımetriyalı kesilip kóshirilgen sherek dóńgelek birlesip, tolıq maydanı S = (1/2) × π × 8² = 32π sm² ke teń ekeni anıqlandı (π ≈ 3,14). Maydannıń onlıq mánisi qansha?",
+              "uz": "S = 32π sm² bo‘lganda π ≈ 3,14 uchun o‘nli qiymatini toping:",
+              "ru": "Вычислите площадь S = 32π см² при приближении π ≈ 3,14:"
+            },
+            "companionSpeech": {
+              "kaa": "32 × 3,14 = 100,48 sm²!",
+              "uz": "32 × 3,14 = 100,48 sm²!",
+              "ru": "32 × 3,14 = 100,48 см²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S = 32π ≈ 32 × 3,14 = 100,48 sm²"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "32 × 3,14 = ? (sm²):",
+                "uz": "32 × 3,14 = ? (sm²):",
+                "ru": "32 × 3,14 = ? (см²):"
+              },
+              "expectedAnswer": 100.48,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 100,48 sm².",
+                "uz": "To‘g‘ri! 100,48 sm².",
+                "ru": "Верно! 100,48 см²."
+              },
+              "feedbackHint": {
+                "kaa": "30×3,14 + 2×3,14 = 94,2 + 6,28.",
+                "uz": "94,2 + 6,28 = ?",
+                "ru": "Разложите 32 на 30 + 2 и умножьте на 3,14."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "32 × 3,14 onlıq kóbeytiwin tekseriń.",
+            "uz": "Ko‘paytirishni tekshiring.",
+            "ru": "Проверьте умножение 32 × 3,14."
+          },
+          "expectedStudentAction": {
+            "kaa": "100,48 juwabın kiritadi.",
+            "uz": "100,48 ni kiritadi.",
+            "ru": "Вводят 100,48."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S18",
+          "order": 18,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Geometriyalıq qorǵaw — múmkin bolmaǵan ólshemler",
+              "uz": "Mustaqil mashq: Noto‘g‘ri o‘lchamlarni aniqlash",
+              "ru": "Самостоятельная работа: проверка допустимости размеров"
+            },
+            "prompt": {
+              "kaa": "Dizayner tárepi a = 10 sm bolǵan kvadrat múyeshlerinen radiusı r = 6 sm bolǵan 4 sherek dóńgelekti kespekshi. Nege bul kesilmeden keyin olar óz ara kesilisip ketedi?",
+              "uz": "Dizayner a = 10 sm kvadrat burchaklaridan r = 6 sm li 4 ta chorak doira qirqmoqchi. Nima uchun ular kesishib ketadi?",
+              "ru": "Дизайнер хочет вырезать 4 четверти круга радиусом 6 см из углов квадрата 10×10 см. Почему они наложатся друг на друга?"
+            },
+            "companionSpeech": {
+              "kaa": "Eki qaptal sherektiń radiusları qosındısı 6 + 6 = 12 sm > 10 sm! Maksimal múmkin bolǵan r = 5 sm!",
+              "uz": "6 + 6 = 12 > 10! Maksimal r = 5 sm!",
+              "ru": "Сумма двух радиусов 6 + 6 = 12 см больше стороны квадрата 10 см — вырезы перекрываются!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "2r ≤ a shárti: 2 × 6 = 12 > 10 ❌",
+              "max(r) = 10 ÷ 2 = 5 sm ✅"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "a = 10 sm kvadratta kesilispewi ushın eń úlken radius r (sm):",
+                "uz": "a = 10 sm kvadratda eng katta radius r (sm):",
+                "ru": "Наибольший допустимый радиус r для квадрата 10 см:"
+              },
+              "expectedAnswer": 5,
+              "feedbackCorrect": {
+                "kaa": "Durıs! r ≤ 5 sm.",
+                "uz": "To‘g‘ri! 5 sm.",
+                "ru": "Верно! 5 см."
+              },
+              "feedbackHint": {
+                "kaa": "10 ÷ 2 = ?",
+                "uz": "10 ÷ 2 = ?",
+                "ru": "Половина стороны квадрата."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Geometriyalıq saqlanıw hám qáte-qorǵaw shártlerin (2r ≤ a) talqılań.",
+            "uz": "2r ≤ a shartini tushuntiring.",
+            "ru": "Покажите смысл геометрического ограничения 2r ≤ a."
+          },
+          "expectedStudentAction": {
+            "kaa": "5 juwabın jazadı.",
+            "uz": "5 ni kiritadi.",
+            "ru": "Вводят 5."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S19",
+          "order": 19,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "6-bap ulıwma tákirarlaw (#21): Aralas másele 1",
+              "uz": "6-bob umumiy takrorlash (#21): Aralash masala 1",
+              "ru": "Итоговое повторение (глава 6): комплексная задача 1"
+            },
+            "prompt": {
+              "kaa": "Dóńgelek gúlzar: 1) r = 10 m bolsa (π ≈ 3,14), sheńber qorshawı (uzınlıǵı) neshe m? 2) 120° lı bir bóleginiń (1/3) maydanı anıq ? × π (koeffitsient)?",
+              "uz": "1) r = 10 m (π ≈ 3,14) bo‘lsa uzunligi (m); 2) 120° (1/3) sektori yuzi aniq ? × π?",
+              "ru": "1) r = 10 м (π ≈ 3,14), найдите длину C (м); 2) найдите площадь сектора 120° в виде ? × π (число):"
+            },
+            "companionSpeech": {
+              "kaa": "C = 2 × 3,14 × 10 = 62,8 m! Al 1/3 sektor maydanı = 100π ÷ 3 — r = 6 sm ushın 12π edi! Bul jerde r = 6 m bolsa?",
+              "uz": "C = 62,8 m! Ikkinchisida r = 6 m uchun (1/3)×36 = 12π!",
+              "ru": "Для первой части C = 62,8 м, а для 120° при r = 6 м: (1/3)×36 = 12π!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "C = 2 × 3,14 × 10 = 62,8 m",
+              "S_120 (r = 6) = 12π m²"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) r = 10 m sheńber uzınlıǵı (m, π ≈ 3,14):",
+                "uz": "1) r = 10 m aylana uzunligi (m):",
+                "ru": "1) Длина окружности r = 10 м (м):"
+              },
+              "expectedAnswer": 62.8,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 62,8 m.",
+                "uz": "To‘g‘ri! 62,8 m.",
+                "ru": "Верно! 62,8 м."
+              },
+              "feedbackHint": {
+                "kaa": "2 × 10 × 3,14 = ?",
+                "uz": "20 × 3,14 = ?",
+                "ru": "Вычислите 20 × 3,14."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) r = 6 m bolǵan 120° sektor maydanı ? × π m²:",
+                "uz": "2) r = 6 m li 120° sektor yuzi ? × π m²:",
+                "ru": "2) Площадь сектора 120° при r = 6 м (? × π):"
+              },
+              "expectedAnswer": 12,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 12π.",
+                "uz": "Barakalla! 12π.",
+                "ru": "Отлично! 12π."
+              },
+              "feedbackHint": {
+                "kaa": "36 ÷ 3 = ?",
+                "uz": "36 ÷ 3 = ?",
+                "ru": "Разделите 6² на 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "#21 Tákirarlaw bólimi (#21 p.163–168) ruwhında ulıwma sorawlardı tekseriń.",
+            "uz": "Umumiy takrorlash savollarini tekshiring.",
+            "ru": "Проверьте оба ответа синтеза."
+          },
+          "expectedStudentAction": {
+            "kaa": "62,8 hám 12 sanların kiritadi.",
+            "uz": "62,8 va 12 ni kiritadi.",
+            "ru": "Вводят 62,8 и 12."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S20",
+          "order": 20,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "6-bap ulıwma tákirarlaw (#21): Aralas másele 2 — saqıyna hám yarım",
+              "uz": "6-bob umumiy takrorlash: Halqa va yarim doira",
+              "ru": "Итоговое повторение: кольцо и полукруг"
+            },
+            "prompt": {
+              "kaa": "1) Sırtqı R = 7 sm, ishki r = 3 sm bolǵan saqıynanıń anıq maydanı ? × π sm². 2) Diametri d = 10 sm yarım dóńgelek perimetri (π ≈ 3,14) neshe sm?",
+              "uz": "1) R = 7, r = 3 halqa yuzi ? × π sm²; 2) d = 10 sm yarim doira perimetri (π ≈ 3,14)?",
+              "ru": "1) Площадь кольца R = 7, r = 3 равна ? × π см²; 2) Периметр полукруга d = 10 см (π ≈ 3,14)?"
+            },
+            "companionSpeech": {
+              "kaa": "49 − 9 = 40 → 40π! Yarım dóńgelek = 15,7 + 10 = 25,7 sm!",
+              "uz": "40π va 25,7 sm!",
+              "ru": "49 − 9 = 40 → 40π см²; полукруг = 15,7 + 10 = 25,7 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_halqa = (49 − 9)π = 40π",
+              "P_yarım = 15,7 + 10 = 25,7 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Saqıyna maydanı ? × π:",
+                "uz": "1) Halqa yuzi ? × π:",
+                "ru": "1) Коэффициент перед π для кольца:"
+              },
+              "expectedAnswer": 40,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 40π.",
+                "uz": "To‘g‘ri! 40π.",
+                "ru": "Верно! 40π."
+              },
+              "feedbackHint": {
+                "kaa": "7² − 3² = 49 − 9 = ?",
+                "uz": "49 − 9 = ?",
+                "ru": "49 минус 9."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Yarım dóńgelek perimetri (sm):",
+                "uz": "2) Yarim doira perimetri (sm):",
+                "ru": "2) Периметр полукруга (см):"
+              },
+              "expectedAnswer": 25.7,
+              "feedbackCorrect": {
+                "kaa": "Zor! 25,7 sm.",
+                "uz": "Barakalla! 25,7 sm.",
+                "ru": "Отлично! 25,7 см."
+              },
+              "feedbackHint": {
+                "kaa": "15,7 + 10 = ?",
+                "uz": "15,7 + 10 = ?",
+                "ru": "Не забудьте прибавить диаметр 10!"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eń kóp ushırasatuǵın eki qaǵıydanı qaytadan tekseriń.",
+            "uz": "Ikkala qoidani qayta tekshiring.",
+            "ru": "Проверьте оба ответа итогового контроля."
+          },
+          "expectedStudentAction": {
+            "kaa": "40 hám 25,7 sanların kiritip tekseredi.",
+            "uz": "40 va 25,7 ni kiritadi.",
+            "ru": "Вводят 40 и 25,7."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S21",
+          "order": 21,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "6-bap ulıwma tákirarlaw: 6-klass 1-bólimge kóprik soraw",
+              "uz": "6-bob umumiy takrorlash: Yakuniy nazorat",
+              "ru": "Итоговый контроль 6-й главы: составная фигура"
+            },
+            "prompt": {
+              "kaa": "Tárepi a = 8 sm bolǵan kvadratqa bir tárepinen yarım dóńgelek (r = 4 sm) birlestirilgen. Bul figuranıń sırtqı perimetriniń anıq forması qanday?",
+              "uz": "a = 8 sm kvadratga bir tomondan yarim doira (r = 4 sm) tutashtirilgan. Tashqi perimetr aniq shakli qanday?",
+              "ru": "К квадрату со стороной 8 см с одной стороны пристроен полукруг (r = 4 см). Какова точная формула внешнего периметра?"
+            },
+            "companionSpeech": {
+              "kaa": "Kvadrattyń 3 sırtqı tárepi: 8 + 8 + 8 = 24 sm; yarım sheńber doǵası: 4π sm! Demek 24 + 4π!",
+              "uz": "3 ta tomon (24 sm) + yarim yoy (4π) = 24 + 4π!",
+              "ru": "Три внешних стороны квадрата (24 см) + дуга полуокружности (4π) = 24 + 4π!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = 3 × 8 + 4π = 24 + 4π sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Sırtqı perimetr qaysı variantta DURÍS jazılǵan?",
+                "uz": "Tashqi perimetr qaysi variantda TO‘G‘RI?",
+                "ru": "Какой ответ задаёт ТОЧНЫЙ внешний периметр?"
+              },
+              "options": [
+                {
+                  "kaa": "32 + 4π sm",
+                  "uz": "32 + 4π sm",
+                  "ru": "32 + 4π см"
+                },
+                {
+                  "kaa": "24 + 4π sm",
+                  "uz": "24 + 4π sm",
+                  "ru": "24 + 4π см"
+                },
+                {
+                  "kaa": "24 + 8π sm",
+                  "uz": "24 + 8π sm",
+                  "ru": "24 + 8π см"
+                }
+              ],
+              "expectedAnswer": 1,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! Ortadaǵı 8 sm sızıq sırtqı shegara emes, sondıqtan 3 × 8 + 4π = 24 + 4π sm!",
+                "uz": "To‘g‘ri! 24 + 4π sm!",
+                "ru": "Верно! Три стороны (24) плюс полуокружность (4π) = 24 + 4π см!"
+              },
+              "feedbackHint": {
+                "kaa": "Kvadrattyń neshe tárepi sırtqa shıǵıp tur?",
+                "uz": "Kvadratning nechta tomoni tashqarida?",
+                "ru": "Сколько сторон квадрата остались внешними?"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Sırtqı 3 tárep (24) + iymek doǵa (4π) analiziniń tolıq ózlestiriliwin tekseriń.",
+            "uz": "3 tomon + yoy tahlilini tekshiring.",
+            "ru": "Проверьте осознанность выбора 24 + 4π."
+          },
+          "expectedStudentAction": {
+            "kaa": "24 + 4π sm variantın tańlaydı.",
+            "uz": "24 + 4π sm ni tanlaydi.",
+            "ru": "Выбирают 24 + 4π см."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S22",
+          "order": 22,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kópir sabaq: LAB-063, KAAQural hám KAADoska integraciyası",
+              "uz": "Ko‘prik mashq: LAB-063, KAAQural va KAADoska",
+              "ru": "Мост: LAB-063, KAAQural и KAADoska"
+            },
+            "prompt": {
+              "kaa": "Aktiv LAB-063 laboratoriyasına, QR-009, QR-020 hám QR-024 qurallarına ótiń yamasa quramalı figuranı KAADoskaǵa jiberip «KAASabaqqa qaytıw» túymesi menen qaytıń! Soraw: a = 12 sm, b = 8 sm tuwrı tórtmúyeshlik maydanı neshe sm²?",
+              "uz": "Faol LAB-063, QR-009, QR-020, QR-024 va KAADoska ga o‘tib qayting. Savol: 12 × 8 sm to‘rtburchak yuzi?",
+              "ru": "Перейдите в активную LAB-063, инструменты QR-009, QR-020 и QR-024 или отправьте чертёж на KAADoska и вернитесь в урок! Вопрос: 12 × 8 = ?"
+            },
+            "companionSpeech": {
+              "kaa": "12 × 8 = 96 sm²! Barlıq aktiv kópirlerdi sınap kóriń!",
+              "uz": "12 × 8 = 96 sm²!",
+              "ru": "12 × 8 = 96 см²! Протестируйте все активные переходы!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S_tuwrı = 12 × 8 = 96 sm²"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "rect_plus_semi",
+              "a": 12,
+              "b": 8,
+              "piMode": "exact",
+              "step": 3
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "12 × 8 = ? (sm²):",
+                "uz": "12 × 8 = ? (sm²):",
+                "ru": "12 × 8 = ? (см²):"
+              },
+              "expectedAnswer": 96,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 96 sm².",
+                "uz": "To‘g‘ri! 96 sm².",
+                "ru": "Верно! 96 см²."
+              },
+              "feedbackHint": {
+                "kaa": "12 × 8 = ?",
+                "uz": "12 × 8 = ?",
+                "ru": "Умножьте 12 на 8."
+              }
+            }
+          ],
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-063",
+              "availability": "active",
+              "label": {
+                "kaa": "LAB-063: Geometriya izertlewi",
+                "uz": "LAB-063: Geometriya tadqiqoti",
+                "ru": "LAB-063: Геометрическое исследование"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-009 (Esaplaǵısh)",
+                "uz": "KAAQural: QR-009 (Hisoblagich)",
+                "ru": "KAAQural: QR-009 (Калькулятор)"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-020",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-020 (Geo sheberxana)",
+                "uz": "KAAQural: QR-020 (Geo ustaxona)",
+                "ru": "KAAQural: QR-020 (Гео-мастерская)"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-024",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-024 (Maydan ólshewshi)",
+                "uz": "KAAQural: QR-024 (Yuza o‘lchagich)",
+                "ru": "KAAQural: QR-024 (Измеритель площади)"
+              }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-CIRCLE-COMPOSITE",
+              "availability": "active",
+              "label": {
+                "kaa": "KAADoskaǵa jiberiw",
+                "uz": "KAADoska ga yuborish",
+                "ru": "Отправить в KAADoska"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Tek aktiv bolǵan LAB-063 hám KAAQural / KAADoska kópirlerin tekseriń.",
+            "uz": "Faol ko‘priklarni sinab ko‘ring.",
+            "ru": "Проверьте возврат из LAB-063, KAAQural и KAADoska."
+          },
+          "expectedStudentAction": {
+            "kaa": "96 sanın kiritip aktiv kópirlerdi sınaydı.",
+            "uz": "96 ni kiritadi va ko‘priklarni tekshiradi.",
+            "ru": "Вводят 96 и проверяют переходы."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P153-S23",
+          "order": 23,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              153,
+              161
+            ],
+            "pdfPages1Based": [
+              157,
+              165
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "6-klass 1-bólim juwmaǵı: 6-bap — Dóńgelek hám Sheńber!",
+              "uz": "6-sinf 1-qism yakuni: 6-bob — Doira va Aylana!",
+              "ru": "Поздравляем! Завершена 6-я глава и весь курс 6 класса (Часть 1)!"
+            },
+            "prompt": {
+              "kaa": "Qutlıqlaymız! Siz 6-klass 1-bólimniń barlıq 6 babın (22 tema!) jetik tamamladıńız! Búgingi quramalı figuralar sabaǵı menen sheńber hám dóńgelek bobı da óz juwmaǵına jetti.",
+              "uz": "Tabriklaymiz! Siz 6-sinf 1-qismning barcha 6 bobini (22 mavzuni!) muvaffaqiyatli yakunladingiz!",
+              "ru": "Поздравляем! Вы успешно завершили Главу 6 («Круг и окружность») и всю первую часть учебника 6 класса (22 основные темы)!"
+            },
+            "bullets": {
+              "kaa": [
+                "Elementler: sheńber vs dóńgelek, oray, r, d = 2r, xorda, doǵa",
+                "Uzınlıq hám perimetr: C = πd = 2πr; yarım, sherek, 3/4 hám 120° perimetrinde + 2r umıtpaymız!",
+                "Maydan hám quramalı figuralar: S = πr², saqıyna π(R² − r²), sırtqı shegara qaǵıydası"
+              ],
+              "uz": [
+                "Elementlar: aylana va doira, r, d = 2r, vatar, yoy",
+                "Uzunlik va perimetr: C = πd = 2πr; yarim, chorak, 3/4 va 120° perimetrida + 2r shart!",
+                "Yuza va murakkab shakllar: S = πr², halqa π(R² − r²), faqat tashqi kontur"
+              ],
+              "ru": [
+                "Элементы: окружность vs круг, r, d = 2r, хорда, дуга",
+                "Длина и периметр: C = πd = 2πr; для незамкнутых секторов (180°, 90°, 270°, 120°) всегда +2r!",
+                "Площадь и сложные фигуры: S = πr², кольцо π(R² − r²), внешний контур без внутренних швов"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "6-klass 1-bólim tolıq tamamladıńız — Kór. Analizle. Anıqla!",
+              "uz": "6-sinf 1-qism to‘liq yakunlandi — Kór. Analizle. Anıqla!",
+              "ru": "Вся 6 глава и 1 часть 6 класса завершены на отлично!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "6-bap tamamlandı · 6-klass 1-bólim (barlıq 22 tema!)"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardı 6-klass 1-bólimdi tolıq tamamlagani menen qutlıqlań.",
+            "uz": "O‘quvchilarni 1-qism yakuni bilan tabriklang.",
+            "ru": "Поздравьте класс с завершением всех 6 глав 1 части 6 класса."
+          },
+          "expectedStudentAction": {
+            "kaa": "Juwmaqlawshı formulalardı qaytalap ózlestiredi.",
+            "uz": "Yakuniy formulalarni ko‘zdan kechiradi.",
+            "ru": "Закрепляют итоговые формулы главы."
+          }
+        }
+      ]
+    }
+  ]
+}

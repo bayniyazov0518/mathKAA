@@ -468,16 +468,20 @@ function renderCatalog() {
   const gradesEl = $("ks-grades");
   gradesEl.replaceChildren();
   for (let g = 5; g <= 11; g++) {
+    const gradeReady = Array.isArray(map?.topics) && map.topics.some((item) => item.grade === g && available(item));
     selectedButton(
       String(g),
       g === grade,
       () => {
-        grade = g;
-        chapter = null;
+        if (grade !== g) {
+          grade = g;
+          part = 1;
+          chapter = null;
+        }
         renderCatalog();
       },
       gradesEl
-    ).setAttribute("aria-label", `${a.grade} ${g}${g === 5 ? "" : " · " + a.soon}`);
+    ).setAttribute("aria-label", `${a.grade} ${g}${gradeReady ? "" : " · " + a.soon}`);
   }
 
   const partsEl = $("ks-parts");
@@ -531,9 +535,11 @@ function renderContinue() {
 
 function renderLists() {
   const a = t();
-  const loaded = grade === 5 && (part === 1 || part === 2);
-  const partPrefix = part === 1 ? "G05-P01-" : "G05-P02-";
-  const chapters = loaded ? map.chapters.filter((ch) => ch.chapterId.startsWith(partPrefix)) : [];
+  const partPrefix = `G${String(grade).padStart(2, "0")}-P0${part}-`;
+  const chapters = Array.isArray(map?.chapters)
+    ? map.chapters.filter((ch) => ch.chapterId.startsWith(partPrefix))
+    : [];
+  const loaded = chapters.length > 0;
   $("ks-chapter-count").textContent = String(chapters.length);
   const c = $("ks-chapters");
   c.replaceChildren();
@@ -704,7 +710,7 @@ function updatePlayer(s) {
   $("ks-progress").setAttribute("aria-valuenow", String(pct));
   $("ks-prev").disabled = s.index === 0;
   $("ks-next").disabled = s.index === s.lesson.slides.length - 1;
-  const isPart2 = s.lesson.part === 2 || s.lesson.id.startsWith("G05-P02-");
+  const isPart2 = s.lesson.grade >= 6 || s.lesson.part === 2 || s.lesson.id.startsWith("G05-P02-");
   overlay?.classList.toggle("ks-focused-part2", isPart2);
   $("ks-prev").textContent = "← " + u.back;
   $("ks-next").textContent = u.next + " →";
@@ -953,10 +959,10 @@ function handleKeyboard(e) {
     pageup: () => engine.action("prev"),
     " ": () => ($("ks-reveal").disabled ? engine.action("next") : engine.action("reveal")),
     o: () => {
-      if (engine?.state?.lesson?.part !== 2) openOverview();
+      if (engine?.state?.lesson?.part !== 2 && !(engine?.state?.lesson?.grade >= 6)) openOverview();
     },
     g: () => {
-      if (engine?.state?.lesson?.part !== 2) openOverview();
+      if (engine?.state?.lesson?.part !== 2 && !(engine?.state?.lesson?.grade >= 6)) openOverview();
     },
     a: () => {
       if (!$("ks-reveal").disabled) engine.action("reveal");

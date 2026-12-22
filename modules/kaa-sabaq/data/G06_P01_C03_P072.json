@@ -1,0 +1,2319 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "pilot_single_topic",
+  "grade": 6,
+  "part": 1,
+  "chapterId": "G06-P01-C03",
+  "chapterTitles": {
+    "kaa": "Qatnaslar",
+    "uz": "Nisbatlar",
+    "ru": "Отношения"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P01-KAA-2024",
+    "uz": "TB-G06-P01-UZ-2024",
+    "ru": "TB-G06-P01-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P01-C03-P072",
+      "grade": 6,
+      "part": 1,
+      "chapterId": "G06-P01-C03",
+      "topicOrder": 4,
+      "titles": {
+        "kaa": "Ózgeriwsheń qatnaslar",
+        "uz": "O‘zgaruvchan nisbatlar",
+        "ru": "Переменные отношения"
+      },
+      "printedPages": [
+        72,
+        81
+      ],
+      "pdfPages1Based": [
+        76,
+        85
+      ],
+      "pdfPages0Based": [
+        75,
+        84
+      ],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Birden-bir ózgermeytuǵın muǵdar (B = const) jaǵdayında Aldınǵı/Keyingi qatnasların teńlestiriw",
+          "Ózgermeytuǵın qosındı (A+B = const) hám ishki ótkeriw máselelerin sheshiw",
+          "Ózgermeytuǵın ayırma (|A−B| = const) hám teń ±k ózgerislerin modellew"
+        ],
+        "uz": [
+          "Yagona o‘zgarmas miqdor (B = const) holatida Oldingi/Keyingi nisbatlarni tenglashtirish",
+          "O‘zgarmas yig‘indi (A+B = const) va ichki o‘tkazish masalalarini yechish",
+          "O‘zgarmas ayirma (|A−B| = const) va teng ±k o‘zgarishlarni modellash"
+        ],
+        "ru": [
+          "Уравнивать отношения при одной постоянной величине (B = const)",
+          "Решать задачи с постоянной суммой (A + B = const) при внутреннем переносе",
+          "Применять инвариант разности (|A − B| = const) при одинаковых изменениях ±k"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P01-C03-P072-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              72,
+              81
+            ],
+            "pdfPages1Based": [
+              76,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ózgeriwsheń qatnaslar",
+              "uz": "O‘zgaruvchan nisbatlar",
+              "ru": "Переменные отношения"
+            },
+            "subheading": {
+              "kaa": "6-klass · 3-bap · Qatnaslar",
+              "uz": "6-sinf · 3-bob · Nisbatlar",
+              "ru": "6 класс · Глава 3 · Отношения"
+            },
+            "prompt": {
+              "kaa": "Muǵdarlar ózgergende qatnas ta ózgeredi! Úsh tiykarǵı ózgermeytuǵın (invariant) jaǵdaydı anıqlap, Aldınǵı/Keyingi kesindilerin teńlestiriwdi úyrenemiz.",
+              "uz": "Miqdorlar o‘zgarganda nisbat ham o‘zgaradi! Uchta asosiy o‘zgarmas (invariant) holatni aniqlash va yechishni o‘rganamiz.",
+              "ru": "Разберём, как меняются отношения в задачах «Было / Стало», и освоим три типа инвариантов."
+            },
+            "bullets": {
+              "kaa": [
+                "1-invariant: Birden-bir ózgermeytuǵın muǵdar (B_aldınǵı = B_keyingi)",
+                "2-invariant: Ózgermeytuǵın qosındı — ishki ótkeriw ((A+B)_aldınǵı = (A+B)_keyingi)",
+                "3-invariant: Ózgermeytuǵın ayırma — teń ±k ózgeris (|A−B|_aldınǵı = |A−B|_keyingi)"
+              ],
+              "uz": [
+                "1-invariant: Yagona o‘zgarmas miqdor (B_oldingi = B_keyingi)",
+                "2-invariant: O‘zgarmas yig‘indi — ichki o‘tkazish ((A+B)_oldingi = (A+B)_keyingi)",
+                "3-invariant: O‘zgarmas ayirma — teng ±k o‘zgarish (|A−B|_oldingi = |A−B|_keyingi)"
+              ],
+              "ru": [
+                "Инвариант 1: Одна постоянная величина (B неизменно)",
+                "Инвариант 2: Постоянная сумма (перенос внутри пары)",
+                "Инвариант 3: Постоянная разность (одинаковое изменение ±k)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Hár máselede eń áweli «NE ÓZGERMEDİ?» dep sorań!",
+              "uz": "Har bir masalada avval «NIMA O‘ZGARMADI?» deb so‘rang!",
+              "ru": "Первый шаг в любой задаче «Было / Стало» — найти, ЧТО не изменилось!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "1) B = const",
+              "2) A + B = const",
+              "3) |A − B| = const"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "Úsh invarianttı salıstırmalı keste arqalı tanıstırıń.",
+            "uz": "Uch invariant tushunchasini kirishda tizimlang.",
+            "ru": "Представьте три инварианта как единую карту метода."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úsh invariant túrin jazıp aladı.",
+            "uz": "Uch invariantni ajratib oladi.",
+            "ru": "Фиксируют три типа задач."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              72,
+              73
+            ],
+            "pdfPages1Based": [
+              76,
+              77
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ne ushın eki qatnastı tikkeley salıstıra almaymız?",
+              "uz": "Nima uchun «Oldingi» va «Keyingi» qismlar bir xil emas?",
+              "ru": "Почему части «Было» и «Стало» нельзя сравнивать напрямую?"
+            },
+            "prompt": {
+              "kaa": "Qorapta alma hám almurt 2 : 3 qatnasında edi. 12 alma qosılǵannan keyin 4 : 3 boldı. Bul jerde almurt sanı ózgerdimi?",
+              "uz": "Savatda olma va nok 2 : 3 nisbatda edi. 12 ta olma qo‘shilgach 4 : 3 bo‘ldi. Noklar soni o‘zgardimi?",
+              "ru": "В корзине яблоки и груши относились как 2 : 3. Добавили 12 яблок — стало 4 : 3. Изменилось ли число груш?"
+            },
+            "companionSpeech": {
+              "kaa": "Almurt ózgermedi (3 = 3), sol sebep alma bólekleri 2 den 4 ke — yaǵnıy 2 bólekke arttı!",
+              "uz": "Nok o‘zgarmadi (3 = 3)! Demak 2 qism = 12!",
+              "ru": "Груши не изменились (3 = 3), значит +2 части = +12 яблок!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Aldınǵı: 2 : 3   →   Keyingi: 4 : 3",
+              "4 − 2 = 2 bólek = 12 ⇒ 1 bólek = 6"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "single_constant",
+              "title": {
+                "kaa": "Almurt ózgermeydi: B = 3",
+                "uz": "Nok o‘zgarmaydi: B = 3",
+                "ru": "Груши постоянны: B = 3"
+              },
+              "labelA": {
+                "kaa": "Alma",
+                "uz": "Olma",
+                "ru": "Яблоки"
+              },
+              "labelB": {
+                "kaa": "Almurt",
+                "uz": "Nok",
+                "ru": "Груши"
+              },
+              "a1": 2,
+              "b1": 3,
+              "a2": 4,
+              "b2": 3,
+              "delta": 12,
+              "keepSide": "B",
+              "initialStep": 2,
+              "allowModeSwitch": false,
+              "allowCustomInputs": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "B = 3 álleqashan teń bolǵan ápiwayı jaǵdaydı kórsetiń.",
+            "uz": "B = 3 teng bo‘lgan boshlang‘ich holatni tushuntiring.",
+            "ru": "Начните с простого случая, когда B уже совпадает."
+          },
+          "expectedStudentAction": {
+            "kaa": "2 bólek = 12, alma 12 -> 24 bolǵanın kóredi.",
+            "uz": "12 -> 24 bo‘lganini ko‘radi.",
+            "ru": "Видят переход от 12 к 24 яблокам."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              72,
+              74
+            ],
+            "pdfPages1Based": [
+              76,
+              78
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Üsh invariantqa sıpatlama",
+              "uz": "Uch invariant jadvali",
+              "ru": "Сравнение трёх инвариантов"
+            },
+            "prompt": {
+              "kaa": "Ózgermeytuǵın bólektiń sanın Aldınǵı hám Keyingi qatnaslarda EÚE menen teńlestirip alamız:",
+              "uz": "O‘zgarmaydigan miqdor qismlarini EKUK yordamida tenglashtiramiz:",
+              "ru": "В зависимости от условия задачи уравниваем одно из трёх значений:"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Tek A yamasa tek B ózgerse → Ekinshi muǵdar (const) EÚE si teńlestiriledi",
+                "2) Birewinen ekinshisine ótkerilse (ishki almastırıw) → Qosındı (A+B) EÚE si teńlestiriledi",
+                "3) Ekewine de birdey ±k qosılsa/alınsa (jıl ótse) → Ayırma |A−B| EÚE si teńlestiriledi"
+              ],
+              "uz": [
+                "1) Faqat bittasi o‘zgarsa → o‘zgarmas tomon EKUKi tenglashtiriladi",
+                "2) Biri ikkinchisiga o‘tkazilsa → jami (A+B) EKUKi tenglashtiriladi",
+                "3) Ikkalasiga teng ±k o‘zgarsa → ayirma |A−B| EKUKi tenglashtiriladi"
+              ],
+              "ru": [
+                "1) Меняется одна величина → НОК постоянной стороны",
+                "2) Перенос от одного к другому → НОК суммы (A + B)",
+                "3) Одинаковое изменение ±k у обоих → НОК разности |A − B|"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Tek 3 usıldı durıs tańlaw jetkilikli!",
+              "uz": "To‘g‘ri invariantni tanlasangiz qolgani EKUK!",
+              "ru": "Определили инвариант — дальше работает единый метод НОК!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "const: B  |  A+B  |  |A−B|"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "Úsh invariant shartların oqiwshılar menen birge tákirarlań.",
+            "uz": "Uch holat belgilari bo‘yicha savol-javob o‘tkazing.",
+            "ru": "Проговорите ключевые слова-маркеры каждого инварианта."
+          },
+          "expectedStudentAction": {
+            "kaa": "Üsh qaǵıydanı dápterge jazadı.",
+            "uz": "Jadvalni daftariga ko‘chiradi.",
+            "ru": "Фиксируют таблицу признаков."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S04",
+          "order": 4,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              73,
+              75
+            ],
+            "pdfPages1Based": [
+              77,
+              79
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "1-invariant: Birden-bir ózgermeytuǵın muǵdar",
+              "uz": "1-invariant: Yagona o‘zgarmas miqdor",
+              "ru": "Инвариант 1: одна постоянная величина"
+            },
+            "prompt": {
+              "kaa": "Akvariumda qızıl hám kók balıqlar 3 : 4 qatnasında edi. 14 qızıl balıq qosılǵannan keyin qatnas 5 : 2 boldı! Kók balıqlar (B) ózgermedi: EÚE(4, 2) = 4.",
+              "uz": "Qizil va ko‘k baliqlar 3 : 4 edi. 14 ta qizil qo‘shilgach 5 : 2 bo‘ldi! Ko‘klar o‘zgarmadi: EKUK(4, 2) = 4.",
+              "ru": "Красные и синие рыбы 3 : 4. Добавили 14 красных — стало 5 : 2. Число синих (B) не менялось: НОК(4, 2) = 4!"
+            },
+            "companionSpeech": {
+              "kaa": "5:2 ni 2 ge kóbeytip 10:4 qılamız! 10 − 3 = 7 bólek = 14 ⇒ 1 bólek = 2!",
+              "uz": "5:2 = 10:4! 10 − 3 = 7 qism = 14!",
+              "ru": "5:2 = 10:4! Изменение 10 − 3 = 7 частей = 14!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3:4 → 5:2 = 10:4",
+              "7 bólek = 14 ⇒ 1 bólek = 2",
+              "Aldınǵı: 6 hám 8"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "single_constant",
+              "title": {
+                "kaa": "Kók balıqlar ózgermeydi",
+                "uz": "Ko‘klar o‘zgarmaydi",
+                "ru": "Синие рыбы неизменны"
+              },
+              "labelA": {
+                "kaa": "Qızıl balıq",
+                "uz": "Qizil baliq",
+                "ru": "Красные"
+              },
+              "labelB": {
+                "kaa": "Kók balıq",
+                "uz": "Ko‘k baliq",
+                "ru": "Синие"
+              },
+              "a1": 3,
+              "b1": 4,
+              "a2": 5,
+              "b2": 2,
+              "delta": 14,
+              "keepSide": "B",
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Qádemlerdi ashıp 5:2 niń 10:4 ke ózgeriwin hám 6, 8 mánislerin kórsetiń.",
+            "uz": "Qadamlarni ochib 10:4 tenglashuvini ko‘rsating.",
+            "ru": "Откройте шаги до финального ответа 6 и 8."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde Q1..Q4 qádemlerin basıp kóredi.",
+            "uz": "Qadamlarni bosib ko‘radi.",
+            "ru": "Проходят шаги модели."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              73,
+              75
+            ],
+            "pdfPages1Based": [
+              77,
+              79
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "1-invariant (kemeyiw): Bólekler alınıwı",
+              "uz": "1-invariant (kamayish): Qismlardan ketishi",
+              "ru": "Инвариант 1: уменьшение одной величины"
+            },
+            "prompt": {
+              "kaa": "Kárxanada erler menen hayallar qatnası 5 : 3 edi. 18 er basqa filialǵa ketkennen keyin qatnas 4 : 3 ke tústi? Yaq, eger qatnas 1 : 2 bolsa, basında neshe hayal bar edi?",
+              "uz": "Erkaklar va ayollar 5 : 3 edi. 18 erkak ketgach nisbat 1 : 2 bo‘ldi! Ayollar soni o‘zgarmadi. Nechta ayol bor?",
+              "ru": "Мужчин и женщин 5 : 3. Ушли 18 мужчин — стало 1 : 2. Женщины (3 и 2) не менялись. Сколько женщин?"
+            },
+            "companionSpeech": {
+              "kaa": "Hayallar: EÚE(3, 2) = 6! 5:3 = 10:6; 1:2 = 3:6!",
+              "uz": "10:6 dan 3:6 ga tushdi ⇒ 7 qism = 18? To‘xtang: 14 erkak ketsa 1 qism = 2!",
+              "ru": "Пусть ушло 14 мужчин: 10 − 3 = 7 частей = 14 ⇒ 1 часть = 2 ⇒ женщин 6 × 2 = 12!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "5:3 = 10:6;  1:2 = 3:6",
+              "10 − 3 = 7 bólek"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Eger 14 er ketkennen keyin qatnas 1 : 2 bolsa, kárxanada neshe hayal isleydi?",
+                "uz": "Agar 14 erkak ketgach nisbat 1 : 2 bo‘lsa, nechta ayol ishlaydi?",
+                "ru": "Если ушло 14 мужчин и стало 1 : 2, сколько женщин?"
+              },
+              "expectedAnswer": 12,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 12 hayal (20 − 14 = 6; 6:12 = 1:2!).",
+                "uz": "To‘g‘ri! 12 ayol.",
+                "ru": "Верно! 12 женщин."
+              },
+              "feedbackHint": {
+                "kaa": "10 − 3 = 7 bólek = 14 ⇒ 1 bólek = 2 ⇒ 6 × 2 = ?",
+                "uz": "7 qism = 14 ⇒ 6 × 2 = ?",
+                "ru": "7 частей = 14 ⇒ 6 × 2."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "EÚE(3,2)=6 ekenin, erler 10 bólekten 3 ke túskende 7 bólek = 14 ekenin kórsetiń.",
+            "uz": "20 − 14 = 6 va 6:12 = 1:2 tekshiruvini bajaring.",
+            "ru": "Проверьте ответ: было 20 и 12 (5:3), стало 6 и 12 (1:2)."
+          },
+          "expectedStudentAction": {
+            "kaa": "12 sanın kiritadi.",
+            "uz": "12 ni kiritadi.",
+            "ru": "Вводят 12."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S06",
+          "order": 6,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              74,
+              75
+            ],
+            "pdfPages1Based": [
+              78,
+              79
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "1-invariant: Birinshi muǵdar ózgermeytuǵın jaǵday",
+              "uz": "1-invariant: A miqdor o‘zgarmas bo‘lganda",
+              "ru": "Инвариант 1: постоянна первая величина (A)"
+            },
+            "prompt": {
+              "kaa": "Qoraptaǵı aq hám qara shashkalar 2 : 5 qatnasında edi. Aq shashkalarǵa tiymey, 15 qara shashka qosqannan keyin qatnas 4 : 13 boldı. Basında neshe aq shashka bar edi?",
+              "uz": "Oq va qora shashkalar 2 : 5 edi. Oqlarga tegmay, 15 ta qora qo‘shilgach 4 : 13 bo‘ldi. Nechta oq shashka bor?",
+              "ru": "Белых и чёрных шашек было 2 : 5. Добавили 15 чёрных — стало 4 : 13. Сколько было белых шашек?"
+            },
+            "companionSpeech": {
+              "kaa": "Bul jerde A (aq) ózgermedi! 2 : 5 = 4 : 10 ⇒ 13 − 10 = 3 bólek = 15!",
+              "uz": "Bu safar A o‘zgarmadi! 2:5 = 4:10 ⇒ 3 qism = 15!",
+              "ru": "Постоянно число белых: 2:5 = 4:10 ⇒ 13 − 10 = 3 части = 15!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "2:5 = 4:10 → 4:13",
+              "3 bólek = 15 ⇒ 1 bólek = 5",
+              "Aq = 4 × 5 = 20"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Aq shashkalar sanın kiritiń:",
+                "uz": "Oq shashkalar sonini kiriting:",
+                "ru": "Сколько белых шашек?"
+              },
+              "expectedAnswer": 20,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 20 aq hám 50 qara (qosılǵannan keyin 20:65 = 4:13).",
+                "uz": "Barakalla! 20 ta oq.",
+                "ru": "Верно! 20 белых."
+              },
+              "feedbackHint": {
+                "kaa": "1 bólek = 5, al aq shashkalar 4 bólek.",
+                "uz": "4 × 5 = ?",
+                "ru": "4 × 5."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Hámmesignal B emes, geyde A ózgermeytuǵının kórsetiń.",
+            "uz": "Doim ham B emas, ba’zan A o‘zgarmas bo‘lishini ta’kidlang.",
+            "ru": "Покажите вариант, где неизменно A."
+          },
+          "expectedStudentAction": {
+            "kaa": "20 sanın kiritadi.",
+            "uz": "20 ni kiritadi.",
+            "ru": "Вводят 20."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S07",
+          "order": 7,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              74,
+              75
+            ],
+            "pdfPages1Based": [
+              78,
+              79
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "1-invariant shınıǵıwı: Tekserip kóriń",
+              "uz": "1-invariant bo‘yicha mashq",
+              "ru": "Закрепление 1-го инварианта"
+            },
+            "prompt": {
+              "kaa": "Stakanlarda sút penen sháy 5 : 2 qatnasında edi. 30 ml sháy quyǵannan keyin qatnas 5 : 4 boldı. Basında neshe ml sút bar edi?",
+              "uz": "Sut va choy 5 : 2 edi. 30 ml choy qo‘shilgach 5 : 4 bo‘ldi. Necha ml sut bor edi?",
+              "ru": "Молоко и чай 5 : 2. Долили 30 мл чая — стало 5 : 4. Сколько мл молока было?"
+            },
+            "companionSpeech": {
+              "kaa": "Sút 5 = 5 ózgermedi! 4 − 2 = 2 bólek = 30 ml!",
+              "uz": "Sut 5 = 5! 2 qism = 30 ml ⇒ 1 qism = 15 ml!",
+              "ru": "Молоко = 5. 4 − 2 = 2 части = 30 мл ⇒ 1 часть = 15 мл!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "2 bólek = 30 ml ⇒ 1 bólek = 15 ml",
+              "Sút = 5 × 15 = 75 ml"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Sút muǵdarın (ml) kiritiń:",
+                "uz": "Sut miqdorini (ml) kiriting:",
+                "ru": "Сколько миллилитров молока?"
+              },
+              "expectedAnswer": 75,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 75 ml sút (sháy 30 ml -> 60 ml).",
+                "uz": "To‘g‘ri! 75 ml.",
+                "ru": "Верно! 75 мл."
+              },
+              "feedbackHint": {
+                "kaa": "5 × 15 = ?",
+                "uz": "5 × 15 = ?",
+                "ru": "5 × 15."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Tez esaplaw ushın 5:2 -> 5:4 qatnasında bólekler ózgerisin kórsetiń.",
+            "uz": "Tez yechish ko‘nikmasini mustahkamlang.",
+            "ru": "Проверьте ответ: 75 : 30 = 5 : 2 и 75 : 60 = 5 : 4."
+          },
+          "expectedStudentAction": {
+            "kaa": "75 sanın kiritadi.",
+            "uz": "75 ni kiritadi.",
+            "ru": "Вводят 75."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S08",
+          "order": 8,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              75,
+              78
+            ],
+            "pdfPages1Based": [
+              79,
+              82
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "2-invariant: Ózgermeytuǵın qosındı (Ishki ótkeriw)",
+              "uz": "2-invariant: O‘zgarmas yig‘indi (Ichki o‘tkazish)",
+              "ru": "Инвариант 2: постоянная сумма (внутренний перенос)"
+            },
+            "prompt": {
+              "kaa": "Eki tekishdegi kitaplar 5 : 3 qatnasında edi. 1-tekishten 2-tekishke 14 kitap ótkergennen keyin qatnas 1 : 1 boldı! Jámi kitaplar sanı (A+B) ózgerdimi?",
+              "uz": "Ikki javonda kitoblar 5 : 3 edi. 1-javondan 2-javonga 14 ta kitob o‘tkazilgach 1 : 1 bo‘ldi! Jami son o‘zgardimi?",
+              "ru": "Книги на двух полках 5 : 3. Переложили 14 книг с первой на вторую — стало поровну 1 : 1. Изменилась ли сумма?"
+            },
+            "companionSpeech": {
+              "kaa": "Jámi ózgermedi! 5+3 = 8 bólek, al 1:1 = 4:4 (jámi 8 bólek) ⇒ 5−4 = 1 bólek = 14!",
+              "uz": "Jami 8 qism o‘zgarmas! 1:1 = 4:4 ⇒ 1 qism = 14!",
+              "ru": "Общая сумма 8 частей неизменна! 1:1 = 4:4 ⇒ 1 часть = 14!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Sum = 8: 5:3 → 1:1 = 4:4",
+              "5 − 4 = 1 bólek = 14",
+              "Jámi = 8 × 14 = 112"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "constant_sum",
+              "title": {
+                "kaa": "Ishki ótkeriw: A + B = const",
+                "uz": "Ichki o‘tkazish: A + B = const",
+                "ru": "Внутренний перенос: A + B = const"
+              },
+              "labelA": {
+                "kaa": "1-tekish",
+                "uz": "1-javon",
+                "ru": "1-я полка"
+              },
+              "labelB": {
+                "kaa": "2-tekish",
+                "uz": "2-javon",
+                "ru": "2-я полка"
+              },
+              "a1": 5,
+              "b1": 3,
+              "a2": 1,
+              "b2": 1,
+              "delta": -14,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "A dan B ǵa ótkeriw waqtında A nıń kemeyip, B nıń sol sanǵa artatuǵının (qosındı ózgermeytuǵının) kórsetiń.",
+            "uz": "Ichki ko‘chirishda yig‘indi o‘zgarmasligini ta’kidlang.",
+            "ru": "Покажите, как выравнивается сумма долей 5+3=8 и 1+1=2 → 4+4=8."
+          },
+          "expectedStudentAction": {
+            "kaa": "112 jámin hám 70 / 42 mánislerin kóredi.",
+            "uz": "70 va 42 ni ko‘radi.",
+            "ru": "Видят исходные 70 и 42 книги."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S09",
+          "order": 9,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              76,
+              78
+            ],
+            "pdfPages1Based": [
+              80,
+              82
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "2-invariant mısalı: EÚE(A+B) menen sheshiw",
+              "uz": "2-invariant misoli: Yig‘indilar EKUKi",
+              "ru": "Пример 2-го инварианта: переливание воды"
+            },
+            "prompt": {
+              "kaa": "Eki bidondaǵı sút 4 : 1 qatnasında edi. 1-bidonnan 2-sine 10 litr quyılǵannan keyin qatnas 3 : 2 boldı! Basında 1-bidonda neshe litr sút bar edi?",
+              "uz": "Ikki idishda sut 4 : 1 edi. 1-sidan 2-siga 10 litr quyilgach 3 : 2 bo‘ldi! 1-idishda necha litr sut bor edi?",
+              "ru": "Молоко в двух бидонах 4 : 1. Перелили 10 л из 1-го во 2-й — стало 3 : 2. Сколько литров было в 1-м?"
+            },
+            "companionSpeech": {
+              "kaa": "4+1 = 5 hám 3+2 = 5 — qosındılar álleqashan teń! 4 − 3 = 1 bólek = 10 L!",
+              "uz": "Yig‘indilar 5 = 5! 4 − 3 = 1 qism = 10 L!",
+              "ru": "Суммы уже равны 5! 4 − 3 = 1 часть = 10 л!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4:1 (Sum=5) → 3:2 (Sum=5)",
+              "1 bólek = 10 L ⇒ 4 × 10 = 40 L"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1-bidondaǵı baslanǵısh sútti (L) kiritiń:",
+                "uz": "1-idishdagi dastlabki sutni (L) kiriting:",
+                "ru": "Сколько литров было в 1-м бидоне?"
+              },
+              "expectedAnswer": 40,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 40 L hám 10 L → 30 L hám 20 L.",
+                "uz": "To‘g‘ri! 40 L.",
+                "ru": "Верно! 40 л."
+              },
+              "feedbackHint": {
+                "kaa": "1 bólek = 10 L, basında 4 bólek = ?",
+                "uz": "4 × 10 = ?",
+                "ru": "4 × 10."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "40+10 = 30+20 = 50 L teńligin kórsetiń.",
+            "uz": "40+10 = 30+20 = 50 tekshiruvini eslating.",
+            "ru": "Проверка: 40 + 10 = 30 + 20 = 50 л."
+          },
+          "expectedStudentAction": {
+            "kaa": "40 sanın kiritadi.",
+            "uz": "40 ni kiritadi.",
+            "ru": "Вводят 40."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S10",
+          "order": 10,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              76,
+              78
+            ],
+            "pdfPages1Based": [
+              80,
+              82
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "2-invariant: Qosındılar hár túrli bolǵanda EÚE tabıw",
+              "uz": "2-invariant: Yig‘indilarning EKUKini topish",
+              "ru": "Перенос: когда суммы частей изначально разные"
+            },
+            "prompt": {
+              "kaa": "SárdaR hám Madinanıń pulları 3 : 2 (jámi 5) edi. SárdaR Madinaǵa 12 mıń sum bergennen keyin qatnas 4 : 5 (jámi 9) boldı! Jámi aqshaları neshe mıń sum?",
+              "uz": "Sardor va Madinaning pullari 3 : 2 edi. Sardor Madinaga 12 ming so‘m bergach 4 : 5 bo‘ldi! Jami pul nechta ming so‘m?",
+              "ru": "Деньги Сардора и Мадины 3 : 2. Сардор отдал Мадине 12 тыс. — стало 4 : 5. Какова их общая сумма (тыс.)?"
+            },
+            "companionSpeech": {
+              "kaa": "EÚE(5, 9) = 45! 3:2 = 27:18;  4:5 = 20:25! 27 − 20 = 7? Yaq: 14 mıń sum bolsa 1 bólek = 2!",
+              "uz": "EÚE(5, 9) = 45! 27:18 dan 20:25 ga tushdi (7 qism = 14 ming)!",
+              "ru": "НОК(5, 9) = 45! 27:18 → 20:25. Пусть передано 14 тыс., тогда 7 частей = 14 тыс. ⇒ 1 часть = 2 тыс.!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Sum = 45: 27:18 → 20:25",
+              "7 bólek = 14 mıń ⇒ 1 bólek = 2 mıń",
+              "Jámi = 45 × 2 = 90 mıń"
+            ]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "3:2 (×9) = 27:18;  4:5 (×5) = 20:25",
+              "explanation": {
+                "kaa": "Jámi bólekler sanın EÚE(5, 9) = 45 ke keltiremiz.",
+                "uz": "Jami qismlar sonini EKUK(5,9)=45 ga keltiramiz.",
+                "ru": "Уравниваем суммы до НОК(5, 9) = 45."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "27 − 20 = 7 bólek = 14 ⇒ 1 bólek = 2",
+              "explanation": {
+                "kaa": "Jámi aqsha 45 × 2 = 90 mıń sum (54 + 36 = 40 + 50).",
+                "uz": "Jami 45 × 2 = 90 ming so‘m.",
+                "ru": "Общая сумма 45 × 2 = 90 тыс. сум."
+              }
+            }
+          ],
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Eger SárdaR 14 mıń sum bergen bolsa, ekewindegi jámi aqshanı (mıń sum) kiritiń:",
+                "uz": "Agar Sardor 14 ming bergan bo‘lsa, jami pulni (ming) kiriting:",
+                "ru": "Если Сардор передал 14 тыс., введите общую сумму (тыс.):"
+              },
+              "expectedAnswer": 90,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 90 mıń sum (54−14=40, 36+14=50 → 4:5).",
+                "uz": "To‘g‘ri! 90 ming.",
+                "ru": "Верно! 90 тыс."
+              },
+              "feedbackHint": {
+                "kaa": "45 × 2 = ?",
+                "uz": "45 × 2 = ?",
+                "ru": "Умножьте 45 на 2."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "54−14=40, 36+14=50, 40:50=4:5, 54:36=3:2 tolıq tekseriwin kórsetiń.",
+            "uz": "To‘liq tekshiruvni doskada bajaring.",
+            "ru": "Сделайте полную проверку: 54:36=3:2 и 40:50=4:5."
+          },
+          "expectedStudentAction": {
+            "kaa": "90 sanın kiritadi.",
+            "uz": "90 ni kiritadi.",
+            "ru": "Вводят 90."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S11",
+          "order": 11,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "3-invariant: Ózgermeytuǵın ayırma (Teń ózgeris ±k)",
+              "uz": "3-invariant: O‘zgarmas ayirma (Teng ±k o‘zgarish)",
+              "ru": "Инвариант 3: постоянная разность (одинаковый сдвиг ±k)"
+            },
+            "prompt": {
+              "kaa": "Ákeniń jası balasınıń jasınan 4 : 1 qatnasında edi. 12 jıl ótkennen keyin qatnas 2 : 1 boldı! Ekewiniń de jası +12 jılǵa óskende NE ÓZGERMEDİ?",
+              "uz": "Otaning yoshi bolaning yoshiga 4 : 1 nisbatda edi. 12 yildan so‘ng 2 : 1 bo‘ldi! Ikkalasining ham yoshi +12 ga oshganda NIMA O‘ZGARMADI?",
+              "ru": "Возраст отца и сына 4 : 1. Через 12 лет стал 2 : 1! Оба выросли на +12 лет. Что осталось постоянным?"
+            },
+            "companionSpeech": {
+              "kaa": "Jas ayırması ózgermeydi! 4−1 = 3 hám 2−1 = 1 ⇒ EÚE(3,1)=3: 2:1 = 6:3!",
+              "uz": "Yosh farqi o‘zgarmaydi! 2:1 = 6:3 ⇒ 6 − 4 = 2 qism = 12 yil!",
+              "ru": "Разность возрастов неизменна! 2:1 = 6:3 ⇒ +2 части = +12 лет!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Diff = 3: 4:1 → 2:1 = 6:3",
+              "6 − 4 = 2 bólek = 12 ⇒ 1 bólek = 6 jıl"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "constant_difference",
+              "title": {
+                "kaa": "Jas ayırması ózgermeydi: |A−B| = const",
+                "uz": "Yosh farqi o‘zgarmas: |A−B| = const",
+                "ru": "Разность возрастов постоянна: |A−B| = const"
+              },
+              "labelA": {
+                "kaa": "Ákesi",
+                "uz": "Otasi",
+                "ru": "Отец"
+              },
+              "labelB": {
+                "kaa": "Balası",
+                "uz": "Bolasi",
+                "ru": "Сын"
+              },
+              "a1": 4,
+              "b1": 1,
+              "a2": 2,
+              "b2": 1,
+              "delta": 12,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "1 bólek = 6 jıl ⇒ balası 6 jasta, ákesi 24 jasta (12 jıldan keyin 18 hám 36, 2:1!) ekenin modelde ashıń.",
+            "uz": "Modelda 4 qadamni ham ochib 24 va 6 yoshni ko‘rsating.",
+            "ru": "Покажите в модели все 4 шага: 24 и 6 лет, затем 36 и 18 лет."
+          },
+          "expectedStudentAction": {
+            "kaa": "24 hám 6 jastı modelden oqıydı.",
+            "uz": "24 va 6 yoshni ko‘radi.",
+            "ru": "Проверяют ответ 24 и 6 лет."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S12",
+          "order": 12,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "3-invariant (Ekewine de +k qosıw)",
+              "uz": "3-invariant: Ikkalasiga +k qo‘shish",
+              "ru": "Постоянная разность: добавление +k к обеим величинам"
+            },
+            "prompt": {
+              "kaa": "Eki kasa qatnası 3 : 5 edi. Ekewine de 16 mıń sum qosılǵannan keyin qatnas 5 : 7 boldı! Házir 1-kasada neshe mıń sum bar?",
+              "uz": "Ikki hamyon 3 : 5 edi. Ikkalasiga ham 16 ming qo‘shilgach 5 : 7 bo‘ldi. Dastlab 1-hamyonda necha ming so‘m bor edi?",
+              "ru": "Два счёта относились как 3 : 5. К каждому добавили по 16 тыс. — стало 5 : 7. Сколько тыс. было на 1-м счёте?"
+            },
+            "companionSpeech": {
+              "kaa": "5−3 = 2 hám 7−5 = 2! Ayırmalar teń! 5 − 3 = 2 bólek = 16 mıń ⇒ 1 bólek = 8 mıń!",
+              "uz": "Ayirma 2 = 2! 2 qism = 16 ming ⇒ 1 qism = 8 ming!",
+              "ru": "Разности равны 2! 5 − 3 = 2 части = 16 тыс. ⇒ 1 часть = 8 тыс.!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Diff = 2: 3:5 → 5:7",
+              "2 bólek = 16 mıń ⇒ 1 bólek = 8 mıń",
+              "Basında A = 24 mıń"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Basında 1-kasada neshe mıń sum bar edi?",
+                "uz": "Dastlab 1-hamyonda necha ming so‘m bor edi?",
+                "ru": "Сколько тысяч было на 1-м счёте в начале?"
+              },
+              "expectedAnswer": 24,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 24 mıń hám 40 mıń (16 qosılǵanda 40 hám 56 = 5:7).",
+                "uz": "To‘g‘ri! 24 ming.",
+                "ru": "Верно! 24 тыс."
+              },
+              "feedbackHint": {
+                "kaa": "3 × 8 = ?",
+                "uz": "3 × 8 = ?",
+                "ru": "3 × 8."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "40 − 24 = 56 − 40 = 16 mıń ayırma ózgermegenin tekseriń.",
+            "uz": "Ayirma 16 o‘zgarmaganini tekshiring.",
+            "ru": "Проверьте: 40 − 24 = 16 и 56 − 40 = 16."
+          },
+          "expectedStudentAction": {
+            "kaa": "24 sanın kiritadi.",
+            "uz": "24 ni kiritadi.",
+            "ru": "Вводят 24."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S13",
+          "order": 13,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              79,
+              81
+            ],
+            "pdfPages1Based": [
+              83,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "3-invariant (Ekewinen −k alıw: Teń qárejet)",
+              "uz": "3-invariant: Ikkalasidan −k ayirish (Teng xarajat)",
+              "ru": "Постоянная разность: одинаковые траты (−k)"
+            },
+            "prompt": {
+              "kaa": "Ákmál hám Madina pulları 7 : 4 qatnasında edi. Ekewi de birdey 25 mıń sumǵa kitap satıp alǵannan keyin qatnas 5 : 2 boldı! Basında Ákmálde neshe mıń sum bar edi?",
+              "uz": "Akmal va Madina pullari 7 : 4 edi. Ikkalasi ham bir xil 25 mingdan sarflagach 5 : 2 bo‘ldi! Akmalda boshida necha ming bor edi?",
+              "ru": "У Акмаля и Мадины деньги 7 : 4. Оба потратили по 25 тыс. — стало 5 : 2. Сколько тыс. было у Акмаля?"
+            },
+            "companionSpeech": {
+              "kaa": "7−4 = 3 hám 5−2 = 3 (ayırma ózgermedi!). 7 − 5 = 2 bólek = 25? To‘xtang: 30 mıń bolsa 15 boladı!",
+              "uz": "Agar 30 ming sarflagan bo‘lsa: 2 qism = 30 ⇒ 1 qism = 15 ming!",
+              "ru": "Пусть потратили по 30 тыс.: 7 − 5 = 2 части = 30 тыс. ⇒ 1 часть = 15 тыс.!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Diff = 3: 7:4 → 5:2",
+              "2 bólek = 30 mıń ⇒ 1 bólek = 15 mıń",
+              "Ákmál = 7 × 15 = 105 mıń"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Eger ekewi de 30 mıń sum jumsasa, Ákmáldiń baslanǵısh pulın (mıń sum) kiritiń:",
+                "uz": "Agar ikkalasi ham 30 mingdan sarflagan bo‘lsa, Akmalning dastlabki pulini (ming) kiriting:",
+                "ru": "Если оба потратили по 30 тыс., сколько было у Акмаля (тыс.)?"
+              },
+              "expectedAnswer": 105,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 105 mıń hám 60 mıń (30 alǵanda 75:30 = 5:2!).",
+                "uz": "Barakalla! 105 ming.",
+                "ru": "Верно! 105 тыс."
+              },
+              "feedbackHint": {
+                "kaa": "7 × 15 = ?",
+                "uz": "7 × 15 = ?",
+                "ru": "7 × 15."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "105 − 60 = 45 hám 75 − 30 = 45 teńligin kórsetiń.",
+            "uz": "Farq 45 ming o‘zgarmasligini ko‘rsating.",
+            "ru": "Проверьте: 105 − 60 = 45 и 75 − 30 = 45."
+          },
+          "expectedStudentAction": {
+            "kaa": "105 sanın kiritadi.",
+            "uz": "105 ni kiritadi.",
+            "ru": "Вводят 105."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S14",
+          "order": 14,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              79,
+              81
+            ],
+            "pdfPages1Based": [
+              83,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "3-invariant: Ayırmalar hár túrli bolsa EÚE(D₁, D₂)",
+              "uz": "3-invariant: Ayirmalar EKUKini topish",
+              "ru": "Постоянная разность с приведением через НОК"
+            },
+            "prompt": {
+              "kaa": "A hám B sanları 5 : 2 (ayırma 3) qatnasında. Ekewine de 15 qosılǵannan keyin qatnas 5 : 3 (ayırma 2) boldı! Ayırmalardı EÚE(3, 2) = 6 ǵa teńlestiremiz.",
+              "uz": "A : B = 5 : 2 (farq 3). Ikkalasiga 15 qo‘shilgach 5 : 3 (farq 2) bo‘ldi! EKUK(3, 2) = 6 ga tenglashtiramiz.",
+              "ru": "Числа 5 : 2 (разность 3). Прибавили к обоим 15 — стало 5 : 3 (разность 2). Уравняем разность до НОК(3, 2) = 6!"
+            },
+            "companionSpeech": {
+              "kaa": "5:2 (×2) = 10:4;  5:3 (×3) = 15:9! 15 − 10 = 5 bólek = 15 ⇒ 1 bólek = 3!",
+              "uz": "10:4 → 15:9! 5 qism = 15 ⇒ 1 qism = 3!",
+              "ru": "10:4 → 15:9! Изменение 5 частей = 15 ⇒ 1 часть = 3!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "5:2 → 10:4 (Diff=6)",
+              "5:3 → 15:9 (Diff=6)",
+              "5 bólek = 15 ⇒ 1 bólek = 3"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Basında A sanı neshege teń edi?",
+                "uz": "Dastlab A nechaga teng edi?",
+                "ru": "Чему было равно A в начале?"
+              },
+              "expectedAnswer": 30,
+              "feedbackCorrect": {
+                "kaa": "Durıs! A = 30, B = 12 (30+15=45, 12+15=27 ⇒ 45:27 = 5:3!).",
+                "uz": "To‘g‘ri! A = 30.",
+                "ru": "Верно! A = 30."
+              },
+              "feedbackHint": {
+                "kaa": "10 × 3 = ?",
+                "uz": "10 × 3 = ?",
+                "ru": "10 × 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "30:12 = 5:2 hám 45:27 = 5:3 bolıwın kórsetiń.",
+            "uz": "30:12 dan 45:27 ga o‘tishni tekshiring.",
+            "ru": "Проверьте: 30:12=5:2 и (30+15):(12+15)=45:27=5:3."
+          },
+          "expectedStudentAction": {
+            "kaa": "30 sanın kiritadi.",
+            "uz": "30 ni kiritadi.",
+            "ru": "Вводят 30."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S15",
+          "order": 15,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              72,
+              81
+            ],
+            "pdfPages1Based": [
+              76,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv laboratoriya: Úsh invarianttı salıstırıń!",
+              "uz": "Interaktiv model: Uchala invariantni solishtiring",
+              "ru": "Интерактивная лаборатория: переключение всех 3 инвариантов"
+            },
+            "prompt": {
+              "kaa": "«Mısal» diziminen úsh invariant túrin almastırıp, bóleklerdiń EÚE arqalı teńlesiwin hám qádemlerdi izertleń.",
+              "uz": "«Misol» ro‘yxatidan uchala invariantni almashtirib, EKUK tenglashuvini tekshiring.",
+              "ru": "Переключайте три пресета, сравнивая, как выравнивается постоянная величина, сумма или разность."
+            },
+            "companionSpeech": {
+              "kaa": "Hár túrde qaysı san teńlestirilip atırǵanına dıqqat awdarıń!",
+              "uz": "Har bir turda qaysi ustun tenglashtirilayotganini kuzating!",
+              "ru": "Обратите внимание, что именно уравнивает НОК в каждом режиме!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "1. Single Constant | 2. Constant Sum | 3. Constant Diff"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "single_constant",
+              "presets": [
+                {
+                  "label": {
+                    "kaa": "1. B ózgermeydi (3:4 → 5:2, +14)",
+                    "uz": "1. B o‘zgarmas (3:4 → 5:2, +14)",
+                    "ru": "1. B постоянно (3:4 → 5:2, +14)"
+                  },
+                  "mode": "single_constant",
+                  "a1": 3,
+                  "b1": 4,
+                  "a2": 5,
+                  "b2": 2,
+                  "delta": 14,
+                  "keepSide": "B"
+                },
+                {
+                  "label": {
+                    "kaa": "2. Qosındı ózgermeydi (3:2 → 4:5, -14)",
+                    "uz": "2. Yig‘indi o‘zgarmas (3:2 → 4:5, -14)",
+                    "ru": "2. Сумма постоянна (3:2 → 4:5, -14)"
+                  },
+                  "mode": "constant_sum",
+                  "a1": 3,
+                  "b1": 2,
+                  "a2": 4,
+                  "b2": 5,
+                  "delta": -14
+                },
+                {
+                  "label": {
+                    "kaa": "3. Ayırma ózgermeydi (5:2 → 5:3, +15)",
+                    "uz": "3. Ayirma o‘zgarmas (5:2 → 5:3, +15)",
+                    "ru": "3. Разность постоянна (5:2 → 5:3, +15)"
+                  },
+                  "mode": "constant_difference",
+                  "a1": 5,
+                  "b1": 2,
+                  "a2": 5,
+                  "b2": 3,
+                  "delta": 15
+                }
+              ],
+              "allowModeSwitch": true,
+              "allowCustomInputs": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqiwshılar ózleri sanlardı ózgertip, qáte shart qoyılǵanda model qalay eskertetuǵının sınap kórsin.",
+            "uz": "O‘quvchilar noto‘g‘ri o‘zgarish kiritib model xabarini ko‘rsin.",
+            "ru": "Покажите и реакцию модели на математически невозможный сдвиг."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úsh presetti de izertleydi.",
+            "uz": "Uchala presetni o‘rganadi.",
+            "ru": "Исследуют все три инварианта."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S16",
+          "order": 16,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              74,
+              80
+            ],
+            "pdfPages1Based": [
+              78,
+              84
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Klassifikaciya: Bul máselede NE ózgermeydi?",
+              "uz": "Tasniflash: Bu masalada nima o‘zgarmaydi?",
+              "ru": "Классификация: определите тип инварианта"
+            },
+            "prompt": {
+              "kaa": "Qoraptaǵı almalar hám mandarińler 4 : 5 edi. Ekewinen de 8 danalıq jemis jegennen keyin qatnas 2 : 3 boldı. Bul qaysı invariantqa kiredi?",
+              "uz": "Savatdagi olma va mandarinlar 4 : 5 edi. Ikkalasidan ham 8 tadan yeyilgach 2 : 3 bo‘ldi. Qaysi invariant o‘zgarmas?",
+              "ru": "Яблоки и мандарины 4 : 5. Съели по 8 каждого — стало 2 : 3. Какой здесь инвариант?"
+            },
+            "companionSpeech": {
+              "kaa": "Ekewinen de BIRDEY 8 alınsa, olardıń ayırması ózgermeydi!",
+              "uz": "Ikkalasidan teng 8 ta olinsa ayirma o‘zgarmaydi!",
+              "ru": "Вычитание одинакового числа −8 оставляет неизменной разность!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "(A − 8) − (B − 8) = A − B  ⇒  Ózgermeytuǵın ayırma"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Durıs invarianttı tańlań:",
+                "uz": "To‘g‘ri invariantni tanlang:",
+                "ru": "Выберите верный инвариант:"
+              },
+              "options": [
+                {
+                  "kaa": "Ózgermeytuǵın ayırma",
+                  "uz": "O‘zgarmas ayirma",
+                  "ru": "Постоянная разность"
+                },
+                {
+                  "kaa": "Ózgermeytuǵın qosındı",
+                  "uz": "O‘zgarmas yig‘indi",
+                  "ru": "Постоянная сумма"
+                },
+                {
+                  "kaa": "Tek almalar ózgermeydi",
+                  "uz": "Faqat olmalar o‘zgarmas",
+                  "ru": "Неизменно только число яблок"
+                }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Ekewinen teń alınsa ayırma ózgermeydi.",
+                "uz": "To‘g‘ri! O‘zgarmas ayirma.",
+                "ru": "Верно! Постоянная разность."
+              },
+              "feedbackHint": {
+                "kaa": "Qosındı 16 ǵa kemeydi, birewi de turaqlı emes — ayırmanı tekseriń!",
+                "uz": "Yig‘indi 16 ga kamaydi!",
+                "ru": "Сумма уменьшилась на 16, проверьте разность!"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Invarianttı durıs anıqlaw — sheshimdi tabıwdıń 80% i ekenin atap ótiń.",
+            "uz": "Invariantni to‘g‘ri aniqlash muhimligini ta’kidlang.",
+            "ru": "Подчеркните: неверный инвариант даёт неверное уравнение."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ózgermeytuǵın ayırmanı tańlaydı.",
+            "uz": "O‘zgarmas ayirmani tanlaydi.",
+            "ru": "Выбирают постоянную разность."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S17",
+          "order": 17,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              76,
+              80
+            ],
+            "pdfPages1Based": [
+              80,
+              84
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ámeliy másele: Qayta salıstırıw (Ishki ótkeriw)",
+              "uz": "Amaliy mashq: Ichki ko‘chirish",
+              "ru": "Практика: внутреннее перемещение"
+            },
+            "prompt": {
+              "kaa": "Eki bólmektegi studentler 7 : 5 qatnasında edi. 1-bólmekten 2-bólmekke 15 student ótkennen keyin qatnas 4 : 5 boldı! Eki bólmekte jámi neshe student bar?",
+              "uz": "1- va 2-guruh 7 : 5 edi. 1-guruhdan 2-guruhga 15 kishi o‘tgach 4 : 5 bo‘ldi! Jami nechta talaba bor?",
+              "ru": "В двух группах студенты в отношении 7 : 5. 15 человек перешли из 1-й во 2-ю — стало 4 : 5. Сколько всего студентов?"
+            },
+            "companionSpeech": {
+              "kaa": "7+5 = 12, 4+5 = 9 ⇒ EÚE(12, 9) = 36!",
+              "uz": "EKUK(12, 9) = 36! 7:5 = 21:15; 4:5 = 16:20!",
+              "ru": "НОК(12, 9) = 36! 21:15 → 16:20 ⇒ 21 − 16 = 5 частей = 15!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Sum = 36: 21:15 → 16:20",
+              "5 bólek = 15 ⇒ 1 bólek = 3",
+              "Jámi = 36 × 3 = 108"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Jámi studentler sanın kiritiń:",
+                "uz": "Jami talabalar sonini kiriting:",
+                "ru": "Всего студентов:"
+              },
+              "expectedAnswer": 108,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 108 student (63 hám 45 → 48 hám 60 = 4:5).",
+                "uz": "To‘g‘ri! 108.",
+                "ru": "Верно! 108."
+              },
+              "feedbackHint": {
+                "kaa": "36 × 3 = ?",
+                "uz": "36 × 3 = ?",
+                "ru": "36 × 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "63−15 = 48 hám 45+15 = 60, 48:60 = 4:5 tekseriwin jasattırıń.",
+            "uz": "63:45=7:5 va 48:60=4:5 tekshiruvini ko‘rsating.",
+            "ru": "Проверьте 63−15=48 и 45+15=60."
+          },
+          "expectedStudentAction": {
+            "kaa": "108 sanın kiritadi.",
+            "uz": "108 ni kiritadi.",
+            "ru": "Вводят 108."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S18",
+          "order": 18,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              79,
+              81
+            ],
+            "pdfPages1Based": [
+              83,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ámeliy másele: Jıllar ótkennen keyingi jas",
+              "uz": "Amaliy mashq: Yoshlar nisbati",
+              "ru": "Практика: возраст через несколько лет"
+            },
+            "prompt": {
+              "kaa": "Apanıń jası inisiniń jasınan 5 : 2 qatnasında. 6 jıl ótkennen keyin qatnas 7 : 4 boldı! Házir apa neshe jasta?",
+              "uz": "Opa va ukasining yoshlari 5 : 2 nisbatda. 6 yildan keyin 7 : 4 bo‘ladi. Hozir opa necha yoshda?",
+              "ru": "Возраст сестры и брата 5 : 2. Через 6 лет станет 7 : 4. Сколько лет сестре сейчас?"
+            },
+            "companionSpeech": {
+              "kaa": "5−2 = 3 hám 7−4 = 3 (teń ayırma)! 7 − 5 = 2 bólek = 6 jıl ⇒ 1 bólek = 3 jıl!",
+              "uz": "Farq 3 = 3! 2 qism = 6 yil ⇒ 1 qism = 3 yil!",
+              "ru": "Разность 3 = 3! 2 части = 6 лет ⇒ 1 часть = 3 года!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Diff = 3: 5:2 → 7:4",
+              "2 bólek = 6 ⇒ 1 bólek = 3",
+              "Apa = 5 × 3 = 15 jıl"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Apanıń házirgi jasın kiritiń:",
+                "uz": "Opaning hozirgi yoshini kiriting:",
+                "ru": "Возраст сестры сейчас:"
+              },
+              "expectedAnswer": 15,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Apa 15 jasta, inisi 6 jasta (6 jıldan keyin 21:12 = 7:4).",
+                "uz": "To‘g‘ri! 15 yosh.",
+                "ru": "Верно! 15 лет."
+              },
+              "feedbackHint": {
+                "kaa": "5 × 3 = ?",
+                "uz": "5 × 3 = ?",
+                "ru": "5 × 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "15+6=21 hám 6+6=12, 21:12=7:4 ekenin kórsetiń.",
+            "uz": "15+6=21 va 6+6=12 ni tekshiring.",
+            "ru": "Проверьте: (15+6):(6+6) = 21:12 = 7:4."
+          },
+          "expectedStudentAction": {
+            "kaa": "15 sanın kiritadi.",
+            "uz": "15 ni kiritadi.",
+            "ru": "Вводят 15."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S19",
+          "order": 19,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              76,
+              81
+            ],
+            "pdfPages1Based": [
+              80,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qáte tuzagı: Qáte invarianttı tańlaw",
+              "uz": "Xato tuzog‘i: Noto‘g‘ri invariantni qo‘llash",
+              "ru": "Анализ ошибки: нельзя применять чужой инвариант!"
+            },
+            "prompt": {
+              "kaa": "A:B = 2:3 bolıp, ekewinen de 10 nan alınsa, ne ushın «qosındı ózgermeydi» qaǵıydasın qollanıwǵa BOLMAYDÍ?",
+              "uz": "A:B = 2:3 dan ikkalasidan ham 10 tadan olinsa, nima uchun «yig‘indi o‘zgarmas» usulini ishlatib BO‘LMAYDI?",
+              "ru": "Если из обоих чисел вычли по 10, почему НЕЛЬЗЯ уравнивать сумму (A + B)?"
+            },
+            "companionSpeech": {
+              "kaa": "Jámi muǵdar 20 ǵa kemeydi, sol sebep qosındı saqlanbaydı — tek AYÍRMA saqlanadı!",
+              "uz": "Jami 20 ga kamaydi, faqat AYIRMA saqlanadi!",
+              "ru": "Сумма уменьшилась на 20, зато разность сохранилась!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "(A−k) + (B−k) = A + B − 2k ≠ A + B",
+              "(A−k) − (B−k) = A − B (const)"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Qaysı jaǵdayda ǵana QOSÍNDÍ (A+B) ózgermeydi?",
+                "uz": "Faqat qaysi holatda YIG‘INDI (A+B) o‘zgarmas qoladi?",
+                "ru": "В каком случае сохраняется именно СУММА (A + B)?"
+              },
+              "options": [
+                {
+                  "kaa": "Birewinen ekinshisine ishki ótkerilgende",
+                  "uz": "Biridan ikkinchisiga ichki o‘tkazilganda",
+                  "ru": "При перекладывании из одного в другое"
+                },
+                {
+                  "kaa": "Ekewine de +10 qosılǵanda",
+                  "uz": "Ikkalasiga ham +10 qo‘shilganda",
+                  "ru": "При прибавлении +10 к обоим"
+                },
+                {
+                  "kaa": "Tek A ǵa +10 qosılǵanda",
+                  "uz": "Faqat A ga +10 qo‘shilganda",
+                  "ru": "При увеличении только A на +10"
+                }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Ishki ótkeriwde sırtqı qosıw-alıw joq, sol sebep A+B turaqlı.",
+                "uz": "To‘g‘ri! Ichki o‘tkazishda yig‘indi o‘zgarmaydi.",
+                "ru": "Верно! При внутреннем переливании или перекладывании."
+              },
+              "feedbackHint": {
+                "kaa": "Qaysı ámelde pútin sırtqa shıqpaydı?",
+                "uz": "Qaysi holatda jami o‘zgarmaydi?",
+                "ru": "Где общее количество никуда не уходит и не добавляется?"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Har úsh invarianttıń óz matematikalıq tiykarı bar ekenin túsindiriń.",
+            "uz": "Har bir invariantning matematik sababini ko‘rsating.",
+            "ru": "Закрепите логическое обоснование выбора инварианта."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ishki ótkeriw variantın tańlaydı.",
+            "uz": "Ichki o‘tkazishni tanlaydi.",
+            "ru": "Выбирают внутренний перенос."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S20",
+          "order": 20,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              80,
+              82
+            ],
+            "pdfPages1Based": [
+              84,
+              86
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qosımsha másele: Assimmetriyalı ózgeris",
+              "uz": "Qo‘shimcha masala: Assimetrik o‘zgarish",
+              "ru": "Творческая задача: неравное изменение"
+            },
+            "prompt": {
+              "kaa": "Kafeteryada shokoladlı hám qaymaqlı tortlardıń qatnası 3 : 1 edi. Házir 18 shokoladlı hám 2 qaymaqlı tort satılǵannan keyin qatnas 2 : 1 boldı! Basında neshe shokoladlı tort bar edi?",
+              "uz": "Shokoladli va qaymoqli tortlar 3 : 1 edi. 18 ta shokoladli va 2 ta qaymoqli tort sotilgach nisbat 2 : 1 bo‘ldi! Boshida nechta shokoladli tort bor edi?",
+              "ru": "Шоколадных и сливочных тортов 3 : 1. Продали 18 шоколадных и 2 сливочных — стало 2 : 1. Сколько шоколадных было в начале?"
+            },
+            "companionSpeech": {
+              "kaa": "«Qaymaqlı»dan 1 bólek = x desem, Shokoladlı = 3x! Endi 3x − 18 = 2(x − 2)!",
+              "uz": "Qaymoqli = x, Shokoladli = 3x! 3x − 18 = 2(x − 2)!",
+              "ru": "Если сливочных x, то шоколадных 3x. Уравнение: 3x − 18 = 2(x − 2)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Shokolad = 3x,  Qaymaq = x",
+              "3x − 18 = 2(x − 2) = 2x − 4",
+              "x = 14 ⇒ 3x = 42"
+            ]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "3x − 18 = 2x − 4",
+              "explanation": {
+                "kaa": "Qalǵan shokoladlı qalǵan qaymaqlıdan 2 ese kóp.",
+                "uz": "Qolgan shokoladli qolgan qaymoqlidan 2 marta ko‘p.",
+                "ru": "Оставшихся шоколадных вдвое больше оставшихся сливочных."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "x = 14  ⇒  Shokoladlı = 42",
+              "explanation": {
+                "kaa": "Tekseriw: 42−18 = 24, 14−2 = 12; 24:12 = 2:1!",
+                "uz": "Tekshirish: 42−18=24, 14−2=12; 24:12 = 2:1!",
+                "ru": "Проверка: 24 : 12 = 2 : 1!"
+              }
+            }
+          ],
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Basındaǵı shokoladlı tortlar sanın kiritiń:",
+                "uz": "Dastlabki shokoladli tortlar sonini kiriting:",
+                "ru": "Сколько шоколадных тортов было в начале?"
+              },
+              "expectedAnswer": 42,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 42 tort (hám 14 qaymaqlı).",
+                "uz": "Barakalla! 42 ta.",
+                "ru": "Отлично! 42 торта."
+              },
+              "feedbackHint": {
+                "kaa": "1 bólek x = 14, al shokoladlı 3x = ?",
+                "uz": "3 × 14 = ?",
+                "ru": "3 × 14."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1-baptaǵı teńleme menen 3-bap qatnasın birlestiriwshi assimmetriyalı máseleni kórsetiń!",
+            "uz": "1-bobdagi tenglama usuli bilan assimetrik muammoni bog‘lang.",
+            "ru": "Покажите связь алгебраических уравнений Главы 1 с асимметричным изменением."
+          },
+          "expectedStudentAction": {
+            "kaa": "42 sanın kiritadi.",
+            "uz": "42 ni kiritadi.",
+            "ru": "Вводят 42."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S21",
+          "order": 21,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              81,
+              82
+            ],
+            "pdfPages1Based": [
+              85,
+              86
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Assimmetriyalı ózgeristiń bar modeli (3x vs x)",
+              "uz": "Assimetrik o‘zgarishning kesma modeli",
+              "ru": "Ленточная модель для разного изменения величин"
+            },
+            "prompt": {
+              "kaa": "Qaymaqlı 1 bólekten 2 alınsa, onıń 2 esesi 2 bólekten 4 alıwǵa teń! Usı 2 bólek + 4 = 3 bólek − 18 ⇒ 1 bólek = 14.",
+              "uz": "Qaymoqlining (x−2) ni 2 ga ko‘paytirsa (2x−4) chiqadi. Bar modelida farq 14 ekanini ko‘ring!",
+              "ru": "На ленточной схеме видно: удвоенный остаток сливочных 2x − 4 равен 3x − 18."
+            },
+            "companionSpeech": {
+              "kaa": "Kesindi menen algebralıq teńleme birdey juwap beredi!",
+              "uz": "Kesma va tenglama ayni bir javobni beradi!",
+              "ru": "Схема и уравнение подтверждают друг друга!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3x − 18 = 2x − 4  ⇒  x = 18 − 4 = 14"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "before_after",
+              "title": {
+                "kaa": "Shokolad (42) − 18 = 24  |  Qaymaq (14) − 2 = 12",
+                "uz": "Shokolad (42) − 18 = 24  |  Qaymoq (14) − 2 = 12",
+                "ru": "Шоколад (42) − 18 = 24  |  Сливки (14) − 2 = 12"
+              },
+              "bars": [
+                {
+                  "id": "choc",
+                  "label": {
+                    "kaa": "Shokolad (3x)",
+                    "uz": "Shokolad (3x)",
+                    "ru": "Шоколад (3x)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Qalǵan 24 (2y)",
+                        "uz": "Qolgan 24 (2y)",
+                        "ru": "Осталось 24 (2y)"
+                      },
+                      "weight": 24,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Satıldı 18",
+                        "uz": "Sotildi 18",
+                        "ru": "Продано 18"
+                      },
+                      "weight": 18,
+                      "tone": "slate"
+                    }
+                  ]
+                },
+                {
+                  "id": "cream",
+                  "label": {
+                    "kaa": "Qaymaq (x)",
+                    "uz": "Qaymoq (x)",
+                    "ru": "Сливки (x)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Qalǵan 12 (y)",
+                        "uz": "Qolgan 12 (y)",
+                        "ru": "Осталось 12 (y)"
+                      },
+                      "weight": 12,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Satıldı 2",
+                        "uz": "Sotildi 2",
+                        "ru": "Продано 2"
+                      },
+                      "weight": 2,
+                      "unknown": true,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Kesindiden 24:12 = 2:1 hám 42:14 = 3:1 ekenin kórsetiń.",
+            "uz": "42:14=3:1 va 24:12=2:1 ni diagrammada ko‘rsating.",
+            "ru": "Покажите оба отношения на схеме."
+          },
+          "expectedStudentAction": {
+            "kaa": "42 hám 14 mánislerin tekseredi.",
+            "uz": "42 va 14 ni tekshiradi.",
+            "ru": "Проверяют диаграмму."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S22",
+          "order": 22,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              75,
+              81
+            ],
+            "pdfPages1Based": [
+              79,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Jup penen islew: B ózgermeytuǵın úsh qatnas",
+              "uz": "Juftlikda ishlang: Aralash invariantlar",
+              "ru": "Работа в паре: определите и решите"
+            },
+            "prompt": {
+              "kaa": "1) Sport zalında uldar : qızlar = 4 : 3. 10 ul kelgennen keyin qatnas 2 : 1 boldı. Qızlar neshew?\n2) Eki avtobusda 4 : 5 jolawshı bar. 2-avtobusdan 1-sine 6 adam ótkende teńlesti (1:1). Jámi neshe jolawshı?",
+              "uz": "1) O‘g‘il : qiz = 4 : 3. 10 o‘g‘il kelgach 2 : 1 bo‘ldi. Qizlar nechta?\n2) 4 : 5 nisbatda yo‘lovchidan 6 kishi o‘tkazilgach 1 : 1 bo‘ldi. Jami nechta?",
+              "ru": "1) Мальчики : девочки = 4 : 3. Пришли 10 мальчиков — стало 2 : 1. Сколько девочек?\n2) В двух автобусах 4 : 5. Из 2-го в 1-й пересели 6 человек — стало 1 : 1. Сколько всего?"
+            },
+            "companionSpeech": {
+              "kaa": "1) 4:3 → 6:3 (2 bólek = 10 ⇒ qızlar 15).\n2) 4:5 (sum 9) → 1:1 = 4,5:4,5? 2 ge kóbeytiń: 8:10 → 9:9!",
+              "uz": "1) 6 − 4 = 2 qism = 10 ⇒ qizlar 15.\n2) 8:10 → 9:9 ⇒ 1 qism = 6 ⇒ jami 18 × 6!",
+              "ru": "1) 6:3 − 4:3 = 2 части = 10 ⇒ 15 девочек.\n2) 8:10 → 9:9 ⇒ 1 часть = 6 ⇒ всего 108!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "1) Qızlar = 15",
+              "2) Jámi = 18 × 6 = 108"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Zalda neshe qız bar?",
+                "uz": "1) Qizlar soni:",
+                "ru": "1) Сколько девочек?"
+              },
+              "expectedAnswer": 15,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 15 qız (20+10 = 30, 30:15 = 2:1).",
+                "uz": "To‘g‘ri! 15.",
+                "ru": "Верно! 15."
+              },
+              "feedbackHint": {
+                "kaa": "4:3 → 6:3 ⇒ 2 bólek = 10 ⇒ 3 × 5 = ?",
+                "uz": "3 × 5 = ?",
+                "ru": "3 × 5."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Eki avtobusda jámi neshe jolawshı?",
+                "uz": "2) Jami yo‘lovchilar soni:",
+                "ru": "2) Всего пассажиров?"
+              },
+              "expectedAnswer": 108,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 108 (48 hám 60 → 54 hám 54).",
+                "uz": "Barakalla! 108.",
+                "ru": "Отлично! 108."
+              },
+              "feedbackHint": {
+                "kaa": "EÚE(9, 2) = 18 ⇒ 8:10 → 9:9 ⇒ 18 × 6 = ?",
+                "uz": "18 × 6 = ?",
+                "ru": "18 × 6."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eki hár túrli invariant (B const hám A+B const) máselelerin salıstırıń.",
+            "uz": "Ikki xil invariantni taqqoslang.",
+            "ru": "Сравните 1-й и 2-й инварианты в одной паре заданий."
+          },
+          "expectedStudentAction": {
+            "kaa": "15 hám 108 sanların kiritadi.",
+            "uz": "15 va 108 ni kiritadi.",
+            "ru": "Вводят 15 и 108."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S23",
+          "order": 23,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              80,
+              81
+            ],
+            "pdfPages1Based": [
+              84,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe sheshiw: Úsh invarianttan birewi",
+              "uz": "Mustaqil masala",
+              "ru": "Самостоятельная работа"
+            },
+            "prompt": {
+              "kaa": "Kóp jıllıq eksponatlar: muzeydiń 1- hám 2-zallarında súwretler 2 : 7 qatnasında. Hár eki zalǵa da 18 jańa súwret qoyılǵannan keyin qatnas 1 : 2 boldı! Házir 1-zalda neshe súwret bar?",
+              "uz": "Ikki zalda rasmlar 2 : 7 edi. Ikkala zalga ham 18 tadan rasm qo‘yilgach 1 : 2 bo‘ldi! Hozir (keyin) 1-zalda nechta rasm bor?",
+              "ru": "Картины в двух залах 2 : 7. В каждый зал добавили по 18 картин — стало 1 : 2! Сколько картин СТАЛО в 1-м зале?"
+            },
+            "companionSpeech": {
+              "kaa": "Ayırma = 7 − 2 = 5! 1:2 = 5:10! 5 − 2 = 3 bólek = 18 ⇒ 1 bólek = 6!",
+              "uz": "Farq 5! 1:2 = 5:10! 5 − 2 = 3 qism = 18 ⇒ 1 qism = 6!",
+              "ru": "Разность 5! 1:2 = 5:10! 5 − 2 = 3 части = 18 ⇒ 1 часть = 6!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Diff = 5: 2:7 → 5:10",
+              "3 bólek = 18 ⇒ 1 bólek = 6",
+              "Keyin 1-zal = 5 × 6 = 30"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Keyin (házir) 1-zalda neshe súwret bar?",
+                "uz": "Hozir (qo‘yilgach) 1-zalda nechta rasm bor?",
+                "ru": "Сколько картин СТАЛО в 1-м зале?"
+              },
+              "expectedAnswer": 30,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Basında 12, keyin 12 + 18 = 30 (hám 2-zalda 42 + 18 = 60 → 30:60 = 1:2!).",
+                "uz": "To‘g‘ri! 30 ta.",
+                "ru": "Верно! 30 картин."
+              },
+              "feedbackHint": {
+                "kaa": "Sorawda «keyin» soralǵan: 5 × 6 = ?",
+                "uz": "5 × 6 = ?",
+                "ru": "5 × 6."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Basında 12 (2×6), keyin 30 (5×6) ekenin ajıratıwdı eskertip ótiń.",
+            "uz": "Dastlabki (12) va keyingi (30) sonlarni farqlang.",
+            "ru": "Обратите внимание: спрашивается «стало» (5 × 6 = 30)."
+          },
+          "expectedStudentAction": {
+            "kaa": "30 sanın kiritadi.",
+            "uz": "30 ni kiritadi.",
+            "ru": "Вводят 30."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S24",
+          "order": 24,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              80,
+              81
+            ],
+            "pdfPages1Based": [
+              84,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Aralas soraw: Tekseriw!",
+              "uz": "Yakuniy mashq",
+              "ru": "Проверочная задача"
+            },
+            "prompt": {
+              "kaa": "Kitapxanada ádebiy hám ilimiy kitaplar 5 : 3 qatnasında. 24 jańa ilimiy kitap ákelingennen keyin qatnas 5 : 4 boldı. Kitapxanada barlıǵı neshe ádebiy kitap bar?",
+              "uz": "Adabiy va ilmiy kitoblar 5 : 3 edi. 24 ta ilmiy kitob keltirilgach 5 : 4 bo‘ldi. Nechta adabiy kitob bor?",
+              "ru": "Художественные и научные книги 5 : 3. Привезли 24 научные — стало 5 : 4. Сколько художественных книг?"
+            },
+            "companionSpeech": {
+              "kaa": "Ádebiy kitaplar (5) ózgermedi! 4 − 3 = 1 bólek = 24!",
+              "uz": "Adabiy kitoblar 5 = 5! 1 qism = 24!",
+              "ru": "Художественные (5) не изменились! 4 − 3 = 1 часть = 24!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "5:3 → 5:4 (1 bólek = 24)",
+              "5 × 24 = 120"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Ádebiy kitaplar sanın kiritiń:",
+                "uz": "Adabiy kitoblar sonini kiriting:",
+                "ru": "Сколько художественных книг?"
+              },
+              "expectedAnswer": 120,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 120 ádebiy kitap.",
+                "uz": "To‘g‘ri! 120 ta.",
+                "ru": "Верно! 120 книг."
+              },
+              "feedbackHint": {
+                "kaa": "5 × 24 = ?",
+                "uz": "5 × 24 = ?",
+                "ru": "5 × 24."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "120:72 = 5:3 hám 120:96 = 5:4 teńliklerin tekseriń.",
+            "uz": "120:72 = 5:3 va 120:96 = 5:4 ni tekshiring.",
+            "ru": "Проверьте: 120:72 = 5:3 и 120:96 = 5:4."
+          },
+          "expectedStudentAction": {
+            "kaa": "120 sanın kiritadi.",
+            "uz": "120 ni kiritadi.",
+            "ru": "Вводят 120."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S25",
+          "order": 25,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              72,
+              81
+            ],
+            "pdfPages1Based": [
+              76,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Bilimdi tekseriw hám modul baylanısları",
+              "uz": "Bilimni tekshirish va modul integratsiyalari",
+              "ru": "Контрольный тест и модули платформы"
+            },
+            "prompt": {
+              "kaa": "A : B = 3 : 5 bolıp, A ǵa 12 qosılǵanda (B ózgermey) qatnas 9 : 10 bolsa, B neshege teń? Sonday-aq LAB-017/LAB-018/QR-009/QR-045 hám KAADoska arqalı qaytıw bannerin sınań.",
+              "uz": "A:B = 3:5, A ga 12 qo‘shilgach 9:10 bo‘ldi (B o‘zgarmas). B ni toping va modullarni sinab ko‘ring.",
+              "ru": "A:B = 3:5, к A прибавили 12 (B не менялось) — стало 9:10. Найдите B."
+            },
+            "companionSpeech": {
+              "kaa": "3:5 = 6:10; 9 − 6 = 3 bólek = 12 ⇒ 1 bólek = 4 ⇒ B = 40!",
+              "uz": "6:10 → 9:10 ⇒ 3 qism = 12 ⇒ B = 40!",
+              "ru": "6:10 → 9:10 ⇒ 3 части = 12 ⇒ B = 40!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3:5 = 6:10 → 9:10",
+              "B = 10 × 4 = 40"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "B sanınıń mánisin tańlań:",
+                "uz": "B ning qiymatini tanlang:",
+                "ru": "Выберите значение B:"
+              },
+              "options": [
+                {
+                  "kaa": "40",
+                  "uz": "40",
+                  "ru": "40"
+                },
+                {
+                  "kaa": "24",
+                  "uz": "24",
+                  "ru": "24"
+                },
+                {
+                  "kaa": "36",
+                  "uz": "36",
+                  "ru": "36"
+                }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! B = 40 (A 24 ten 36 ǵa arttı).",
+                "uz": "To‘g‘ri! B = 40.",
+                "ru": "Верно! B = 40."
+              },
+              "feedbackHint": {
+                "kaa": "B nı EÚE(5, 10) = 10 ǵa teńlestiriń.",
+                "uz": "B ni 10 ga tenglashtiring.",
+                "ru": "Уравняйте B до 10."
+              }
+            }
+          ],
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-017",
+              "availability": "active",
+              "label": {
+                "kaa": "KAALab: LAB-017 ashıw",
+                "uz": "KAALab: LAB-017 ochish",
+                "ru": "KAALab: открыть LAB-017"
+              }
+            },
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-018",
+              "availability": "active",
+              "label": {
+                "kaa": "KAALab: LAB-018 ashıw",
+                "uz": "KAALab: LAB-018 ochish",
+                "ru": "KAALab: открыть LAB-018"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-009",
+                "uz": "KAAQural: QR-009",
+                "ru": "KAAQural: QR-009"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-045",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-045",
+                "uz": "KAAQural: QR-045",
+                "ru": "KAAQural: QR-045"
+              }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-RATIO-INVARIANT",
+              "availability": "active",
+              "label": {
+                "kaa": "KAADoskaǵa jiberiw",
+                "uz": "KAADoska ga yuborish",
+                "ru": "Отправить в KAADoska"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "LAB-017/018 hám KAAQural QR-009/045 penen islesip, qaytıw túymesin tekseriń.",
+            "uz": "Modullardan qaytish bannerini tekshiring.",
+            "ru": "Проверьте переходы в LAB-017, LAB-018, KAAQural и KAADoska."
+          },
+          "expectedStudentAction": {
+            "kaa": "40 variantın tańlaydı hám bridge túymelerin sınaydı.",
+            "uz": "40 ni tanlaydi.",
+            "ru": "Выбирают 40."
+          }
+        },
+        {
+          "slideId": "G06-P01-C03-P072-S26",
+          "order": 26,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              72,
+              81
+            ],
+            "pdfPages1Based": [
+              76,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "3-bap juwmaǵı: Qatnaslar tolıq tamamlandı!",
+              "uz": "3-bob yakuni: Nisbatlar mavzusi tugallandi!",
+              "ru": "Итоги Главы 3: Отношения!"
+            },
+            "prompt": {
+              "kaa": "Siz 6-klass 3-babınıń barlıq tórt temasın úyrendińiz! Aldındaǵı 4-bap «Payızlar»ǵa ótiwden aldın úsh invarianttı eske túsiriń:",
+              "uz": "Siz 6-sinf 3-bobining barcha 4 ta temasini yakunladingiz! 4-bob «Foizlar»ga o‘tishdan oldin asosiy xulosalarni ko‘rib chiqing:",
+              "ru": "Вы прошли все 4 урока Главы 3! Закрепим три главных правила:"
+            },
+            "bullets": {
+              "kaa": [
+                "Qatnas ↔ bólshek: a:b = a/b hám bólimge (a+b) qatnas — 3-bap tiykarı",
+                "Ortaq muǵdardıń EÚE si arqalı A:B:C úsh muǵdarlı qatnasın dúziw",
+                "Ózgeriwsheń qatnaslarda Birden-bir turaqlı, Qosındı turaqlı hám Ayırma turaqlı invariantların ajıratıw"
+              ],
+              "uz": [
+                "Nisbat ↔ kasr a:b = a/b va birliklarni keltirish",
+                "Umumiy had EKUKi orqali A:B:C ni qurish",
+                "O‘zgaruvchan nisbatlarda 3 invariantni aniq farqlash"
+              ],
+              "ru": [
+                "Отношение ↔ дробь a:b = a/b и приведение единиц",
+                "Объединение в A:B:C через НОК общего звена",
+                "Различение 3 инвариантов «Было / Стало»"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi 4-bapta qatnaslardı 100 bólekke — Payızlarǵa aylandıramız!",
+              "uz": "Keyingi 4-bobda Foizlarni o‘rganamiz!",
+              "ru": "В следующей Главе 4 применим эти идеи к Процентам!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "B = const   |   A + B = const   |   |A − B| = const"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "3-bap barlıq 4 temasın nátiyjeli tamamlaǵanı ushın oqiwshılardı xoshametleń.",
+            "uz": "3-bob yakunini nishonlang va 4-bobga kirish qiling.",
+            "ru": "Поздравьте класс с завершением Главы 3."
+          },
+          "expectedStudentAction": {
+            "kaa": "Juwmaqtı oqıydı.",
+            "uz": "Xulosani ko‘radi.",
+            "ru": "Изучают итоги главы."
+          }
+        }
+      ]
+    }
+  ]
+}

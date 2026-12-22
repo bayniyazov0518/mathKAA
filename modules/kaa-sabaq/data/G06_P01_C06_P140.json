@@ -1,0 +1,1620 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "pilot_single_topic",
+  "grade": 6,
+  "part": 1,
+  "chapterId": "G06-P01-C06",
+  "chapterTitles": {
+    "kaa": "Dóńgelek hám sheńber",
+    "uz": "Doira va aylana",
+    "ru": "Круг и окружность"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P01-KAA-2024",
+    "uz": "TB-G06-P01-UZ-2024",
+    "ru": "TB-G06-P01-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P01-C06-P140",
+      "grade": 6,
+      "part": 1,
+      "chapterId": "G06-P01-C06",
+      "topicOrder": 3,
+      "titles": {
+        "kaa": "Yarım hám sherek dóńgelek perimetri",
+        "uz": "Yarim va chorak doira perimetri",
+        "ru": "Периметр полукруга и четверти круга"
+      },
+      "printedPages": [
+        140,
+        144
+      ],
+      "pdfPages1Based": [
+        144,
+        148
+      ],
+      "pdfPages0Based": [
+        143,
+        147
+      ],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Tek iymek doǵa uzınlıǵın jabıq yarım/sherek/3/4 dóńgelek perimetrinen ajıratıw",
+          "Perimetrge bárqulla tuwrı shegara sızıqların (+ d yamasa + 2r) qosıwdı umıtpaw",
+          "Yarım, sherek hám 3/4 dóńgelek hám birlestirilgen doǵa figuralarınıń perimetrin esaplaw"
+        ],
+        "uz": [
+          "Faqat egri yoy uzunligini yopiq yarim/chorak/3/4 doira perimetridan farqlash",
+          "Yopiq perimetrga doimo to‘g‘ri kesmalar (+ d yoki + 2r) ni qo‘shish",
+          "Yarim, chorak va 3/4 doiralar hamda tutash yoyli shakllar perimetrini hisoblash"
+        ],
+        "ru": [
+          "Отличать длину кривой дуги от полного периметра замкнутого полукруга, четверти и 3/4 круга",
+          "Всегда добавлять прямые отрезки границ (+ d или + 2r) при вычислении периметра сектора",
+          "Вычислять периметр полукруга, четверти круга, 3/4 круга и цепочек полуокружностей"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P01-C06-P140-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Yarım, sherek hám 3/4 dóńgelek perimetri",
+              "uz": "Yarim, chorak va 3/4 doira perimetri",
+              "ru": "Периметр полукруга, четверти и 3/4 круга"
+            },
+            "subheading": {
+              "kaa": "6-klass · 6-bap · Dóńgelek hám sheńber",
+              "uz": "6-sinf · 6-bob · Doira va aylana",
+              "ru": "6 класс · Глава 6 · Круг и окружность"
+            },
+            "prompt": {
+              "kaa": "Búgin eń kóp ushırasatuǵın qáteden qashıwdı úyrenemiz: jabıq yarım yamasa sherek dóńgelektiń perimetri tek iymek doǵadan ǵana turmaydı!",
+              "uz": "Bugun eng ko‘p uchraydigan xatodan qochamiz: yarim va chorak doira perimetri faqat yoydan iborat emas!",
+              "ru": "Сегодня разберёмся с главным секретом периметра неполного круга — не потеряем прямые края +2r!"
+            },
+            "bullets": {
+              "kaa": [
+                "P_yarım = (1/2)πd + d = πr + 2r",
+                "P_sherek = (1/4)(2πr) + 2r = (1/2)πr + 2r",
+                "P_3/4 = (3/4)(2πr) + 2r (jabıq kontur ushın + 2r shárt!)"
+              ],
+              "uz": [
+                "P_yarim = (1/2)πd + d = πr + 2r",
+                "P_chorak = (1/4)(2πr) + 2r",
+                "P_3/4 = (3/4)(2πr) + 2r (yopiq chegara uchun + 2r zarur!)"
+              ],
+              "ru": [
+                "P_полукруга = (1/2)πd + d = πr + 2r",
+                "P_четверти = (1/4)(2πr) + 2r",
+                "P_3/4 = (3/4)(2πr) + 2r (прямые радиусы входят в контур!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Perimetr — bul figuranıń átirapındaǵı BARLÍQ shegara boylap tolıq júrip shıǵıw!",
+              "uz": "Perimetr — bu shaklning BARCHA tashqi chegarasi bo‘ylab yurib chiqish!",
+              "ru": "Периметр — это полный обход замкнутой фигуры, включая ровные стороны среза!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P_yarım = πr + 2r",
+              "P_sherek = (1/2)πr + 2r",
+              "P_3/4 = (3/2)πr + 2r"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "Doǵa hám perimetr túsiniklerin bastan-aq salıstırıń.",
+            "uz": "Yoy va perimetr farqini boshidanoq ta’kidlang.",
+            "ru": "Сразу отделите длину открытой дуги от замкнутого периметра."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úsh formulanı dápterine jazadı.",
+            "uz": "Uchta formulani yozib oladi.",
+            "ru": "Записывают формулы с +d и +2r."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq jaǵday: Yarım dóńgelek baqtı qorshaw",
+              "uz": "Hayotiy vaziyat: Yarim doira bog‘ni o‘rash",
+              "ru": "Мотивация: ограда для полукруглого газона"
+            },
+            "prompt": {
+              "kaa": "Baq yarım dóńgelek formasında: onıń tuwrı tárepinde d = 14 m uzınlıqtaǵı jol bar, al ekinshi tárepi iymek doǵa. Baqtı tolıq qorshaw ushın tek iymek doǵanı ólshew jetkilikli me?",
+              "uz": "Bog‘ yarim doira shaklida: d = 14 m. Uni to‘liq o‘rash uchun faqat yoyni o‘lchash yetarlimi?",
+              "ru": "Клумба имеет форму полукруга диаметром d = 14 м. Хватит ли сетки длиной только в дугу (1/2 πd), чтобы полностью огородить её?"
+            },
+            "companionSpeech": {
+              "kaa": "Joq! Tuwrı diametr tárep ashıq qalıp ketedi! Oǵan jáne + 14 m (d = 2r) qosıw kerek!",
+              "uz": "Yo‘q! To‘g‘ri diametr tomoni ochiq qoladi! Unga + d = 14 m qo‘shish kerak!",
+              "ru": "Нет! Вдоль диаметра останется открытая сторона! Нужно прибавить прямую границу + 14 м!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Iymek doǵa: (1/2)×(22/7)×14 = 22 m",
+              "Tolıq qorshaw: 22 + 14 = 36 m ✅"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_perimeter",
+              "r": 7,
+              "theta": 180,
+              "piMode": "frac",
+              "measureScope": "closed",
+              "allowModeSwitch": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modelde «Tek iymek doǵa» hám «Jabıq figura perimetri (+ 2r)» túymelerin basıp sarı kesindiniń qosılıwın kórsetiń.",
+            "uz": "Tugma orqali sariq to‘g‘ri chiziq qo‘shilishini ko‘rsating.",
+            "ru": "Переключите режим дуги и замкнутого периметра: жёлтый отрезок 2r появляется на чертеже."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde 22 m hám 36 m ayırmashılıǵın kóredi.",
+            "uz": "22 va 36 farqini ko‘radi.",
+            "ru": "Сравнивают 22 м (дуга) и 36 м (периметр)."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Vizual qaǵıyda: Múyesh θ = 90°, 180°, 270°, 360°",
+              "uz": "Vizual qoida: θ = 90°, 180°, 270°, 360°",
+              "ru": "Наглядное правило: углы 90°, 180°, 270°, 360°"
+            },
+            "prompt": {
+              "kaa": "Modelde θ múyeshin awıstırıp baqlań: 90°, 180° hám 270° ta eki sarı radius (+ 2r) shegaraǵa kiredi! Al θ = 360° tolıq sheńber bolǵanda ishki kesilgen radius joq — tek 2πr!",
+              "uz": "Modelda burchakni o‘zgartiring: 90°, 180°, 270° da + 2r qo‘shiladi; 360° da esa ichki kesma yo‘q!",
+              "ru": "Переключайте угол θ: при 90°, 180° и 270° к дуге добавляются два радиуса (+2r), а при 360° разрез исчезает!"
+            },
+            "companionSpeech": {
+              "kaa": "θ = 0° bolsa 0, 0° < θ < 360° bolsa doǵa + 2r, al θ = 360° bolsa tek 2πr!",
+              "uz": "0° < θ < 360° bo‘lsa doimo yoy + 2r!",
+              "ru": "Для любого незамкнутого сектора от 0° до 360°: периметр = дуга + 2r!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P_sektor = (θ ÷ 360°) × 2πr + 2r   (0° < θ < 360°)",
+              "P_tolıq (360°) = 2πr"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_perimeter",
+              "r": 6,
+              "theta": 90,
+              "piMode": "exact",
+              "measureScope": "closed",
+              "allowModeSwitch": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Barlıq 6 múyesh túymesin (0°, 90°, 120°, 180°, 270°, 360°) sınap kórsetiń.",
+            "uz": "Barcha 6 burchak tugmalarini sinab ko‘rsating.",
+            "ru": "Нажмите все угловые кнопки, особенно 0°, 90°, 270°, 360°."
+          },
+          "expectedStudentAction": {
+            "kaa": "90° (3π + 12), 180° (6π + 12), 270° (9π + 12), 360° (12π) mánislerin tekseredi.",
+            "uz": "90°, 180°, 270°, 360° qiymatlarini ko‘radi.",
+            "ru": "Проверяют значения для 90°, 180°, 270° и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eki áhmiyetli formula: Yarım hám Sherek dóńgelek perimetri",
+              "uz": "Ikki asosiy formula: Yarim va Chorak doira perimetri",
+              "ru": "Формулы периметра полукруга и четверти круга"
+            },
+            "prompt": {
+              "kaa": "Esletpe: yarım dóńgelektiń perimetri = (1/2)πd + d; al sherek dóńgelektiń (quarter circle) perimetri = (1/4)(2πr) + 2r. Qaraqalpaqshada 1/4 bólek «sherek dóńgelek» (UZ: «chorak doira», RU: «четверть круга») dep ataladı!",
+              "uz": "Yarim doira perimetri = (1/2)πd + d; chorak doira perimetri = (1/4)(2πr) + 2r.",
+              "ru": "Периметр полукруга равен (1/2)πd + d; периметр четверти круга равен (1/4)(2πr) + 2r."
+            },
+            "companionSpeech": {
+              "kaa": "Diametr d = 2r ekenin umıtpań: yarım dóńgelektede, sherek dóńgelektede tuwrı sızıqlar uzınlıǵı r + r = d!",
+              "uz": "Ikkala shaklda ham to‘g‘ri kesmalar yig‘indisi r + r = d ga teng!",
+              "ru": "В обоих случаях пара радиусов даёт точно +2r = +d!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P_yarım = πr + 2r = (1/2)πd + d",
+              "P_sherek = (1/2)πr + 2r"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Radiusı r bolǵan jabıq sherek dóńgelektiń (90°) perimetri neshige teń?",
+                "uz": "Radiusi r bo‘lgan yopiq chorak doira (90°) perimetri nimaga teng?",
+                "ru": "Чему равен периметр замкнутой четверти круга радиуса r?"
+              },
+              "options": [
+                {
+                  "kaa": "Tek (1/4) × 2πr",
+                  "uz": "Faqat (1/4) × 2πr",
+                  "ru": "Только (1/4) × 2πr"
+                },
+                {
+                  "kaa": "(1/4) × 2πr + r",
+                  "uz": "(1/4) × 2πr + r",
+                  "ru": "(1/4) × 2πr + r"
+                },
+                {
+                  "kaa": "(1/4) × 2πr + 2r",
+                  "uz": "(1/4) × 2πr + 2r",
+                  "ru": "(1/4) × 2πr + 2r"
+                }
+              ],
+              "expectedAnswer": 2,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Iymek sherek doǵa + eki radius (+ 2r).",
+                "uz": "To‘g‘ri! Chorak yoy + ikkita radius (+ 2r).",
+                "ru": "Верно! Дуга 1/4 + два радиуса (+ 2r)."
+              },
+              "feedbackHint": {
+                "kaa": "Sherek dóńgelekti neshe tuwrı radius shegaralaydı?",
+                "uz": "Chorak doirani nechta radius chegaralaydi?",
+                "ru": "Сколько прямых радиусов ограничивают четверть круга?"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "G06P1-ERR-009 terminologiyasın (sherek / chorak / четверть) birgelikte bekkemleń.",
+            "uz": "Atamalar aniqligini ta’kidlang.",
+            "ru": "Закрепите точные термины и +2r."
+          },
+          "expectedStudentAction": {
+            "kaa": "+ 2r bar varianttı tańlaydı.",
+            "uz": "+ 2r li variantni belgilaydi.",
+            "ru": "Выбирают вариант с +2r."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal 1: Yarım dóńgelek (d = 20 sm, π ≈ 3,14)",
+              "uz": "Namuna misol 1: Yarim doira (d = 20 sm, π ≈ 3,14)",
+              "ru": "Пример 1: периметр полукруга (d = 20 см, π ≈ 3,14)"
+            },
+            "prompt": {
+              "kaa": "Diametri d = 20 sm bolǵan yarım dóńgelektiń perimetrin tabıń (π ≈ 3,14). 1) Doǵa = (1/2) × 3,14 × 20 = 31,4 sm. 2) Diametr d = 20 sm. 3) P = 31,4 + 20 = 51,4 sm!",
+              "uz": "Diametri d = 20 sm yarim doira perimetri (π ≈ 3,14): yoy = 31,4 sm, diametr = 20 sm → P = 51,4 sm.",
+              "ru": "Периметр полукруга диаметром d = 20 см (π ≈ 3,14): дуга = 31,4 см, + диаметр 20 см → P = 51,4 см."
+            },
+            "companionSpeech": {
+              "kaa": "Anıq π menen: 10π + 20 sm! Al π ≈ 3,14 menen: 31,4 + 20 = 51,4 sm!",
+              "uz": "Aniq yozuvda 10π + 20 sm, taqribiy 51,4 sm!",
+              "ru": "Точно: 10π + 20 см; при π ≈ 3,14 получаем 51,4 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = 10π ≈ 31,4 sm",
+              "P = 31,4 + 20 = 51,4 sm"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_perimeter",
+              "r": 10,
+              "theta": 180,
+              "piMode": "dec",
+              "measureScope": "closed",
+              "allowCustomInputs": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modelde 51,4 sm juwabın kórsetiń.",
+            "uz": "Modelda 51,4 sm chiqishini ko‘rsating.",
+            "ru": "Покажите результат 51,4 см в модели."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde 31,4 hám 51,4 mánislerin salıstıradı.",
+            "uz": "31,4 va 51,4 ni solishtiradi.",
+            "ru": "Сверяют 31,4 и 51,4 на чертеже."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal 2: Sherek dóńgelek perimetri (r = 14 sm, π ≈ 22/7)",
+              "uz": "Namuna misol 2: Chorak doira perimetri (r = 14 sm, π ≈ 22/7)",
+              "ru": "Пример 2: периметр четверти круга (r = 14 см, π ≈ 22/7)"
+            },
+            "prompt": {
+              "kaa": "Radiusı r = 14 sm bolǵan sherek dóńgelektiń perimetrin tabıń (π ≈ 22/7 dep alıń). 1) Doǵa = (1/4) × 2 × (22/7) × 14 = 22 sm. 2) Eki radius = 14 + 14 = 28 sm. 3) P = 22 + 28 = 50 sm!",
+              "uz": "r = 14 sm chorak doira (π ≈ 22/7): yoy = (1/4)×2×(22/7)×14 = 22 sm; + 2r = 28 sm → P = 50 sm.",
+              "ru": "Четверть круга радиуса r = 14 см (примите π ≈ 22/7): дуга = 22 см, плюс два радиуса 28 см → P = 50 см."
+            },
+            "companionSpeech": {
+              "kaa": "22 sm tek doǵa! Eki radiustı qossaq — túp-tuwrı 50 sm shıǵadı!",
+              "uz": "22 sm bu faqat yoy! 28 sm ni qo‘shsak — 50 sm!",
+              "ru": "Дуга равна 22 см, а с двумя радиусами (+28) весь периметр равен 50 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = (1/4) × 88 = 22 sm",
+              "2r = 2 × 14 = 28 sm",
+              "P = 22 + 28 = 50 sm"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_perimeter",
+              "r": 14,
+              "theta": 90,
+              "piMode": "frac",
+              "measureScope": "closed",
+              "allowCustomInputs": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Sherek dóńgelektiń tolıq perimetrin (sm) jazıń:",
+                "uz": "Chorak doira perimetrini (sm) kiriting:",
+                "ru": "Введите периметр четверти круга (см):"
+              },
+              "expectedAnswer": 50,
+              "feedbackCorrect": {
+                "kaa": "Zor! 22 + 28 = 50 sm.",
+                "uz": "Barakalla! 50 sm.",
+                "ru": "Отлично! 50 см."
+              },
+              "feedbackHint": {
+                "kaa": "Doǵa 22 + 14 + 14 = ?",
+                "uz": "22 + 28 = ?",
+                "ru": "Сложите дугу 22 и два радиуса 14 + 14."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "22 menen 50 ayırmashılıǵın túsindiriń.",
+            "uz": "22 va 50 farqini ko‘rsating.",
+            "ru": "Обсудите разницу между дугой (22) и периметром (50)."
+          },
+          "expectedStudentAction": {
+            "kaa": "50 sanın jazıp tekseredi.",
+            "uz": "50 ni kiritadi.",
+            "ru": "Вводят 50."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S07",
+          "order": 7,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi mısal 3 (p.141 keńeytpe): 3/4 dóńgelek perimetri (d = 16 sm)",
+              "uz": "Namuna misol 3 (kengaytma): 3/4 doira perimetri (d = 16 sm)",
+              "ru": "Пример 3 (расширение): периметр 3/4 круга (d = 16 см)"
+            },
+            "prompt": {
+              "kaa": "Diametri d = 16 sm (r = 8 sm) bolǵan 3/4 dóńgelektiń (270° sektor) perimetrin tabıń (π ≈ 3,14). 1) 3/4 doǵa = (3/4) × 3,14 × 16 = 12 × 3,14 = 37,68 sm! 2) Eki radius = 8 + 8 = 16 sm. 3) Tolıq perimetr P = 37,68 + 16 = 53,68 sm!",
+              "uz": "Diametri d = 16 sm bo‘lgan 3/4 doira (270°) perimetri (π ≈ 3,14): 3/4 yoy = 12 × 3,14 = 37,68 sm; + 16 = 53,68 sm!",
+              "ru": "Найдём периметр 3/4 круга (270°) диаметром d = 16 см при π ≈ 3,14. 1) Дуга 3/4 окружности: (3/4) × 16 × 3,14 = 12 × 3,14 = 37,68 см. 2) Два радиуса: 2 × 8 = 16 см. 3) Полный периметр: 37,68 + 16 = 53,68 см!"
+            },
+            "companionSpeech": {
+              "kaa": "Dıqqat: 12 × 3,14 = 37,68 (37,70 EMES!), demek 37,68 + 16 = 53,68 sm!",
+              "uz": "Diqqat: 12 × 3,14 = 37,68, shuning uchun 37,68 + 16 = 53,68 sm!",
+              "ru": "Внимание: 12 × 3,14 = 37,68 (не 37,70!), поэтому 37,68 + 16 = 53,68 см — и на чертеже именно 3/4 круга!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa (3/4) = (3/4) × 16 × 3,14 = 12 × 3,14 = 37,68 sm",
+              "P = 37,68 + 16 = 53,68 sm (Anıq: 12π + 16)"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_perimeter",
+              "r": 8,
+              "theta": 270,
+              "piMode": "dec",
+              "measureScope": "closed",
+              "allowCustomInputs": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "3/4 dóńgelektiń anıq perimetri 53,68 sm (π ≈ 3,14). Tekseriw ushın 53,68 di jazıń:",
+                "uz": "3/4 doiraning to‘liq perimetri (sm) necha? (53,68):",
+                "ru": "Введите точный результат (см) при π ≈ 3,14:"
+              },
+              "expectedAnswer": 53.68,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 12 × 3,14 + 16 = 53,68 sm.",
+                "uz": "To‘g‘ri! 53,68 sm.",
+                "ru": "Верно! 53,68 см."
+              },
+              "feedbackHint": {
+                "kaa": "12 × 3,14 = 37,68; 37,68 + 16 = ?",
+                "uz": "37,68 + 16 = ?",
+                "ru": "Сложите 37,68 и 16."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "G06P1-ERR-002 dúzetiwi: 12 × 3,14 = 37,68 (+ 16 = 53,68) hám RU «3/4 окружности» ekenin tastıyıqlań.",
+            "uz": "53,68 aniq natijasini ta’kidlang.",
+            "ru": "Закрепите точный расчёт 53,68 см и угол 270° (3/4 круга)."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde 270° bólegin kórip, 53,68 di jazadı.",
+            "uz": "53,68 ni kiritadi.",
+            "ru": "Вводят 53,68 и сверяют с 270° моделью."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S08",
+          "order": 8,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qáte analizi #1: «+ d» yamasa «+ 2r» dı umıtıw!",
+              "uz": "Xato tahlili #1: «+ d» yoki «+ 2r» ni unutish!",
+              "ru": "Ошибка №1: забыли прибавить +d (+2r)!"
+            },
+            "prompt": {
+              "kaa": "Gulnara r = 4 sm yarım dóńgelektiń perimetri ushın «π × 4 ≈ 12,56 sm» dep juwap berdi. Nege muǵallim onı tolıq emes dep belgilendi?",
+              "uz": "Gulnora r = 4 sm yarim doira perimetri uchun π × 4 = 12,56 sm yozdi. Nimasi kam?",
+              "ru": "Гульнара для полукруга радиусом r = 4 см написала P = π × 4 = 12,56 см. Что она забыла?"
+            },
+            "companionSpeech": {
+              "kaa": "12,56 sm — tek IYMEK DOǴA! Yarım dóńgelekti jabatıwshı diametr d = 8 sm qosılmadı!",
+              "uz": "12,56 sm — bu faqat YOY! Diametr d = 8 sm qo‘shilmagan!",
+              "ru": "12,56 см — это только дуга! Не хватает прямой границы — диаметра 2 × 4 = 8 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Tek doǵa = 4π ≈ 12,56 sm",
+              "Durıs P = 12,56 + 8 = 20,56 sm ✅"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Durıs perimetri (sm) neshe boladı (π ≈ 3,14)?",
+                "uz": "To‘g‘ri perimetri necha sm (π ≈ 3,14)?",
+                "ru": "Каков правильный периметр (см, π ≈ 3,14)?"
+              },
+              "expectedAnswer": 20.56,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! 12,56 + 8 = 20,56 sm.",
+                "uz": "To‘g‘ri! 20,56 sm.",
+                "ru": "Верно! 20,56 см."
+              },
+              "feedbackHint": {
+                "kaa": "12,56 + (2 × 4) = ?",
+                "uz": "12,56 + 8 = ?",
+                "ru": "Прибавьте диаметр 8 к дуге 12,56."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Sarı táreptı qosıwdı ádetke aylandırıwǵa shaqırıń.",
+            "uz": "+ d ni odat qilishga chaqiring.",
+            "ru": "Закрепите привычку всегда проверять, замкнута ли фигура."
+          },
+          "expectedStudentAction": {
+            "kaa": "20,56 juwabın jazıp qáteni túzetedi.",
+            "uz": "20,56 ni kiritadi.",
+            "ru": "Вводят 20,56."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ájayıp izertlew: 1 úlken yarım sheńber vs 3 kishi yarım sheńber!",
+              "uz": "Qiziqarli tadqiqot: 1 ta katta yarim aylana vs 3 ta kichik!",
+              "ru": "Удивительное свойство: 1 большая дуга против 3 малых!"
+            },
+            "prompt": {
+              "kaa": "24 sm kesindiniń ústine bir úlken yarım sheńber (d = 24 sm), al astına úsh birdey kishi yarım sheńber (hár biri d = 8 sm) sızılǵan. Qaysı jol uzınıraq: ústingi úlken doǵa ma yamasa astınǵı 3 kishi doǵanıń qosındısı ma?",
+              "uz": "24 sm kesma ustida bitta katta yarim aylana (d = 24), ostida esa 3 ta kichik (d = 8). Qaysi egri chiziq uzunroq?",
+              "ru": "Над отрезком 24 см провели 1 полуокружность (d = 24), а под ним — 3 одинаковых (d = 8). Какой путь длиннее?"
+            },
+            "companionSpeech": {
+              "kaa": "Tań qalarlıq! Ústingi doǵa = 1/2 × 24π = 12π; astınǵı 3 doǵa = 3 × (1/2 × 8π) = 12π! Olar TEŃ!",
+              "uz": "Ajoyib! Yuqorisi 12π, pastdagi 3 tasi ham 3 × 4π = 12π — TENG!",
+              "ru": "Сюрприз: верхняя дуга = 12π, а сумма трёх нижних = 3 × 4π = 12π! Длины дуг РАВНЫ!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Ústingi doǵa: (1/2) × π × 24 = 12π sm",
+              "Astınǵı 3 doǵa: 3 × (1/2) × π × 8 = 12π sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Ústingi doǵa menen astınǵı úsh kishi doǵa qosındısın salıstırıń:",
+                "uz": "Katta yoy va 3 ta kichik yoy yig‘indisini solishtiring:",
+                "ru": "Сравните большую дугу и сумму 3 малых дуг:"
+              },
+              "options": [
+                {
+                  "kaa": "Ústingi úlken doǵa uzınıraq",
+                  "uz": "Katta yoy uzunroq",
+                  "ru": "Большая дуга длиннее"
+                },
+                {
+                  "kaa": "Astınǵı úsh doǵa uzınıraq",
+                  "uz": "3 ta kichik yoy uzunroq",
+                  "ru": "Сумма 3 малых дуг длиннее"
+                },
+                {
+                  "kaa": "Ekewi de dállik penen TEŃ (12π sm hám 12π sm)!",
+                  "uz": "Ikkalasi ham aniq TENG (12π sm)!",
+                  "ru": "Они ТОЧНО РАВНЫ (12π см и 12π см)!"
+                }
+              ],
+              "expectedAnswer": 2,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! Diametrler qosındısı birdey (8+8+8 = 24) bolǵanı ushın iymek doǵalar qosındısı da teń!",
+                "uz": "To‘g‘ri! Diametrlar yig‘indisi teng bo‘lsa, yoylar yig‘indisi ham teng!",
+                "ru": "Верно! Так как сумма диаметров равна 24 см, сумма полуокружностей тоже равна 12π см!"
+              },
+              "feedbackHint": {
+                "kaa": "1/2×24 = 12, al 3 × (1/2 × 8) = ?",
+                "uz": "12 va 3×4 ni solishtiring!",
+                "ru": "Сравните (1/2)×24 и 3×(1/2)×8."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Bul ájayıp distributivlik nızamın (π(d₁+d₂+d₃)/2 = πD/2) túsindiriń.",
+            "uz": "Distributivlik xossasini tushuntiring.",
+            "ru": "Покажите распределительный закон для суммы полуокружностей."
+          },
+          "expectedStudentAction": {
+            "kaa": "Teń ekenin keltirip shıǵarıp tańlaydı.",
+            "uz": "Teng ekanini tasdiqlaydi.",
+            "ru": "Выбирают равенство длин."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S10",
+          "order": 10,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: Yarım dóńgelek perimetri (r = 5 sm, anıq π)",
+              "uz": "Birgalikda mashq: Yarim doira perimetri (r = 5 sm, aniq π)",
+              "ru": "Совместная практика: полукруг с точным π (r = 5 см)"
+            },
+            "prompt": {
+              "kaa": "Radiusı r = 5 sm bolǵan yarım dóńgelektiń anıq perimetri aπ + b túrinde jazılǵan. a hám b sanların tabıń.",
+              "uz": "r = 5 sm yarim doira perimetri aπ + b ko‘rinishida yozilgan. a va b ni toping.",
+              "ru": "Точный периметр полукруга радиуса r = 5 см имеет вид aπ + b. Найдите числа a и b."
+            },
+            "companionSpeech": {
+              "kaa": "Doǵa = πr = 5π, tuwrı diametr = 2r = 10! Demek a = 5, b = 10!",
+              "uz": "Yoy = 5π, diametr = 10! Demak a = 5, b = 10!",
+              "ru": "Дуга равна 5π, диаметр равен 10, итого 5π + 10!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = 5π + 10 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "π aldındaǵı a sanı:",
+                "uz": "π oldidagi a soni:",
+                "ru": "Коэффициент a перед π:"
+              },
+              "expectedAnswer": 5,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 5π.",
+                "uz": "To‘g‘ri! 5.",
+                "ru": "Верно! 5."
+              },
+              "feedbackHint": {
+                "kaa": "Yarım sheńber doǵası = π × r.",
+                "uz": "Yarim aylana yoyi = π × r.",
+                "ru": "Дуга полукруга = πr."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Qosılatuǵın b (diametr) sanı:",
+                "uz": "Qo‘shiluvchi b (diametr):",
+                "ru": "Слагаемое b (диаметр):"
+              },
+              "expectedAnswer": 10,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! b = 10.",
+                "uz": "Barakalla! b = 10.",
+                "ru": "Отлично! 10."
+              },
+              "feedbackHint": {
+                "kaa": "2 × 5 = ?",
+                "uz": "2 × 5 = ?",
+                "ru": "Умножьте 5 на 2."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "aπ + b anıq túrde qosıp jiberiwge (15π ❌) bolmaytuǵının esletip ótiń!",
+            "uz": "5π + 10 ni 15π qilib qo‘shib yubormaslikni eslating!",
+            "ru": "Напомните, что 5π + 10 нельзя складывать в 15π!"
+          },
+          "expectedStudentAction": {
+            "kaa": "5 hám 10 sanların kiritadi.",
+            "uz": "5 va 10 ni kiritadi.",
+            "ru": "Вводят 5 и 10."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S11",
+          "order": 11,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: 120° sektor perimetri (r = 9 sm, π ≈ 3,14)",
+              "uz": "Birgalikda mashq: 120° sektor perimetri (r = 9 sm)",
+              "ru": "Совместная практика: периметр сектора 120° (r = 9 см)"
+            },
+            "prompt": {
+              "kaa": "1/3 dóńgelektiń (120°) radiusı r = 9 sm bolsa, onıń perimetrin tabıń (π ≈ 3,14). 1) Doǵa = (1/3) × 2 × 3,14 × 9 = 6 × 3,14 = 18,84 sm. 2) Eki radius = 18 sm.",
+              "uz": "120° (1/3) sektor perimetri (r = 9 sm, π ≈ 3,14): yoy = 6 × 3,14 = 18,84 sm; + 18 = ?",
+              "ru": "Периметр сектора 120° (1/3 круга) при r = 9 см и π ≈ 3,14: дуга 6 × 3,14 = 18,84 см + 18 см = ?"
+            },
+            "companionSpeech": {
+              "kaa": "18,84 + 18 = 36,84 sm!",
+              "uz": "18,84 + 18 = 36,84 sm!",
+              "ru": "18,84 + 18 = 36,84 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = 6π ≈ 18,84 sm",
+              "P = 18,84 + 18 = 36,84 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "120° sektordıń tolıq perimetri (sm):",
+                "uz": "120° sektor perimetri (sm):",
+                "ru": "Полный периметр сектора (см):"
+              },
+              "expectedAnswer": 36.84,
+              "feedbackCorrect": {
+                "kaa": "Zor! 36,84 sm.",
+                "uz": "Barakalla! 36,84 sm.",
+                "ru": "Отлично! 36,84 см."
+              },
+              "feedbackHint": {
+                "kaa": "18,84 + 18 = ?",
+                "uz": "18,84 + 18 = ?",
+                "ru": "Прибавьте 18 к 18,84."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1/3 dóńgelek bólegi ushın da sol +2r qaǵıydası islewin kórsetiń.",
+            "uz": "1/3 sektor uchun ham +2r qoidasini ko‘rsating.",
+            "ru": "Покажите, что правило +2r едино для любого угла θ < 360°."
+          },
+          "expectedStudentAction": {
+            "kaa": "36,84 juwabın kiritadi.",
+            "uz": "36,84 ni kiritadi.",
+            "ru": "Вводят 36,84."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S12",
+          "order": 12,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birgelikte shınıǵıw: 22/7 penen yarım dóńgelek (d = 21 sm)",
+              "uz": "Birgalikda mashq: 22/7 bilan yarim doira (d = 21 sm)",
+              "ru": "Совместная практика: полукруг с π ≈ 22/7 (d = 21 см)"
+            },
+            "prompt": {
+              "kaa": "Diametri d = 21 sm bolǵan yarım dóńgelektiń perimetrin tabıń (π ≈ 22/7 dep alıń).",
+              "uz": "Diametri d = 21 sm yarim doira perimetri (π ≈ 22/7 oling):",
+              "ru": "Найдите периметр полукруга диаметром d = 21 см (примите π ≈ 22/7)."
+            },
+            "companionSpeech": {
+              "kaa": "Doǵa = (1/2) × (22/7) × 21 = 11 × 3 = 33 sm. Endi diametrdi qossaq: 33 + 21 = 54 sm!",
+              "uz": "Yoy = 33 sm, + 21 sm = 54 sm!",
+              "ru": "Дуга равна (1/2)×(22/7)×21 = 33 см, прибавляем 21 см → 54 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = 11 × 3 = 33 sm",
+              "P = 33 + 21 = 54 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Perimetri (sm):",
+                "uz": "Perimetri (sm):",
+                "ru": "Периметр (см):"
+              },
+              "expectedAnswer": 54,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 54 sm.",
+                "uz": "To‘g‘ri! 54 sm.",
+                "ru": "Верно! 54 см."
+              },
+              "feedbackHint": {
+                "kaa": "33 + 21 = ?",
+                "uz": "33 + 21 = ?",
+                "ru": "К дуге 33 см добавьте диаметр 21 см."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "21 ÷ 7 = 3 hám 22 ÷ 2 = 11 qısqartıwların kórsetiń.",
+            "uz": "Qisqartirishlarni ko‘rsating.",
+            "ru": "Покажите двойное сокращение дроби."
+          },
+          "expectedStudentAction": {
+            "kaa": "54 juwabın jazadı.",
+            "uz": "54 ni kiritadi.",
+            "ru": "Вводят 54."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Sherek dóńgelek perimetri (r = 7 sm)",
+              "uz": "Mustaqil mashq: Chorak doira perimetri (r = 7 sm)",
+              "ru": "Самостоятельная работа: периметр четверти (r = 7 см)"
+            },
+            "prompt": {
+              "kaa": "Radiusı r = 7 sm bolǵan sherek dóńgelektiń perimetrin tabıń (π ≈ 22/7 dep alıń).",
+              "uz": "r = 7 sm chorak doira perimetri (π ≈ 22/7 oling):",
+              "ru": "Найдите периметр четверти круга радиусом r = 7 см (примите π ≈ 22/7)."
+            },
+            "companionSpeech": {
+              "kaa": "Doǵa = (1/4) × 44 = 11 sm; + 2r = 14 sm → 11 + 14 = 25 sm!",
+              "uz": "Yoy = 11 sm; + 14 = 25 sm!",
+              "ru": "Дуга 11 см + два радиуса 14 см = 25 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = 11 sm",
+              "P = 11 + 14 = 25 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Perimetri (sm):",
+                "uz": "Perimetri (sm):",
+                "ru": "Периметр (см):"
+              },
+              "expectedAnswer": 25,
+              "feedbackCorrect": {
+                "kaa": "Zor! 25 sm.",
+                "uz": "Barakalla! 25 sm.",
+                "ru": "Отлично! 25 см."
+              },
+              "feedbackHint": {
+                "kaa": "11 + 7 + 7 = ?",
+                "uz": "11 + 14 = ?",
+                "ru": "Сложите 11 и 2×7 = 14."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Óz betinshe sheshiwdi baqlań.",
+            "uz": "Mustaqil yechimni kuzating.",
+            "ru": "Проверьте самостоятельное вычисление."
+          },
+          "expectedStudentAction": {
+            "kaa": "25 juwabın jazadı.",
+            "uz": "25 ni kiritadi.",
+            "ru": "Вводят 25."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Keri másele — diametrdi tabıw",
+              "uz": "Mustaqil mashq: Yarim doira perimetridan radiusni topish",
+              "ru": "Самостоятельная работа: обратная задача для полукруга"
+            },
+            "prompt": {
+              "kaa": "Jabıq yarım dóńgelektiń perimetri P = 25,7 sm (π ≈ 3,14). Onıń radiusı r qansha? Kómek: P = 3,14r + 2r = 5,14r.",
+              "uz": "Yopiq yarim doira perimetri P = 25,7 sm (π ≈ 3,14). Radius r ni toping (5,14r = 25,7).",
+              "ru": "Периметр замкнутого полукруга равен 25,7 см (π ≈ 3,14). Найдите радиус r. Подсказка: P = (π + 2)r = 5,14r."
+            },
+            "companionSpeech": {
+              "kaa": "r(3,14 + 2) = 5,14 × r = 25,7 ⇒ r = 25,7 ÷ 5,14 = 5 sm!",
+              "uz": "5,14r = 25,7 → r = 5 sm!",
+              "ru": "5,14 × r = 25,7, откуда r = 25,7 ÷ 5,14 = 5 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = πr + 2r = (π + 2)r ≈ 5,14r",
+              "r = 25,7 ÷ 5,14 = 5 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Radius r (sm):",
+                "uz": "Radius r (sm):",
+                "ru": "Радиус r (см):"
+              },
+              "expectedAnswer": 5,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 5,14 × 5 = 25,7!",
+                "uz": "Zo‘r! r = 5 sm.",
+                "ru": "Великолепно! r = 5 см."
+              },
+              "feedbackHint": {
+                "kaa": "25,7 ÷ 5,14 = ?",
+                "uz": "25,7 ÷ 5,14 = ?",
+                "ru": "Разделите 25,7 на (3,14 + 2) = 5,14."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "(π + 2)r orta kóbeytiwshini shıǵarıw ádisin kórsetiń.",
+            "uz": "Umumiy ko‘paytuvchi r ni chiqarishni ko‘rsating.",
+            "ru": "Покажите вынесение общего множителя r(π + 2)."
+          },
+          "expectedStudentAction": {
+            "kaa": "5 juwabın tabadı.",
+            "uz": "5 ni topadi.",
+            "ru": "Находят и вводят 5."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: 3/4 dóńgelek (r = 7 sm, π ≈ 22/7)",
+              "uz": "Mustaqil mashq: 3/4 doira (r = 7 sm, π ≈ 22/7)",
+              "ru": "Самостоятельная работа: 3/4 круга (r = 7 см, π ≈ 22/7)"
+            },
+            "prompt": {
+              "kaa": "Radiusı r = 7 sm bolǵan 3/4 dóńgelektiń (270°) tolıq perimetrin tabıń (π ≈ 22/7 dep alıń).",
+              "uz": "r = 7 sm bo‘lgan 3/4 doira perimetri (π ≈ 22/7 oling):",
+              "ru": "Найдите периметр 3/4 круга радиуса r = 7 см (примите π ≈ 22/7)."
+            },
+            "companionSpeech": {
+              "kaa": "3/4 doǵa = (3/4) × 44 = 33 sm; + 2r = 14 sm → 33 + 14 = 47 sm!",
+              "uz": "3/4 yoy = 33 sm; + 14 = 47 sm!",
+              "ru": "Дуга 3/4 окружности = 33 см, прибавляем 14 см → 47 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = (3/4)×44 = 33 sm",
+              "P = 33 + 14 = 47 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "3/4 dóńgelektiń perimetri (sm):",
+                "uz": "3/4 doira perimetri (sm):",
+                "ru": "Периметр 3/4 круга (см):"
+              },
+              "expectedAnswer": 47,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 47 sm.",
+                "uz": "To‘g‘ri! 47 sm.",
+                "ru": "Верно! 47 см."
+              },
+              "feedbackHint": {
+                "kaa": "33 + 14 = ?",
+                "uz": "33 + 14 = ?",
+                "ru": "Сложите 33 и 2×7."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "22/7 penen 3/4 úlesin bekkemleń.",
+            "uz": "3/4 qismni mustahkamlang.",
+            "ru": "Закрепите работу с дробью 3/4 и приближением 22/7."
+          },
+          "expectedStudentAction": {
+            "kaa": "47 juwabın kiritadi.",
+            "uz": "47 ni kiritadi.",
+            "ru": "Вводят 47."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S16",
+          "order": 16,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw: Jup yarım sheńberdiń sırtqı shegarası",
+              "uz": "Mustaqil mashq: Qo‘shilgan yarim doiralar perimetri",
+              "ru": "Самостоятельная работа: два смежных полукруга"
+            },
+            "prompt": {
+              "kaa": "Tuwrı sızıq boylap diametrleri 10 sm hám 10 sm bolǵan eki birdey yarım sheńber «tolqın» túrinde (birewi joqarı, ekinshisi tómen) birlestirilgen. Tolıq iymek tolqın sızıǵınıń (ashıq sızıq) uzınlıǵı qansha (π ≈ 3,14)?",
+              "uz": "Ikkita d = 10 sm yarim aylana to‘lqin shaklida ulangan. Egri chiziq uzunligi (π ≈ 3,14) qancha?",
+              "ru": "Две полуокружности диаметром 10 см соединили «волной». Какова длина получившейся кривой (π ≈ 3,14)?"
+            },
+            "companionSpeech": {
+              "kaa": "Eki yarım sheńber = 1 tolıq sheńber! 3,14 × 10 = 31,4 sm!",
+              "uz": "Ikki yarim aylana = 1 ta to‘liq aylana = 31,4 sm!",
+              "ru": "Две равные полуокружности вместе образуют целую окружность: 3,14 × 10 = 31,4 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "2 × (1/2)πd = πd ≈ 3,14 × 10 = 31,4 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Tolqın sızıqtıń uzınlıǵı (sm):",
+                "uz": "To‘lqin chiziq uzunligi (sm):",
+                "ru": "Длина волны (см):"
+              },
+              "expectedAnswer": 31.4,
+              "feedbackCorrect": {
+                "kaa": "Tap solay! 31,4 sm.",
+                "uz": "To‘g‘ri! 31,4 sm.",
+                "ru": "Верно! 31,4 см."
+              },
+              "feedbackHint": {
+                "kaa": "Eki yarım = 1 tolıq sheńber.",
+                "uz": "2 ta yarim = 1 to‘liq aylana.",
+                "ru": "Две половины дают одну целую окружность."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ashıq doǵalardı bir pútin sheńberge jıynaw ádisin kórsetiń.",
+            "uz": "Yoylarni bitta to‘liq aylanaga yig‘ishni ko‘rsating.",
+            "ru": "Покажите сложение полуокружностей в полную окружность."
+          },
+          "expectedStudentAction": {
+            "kaa": "31,4 juwabın kiritadi.",
+            "uz": "31,4 ni kiritadi.",
+            "ru": "Вводят 31,4."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S17",
+          "order": 17,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Bilimdi tekseriw: Doǵa hám perimetr ayırmashılıǵı",
+              "uz": "Bilimni tekshirish: Yoy va perimetr farqi",
+              "ru": "Проверка знаний: дуга и полный периметр"
+            },
+            "prompt": {
+              "kaa": "Diametri d = 10 sm bolǵan yarım dóńgelek ushın (π ≈ 3,14): 1) Tek iymek doǵasınıń uzınlıǵı; 2) Tolıq jabıq perimetri neshe sm?",
+              "uz": "d = 10 sm yarim doira uchun (π ≈ 3,14): 1) faqat yoy uzunligi; 2) yopiq perimetri?",
+              "ru": "Для полукруга диаметром d = 10 см (π ≈ 3,14): 1) длина одной дуги; 2) полный периметр?"
+            },
+            "companionSpeech": {
+              "kaa": "Doǵa = 15,7 sm; al perimetr = 15,7 + 10 = 25,7 sm!",
+              "uz": "Yoy 15,7 sm; perimetr 25,7 sm!",
+              "ru": "Дуга 15,7 см; полный периметр 25,7 см!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "Doǵa = 15,7 sm",
+              "P = 15,7 + 10 = 25,7 sm"
+            ]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Tek iymek doǵa (sm):",
+                "uz": "1) Faqat egri yoy (sm):",
+                "ru": "1) Только длина дуги (см):"
+              },
+              "expectedAnswer": 15.7,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 15,7 sm.",
+                "uz": "To‘g‘ri! 15,7 sm.",
+                "ru": "Верно! 15,7 см."
+              },
+              "feedbackHint": {
+                "kaa": "3,14 × 10 ÷ 2 = ?",
+                "uz": "31,4 ÷ 2 = ?",
+                "ru": "Половина от 3,14 × 10."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Jabıq yarım dóńgelek perimetri (sm):",
+                "uz": "2) Yopiq yarim doira perimetri (sm):",
+                "ru": "2) Полный периметр полукруга (см):"
+              },
+              "expectedAnswer": 25.7,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 25,7 sm.",
+                "uz": "Barakalla! 25,7 sm.",
+                "ru": "Отлично! 25,7 см."
+              },
+              "feedbackHint": {
+                "kaa": "15,7 + 10 = ?",
+                "uz": "15,7 + 10 = ?",
+                "ru": "Прибавьте диаметр 10."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eki ólshem ayırmashılıǵın tekserip shıǵıń.",
+            "uz": "Ikkala javobni tekshiring.",
+            "ru": "Проверьте оба значения."
+          },
+          "expectedStudentAction": {
+            "kaa": "15,7 hám 25,7 mánislerin kiritip tekseredi.",
+            "uz": "15,7 va 25,7 ni kiritadi.",
+            "ru": "Вводят 15,7 и 25,7."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S18",
+          "order": 18,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "pictorial",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kópir sabaq: Geo sheberxana (QR-020) hám KAADoska",
+              "uz": "Ko‘prik mashq: Geo ustaxona (QR-020) va KAADoska",
+              "ru": "Мост: QR-020, QR-009 и KAADoska"
+            },
+            "prompt": {
+              "kaa": "KAAQuraldaǵı QR-009 yamasa QR-020 quralın ashıń yamasa sızılmanı KAADoskaǵa jiberiń. Soraw: r = 4 sm bolǵan 3/4 dóńgelektiń anıq perimetri 6π + ? sm.",
+              "uz": "QR-009 / QR-020 ni oching. Savol: r = 4 sm li 3/4 doiraning aniq perimetri 6π + ? sm.",
+              "ru": "Откройте инструменты QR-009 / QR-020 или отправьте схему в KAADoska. Вопрос: точный периметр 3/4 круга (r = 4 см) равен 6π + ?"
+            },
+            "companionSpeech": {
+              "kaa": "r = 4 bolǵanda + 2r = + 8 sm!",
+              "uz": "2r = 2 × 4 = 8 sm!",
+              "ru": "К дуге 6π прибавляются два радиуса: + 8!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P = (3/4)×8π + 2×4 = 6π + 8 sm"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-CIRCLE-MEASURE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "sector_perimeter",
+              "r": 4,
+              "theta": 270,
+              "piMode": "exact",
+              "measureScope": "closed"
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "6π + ? sm — belgisiz sandı jazıń:",
+                "uz": "6π + ? — noma’lum sonni yozing:",
+                "ru": "Введите слагаемое после 6π:"
+              },
+              "expectedAnswer": 8,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 6π + 8.",
+                "uz": "To‘g‘ri! 8.",
+                "ru": "Верно! 8."
+              },
+              "feedbackHint": {
+                "kaa": "2 × 4 = ?",
+                "uz": "2 × 4 = ?",
+                "ru": "Два радиуса: 2 × 4."
+              }
+            }
+          ],
+          "bridgeActions": [
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-009 (Esaplaǵısh)",
+                "uz": "KAAQural: QR-009 (Hisoblagich)",
+                "ru": "KAAQural: QR-009 (Калькулятор)"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-020",
+              "availability": "active",
+              "label": {
+                "kaa": "KAAQural: QR-020 (Geo sheberxana)",
+                "uz": "KAAQural: QR-020 (Geo ustaxona)",
+                "ru": "KAAQural: QR-020 (Гео-мастерская)"
+              }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-CIRCLE-MEASURE",
+              "availability": "active",
+              "label": {
+                "kaa": "KAADoskaǵa jiberiw",
+                "uz": "KAADoska ga yuborish",
+                "ru": "Отправить в KAADoska"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "QR-009, QR-020 hám KAADoskaǵa ótiwdi sınań.",
+            "uz": "Ko‘prik tugmalarini tekshiring.",
+            "ru": "Проверьте мосты с возвратом на слайд."
+          },
+          "expectedStudentAction": {
+            "kaa": "8 sanın kiritadi hám kópir túymelerin sınaydı.",
+            "uz": "8 ni kiritadi va ko‘priklarni sinaydi.",
+            "ru": "Вводят 8 и тестируют переходы."
+          }
+        },
+        {
+          "slideId": "G06-P01-C06-P140-S19",
+          "order": 19,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              140,
+              144
+            ],
+            "pdfPages1Based": [
+              144,
+              148
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "6.3 juwmaǵı: Yarım, sherek hám 3/4 dóńgelek perimetri",
+              "uz": "6.3 yakuni: Yarim, chorak va 3/4 doira perimetri",
+              "ru": "Итоги 6.3: периметр полукруга, четверти и 3/4 круга"
+            },
+            "prompt": {
+              "kaa": "Búgingi eń áhmiyetli qaǵıyda: jabıq sektor perimetrin esaplaǵanda iymek doǵadan keyin HÁMÍSHe eki radiustı (+ 2r = + d) qosamız!",
+              "uz": "Eng muhim qoida: yopiq sektor perimetrida yoydan keyin ALBATTA ikki radius (+ 2r) qo‘shiladi!",
+              "ru": "Главное правило урока: к длине дуги замкнутого сектора ВСЕГДА прибавляем два радиуса (+ 2r)!"
+            },
+            "bullets": {
+              "kaa": [
+                "P_yarım = πr + 2r",
+                "P_sherek = (1/2)πr + 2r",
+                "P_3/4 = (3/2)πr + 2r (mısalı: d = 16 → 53,68 sm)"
+              ],
+              "uz": [
+                "P_yarim = πr + 2r",
+                "P_chorak = (1/2)πr + 2r",
+                "P_3/4 = (3/2)πr + 2r (masalan: d = 16 → 53,68 sm)"
+              ],
+              "ru": [
+                "P_полукруга = πr + 2r",
+                "P_четверти = (1/2)πr + 2r",
+                "P_3/4 = (3/2)πr + 2r (пример: d = 16 → 53,68 см)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi 6.4 sabaqta dóńgelektiń MAYDANÍN (S = πr²) sektorlarǵa bólip dálilleymiz!",
+              "uz": "Keyingi darsda doira yuzi S = πr² ni sektorlarga ajratib isbotlaymiz!",
+              "ru": "Далее выведем формулу площади круга S = πr²!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "P_sektor = Doǵa + 2r   (0° < θ < 360°)"
+            ]
+          },
+          "teacherGuidance": {
+            "kaa": "Doǵa vs perimetr ayırmashılıǵın qaytalap juwmaqlang.",
+            "uz": "Yoy va perimetr farqi bilan yakunlang.",
+            "ru": "Закрепите отличие дуги и замкнутого периметра."
+          },
+          "expectedStudentAction": {
+            "kaa": "Formulalardı qaytalaǵan halda kelesi sabaqqa tayarlanadı.",
+            "uz": "Keyingi darsga tayyorlanadi.",
+            "ru": "Повторяют формулы."
+          }
+        }
+      ]
+    }
+  ]
+}
