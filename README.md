@@ -34,3 +34,7 @@ For collaboration, see [AGENTS.md](AGENTS.md), [HANDOVER.md](HANDOVER.md), and [
 ## Static Hosting Compatibility
 
 MathKAA is a pure client-side static web application with no build step required. It can be deployed directly to **GitHub Pages**, **Vercel**, **Netlify**, or **Cloudflare Pages** (publish root `.`).
+
+## License
+
+© 2026 Bayniyazov Abdikadir Muratovich. All rights reserved. The website is free to use for learning and teaching; copying the code or content requires permission. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
