@@ -1,5 +1,11 @@
 # Changelog
 
+## Save work to a file (2026-12-23)
+
+- The footer button is now "Meniń maǵlıwmatım" (My data). It saves all work kept in this browser to one file, opens such a file on another computer, and still deletes the data from a shared one.
+- Opening a file replaces only the matching work. A wrong or damaged file, or a full browser, changes nothing.
+- QR-011, QR-017 and QR-019 check their saved state, so an opened file cannot add HTML to the page.
+
 ## Security fixes (2026-12-23)
 
 - KaTeX 0.16.11 is served from `vendor/katex` instead of a CDN, so no outside script runs on the main page and formulas work offline.

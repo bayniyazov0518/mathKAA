@@ -94,6 +94,7 @@ async function runScenarios(browser, origin, width) {
         assert.equal(await page.locator('.mk-recent-item img').count(), 0, 'A saved title became HTML');
         assert.ok((await page.locator('.mk-recent-item').textContent()).includes(markup));
         await page.locator('#btnDeviceData').click();
+        await page.locator('#deviceDataDelete').click();
         if (includeWork) await page.locator('#deviceDataWork').check();
         await page.locator('#deviceDataConfirm').click();
         await page.locator('[data-device-data="done"]').waitFor();
@@ -111,6 +112,63 @@ async function runScenarios(browser, origin, width) {
       assert.equal('mathkaa.assessment.v1' in all, false);
       await page.reload();
       assert.equal(await page.locator('#deviceDataDialog').isVisible(), false);
+    }],
+    ['Work saved to a file opens in another browser, and a bad file changes nothing', async page => {
+      const work = { 'mathkaa.kaadoska': '"board"', vm_custom_lessons: '[]', 'mathkaa.qr007.v3': 'Aybek' };
+      await page.evaluate(values => {
+        localStorage.clear();
+        for (const [key, value] of Object.entries({ ...values, vm_lang: 'kaa', vm_admin_pin: '4321', otherSite: 'x' })) localStorage.setItem(key, value);
+      }, work);
+      await page.locator('#btnDeviceData').click();
+      const pending = page.waitForEvent('download');
+      await page.locator('#deviceDataSave').click();
+      const download = await pending;
+      assert.match(download.suggestedFilename(), /^mathkaa-\d{4}-\d\d-\d\d\.json$/);
+      const raw = await readFile(await download.path(), 'utf8');
+      assert.deepEqual(JSON.parse(raw).data, work);
+      await page.locator('[data-device-data="saved"] button').click();
+      const open = async buffer => {
+        await page.locator('#btnDeviceData').click();
+        await page.locator('#deviceDataFile').setInputFiles({ name: 'work.json', mimeType: 'application/json', buffer: Buffer.from(buffer) });
+      };
+      const saved = () => page.evaluate(() => ({ ...localStorage }));
+      await page.evaluate(() => { localStorage.setItem('vm_custom_lessons', '["old"]'); localStorage.removeItem('mathkaa.qr007.v3'); });
+      const before = await saved();
+      const backup = JSON.parse(raw);
+      for (const bad of ['{', '{}', JSON.stringify({ ...backup, data: { otherSite: 'y' } }),
+        JSON.stringify({ ...backup, data: { vm_admin_pin: '1' } }), JSON.stringify({ ...backup, data: { vm_custom_lessons: 1 } })]) {
+        await open(bad);
+        await page.locator('[data-device-data="invalid"] button').click();
+      }
+      assert.deepEqual(await saved(), before);
+      await open(JSON.stringify({ ...backup, data: { vm_custom_lessons: 'x'.repeat(6 * 1024 * 1024) } }));
+      await page.locator('#deviceDataRestore').click();
+      await page.locator('[data-device-data="full"] button').click();
+      assert.equal((await saved()).vm_custom_lessons, '["old"]', 'A failed restore lost the old work');
+      await open(raw);
+      await page.locator('#deviceDataRestore').click();
+      await page.locator('[data-device-data="restored"] button').click();
+      const after = await saved();
+      for (const [key, value] of Object.entries(work)) assert.equal(after[key], value);
+      assert.equal(after.otherSite, 'x');
+    }],
+    ['Tool state from an opened file cannot add markup', async page => {
+      const markup = '<img src=x onerror="window.injected = true">';
+      const point = { x: 180, y: 260 };
+      const states = {
+        '02/QR-011': ['kaaqural-v3-011', { lang: 'kaa', theme: 'light', view: { xmin: -10, xmax: 10, ymin: -8, ymax: 8 },
+          params: { a: 1, b: 0, c: 0, d: 1 }, funcs: [0, 1, 2].map(() => ({ on: true, expr: 'x', color: markup })) }],
+        '03/QR-017': ['kaaqural-v3-017', { ...point, angle: 0, length: 10, unit: markup, scale: 40, segments: [] }],
+        '03/QR-019': ['kaaqural-v3-019', { ...point, angle: 65, rotation: 0, radius: markup, length: 170, shapes: [] }]
+      };
+      const home = page.url();
+      for (const [tool, [key, state]] of Object.entries(states)) {
+        await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, JSON.stringify(state)]);
+        await page.goto(new URL(`modules/kaa-qural/${tool}.html`, home).href);
+        await page.waitForLoadState('load');
+        assert.equal(await page.locator('img[src="x"]').count(), 0, tool);
+        assert.equal(await page.evaluate(() => window.injected), undefined, tool);
+      }
     }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();

@@ -824,18 +824,56 @@
 
       <footer class="mk-footer">
         <span data-i18n="app.footerNote">MathKAA · Kór. Analizle. Anıqla. · Interaktiv matematika platforması</span>
-        <button type="button" class="btn btn-sm btn-outline" id="btnDeviceData" data-i18n="deviceData.button">Usı qurılmadaǵı maǵlıwmattı óshiriw</button>
+        <button type="button" class="btn btn-sm btn-outline" id="btnDeviceData" data-i18n="deviceData.button">Meniń maǵlıwmatım</button>
         <span>v3.0</span>
       </footer>
       <dialog id="deviceDataDialog" class="device-data-dialog" aria-labelledby="deviceDataTitle">
         <form method="dialog">
-          <h2 id="deviceDataTitle" data-i18n="deviceData.button">Usı qurılmadaǵı maǵlıwmattı óshiriw</h2>
-          <div data-device-data="ask">
+          <h2 id="deviceDataTitle" data-i18n="deviceData.button">Meniń maǵlıwmatım</h2>
+          <div data-device-data="menu" hidden>
+            <p data-i18n="deviceData.intro">Jumıslarıńız tek usı brauzerde saqlanadı. Olardı faylǵa saqlap, basqa kompyuterde ashıwǵa boladı.</p>
+            <div class="device-data-menu">
+              <button type="button" class="btn btn-primary" id="deviceDataSave" data-i18n="deviceData.save">Faylǵa saqlaw</button>
+              <button type="button" class="btn btn-outline" id="deviceDataOpen" data-i18n="deviceData.open">Fayldan ashıw</button>
+              <button type="button" class="btn btn-danger-ghost" id="deviceDataDelete" data-i18n="deviceData.delete">Usı qurılmadan óshiriw</button>
+              <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+            </div>
+            <input type="file" id="deviceDataFile" accept=".json,application/json" hidden />
+          </div>
+          <div data-device-data="restore" hidden>
+            <p><strong id="deviceDataFileName"></strong></p>
+            <p data-i18n="deviceData.restoreText">Usı qurılmadaǵı sáykes jumıslar fayldaǵısı menen almastırıladı. Tek óz faylıńızdı ashıń.</p>
+            <div class="device-data-actions">
+              <button type="submit" class="btn btn-outline" data-i18n="deviceData.cancel">Biykarlaw</button>
+              <button type="button" class="btn btn-primary" id="deviceDataRestore" data-i18n="deviceData.restore">Almastırıw</button>
+            </div>
+          </div>
+          <div data-device-data="saved" hidden>
+            <p data-i18n="deviceData.saved">Fayl júklendi. Onıń ishinde oqıwshı atları hám bahaları bolıwı múmkin, basqalarǵa bermeń.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+          <div data-device-data="empty" hidden>
+            <p data-i18n="deviceData.empty">Saqlaytuǵın maǵlıwmat ele joq.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+          <div data-device-data="restored" hidden>
+            <p data-i18n="deviceData.restored">Jumıslarıńız fayldan ashıldı.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+          <div data-device-data="invalid" hidden>
+            <p data-i18n="deviceData.invalid">Bul MathKAA faylı emes yamasa ol buzılǵan. Hesh nárse ózgermedi.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+          <div data-device-data="full" hidden>
+            <p data-i18n="deviceData.full">Brauzerde orın jetpedi. Hesh nárse ózgermedi.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+          <div data-device-data="ask" hidden>
             <p data-i18n="deviceData.text">Oqıwshı atları, juwapları, KAABaha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.</p>
             <label><input type="checkbox" id="deviceDataWork" /> <span data-i18n="deviceData.work">Meniń sabaqlarım, testlerim, doskalarım hám tapsırmalarım da óshirilsin</span></label>
             <p><strong data-i18n="deviceData.warning">Óshirilgen maǵlıwmattı qaytarıp bolmaydı.</strong></p>
             <div class="device-data-actions">
-              <button type="submit" class="btn btn-outline" autofocus data-i18n="deviceData.cancel">Biykarlaw</button>
+              <button type="submit" class="btn btn-outline" data-i18n="deviceData.cancel">Biykarlaw</button>
               <button type="button" class="btn btn-danger-ghost" id="deviceDataConfirm" data-i18n="deviceData.confirm">Óshiriw</button>
             </div>
           </div>
