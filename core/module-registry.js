@@ -230,18 +230,18 @@
       id: "live",
       brandSuffix: "Klass",
       brandName: "KAAKlass",
-      group: "future",
-      status: "soon",
-      route: "soon:live",
+      group: "core",
+      status: "active",
+      route: "live",
       icon: "live",
       color: "#0891B2",
       permissions: ["teacher", "student"],
-      componentReference: null,
-      version: "planned",
+      componentReference: "section-live",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "Interaktiv klass", desc: "Real waqıtta klass penen birge islesiw" },
-        uz: { label: "Interaktiv sinf", desc: "Real vaqtda sinf bilan birgalikda ishlash" },
-        ru: { label: "Интерактивный класс", desc: "Совместная работа с классом в реальном времени" }
+        kaa: { label: "Klass hám tapsırmalar", desc: "Klass ashıw, tapsırma beriw hám nátiyjelerdi belgilew" },
+        uz: { label: "Sinf va topshiriqlar", desc: "Sinf ochish, topshiriq berish va natijalarni belgilash" },
+        ru: { label: "Класс и задания", desc: "Создание классов, выдача заданий и отметка результатов" }
       }
     },
     {

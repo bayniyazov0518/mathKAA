@@ -147,7 +147,7 @@ check('Static resources', () => {
 check('Module registry and manifests', () => {
   const modules = runtime('core/module-registry.js', 'ModuleRegistry').getAll();
   const manifests = matching(/^modules\/[^/]+\/module\.json$/);
-  const activeIds = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'diagnostics', 'constructor', 'play', 'ai', 'task', 'formula', 'life'];
+  const activeIds = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'diagnostics', 'constructor', 'play', 'ai', 'task', 'formula', 'life', 'live'];
   assert.equal(new Set(modules.map(module => module.id)).size, modules.length, 'Duplicate module ID');
   assert.equal(new Set(modules.map(module => module.route)).size, modules.length, 'Duplicate module route');
   assert.equal(modules.length, manifests.length, 'Manifest count differs from registry');
@@ -208,6 +208,38 @@ function leaves(value, prefix = '') {
   if (value === null || typeof value !== 'object') return [[prefix, value]];
   return Object.entries(value).flatMap(([key, child]) => leaves(child, prefix ? prefix + '.' + key : key));
 }
+
+check('KAAKlass codes name exactly one material', () => {
+  runtime('data.js', 'APP_DATA');
+  const code = runtime('modules/kaa-klass/task-code.js', 'KAAKlassCode');
+  const materials = [
+    ...Object.keys(JSON.parse(read('modules/kaa-sabaq/data/manifest.json')).lessons).map(ref => ({ type: 'lesson', ref })),
+    ...catalog().LABS_150.map(lab => ({ type: 'lab', ref: lab.id })),
+    ...context.window.APP_DATA.games.map(game => ({ type: 'game', ref: game.id }))
+  ];
+  assert.equal(new Set(materials.map(item => code.materialHash(item.type, item.ref))).size, materials.length, 'Two materials share a hash');
+  for (const item of materials) {
+    for (const day of [null, 1, 357, 4095]) {
+      const text = code.encodeCode({ ...item, day });
+      assert.match(text, /^[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
+      assert.equal(JSON.stringify(code.decodeCode(text.toLowerCase().replace('-', ' '), materials)), JSON.stringify({ ...item, day }));
+    }
+  }
+  // A code already given to students must keep working.
+  assert.equal(code.encodeCode({ type: 'lab', ref: 'LAB-001', day: 365 }), '3ECB-GPTK');
+  const good = code.encodeCode({ type: 'lab', ref: 'LAB-001', day: 365 }).replace('-', '');
+  let opened = 0;
+  for (let i = 0; i < 8; i++) {
+    for (const char of '0123456789ABCDEFGHJKMNPQRSTVWXYZ') {
+      if (char !== good[i] && code.decodeCode(good.slice(0, i) + char + good.slice(i + 1), materials)) opened++;
+    }
+  }
+  assert.ok(opened <= 6, opened + ' of 248 one-character mistakes open a task');
+  assert.equal(code.dayFromInput('2026-12-31'), 365);
+  assert.equal(code.dayLabel(365), '31.12.2026');
+  assert.equal(code.dayFromInput('2025-01-01'), null);
+  return materials.length + ' materials, ' + opened + ' of 248 typing mistakes unnoticed';
+});
 
 check('KAA, UZ and RU translation parity', () => {
   const dictionaries = runtime('translations.js', 'TRANSLATIONS');

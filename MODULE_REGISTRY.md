@@ -12,11 +12,12 @@ All navigation menus, dashboard cards, header breadcrumbs, and global search que
 | `KAADoska` | `eboard` | Elektron doska | Elektron doska | Электронная доска |
 | `KAABaha` | `diagnostics` | Diagnostika hám bahalaw | Diagnostika va baholash | Диагностика и оценивание |
 | `KAASınaw` | `constructor` | Ámeliy sınawlar | Amaliy sinovlar | Практические задания |
+| `KAAKlass` | `live` | Klass hám tapsırmalar | Sinf va topshiriqlar | Класс и задания |
 
 ## Future Planned Modules (`group: "future"`, `status: "soon"`)
 
 Marked with localized status pills (`Tez arada` / `Tez orada` / `Скоро`):
-- `KAATapsırma` (`task`), `KAAOyın` (`play`), `KAAQural` (`tools`), `KAAJarat` (`studio`), `KAAFormula` (`formula`), `KAATurmıs` (`life`), `KAAKlass` (`live`), `KAAKitap` (`library`), `KAAAqıl` (`ai`), `KAATallaw` (`analytics`), `KAAJámaat` (`community`).
+- `KAATapsırma` (`task`), `KAAOyın` (`play`), `KAAQural` (`tools`), `KAAJarat` (`studio`), `KAAFormula` (`formula`), `KAATurmıs` (`life`), `KAAKitap` (`library`), `KAAAqıl` (`ai`), `KAATallaw` (`analytics`), `KAAJámaat` (`community`).
 
 ## Registering a New Module
 

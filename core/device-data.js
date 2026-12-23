@@ -17,7 +17,7 @@
   // A teacher's own work, deleted only when the checkbox is ticked.
   const TEACHER_WORK = new Set([
     "vm_custom_lessons", "vm_curriculum_v1", "vm_practice_games_v1", "vm_kaalab_registry_overrides_v1",
-    "mathkaa.kaadoska", "mathkaa_tapsirma_saved_v1", ASSESSMENT_KEY
+    "mathkaa.kaadoska", "mathkaa_tapsirma_saved_v1", "mathkaa.kaaklass.v1", ASSESSMENT_KEY
   ]);
 
   const BACKUP_KIND = "mathkaa-backup";

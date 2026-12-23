@@ -738,6 +738,34 @@
   }
 
   /* ================= SECTION 1: KAAOray DASHBOARD ================= */
+  const materialOpeners = {
+    openLessonById: (id) => {
+      if (window.KAASabaqV040 && window.KAASabaqV040.hasLesson(id)) {
+        window.KAASabaqV040.openLessonById(id);
+        return;
+      }
+      const found = getAllLessons().find((l) => l.id === id);
+      if (!found) switchSection("lessons"); // A recent item can name a removed archive lesson.
+      else if (found.lessonUrl || found.htmlContent) openIframeLessonById(id);
+      else openLessonModal(id);
+    },
+    openLabById: (id) => {
+      switchSection("visuals");
+      if (window.KAALabCatalogUI) window.KAALabCatalogUI.openByKey(id);
+    },
+    openToolById: (id) => {
+      switchSection("tools");
+      if (window.KAAQuralCatalog) {
+        window.KAAQuralCatalog.init();
+        window.KAAQuralCatalog.openToolModal(id);
+      }
+    },
+    openGameById: (id) => {
+      if (state.practiceGames.some((game) => game.id === id)) openIframeGameById(id);
+      else switchSection("play");
+    }
+  };
+
   function renderHome() {
     const allLessons = getAllLessons();
     if (window.MathKAADashboard) {
@@ -752,31 +780,7 @@
           games: state.practiceGames.length
         },
         openSection: switchSection,
-        openLessonById: (id) => {
-          if (window.KAASabaqV040 && window.KAASabaqV040.hasLesson(id)) {
-            window.KAASabaqV040.openLessonById(id);
-            return;
-          }
-          const found = getAllLessons().find((l) => l.id === id);
-          if (!found) switchSection("lessons"); // A recent item can name a removed archive lesson.
-          else if (found.lessonUrl || found.htmlContent) openIframeLessonById(id);
-          else openLessonModal(id);
-        },
-        openLabById: (id) => {
-          switchSection("visuals");
-          if (window.KAALabCatalogUI) window.KAALabCatalogUI.openByKey(id);
-        },
-        openToolById: (id) => {
-          switchSection("tools");
-          if (window.KAAQuralCatalog) {
-            window.KAAQuralCatalog.init();
-            window.KAAQuralCatalog.openToolModal(id);
-          }
-        },
-        openGameById: (id) => {
-          if (state.practiceGames.some((game) => game.id === id)) openIframeGameById(id);
-          else switchSection("play");
-        }
+        ...materialOpeners
       });
     }
   }
@@ -4576,6 +4580,8 @@
 
   window.MathKAAShell = Object.freeze({
     switchSection,
+    ...materialOpeners,
+    toast: (message) => showToast(message),
     getLanguage: () => state.lang,
     setLanguage,
     getTheme: () => state.theme,

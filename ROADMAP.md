@@ -17,6 +17,6 @@
 - `KAATallaw` — Student mastery analytics & topic heatmaps
 
 ## Phase D — Live Classroom, AI & Community
-- `KAAKlass` — Real-time classroom synchronization
+- `KAAKlass` — Stage 1 (classes and tasks by code or link, no server) is built. Next: a server for joining and results, then live lessons
 - `KAAAqıl` — Step-by-step guided math problem helper
 - `KAAJámaat` — Teacher sharing community & curriculum marketplace

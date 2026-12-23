@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
   <link rel="stylesheet" href="modules/kaa-baha/professional.css" />
   <link rel="stylesheet" href="modules/kaa-sabaq/sabaq-v040.css" />
+  <link rel="stylesheet" href="modules/kaa-klass/klass.css" />
 </head>
 <body>
   <div class="mk-app">
@@ -769,6 +770,11 @@
         <div class="games-grid" id="practiceGamesGrid"></div>
       </section>
 
+      <!-- KAAKlass -->
+      <section id="section-live" class="view-section">
+        <div id="kaaklass"></div>
+      </section>
+
       <!-- KAAAqıl (Oflayn basqıshpa-basqısh matematika sheshiwshi hám vizualizator) -->
       <section id="section-ai" class="view-section">
         <div class="kaaaqil-shell">
@@ -1141,6 +1147,8 @@
   <script defer src="core/dashboard.js"></script>
   <script defer src="core/snow-effect.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="modules/kaa-klass/task-code.js"></script>
+  <script defer src="modules/kaa-klass/klass.js"></script>
   <script>
     if (location.protocol === "file:") {
       for (var id of ["sinaw-launch-notice", "baha-launch-notice", "sabaq-launch-notice"]) {

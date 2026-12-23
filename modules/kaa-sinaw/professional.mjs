@@ -7,7 +7,7 @@ import { assessmentForImport, assessmentStorageKey, assessmentStore, emptyAssess
 import { choiceType, createViews, types, usableTest } from "./professional-views.mjs";
 
 const root = document.getElementById("sinaw-professional");
-if (root) mount(root);
+export const sinaw = root ? mount(root) : null;
 
 function mount(container) {
   const store = assessmentStore(() => window.MathKAAStorage);
@@ -665,4 +665,15 @@ function mount(container) {
   }
 
   render();
+
+  return {
+    // KAAKlass opens a test that came in a task link. The attempt keeps its own copy of the test.
+    startShared(test) {
+      if (!exitEditor("overview")) return false;
+      const running = data.attempts.find(item => item.assessment.id === test.id && item.submittedAt === null);
+      if (running) openAttempt(running);
+      else begin(test);
+      return view === "attempt" || view === "result";
+    }
+  };
 }

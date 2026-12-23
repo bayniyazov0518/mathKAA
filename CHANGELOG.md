@@ -1,5 +1,13 @@
 # Changelog
 
+## KAAKlass, stage 1 (2026-12-23)
+
+- New section for classes and tasks, without a server. A teacher opens a class, picks a lesson, lab, game or KAASınaw test, and gets a link; everything except a test also gets an 8-character code. Classes, names and marks stay in the teacher's browser.
+- A student opens the link or enters the code without signing up, does the task, and shows the result on screen. The teacher marks it by hand.
+- The code carries the material and the deadline itself. A test travels inside its link, so it has no code yet, and its answers can be read by someone who decodes the link.
+- "Meniń maǵlıwmatım" saves and opens the classes too, and deletes them only when the teacher's-work checkbox is ticked.
+- `app.js` shares its "open this lesson, lab or game" functions through `MathKAAShell`; KAASınaw can start a test that came from a link.
+
 ## Save work to a file (2026-12-23)
 
 - The footer button is now "Meniń maǵlıwmatım" (My data). It saves all work kept in this browser to one file, opens such a file on another computer, and still deletes the data from a shared one.

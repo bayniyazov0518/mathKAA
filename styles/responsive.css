@@ -138,3 +138,9 @@
     max-width: 1680px;
   }
 }
+
+/* The lab viewer's close button must stay on a phone screen. */
+@media (max-width: 640px) {
+  #kaalabViewerCard .modal-header,
+  #kaalabViewerCard .modal-header > div { flex-wrap: wrap; min-width: 0; }
+}
