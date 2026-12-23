@@ -16,7 +16,7 @@
 |---|---|---|
 | Shell & Routes | `index.html`, `app.js`, `styles.css`, `styles/{tokens,layout,components,animations,responsive}.css` | SPA views, overlays, global `Ctrl+K` search, `#visuals` hash support, theme & language switchers |
 | Curriculum & Quiz Data | `data.js`, `math.js` | `window.APP_DATA` (`questions`: diagnostics quiz, `games`: KAAOyın catalog, now empty), math parser |
-| Localization | `translations.js`, `locales/{kaa,uz,ru}.json` | Canonical `window.TRANSLATIONS` + mirrored JSON files |
+| Localization | `translations.js`, `locales/{kaa,uz,ru}.json` | The JSON files are the source; `scripts/build-content.mjs` generates `window.TRANSLATIONS`. It also generates the puzzle, lab and tool catalogs from `content/*.json` |
 | Core Engines | `core/icons.js`, `core/module-registry.js`, `core/lab-registry.js`, `core/dashboard.js` | `MathKAAIcons`, `ModuleRegistry`, `CentralLabRegistry`, `MathKAADashboard` |
 | KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/*.json,generator.js,exporter.js}` | KAASabaq `v0.5.9` Universal Lesson Engine (`13` chapters / `65` lessons / `1,073` slides public MathKAA catalog), `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs |
 | KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`50` active: `LAB-001`–`005` 6-tab studios, `LAB-006`–`030`, `LAB-061`–`080`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
@@ -63,7 +63,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 ## 5. Localization & Persistence Contracts
 
-- **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**1030** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
+- **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**1030** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/build-content.mjs`.
 - The FND-003 candidate routes shell and packaged storage through `core/storage.js`. A fault isolates that key in page memory and surfaces a localized warning. The assessment modules share the fallback while retaining revision checks. Board recovery remains owned by its versioned adapter.
 - **`localStorage` Keys:** `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `vm_kaalab_registry_overrides_v1`, `mk_recent_activity_v1`, `kaaqural-favorites`.
 - **KAADoska persistence:** `mathkaa.kaadoska` uses schema version 4 for pages, viewports, embedded images, resource IDs and prepared answers. It accepts versions 1–3. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).

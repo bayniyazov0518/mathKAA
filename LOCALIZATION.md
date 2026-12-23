@@ -3,7 +3,7 @@
 - **Default Language:** `kaa` (Karakalpak).
 - **Supported Codes:** `kaa` (Qaraqalpaqsha), `uz` (O‘zbekcha), `ru` (Русский).
 - **Storage Key:** `localStorage["vm_lang"]`.
-- **Files:** `translations.js` (runtime synchronous dictionary for offline `file://` support) and `locales/{kaa,uz,ru}.json` (standardized JSON dictionaries).
+- **Files:** Edit `locales/{kaa,uz,ru}.json`, then run `node scripts/build-content.mjs`. It checks that the three languages have the same keys and generates `translations.js`, the dictionary the platform loads (also from `file://`).
 
 ## Brand & Orthography Rules
 

@@ -70,6 +70,12 @@ check('Standalone storage adapter parity', () => {
   return result.stdout.trim();
 });
 
+check('Editable content matches the loaded scripts', () => {
+  const result = spawnSync(process.execPath, [path.join(root, 'scripts/build-content.mjs'), '--check'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim();
+});
+
 check('JavaScript syntax', () => {
   const standalone = matching(/\.(?:js|cjs|mjs)$/i);
   const inline = htmlFiles.flatMap(file => [...read(file).matchAll(scripts)].flatMap(([, raw, source], index) => {

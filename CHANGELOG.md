@@ -1,5 +1,10 @@
 # Changelog
 
+## Content separated from code (2026-12-23)
+
+- Interface text (`locales/*.json`), KAAOray puzzles, the KAALab catalog and the KAAQural catalog (`content/*.json`) are now edited as JSON. `scripts/build-content.mjs` checks them and generates the scripts the platform loads. It replaces `scripts/sync-locales.mjs`.
+- What the platform loads is unchanged: every generated value equals the previous one.
+
 ## KAASabaq archive and old KAAOyın games removed (2026-12-23)
 
 - Removed the lesson archive: 28 lesson records, the grade/section/chapter catalog, 20 HTML decks and `curriculum.json`. The interactive lesson library is unchanged.
