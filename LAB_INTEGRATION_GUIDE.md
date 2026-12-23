@@ -27,7 +27,7 @@ Include the shared runtime:
 ```
 
 ### Step 2: Register or Update Metadata in Registry
-Update `LAB-002` in `modules/kaa-lab/catalog-150.js` OR call at runtime / Admin Mode:
+Update `LAB-002` in `modules/kaa-lab/catalog-150.js` OR call at runtime:
 ```js
 window.CentralLabRegistry.registerLab({
   id: "LAB-002",

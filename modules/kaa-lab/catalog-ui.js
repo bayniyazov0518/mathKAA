@@ -1,5 +1,5 @@
 /**
- * MathKAA — KAALab 150-Lab Interactive Catalog UI, Universal HTML Viewer & Admin Manager
+ * MathKAA — KAALab 150-Lab Interactive Catalog UI, Universal HTML Viewer
  */
 (function () {
   "use strict";
@@ -21,7 +21,6 @@
 
   let tFn = (k) => k;
   let escFn = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let isAdminFn = () => false;
   let toastFn = () => {};
   let returnToOrigin = null;
   let eventsBound = false;
@@ -105,7 +104,6 @@
     const statusSel = document.getElementById("labStatusFilter");
     const vizSel = document.getElementById("labVizFilter");
     const searchInp = document.getElementById("labCatalogSearch");
-    const adminBtn = document.getElementById("btnOpenLabAdmin");
 
     if (catSel && window.CentralLabRegistry) {
       const l = lang();
@@ -154,10 +152,6 @@
     document.querySelectorAll("[data-catalog-view]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.catalogView === uiState.viewMode);
     });
-
-    if (adminBtn) {
-      adminBtn.style.display = isAdminFn() ? "inline-flex" : "none";
-    }
   }
 
   function renderCategoriesGrid() {
@@ -284,11 +278,6 @@
                           <span class="lab-clock-ico">${clockSvg}</span> ${escFn(statusText)}
                         </button>`
                   }
-                  ${
-                    isAdminFn()
-                      ? `<button type="button" class="btn btn-sm btn-outline" data-admin-edit-lab="${escFn(lab.id)}" title="Edit">✏️</button>`
-                      : ""
-                  }
                 </div>
               </article>`;
           })
@@ -349,13 +338,6 @@
       btn.addEventListener("click", () => {
         const lab = window.CentralLabRegistry.resolveLab(btn.dataset.infoLab);
         if (lab) openSoonInfoModal(lab);
-      });
-    });
-
-    panel.querySelectorAll("[data-admin-edit-lab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const lab = window.CentralLabRegistry.resolveLab(btn.dataset.adminEditLab);
-        if (lab) openAdminLabModal(lab);
       });
     });
   }
@@ -485,87 +467,6 @@
     }
   }
 
-  function openAdminLabModal(existingLab) {
-    if (!isAdminFn()) return;
-    const bd = document.getElementById("labAdminModalBackdrop");
-    if (!bd) return;
-    const catSel = document.getElementById("labAdminCatInput");
-    if (catSel && window.CentralLabRegistry) {
-      const l = lang();
-      catSel.innerHTML = window.CentralLabRegistry.getCategories()
-        .map((c) => `<option value="${escFn(c.id)}">${escFn(c[l] || c.kaa)}</option>`)
-        .join("");
-    }
-    document.getElementById("labAdminIdInput").value = existingLab ? existingLab.id : "LAB-151";
-    document.getElementById("labAdminCatInput").value = existingLab ? existingLab.categoryId : "01-arithmetic";
-    document.getElementById("labAdminTitleKaa").value = existingLab && existingLab.title ? existingLab.title.kaa : "";
-    document.getElementById("labAdminTitleUz").value = existingLab && existingLab.title ? existingLab.title.uz : "";
-    document.getElementById("labAdminTitleRu").value = existingLab && existingLab.title ? existingLab.title.ru : "";
-    document.getElementById("labAdminDescKaa").value = existingLab && existingLab.description ? existingLab.description.kaa : "";
-    document.getElementById("labAdminGradesInput").value = existingLab ? (existingLab.gradeLevels || []).join(",") : "5,6";
-    document.getElementById("labAdminIconInput").value = existingLab ? existingLab.icon || "blocks" : "blocks";
-    document.getElementById("labAdminFileInput").value = existingLab && existingLab.file ? existingLab.file : "";
-    document.getElementById("labAdminStatusInput").value = existingLab ? existingLab.status : "coming-soon";
-    document.getElementById("labAdminVizInput").value = existingLab ? existingLab.visualizationType || "2d" : "2d";
-    document.getElementById("labAdminVerInput").value = existingLab && existingLab.version ? existingLab.version : "";
-
-    bd.classList.add("open");
-    bd.setAttribute("aria-hidden", "false");
-  }
-
-  function closeAdminLabModal() {
-    const bd = document.getElementById("labAdminModalBackdrop");
-    if (bd) {
-      bd.classList.remove("open");
-      bd.setAttribute("aria-hidden", "true");
-    }
-  }
-
-  function handleAdminLabSubmit(e) {
-    e.preventDefault();
-    if (!isAdminFn() || !window.CentralLabRegistry) return;
-    const id = document.getElementById("labAdminIdInput").value.trim().toUpperCase();
-    const status = document.getElementById("labAdminStatusInput").value;
-    const rawFile = document.getElementById("labAdminFileInput").value.trim();
-    if (rawFile && !isSafeLabFileUrl(rawFile)) {
-      toastFn(tr("visuals.catalog.invalidFileToast", "HTML fayl adresi jaramsız!"));
-      return;
-    }
-    const existing = window.CentralLabRegistry.resolveLab(id);
-    const grades = document
-      .getElementById("labAdminGradesInput")
-      .value.split(",")
-      .map((s) => Number(s.trim()))
-      .filter((n) => Number.isInteger(n) && n >= 5 && n <= 11);
-
-    const kaaTitle = document.getElementById("labAdminTitleKaa").value.trim();
-    const uzTitle = document.getElementById("labAdminTitleUz").value.trim() || kaaTitle;
-    const ruTitle = document.getElementById("labAdminTitleRu").value.trim() || kaaTitle;
-    const kaaDesc = document.getElementById("labAdminDescKaa").value.trim();
-
-    window.CentralLabRegistry.saveAdminLabOverride({
-      ...(existing || {}),
-      id,
-      categoryId: document.getElementById("labAdminCatInput").value,
-      title: { kaa: kaaTitle, uz: uzTitle, ru: ruTitle },
-      description: {
-        kaa: kaaDesc,
-        uz: (existing && existing.description && existing.description.uz) || kaaDesc,
-        ru: (existing && existing.description && existing.description.ru) || kaaDesc
-      },
-      gradeLevels: grades.length ? grades : [5],
-      icon: document.getElementById("labAdminIconInput").value.trim() || "blocks",
-      file: rawFile || null,
-      status,
-      visualizationType: document.getElementById("labAdminVizInput").value,
-      version: document.getElementById("labAdminVerInput").value.trim() || (status === "active" ? "1.0.0" : null)
-    });
-
-    closeAdminLabModal();
-    render();
-    toastFn(tr("visuals.catalog.adminSavedToast", "Laboratoriya reyestri saqlandı."));
-  }
-
   function bindEvents() {
     if (eventsBound) return;
     eventsBound = true;
@@ -646,23 +547,6 @@
       }
     });
 
-    document.getElementById("btnOpenLabAdmin")?.addEventListener("click", () => openAdminLabModal(null));
-    document.getElementById("labAdminCloseBtn")?.addEventListener("click", closeAdminLabModal);
-    document.getElementById("labAdminCancelBtn")?.addEventListener("click", closeAdminLabModal);
-    document.getElementById("labAdminForm")?.addEventListener("submit", handleAdminLabSubmit);
-    document.getElementById("btnExportLabRegistry")?.addEventListener("click", () => {
-      if (!window.CentralLabRegistry) return;
-      const blob = new Blob([window.CentralLabRegistry.exportRegistryJson()], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `mathkaa-kaalab-registry-${Date.now()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-
     if (window.CentralLabRegistry) {
       window.CentralLabRegistry.onRegistryChange(() => {
         renderStatsBar();
@@ -684,7 +568,6 @@
     if (opts) {
       if (typeof opts.t === "function") tFn = opts.t;
       if (typeof opts.esc === "function") escFn = opts.esc;
-      if (typeof opts.isAdmin === "function") isAdminFn = opts.isAdmin;
       if (typeof opts.toast === "function") toastFn = opts.toast;
       if (typeof opts.returnToOrigin === "function") returnToOrigin = opts.returnToOrigin;
     }

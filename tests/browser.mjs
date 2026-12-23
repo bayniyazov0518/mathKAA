@@ -232,25 +232,23 @@ async function runScenarios(browser, origin, width) {
     }],
     ['Uploaded HTML is isolated from platform storage', async page => {
       const upload = `<!-- lesson --><!DOCTYPE html><html lang="kaa"><head><meta charset="utf-8"></head><body><form><button>Ǵ</button></form><script>
-        const read = target => { try { return String(target().localStorage.getItem('vm_admin_pin')); } catch { return 'blocked'; } };
+        const read = target => { try { return String(target().localStorage.getItem('vm_diag_history')); } catch { return 'blocked'; } };
         localStorage.setItem('own', 'kept');
         document.querySelector('form').addEventListener('submit', event => { event.preventDefault(); document.body.dataset.submitted = 'yes'; });
         document.body.dataset.result = [document.compatMode, origin, read(() => parent), read(() => window), localStorage.getItem('own'), localStorage.length].join('|');
       </script></body></html>`;
-      await page.evaluate(() => localStorage.setItem('vm_admin_pin', '4321'));
+      // Uploads saved by the removed Admin mode still open from this browser's storage.
+      await page.evaluate(htmlContent => {
+        const title = { title: 'Isolated upload', desc: '' };
+        localStorage.setItem('vm_admin_pin', '4321');
+        localStorage.setItem('vm_diag_history', '[]');
+        localStorage.setItem('vm_practice_games_v1', JSON.stringify([...window.APP_DATA.games,
+          { id: 'upload', grade: '5', htmlContent, preferInlineHtml: true, i18n: { kaa: title, uz: title, ru: title } }]));
+      }, upload);
       await page.reload();
-      await page.locator('#btnToggleAdmin').click();
-      await page.locator('#adminPinInput').fill('4321');
-      await page.locator('#adminPinInput').press('Enter');
+      assert.equal(await page.evaluate(() => localStorage.getItem('vm_admin_pin')), null, 'The old PIN is still stored');
+      assert.equal(await page.locator('#btnToggleAdmin, [id*="admin" i]').count(), 0);
       await goToModule(page, 'play');
-      await page.locator('#btnAdminAddGameSection').click();
-      // The form moves focus to this field after opening; filling earlier can hit the wrong field.
-      await page.locator('#adminTitleKaa:focus').waitFor();
-      for (const lang of ['Kaa', 'Uz', 'Ru']) await page.locator('#adminTitle' + lang).fill('Isolated upload');
-      await page.locator('#adminHtmlFilePicker').setInputFiles({ name: 'upload.html', mimeType: 'text/html', buffer: Buffer.from(upload) });
-      await page.locator('#adminHtmlFileHint').filter({ hasText: 'upload.html' }).waitFor();
-      await page.locator('#adminFilePathInput').fill('');
-      await page.locator('#adminNodeForm button[type="submit"]').click();
       await page.locator('.game-card', { hasText: 'Isolated upload' }).locator('[data-play-game]').click();
       const iframe = page.locator('#lessonIframe');
       const body = page.frameLocator('#lessonIframe').locator('body[data-result]');
@@ -273,23 +271,6 @@ async function runScenarios(browser, origin, width) {
         await page.locator('#toastContainer .toast').first().waitFor();
         await page.locator('#toastContainer').evaluate(container => container.replaceChildren());
       };
-      await page.locator('#btnToggleAdmin').click();
-      await page.locator('#adminPinInput').fill('2026');
-      await page.locator('#adminPinInput').press('Enter');
-      await goToModule(page, 'play');
-      await page.locator('#btnAdminAddGameSection').click();
-      // The form moves focus to this field after opening; filling earlier can hit the wrong field.
-      await page.locator('#adminTitleKaa:focus').waitFor();
-      for (const lang of ['Kaa', 'Uz', 'Ru']) await page.locator('#adminTitle' + lang).fill('Unsafe address');
-      for (const address of unsafe) {
-        await page.locator('#adminFilePathInput').fill(address);
-        await page.locator('#adminNodeForm button[type="submit"]').click();
-        await dismissNotice();
-        assert.equal(await page.locator('#adminFormModalBackdrop').getAttribute('aria-hidden'), 'false', address);
-      }
-      await page.locator('#adminFormCancelBtn').click();
-      assert.equal(await page.locator('.game-card', { hasText: 'Unsafe address' }).count(), 0);
-      // Saved or imported data does not pass through the form.
       await page.evaluate(addresses => {
         const title = { title: 'Saved', desc: '' };
         localStorage.setItem('vm_practice_games_v1', JSON.stringify(addresses.map((filePath, i) =>

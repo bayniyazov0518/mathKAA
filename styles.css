@@ -1631,12 +1631,6 @@ input[type="range"] {
 }
 
 /* ================= CONSTRUCTOR ================= */
-.constructor-header-actions {
-  display: flex;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-}
-
 .constructor-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
@@ -2789,62 +2783,10 @@ input[type="range"] {
   background: #ffffff;
 }
 
-/* Admin Mode Controls & Modals */
-.admin-toggle-btn {
-  background: #f1f5f9;
-  color: #334155;
-  border: 1px solid var(--border-color);
-  font-weight: 700;
-}
-
-.admin-toggle-btn:hover {
-  background: #e2e8f0;
-}
-
-.admin-toggle-btn.active {
-  background: #b45309;
-  color: #ffffff;
-  border-color: #92400e;
-}
-
 .badge-amber {
   background: #fef3c7;
   color: #92400e;
   border: 1px solid #fcd34d;
-}
-
-.admin-bar {
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border: 1.5px solid #f59e0b;
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1.05rem;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.admin-bar-info {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: #78350f;
-}
-
-.admin-bar-desc {
-  font-size: 0.8rem;
-  color: #92400e;
-  margin-top: 0.1rem;
-}
-
-.admin-bar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
 }
 
 .hierarchy-card-wrap {
@@ -2856,29 +2798,6 @@ input[type="range"] {
 .hierarchy-card-wrap > .hierarchy-card {
   flex: 1;
   width: 100%;
-}
-
-.admin-card-del {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  z-index: 3;
-  padding: 0.22rem 0.52rem;
-  font-size: 0.75rem;
-  border-radius: 6px;
-}
-
-.admin-form-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.admin-form-error {
-  color: var(--danger);
-  font-size: 0.82rem;
-  font-weight: 600;
-  margin-top: 0.3rem;
 }
 
 /* ================= DARK THEME SURFACE OVERRIDES ================= */
@@ -2903,22 +2822,6 @@ input[type="range"] {
   background: var(--bg-surface);
   color: var(--text-main);
   border-color: var(--border-color);
-}
-
-[data-theme="dark"] .admin-bar {
-  background: linear-gradient(135deg, #2d2108 0%, #3b2a09 100%);
-  border-color: #b45309;
-}
-
-[data-theme="dark"] .admin-bar-info,
-[data-theme="dark"] .admin-bar-desc {
-  color: #fde68a;
-}
-
-[data-theme="dark"] .admin-toggle-btn {
-  background: var(--bg-subtle);
-  color: var(--text-main);
-  border-color: var(--border-strong);
 }
 
 [data-theme="dark"] .badge-amber {

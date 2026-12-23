@@ -382,31 +382,8 @@ async function legacyRoutes(page) {
   await go(page, "play");
   assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), savedCatalog);
-  const add = page.locator("#section-play #btnAdminAddGameSection");
-  assert.equal(await add.isVisible(), false);
-  await page.locator("#btnToggleAdmin").click();
-  await page.locator("#adminPinInput").fill("2026");
-  await page.locator("#adminPinInput").press("Enter");
-  await go(page, "play");
-  await add.click();
-  await page.locator("#adminFilePathInput").waitFor();
-  await page.locator("#adminFormCancelBtn").click();
-
-  await go(page, "constructor");
-  assert.equal(await page.locator("#section-constructor #btnAdminAddGameSection").count(), 0);
-  await go(page, "lessons");
-  await page.locator("#btnAdminAddGameGlobal").click();
-  for (const lang of ["Kaa", "Uz", "Ru"]) {
-    await page.locator("#adminTitle" + lang).fill("Temporary ASM-003 game");
-  }
-  await page.locator("#adminFilePathInput").fill("games/gemini-code-1796388606647.html");
-  await page.locator("#adminNodeForm button[type=submit]").click();
-  await page.locator("#section-play.active").waitFor();
-  const temporary = page.locator("#section-play .game-card").filter({ hasText: "Temporary ASM-003 game" });
-  await temporary.locator("[data-del-game]").click();
-  assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("vm_practice_games_v1")).length), 4);
-  console.log("PASS all 17 routes, legacy diagnostics, four unique localized games, original launch paths, saved catalog, and KAAOyın Admin add/delete");
+  assert.equal(await page.locator('#btnToggleAdmin, [data-del-game], [id*="admin" i]').count(), 0);
+  console.log("PASS all 17 routes, legacy diagnostics, four unique localized games, original launch paths, saved catalog, and no Admin controls");
 }
 
 async function layouts() {

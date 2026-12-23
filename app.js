@@ -16,7 +16,6 @@
     CUSTOM_LESSONS: "vm_custom_lessons",
     DIAG_HISTORY: "vm_diag_history",
     CURRICULUM: "vm_curriculum_v1",
-    ADMIN_PIN: "vm_admin_pin",
     GAMES: "vm_practice_games_v1"
   };
 
@@ -82,7 +81,7 @@
     return trimmed;
   }
 
-  // Lesson and game addresses can come from the Admin form or an imported curriculum file.
+  // Lesson and game addresses can come from catalog data saved in this browser.
   // Returns the decoded and re-encoded address, or null unless it loads over http(s)
   // (or file: when the platform itself is opened from disk).
   function toSafeFrameUrl(rawUrl) {
@@ -153,23 +152,14 @@
     return saved ? normalizeCurriculum(saved) : buildDefaultCurriculum();
   }
 
-  function saveCurriculum() {
-    storage.setItem(STORAGE_KEYS.CURRICULUM, JSON.stringify(state.curriculum));
-  }
-
-  function getAdminPin() {
-    const pin = storage.getItem(STORAGE_KEYS.ADMIN_PIN, value => value.trim().length >= 4);
-    return pin ?? (storage.status(STORAGE_KEYS.ADMIN_PIN) === "persistent" ? "2026" : null);
-  }
+  // The browser-only Admin mode was removed. Drop the PIN it left behind.
+  if (storage.getItem("vm_admin_pin") !== null) storage.removeItem("vm_admin_pin");
 
   const state = {
     lang: loadSavedLang(),
     theme: loadSavedTheme(),
     visualAnswerHidden: false,
     activeSection: "home",
-    adminMode: false,
-    adminModalContext: null,
-    pendingAdminHtml: null,
     activeBlobUrl: null,
     curriculum: loadCurriculum(),
     practiceGames: loadPracticeGames(),
@@ -242,10 +232,6 @@
   function loadPracticeGames() {
     const saved = storage.readJSON(STORAGE_KEYS.GAMES, records);
     return (saved ?? deepClone(window.APP_DATA?.games || [])).map(normalizePracticeGame);
-  }
-
-  function savePracticeGames() {
-    storage.setItem(STORAGE_KEYS.GAMES, JSON.stringify(state.practiceGames || []));
   }
 
   function loadCustomLessons() {
@@ -443,16 +429,6 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
-
-    const adminBtn = document.getElementById("btnToggleAdmin");
-    const adminBar = document.getElementById("adminControlBar");
-    if (adminBtn) {
-      adminBtn.classList.toggle("active", state.adminMode);
-      adminBtn.textContent = state.adminMode ? t("admin.topBtnActive") : t("admin.topBtn");
-    }
-    if (adminBar) {
-      adminBar.style.display = state.adminMode ? "flex" : "none";
-    }
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const val = t(el.dataset.i18n);
@@ -913,9 +889,6 @@
     container.querySelectorAll("[data-delete-lesson]").forEach((btn) => {
       btn.addEventListener("click", () => deleteCustomLesson(btn.dataset.deleteLesson));
     });
-    container.querySelectorAll("[data-admin-del-lesson]").forEach((btn) => {
-      btn.addEventListener("click", () => deleteCurriculumLesson(btn.dataset.adminDelLesson));
-    });
   }
 
   function openIframeLessonById(lessonId, enterFullscreen = false) {
@@ -988,7 +961,7 @@
     };
 
     if (isInlineHtml) {
-      // Uploaded HTML must not read the PIN, results or lessons saved by the platform.
+      // Uploaded HTML must not read results or lessons saved by the platform.
       // Never add allow-same-origin here: a blob: page shares the platform's origin.
       frame.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-downloads");
       const blob = new Blob([withSandboxStorage(urlOrHtml)], { type: "text/html;charset=utf-8" });
@@ -1097,11 +1070,6 @@
     // Step 1: Select Klass (Grade)
     if (!gObj) {
       contentEl.innerHTML = `
-        ${
-          state.adminMode
-            ? `<div class="hierarchy-subhead"><h3>${escapeHtml(t("lessons.breadcrumbRoot"))}</h3><button type="button" class="btn btn-sm btn-emerald" id="btnAdminAddGrade">${escapeHtml(t("admin.addGradeBtn"))}</button></div>`
-            : ""
-        }
         <div class="hierarchy-grid">
           ${grades
             .map((g) => {
@@ -1110,12 +1078,11 @@
               const topicCount = allLessons.filter((l) => String(l.grade) === String(g.num)).length;
               return `
                 <div class="hierarchy-card-wrap">
-                  ${state.adminMode ? `<button type="button" class="btn btn-danger-ghost admin-card-del" data-del-grade="${escapeHtml(g.id)}">${escapeHtml(t("admin.deleteItemBtn"))}</button>` : ""}
                   <button type="button" class="hierarchy-card" data-pick-grade="${escapeHtml(g.id)}">
                     <div>
                       <div class="lesson-badges" style="margin-bottom:0.4rem;">
                         <span class="badge badge-blue">${escapeHtml(gText.title)}</span>
-                        <span class="badge badge-slate">${secCount} ${escapeHtml(t("admin.sectionsCountSuffix"))}</span>
+                        <span class="badge badge-slate">${secCount} ${escapeHtml(t("lessons.sectionsCountSuffix"))}</span>
                         <span class="badge badge-emerald">${topicCount} ${escapeHtml(t("lessons.topicsCountSuffix"))}</span>
                       </div>
                       <div class="hierarchy-card-title">${escapeHtml(gText.title)}</div>
@@ -1127,16 +1094,6 @@
             .join("")}
         </div>`;
 
-      const addGradeBtn = document.getElementById("btnAdminAddGrade");
-      if (addGradeBtn) {
-        addGradeBtn.addEventListener("click", () => openAdminFormModal({ type: "grade" }));
-      }
-      contentEl.querySelectorAll("[data-del-grade]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          deleteGrade(btn.dataset.delGrade);
-        });
-      });
       contentEl.querySelectorAll("[data-pick-grade]").forEach((btn) => {
         btn.addEventListener("click", () => {
           nav.gradeId = btn.dataset.pickGrade;
@@ -1156,11 +1113,10 @@
         <div class="textbook-banner">
           <div>
             <span class="badge badge-emerald" style="margin-bottom:0.35rem;">${escapeHtml(gInfo.title)}</span>
-            <h2>${escapeHtml(t("admin.sectionsHeading"))}</h2>
+            <h2>${escapeHtml(t("lessons.sectionsHeading"))}</h2>
             <p>${escapeHtml(gInfo.subtitle || "")}</p>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            ${state.adminMode ? `<button type="button" class="btn btn-sm btn-emerald" id="btnAdminAddSection">${escapeHtml(t("admin.addSectionBtn"))}</button>` : ""}
             <button type="button" class="btn btn-sm btn-outline" data-back-grades="1">${escapeHtml(t("lessons.backBtn"))}</button>
           </div>
         </div>
@@ -1174,7 +1130,6 @@
                     const topicCount = countLessonsForSection(gObj.num, sec, allLessons);
                     return `
                       <div class="hierarchy-card-wrap">
-                        ${state.adminMode ? `<button type="button" class="btn btn-danger-ghost admin-card-del" data-del-section="${escapeHtml(sec.id)}">${escapeHtml(t("admin.deleteItemBtn"))}</button>` : ""}
                         <button type="button" class="hierarchy-card" data-pick-section="${escapeHtml(sec.id)}">
                           <div>
                             <div class="lesson-badges" style="margin-bottom:0.4rem;">
@@ -1189,24 +1144,14 @@
                   })
                   .join("")}
               </div>`
-            : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("admin.emptyGradeDesc"))}</p></div>`
+            : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("lessons.emptyGradeDesc"))}</p></div>`
         }`;
 
-      const addSecBtn = document.getElementById("btnAdminAddSection");
-      if (addSecBtn) {
-        addSecBtn.addEventListener("click", () => openAdminFormModal({ type: "section", gradeId: gObj.id }));
-      }
       contentEl.querySelector('[data-back-grades="1"]').addEventListener("click", () => {
         nav.gradeId = null;
         nav.sectionId = null;
         nav.chapterId = null;
         renderHierarchyCatalog();
-      });
-      contentEl.querySelectorAll("[data-del-section]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          deleteSection(gObj.id, btn.dataset.delSection);
-        });
       });
       contentEl.querySelectorAll("[data-pick-section]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1231,7 +1176,6 @@
             <p>${escapeHtml(secInfo.subtitle || "")}</p>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            ${state.adminMode ? `<button type="button" class="btn btn-sm btn-emerald" id="btnAdminAddChapter">${escapeHtml(t("admin.addChapterBtn"))}</button>` : ""}
             <button type="button" class="btn btn-sm btn-outline" data-back-sections="1">${escapeHtml(t("lessons.backBtn"))}</button>
           </div>
         </div>
@@ -1247,7 +1191,6 @@
                     const topicCount = countLessonsForChapter(gObj.num, ch.id, allLessons);
                     return `
                       <div class="hierarchy-card-wrap">
-                        ${state.adminMode ? `<button type="button" class="btn btn-danger-ghost admin-card-del" data-del-chapter="${escapeHtml(ch.id)}">${escapeHtml(t("admin.deleteItemBtn"))}</button>` : ""}
                         <button type="button" class="hierarchy-card" data-pick-chapter="${escapeHtml(ch.id)}">
                           <div>
                             <div class="lesson-badges" style="margin-bottom:0.4rem;">
@@ -1262,23 +1205,13 @@
                   })
                   .join("")}
               </div>`
-            : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("admin.emptySectionDesc"))}</p></div>`
+            : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("lessons.emptySectionDesc"))}</p></div>`
         }`;
 
-      const addChBtn = document.getElementById("btnAdminAddChapter");
-      if (addChBtn) {
-        addChBtn.addEventListener("click", () => openAdminFormModal({ type: "chapter", gradeId: gObj.id, sectionId: secObj.id }));
-      }
       contentEl.querySelector('[data-back-sections="1"]').addEventListener("click", () => {
         nav.sectionId = null;
         nav.chapterId = null;
         renderHierarchyCatalog();
-      });
-      contentEl.querySelectorAll("[data-del-chapter]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          deleteChapter(gObj.id, secObj.id, btn.dataset.delChapter);
-        });
       });
       contentEl.querySelectorAll("[data-pick-chapter]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1308,7 +1241,6 @@
           <p>${escapeHtml(chInfo.desc || "")}</p>
         </div>
         <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-          ${state.adminMode ? `<button type="button" class="btn btn-sm btn-emerald" id="btnAdminAddLesson">${escapeHtml(t("admin.addLessonBtn"))}</button>` : ""}
           <button type="button" class="btn btn-sm btn-outline" data-back-chapters="1">${escapeHtml(t("lessons.backBtn"))}</button>
         </div>
       </div>
@@ -1317,12 +1249,6 @@
       </div>
       ${cardsHtml}`;
 
-    const addLessBtn = document.getElementById("btnAdminAddLesson");
-    if (addLessBtn) {
-      addLessBtn.addEventListener("click", () =>
-        openAdminFormModal({ type: "lesson", gradeId: gObj.id, gradeNum: gObj.num, sectionId: secObj.id, chapterId: chObj.id })
-      );
-    }
     contentEl.querySelector('[data-back-chapters="1"]').addEventListener("click", () => {
       nav.chapterId = null;
       renderHierarchyCatalog();
@@ -1408,8 +1334,6 @@
 
     const deleteBtnHtml = lesson.isCustom
       ? `<button type="button" class="btn btn-sm btn-danger-ghost" data-delete-lesson="${escapeHtml(lesson.id)}">${escapeHtml(t("common.deleteBtn"))}</button>`
-      : state.adminMode
-      ? `<button type="button" class="btn btn-sm btn-danger-ghost" data-admin-del-lesson="${escapeHtml(lesson.id)}">${escapeHtml(t("admin.deleteItemBtn"))}</button>`
       : "";
 
     const actionsHtml = isPreview
@@ -1717,7 +1641,7 @@
 
   function renderVisualWorkspace() {
     if (window.KAALabCatalogUI) {
-      window.KAALabCatalogUI.init({ t, esc: escapeHtml, isAdmin: () => state.adminMode, toast: showToast, returnToOrigin: handleReturnFromLabOrigin });
+      window.KAALabCatalogUI.init({ t, esc: escapeHtml, toast: showToast, returnToOrigin: handleReturnFromLabOrigin });
     }
   }
 
@@ -4096,20 +4020,8 @@
     document.getElementById("constructorManualPanel")?.classList.toggle("active", mode === "manual");
   }
 
-  function deletePracticeGame(gameId) {
-    if (!window.confirm(t("constructor.games.confirmDelete"))) return;
-    state.practiceGames = (state.practiceGames || []).filter((g) => g.id !== gameId);
-    savePracticeGames();
-    renderPracticeGames();
-    showToast(t("admin.toastDeleted"));
-  }
-
   function renderPracticeGames() {
     const grid = document.getElementById("practiceGamesGrid");
-    const addSecBtn = document.getElementById("btnAdminAddGameSection");
-    if (addSecBtn) {
-      addSecBtn.style.display = state.adminMode ? "inline-flex" : "none";
-    }
     if (!grid) return;
 
     const games = state.practiceGames || [];
@@ -4138,11 +4050,6 @@
             </div>
             <div class="game-card-actions">
               <button type="button" class="btn btn-sm btn-primary" data-play-game="${escapeHtml(game.id)}">${escapeHtml(t("constructor.games.playBtn"))}</button>
-              ${
-                state.adminMode
-                  ? `<button type="button" class="btn btn-sm btn-danger-ghost" data-del-game="${escapeHtml(game.id)}">${escapeHtml(t("admin.deleteItemBtn"))}</button>`
-                  : ""
-              }
             </div>
           </article>`;
       })
@@ -4150,9 +4057,6 @@
 
     grid.querySelectorAll("[data-play-game]").forEach((btn) => {
       btn.addEventListener("click", () => openIframeGameById(btn.dataset.playGame));
-    });
-    grid.querySelectorAll("[data-del-game]").forEach((btn) => {
-      btn.addEventListener("click", () => deletePracticeGame(btn.dataset.delGame));
     });
   }
 
@@ -4701,375 +4605,6 @@
     }
   }
 
-  /* ================= ADMIN MODE & CURRICULUM CRUD ================= */
-  function openAdminPinModal() {
-    if (state.adminMode) {
-      exitAdminMode();
-      return;
-    }
-    const bd = document.getElementById("adminPinModalBackdrop");
-    const inp = document.getElementById("adminPinInput");
-    const errEl = document.getElementById("adminPinError");
-    if (!bd || !inp) return;
-    inp.value = "";
-    if (errEl) {
-      errEl.style.display = "none";
-      errEl.textContent = "";
-    }
-    bd.classList.add("open");
-    bd.setAttribute("aria-hidden", "false");
-    setTimeout(() => inp.focus(), 40);
-  }
-
-  function closeAdminPinModal() {
-    const bd = document.getElementById("adminPinModalBackdrop");
-    if (bd) {
-      bd.classList.remove("open");
-      bd.setAttribute("aria-hidden", "true");
-    }
-  }
-
-  function handleAdminPinSubmit(e) {
-    e.preventDefault();
-    const inp = document.getElementById("adminPinInput");
-    const errEl = document.getElementById("adminPinError");
-    if (!inp) return;
-    const pin = getAdminPin();
-    if (inp.value.trim() === pin) {
-      state.adminMode = true;
-      closeAdminPinModal();
-      switchSection("lessons");
-      state.catalogNav.viewMode = "hierarchy";
-      applyLanguage();
-      showToast(t("admin.toastUnlocked"));
-    } else if (errEl) {
-      errEl.textContent = t(pin === null ? "admin.pinUnavailable" : "admin.pinError");
-      errEl.style.display = "block";
-      inp.select();
-    }
-  }
-
-  function exitAdminMode() {
-    state.adminMode = false;
-    applyLanguage();
-    showToast(t("admin.toastLocked"));
-  }
-
-  function handleChangeAdminPin() {
-    const nextPin = window.prompt(t("admin.newPinPrompt"), "");
-    if (nextPin === null) return;
-    const trimmed = nextPin.trim();
-    if (trimmed.length < 4) {
-      showToast(t("admin.pinInvalidToast"));
-      return;
-    }
-    const persisted = storage.setItem(STORAGE_KEYS.ADMIN_PIN, trimmed);
-    showToast(t(persisted ? "admin.pinChangedToast" : "sinawMvp.sessionOnly"));
-  }
-
-  function openAdminFormModal(ctx) {
-    state.adminModalContext = ctx;
-    state.pendingAdminHtml = null;
-    const bd = document.getElementById("adminFormModalBackdrop");
-    const titleEl = document.getElementById("adminFormModalTitle");
-    const form = document.getElementById("adminNodeForm");
-    const numGrp = document.getElementById("adminNumGroup");
-    const descGrp = document.getElementById("adminDescGroup");
-    const fileGrp = document.getElementById("adminFileGroup");
-    const fileHint = document.getElementById("adminHtmlFileHint");
-    if (!bd || !form) return;
-
-    form.reset();
-    if (fileHint) fileHint.textContent = "";
-
-    const titleMap = {
-      grade: t("admin.modalGradeTitle"),
-      section: t("admin.modalSectionTitle"),
-      chapter: t("admin.modalChapterTitle"),
-      lesson: t("admin.modalLessonTitle"),
-      game: t("admin.modalGameTitle")
-    };
-    const pathInp = document.getElementById("adminFilePathInput");
-    if (pathInp) {
-      pathInp.placeholder = ctx.type === "game" ? t("admin.formGameFilePlaceholder") : t("admin.formFilePathPlaceholder");
-    }
-    if (titleEl) titleEl.textContent = titleMap[ctx.type] || "";
-    if (numGrp) numGrp.style.display = ctx.type === "lesson" ? "none" : "block";
-    if (descGrp) descGrp.style.display = ctx.type === "lesson" ? "none" : "block";
-    if (fileGrp) fileGrp.style.display = ctx.type === "lesson" || ctx.type === "game" ? "block" : "none";
-
-    bd.classList.add("open");
-    bd.setAttribute("aria-hidden", "false");
-    setTimeout(() => {
-      const kaaInp = document.getElementById("adminTitleKaa");
-      if (kaaInp) kaaInp.focus();
-    }, 40);
-  }
-
-  function closeAdminFormModal() {
-    state.adminModalContext = null;
-    state.pendingAdminHtml = null;
-    const bd = document.getElementById("adminFormModalBackdrop");
-    if (bd) {
-      bd.classList.remove("open");
-      bd.setAttribute("aria-hidden", "true");
-    }
-  }
-
-  function buildAdminLessonLang(title, secTitle) {
-    return {
-      sectionTitle: secTitle,
-      title,
-      author: "Admin",
-      objective: title,
-      tips: title,
-      stages: [
-        { stage: "1", time: "5 min", teacher: title, student: title, visualAction: title, activity: title },
-        { stage: "2", time: "15 min", teacher: title, student: title, visualAction: title, activity: title },
-        { stage: "3", time: "15 min", teacher: title, student: title, visualAction: title, activity: title },
-        { stage: "4", time: "10 min", teacher: title, student: title, visualAction: title, activity: title }
-      ],
-      guidingQuestions: [title, title, title],
-      commonErrors: [[title, title], [title, title]],
-      homework: [title, title]
-    };
-  }
-
-  function handleAdminNodeSubmit(e) {
-    e.preventDefault();
-    const ctx = state.adminModalContext;
-    if (!ctx) return;
-
-    const numVal = (document.getElementById("adminNumInput").value || "").trim();
-    const kaa = (document.getElementById("adminTitleKaa").value || "").trim();
-    const uz = (document.getElementById("adminTitleUz").value || "").trim();
-    const ru = (document.getElementById("adminTitleRu").value || "").trim();
-    const desc = (document.getElementById("adminDescInput").value || "").trim();
-    const uid = Date.now().toString(36);
-    const grades = state.curriculum.grades;
-
-    if (ctx.type === "lesson" || ctx.type === "game") {
-      const pathInp = document.getElementById("adminFilePathInput");
-      const rawPath = (pathInp.value || "").trim();
-      if (rawPath && !toSafeFrameUrl(resolveModuleResourcePath(rawPath, ctx.type))) {
-        showToast(t("visuals.catalog.invalidFileToast"));
-        pathInp.focus();
-        return;
-      }
-    }
-
-    if (ctx.type === "grade") {
-      const gNum = numVal || String(grades.length + 5);
-      grades.push({
-        id: `grade-${gNum}-${uid}`,
-        num: gNum,
-        i18n: {
-          kaa: { title: kaa, subtitle: desc },
-          uz: { title: uz, subtitle: desc },
-          ru: { title: ru, subtitle: desc }
-        },
-        sections: []
-      });
-    } else if (ctx.type === "section") {
-      const gObj = grades.find((g) => g.id === ctx.gradeId);
-      if (!gObj) return;
-      gObj.sections = gObj.sections || [];
-      gObj.sections.push({
-        id: `sec-${uid}`,
-        num: numVal || String(gObj.sections.length + 1),
-        i18n: {
-          kaa: { title: kaa, subtitle: desc },
-          uz: { title: uz, subtitle: desc },
-          ru: { title: ru, subtitle: desc }
-        },
-        chapters: []
-      });
-    } else if (ctx.type === "chapter") {
-      const gObj = grades.find((g) => g.id === ctx.gradeId);
-      const secObj = gObj && (gObj.sections || []).find((s) => s.id === ctx.sectionId);
-      if (!secObj) return;
-      secObj.chapters = secObj.chapters || [];
-      secObj.chapters.push({
-        id: `ch-${uid}`,
-        num: numVal || String(secObj.chapters.length + 1),
-        i18n: {
-          kaa: { title: kaa, desc },
-          uz: { title: uz, desc },
-          ru: { title: ru, desc }
-        }
-      });
-    } else if (ctx.type === "lesson") {
-      const filePath = (document.getElementById("adminFilePathInput").value || "").trim();
-      const pending = state.pendingAdminHtml;
-      const gObj = grades.find((g) => g.id === ctx.gradeId);
-      const secObj = gObj && (gObj.sections || []).find((s) => s.id === ctx.sectionId);
-      const chObj = secObj && (secObj.chapters || []).find((c) => c.id === ctx.chapterId);
-      const newLesson = {
-        id: `adm-${uid}`,
-        isFlagship: false,
-        isCustom: false,
-        grade: String(ctx.gradeNum),
-        sectionKey: `adm-${uid}`,
-        chapterKey: ctx.chapterId,
-        lessonUrl: resolveModuleResourcePath(filePath, "lesson") || (pending ? `./modules/kaa-sabaq/lessons/${pending.fileName}` : null),
-        htmlContent: pending ? pending.content : null,
-        preferInlineHtml: Boolean(pending),
-        branch: "algebra",
-        duration: 45,
-        visualEnv: "fractionRem",
-        visualTool: "Interaktiv HTML",
-        formula: "",
-        i18n: {
-          kaa: buildAdminLessonLang(kaa, chObj ? chObj.i18n.kaa.title : ""),
-          uz: buildAdminLessonLang(uz, chObj ? chObj.i18n.uz.title : ""),
-          ru: buildAdminLessonLang(ru, chObj ? chObj.i18n.ru.title : "")
-        }
-      };
-      state.curriculum.lessons.push(newLesson);
-    } else if (ctx.type === "game") {
-      const filePath = (document.getElementById("adminFilePathInput").value || "").trim();
-      const pending = state.pendingAdminHtml;
-      const newGame = {
-        id: `game-${uid}`,
-        grade: numVal || "5–9",
-        badge: "HTML5 Oyın",
-        filePath: resolveModuleResourcePath(filePath, "game") || (pending ? `./modules/kaa-sinaw/games/${pending.fileName}` : "./modules/kaa-sinaw/games/custom_game.html"),
-        htmlContent: pending ? pending.content : null,
-        preferInlineHtml: Boolean(pending && !filePath),
-        i18n: {
-          kaa: { title: kaa, desc: desc || kaa },
-          uz: { title: uz, desc: desc || uz },
-          ru: { title: ru, desc: desc || ru }
-        }
-      };
-      state.practiceGames = state.practiceGames || [];
-      state.practiceGames.push(newGame);
-      savePracticeGames();
-    }
-
-    saveCurriculum();
-    closeAdminFormModal();
-    applyLanguage();
-    if (ctx.type === "game") {
-      switchSection("play");
-    }
-    showToast(t("admin.toastAdded"));
-  }
-
-  function deleteGrade(gradeId) {
-    const gObj = (state.curriculum.grades || []).find((g) => g.id === gradeId);
-    if (!gObj || !window.confirm(t("admin.confirmDeleteGrade"))) return;
-    const chIds = new Set();
-    (gObj.sections || []).forEach((s) => (s.chapters || []).forEach((c) => chIds.add(c.id)));
-    state.curriculum.grades = state.curriculum.grades.filter((g) => g.id !== gradeId);
-    state.curriculum.lessons = state.curriculum.lessons.filter(
-      (l) => !chIds.has(resolveLessonChapterId(l)) && String(l.grade) !== String(gObj.num)
-    );
-    if (state.catalogNav.gradeId === gradeId) {
-      state.catalogNav.gradeId = null;
-      state.catalogNav.sectionId = null;
-      state.catalogNav.chapterId = null;
-    }
-    saveCurriculum();
-    applyLanguage();
-    showToast(t("admin.toastDeleted"));
-  }
-
-  function deleteSection(gradeId, sectionId) {
-    const gObj = (state.curriculum.grades || []).find((g) => g.id === gradeId);
-    const secObj = gObj && (gObj.sections || []).find((s) => s.id === sectionId);
-    if (!secObj || !window.confirm(t("admin.confirmDeleteSection"))) return;
-    const chIds = new Set((secObj.chapters || []).map((c) => c.id));
-    gObj.sections = gObj.sections.filter((s) => s.id !== sectionId);
-    state.curriculum.lessons = state.curriculum.lessons.filter((l) => !chIds.has(resolveLessonChapterId(l)));
-    if (state.catalogNav.sectionId === sectionId) {
-      state.catalogNav.sectionId = null;
-      state.catalogNav.chapterId = null;
-    }
-    saveCurriculum();
-    applyLanguage();
-    showToast(t("admin.toastDeleted"));
-  }
-
-  function deleteChapter(gradeId, sectionId, chapterId) {
-    const gObj = (state.curriculum.grades || []).find((g) => g.id === gradeId);
-    const secObj = gObj && (gObj.sections || []).find((s) => s.id === sectionId);
-    if (!secObj || !window.confirm(t("admin.confirmDeleteChapter"))) return;
-    secObj.chapters = (secObj.chapters || []).filter((c) => c.id !== chapterId);
-    state.curriculum.lessons = state.curriculum.lessons.filter((l) => resolveLessonChapterId(l) !== chapterId);
-    if (state.catalogNav.chapterId === chapterId) {
-      state.catalogNav.chapterId = null;
-    }
-    saveCurriculum();
-    applyLanguage();
-    showToast(t("admin.toastDeleted"));
-  }
-
-  function deleteCurriculumLesson(lessonId) {
-    if (!window.confirm(t("admin.confirmDeleteLesson"))) return;
-    state.curriculum.lessons = (state.curriculum.lessons || []).filter((l) => l.id !== lessonId);
-    if (state.openLessonId === lessonId) closeLessonModal();
-    saveCurriculum();
-    applyLanguage();
-    showToast(t("admin.toastDeleted"));
-  }
-
-  function exportCurriculumJson() {
-    const payload = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), curriculum: state.curriculum, games: state.practiceGames }, null, 2);
-    const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "curriculum.json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast(t("admin.toastExported"));
-  }
-
-  function handleImportCurriculumJson(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result || ""));
-        const normalized = normalizeCurriculum(parsed.curriculum || parsed);
-        if (!normalized) {
-          showToast(t("admin.toastImportError"));
-          return;
-        }
-        state.curriculum = normalized;
-        if (Array.isArray(parsed.games)) {
-          state.practiceGames = parsed.games;
-          savePracticeGames();
-        }
-        state.catalogNav.gradeId = null;
-        state.catalogNav.sectionId = null;
-        state.catalogNav.chapterId = null;
-        saveCurriculum();
-        applyLanguage();
-        showToast(t("admin.toastImported"));
-      } catch (_) {
-        showToast(t("admin.toastImportError"));
-      }
-    };
-    reader.readAsText(file, "UTF-8");
-  }
-
-  function resetCurriculumDefault() {
-    if (!window.confirm(t("admin.confirmReset"))) return;
-    state.curriculum = buildDefaultCurriculum();
-    state.practiceGames = deepClone((window.APP_DATA && window.APP_DATA.games) || []);
-    savePracticeGames();
-    state.catalogNav.gradeId = null;
-    state.catalogNav.sectionId = null;
-    state.catalogNav.chapterId = null;
-    saveCurriculum();
-    applyLanguage();
-    showToast(t("admin.toastReset"));
-  }
-
   /* ================= EVENT INITIALIZATION ================= */
   function initEvents() {
     document.getElementById("btnToggleTheme")?.addEventListener("click", toggleTheme);
@@ -5356,84 +4891,6 @@
       if (hintEl) hintEl.textContent = `📎 ${file.name} (${sizeKb} KB)`;
     });
 
-    // Admin Mode events
-    const adminBtn = document.getElementById("btnToggleAdmin");
-    if (adminBtn) adminBtn.addEventListener("click", openAdminPinModal);
-    const adminPinForm = document.getElementById("adminPinForm");
-    if (adminPinForm) adminPinForm.addEventListener("submit", handleAdminPinSubmit);
-    const adminPinCloseBtn = document.getElementById("adminPinCloseBtn");
-    if (adminPinCloseBtn) adminPinCloseBtn.addEventListener("click", closeAdminPinModal);
-    const adminPinCancelBtn = document.getElementById("adminPinCancelBtn");
-    if (adminPinCancelBtn) adminPinCancelBtn.addEventListener("click", closeAdminPinModal);
-    const adminPinBd = document.getElementById("adminPinModalBackdrop");
-    if (adminPinBd) {
-      adminPinBd.addEventListener("click", (e) => {
-        if (e.target.id === "adminPinModalBackdrop") closeAdminPinModal();
-      });
-    }
-
-    const adminExitBtn = document.getElementById("btnAdminExit");
-    if (adminExitBtn) adminExitBtn.addEventListener("click", exitAdminMode);
-    const adminPinChgBtn = document.getElementById("btnAdminChangePin");
-    if (adminPinChgBtn) adminPinChgBtn.addEventListener("click", handleChangeAdminPin);
-    const adminExpBtn = document.getElementById("btnAdminExportJson");
-    if (adminExpBtn) adminExpBtn.addEventListener("click", exportCurriculumJson);
-    const adminImpInp = document.getElementById("adminImportJsonInput");
-    if (adminImpInp) {
-      adminImpInp.addEventListener("change", (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (f) handleImportCurriculumJson(f);
-        e.target.value = "";
-      });
-    }
-    document.getElementById("btnAdminAddGameGlobal")?.addEventListener("click", () => {
-      openAdminFormModal({ type: "game" });
-    });
-    document.getElementById("btnAdminAddGameSection")?.addEventListener("click", () => {
-      openAdminFormModal({ type: "game" });
-    });
-    const adminResetBtn = document.getElementById("btnAdminResetCurriculum");
-    if (adminResetBtn) adminResetBtn.addEventListener("click", resetCurriculumDefault);
-
-    const adminNodeForm = document.getElementById("adminNodeForm");
-    if (adminNodeForm) adminNodeForm.addEventListener("submit", handleAdminNodeSubmit);
-    const adminFormClose = document.getElementById("adminFormCloseBtn");
-    if (adminFormClose) adminFormClose.addEventListener("click", closeAdminFormModal);
-    const adminFormCancel = document.getElementById("adminFormCancelBtn");
-    if (adminFormCancel) adminFormCancel.addEventListener("click", closeAdminFormModal);
-    const adminFormBd = document.getElementById("adminFormModalBackdrop");
-    if (adminFormBd) {
-      adminFormBd.addEventListener("click", (e) => {
-        if (e.target.id === "adminFormModalBackdrop") closeAdminFormModal();
-      });
-    }
-
-    const adminHtmlPicker = document.getElementById("adminHtmlFilePicker");
-    if (adminHtmlPicker) {
-      adminHtmlPicker.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        const hintEl = document.getElementById("adminHtmlFileHint");
-        const pathInp = document.getElementById("adminFilePathInput");
-        if (!file) {
-          state.pendingAdminHtml = null;
-          if (hintEl) hintEl.textContent = "";
-          return;
-        }
-        if (pathInp && !pathInp.value.trim()) {
-          const folder = state.adminModalContext && state.adminModalContext.type === "game"
-            ? "modules/kaa-sinaw/games"
-            : "modules/kaa-sabaq/lessons";
-          pathInp.value = `./${folder}/${file.name}`;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.pendingAdminHtml = { fileName: file.name, content: String(reader.result || "") };
-          if (hintEl) hintEl.textContent = `${t("admin.formFilePickedPrefix")} ${file.name}`;
-        };
-        reader.readAsText(file, "UTF-8");
-      });
-    }
-
     // Fullscreen Interactive Iframe Lesson Close
     const closeIframeBtn = document.getElementById("btnCloseIframeLesson");
     if (closeIframeBtn) {
@@ -5458,8 +4915,6 @@
         document.getElementById("mkDrawerBackdrop")?.classList.remove("open");
         if (state.iframeOpen) closeIframeLesson();
         else if (state.board.open) closeLessonBoard();
-        else if (state.adminModalContext) closeAdminFormModal();
-        else if (document.getElementById("adminPinModalBackdrop")?.classList.contains("open")) closeAdminPinModal();
         else if (state.openLessonId) closeLessonModal();
       }
     });

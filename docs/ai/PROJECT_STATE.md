@@ -8,7 +8,7 @@
 - **Platform:** `MathKAA` (`Kór. Analizle. Anıqla.`) by Bayniyazov Abdikadir — Grades 5–11 multilingual mathematics platform (`kaa` default, `uz`, `ru`).
 - **Runtime:** Pure client-side HTML5, CSS3, and modular ES6+ vanilla JavaScript. Works over static HTTP (`GitHub Pages` / `Vercel` / `Netlify` / `Cloudflare`) and offline via `file://` with **zero runtime bundler/npm dependencies**.
 - **CI / QA:** `.github/workflows/quality.yml` runs `tests/static.mjs`, `tests/lab-001.mjs`, `tests/lab-002.mjs`, `tests/labs-003-005.mjs`, and `tests/browser.mjs` (Playwright). Repository deterministic tools live in `scripts/{validate-workspace,export-lab-registry,sync-locales}.mjs`.
-- **Brand Palette:** Blue `#2563EB`, Teal `#0D9488`, Amber `#F59E0B`, Navy `#0F172A`. Official logo: `assets/logos/MathKAA-logo.svg`. Admin PIN default: `"2026"` (`localStorage["vm_admin_pin"]`).
+- **Brand Palette:** Blue `#2563EB`, Teal `#0D9488`, Amber `#F59E0B`, Navy `#0F172A`. Official logo: `assets/logos/MathKAA-logo.svg`. No Admin mode: catalog changes go through the repository.
 
 ## 2. Core Entrypoints & File Map
 
@@ -65,7 +65,7 @@ Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `grou
 
 - **Localization:** Default `kaa` (`Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`). Runtime `translations.js` (**1030** keys per language) + mirrored `locales/{kaa,uz,ru}.json` synced via `node scripts/sync-locales.mjs`.
 - The FND-003 candidate routes shell and packaged storage through `core/storage.js`. A fault isolates that key in page memory and surfaces a localized warning. The assessment modules share the fallback while retaining revision checks. Board recovery remains owned by its versioned adapter.
-- **`localStorage` Keys:** `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_admin_pin`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `vm_kaalab_registry_overrides_v1`, `mk_recent_activity_v1`, `kaaqural-favorites`.
+- **`localStorage` Keys:** `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `vm_kaalab_registry_overrides_v1`, `mk_recent_activity_v1`, `kaaqural-favorites`.
 - **KAADoska persistence:** `mathkaa.kaadoska` uses schema version 4 for pages, viewports, embedded images, resource IDs and prepared answers. It accepts versions 1–3. See [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
 
 ## 6. Do-Not-Scan / Heavy Directories

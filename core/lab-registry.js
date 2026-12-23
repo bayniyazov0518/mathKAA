@@ -1,12 +1,12 @@
 /**
  * MathKAA Central Laboratory Registry (15 Categories × 150 Labs)
  * Reads base catalog from window.KAALabCatalog150, merges dynamic registrations &
- * PIN-protected admin overrides (vm_kaalab_registry_overrides_v1), and computes real stats.
+ * overrides saved earlier in this browser (vm_kaalab_registry_overrides_v1, read-only), and computes real stats.
  */
 (function () {
   "use strict";
 
-  const ADMIN_OVERRIDES_KEY = "vm_kaalab_registry_overrides_v1";
+  const OVERRIDES_KEY = "vm_kaalab_registry_overrides_v1";
   const CUSTOM_LABS = [];
   const LISTENERS = [];
 
@@ -17,12 +17,8 @@
   }
 
   function loadOverrides() {
-    return window.MathKAAStorage.readJSON(ADMIN_OVERRIDES_KEY,
+    return window.MathKAAStorage.readJSON(OVERRIDES_KEY,
       value => value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every(item => item && typeof item === "object")) ?? {};
-  }
-
-  function saveOverrides(map) {
-    window.MathKAAStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(map || {}));
   }
 
   function getCategories() {
@@ -98,7 +94,7 @@
 
   function getPackagedLab(id) {
     if (typeof id !== "string" || !/^LAB-\d{3}$/.test(id)) return null;
-    // Packaged consumers must never resolve a file from an admin override or runtime registration.
+    // Packaged consumers must never resolve a file from a saved override or runtime registration.
     return window.KAALabCatalog150?.LABS_150?.find(lab => lab.id === id && lab.status === "active") || null;
   }
 
@@ -218,20 +214,6 @@
     return true;
   }
 
-  function saveAdminLabOverride(labDescriptor) {
-    if (!labDescriptor || !labDescriptor.id) return false;
-    const overrides = loadOverrides();
-    overrides[labDescriptor.id] = enrichLabRecord(labDescriptor);
-    saveOverrides(overrides);
-    notifyListeners(overrides[labDescriptor.id]);
-    return true;
-  }
-
-  function resetAdminOverrides() {
-    window.MathKAAStorage.removeItem(ADMIN_OVERRIDES_KEY);
-    notifyListeners(null);
-  }
-
   function exportRegistryJson() {
     return JSON.stringify(
       {
@@ -276,8 +258,6 @@
       return getCategories();
     },
     registerLab,
-    saveAdminLabOverride,
-    resetAdminOverrides,
     exportRegistryJson,
     getCategories,
     resolveCategoryId,

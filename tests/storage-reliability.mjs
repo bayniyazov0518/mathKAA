@@ -37,10 +37,6 @@ export async function checkStorageReliability({ browser, prepare, go, origin }) 
         const routes = await page.evaluate(() => ModuleRegistry.getAll().map(({ id, status }) => ({ id, status })));
         assert.equal(routes.length, 17);
         for (const { id, status } of routes) await go(page, id, status === "soon" ? "soon" : id);
-        await page.locator("#btnToggleAdmin").click();
-        await page.locator("#adminPinInput").fill("2026");
-        await page.locator("#adminPinInput").press("Enter");
-        assert(await page.locator("#adminPinError").isVisible());
         for (const name of ["turmisliq_matematika_ekspediciyasi", "gemini-code-1796388606647"]) {
           await page.goto(origin + "/modules/kaa-sinaw/games/" + name + ".html");
           await page.locator("#nextBtn").click();
