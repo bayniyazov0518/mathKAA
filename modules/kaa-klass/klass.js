@@ -6,7 +6,7 @@
   const code = window.KAAKlassCode;
   const TEACHER_KEY = "mathkaa.kaaklass.v1";
   const STUDENT_KEY = "mathkaa.kaaklass.student.v1";
-  const SITE = "https://bayniyazov0518.github.io/mathkaa/";
+  const SITE = "https://bayniyazov0518.github.io/mathKAA/";
   const GRADES = [5, 6, 7, 8, 9, 10, 11];
   const LIMITS = { classes: 100, students: 100, tasks: 500, recent: 20, name: 60 };
   const MATERIAL_TYPES = ["lesson", "lab", "game", "test"];
@@ -31,13 +31,16 @@
     (isRecord(value) && ["kaa", "uz", "ru"].every(key => typeof value[key] === "string" && value[key].length <= 200));
   const isRef = value => typeof value === "string" && value.length > 0 && value.length <= 80;
   const isData = value => typeof value === "string" && value.length <= code.MAX_LINK_DATA && /^[\w-]+$/.test(value);
+  // Tasks saved before files could be attached have no list.
+  const hasValidLink = item => (item.files === undefined || code.validFiles(item.files)) &&
+    (item.type === "test" || item.files?.length ? isData(item.data) : item.data === null);
   const listOf = (value, limit, check) => Array.isArray(value) && value.length <= limit && value.every(check) &&
     new Set(value.map(item => item.id)).size === value.length;
   const isMark = mark => isRecord(mark) && typeof mark.done === "boolean" &&
     (mark.score === null || (Number.isInteger(mark.score) && mark.score >= 0 && mark.score <= 100));
   const isTask = task => isRecord(task) && isId(task.id) && MATERIAL_TYPES.includes(task.type) && isRef(task.ref) &&
     isTitle(task.title) && code.validDay(task.day) && Number.isInteger(task.attempts) && task.attempts >= 0 &&
-    task.attempts <= 10 && isTime(task.createdAt) && (task.type === "test" ? isData(task.data) : task.data === null) &&
+    task.attempts <= 10 && isTime(task.createdAt) && hasValidLink(task) &&
     isRecord(task.marks) && Object.entries(task.marks).every(([id, mark]) => isId(id) && isMark(mark));
   const isClass = item => isRecord(item) && isId(item.id) && isName(item.name) &&
     (item.grade === null || GRADES.includes(item.grade)) && typeof item.archived === "boolean" && isTime(item.createdAt) &&
@@ -46,7 +49,7 @@
   const isTeacherData = value => isRecord(value) && value.version === 1 && listOf(value.classes, LIMITS.classes, isClass);
   const isRecent = item => isRecord(item) && isId(item.id) && MATERIAL_TYPES.includes(item.type) && isRef(item.ref) &&
     isTitle(item.title) && code.validDay(item.day) && Number.isInteger(item.attempts) && item.attempts >= 0 &&
-    item.attempts <= 10 && (item.type === "test" ? isData(item.data) : item.data === null) &&
+    item.attempts <= 10 && hasValidLink(item) &&
     [item.openedAt, item.doneAt].every(time => time === null || isTime(time));
   const isStudentData = value => isRecord(value) && value.version === 1 && typeof value.name === "string" &&
     value.name.length <= LIMITS.name && listOf(value.recent, LIMITS.recent, isRecent);
@@ -129,7 +132,8 @@
   const currentClass = () => teacherData().classes.find(item => item.id === ui.classId) ?? null;
   const siteUrl = () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, "") : SITE);
   const taskCode = item => (item.type === "test" ? null : code.encodeCode(item));
-  const taskLink = item => `${siteUrl()}#${item.type === "test" ? `klass-test=${item.data}` : `klass=${taskCode(item)}`}`;
+  const taskLink = item => `${siteUrl()}#${item.type === "test" ? `klass-test=${item.data}`
+    : item.data ? `klass-task=${item.data}` : `klass=${taskCode(item)}`}`;
   const isActive = item => item.day === null || item.day >= today();
   const icon = id => window.MathKAAIcons?.render(id) ?? "";
   const time = value => {
@@ -147,6 +151,10 @@
   const heading = (text, level = 2) => `<h${level} tabindex="-1" data-heading>${text}</h${level}>`;
   const empty = (title, text) => `<div class="klass-empty"><strong>${title}</strong><p>${text}</p></div>`;
   const badge = (type) => `<span class="klass-type klass-type-${type}">${icon(TYPE_ICON[type])}<span>${tx(`type_${type}`)}</span></span>`;
+
+  const fileList = item => (item.files?.length ? `<section class="klass-files"><h2>${tx("files")}</h2><ul>${item.files.map(file =>
+    `<li><a href="${esc(file.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(file.name)}</strong>
+      <span class="klass-meta">${esc(new URL(file.url).hostname)} ↗</span></a></li>`).join("")}</ul></section>` : "");
 
   function nav() {
     const item = (view, label) => `<button type="button" data-act="nav" data-id="${view}"${
@@ -207,6 +215,7 @@
       const done = item.students.filter(student => entry.marks[student.id]?.done).length;
       return `<li class="klass-row"><div class="klass-row-main">${badge(entry.type)}<strong>${esc(titleOf(entry))}</strong>
         <span class="klass-meta">${esc(deadline(entry.day))}${isActive(entry) ? "" : ` · ${tx("over")}`}${
+          entry.files?.length ? ` · ${tx("fileCount", { count: entry.files.length })}` : ""}${
           item.students.length ? ` · ${tx("doneCount", { done, all: item.students.length })}` : ""}</span></div>
         <div class="klass-actions">${button(tx("codeAndLink"), "task", { id: entry.id })}${button(tx("board"), "board", { id: entry.id })}
         ${button(tx("remove"), "delete-task", { id: entry.id, kind: "btn-danger-ghost", extra: ` aria-label="${tx("remove")}: ${esc(titleOf(entry))}"` })}</div></li>`;
@@ -291,12 +300,19 @@
   }
 
   function termsStep() {
-    const { chosen, day, attempts } = ui.wizard;
+    const { chosen, day, attempts, files } = ui.wizard;
+    const rows = files.map((file, index) => `<div class="klass-file-row">
+      <label><span>${tx("fileName")}</span><input name="fileName" data-index="${index}" maxlength="80" autocomplete="off" value="${esc(file.name)}"></label>
+      <label><span>${tx("fileLink")}</span><input name="fileUrl" data-index="${index}" maxlength="1000" inputmode="url" autocomplete="off" placeholder="https://drive.google.com/…" value="${esc(file.url)}"></label>
+      <button type="button" class="klass-icon-button" data-act="remove-file" data-id="${index}" aria-label="${tx("remove")}: ${esc(file.name || t("fileDefault", { number: index + 1 }))}">✕</button></div>`).join("");
     return `<form class="klass-card klass-form" data-form="create-task"><div class="klass-chosen">${badge(chosen.type)}<strong>${esc(localized(chosen.title))}</strong></div>
       <div class="klass-fields"><label><span>${tx("deadline")}</span><input type="date" name="day" min="${code.dayToInput(today())}" max="2037-01-01" value="${esc(day)}"></label>
       ${chosen.type === "test" ? `<label><span>${tx("attempts")}</span><select name="attempts">${[0, 1, 2, 3, 5].map(value =>
         `<option value="${value}"${value === attempts ? " selected" : ""}>${value || tx("unlimited")}</option>`).join("")}</select></label>` : ""}</div>
-      <p class="klass-hint">${tx("deadlineNote")}</p>${chosen.type === "test" ? `<p class="klass-hint">${tx("testNote")}</p>` : ""}
+      <p class="klass-hint">${tx("deadlineNote")}</p>
+      <fieldset class="klass-fieldset"><legend>${tx("filesOptional")}</legend>${rows}
+      ${files.length < code.MAX_FILES ? button(`+ ${tx("addFile")}`, "add-file") : ""}
+      <p class="klass-hint">${tx("filesHow")}</p><p class="klass-hint">${tx("filesPublic")}</p></fieldset>${chosen.type === "test" ? `<p class="klass-hint">${tx("testNote")}</p>` : ""}
       <div class="klass-actions"><button type="submit" class="btn btn-primary">${tx("getCode")}</button>${button(tx("back"), "wizard-back")}</div></form>`;
   }
 
@@ -311,6 +327,7 @@
       <label class="klass-form"><span>${tx("link")}</span><input name="link" readonly value="${esc(taskLink(entry))}"></label>
       <div class="klass-actions">${button(tx("copyLink"), "copy-link", { id: entry.id, kind: "btn-primary" })}
         ${shown ? button(tx("copyCode"), "copy-code", { id: entry.id }) : ""}${button(tx("board"), "board", { id: entry.id })}${button(tx("tryTask"), "try-task", { id: entry.id })}</div>
+      ${fileList(entry)}${shown && entry.files?.length ? `<p class="klass-warning">${tx("codeNoFiles")}</p>` : ""}
       <p class="klass-hint">${tx(shown ? "readyNote" : "readyTestNote")}</p></section>`;
   }
 
@@ -354,7 +371,7 @@
     } else if (saved.doneAt) result = resultCard(t("done"), saved.doneAt, "");
     return `<button type="button" class="klass-back" data-act="nav" data-id="enter">← ${tx("navEnter")}</button>
       <section class="klass-card klass-task"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
-      ${heading(esc(titleOf(task)), 1)}${late ? `<p class="klass-warning">${tx("lateText")}</p>` : ""}
+      ${heading(esc(titleOf(task)), 1)}${late ? `<p class="klass-warning">${tx("lateText")}</p>` : ""}${fileList(task)}
       <label class="klass-form"><span>${tx("profileName")}</span><input name="profile" maxlength="${LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
       <div class="klass-actions">${blocked ? `<p class="klass-warning">${tx("noAttemptsLeft")}</p>` : button(tx(startLabel), "start-task", { kind: result ? "btn-outline" : "btn-primary" })}
       ${task.type !== "test" && saved.openedAt && !saved.doneAt ? button(tx("finish"), "finish-task", { kind: "btn-primary" }) : ""}</div>
@@ -433,7 +450,11 @@
     task = { id, ...item, openedAt: null, doneAt: null };
     changeStudent(data => {
       const known = data.recent.find(entry => entry.id === id);
-      if (known) task = known;
+      if (known) {
+        Object.assign(task, { openedAt: known.openedAt, doneAt: known.doneAt });
+        // The same task opened by its code keeps the files its link brought earlier.
+        if (!item.files.length && known.files?.length) Object.assign(task, { files: known.files, data: known.data });
+      }
       data.recent = [task, ...data.recent.filter(entry => entry.id !== id)].slice(0, LIMITS.recent);
     });
     show("task");
@@ -455,14 +476,22 @@
     }
     if (!found) return false;
     const { title } = materials().find(item => item.type === found.type && item.ref === found.ref);
-    setTask({ type: found.type, ref: found.ref, title, day: found.day, attempts: 0, data: null });
+    setTask({ type: found.type, ref: found.ref, title, day: found.day, attempts: 0, files: [], data: null });
     return true;
   }
+  async function openTaskLink(data) {
+    const { type, ref, day, files } = await code.decodeTask(data);
+    const find = () => materials().find(item => item.type === type && item.ref === ref);
+    if (type === "lesson") await loadLessons();
+    const found = find();
+    if (!found) throw new TypeError("invalid-link");
+    setTask({ type, ref, title: found.title, day, attempts: 0, files, data: files.length ? data : null });
+  }
   async function openTestLink(data) {
-    const { day, attempts, test } = await code.decodeTest(data);
+    const { day, attempts, files, test } = await code.decodeTest(data);
     await loadAssessment();
     if (!assessment.validAssessment(test) || !assessment.usableTest(test) || !/^klass-[0-9a-f]{16}$/.test(test.id)) throw new TypeError("invalid-link");
-    setTask({ type: "test", ref: test.id, title: test.title, day, attempts, data });
+    setTask({ type: "test", ref: test.id, title: test.title, day, attempts, files, data });
   }
 
   async function openHash() {
@@ -472,7 +501,7 @@
       show("enter");
       return;
     }
-    const match = /^#(klass|klass-test)=(.+)$/.exec(hash);
+    const match = /^#(klass|klass-test|klass-task)=(.+)$/.exec(hash);
     if (!match) return;
     window.MathKAAShell.switchSection("live");
     ui.view = "enter";
@@ -480,11 +509,14 @@
     notify("loading");
     try {
       if (match[1] === "klass-test") await openTestLink(match[2]);
+      else if (match[1] === "klass-task") await openTaskLink(match[2]);
       else if (!(await openCode(match[2]))) throw new TypeError("invalid-code");
     } catch (error) {
       if (location.hash !== hash) return;
       show("enter");
-      notify(match[1] === "klass-test" ? (window.DecompressionStream ? "badLink" : "oldBrowser") : lessonsState === "failed" ? "lessonsFailed" : "badCode", "error");
+      const problem = match[1] !== "klass" && !window.DecompressionStream ? "oldBrowser"
+        : match[1] !== "klass-test" && lessonsState === "failed" ? "lessonsFailed" : match[1] === "klass" ? "badCode" : "badLink";
+      notify(problem, "error");
     }
   }
 
@@ -519,23 +551,34 @@
     const { chosen, day: input, attempts } = ui.wizard;
     const day = input ? code.dayFromInput(input) : null;
     if (input && (day === null || day < today())) return notify("badDate", "error");
+    const files = [];
+    for (const [index, file] of ui.wizard.files.entries()) {
+      if (!file.url.trim() && !file.name.trim()) continue;
+      const url = code.fileUrl(file.url);
+      if (!url) {
+        notify("badFile", "error");
+        root.querySelector(`[name="fileUrl"][data-index="${index}"]`).focus();
+        return;
+      }
+      files.push({ name: file.name.trim() || t("fileDefault", { number: index + 1 }), url });
+    }
     const entry = {
       id: newId(), type: chosen.type, ref: chosen.ref, title: chosen.title, day,
-      attempts: chosen.type === "test" ? attempts : 0, data: null, createdAt: Date.now(), marks: {}
+      attempts: chosen.type === "test" ? attempts : 0, files, data: null, createdAt: Date.now(), marks: {}
     };
+    if ((chosen.type === "test" || files.length) && !window.CompressionStream) return notify("oldBrowser", "error");
     if (chosen.type === "test") {
       const test = savedAssessments()?.assessments.find(item => item.id === chosen.ref);
       if (!test) return notify("testsFailed", "error");
-      if (!window.CompressionStream) return notify("oldBrowser", "error");
       // Each task gets its own copy, so its attempts are counted apart from the original's.
       entry.ref = `klass-${newId()}`;
       try {
-        entry.data = await code.encodeTest({ test: code.compactTest(test, entry.ref), day, attempts });
+        entry.data = await code.encodeTest({ test: code.compactTest(test, entry.ref), day, attempts, files });
       } catch (error) {
         if (!(error instanceof RangeError)) throw error;
         return notify("testTooLarge", "error");
       }
-    }
+    } else if (files.length) entry.data = await code.encodeTask(entry);
     const added = changeClass(item => {
       if (item.tasks.length >= LIMITS.tasks) return false;
       item.tasks.push(entry);
@@ -551,7 +594,7 @@
     if (!entry) return;
     const dialog = document.createElement("dialog");
     dialog.className = "klass-board";
-    board = { entry, dialog, started: null, elapsed: 0, timer: 0 };
+    board = { entry, dialog, started: null, elapsed: 0, timer: 0, qr: "" };
     dialog.addEventListener("click", event => {
       const act = event.target.closest("[data-board]")?.dataset.board;
       if (act === "close") dialog.close();
@@ -579,7 +622,23 @@
     drawBoard();
     dialog.showModal();
     board.timer = setInterval(tickBoard, 250);
+    // Opened from disk the script cannot load; the code and the link still work.
+    drawQr().catch(() => {});
     html.requestFullscreen?.().catch(() => {});
+  }
+  // A phone camera reads the link, so nobody types it. Longer links make squares too small to scan.
+  const MAX_QR_LINK = 900;
+  async function drawQr() {
+    const { entry } = board;
+    const link = taskLink(entry);
+    if (link.length > MAX_QR_LINK) return;
+    const { default: qrcode } = await import("../../vendor/qrcode/qrcode.mjs");
+    const qr = qrcode(0, "L");
+    qr.addData(link);
+    qr.make();
+    if (board?.entry !== entry) return;
+    board.qr = qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+    drawBoard();
   }
   function boardClock() {
     const seconds = Math.floor((board.elapsed + (board.started === null ? 0 : Date.now() - board.started)) / 1000);
@@ -590,15 +649,17 @@
     if (clock && clock.textContent !== boardClock()) clock.textContent = boardClock();
   }
   function drawBoard() {
-    const { entry, dialog, started, elapsed } = board;
+    const { entry, dialog, started, elapsed, qr } = board;
     const shown = taskCode(entry);
     const address = `${siteUrl().replace(/^https?:\/\//, "")}#kod`;
     dialog.setAttribute("aria-label", titleOf(entry));
-    dialog.innerHTML = `<header>${badge(entry.type)}<button type="button" class="btn btn-outline" data-board="close">✕ ${tx("close")}</button></header>
+    dialog.innerHTML = `<header><span class="klass-chosen">${badge(entry.type)}<span>${esc(deadline(entry.day))}</span></span><button type="button" class="btn btn-outline" data-board="close">✕ ${tx("close")}</button></header>
       <div class="klass-board-main"><h2>${esc(titleOf(entry))}</h2>
-      ${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b></li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
+      <div class="klass-board-ways${qr ? " has-qr" : ""}">${qr ? `<div><div class="klass-qr" role="img" aria-label="${tx("link")}">${qr}</div><p>${tx("boardScan")}</p></div>` : ""}
+      <div>${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b>${/[A-Z]/.test(address) ? `<br><small>${tx("boardCase")}</small>` : ""}</li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
         : `<p>${tx("boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>`}
-      <p>${esc(deadline(entry.day))}</p></div>
+      ${shown && entry.files?.length ? `<p class="klass-board-note">${tx("codeNoFiles")}</p>` : ""}</div></div>
+      </div>
       <footer><span class="klass-board-clock" data-clock role="timer">${boardClock()}</span>
       <button type="button" class="btn btn-primary" data-board="toggle">${tx(started !== null ? "stop" : elapsed ? "continue" : "begin")}</button>
       ${started === null && elapsed ? `<button type="button" class="btn btn-outline" data-board="reset">${tx("reset")}</button>` : ""}</footer>`;
@@ -649,7 +710,7 @@
       root.querySelector(`.klass-tabs [data-id="${id}"]`).focus({ preventScroll: true });
     },
     wizard: () => {
-      show("wizard", { wizard: { step: 1, type: "lesson", query: "", grade: String(currentClass().grade ?? ""), chosen: null, day: "", attempts: 0, testsFailed: false } });
+      show("wizard", { wizard: { step: 1, type: "lesson", query: "", grade: String(currentClass().grade ?? ""), chosen: null, day: "", attempts: 0, files: [], testsFailed: false } });
       void loadLessons().then(refreshMaterials);
     },
     "material-type": id => {
@@ -665,6 +726,16 @@
       Object.assign(ui.wizard, { step: 2, chosen: { type, ref, title } });
       show("wizard");
     },
+    "add-file": () => {
+      ui.wizard.files.push({ name: "", url: "" });
+      render();
+      root.querySelector(`[name="fileName"][data-index="${ui.wizard.files.length - 1}"]`).focus();
+    },
+    "remove-file": id => {
+      ui.wizard.files.splice(Number(id), 1);
+      render();
+      root.querySelector('[data-act="add-file"]').focus();
+    },
     "wizard-back": () => {
       ui.wizard.step = 1;
       show("wizard");
@@ -675,9 +746,9 @@
     "copy-link": id => copy(taskLink(currentClass().tasks.find(item => item.id === id)), "linkCopied"),
     "copy-code": id => copy(taskCode(currentClass().tasks.find(item => item.id === id)), "codeCopied"),
     "try-task": async id => {
-      const { type, ref, title, day, attempts, data } = currentClass().tasks.find(item => item.id === id);
+      const { type, ref, title, day, attempts, files = [], data } = currentClass().tasks.find(item => item.id === id);
       if (type === "test") await loadAssessment();
-      setTask({ type, ref, title, day, attempts, data });
+      setTask({ type, ref, title, day, attempts, files, data });
     },
     "delete-task": id => {
       if (!window.confirm(t("deleteTaskConfirm"))) return;
@@ -773,6 +844,8 @@
     } else if (["query", "materialGrade"].includes(name)) {
       ui.wizard[name === "query" ? "query" : "grade"] = value;
       refreshMaterials();
+    } else if (name === "fileName" || name === "fileUrl") {
+      ui.wizard.files[Number(dataset.index)][name === "fileName" ? "name" : "url"] = value;
     } else if (name === "day") ui.wizard.day = value;
     else if (name === "attempts") ui.wizard.attempts = Number(value);
   }
