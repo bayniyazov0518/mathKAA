@@ -19,7 +19,7 @@
 - **`index.html`**: Loads `modules/kaa-oray/hero.css` and the 4 deferred scripts before `core/dashboard.js`. Replaces only the interior of `#mkShowcaseCard` while retaining `#mkShowcaseSvg` and legacy showcase control IDs for backward compatibility.
 - **`core/dashboard.js`**: `MathKAADashboard.render()` delegates hero showcase rendering to `window.KAAOrayHero.sync(...)` and `MathKAADashboard.stopAnimation()` delegates to `window.KAAOrayHero.stopAnimation()`. The legacy linear fallback remains intact if `KAAOrayHero` is absent.
 - **`app.js`**: Supplies `openToolById` alongside `openLabById` so Math Explorer's original-model launch button (`↗`) opens verified `KAALab` labs in `#section-visuals` and `KAAQural` tools via `KAAQuralCatalog.openToolModal(id)`.
-- **`translations.js` & `locales/{kaa,uz,ru}.json`**: Adds 22 `home.oray.*` keys synced via `node scripts/sync-locales.mjs` (reconciled onto `b60f06c` alongside ASM-002 for `1028` keys per language in strict KAA/UZ/RU parity).
+- **`translations.js` & `locales/{kaa,uz,ru}.json`**: Adds 22 `home.oray.*` keys synced via `node scripts/build-content.mjs` (reconciled onto `b60f06c` alongside ASM-002 for `1028` keys per language in strict KAA/UZ/RU parity).
 - **`core/module-registry.js` & `modules/kaa-oray/module.json`**: Updated `KAAOray` version to `3.1.0` in lockstep.
 - **Responsive Height Lock (`modules/kaa-oray/hero.css`)**: Desktop (`>= 1081px`) locks `#mkShowcaseCard` at `368px` (`0px` tab shift, tighter than baseline `373px`/`400px`); narrow mobile (`<= 420px`) keeps 2-column compact sliders and `min-height: 386px` so the `360px` tab-height transition stays within `10px` (`396px → 386px`) with `0px` horizontal overflow.
 

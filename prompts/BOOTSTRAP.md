@@ -6,5 +6,5 @@
 4. For repetitive tasks, prefer existing deterministic scripts:
    - `node scripts/validate-workspace.mjs`
    - `node scripts/export-lab-registry.mjs`
-   - `node scripts/sync-locales.mjs`
+   - `node scripts/build-content.mjs`
 5. Before reporting completion: run `node scripts/validate-workspace.mjs` (plus headless Edge QA if runtime UI/JS changed), update `docs/ai/HANDOFF.md`, and never commit/push/merge without explicit user permission.
