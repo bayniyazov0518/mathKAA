@@ -1,0 +1,2262 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C09",
+  "chapterTitles": {
+    "kaa": "Dóńgelek diagrammalar",
+    "uz": "Doiraviy diagrammalar",
+    "ru": "Круговые диаграммы"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C09-P054",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C09",
+      "topicOrder": 1,
+      "titles": {
+        "kaa": "Dóńgelek diagrammada maǵlıwmatlardı súwretlew",
+        "uz": "Doiraviy diagrammada ma’lumotlarni taqdim etish",
+        "ru": "Представление данных на круговой диаграмме"
+      },
+      "printedPages": [
+        54,
+        56
+      ],
+      "pdfPages1Based": [
+        58,
+        60
+      ],
+      "pdfPages0Based": [
+        57,
+        59
+      ],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Pútindi (100% = 360°) bólimlerge bólip, kesteden dóńgelek diagramma dúziw",
+          "Sektordıń bólshek (v / T), payız (100% úlesi) hám oraylıq múyeshin (360° úlesi) esaplaw",
+          "Belgisiz sektordı 100% − belgili payızlar yamasa 360° − belgili múyeshler arqalı tabıw"
+        ],
+        "uz": [
+          "Butunni (100% = 360°) qismlarga ajratib, jadvaldan doiraviy diagramma tuzish",
+          "Sektorning kasr (v / T), foiz (%) va markaziy burchagini (°) hisoblash",
+          "Noma’lum sektorni 100% − ma’lum foizlar yoki 360° − ma’lum burchaklar orqali topish"
+        ],
+        "ru": [
+          "Строить круговую диаграмму по таблице, разбивая целое (100% = 360°)",
+          "Вычислять долю (v / T), процент (%) и центральный угол (°) каждого сектора",
+          "Находить неизвестный сектор вычитанием из 100%, 1 или 360°"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C09-P054-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Keste maǵlıwmatların dóńgelek diagrammaǵa aylandırıw",
+              "uz": "Jadval ma’lumotlarini doiraviy diagrammaga aylantirish",
+              "ru": "Как превратить таблицу в круговую диаграмму?"
+            },
+            "prompt": {
+              "kaa": "Klastaǵı 40 oqıwshı 4 túrli sport túrin tańladı: 18 futbol, 10 basketbol, 8 voleybol, 4 shaxmat. Hár bólim dóńgelektiń neshe bólegin iyelleydi?",
+              "uz": "Sinfdagi 40 o‘quvchi 4 ta sport turini tanladi: 18 futbol, 10 basketbol, 8 voleybol, 4 shaxmat. Har bir guruh doiraning necha qismini egallaydi?",
+              "ru": "40 учеников выбрали секции: 18 — футбол, 10 — баскетбол, 8 — волейбол, 4 — шахматы. Какую долю круга займёт каждая секция?"
+            },
+            "companionSpeech": {
+              "kaa": "Búgin kesteden pútin dóńgelek (100% = 360°) diagrammasın qurıwdı úyrenemiz!",
+              "uz": "Bugun jadvaldan butun doira (100% = 360°) diagrammasini qurishni o‘rganamiz!",
+              "ru": "Сегодня научимся переводить числа таблицы в доли, проценты и градусы круга!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "18 / 40 = 9 / 20",
+              "10 / 40 = 1 / 4"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "oqıwshı",
+                "uz": "o‘quvchi",
+                "ru": "уч."
+              },
+              "sectors": [
+                {
+                  "id": "s1",
+                  "label": {
+                    "kaa": "Futbol",
+                    "uz": "Futbol",
+                    "ru": "Футбол"
+                  },
+                  "value": 18
+                },
+                {
+                  "id": "s2",
+                  "label": {
+                    "kaa": "Basketbol",
+                    "uz": "Basketbol",
+                    "ru": "Баскетбол"
+                  },
+                  "value": 10
+                },
+                {
+                  "id": "s3",
+                  "label": {
+                    "kaa": "Voleybol",
+                    "uz": "Voleybol",
+                    "ru": "Волейбол"
+                  },
+                  "value": 8
+                },
+                {
+                  "id": "s4",
+                  "label": {
+                    "kaa": "Shaxmat",
+                    "uz": "Shaxmat",
+                    "ru": "Шахматы"
+                  },
+                  "value": 4
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eske túsiriw: Dóńgelek diagramma ne ushın qolaylı?",
+              "uz": "Eslatma: Doiraviy diagramma nima uchun qulay?",
+              "ru": "Зачем нужны круговые диаграммы?"
+            },
+            "prompt": {
+              "kaa": "Baǵanalı diagramma anıq sandı tez salıstıradı, al dóńgelek diagramma hár bólimniń PÚTIN (100%) ishindegi úlesin birden kórsetedi.",
+              "uz": "Ustunli diagramma aniq sonlarni tez solishtiradi, doiraviy diagramma esa har bir qismning BUTUN (100%) ichidagi ulushini darhol ko‘rsatadi.",
+              "ru": "Столбчатая диаграмма сравнивает числа, а круговая сразу показывает долю каждой части от целого (100%)."
+            },
+            "companionSpeech": {
+              "kaa": "Mısalı, 1/4 bólek — bul dál 90° tik múyesh hám 25%!",
+              "uz": "Masalan, 1/4 qism — bu roppa-rosa 90° to‘g‘ri burchak va 25%!",
+              "ru": "Например, 1/4 круга — это всегда прямой угол 90° и 25%!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "1 / 4 = 25 / 100",
+              "360 / 4 = 90"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "read_share",
+              "selectedIndex": 0,
+              "unit": {
+                "kaa": "bólek",
+                "uz": "qism",
+                "ru": "ч."
+              },
+              "sectors": [
+                {
+                  "id": "q1",
+                  "label": {
+                    "kaa": "Sherek (1/4 = 90°)",
+                    "uz": "Chorak (1/4 = 90°)",
+                    "ru": "Четверть (1/4 = 90°)"
+                  },
+                  "value": 25
+                },
+                {
+                  "id": "q2",
+                  "label": {
+                    "kaa": "Qalǵan 3/4 (270°)",
+                    "uz": "Qolgan 3/4 (270°)",
+                    "ru": "Остальные 3/4"
+                  },
+                  "value": 75
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tiykarǵı sáykeslik: Bólshek ↔ Payız ↔ Oraylıq múyesh",
+              "uz": "Asosiy moslik: Kasr ↔ Foiz ↔ Markaziy burchak",
+              "ru": "Связь: Дробь ↔ Процент ↔ Угол"
+            },
+            "prompt": {
+              "kaa": "Tolıq dóńgelek 1 pútin = 100% = 360°. Yarımı = 1/2 = 50% = 180°. Sheregi = 1/4 = 25% = 90°. Onnan biri = 1/10 = 10% = 36°.",
+              "uz": "To‘liq doira 1 butun = 100% = 360°. Yarmi = 1/2 = 50% = 180°. Choragi = 1/4 = 25% = 90°. O‘ndan biri = 1/10 = 10% = 36°.",
+              "ru": "Полный круг = 100% = 360°; половина 1/2 = 50% = 180°; четверть 1/4 = 25% = 90°; 1/10 = 10% = 36°."
+            },
+            "companionSpeech": {
+              "kaa": "Oń táreptegi kestede hár bir sektordıń bólshek, % hám gradus múyeshin salıstırıń!",
+              "uz": "O‘ng tarafdagi jadvalda har bir sektorning kasr, % va gradus burchagini solishtiring!",
+              "ru": "Сравните столбцы таблицы справа: значение, дробь, % и угол в градусах!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "1 / 2 = 50 / 100",
+              "1 / 4 = 25 / 100"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "read_share",
+              "unit": {
+                "kaa": "dana",
+                "uz": "dona",
+                "ru": "шт."
+              },
+              "sectors": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "Yarım (1/2)",
+                    "uz": "Yarim (1/2)",
+                    "ru": "Половина (1/2)"
+                  },
+                  "value": 50
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "Sherek (1/4)",
+                    "uz": "Chorak (1/4)",
+                    "ru": "Четверть (1/4)"
+                  },
+                  "value": 25
+                },
+                {
+                  "id": "c",
+                  "label": {
+                    "kaa": "15%",
+                    "uz": "15%",
+                    "ru": "15%"
+                  },
+                  "value": 15
+                },
+                {
+                  "id": "d",
+                  "label": {
+                    "kaa": "1/10 (10%)",
+                    "uz": "1/10 (10%)",
+                    "ru": "1/10 (10%)"
+                  },
+                  "value": 10
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Diagramma dúziwdiń 3 qádemi",
+              "uz": "Diagramma tuzishning 3 qadami",
+              "ru": "3 шага построения круговой диаграммы"
+            },
+            "prompt": {
+              "kaa": "1) Jámi muǵdardı tabıń (T = v₁ + v₂ + ...). 2) Hár kategoriyanıń úlesin esaplań: p% = (v / T) × 100%. 3) Múyeshti esaplań: θ = (v / T) × 360°.",
+              "uz": "1) Jami miqdorni toping (T = v₁ + v₂ + ...). 2) Har bir toifa ulushini hisoblang: p% = (v / T) × 100%. 3) Burchakni hisoblang: θ = (v / T) × 360°.",
+              "ru": "1) Найдите сумму T. 2) Вычислите процент: (v / T) × 100%. 3) Вычислите угол: (v / T) × 360°."
+            },
+            "companionSpeech": {
+              "kaa": "Tekseriw qaǵıydası: barlıq payızlar qosındısı = 100%, al barlıq múyeshler qosındısı = 360° bolıwı SHÁRT!",
+              "uz": "Tekshiruv qoidasi: barcha foizlar yig‘indisi = 100%, barcha burchaklar yig‘indisi = 360° bo‘lishi SHART!",
+              "ru": "Обязательная проверка: сумма всех процентов равна 100%, а сумма углов — 360°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "v / T",
+              "360 × v / T"
+            ],
+            "rulesLatex": [
+              "T > 0"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "dana",
+                "uz": "dona",
+                "ru": "шт."
+              },
+              "sectors": [
+                {
+                  "id": "s1",
+                  "label": {
+                    "kaa": "Kók",
+                    "uz": "Ko‘k",
+                    "ru": "Синий"
+                  },
+                  "value": 45
+                },
+                {
+                  "id": "s2",
+                  "label": {
+                    "kaa": "Jasıl",
+                    "uz": "Yashil",
+                    "ru": "Зелёный"
+                  },
+                  "value": 25
+                },
+                {
+                  "id": "s3",
+                  "label": {
+                    "kaa": "Sarı",
+                    "uz": "Sariq",
+                    "ru": "Жёлтый"
+                  },
+                  "value": 20
+                },
+                {
+                  "id": "s4",
+                  "label": {
+                    "kaa": "Qızıl",
+                    "uz": "Qizil",
+                    "ru": "Красный"
+                  },
+                  "value": 10
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 1: Keste sanların payız hám múyeshke aylandırıw (T = 60)",
+              "uz": "Misol 1: Jadval sonlarini foiz va burchakka aylantirish (T = 60)",
+              "ru": "Пример 1: Перевод чисел таблицы в % и градусы (T = 60)"
+            },
+            "prompt": {
+              "kaa": "Kitapxanaǵa kelgen 60 oqıwshınıń 30 ı ertek, 15 i ilimiy, 9 ı tariyxıy, 6 sı poeziya kitabın aldı. Múyeshlerin esaplań.",
+              "uz": "Kutubxonaga kelgan 60 o‘quvchining 30 tasi ertak, 15 tasi ilmiy, 9 tasi tarixiy, 6 tasi she’riy kitob oldi. Burchaklarni hisoblang.",
+              "ru": "Из 60 читателей 30 взяли сказки, 15 — научные книги, 9 — историю, 6 — поэзию. Найдите углы секторов."
+            },
+            "companionSpeech": {
+              "kaa": "360° ÷ 60 = 6°! Demek 1 oqıwshıǵa dál 6° tuwra keledi: 30×6=180°, 15×6=90°, 9×6=54°, 6×6=36°!",
+              "uz": "360° ÷ 60 = 6°! Demak 1 o‘quvchiga roppa-rosa 6° to‘g‘ri keladi: 30×6=180°, 15×6=90°, 9×6=54°, 6×6=36°!",
+              "ru": "Удобно: 360° ÷ 60 = 6° на одного ученика! Умножаем каждую группу на 6°."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "360 / 60 = 6",
+              "30 / 60 = 1 / 2"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "kitap",
+                "uz": "kitob",
+                "ru": "книг"
+              },
+              "sectors": [
+                {
+                  "id": "k1",
+                  "label": {
+                    "kaa": "Ertek",
+                    "uz": "Ertak",
+                    "ru": "Сказки"
+                  },
+                  "value": 30
+                },
+                {
+                  "id": "k2",
+                  "label": {
+                    "kaa": "Ilimiy",
+                    "uz": "Ilmiy",
+                    "ru": "Научные"
+                  },
+                  "value": 15
+                },
+                {
+                  "id": "k3",
+                  "label": {
+                    "kaa": "Tariyx",
+                    "uz": "Tarixiy",
+                    "ru": "История"
+                  },
+                  "value": 9
+                },
+                {
+                  "id": "k4",
+                  "label": {
+                    "kaa": "Poeziya",
+                    "uz": "She’riyat",
+                    "ru": "Поэзия"
+                  },
+                  "value": 6
+                }
+              ]
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "T = 30 + 15 + 9 + 6 = 60",
+              "explanation": {
+                "kaa": "Jámi oqıwshılar sanı 60.",
+                "uz": "Jami o‘quvchilar soni 60.",
+                "ru": "Всего 60 читателей."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "360 / 60 = 6",
+              "explanation": {
+                "kaa": "1 birlik = 6°, sonlıqtan múyeshler: 180°, 90°, 54°, 36° (qosındısı 360°).",
+                "uz": "1 birlik = 6°, shuning uchun burchaklar: 180°, 90°, 54°, 36°.",
+                "ru": "1 единица = 6°, углы: 180°, 90°, 54°, 36°."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 2: Belgisiz sektordı 100% ten shegeriw arqalı tabıw",
+              "uz": "Misol 2: Noma’lum sektorni 100% dan ayirish orqali topish",
+              "ru": "Пример 2: Нахождение неизвестного сектора из 100%"
+            },
+            "prompt": {
+              "kaa": "Aylıq byudjettiń 45% i azıq-awqatqa, 25% i jol haqına, 18% i oqıwǵa ketti, al qalǵanı — jıynaq. Jıynaqtıń % hám múyeshin tabıń.",
+              "uz": "Oylik byudjetning 45% i oziq-ovqatga, 25% i yo‘l haqiga, 18% i o‘qishga ketdi, qolgani — jamg‘arma. Jamg‘arma foizi va burchagini toping.",
+              "ru": "45% бюджета пошло на питание, 25% — на транспорт, 18% — на учёбу, остальное — сбережения. Найдите их % и угол."
+            },
+            "companionSpeech": {
+              "kaa": "100 − (45 + 25 + 18) = 100 − 88 = 12%! Al múyeshi: 12% × 3,6° = 43,2°.",
+              "uz": "100 − (45 + 25 + 18) = 100 − 88 = 12%! Burchagi: 12% × 3,6° = 43,2°.",
+              "ru": "100 − 88 = 12%, а центральный угол равен 12 × 360 ÷ 100 = 43,2°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "12 / 100 = 3 / 25",
+              "12 × 360 / 100 = 43,2"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "missing_sector",
+              "targetTotal": 100,
+              "unit": {
+                "kaa": "%",
+                "uz": "%",
+                "ru": "%"
+              },
+              "sectors": [
+                {
+                  "id": "b1",
+                  "label": {
+                    "kaa": "Azıq-awqat",
+                    "uz": "Oziq-ovqat",
+                    "ru": "Питание"
+                  },
+                  "value": 45
+                },
+                {
+                  "id": "b2",
+                  "label": {
+                    "kaa": "Transport",
+                    "uz": "Transport",
+                    "ru": "Транспорт"
+                  },
+                  "value": 25
+                },
+                {
+                  "id": "b3",
+                  "label": {
+                    "kaa": "Oqıw",
+                    "uz": "O‘qish",
+                    "ru": "Учёба"
+                  },
+                  "value": 18
+                },
+                {
+                  "id": "b4",
+                  "label": {
+                    "kaa": "Jıynaq",
+                    "uz": "Jamg‘arma",
+                    "ru": "Сбережения"
+                  },
+                  "value": 12,
+                  "unknown": true
+                }
+              ]
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "45 + 25 + 18 = 88",
+              "explanation": {
+                "kaa": "Belgili úsh sektor qosındısı 88%.",
+                "uz": "Ma’lum uch sektor yig‘indisi 88%.",
+                "ru": "Сумма трёх известных секторов 88%."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "100 - 88 = 12",
+              "explanation": {
+                "kaa": "Qalǵan sektor 12% (múyeshi 43,2°).",
+                "uz": "Qolgan sektor 12% (burchagi 43,2°).",
+                "ru": "Неизвестный сектор 12% (угол 43,2°)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S07",
+          "order": 7,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 3: Bólinbeytuǵın múyeshler — anıq (=) hám juwaqlanǵan (≈)",
+              "uz": "Misol 3: Qoldiqli burchaklar — aniq (=) va taqribiy (≈)",
+              "ru": "Пример 3: Нецелые градусы и проценты (= vs ≈)"
+            },
+            "prompt": {
+              "kaa": "Baǵda 30 terek bar: 10 alma, 12 erik, 8 shiye. Hár túrdiń anıq bólshegi menen juwaqlanǵan payızın tabıń.",
+              "uz": "Bog‘da 30 ta daraxt bor: 10 ta olma, 12 ta o‘rik, 8 ta gilos. Har birining aniq kasri va taqribiy foizini toping.",
+              "ru": "В саду 30 деревьев: 10 яблонь, 12 абрикосов, 8 вишен. Сравните точные дроби и приближённые проценты."
+            },
+            "companionSpeech": {
+              "kaa": "10 / 30 = 1/3 — bul anıq bólshek, al payızı ≈ 33,33%! 12/30 = 2/5 = 40% (anıq), 8/30 = 4/15 ≈ 26,67%.",
+              "uz": "10 / 30 = 1/3 — bu aniq kasr, foizi esa ≈ 33,33%! 12/30 = 2/5 = 40% (aniq), 8/30 = 4/15 ≈ 26,67%.",
+              "ru": "1/3 даёт бесконечную десятичную дробь, поэтому пишем ≈ 33,33%, зато угол 360 ÷ 3 = 120° точный!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "10 / 30 = 1 / 3",
+              "8 / 30 = 4 / 15"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "terek",
+                "uz": "daraxt",
+                "ru": "дер."
+              },
+              "sectors": [
+                {
+                  "id": "t1",
+                  "label": {
+                    "kaa": "Alma",
+                    "uz": "Olma",
+                    "ru": "Яблони"
+                  },
+                  "value": 10
+                },
+                {
+                  "id": "t2",
+                  "label": {
+                    "kaa": "Erik",
+                    "uz": "O‘rik",
+                    "ru": "Абрикосы"
+                  },
+                  "value": 12
+                },
+                {
+                  "id": "t3",
+                  "label": {
+                    "kaa": "Shiye",
+                    "uz": "Gilos",
+                    "ru": "Вишни"
+                  },
+                  "value": 8
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S08",
+          "order": 8,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Keste maǵlıwmatların lenta hám dóńgelekte salıstırıw",
+              "uz": "Jadval ma’lumotlarini lenta va doirada solishtirish",
+              "ru": "Ленточная модель и круговая диаграмма"
+            },
+            "prompt": {
+              "kaa": "40 oqıwshınıń 16 sı alma, 12 si banan, 8 i apelsin, 4 i júzim unatadı. Pútin lentada 100% bólistiriliwin baqlań.",
+              "uz": "40 o‘quvchidan 16 tasi olma, 12 tasi banan, 8 tasi apelsin, 4 tasi uzumni yoqtiradi. Lenta modelida 100% taqsimotini kuzating.",
+              "ru": "Из 40 человек 16 выбрали яблоки, 12 — бананы, 8 — апельсины, 4 — виноград."
+            },
+            "companionSpeech": {
+              "kaa": "40 tań 16 = 40%, 12 = 30%, 8 = 20%, 4 = 10%. Qosındısı 40+30+20+10 = 100%!",
+              "uz": "40 dan 16 = 40%, 12 = 30%, 8 = 20%, 4 = 10%. Yig‘indisi 40+30+20+10 = 100%!",
+              "ru": "40% + 30% + 20% + 10% = 100%!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "16 / 40 = 2 / 5"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "40 oqıwshınıń tańlawı",
+                "uz": "40 o‘quvchining tanlovi",
+                "ru": "Выбор 40 учащихся"
+              },
+              "unit": {
+                "kaa": "oqıwshı",
+                "uz": "o‘quvchi",
+                "ru": "уч."
+              },
+              "bars": [
+                {
+                  "label": {
+                    "kaa": "Jámi 40",
+                    "uz": "Jami 40",
+                    "ru": "Всего 40"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Alma: 16",
+                        "uz": "Olma: 16",
+                        "ru": "Яблоки: 16"
+                      },
+                      "value": 16,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Banan: 12",
+                        "uz": "Banan: 12",
+                        "ru": "Бананы: 12"
+                      },
+                      "value": 12,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Apelsin: 8",
+                        "uz": "Apelsin: 8",
+                        "ru": "Апельсины: 8"
+                      },
+                      "value": 8,
+                      "tone": "amber"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Júzim: 4",
+                        "uz": "Uzum: 4",
+                        "ru": "Виноград: 4"
+                      },
+                      "value": 4,
+                      "tone": "purple"
+                    }
+                  ]
+                }
+              ],
+              "braces": [
+                {
+                  "barIndex": 0,
+                  "fromIndex": 0,
+                  "toIndex": 3,
+                  "position": "top",
+                  "label": {
+                    "kaa": "100% = 40 oqıwshı",
+                    "uz": "100% = 40 o‘quvchi",
+                    "ru": "100% = 40 уч."
+                  }
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv konstruktor: Óz diagrammańızdı jaratıń!",
+              "uz": "Interaktiv konstruktor: O‘z diagrammangizni yarating!",
+              "ru": "Интерактивный конструктор круговой диаграммы"
+            },
+            "prompt": {
+              "kaa": "Sektor muǵdarların ózgertiń hám hár bir sektordıń bólshek, payız hám múyeshi qalay jańalanıwın kóriń. Barlıq sektorlardı 0 qoyıp nólge bóliw qorǵawın tekseriń.",
+              "uz": "Sektor qiymatlarini o‘zgartirib, kasr, foiz va burchak qanday yangilanishini kuzating. Barcha sektorlarni 0 qo‘yib himoyani tekshiring.",
+              "ru": "Меняйте значения секторов и наблюдайте пересчёт долей, % и градусов. Попробуйте обнулить все секторы."
+            },
+            "companionSpeech": {
+              "kaa": "Qálegen sektorǵa basıp, onıń % hám ° kórsetkishin kóriń — qosındısı bárha 100% = 360°!",
+              "uz": "Istalgan sektorni tanlab uning % va ° qiymatini ko‘ring — yig‘indisi doimo 100% = 360°!",
+              "ru": "Выберите сектор для анализа — сумма всех секторов всегда 100% и 360°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "p = 100 × v / T"
+            ],
+            "rulesLatex": [
+              "T > 0"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "selectedIndex": 0,
+              "allowModeSwitch": true,
+              "allowPresets": true,
+              "unit": {
+                "kaa": "adam",
+                "uz": "kishi",
+                "ru": "чел."
+              },
+              "sectors": [
+                {
+                  "id": "s1",
+                  "label": {
+                    "kaa": "1-topar",
+                    "uz": "1-guruh",
+                    "ru": "Группа 1"
+                  },
+                  "value": 18
+                },
+                {
+                  "id": "s2",
+                  "label": {
+                    "kaa": "2-topar",
+                    "uz": "2-guruh",
+                    "ru": "Группа 2"
+                  },
+                  "value": 10
+                },
+                {
+                  "id": "s3",
+                  "label": {
+                    "kaa": "3-topar",
+                    "uz": "3-guruh",
+                    "ru": "Группа 3"
+                  },
+                  "value": 8
+                },
+                {
+                  "id": "s4",
+                  "label": {
+                    "kaa": "4-topar",
+                    "uz": "4-guruh",
+                    "ru": "Группа 4"
+                  },
+                  "value": 4
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S10",
+          "order": 10,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tipik qáte: 30 oqıwshınıń sanın tikkeley 30° dep sızıw!",
+              "uz": "Keng tarqalgan xato: 30 o‘quvchini to‘g‘ridan-to‘g‘ri 30° deb chizish!",
+              "ru": "Типичная ошибка: принимать количество за градусы!"
+            },
+            "prompt": {
+              "kaa": "Kestede 30, 40, 50 berilse (jámi 120), olar gradus EMES! Tuwrısı: 120 sanı 360° bolsa, 1 birlik = 3° → 90°, 120°, 150°.",
+              "uz": "Jadvalda 30, 40, 50 berilsa (jami 120), ular gradus EMAS! To‘g‘risi: 120 soni 360° bo‘lsa, 1 birlik = 3° → 90°, 120°, 150°.",
+              "ru": "Если даны значения 30, 40, 50 (сумма 120), их углы равны не 30°/40°/50°, а 90°, 120° и 150° (так как 360° ÷ 120 = 3°)!"
+            },
+            "companionSpeech": {
+              "kaa": "30+40+50 = 120° bolsa, sheńberdiń tek úshten biri toladı, qalǵanı bos qaladı! Bárha 360° qa normallastırıń!",
+              "uz": "30+40+50 = 120° bo‘lsa, doiraning faqat uchdan biri to‘ladi! Doimo 360° ga keltiring!",
+              "ru": "Иначе круг не замкнётся в 360°! Всегда масштабируйте на 360°."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "360 / 120 = 3"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "adam",
+                "uz": "kishi",
+                "ru": "чел."
+              },
+              "sectors": [
+                {
+                  "id": "e1",
+                  "label": {
+                    "kaa": "30 (90°)",
+                    "uz": "30 (90°)",
+                    "ru": "30 (90°)"
+                  },
+                  "value": 30
+                },
+                {
+                  "id": "e2",
+                  "label": {
+                    "kaa": "40 (120°)",
+                    "uz": "40 (120°)",
+                    "ru": "40 (120°)"
+                  },
+                  "value": 40
+                },
+                {
+                  "id": "e3",
+                  "label": {
+                    "kaa": "50 (150°)",
+                    "uz": "50 (150°)",
+                    "ru": "50 (150°)"
+                  },
+                  "value": 50
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S11",
+          "order": 11,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tipik qáte 2: Qosındısı 100% bolmaǵan kesteden diagramma jasaw",
+              "uz": "Keng tarqalgan xato 2: Yig‘indisi 100% bo‘lmagan foizlardan diagramma yasash",
+              "ru": "Типичная ошибка 2: неполный набор категорий"
+            },
+            "prompt": {
+              "kaa": "Kategoriyalardıń barlıq úlesleri qosılǵanda dál 100% (1 pútin) bolmasa, qalǵan bólegin «Basqa» kategoriyası etip qosıw shárt!",
+              "uz": "Toifalarning barcha ulushlari yig‘indisi roppa-rosa 100% bo‘lmasa, qolgan qismni «Boshqa» toifasi sifatida qo‘shish shart!",
+              "ru": "Если известные категории дают меньше 100%, обязательно добавьте сектор «Другое» на остаток!"
+            },
+            "companionSpeech": {
+              "kaa": "Mısalı: 40% + 35% = 75% bolsa, qalǵan 25% ti «Basqa» sektorı etip kórsetemiz.",
+              "uz": "Masalan: 40% + 35% = 75% bo‘lsa, qolgan 25% ni «Boshqa» sektori qilib ko‘rsatamiz.",
+              "ru": "Например, к 40% и 35% добавляем недостающие 25%."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "100 - 40 - 35 = 25"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "missing_sector",
+              "targetTotal": 100,
+              "unit": {
+                "kaa": "%",
+                "uz": "%",
+                "ru": "%"
+              },
+              "sectors": [
+                {
+                  "id": "m1",
+                  "label": {
+                    "kaa": "1-topar (40%)",
+                    "uz": "1-guruh (40%)",
+                    "ru": "Группа 1 (40%)"
+                  },
+                  "value": 40
+                },
+                {
+                  "id": "m2",
+                  "label": {
+                    "kaa": "2-topar (35%)",
+                    "uz": "2-guruh (35%)",
+                    "ru": "Группа 2 (35%)"
+                  },
+                  "value": 35
+                },
+                {
+                  "id": "m3",
+                  "label": {
+                    "kaa": "Basqa (?)",
+                    "uz": "Boshqa (?)",
+                    "ru": "Другое (?)"
+                  },
+                  "value": 25,
+                  "unknown": true
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S12",
+          "order": 12,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalı shınıǵıw 1: 72 oqıwshınıń oraylıq múyeshleri",
+              "uz": "Bosqichli mashq 1: 72 o‘quvchining markaziy burchaklari",
+              "ru": "Пошаговая практика 1: градусы для 72 человек"
+            },
+            "prompt": {
+              "kaa": "Kestede 72 oqıwshınıń 18 i matematika, 24 i informatika, 30 ı fizika tańladı. Matematika sektorınıń múyeshin tabıń.",
+              "uz": "Jadvaldagi 72 o‘quvchidan 18 nafari matematika, 24 nafari informatika, 30 nafari fizikani tanladi. Matematika sektori burchagini toping.",
+              "ru": "Из 72 учеников 18 выбрали математику, 24 — информатику, 30 — физику. Найдите угол сектора математики."
+            },
+            "companionSpeech": {
+              "kaa": "18 / 72 = 1/4! Sonlıqtan 360° ÷ 4 = 90° (25%)!",
+              "uz": "18 / 72 = 1/4! Shuning uchun 360° ÷ 4 = 90° (25%)!",
+              "ru": "18 / 72 = 1/4, значит 360° ÷ 4 = 90°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "18 / 72 = 1 / 4",
+              "360 / 4 = 90"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "oqıwshı",
+                "uz": "o‘quvchi",
+                "ru": "уч."
+              },
+              "sectors": [
+                {
+                  "id": "p1",
+                  "label": {
+                    "kaa": "Matematika",
+                    "uz": "Matematika",
+                    "ru": "Математика"
+                  },
+                  "value": 18
+                },
+                {
+                  "id": "p2",
+                  "label": {
+                    "kaa": "Informatika",
+                    "uz": "Informatika",
+                    "ru": "Информатика"
+                  },
+                  "value": 24
+                },
+                {
+                  "id": "p3",
+                  "label": {
+                    "kaa": "Fizika",
+                    "uz": "Fizika",
+                    "ru": "Физика"
+                  },
+                  "value": 30
+                }
+              ]
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "18 / 72 = 1 / 4",
+              "explanation": {
+                "kaa": "Matematika úlesi barlıǵınıń sheregi (1/4).",
+                "uz": "Matematika ulushi hammasining choragi (1/4).",
+                "ru": "Доля математики — четверть (1/4)."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "360 / 4 = 90",
+              "explanation": {
+                "kaa": "Oraylıq múyesh 90° (hám 25%).",
+                "uz": "Markaziy burchak 90° (va 25%).",
+                "ru": "Центральный угол 90° (25%)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalı shınıǵıw 2: Payızdı kórsetiw (50 sanınan)",
+              "uz": "Bosqichli mashq 2: Foizni hisoblash (50 tadan)",
+              "ru": "Пошаговая практика 2: перевод в % (всего 50)"
+            },
+            "prompt": {
+              "kaa": "50 mashinanıń 22 si aq, 15 i qara, qalǵanı kók reńli. Kók mashinalar neshe % ti hám neshe gradustı quraydı?",
+              "uz": "50 ta mashinadan 22 tasi oq, 15 tasi qora, qolgani ko‘k rangli. Ko‘k mashinalar necha % va necha gradusni tashkil etadi?",
+              "ru": "Из 50 машин 22 белых, 15 чёрных, остальные синие. Найдите % и угол синего сектора."
+            },
+            "companionSpeech": {
+              "kaa": "50 − (22+15) = 13 kók mashina. 13 / 50 = 26 / 100 = 26%! Múyeshi: 26 × 3,6 = 93,6°.",
+              "uz": "50 − (22+15) = 13 ta ko‘k mashina. 13 / 50 = 26 / 100 = 26%! Burchagi: 26 × 3,6 = 93,6°.",
+              "ru": "Синих 13 из 50, это 26%, а угол равен 93,6°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "13 / 50 = 26 / 100"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "missing_sector",
+              "targetTotal": 50,
+              "unit": {
+                "kaa": "mashina",
+                "uz": "mashina",
+                "ru": "маш."
+              },
+              "sectors": [
+                {
+                  "id": "c1",
+                  "label": {
+                    "kaa": "Aq",
+                    "uz": "Oq",
+                    "ru": "Белые"
+                  },
+                  "value": 22
+                },
+                {
+                  "id": "c2",
+                  "label": {
+                    "kaa": "Qara",
+                    "uz": "Qora",
+                    "ru": "Чёрные"
+                  },
+                  "value": 15
+                },
+                {
+                  "id": "c3",
+                  "label": {
+                    "kaa": "Kók",
+                    "uz": "Ko‘k",
+                    "ru": "Синие"
+                  },
+                  "value": 13,
+                  "unknown": true
+                }
+              ]
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "50 - (22 + 15) = 13",
+              "explanation": {
+                "kaa": "Kók mashinalar sanı 13.",
+                "uz": "Ko‘k mashinalar soni 13.",
+                "ru": "Синих машин 13."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "13 / 50 = 26 / 100",
+              "explanation": {
+                "kaa": "26% úlesi, oraylıq múyeshi 93,6°.",
+                "uz": "26% ulush, markaziy burchak 93,6°.",
+                "ru": "Доля 26%, угол 93,6°."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe tekseriw 1: Payız hám gradus esaplaw",
+              "uz": "Mustaqil tekshiruv 1: Foiz va gradus hisoblash",
+              "ru": "Самостоятельная проверка 1"
+            },
+            "prompt": {
+              "kaa": "Eki sorawǵa anıq sanlı juwap jazıń.",
+              "uz": "Ikkita savolga aniq sonli javob yozing.",
+              "ru": "Введите точные числовые ответы."
+            },
+            "companionSpeech": {
+              "kaa": "100% = 360° ekenin esapqa alıp bólshekke kóbeytiń!",
+              "uz": "100% = 360° ekanini hisobga olib kasrga ko‘paytiring!",
+              "ru": "Умножайте долю на 100 для % и на 360 для градусов!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [],
+            "rulesLatex": []
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) 80 oqıwshıdan 28 i rásim dógeregine qatnasadı. Dóńgelek diagrammada bul neshe % boladı?",
+                "uz": "1) 80 o‘quvchidan 28 nafari rasm to‘garagiga qatnashadi. Doiraviy diagrammada bu necha % bo‘ladi?",
+                "ru": "1) 28 из 80 учащихся посещают кружок. Сколько это процентов?"
+              },
+              "expectedAnswer": 35,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 28 ÷ 80 = 7/20 = 35%.",
+                "uz": "To‘g‘ri! 28 ÷ 80 = 7/20 = 35%.",
+                "ru": "Верно! 28 ÷ 80 = 35%."
+              },
+              "feedbackHint": {
+                "kaa": "(28 ÷ 80) × 100 esaplań.",
+                "uz": "(28 ÷ 80) × 100 ni hisoblang.",
+                "ru": "Вычислите (28 ÷ 80) × 100."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Sektordıń bólshegi 2/5 bolsa, onıń oraylıq múyeshi neshe gradus?",
+                "uz": "2) Sektor ulushi 2/5 bo‘lsa, uning markaziy burchagi necha gradus?",
+                "ru": "2) Если доля сектора 2/5, чему равен его центральный угол (°)?"
+              },
+              "expectedAnswer": 144,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 360 × 2/5 = 72 × 2 = 144°.",
+                "uz": "Barakalla! 360 × 2/5 = 72 × 2 = 144°.",
+                "ru": "Отлично! 360 × 2/5 = 144°."
+              },
+              "feedbackHint": {
+                "kaa": "360 ÷ 5 × 2 esaplań.",
+                "uz": "360 ÷ 5 × 2 ni hisoblang.",
+                "ru": "Вычислите 360 ÷ 5 × 2."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe tekseriw 2: Belgisiz sektordı tabıw",
+              "uz": "Mustaqil tekshiruv 2: Noma’lum sektorni topish",
+              "ru": "Самостоятельная проверка 2"
+            },
+            "prompt": {
+              "kaa": "Dóńgelek diagrammada 4 sektor bar: 110°, 85°, 95° hám belgisiz sektor. Belgisiz sektor neshe gradus?",
+              "uz": "Doiraviy diagrammada 4 ta sektor bor: 110°, 85°, 95° va noma’lum sektor. Noma’lum sektor necha gradus?",
+              "ru": "На диаграмме 4 сектора: 110°, 85°, 95° и неизвестный. Найдите угол четвёртого сектора."
+            },
+            "companionSpeech": {
+              "kaa": "Tolıq sheńber = 360°!",
+              "uz": "To‘liq aylana = 360°!",
+              "ru": "Полный круг = 360°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [],
+            "rulesLatex": []
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "4-sektor múyeshi qaysı?",
+                "uz": "4-sektor burchagi qaysi?",
+                "ru": "Угол четвёртого сектора:"
+              },
+              "options": [
+                {
+                  "kaa": "60°",
+                  "uz": "60°",
+                  "ru": "60°"
+                },
+                {
+                  "kaa": "70°",
+                  "uz": "70°",
+                  "ru": "70°"
+                },
+                {
+                  "kaa": "80°",
+                  "uz": "80°",
+                  "ru": "80°"
+                },
+                {
+                  "kaa": "90°",
+                  "uz": "90°",
+                  "ru": "90°"
+                }
+              ],
+              "feedbackCorrect": {
+                "kaa": "Tuwrı! 110 + 85 + 95 = 290°, 360 − 290 = 70°.",
+                "uz": "To‘g‘ri! 110 + 85 + 95 = 290°, 360 − 290 = 70°.",
+                "ru": "Верно! 360 − (110 + 85 + 95) = 70°."
+              },
+              "feedbackHint": {
+                "kaa": "360 − (110 + 85 + 95).",
+                "uz": "360 − (110 + 85 + 95).",
+                "ru": "Вычтите сумму трёх углов из 360°."
+              },
+              "expectedAnswer": 1
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S16",
+          "order": 16,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ámeliy másele: Klastaǵı eki til úyreniw sorawnaması",
+              "uz": "Amaliy masala: Sinfdagi til o‘rganish so‘rovnomasi",
+              "ru": "Прикладная задача: итоги школьного опроса"
+            },
+            "prompt": {
+              "kaa": "Kestede 200 oqıwshınıń 80 i inglis, 60 ı ádebiyat, 40 ı matematika, 20 sı biologiya dógereginde. Qaysı eki dógerek birgelikte dál yarımın (100 oqıwshı = 180°) beredi?",
+              "uz": "Jadvalda 200 o‘quvchining 80 nafari ingliz tili, 60 nafari adabiyot, 40 nafari matematika, 20 nafari biologiya to‘garagida. Qaysi ikki to‘garak birgalikda roppa-rosa yarmini (100 o‘quvchi = 180°) beradi?",
+              "ru": "Из 200 учеников 80 на английском, 60 на литературе, 40 на математике, 20 на биологии. Какие пары кружков дают ровно половину (100 чел. = 180°)?"
+            },
+            "companionSpeech": {
+              "kaa": "200 diń yarımı = 100! Demek Inglis + Biologiya (80 + 20 = 100) yamasa Ádebiyat + Matematika (60 + 40 = 100) dál yarımın quraydı!",
+              "uz": "200 ning yarmi = 100! Demak Ingliz + Biologiya (80 + 20 = 100) yoki Adabiyot + Matematika (60 + 40 = 100) roppa-rosa yarmini tashkil qiladi!",
+              "ru": "Половина от 200 равна 100: подходят пары 80 + 20 = 100 и 60 + 40 = 100!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "80 + 20 = 100",
+              "100 / 200 = 1 / 2"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "oqıwshı",
+                "uz": "o‘quvchi",
+                "ru": "уч."
+              },
+              "sectors": [
+                {
+                  "id": "d1",
+                  "label": {
+                    "kaa": "Inglis (80)",
+                    "uz": "Ingliz (80)",
+                    "ru": "Английский (80)"
+                  },
+                  "value": 80
+                },
+                {
+                  "id": "d2",
+                  "label": {
+                    "kaa": "Ádebiyat (60)",
+                    "uz": "Adabiyot (60)",
+                    "ru": "Литература (60)"
+                  },
+                  "value": 60
+                },
+                {
+                  "id": "d3",
+                  "label": {
+                    "kaa": "Matematika (40)",
+                    "uz": "Matematika (40)",
+                    "ru": "Математика (40)"
+                  },
+                  "value": 40
+                },
+                {
+                  "id": "d4",
+                  "label": {
+                    "kaa": "Biologiya (20)",
+                    "uz": "Biologiya (20)",
+                    "ru": "Биология (20)"
+                  },
+                  "value": 20
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S17",
+          "order": 17,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Platforma quralları: Transportir hám payız laboratoriyası",
+              "uz": "Platforma vositalari: Transportir va foiz laboratoriyasi",
+              "ru": "Инструменты платформы: транспортир и проценты"
+            },
+            "prompt": {
+              "kaa": "QR-019 transportir hám LAB-019 payız laboratoriyası járdeminde múyeshler hám payızlardı tekseriń.",
+              "uz": "QR-019 transportir va LAB-019 foiz laboratoriyasi yordamida burchak va foizlarni tekshiring.",
+              "ru": "Проверьте построение углов и процентов с помощью инструментов."
+            },
+            "companionSpeech": {
+              "kaa": "Diagrammanı KAADoskaǵa shıǵarıp, hár sektor múyeshin transportir menen ólshew múmkin!",
+              "uz": "Diagrammani KAADoskaga chiqarib, har bir sektor burchagini transportir bilan o‘lchash mumkin!",
+              "ru": "Экспортируйте диаграмму на доску и измерьте секторы транспортиром!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "100 / 100 = 1"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "adam",
+                "uz": "kishi",
+                "ru": "чел."
+              },
+              "sectors": [
+                {
+                  "id": "p1",
+                  "label": {
+                    "kaa": "A (50%)",
+                    "uz": "A (50%)",
+                    "ru": "A (50%)"
+                  },
+                  "value": 50
+                },
+                {
+                  "id": "p2",
+                  "label": {
+                    "kaa": "B (25%)",
+                    "uz": "B (25%)",
+                    "ru": "B (25%)"
+                  },
+                  "value": 25
+                },
+                {
+                  "id": "p3",
+                  "label": {
+                    "kaa": "C (25%)",
+                    "uz": "C (25%)",
+                    "ru": "C (25%)"
+                  },
+                  "value": 25
+                }
+              ]
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-018",
+              "availability": "active",
+              "label": {
+                "kaa": "Proporcional bólistiriw",
+                "uz": "Proporsional bo‘lish",
+                "ru": "Пропорции"
+              }
+            },
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-019",
+              "availability": "active",
+              "label": {
+                "kaa": "Payız hám bólshek",
+                "uz": "Foiz va kasr",
+                "ru": "Проценты и дроби"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_modal",
+              "resourceId": "QR-019",
+              "availability": "active",
+              "label": {
+                "kaa": "Transportir (360°)",
+                "uz": "Transportir (360°)",
+                "ru": "Транспортир (360°)"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_modal",
+              "resourceId": "QR-020",
+              "availability": "active",
+              "label": {
+                "kaa": "Sektor múyeshi quralı",
+                "uz": "Sektor burchagi vositasi",
+                "ru": "Секторные углы"
+              }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-PIE-BUILDER",
+              "availability": "active",
+              "label": {
+                "kaa": "Diagrammanı doskaǵa",
+                "uz": "Diagrammani doskaga",
+                "ru": "На электронную доску"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S18",
+          "order": 18,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Shıǵıw tekseriwi: Diagrammadaǵı múyesh",
+              "uz": "Chiqish nazorati: Diagrammadagi burchak",
+              "ru": "Итоговая проверка: угол сектора"
+            },
+            "prompt": {
+              "kaa": "36 oqıwshınıń 9 ı shaxmat tańladı. Shaxmat sektorınıń múyeshin hám % in tabıń.",
+              "uz": "36 o‘quvchidan 9 nafari shaxmatni tanladi. Shaxmat sektori burchagi va foizini toping.",
+              "ru": "9 из 36 учеников выбрали шахматы. Найдите угол и % этого сектора."
+            },
+            "companionSpeech": {
+              "kaa": "9 / 36 = 1/4 = 25% = 90°!",
+              "uz": "9 / 36 = 1/4 = 25% = 90°!",
+              "ru": "9 / 36 = 1/4 = 25% = 90°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "9 / 36 = 1 / 4",
+              "360 / 4 = 90"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "read_share",
+              "selectedIndex": 0,
+              "unit": {
+                "kaa": "oqıwshı",
+                "uz": "o‘quvchi",
+                "ru": "уч."
+              },
+              "sectors": [
+                {
+                  "id": "x1",
+                  "label": {
+                    "kaa": "Shaxmat",
+                    "uz": "Shaxmat",
+                    "ru": "Шахматы"
+                  },
+                  "value": 9
+                },
+                {
+                  "id": "x2",
+                  "label": {
+                    "kaa": "Tennis",
+                    "uz": "Tennis",
+                    "ru": "Теннис"
+                  },
+                  "value": 18
+                },
+                {
+                  "id": "x3",
+                  "label": {
+                    "kaa": "Júziw",
+                    "uz": "Suzish",
+                    "ru": "Плавание"
+                  },
+                  "value": 9
+                }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "exit1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Shaxmat sektorınıń oraylıq múyeshi neshe gradus?",
+                "uz": "Shaxmat sektorining markaziy burchagi necha gradus?",
+                "ru": "Центральный угол сектора шахмат (°)?"
+              },
+              "expectedAnswer": 90,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 9/36 = 1/4 → 360° ÷ 4 = 90°.",
+                "uz": "To‘g‘ri! 9/36 = 1/4 → 360° ÷ 4 = 90°.",
+                "ru": "Верно! 360° ÷ 4 = 90°."
+              },
+              "feedbackHint": {
+                "kaa": "(9 ÷ 36) × 360°.",
+                "uz": "(9 ÷ 36) × 360°.",
+                "ru": "Умножьте 9/36 на 360°."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S19",
+          "order": 19,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq: Dóńgelek diagramma dúziw formulaları",
+              "uz": "Xulosa: Doiraviy diagramma tuzish formulalari",
+              "ru": "Итоги: построение круговой диаграммы"
+            },
+            "prompt": {
+              "kaa": "Tolıq sheńber 100% hám 360°. Bólshekti payızǵa aylandırıw ushın × 100%, al gradusqa aylandırıw ushın × 360° kóbeytemiz.",
+              "uz": "To‘liq doira 100% va 360°. Kasrni foizga aylantirish uchun × 100%, gradusga aylantirish uchun × 360° ko‘paytiramiz.",
+              "ru": "Полный круг равен 100% и 360°. Долю умножаем на 100 для процентов и на 360 для градусов."
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi sabaqta tayar dóńgelek diagrammalardı oqıw, salıstırıw hám bólikten jámi (100%) tabıwdı úyrenemiz!",
+              "uz": "Keyingi darsda tayyor doiraviy diagrammalarni o‘qish, solishtirish va qismdan jami (100%) topishni o‘rganamiz!",
+              "ru": "На следующем уроке научимся читать и анализировать готовые круговые диаграммы!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "1 / 1 = 100 / 100"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "adam",
+                "uz": "kishi",
+                "ru": "чел."
+              },
+              "sectors": [
+                {
+                  "id": "s1",
+                  "label": {
+                    "kaa": "1-topar",
+                    "uz": "1-guruh",
+                    "ru": "Группа 1"
+                  },
+                  "value": 18
+                },
+                {
+                  "id": "s2",
+                  "label": {
+                    "kaa": "2-topar",
+                    "uz": "2-guruh",
+                    "ru": "Группа 2"
+                  },
+                  "value": 10
+                },
+                {
+                  "id": "s3",
+                  "label": {
+                    "kaa": "3-topar",
+                    "uz": "3-guruh",
+                    "ru": "Группа 3"
+                  },
+                  "value": 8
+                },
+                {
+                  "id": "s4",
+                  "label": {
+                    "kaa": "4-topar",
+                    "uz": "4-guruh",
+                    "ru": "Группа 4"
+                  },
+                  "value": 4
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        },
+        {
+          "slideId": "G06-P02-C09-P054-S20",
+          "order": 20,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              54,
+              56
+            ],
+            "pdfPages1Based": [
+              58,
+              60
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úy tapsırması: Shańaraq kún tártibi (24 saat)",
+              "uz": "Uy vazifasi: Kun tartibi (24 soat)",
+              "ru": "Домашнее задание: распорядок дня (24 часа)"
+            },
+            "prompt": {
+              "kaa": "24 saattıń neshe saatın uyqıǵa, mektepke, oyınǵa hám úy tapsırmasına sarıplaytuǵınıńızdı modelge kiritip, hár biriniń % hám múyeshin jazıń.",
+              "uz": "24 soatning necha soatini uyquga, maktabga, o‘yinga va uy vazifasiga sarflashingizni modelga kiritib, % va burchagini yozing.",
+              "ru": "Введите в модель ваши часы за сутки (24 ч) на сон, школу, отдых и уроки, запишите проценты и углы."
+            },
+            "companionSpeech": {
+              "kaa": "Mısalı: 8+6+6+4 = 24 saat ⇒ 120°, 90°, 90°, 60°! Kelesi sabaqta kóriskenshe!",
+              "uz": "Masalan: 8+6+6+4 = 24 soat ⇒ 120°, 90°, 90°, 60°! Keyingi darsda ko‘rishguncha!",
+              "ru": "Например: 8+6+6+4 = 24 ч дают 120°, 90°, 90° и 60°!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "8 / 24 = 1 / 3",
+              "6 / 24 = 1 / 4"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-PIE-BUILDER",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "builder",
+              "unit": {
+                "kaa": "saat",
+                "uz": "soat",
+                "ru": "ч"
+              },
+              "sectors": [
+                {
+                  "id": "h1",
+                  "label": {
+                    "kaa": "Uyqı",
+                    "uz": "Uyqu",
+                    "ru": "Сон"
+                  },
+                  "value": 8
+                },
+                {
+                  "id": "h2",
+                  "label": {
+                    "kaa": "Mektep",
+                    "uz": "Maktab",
+                    "ru": "Школа"
+                  },
+                  "value": 6
+                },
+                {
+                  "id": "h3",
+                  "label": {
+                    "kaa": "Oyın/Sport",
+                    "uz": "O‘yin/Sport",
+                    "ru": "Отдых"
+                  },
+                  "value": 6
+                },
+                {
+                  "id": "h4",
+                  "label": {
+                    "kaa": "Úy jumısı",
+                    "uz": "Uy vazifasi",
+                    "ru": "Уроки"
+                  },
+                  "value": 4
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa dóńgelek diagrammada bólshek, payız hám oraylıq múyesh baylanısın túsindiriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga doiraviy diagrammada kasr, foiz va markaziy burchak bog‘lanishini tushuntirishni taklif qiling.",
+            "ru": "Предложите учащимся связать долю, процент и центральный угол сектора на диаграмме."
+          },
+          "expectedStudentAction": {
+            "kaa": "Sektor ólshemlerin ózgertedi, 100% hám 360° qosındısın tekseredi.",
+            "uz": "Sektor qiymatlarini o‘zgartiradi, 100% va 360° yig‘indisini tekshiradi.",
+            "ru": "Изменяет значения секторов и проверяет инварианты суммы 100% и 360°."
+          }
+        }
+      ]
+    }
+  ]
+}

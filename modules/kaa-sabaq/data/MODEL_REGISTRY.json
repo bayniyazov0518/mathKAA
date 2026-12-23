@@ -7741,6 +7741,384 @@
         "Stepwise boundary highlighting and localized aria-label/alert error reporting"
       ],
       "testCases": []
+    },
+    {
+      "modelId": "MOD-SPEED-TRIANGLE",
+      "family": "speed-triangle-motion",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAALab",
+          "id": "LAB-018",
+          "status": "active",
+          "reuseMode": "speed_time_distance_rate_graph_bridge"
+        },
+        {
+          "module": "KAASabaq",
+          "id": "MOD-UNIT-RATE",
+          "status": "implemented",
+          "reuseMode": "extend_unit_rate_with_speed_triangle_and_units"
+        }
+      ],
+      "title": {
+        "kaa": "Tezlik, aralıq hám waqıt formulalıq úshmúyeshligi",
+        "uz": "Tezlik, masofa va vaqt formulali uchburchagi",
+        "ru": "Треугольник формул скорости, расстояния и времени"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "find_speed",
+              "find_distance",
+              "find_time",
+              "unit_convert"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "km_h",
+              "m_min",
+              "m_s",
+              "cm_s"
+            ]
+          },
+          "S": {
+            "type": "number",
+            "minimum": 0
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0
+          },
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "progress": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "allowModeSwitch": {
+            "type": "boolean"
+          },
+          "allowPresets": {
+            "type": "boolean"
+          }
+        }
+      },
+      "constraints": [
+        "Enforces S = v × t, v = S ÷ t (t > 0), t = S ÷ v (v > 0); distinguishes exact (=) vs rounded (≈) outputs and formats decimal commas."
+      ],
+      "accessibility": [
+        "Localized SVG title/aria-label <= 240 chars, clickable triangle vertices, range sliders >= 44px, and role='alert' division-by-zero error reporting."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-AVG-MOTION",
+      "family": "average-and-two-body-motion",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAASabaq",
+          "id": "MOD-SPEED-TRIANGLE",
+          "status": "implemented",
+          "reuseMode": "extend_with_two_stage_average_and_relative_motion"
+        }
+      ],
+      "title": {
+        "kaa": "Ortasha tezlik hám eki dene háreketi",
+        "uz": "O‘rtacha tezlik va ikki jism harakati",
+        "ru": "Средняя скорость и движение двух тел"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "average_speed",
+              "meet_opposite",
+              "diverge_opposite",
+              "catchup_headstart"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "km_h",
+              "m_min",
+              "m_s",
+              "cm_s"
+            ]
+          },
+          "d1": { "type": "number", "minimum": 0 },
+          "t1": { "type": "number", "minimum": 0 },
+          "d2": { "type": "number", "minimum": 0 },
+          "t2": { "type": "number", "minimum": 0 },
+          "v1": { "type": "number", "minimum": 0 },
+          "v2": { "type": "number", "minimum": 0 },
+          "gap": { "type": "number", "minimum": 0 },
+          "t": { "type": "number", "minimum": 0 },
+          "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+          "allowModeSwitch": { "type": "boolean" },
+          "allowPresets": { "type": "boolean" }
+        }
+      },
+      "constraints": [
+        "Enforces v_avg = (d1 + d2)/(t1 + t2) with explicit rejection of (v1 + v2)/2 when t1 != t2, v1+v2 for opposite motion, and v2 > v1 for catch-up."
+      ],
+      "accessibility": [
+        "SVG above controls, localized SVG aria-label/title, range sliders >= 44px, and role='alert' error messages."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-VOL-REVERSE",
+      "family": "chapter-08-volume",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAASabaq",
+          "id": "MOD-3D-CUBOID",
+          "status": "implemented",
+          "reuseMode": "extend_with_inverse_edge_face_cube_root_and_liquid_depth"
+        }
+      ],
+      "title": {
+        "kaa": "Kólem hám belgisiz qır / maydan",
+        "uz": "Hajm va noma’lum qirra / yoq yuzi",
+        "ru": "Объём и обратные измерения"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "find_edge_dims",
+              "find_face_area",
+              "cube_from_vol",
+              "cube_from_face",
+              "liquid_depth"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "cm",
+              "dm",
+              "m"
+            ]
+          },
+          "V": { "type": "number", "exclusiveMinimum": 0 },
+          "a": { "type": "number", "exclusiveMinimum": 0 },
+          "b": { "type": "number", "exclusiveMinimum": 0 },
+          "h": { "type": "number", "exclusiveMinimum": 0 },
+          "S": { "type": "number", "exclusiveMinimum": 0 },
+          "allowOverflow": { "type": "boolean" },
+          "allowModeSwitch": { "type": "boolean" },
+          "allowPresets": { "type": "boolean" }
+        }
+      },
+      "constraints": [
+        "Enforces positive >0 dimensions, volume and face area with BigInt rational arithmetic, exact cube/square root detection, and role='alert' guards on non-positive inputs or overflow."
+      ],
+      "accessibility": [
+        "Isometric SVG stage above controls, localized aria-label/title, role='alert' guards."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-PIE-BUILDER",
+      "family": "chapter-09-pie-charts",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAASabaq",
+          "id": "MOD-FRAC-CIRCLES",
+          "status": "implemented",
+          "reuseMode": "extend_with_dynamic_sector_table_percentages_and_central_angles"
+        }
+      ],
+      "title": {
+        "kaa": "Dóńgelek diagramma qurıwshı",
+        "uz": "Doiraviy diagramma quruvchi",
+        "ru": "Конструктор круговых диаграмм"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "sectors"
+        ],
+        "properties": {
+          "mode": { "type": "string", "enum": ["builder", "read_share", "missing_sector", "reverse_total"] },
+          "selectedIndex": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "targetTotal": { "type": "number", "exclusiveMinimum": 0 },
+          "partCount": { "type": "number", "exclusiveMinimum": 0 },
+          "partPercent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+          "allowModeSwitch": { "type": "boolean" },
+          "allowPresets": { "type": "boolean" },
+          "sectors": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "object" },
+                "value": { "type": "number", "minimum": 0 },
+                "color": { "type": "string" },
+                "unknown": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        "Sum of percentages = 100% and sum of central angles = 360 degrees; guards non-positive total and negative sectors."
+      ],
+      "accessibility": [
+        "SVG above controls, synchronized sector table, localized aria-label/title, role='alert' guards."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-PIE-ANALYZER",
+      "family": "chapter-09-pie-charts",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAASabaq",
+          "id": "MOD-PIE-BUILDER",
+          "status": "implemented",
+          "reuseMode": "interpret_missing_sectors_fractions_percents_and_reverse_total"
+        }
+      ],
+      "title": {
+        "kaa": "Dóńgelek diagrammanı oqıw hám talqılaw",
+        "uz": "Doiraviy diagrammani o‘qish va talqin qilish",
+        "ru": "Анализ и интерпретация круговой диаграммы"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "properties": {
+          "mode": { "type": "string", "enum": ["builder", "read_share", "missing_sector", "reverse_total"] },
+          "selectedIndex": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "targetTotal": { "type": "number", "exclusiveMinimum": 0 },
+          "partCount": { "type": "number", "exclusiveMinimum": 0 },
+          "partPercent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+          "allowModeSwitch": { "type": "boolean" },
+          "allowPresets": { "type": "boolean" },
+          "sectors": { "type": "array", "minItems": 2, "maxItems": 6 }
+        }
+      },
+      "constraints": [
+        "Exact BigInt rational evaluation for fractions, percentages, 360-degree angles, missing sector, and reverse total = part * 100 / p%."
+      ],
+      "accessibility": [
+        "SVG above controls, synchronized sector table, localized aria-label/title, role='alert' guards."
+      ],
+      "testCases": []
+    },
+    {
+      "modelId": "MOD-SOLID-NETS",
+      "family": "chapter-10-solids-nets",
+      "version": "1.0.0",
+      "implementationStatus": "implemented",
+      "grades": [
+        6
+      ],
+      "renderer": "svg",
+      "reuseReferences": [
+        {
+          "module": "KAASabaq",
+          "id": "MOD-3D-CUBOID",
+          "status": "implemented",
+          "reuseMode": "extend_with_nets_prisms_pyramids_cylinder_cone_and_euler_invariant"
+        }
+      ],
+      "title": {
+        "kaa": "Keńislik deneleri, jayılmalar hám Eyler formulası",
+        "uz": "Fazoviy jismlar, yoyilmalar va Eyler formulasi",
+        "ru": "Пространственные тела, развёртки и формула Эйлера"
+      },
+      "parameterSchema": {
+        "type": "object",
+        "required": [
+          "solid"
+        ],
+        "properties": {
+          "solid": {
+            "type": "string",
+            "enum": ["cube", "cuboid", "tri_prism", "rect_pyramid", "tri_pyramid", "cylinder", "cone"]
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["explorer", "net_fold", "euler_check"]
+          },
+          "netVariant": {
+            "type": "string",
+            "enum": ["cross", "t_shape", "z_stair", "invalid_overlap"]
+          },
+          "a": { "type": "number", "exclusiveMinimum": 0 },
+          "b": { "type": "number", "exclusiveMinimum": 0 },
+          "h": { "type": "number", "exclusiveMinimum": 0 },
+          "r": { "type": "number", "exclusiveMinimum": 0 },
+          "fold": { "type": "number", "minimum": 0, "maximum": 1 },
+          "allowModeSwitch": { "type": "boolean" },
+          "allowSolidSwitch": { "type": "boolean" },
+          "allowPresets": { "type": "boolean" }
+        }
+      },
+      "constraints": [
+        "Enforces positive >0 dimensions with role='alert' guards, Euler's formula J + T - Q = 2 on convex polyhedra, and valid vs invalid cube net validation."
+      ],
+      "accessibility": [
+        "SVG above controls, face/vertex/edge summary panel, localized aria-label/title, role='alert' guards."
+      ],
+      "testCases": []
     }
   ]
 }

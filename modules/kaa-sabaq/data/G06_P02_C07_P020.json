@@ -1,0 +1,2025 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C07",
+  "chapterTitles": {
+    "kaa": "Tezlik",
+    "uz": "Tezlik",
+    "ru": "Скорость"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C07-P020",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C07",
+      "topicOrder": 5,
+      "titles": {
+        "kaa": "Eki dene háreketine baylanıslı tekstli máseleler",
+        "uz": "Ikkita jism harakatiga doir matnli masalalar",
+        "ru": "Текстовые задачи на движение двух тел"
+      },
+      "printedPages": [20, 25],
+      "pdfPages1Based": [24, 29],
+      "pdfPages0Based": [23, 28],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Qarama-qarsı ushırasıw hám bir noqattan qarama-qarsı tarqalıw háreketinde tezlikler qosındısın (v₁ + v₂) qollanıw",
+          "Aldında shıqqan deneni quwıp jetiw máselesinde tezlikler ayırmasın (v₂ − v₁, v₂ > v₁) tabıw",
+          "400 m aynalma jolaqta qarsı ushırasıw hám quwıp jetiw máselelerin sheshiw"
+        ],
+        "uz": [
+          "Qarama-qarshi uchrashish va bir nuqtadan qarama-qarshi uzoqlashishda tezliklar yig‘indisini (v₁ + v₂) qo‘llash",
+          "Oldin chiqqan jismni quvib yetish masalasida tezliklar ayirmasini (v₂ − v₁, v₂ > v₁) topish",
+          "400 m aylana yo‘lakda uchrashish va quvib yetish masalalarini yechish"
+        ],
+        "ru": [
+          "Применять сумму скоростей (v₁ + v₂) при встречном движении и движении в противоположные стороны",
+          "Находить скорость сближения (v₂ − v₁, v₂ > v₁) при движении вдогонку с форой",
+          "Решать задачи на встречное движение и обгон на 400-метровой беговой дорожке"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C07-P020-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eki dene háreketine baylanıslı tekstli máseleler",
+              "uz": "Ikkita jism harakatiga doir matnli masalalar",
+              "ru": "Текстовые задачи на движение двух тел"
+            },
+            "subheading": {
+              "kaa": "Qarama-qarsı ushırasıw, tarqalıw hám quwıp jetiw",
+              "uz": "Qarama-qarshi uchrashish, uzoqlashish va quvib yetish",
+              "ru": "Встреча, удаление в разные стороны и движение вдогонку"
+            },
+            "prompt": {
+              "kaa": "Eki transport yamasa eki adam bir waqıtta háreketlengende olar arasındaǵı aralıq tezirek qısqaradı yamasa artadı. Úsh tiykarǵı jaǵdaydı úyrenemiz.",
+              "uz": "Ikki transport yoki ikki kishi bir vaqtda harakatlanganda ular orasidagi masofa tezroq qisqaradi yoki ortadi. Uchta asosiy holatni o‘rganamiz.",
+              "ru": "Когда одновременно движутся два объекта, расстояние между ними меняется с относительной скоростью. Изучим три главных случая."
+            },
+            "bullets": {
+              "kaa": [
+                "Qarama-qarsı ushırasıw: v_jaq = v₁ + v₂",
+                "Bir noqattan qarama-qarsı tarqalıw: v_alıs = v₁ + v₂",
+                "Bir baǵıtta quwıp jetiw: v_jaq = v₂ − v₁ (tek v₂ > v₁ bolǵanda!)"
+              ],
+              "uz": [
+                "Qarama-qarshi uchrashish: v_yaq = v₁ + v₂",
+                "Bir nuqtadan uzoqlashish: v_uzoq = v₁ + v₂",
+                "Bir yo‘nalishda quvib yetish: v_yaq = v₂ − v₁ (faqat v₂ > v₁ bo‘lganda!)"
+              ],
+              "ru": [
+                "Встречное движение: v_сбл = v₁ + v₂",
+                "В противоположные стороны: v_уд = v₁ + v₂",
+                "Вдогонку: v_сбл = v₂ − v₁ (только при v₂ > v₁!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Rejim túymelerin basıp, qarama-qarsı hám quwıp jetiw animaciyasın salıstırıp kóriń!",
+              "uz": "Rejim tugmalarini bosib, qarama-qarshi va quvib yetish animatsiyasini solishtirib ko‘ring!",
+              "ru": "Переключайте режимы модели, чтобы увидеть все три типа движения двух тел!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v₁ + v₂", "v₂ − v₁"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "meet_opposite",
+              "unit": "km_h",
+              "v1": 50,
+              "v2": 70,
+              "gap": 360,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Sabaq basında «eki dene qarsı kelse tezlikler qosıladı, bir-birin quwsa alıwadı» degen fizikalıq sezimdi oyatıń.",
+            "uz": "Dars boshida qarama-qarshi va bir yo‘nalishli harakat farqini ko‘rgazmali tushuntiring.",
+            "ru": "Наглядно покажите разницу между встречным сближением и погоней."
+          },
+          "expectedStudentAction": {
+            "kaa": "Model rejimlerin almashtırıp, ushırasıw hám quwıp jetiw sxemaların kóredi.",
+            "uz": "Model rejimlarini almashtirib, uchrashish va quvib yetish sxemalarini ko‘radi.",
+            "ru": "Переключают режимы модели и сравнивают схемы."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "1-jaǵday: Qarama-qarsı baǵıtta ushırasıw (v₁ + v₂)",
+              "uz": "1-holat: Qarama-qarshi yo‘nalishda uchrashish (v₁ + v₂)",
+              "ru": "Случай 1: Встречное движение (v₁ + v₂)"
+            },
+            "prompt": {
+              "kaa": "Arası 360 km eki qaladan bir waqıtta A mashina 50 km/h hám B mashina 70 km/h tezlik penen bir-birine qarsı shıqtı. Olar neshe saatta ushırasadı?",
+              "uz": "Orasi 360 km ikki shahardan bir vaqtda A mashina 50 km/h va B mashina 70 km/h tezlik bilan bir-biriga qarshi chiqdi. Ular necha soatda uchrashadi?",
+              "ru": "Из двух городов (360 км) одновременно навстречу выехали машины со скоростями 50 км/ч и 70 км/ч. Через сколько часов они встретятся?"
+            },
+            "bullets": {
+              "kaa": [
+                "1 saatta A (50 km) + B (70 km) = 120 km ge jaqınlasadı!",
+                "Jaqınlasıw tezligi: v_jaq = 50 + 70 = 120 km/h",
+                "Ushırasıw waqtı: t = 360 ÷ 120 = 3 saat"
+              ],
+              "uz": [
+                "1 soatda A (50 km) + B (70 km) = 120 km ga yaqinlashadi!",
+                "Yaqinlashish tezligi: v_yaq = 50 + 70 = 120 km/h",
+                "Uchrashish vaqti: t = 360 ÷ 120 = 3 soat"
+              ],
+              "ru": [
+                "За 1 час машины сближаются на 50 + 70 = 120 км!",
+                "Скорость сближения: v_сбл = 50 + 70 = 120 км/ч",
+                "Время встречи: t = 360 ÷ 120 = 3 часа"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Hár saatta aralıq 120 km ge kemeyedi, sonlıqtan 360 km 3 saatta nolge túsedi!",
+              "uz": "Har soatda masofa 120 km ga kamayadi, shuning uchun 360 km 3 soatda nolga tushadi!",
+              "ru": "Каждый час расстояние уменьшается на 120 км, поэтому встреча через 3 часа!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["50 + 70 = 120", "360/120 = 3"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "meet_opposite",
+              "unit": "km_h",
+              "v1": 50,
+              "v2": 70,
+              "gap": 360,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modelde A nıń júrgen jolı 150 km hám B nıń júrgen jolı 210 km → 150 + 210 = 360 km ekenin kórsetiń.",
+            "uz": "Modelda A bosgan yo‘l 150 km va B bosgan yo‘l 210 km → 150 + 210 = 360 km ekanini ko‘rsating.",
+            "ru": "Покажите в модели пути до встречи: 150 км + 210 км = 360 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "d_A=150, d_B=210 hám t=3 h ekenin tekseredi.",
+            "uz": "d_A=150, d_B=210 va t=3 h ekanini tekshiradi.",
+            "ru": "Проверяют время встречи 3 ч и пути 150 и 210 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "2-jaǵday: Bir noqattan qarama-qarsı tarqalıw",
+              "uz": "2-holat: Bir nuqtadan qarama-qarshi uzoqlashish",
+              "ru": "Случай 2: Движение из одной точки в разные стороны"
+            },
+            "prompt": {
+              "kaa": "Eki poyezd bir vokzaldan bir waqıtta qarama-qarsı baǵıtqa 75 km/h hám 85 km/h tezlikte shıqtı. 4 saattan keyin araları neshe km boladı?",
+              "uz": "Ikki poyezd bitta vokzaldan bir vaqtda qarama-qarshi tomonga 75 km/h va 85 km/h tezlikda jo‘nadi. 4 soatdan keyin oralari necha km bo‘ladi?",
+              "ru": "Два поезда выехали со станции в противоположных направлениях при 75 км/ч и 85 км/ч. Какое расстояние будет между ними через 4 часа?"
+            },
+            "bullets": {
+              "kaa": [
+                "Alıslaw tezligi: v_alıs = 75 + 85 = 160 km/h",
+                "4 saattan sońǵı aralıq: S = 160 × 4 = 640 km",
+                "Tekseriw: 75 × 4 + 85 × 4 = 300 + 340 = 640 km"
+              ],
+              "uz": [
+                "Uzoqlashish tezligi: v_uzoq = 75 + 85 = 160 km/h",
+                "4 soatdan keyingi masofa: S = 160 × 4 = 640 km",
+                "Tekshirish: 75 × 4 + 85 × 4 = 300 + 340 = 640 km"
+              ],
+              "ru": [
+                "Скорость удаления: v_уд = 75 + 85 = 160 км/ч",
+                "Расстояние через 4 часа: S = 160 × 4 = 640 км",
+                "Проверка: 300 + 340 = 640 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Bir-birinen qarama-qarsı tárepke ketkende de tezlikler QOSÍLADÍ!",
+              "uz": "Bir-biridan qarama-qarshi tomonga ketganda ham tezliklar QO‘SHILADI!",
+              "ru": "При удалении в разные стороны скорости тоже СКЛАДЫВАЮТСЯ!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(75 + 85) × 4 = 640"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "diverge_opposite",
+              "unit": "km_h",
+              "v1": 75,
+              "v2": 85,
+              "t": 4,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Qarsı ushırasıw hám tarqalıw ekewi de simmetriyalı úles qosatuǵının kórsetiń.",
+            "uz": "Qarama-qarshi uchrashish va uzoqlashish simmetrik amallar ekanini ko‘rsating.",
+            "ru": "Покажите симметрию: встреча сближает со скоростью v₁+v₂, расхождение удаляет со скоростью v₁+v₂."
+          },
+          "expectedStudentAction": {
+            "kaa": "640 km nátiyjesin jolaqta baqlaydı.",
+            "uz": "640 km natijasini yo‘lakda kuzatadi.",
+            "ru": "Наблюдают расхождение поездов до 640 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S04",
+          "order": 4,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "3-jaǵday: Bir baǵıtta quwıp jetiw (v₂ − v₁)",
+              "uz": "3-holat: Bir yo‘nalishda quvib yetish (v₂ − v₁)",
+              "ru": "Случай 3: Движение вдогонку с форой (v₂ − v₁)"
+            },
+            "prompt": {
+              "kaa": "Júk mashinası (45 km/h) 60 km aldında ketip baratır. Izinen jeńil mashina (75 km/h) shıqtı. Jeńil mashina neshe saatta quwıp jetedi?",
+              "uz": "Yuk mashinasi (45 km/h) 60 km oldinda ketmoqda. Orqasidan yengil mashina (75 km/h) chiqdi. Yengil mashina necha soatda quvib yetadi?",
+              "ru": "Грузовик (45 км/ч) имеет фору 60 км. За ним выехала легковая машина (75 км/ч). Через сколько часов она догонит грузовик?"
+            },
+            "bullets": {
+              "kaa": [
+                "1 saatta aralıq 75 − 45 = 30 km ge qısqaradı (tezlikler AYÍRMASÍ)",
+                "Baslanǵısh aralıq (fora) ΔS = 60 km",
+                "Quwıp jetiw waqtı: t = 60 ÷ 30 = 2 saat (shárt: v₂ > v₁!)"
+              ],
+              "uz": [
+                "1 soatda masofa 75 − 45 = 30 km ga qisqaradi (tezliklar AYIRMASI)",
+                "Boshlang‘ich masofa (fora) ΔS = 60 km",
+                "Quvib yetish vaqti: t = 60 ÷ 30 = 2 soat (shart: v₂ > v₁!)"
+              ],
+              "ru": [
+                "За 1 час разрыв уменьшается на 75 − 45 = 30 км (РАЗНОСТЬ скоростей)",
+                "Начальный разрыв (фора) ΔS = 60 км",
+                "Время погони: t = 60 ÷ 30 = 2 часа (строго при v₂ > v₁!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Eger izindegi tezlik v₂ ≤ v₁ bolsa, quwıp jete ALMAYDÍ! Bunı v₂ qutısında tekserip kóriń!",
+              "uz": "Agar orqadagi tezlik v₂ ≤ v₁ bo‘lsa, quvib YETOLMAYDI! Buni v₂ maydonida sinab ko‘ring!",
+              "ru": "Если скорость догоняющего v₂ ≤ v₁, догнать НЕВОЗМОЖНО — модель предупредит об этом!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["75 − 45 = 30", "60/30 = 2"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "catchup_headstart",
+              "unit": "km_h",
+              "v1": 45,
+              "v2": 75,
+              "gap": 60,
+              "t": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modelde v₂ = 40 yamasa 45 qoyıp kóriń — qızıl qorǵaw xabarı nege shıǵıwın túsindiriń.",
+            "uz": "Modelda v₂ = 40 yoki 45 qo‘yib ko‘ring — qizil himoya xabari nega chiqishini tushuntiring.",
+            "ru": "Продемонстрируйте в модели ошибку при v₂ ≤ v₁ (t < 0 / невозможность погони)."
+          },
+          "expectedStudentAction": {
+            "kaa": "t = 60 ÷ (75 − 45) = 2 h esabın hám v₂ > v₁ shártin sınaydı.",
+            "uz": "t = 60 ÷ (75 − 45) = 2 h hisobini va v₂ > v₁ shartini sinaydi.",
+            "ru": "Проверяют время 2 часа и условие v₂ > v₁."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S05",
+          "order": 5,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Salıstırmalı tezlik kestesi (v₁ + v₂ vs v₂ − v₁)",
+              "uz": "Nisbiy tezlik jadvali (v₁ + v₂ va v₂ − v₁)",
+              "ru": "Сводное правило относительной скорости"
+            },
+            "prompt": {
+              "kaa": "Eki deneniń baǵıtına qarap durıs ameldı tańlaw qaǵıydası:",
+              "uz": "Ikki jism yo‘nalishiga qarab to‘g‘ri amalni tanlash qoidasi:",
+              "ru": "Правило выбора суммы или разности скоростей:"
+            },
+            "bullets": {
+              "kaa": [
+                "Qarama-qarsı ushırasıw / tarqalıw → v_sal = v₁ + v₂ (t = S ÷ (v₁ + v₂))",
+                "Bir baǵıtta quwıp jetiw → v_sal = v₂ − v₁, v₂ > v₁ (t = S₀ ÷ (v₂ − v₁))",
+                "Eger aldınǵı dene Δt waqıt burın shıqsa, baslanǵısh aralıq S₀ = v₁ × Δt"
+              ],
+              "uz": [
+                "Qarama-qarshi uchrashish / uzoqlashish → v_nis = v₁ + v₂ (t = S ÷ (v₁ + v₂))",
+                "Bir yo‘nalishda quvib yetish → v_nis = v₂ − v₁, v₂ > v₁ (t = S₀ ÷ (v₂ − v₁))",
+                "Agar oldingi jism Δt vaqt oldin chiqsa, boshlang‘ich masofa S₀ = v₁ × Δt"
+              ],
+              "ru": [
+                "Навстречу / в разные стороны → v_отн = v₁ + v₂ (t = S ÷ (v₁ + v₂))",
+                "Вдогонку → v_отн = v₂ − v₁ при v₂ > v₁ (t = S₀ ÷ (v₂ − v₁))",
+                "Если первый вышел раньше на Δt, то фора S₀ = v₁ × Δt"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "«Qarsı» bolsa QOSAMÍZ (+), «bir baǵıt / izinen quwıw» bolsa ALAMÍZ (−)!",
+              "uz": "«Qarshi» bo‘lsa QO‘SHAMIZ (+), «bir yo‘nalish / quvish» bo‘lsa AYIRAMIZ (−)!",
+              "ru": "«Навстречу / врозь» — СКЛАДЫВАЕМ (+); «вдогонку / в одну сторону» — ВЫЧИТАЕМ (−)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = S/(v₁ + v₂)", "t = S₀/(v₂ − v₁)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "meet_opposite",
+              "unit": "km_h",
+              "v1": 60,
+              "v2": 80,
+              "gap": 420,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modeldiń tórt rejiminde (qarsı, tarqalıw, quwıp jetiw) formulalardı salıstırıń.",
+            "uz": "Modelning rejimlarida (qarshi, uzoqlashish, quvib yetish) formulalarni solishtiring.",
+            "ru": "Сопоставьте формулы во всех режимах модели."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qarsı (+) hám quwıp jetiw (−) formulaların ajıratadı.",
+            "uz": "Qarshi (+) va quvib yetish (−) formulalarini farqlaydi.",
+            "ru": "Усваивают правило выбора + и −."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 1: Aldın shıqqan deneni quwıp jetiw (S₀ = v₁ × Δt)",
+              "uz": "Namuna masala 1: Oldin chiqqan jismni quvib yetish",
+              "ru": "Пример 1: Погоня с временной форой Δt"
+            },
+            "prompt": {
+              "kaa": "Piyada 5 km/h tezlikte 2 saat burın jolǵa shıqtı. Izinen velosipedshi 15 km/h tezlik penen shıqtı. Velosipedshi neshe saatta piyadanı quwıp jetedi?",
+              "uz": "Piyoda 5 km/h tezlikda 2 soat oldin yo‘lga chiqdi. Orqasidan velosipedchi 15 km/h tezlik bilan chiqdi. Velosipedchi necha soatda piyodani quvib yetadi?",
+              "ru": "Пешеход (5 км/ч) вышел на 2 часа раньше велосипедиста (15 км/ч). Через сколько часов велосипедист догонит пешехода?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Piyadanıń 2 saatta júrgen forası: S₀ = 5 × 2 = 10 km",
+                "2) Jaqınlasıw tezligi: v_jaq = 15 − 5 = 10 km/h",
+                "3) Quwıp jetiw waqtı: t = 10 ÷ 10 = 1 saat (15 km aralıqta ushırasadı)"
+              ],
+              "uz": [
+                "1) Piyodaning 2 soatdagi forasi: S₀ = 5 × 2 = 10 km",
+                "2) Yaqinlashish tezligi: v_yaq = 15 − 5 = 10 km/h",
+                "3) Quvib yetish vaqti: t = 10 ÷ 10 = 1 soat (15 km masofada yetadi)"
+              ],
+              "ru": [
+                "1) Фора пешехода за 2 часа: S₀ = 5 × 2 = 10 км",
+                "2) Скорость сближения: v_сбл = 15 − 5 = 10 км/ч",
+                "3) Время погони: t = 10 ÷ 10 = 1 час (на расстоянии 15 км)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Aldın 2 saat ishinde piyada neshe km ozıp ketkenin tawıp alıń!",
+              "uz": "Avval 2 soat ichida piyoda necha km oldinga chiqib ketganini toping!",
+              "ru": "Сначала вычислите фору в километрах: 5 × 2 = 10 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["5 × 2 = 10", "10/(15 − 5) = 1"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "S₀ = 5 × 2 = 10",
+              "explanation": {
+                "kaa": "Velosipedshi shıqqanda piyada 10 km aldında boladı.",
+                "uz": "Velosipedchi chiqqanda piyoda 10 km oldinda bo‘ladi.",
+                "ru": "В момент старта велосипедиста пешеход впереди на 10 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "15 − 5 = 10",
+              "explanation": {
+                "kaa": "Hár saatta aralıq 10 km ge qısqaradı.",
+                "uz": "Har soatda masofa 10 km ga qisqaradi.",
+                "ru": "Скорость сближения равна 10 км/ч."
+              }
+            },
+            {
+              "stepId": "s3",
+              "mathLatex": "t = 10/10 = 1",
+              "explanation": {
+                "kaa": "10 ÷ 10 = 1 saatta quwıp jetedi (ekewi de 15 km de).",
+                "uz": "10 ÷ 10 = 1 soatda quvib yetadi (ikkalasi ham 15 km da).",
+                "ru": "Догнав через 1 ч, оба будут на расстоянии 15 км от старта."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Piyada jámi 2 + 1 = 3 saat (3 × 5 = 15 km), al velosipedshi 1 saat (1 × 15 = 15 km) júrgenin tekseriw arqalı kórsetiń.",
+            "uz": "Piyoda jami 3 soat (15 km), velosipedchi 1 soat (15 km) yurganini tekshirib ko‘rsating.",
+            "ru": "Проверьте равенство расстояний: пешеход 3 × 5 = 15 км, велосипедист 1 × 15 = 15 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 qádemdi ashıp, t = 1 saat juwabın tastıyıqlaydı.",
+            "uz": "3 qadamni ochib, t = 1 soat javobini tasdiqlaydi.",
+            "ru": "Проверяют все 3 шага решения."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S07",
+          "order": 7,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 2: Qarama-qarsı hárekette ekinshi tezlikti tabıw",
+              "uz": "Namuna masala 2: Qarama-qarshi harakatda ikkinchi tezlikni topish",
+              "ru": "Пример 2: Поиск неизвестной скорости при встрече"
+            },
+            "prompt": {
+              "kaa": "Arası 450 km eki vokzaldan bir waqıtta qarsı shıqqan eki poezd 3 saattan soń ushırastı. Birinshi poezd tezligi 70 km/h bolsa, ekinshi poezd tezligi neshe km/h?",
+              "uz": "Orasi 450 km ikki vokzaldan bir vaqtda qarshi chiqqan ikki poyezd 3 soatdan so‘ng uchrashdi. Birinchi poyezd tezligi 70 km/h bo‘lsa, ikkinchi poyezd tezligi necha km/h?",
+              "ru": "Два поезда (450 км) выехали навстречу и встретились через 3 часа. Скорость первого 70 км/ч. Найдите скорость второго."
+            },
+            "bullets": {
+              "kaa": [
+                "1) Tezlikler qosındısı: v₁ + v₂ = 450 ÷ 3 = 150 km/h",
+                "2) Ekinshi poezd tezligi: v₂ = 150 − 70 = 80 km/h",
+                "Tekseriw: (70 + 80) × 3 = 150 × 3 = 450 km"
+              ],
+              "uz": [
+                "1) Tezliklar yig‘indisi: v₁ + v₂ = 450 ÷ 3 = 150 km/h",
+                "2) Ikkinchi poyezd tezligi: v₂ = 150 − 70 = 80 km/h",
+                "Tekshirish: (70 + 80) × 3 = 150 × 3 = 450 km"
+              ],
+              "ru": [
+                "1) Сумма скоростей: v₁ + v₂ = 450 ÷ 3 = 150 км/ч",
+                "2) Скорость второго: v₂ = 150 − 70 = 80 км/ч",
+                "Проверка: (70 + 80) × 3 = 450 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Eki usıl menen de tabıwǵa boladı: 450 ÷ 3 − 70 yamasa (450 − 70×3) ÷ 3 = 80 km/h!",
+              "uz": "Ikki usul bilan ham topish mumkin: 450 ÷ 3 − 70 yoki (450 − 70×3) ÷ 3 = 80 km/h!",
+              "ru": "Удобнее сначала найти сумму скоростей: 450 ÷ 3 = 150 км/ч, затем вычесть 70!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["450/3 = 150", "150 − 70 = 80"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "v₁ + v₂ = 450/3 = 150",
+              "explanation": {
+                "kaa": "Jámi jaqınlasıw tezligi = 150 km/h.",
+                "uz": "Jami yaqinlashish tezligi = 150 km/h.",
+                "ru": "Общая скорость сближения равна 150 км/ч."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "v₂ = 150 − 70 = 80",
+              "explanation": {
+                "kaa": "Ekinshi tezlik: 150 − 70 = 80 km/h.",
+                "uz": "Ikkinchi tezlik: 150 − 70 = 80 km/h.",
+                "ru": "Скорость второго поезда: 150 − 70 = 80 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Kesindili modelde 70×3 = 210 km hám qalǵan 240 km ÷ 3 = 80 km/h ekinshi usılın da kórsetiń.",
+            "uz": "70×3 = 210 km va qolgan 240 km ÷ 3 = 80 km/h ikkinchi usulini ham ko‘rsating.",
+            "ru": "Покажите оба способа решения и их эквивалентность."
+          },
+          "expectedStudentAction": {
+            "kaa": "80 km/h nátiyjesin hám eki usıldı tekseredi.",
+            "uz": "80 km/h natijasini va ikki usulni tekshiradi.",
+            "ru": "Разбирают решение и получают 80 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S08",
+          "order": 8,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qáte analizi: Quwıp jetiwde tezliklerdi QOSÍP jiberiw",
+              "uz": "Xato tahlili: Quvib yetishda tezliklarni QO‘SHIB yuborish",
+              "ru": "Разбор ошибки: Сложение скоростей при движении вдогонку"
+            },
+            "prompt": {
+              "kaa": "It 25 m/s tezlikte, al qoyan 15 m/s tezlikte bir baǵıtta júwirip baratır. Araları 40 m. Oqıwshı: 40 ÷ (25 + 15) = 1 s dedi. Nege bul QÁTE?",
+              "uz": "It 25 m/s tezlikda, quyon esa 15 m/s tezlikda bir tomonga yugurmoqda. Oralari 40 m. O‘quvchi: 40 ÷ (25 + 15) = 1 s dedi. Nima uchun bu XATO?",
+              "ru": "Собака (25 м/с) бежит за зайцем (15 м/с), между ними 40 м. Ученик решил: 40 ÷ (25 + 15) = 1 с. Где ошибка?"
+            },
+            "bullets": {
+              "kaa": [
+                "Olar BIR baǵıtta barmaqta — qoyan da aldına qashıp baratır!",
+                "1 sekundta it 25 m, qoyan 15 m júgiredi → aralıq tek 25 − 15 = 10 m ge qısqaradı",
+                "Durıs waqıt: 40 ÷ (25 − 15) = 40 ÷ 10 = 4 sekund!"
+              ],
+              "uz": [
+                "Ular BIR yo‘nalishda ketmoqda — quyon ham oldinga qochmoqda!",
+                "1 soniyada it 25 m, quyon 15 m yuguradi → masofa faqat 25 − 15 = 10 m ga qisqaradi",
+                "To‘g‘ri vaqt: 40 ÷ (25 − 15) = 40 ÷ 10 = 4 soniya!"
+              ],
+              "ru": [
+                "Они бегут В ОДНУ СТОРОНУ — заяц не стоит на месте, а убегает!",
+                "За 1 с собака приближается лишь на 25 − 15 = 10 м",
+                "Верное время: 40 ÷ (25 − 15) = 40 ÷ 10 = 4 секунды!"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Qarsı kelse QOSAMÍZ, bir baǵıtta quwsa ALAMÍZ: 25 − 15 = 10 m/s!",
+              "uz": "Qarshi kelsa QO‘SHAMIZ, bir yo‘nalishda quvsa AYIRAMIZ: 25 − 15 = 10 m/s!",
+              "ru": "В одной полосе погони скорости вычитаются: 25 − 15 = 10 м/с!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["40/(25 − 15) = 40/10 = 4"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "25 − 15 = 10",
+              "explanation": {
+                "kaa": "Bir baǵıtta jaqınlasıw tezligi: 25 − 15 = 10 m/s (40 emes!).",
+                "uz": "Bir yo‘nalishda yaqinlashish tezligi: 25 − 15 = 10 m/s (40 emas!).",
+                "ru": "Скорость сближения равна 25 − 15 = 10 м/с."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "40/10 = 4",
+              "explanation": {
+                "kaa": "40 ÷ 10 = 4 sekundta quwıp jetedi (4 × 25 = 100 m = 40 + 4 × 15).",
+                "uz": "40 ÷ 10 = 4 soniyada quvib yetadi (4 × 25 = 100 m = 40 + 4 × 15).",
+                "ru": "Догонит через 4 с (пройдя 100 м = 40 м форы + 60 м пути зайца)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1 sekundta tek 10 m qısqaratuǵının san sıpatında tekserip beriwdi sorań.",
+            "uz": "1 soniyada faqat 10 m qisqarishini tekshirib ko‘rishni so‘rang.",
+            "ru": "Проверьте позициями: t=4 с → собака 100 м, заяц 40 + 60 = 100 м."
+          },
+          "expectedStudentAction": {
+            "kaa": "25 − 15 = 10 m/s hám t = 4 s durıs nátiyjesin tastıyıqlaydı.",
+            "uz": "25 − 15 = 10 m/s va t = 4 s to‘g‘ri natijasini tasdiqlaydi.",
+            "ru": "Находят ошибку и подтверждают ответ 4 с."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv arena: Qarsı hám bir baǵıttaǵı háreket",
+              "uz": "Interaktiv maydon: Qarshi va bir yo‘nalishli harakat",
+              "ru": "Интерактивная лаборатория: Встреча и погоня"
+            },
+            "prompt": {
+              "kaa": "Model járdeminde tómendegi eki máseleni sheship, juwaplardı kirgizip tekseriń.",
+              "uz": "Model yordamida quyidagi ikki masalani yechib, javoblarni kiritib tekshiring.",
+              "ru": "Решите обе задачи с помощью модели и проверьте ответы."
+            },
+            "companionSpeech": {
+              "kaa": "Qarsı ushırasıwda v₁ + v₂, al quwıp jetiwde v₂ − v₁ rejimlerin tańlań!",
+              "uz": "Qarshi uchrashishda v₁ + v₂, quvib yetishda v₂ − v₁ rejimlarini tanlang!",
+              "ru": "Переключите режим модели между встречей и погоней!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = S/(v₁ + v₂)", "t = S₀/(v₂ − v₁)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "meet_opposite",
+              "unit": "km_h",
+              "v1": 65,
+              "v2": 55,
+              "gap": 360,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Arası 360 km bolǵan eki qaladan 65 km/h hám 55 km/h tezlikte qarsı shıqqan mashinalar neshe saatta ushırasadı?",
+                "uz": "1) Orasi 360 km bo‘lgan ikki shahardan 65 km/h va 55 km/h tezlikda qarshi chiqqan mashinalar necha soatda uchrashadi?",
+                "ru": "1) Навстречу из городов в 360 км выехали машины при 65 и 55 км/ч. Через сколько часов встреча?"
+              },
+              "expectedAnswer": 3,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 360 ÷ (65 + 55) = 360 ÷ 120 = 3 saat.",
+                "uz": "To‘g‘ri! 360 ÷ (65 + 55) = 360 ÷ 120 = 3 soat.",
+                "ru": "Верно! 360 ÷ (65 + 55) = 3 часа."
+              },
+              "feedbackHint": {
+                "kaa": "65 + 55 = 120; 360 ÷ 120 esaplań.",
+                "uz": "65 + 55 = 120; 360 ÷ 120 hisoblang.",
+                "ru": "Разделите 360 на (65 + 55)."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Eger tezligi 80 km/h mashina 60 km/h júk mashinasınan 50 km artta shıqsa, neshe saatta quwıp jetedi?",
+                "uz": "2) Agar tezligi 80 km/h mashina 60 km/h yuk mashinasidan 50 km orqada chiqsa, necha soatda quvib yetadi?",
+                "ru": "2) Легковая (80 км/ч) отстаёт от грузовика (60 км/ч) на 50 км. Через сколько часов догонит?"
+              },
+              "expectedAnswer": 2.5,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 50 ÷ (80 − 60) = 50 ÷ 20 = 2,5 saat.",
+                "uz": "Barakalla! 50 ÷ (80 − 60) = 50 ÷ 20 = 2,5 soat.",
+                "ru": "Отлично! 50 ÷ (80 − 60) = 2,5 часа."
+              },
+              "feedbackHint": {
+                "kaa": "v_jaq = 80 − 60 = 20 km/h; t = 50 ÷ 20.",
+                "uz": "v_yaq = 80 − 60 = 20 km/h; t = 50 ÷ 20.",
+                "ru": "Разделите 50 на (80 − 60)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "2-sorawda modelde Quwıp jetiw rejimine ótip 2,5 h nátiyjesin kórsetiń.",
+            "uz": "2-savolda modelda Quvib yetish rejimiga o‘tib 2,5 h natijasini ko‘rsating.",
+            "ru": "Переключите модель в режим погони для проверки 2,5 ч."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 hám 2,5 juwapların kiritip tekseredi.",
+            "uz": "3 va 2,5 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 3 и 2,5."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S10",
+          "order": 10,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kesindili sxema: Eki qaladan shıqqan transportlar",
+              "uz": "Kesmali sxema: Ikki shahardan chiqqan transportlar",
+              "ru": "Практика: Схема встречи с указанием пройденного пути"
+            },
+            "prompt": {
+              "kaa": "Nókis hám Tashkent baǵıtındaǵı eki poezd arasındaǵı 540 km joldıń bólegin 50 km/h hám 70 km/h tezlikte 4 saatta júrdi. Jáne qansha jol qaldı?",
+              "uz": "Ikki poyezd orasidagi 540 km masofadan bir-biriga qarab 50 km/h va 70 km/h tezlikda 4 soat yurdi. Orada yana qancha masofa qoldi?",
+              "ru": "Навстречу друг другу из пунктов на расстоянии 540 км выехали два состава (50 и 70 км/ч). Какое расстояние останется между ними через 4 часа?"
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi jaqınlasıw tezligi: 50 + 70 = 120 km/h",
+                "4 saatta jaqınlasqan aralıq: 120 × 4 = 480 km",
+                "Qalǵan aralıq: 540 − 480 = 60 km (ele ushıraspaǵan!)"
+              ],
+              "uz": [
+                "Jami yaqinlashish tezligi: 50 + 70 = 120 km/h",
+                "4 soatda yaqinlashgan masofa: 120 × 4 = 480 km",
+                "Qolgan masofa: 540 − 480 = 60 km (hali uchrashmagan!)"
+              ],
+              "ru": [
+                "Скорость сближения: 50 + 70 = 120 км/ч",
+                "Пройдено вместе за 4 ч: 120 × 4 = 480 км",
+                "Оставшееся расстояние: 540 − 480 = 60 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kesindili modelde 200 km + 280 km + 60 km = 540 km bóliwdi kóriń!",
+              "uz": "Kesmali modelda 200 km + 280 km + 60 km = 540 km bo‘linishini ko‘ring!",
+              "ru": "На схеме сразу видны пути составов (200 и 280 км) и зазор 60 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["540 − (50 + 70) × 4 = 60"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "4 saattan keyingi qalǵan aralıq", "uz": "4 soatdan keyingi qolgan masofa", "ru": "Остаток пути через 4 часа" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "540 km aralıq", "uz": "540 km masofa", "ru": "Расстояние 540 км" },
+                  "totalValue": 540,
+                  "segments": [
+                    { "label": { "kaa": "A (50 × 4 = 200)", "uz": "A (50 × 4 = 200)", "ru": "A (50 × 4 = 200)" }, "value": 200, "weight": 10, "tone": "blue" },
+                    { "label": { "kaa": "Qalǵanı: 60 km", "uz": "Qolgani: 60 km", "ru": "Остаток: 60 км" }, "value": 60, "weight": 3, "tone": "amber", "unknown": true },
+                    { "label": { "kaa": "B (70 × 4 = 280)", "uz": "B (70 × 4 = 280)", "ru": "B (70 × 4 = 280)" }, "value": 280, "weight": 14, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "4 saattan keyin eki poezd arasında neshe km qaladı?",
+                "uz": "4 soatdan keyin ikki poyezd orasida necha km qoladi?",
+                "ru": "Сколько километров останется между поездами через 4 часа?"
+              },
+              "expectedAnswer": 60,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 540 − 480 = 60 km.",
+                "uz": "To‘g‘ri! 540 − 480 = 60 km.",
+                "ru": "Верно! 540 − 480 = 60 км."
+              },
+              "feedbackHint": {
+                "kaa": "540 − (200 + 280) esaplań.",
+                "uz": "540 − (200 + 280) hisoblang.",
+                "ru": "Вычтите из 540 сумму (200 + 280)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "«Ele ushıraspaǵan» jaǵdaydan tısqarı, ushırasıpdan ótip ketse (t > 4,5 h) aralıq jáne ósetuǵının da eskertip ótiń.",
+            "uz": "Uchrashgandan keyin ham yo‘l davom etsa masofa yana ortishini ham eslating.",
+            "ru": "Поясните смысл жёлтого среднего блока — это расстояние до встречи."
+          },
+          "expectedStudentAction": {
+            "kaa": "60 juwabın kiritip tekseredi.",
+            "uz": "60 javobini kiritib tekshiradi.",
+            "ru": "Вводят ответ 60."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S11",
+          "order": 11,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Stadiondaǵı 400 m jolaq: Qarsı hám bir baǵıtta júgiriw",
+              "uz": "Stadiondagi 400 m yo‘lak: Qarshi va bir tomonga yugurish",
+              "ru": "Спортивная задача: Беговая дорожка 400 м"
+            },
+            "prompt": {
+              "kaa": "Uzınlıǵı 400 m aynalma jolaqta bir noqattan Áziza (5 m/s) hám Sárdar (3 m/s) júgirdi: a) qarama-qarsı bolsa; b) bir baǵıtta bolsa neshe sekundta ushırasadı?",
+              "uz": "Uzunligi 400 m aylana yo‘lakda bir nuqtadan Aziza (5 m/s) va Sardor (3 m/s) yugurdi: a) qarama-qarshi bo‘lsa; b) bir yo‘nalishda bo‘lsa necha soniyada uchrashadi?",
+              "ru": "На круговой дорожке 400 м с одного старта бегут Азиза (5 м/с) и Сардор (3 м/с). Через сколько секунд они встретятся: а) навстречу; б) в одну сторону (обгон на круг)?"
+            },
+            "bullets": {
+              "kaa": [
+                "a) Qarsı: birgelikte 1 tolıq sheńber (400 m) basadı → 400 ÷ (5 + 3) = 50 s",
+                "b) Bir baǵıt: tezirek Áziza 1 tolıq sheńber (400 m) ozıp ketiwi kerek → 400 ÷ (5 − 3) = 200 s",
+                "200 sekundta Áziza 1 000 m (2,5 aynalım), Sárdar 600 m (1,5 aynalım) juwıradı — parqı dál 400 m!"
+              ],
+              "uz": [
+                "a) Qarshi: birgalikda 1 to‘liq aylana (400 m) bosadi → 400 ÷ (5 + 3) = 50 s",
+                "b) Bir yo‘nalish: tezroq Aziza 1 to‘liq aylana (400 m) o‘zishi kerak → 400 ÷ (5 − 3) = 200 s",
+                "200 soniyada Aziza 1 000 m (2,5 aylana), Sardor 600 m (1,5 aylana) yuguradi — farqi aynan 400 m!"
+              ],
+              "ru": [
+                "а) Навстречу: вместе пробегают 1 круг 400 м → 400 ÷ (5 + 3) = 50 с",
+                "б) Вдогонку: быстрая Азиза должна обогнать ровно на 1 круг (400 м) → 400 ÷ (5 − 3) = 200 с",
+                "За 200 с Азиза пробежит 1 000 м (2,5 круга), а Сардор 600 м (1,5 круга) — разница ровно 400 м!"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Aynalma jolaqta «quwıp jetip ótiw» ushın dál 1 tolıq sheńber (400 m) ozıp ketiw kerek!",
+              "uz": "Aylana yo‘lakda «quvib yetib o‘tish» uchun aynan 1 to‘liq aylana (400 m) o‘zish kerak!",
+              "ru": "На стадионе обогнать сзади — значит пройти на ровно 1 круг (400 м) больше!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["400/(5 + 3) = 50", "400/(5 − 3) = 200"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "400/(5 + 3) = 400/8 = 50",
+              "explanation": {
+                "kaa": "Qarama-qarsı baǵıtta: 400 ÷ 8 = 50 sekundta birinshi ushırasıw.",
+                "uz": "Qarama-qarshi yo‘nalishda: 400 ÷ 8 = 50 soniyada birinchi uchrashish.",
+                "ru": "При встречном беге: 400 ÷ 8 = 50 с."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "400/(5 − 3) = 400/2 = 200",
+              "explanation": {
+                "kaa": "Bir baǵıtta: 400 ÷ 2 = 200 sekundta Áziza Sárdardı 1 sheńber ozıp ushırasadı.",
+                "uz": "Bir yo‘nalishda: 400 ÷ 2 = 200 soniyada Aziza Sardorni 1 aylana o‘zib uchrashadi.",
+                "ru": "При беге в одну сторону: 400 ÷ 2 = 200 с до обгона на целый круг."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "400 m aynalma jolaq máselelerin qarama-qarsı (+) hám bir baǵıttaǵı (−) háreket penen tikkeley baylanıstırıń.",
+            "uz": "400 m aylana yo‘lak masalalarini qarama-qarshi (+) va bir yo‘nalishli (−) harakat bilan bog‘lang.",
+            "ru": "Разберите классическую олимпиадную и учебную задачу на круговой дорожке 400 м."
+          },
+          "expectedStudentAction": {
+            "kaa": "50 s hám 200 s nátiyjelerin tekserip, aynalımdaǵı 400 m parqtı túsinedi.",
+            "uz": "50 s va 200 s natijalarini tekshirib, aylanadagi 400 m farqni tushunadi.",
+            "ru": "Осваивают оба случая на стадионе (50 с и 200 с)."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S12",
+          "order": 12,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "calculator_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "400 m jolaq simulyatorı: Birlikti m/s qa qoyıp tekseriw",
+              "uz": "400 m yo‘lak simulyatori: m/s birligida tekshirish",
+              "ru": "Симулятор 400 м: проверка обоих случаев погони и встречи"
+            },
+            "prompt": {
+              "kaa": "Modelde gap = 400 m, v₁ = 3 m/s, v₂ = 5 m/s mánislerinde Quwıp jetiw (200 s) hám Qarsı (50 s) mánislerin tekseriń. Soń v₂ = 3 qoyıp ne shıǵıwın baqlań.",
+              "uz": "Modelda gap = 400 m, v₁ = 3 m/s, v₂ = 5 m/s qiymatlarida Quvib yetish (200 s) va Qarshi (50 s) qiymatlarini tekshiring. So‘ng v₂ = 3 qo‘yib ko‘ring.",
+              "ru": "На модели (S₀ = 400 м, v₁ = 3 м/с, v₂ = 5 м/с) проверьте обгон (200 с) и встречу (50 с), а затем случай v₂ = v₁ = 3."
+            },
+            "companionSpeech": {
+              "kaa": "Eki juwrıwshınıń tezligi teń (v₂ = v₁ = 3 m/s) bolsa, birewi ekinshisin hesh qashan quwıp jete almaydı!",
+              "uz": "Ikki yuguruvchining tezligi teng (v₂ = v₁ = 3 m/s) bo‘lsa, biri ikkinchisini hech qachon quvib yetolmaydi!",
+              "ru": "При равных скоростях (v₂ = v₁ = 3) разрыв остаётся 400 м — обгон невозможен!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["400/(5 − 3) = 200"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "catchup_headstart",
+              "unit": "m_s",
+              "v1": 3,
+              "v2": 5,
+              "gap": 400,
+              "t": 200,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "v₂ = 3 qoyǵanda nólge bóliw (5−5=0) qorǵawı iske túsiwin kórsetiń.",
+            "uz": "v₂ = 3 qo‘yganda nolga bo‘lish himoyasi ishga tushishini ko‘rsating.",
+            "ru": "Покажите срабатывание защиты при v₂ = 3 м/с."
+          },
+          "expectedStudentAction": {
+            "kaa": "200 s hám 50 s nátiyjelerin modelde tekseredi hám v₂=3 qátesin baqlaydı.",
+            "uz": "200 s va 50 s natijalarini modelda tekshiradi va v₂=3 xatosini kuzatadi.",
+            "ru": "Проверяют 200 с, 50 с и защиту от деления на 0."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 1: Qarsı ushırasıw hám tarqalıw",
+              "uz": "Mustaqil mashq 1: Qarama-qarshi uchrashish va uzoqlashish",
+              "ru": "Самостоятельная работа 1: Встреча и удаление"
+            },
+            "prompt": {
+              "kaa": "Eki dene ushın v₁ + v₂ tezligin tawıp tapsırmalardı orınlań.",
+              "uz": "Ikki jism uchun v₁ + v₂ tezligini topib topshiriqlarni bajaring.",
+              "ru": "Решите две задачи на сумму скоростей v₁ + v₂."
+            },
+            "companionSpeech": {
+              "kaa": "Hár eki sorawda da baǵıtlar qarama-qarsı, demek tezlikler QOSÍLADÍ!",
+              "uz": "Ikkala savolda ham yo‘nalishlar qarama-qarshi, demak tezliklar QO‘SHILADI!",
+              "ru": "В обеих задачах скорости складываются!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = v₁ + v₂"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Arası 495 km eki qaladan 75 km/h hám 90 km/h tezlikte qarsı shıqqan poezdlar neshe saatta ushırasadı?",
+                "uz": "1) Orasi 495 km ikki shahardan 75 km/h va 90 km/h tezlikda qarshi chiqqan poyezdlar necha soatda uchrashadi?",
+                "ru": "1) Два поезда выехали навстречу (495 км) со скоростями 75 и 90 км/ч. Через сколько часов встреча?"
+              },
+              "expectedAnswer": 3,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 495 ÷ (75 + 90) = 495 ÷ 165 = 3 saat.",
+                "uz": "To‘g‘ri! 495 ÷ (75 + 90) = 495 ÷ 165 = 3 soat.",
+                "ru": "Верно! 495 ÷ 165 = 3 часа."
+              },
+              "feedbackHint": {
+                "kaa": "75 + 90 = 165; 495 ÷ 165 esaplań.",
+                "uz": "75 + 90 = 165; 495 ÷ 165 hisoblang.",
+                "ru": "Разделите 495 на 165."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Bir noqattan qarama-qarsı baǵıtqa 12 km/h hám 18 km/h tezlikte shıqqan eki velosipedshi 2,5 saattan keyin bir-birinen neshe km alıslaydı?",
+                "uz": "2) Bir nuqtadan qarama-qarshi tomonga 12 km/h va 18 km/h tezlikda chiqqan ikki velosipedchi 2,5 soatdan keyin bir-biridan necha km uzoqlashadi?",
+                "ru": "2) Два велосипедиста поехали в разные стороны при 12 и 18 км/ч. Какое расстояние между ними через 2,5 ч (км)?"
+              },
+              "expectedAnswer": 75,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! (12 + 18) × 2,5 = 30 × 2,5 = 75 km.",
+                "uz": "Barakalla! (12 + 18) × 2,5 = 30 × 2,5 = 75 km.",
+                "ru": "Отлично! 30 × 2,5 = 75 км."
+              },
+              "feedbackHint": {
+                "kaa": "12 + 18 = 30; 30 × 2,5 esaplań.",
+                "uz": "12 + 18 = 30; 30 × 2,5 hisoblang.",
+                "ru": "Умножьте (12 + 18) на 2,5."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "165 × 3 = 495 hám 30 × 2,5 = 75 esaplawların tekseriń.",
+            "uz": "165 × 3 = 495 va 30 × 2,5 = 75 hisoblashlarini tekshiring.",
+            "ru": "Проверьте вычисления 495 ÷ 165 и 30 × 2,5."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 hám 75 juwapların kiritip tekseredi.",
+            "uz": "3 va 75 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 3 и 75."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 2: Quwıp jetiw máseleleri",
+              "uz": "Mustaqil mashq 2: Quvib yetish masalalari",
+              "ru": "Самостоятельная работа 2: Задачи вдогонку"
+            },
+            "prompt": {
+              "kaa": "Bir baǵıttaǵı hárekette v₂ − v₁ ayırmasın qollanıp tapsırmalardı orınlań.",
+              "uz": "Bir yo‘nalishdagi harakatda v₂ − v₁ ayirmasini qo‘llab topshiriqlarni bajaring.",
+              "ru": "Решите задачи на движение в одном направлении, используя разность скоростей."
+            },
+            "companionSpeech": {
+              "kaa": "2-tapsırmada avtobus 2 saat burın shıqqan — aldın onıń basıp ketken jolin tabıń!",
+              "uz": "2-topshiriqda avtobus 2 soat oldin chiqqan — avval uning bosib o‘tgan yo‘lini toping!",
+              "ru": "Во 2-й задаче сначала найдите фору автобуса: 50 × 2 = 100 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = S₀/(v₂ − v₁)"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Kater 30 km/h tezlikte, paroxod onnan 36 km aldında 18 km/h tezlikte bir baǵıtta júzdi. Kater neshe saatta paroxodtı quwıp jetedi?",
+                "uz": "1) Kater 30 km/h tezlikda, paroxod undan 36 km oldinda 18 km/h tezlikda bir tomonga suzdi. Kater necha soatda paroxodni quvib yetadi?",
+                "ru": "1) Катер (30 км/ч) догоняет пароход (18 км/ч), который впереди на 36 км. Через сколько часов догонит?"
+              },
+              "expectedAnswer": 3,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 36 ÷ (30 − 18) = 36 ÷ 12 = 3 saat.",
+                "uz": "To‘g‘ri! 36 ÷ (30 − 18) = 36 ÷ 12 = 3 soat.",
+                "ru": "Верно! 36 ÷ (30 − 18) = 3 часа."
+              },
+              "feedbackHint": {
+                "kaa": "30 − 18 = 12 km/h; 36 ÷ 12 esaplań.",
+                "uz": "30 − 18 = 12 km/h; 36 ÷ 12 hisoblang.",
+                "ru": "Разделите 36 на (30 − 18)."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Avtobus 50 km/h tezlikte shıqtı. 2 saattan keyin izinen mashina 75 km/h tezlikte shıqtı. Mashina neshe saatta avtobustı quwıp jetedi?",
+                "uz": "2) Avtobus 50 km/h tezlikda chiqdi. 2 soatdan keyin orqasidan mashina 75 km/h tezlikda chiqdi. Mashina necha soatda avtobusni quvib yetadi?",
+                "ru": "2) Автобус (50 км/ч) выехал на 2 ч раньше машины (75 км/ч). Через сколько часов машина догонит автобус?"
+              },
+              "expectedAnswer": 4,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! Fora = 50 × 2 = 100 km; 100 ÷ (75 − 50) = 100 ÷ 25 = 4 saat.",
+                "uz": "Barakalla! Fora = 50 × 2 = 100 km; 100 ÷ (75 − 50) = 100 ÷ 25 = 4 soat.",
+                "ru": "Отлично! Фора 50 × 2 = 100 км; 100 ÷ 25 = 4 часа."
+              },
+              "feedbackHint": {
+                "kaa": "Fora = 50 × 2 = 100 km; tezlik parqı 75 − 50 = 25 km/h.",
+                "uz": "Fora = 50 × 2 = 100 km; tezlik farqi 75 − 50 = 25 km/h.",
+                "ru": "Разделите фору 100 км на разность скоростей 25 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "2-sorawda t=4 saat taǵı orınnıń 300 km ekenin (avtobus 6×50=300, mashina 4×75=300) kórsetiń.",
+            "uz": "2-savolda uchrashuv nuqtasi 300 km (avtobus 6×50, mashina 4×75) ekanini ko‘rsating.",
+            "ru": "Проверьте: к моменту встречи оба пройдут по 300 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 hám 4 juwapların kiritip tekseredi.",
+            "uz": "3 va 4 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 3 и 4."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S15",
+          "order": 15,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 3: Qansha waqıtta aralıq belgilengen mániske jetedi?",
+              "uz": "Namuna masala 3: Masofa belgilangan qiymatga qachon yetadi?",
+              "ru": "Пример 3: Движение навстречу с промежуточным условием"
+            },
+            "prompt": {
+              "kaa": "Arası 500 km eki qaladan 55 km/h hám 75 km/h tezlikte qarsı shıqtı. Neshe saattan keyin araları 110 km ge teń boladı?",
+              "uz": "Orasi 500 km ikki shahardan 55 km/h va 75 km/h tezlikda qarshi chiqdi. Necha soatdan keyin oralari 110 km ga teng bo‘ladi?",
+              "ru": "Между городами 500 км, навстречу едут машины (55 и 75 км/ч). Через сколько часов до встречи останется 110 км?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Birgelikte júriwi kerek bolǵan jol: 500 − 110 = 390 km",
+                "2) Jaqınlasıw tezligi: 55 + 75 = 130 km/h",
+                "3) Waqıt: t = 390 ÷ 130 = 3 saat"
+              ],
+              "uz": [
+                "1) Birgalikda yurilishi kerak yo‘l: 500 − 110 = 390 km",
+                "2) Yaqinlashish tezligi: 55 + 75 = 130 km/h",
+                "3) Vaqt: t = 390 ÷ 130 = 3 soat"
+              ],
+              "ru": [
+                "1) Пройденный вместе путь: 500 − 110 = 390 км",
+                "2) Скорость сближения: 55 + 75 = 130 км/ч",
+                "3) Время: t = 390 ÷ 130 = 3 часа"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Ele 110 km qalıwı ushın olar 500 emes, 500 − 110 = 390 km jaqınlasıwı kerek!",
+              "uz": "Hali 110 km qolishi uchun ular 500 emas, 500 − 110 = 390 km yaqinlashishi kerak!",
+              "ru": "Им нужно сблизиться не на все 500 км, а на 500 − 110 = 390 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["500 − 110 = 390", "390/130 = 3"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "500 − 110 = 390",
+              "explanation": {
+                "kaa": "110 km qalıwı ushın birgelikte 390 km jol basıladı.",
+                "uz": "110 km qolishi uchun birgalikda 390 km yo‘l bosiladi.",
+                "ru": "Должно быть пройдено вместе 390 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "390/(55 + 75) = 390/130 = 3",
+              "explanation": {
+                "kaa": "390 ÷ 130 = 3 saattan keyin araları 110 km boladı.",
+                "uz": "390 ÷ 130 = 3 soatdan keyin oralari 110 km bo‘ladi.",
+                "ru": "Через 390 ÷ 130 = 3 часа между ними останется 110 км."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ushırasqannan keyin jáne 110 km alıslaw jaǵdayın (500+110=610 ÷ 130 ≈ 4,69 h) qosımsha oy retinde aytıp ótiń.",
+            "uz": "Uchrashuvdan keyin ham 110 km uzoqlashish holatini qo‘shimcha fikr sifatida eslating.",
+            "ru": "Поясните случай до встречи (500 − 110 = 390 км)."
+          },
+          "expectedStudentAction": {
+            "kaa": "390 ÷ 130 = 3 saat nátiyjesin ashıp kóredi.",
+            "uz": "390 ÷ 130 = 3 soat natijasini ochib ko‘radi.",
+            "ru": "Проверяют оба шага и ответ 3 часа."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S16",
+          "order": 16,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 4: Kesindili sxemada quwıp jetiw aralıǵın tabıw",
+              "uz": "Namuna masala 4: Kesmali sxemada quvib yetish masofasini topish",
+              "ru": "Пример 4: Расстояние до места обгона"
+            },
+            "prompt": {
+              "kaa": "Arası 36 km eki stanciyadan bir baǵıtta júk poyezdi (54 km/h) hám izinen ekspress (72 km/h) shıqtı. Ekspress qansha km júrgennen soń quwıp jetedi?",
+              "uz": "Orasi 36 km ikki stansiyadan bir yo‘nalishda yuk poyezdi (54 km/h) va orqasidan ekspress (72 km/h) chiqdi. Ekspress necha km yurgandan so‘ng quvib yetadi?",
+              "ru": "Между станциями 36 км. В одну сторону вышли товарный поезд (54 км/ч) и за ним экспресс (72 км/ч). На каком расстоянии от старта экспресс догонит?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Jaqınlasıw tezligi: 72 − 54 = 18 km/h",
+                "2) Quwıp jetiw waqtı: t = 36 ÷ 18 = 2 saat",
+                "3) Ekspress aralıǵı: S = 72 × 2 = 144 km (júk poezdi 54 × 2 = 108 km, 108 + 36 = 144!)"
+              ],
+              "uz": [
+                "1) Yaqinlashish tezligi: 72 − 54 = 18 km/h",
+                "2) Quvib yetish vaqti: t = 36 ÷ 18 = 2 soat",
+                "3) Ekspress masofasi: S = 72 × 2 = 144 km (yuk poyezdi 108 km, 108 + 36 = 144!)"
+              ],
+              "ru": [
+                "1) Скорость сближения: 72 − 54 = 18 км/ч",
+                "2) Время погони: t = 36 ÷ 18 = 2 часа",
+                "3) Путь экспресса: 72 × 2 = 144 км (товарный 108 км + 36 км форы = 144 км!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kesindili modelde 36 km + 108 km = 144 km teńligi kóz alımızda!",
+              "uz": "Kesmali modelda 36 km + 108 km = 144 km tengligi ko‘z oldimizda!",
+              "ru": "Ленточная модель показывает равенство отрезков: 36 + 108 = 144 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["36/(72 − 54) = 2", "72 × 2 = 144"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "comparison",
+              "title": { "kaa": "Quwıp jetiw noqatındaǵı joldı salıstırıw", "uz": "Quvib yetish nuqtasidagi yo‘llarni solishtirish", "ru": "Сравнение путей к моменту обгона" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Ekspress (72 × 2)", "uz": "Ekspress (72 × 2)", "ru": "Экспресс (72 × 2)" },
+                  "totalValue": 144,
+                  "segments": [
+                    { "label": { "kaa": "144 km", "uz": "144 km", "ru": "144 км" }, "value": 144, "weight": 4, "tone": "teal" }
+                  ]
+                },
+                {
+                  "label": { "kaa": "Fora + Júk poezdi", "uz": "Fora + Yuk poyezdi", "ru": "Фора + Товарный" },
+                  "totalValue": 144,
+                  "segments": [
+                    { "label": { "kaa": "Fora 36 km", "uz": "Fora 36 km", "ru": "Фора 36 км" }, "value": 36, "weight": 1, "tone": "amber" },
+                    { "label": { "kaa": "54 × 2 = 108", "uz": "54 × 2 = 108", "ru": "54 × 2 = 108" }, "value": 108, "weight": 3, "tone": "blue" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eki joldıń teńligin kesindili modelde kórsetip beriń.",
+            "uz": "Ikki yo‘lning tengligini kesmali modelda ko‘rsatib bering.",
+            "ru": "Покажите равенство отрезков двух поездов при обгоне."
+          },
+          "expectedStudentAction": {
+            "kaa": "144 km = 36 km + 108 km teńligin salıstırıw diagrammasında kóredi.",
+            "uz": "144 km = 36 km + 108 km tengligini taqqoslash diagrammasida ko‘radi.",
+            "ru": "Видят равенство 144 = 36 + 108 на диаграмме сравнения."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S17",
+          "order": 17,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "play_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tez pikirlew oyını: Qaysı ámel tańlanadı?",
+              "uz": "Tez fikrlash o‘yini: Qaysi amal tanlanadi?",
+              "ru": "Блиц-выбор: Сложить или вычесть скорости?"
+            },
+            "prompt": {
+              "kaa": "Eki dene háreketinde waqıt yamasa aralıqtı tabıw ushın durıs usıldı tańlań.",
+              "uz": "Ikki jism harakatida vaqt yoki masofani topish uchun to‘g‘ri usulni tanlang.",
+              "ru": "Выберите верное решение для задачи с двумя бегунами на круговой дорожке."
+            },
+            "companionSpeech": {
+              "kaa": "Aynalma jolaqta «bir baǵıtta quwıp jetiw» ushın v₂ − v₁ alamız!",
+              "uz": "Aylana yo‘lakda «bir yo‘nalishda quvib yetish» uchun v₂ − v₁ olamiz!",
+              "ru": "На стадионе для обгона в одну сторону скорости вычитаются!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v₂ − v₁", "v₁ + v₂"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "400 m aynalma jolaqta bir noqattan bir baǵıtta 6 m/s hám 4 m/s tezlikte júgirgen eki sportshı neshe sekundtan soń qaytadan teńlesedi?",
+                "uz": "400 m aylana yo‘lakda bir nuqtadan bir yo‘nalishda 6 m/s va 4 m/s tezlikda yugurgan ikki sportchi necha soniyadan so‘ng qayta tenglashadi?",
+                "ru": "На круговой дорожке 400 м в одну сторону бегут спортсмены 6 м/с и 4 м/с. Через сколько секунд произойдёт обгон на круг?"
+              },
+              "options": [
+                { "kaa": "200 s (400 ÷ (6 − 4) = 200)", "uz": "200 s (400 ÷ (6 − 4) = 200)", "ru": "200 с (400 ÷ (6 − 4) = 200)" },
+                { "kaa": "40 s (400 ÷ (6 + 4) = 40)", "uz": "40 s (400 ÷ (6 + 4) = 40)", "ru": "40 с (400 ÷ (6 + 4) = 40)" },
+                { "kaa": "100 s (400 ÷ 4 = 100)", "uz": "100 s (400 ÷ 4 = 100)", "ru": "100 с (400 ÷ 4 = 100)" }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Bir baǵıtta tezlikler ayırması 6 − 4 = 2 m/s → 400 ÷ 2 = 200 s.",
+                "uz": "To‘g‘ri! Bir yo‘nalishda tezliklar ayirmasi 6 − 4 = 2 m/s → 400 ÷ 2 = 200 s.",
+                "ru": "Верно! В одном направлении берём разность 6 − 4 = 2 м/с → 400 ÷ 2 = 200 с."
+              },
+              "feedbackHint": {
+                "kaa": "Olar bir baǵıtta ketip baratır, demek 400 ÷ (6 − 4) esaplań.",
+                "uz": "Ular bir yo‘nalishda ketmoqda, demak 400 ÷ (6 − 4) hisoblang.",
+                "ru": "При беге в одну сторону разделите 400 на (6 − 4)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eger olar qarama-qarsı baǵıtta júgirgende 40 sekund bolatuǵının salıstırıp ótiń.",
+            "uz": "Agar ular qarama-qarshi yo‘nalishda yugurganida 40 soniya bo‘lishini solishtiring.",
+            "ru": "Сравните с встречным бегом (40 с) для закрепления отличия."
+          },
+          "expectedStudentAction": {
+            "kaa": "Birinshi varianttı (200 s) tańlaydı.",
+            "uz": "Birinchi variantni (200 s) tanlaydi.",
+            "ru": "Выбирают 200 с."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S18",
+          "order": 18,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Bir noqattan tarqalıw simulyatorı",
+              "uz": "Bir nuqtadan uzoqlashish simulyatori",
+              "ru": "Симулятор: Расхождение из одной точки"
+            },
+            "prompt": {
+              "kaa": "Modelde v₁ hám v₂ tezliklerin ózgertip, hár saatta aralıqtıń (v₁ + v₂) × t forması menen qalay ósiwin baqlań.",
+              "uz": "Modelda v₁ va v₂ tezliklarini o‘zgartirib, har soatda masofa (v₁ + v₂) × t formulasi bilan qanday ortishini kuzating.",
+              "ru": "Меняйте v₁, v₂ и t в модели и следите за ростом расстояния S = (v₁ + v₂) × t."
+            },
+            "companionSpeech": {
+              "kaa": "A shepke, B ońǵa júredi — ekewi arasındaǵı aralıq tezirek keńeyedi!",
+              "uz": "A chapga, B o‘ngga ketadi — oralaridagi masofa tezroq kengayadi!",
+              "ru": "A едет влево, B вправо — расстояние между ними равно сумме их путей!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = (v₁ + v₂) × t"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "diverge_opposite",
+              "unit": "km_h",
+              "v1": 45,
+              "v2": 55,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "«Háreketlendiriw» túymesin basıp, eki deneniń oraydan ekige tarqalıwın kórsetiń.",
+            "uz": "«Harakatlantirish» tugmasini bosib, ikki jismning markazdan tarqalishini ko‘rsating.",
+            "ru": "Запустите анимацию расхождения из центра."
+          },
+          "expectedStudentAction": {
+            "kaa": "100 km/h × 3 h = 300 km nátiyjesin hám animaciyanı baqlaydı.",
+            "uz": "100 km/h × 3 h = 300 km natijasini va animatsiyani kuzatadi.",
+            "ru": "Наблюдают расхождение до 300 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S19",
+          "order": 19,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Quramalı másele: Ushıraspastan burınǵı hám keyingi aralıq",
+              "uz": "Murakkab masala: Uchrashishdan oldingi va keyingi masofa",
+              "ru": "Сложная задача: Движение навстречу и после встречи"
+            },
+            "prompt": {
+              "kaa": "Arası 180 km eki qaladan 50 km/h hám 40 km/h tezlikte qarsı shıqqan eki mashina 3 saat júrdi. Olar ushırasıp ótip, jáne neshe km alıslastı?",
+              "uz": "Orasi 180 km ikki shahardan 50 km/h va 40 km/h tezlikda qarshi chiqqan ikki mashina 3 soat yurdi. Ular uchrashib o‘tib, yana necha km uzoqlashdi?",
+              "ru": "Из пунктов (180 км) навстречу выехали машины 50 и 40 км/ч и ехали 3 часа. Сколько км между ними после встречи?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Ushırasıw waqtı: t_ush = 180 ÷ (50 + 40) = 2 saat",
+                "2) 2 saattan soń olar jáne 3 − 2 = 1 saat bir-birinen tarqaladı!",
+                "3) Aralıq: 90 × 1 = 90 km (yamasa 90 × 3 − 180 = 90 km)"
+              ],
+              "uz": [
+                "1) Uchrashish vaqti: t_uch = 180 ÷ (50 + 40) = 2 soat",
+                "2) 2 soatdan so‘ng ular yana 3 − 2 = 1 soat bir-biridan uzoqlashadi!",
+                "3) Masofa: 90 × 1 = 90 km (yoki 90 × 3 − 180 = 90 km)"
+              ],
+              "ru": [
+                "1) Встреча через 180 ÷ (50 + 40) = 2 часа",
+                "2) После встречи они удаляются ещё 3 − 2 = 1 час",
+                "3) Расстояние: 90 × 1 = 90 км (или 90 × 3 − 180 = 90 км)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Eger jámi júrgen jol (270 km) baslanǵısh aralıqtan (180 km) úlken bolsa, olar ótip ketip jáne 90 km ge alıslastı!",
+              "uz": "Agar jami yurilgan yo‘l (270 km) boshlang‘ich masofadan (180 km) katta bo‘lsa, ular o‘tib ketib yana 90 km uzoqlashgan!",
+              "ru": "Так как 270 км > 180 км, машины разминулись и отъехали ещё на 90 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(50 + 40) × 3 − 180 = 90"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "90 × 3 = 270",
+              "explanation": {
+                "kaa": "3 saatta ekewi birgelikte 270 km jol bastı.",
+                "uz": "3 soatda ikkalasi birgalikda 270 km yo‘l bosdi.",
+                "ru": "За 3 часа вместе пройдено 270 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "270 − 180 = 90",
+              "explanation": {
+                "kaa": "270 − 180 = 90 km — ushırasıp ótkennen keyingi aralıq!",
+                "uz": "270 − 180 = 90 km — uchrashib o‘tgandan keyingi masofa!",
+                "ru": "После встречи машины разъехались на 270 − 180 = 90 км."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "S_júrilgen − S₀ formulası uzaqqa tarqalıwda eń qısqa jol ekenin kórsetiń.",
+            "uz": "S_yurilgan − S₀ formulasi eng qisqa yechim ekanini ko‘rsating.",
+            "ru": "Покажите изящность вычитания 270 − 180 = 90 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "270 − 180 = 90 km qádemlerin ashıp kóredi.",
+            "uz": "270 − 180 = 90 km qadamlarini ochib ko‘radi.",
+            "ru": "Проверяют оба шага решения."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S20",
+          "order": 20,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq másele: Qáwip zonası hám poezd uzaqlıǵı",
+              "uz": "Hayotiy masala: Daryo kemalari uchrashuvi",
+              "ru": "Практика: Теплоходы на канале"
+            },
+            "prompt": {
+              "kaa": "Eki pristan arası 210 km. Bir waqıtta qarsı shıqqan eki keme 3,5 saatta ushırastı. Birinshisiniń tezligi 32 km/h bolsa, ekinshisiniki neshe km/h?",
+              "uz": "Ikki pristan orasi 210 km. Bir vaqtda qarshi chiqqan ikki kema 3,5 soatda uchrashdi. Birinchisining tezligi 32 km/h bo‘lsa, ikkinchisiniki necha km/h?",
+              "ru": "Между пристанями 210 км. Два катера вышли навстречу и встретились через 3,5 часа. Скорость первого 32 км/ч. Найдите скорость второго."
+            },
+            "companionSpeech": {
+              "kaa": "210 ÷ 3,5 = 60 km/h — bul eki kemeniń tezlikler qosındısı!",
+              "uz": "210 ÷ 3,5 = 60 km/h — bu ikki kemaning tezliklar yig‘indisi!",
+              "ru": "Разделите 210 на 3,5 — получите сумму скоростей 60 км/ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["210/3,5 = 60", "60 − 32 = 28"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Ekinshi kemeniń tezligi neshe km/h?",
+                "uz": "Ikkinchi kemaning tezligi necha km/h?",
+                "ru": "Найдите скорость второго катера (км/ч):"
+              },
+              "expectedAnswer": 28,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 210 ÷ 3,5 = 60; 60 − 32 = 28 km/h.",
+                "uz": "To‘g‘ri! 210 ÷ 3,5 = 60; 60 − 32 = 28 km/h.",
+                "ru": "Верно! 60 − 32 = 28 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "210 ÷ 3,5 = 420 ÷ 7 = 60; keyin 60 − 32.",
+                "uz": "210 ÷ 3,5 = 420 ÷ 7 = 60; keyin 60 − 32.",
+                "ru": "Сначала 210 ÷ 3,5 = 60, затем вычтите 32."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "210 ÷ 3,5 dı 420 ÷ 7 ge aylandırıp ońay bóliw usılın kórsetiń.",
+            "uz": "210 ÷ 3,5 ni 420 ÷ 7 ga aylantirib oson bo‘lish usulini ko‘rsating.",
+            "ru": "Покажите устный приём: 210 ÷ 3,5 = 420 ÷ 7 = 60."
+          },
+          "expectedStudentAction": {
+            "kaa": "28 juwabın kiritip tekseredi.",
+            "uz": "28 javobini kiritib tekshiradi.",
+            "ru": "Вводят ответ 28."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S21",
+          "order": 21,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "ict",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "MathKAA laboratoriyası hám VII bap juwmaqlawshı quralları",
+              "uz": "MathKAA laboratoriyasi va VII bob yakuniy vositalari",
+              "ru": "Виртуальная лаборатория и инструменты MathKAA"
+            },
+            "prompt": {
+              "kaa": "LAB-018, kalkulyator QR-009, birlikler QR-014 hám KAADoska arqalı eki dene háreketin modelleshtiriń!",
+              "uz": "LAB-018, kalkulyator QR-009, birliklar QR-014 va KAADoska orqali ikki jism harakatini modellashtiring!",
+              "ru": "Исследуйте движение двух тел в LAB-018, QR-009, QR-014 и на доске KAADoska!"
+            },
+            "companionSpeech": {
+              "kaa": "KAADoskaǵa jiberip, klassta eki marshruttı sızıp talqılasańız boladı!",
+              "uz": "KAADoska ga yuborib, sinfda ikki marshrutni chizib muhokama qilishingiz mumkin!",
+              "ru": "Отправьте модель на доску KAADoska для совместного разбора!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v₁ + v₂", "v₂ − v₁"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "catchup_headstart",
+              "unit": "km_h",
+              "v1": 50,
+              "v2": 80,
+              "gap": 90,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-018",
+              "availability": "active",
+              "label": { "kaa": "KAALab: LAB-018", "uz": "KAALab: LAB-018", "ru": "KAALab: LAB-018" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-009", "uz": "KAAQural: QR-009", "ru": "KAAQural: QR-009" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-014",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-014", "uz": "KAAQural: QR-014", "ru": "KAAQural: QR-014" }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-AVG-MOTION",
+              "availability": "active",
+              "label": { "kaa": "KAADoskaǵa jiberiw", "uz": "KAADoska ga yuborish", "ru": "Отправить в KAADoska" }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "LAB-018 hám KAADoska ótiwlerin kórsetiń.",
+            "uz": "LAB-018 va KAADoska o‘tishlarini ko‘rsating.",
+            "ru": "Продемонстрируйте интеграцию с LAB-018 и KAADoska."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modullerdi sınap 21-slaydqa qaytadı.",
+            "uz": "Modullarni sinab 21-slaydga qaytadi.",
+            "ru": "Проверяют переходы в модули."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S22",
+          "order": 22,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "VII bap shıǵıw tekseriwi: Eki dene háreketi",
+              "uz": "VII bob chiqish tekshiruvi: Ikkita jism harakati",
+              "ru": "Выходной контроль: Движение двух тел"
+            },
+            "prompt": {
+              "kaa": "Qarsı ushırasıw hám quwıp jetiw boyınsha eki juwmaqlawshı tapsırmanı sheshiń.",
+              "uz": "Qarama-qarshi uchrashish va quvib yetish bo‘yicha ikki yakuniy topshiriqni yeching.",
+              "ru": "Решите две итоговые задачи по встречному движению и погоне."
+            },
+            "companionSpeech": {
+              "kaa": "Baǵıtqa qarań: qarsı bolsa (+), bir baǵıt bolsa (−)!",
+              "uz": "Yo‘nalishga qarang: qarshi bo‘lsa (+), bir yo‘nalish bo‘lsa (−)!",
+              "ru": "Навстречу — сумма скоростей, вдогонку — разность!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = S/(v₁ + v₂)", "t = S₀/(v₂ − v₁)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "meet_opposite",
+              "unit": "km_h",
+              "v1": 50,
+              "v2": 70,
+              "gap": 360,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Arası 270 km eki qaladan 40 km/h hám 50 km/h tezlikte qarsı shıqqan avtobuslar neshe saatta ushırasadı?",
+                "uz": "1) Orasi 270 km ikki shahardan 40 km/h va 50 km/h tezlikda qarshi chiqqan avtobuslar necha soatda uchrashadi?",
+                "ru": "1) Автобусы выехали навстречу из пунктов (270 км) при 40 и 50 км/ч. Через сколько часов встреча?"
+              },
+              "expectedAnswer": 3,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 270 ÷ (40 + 50) = 270 ÷ 90 = 3 saat.",
+                "uz": "To‘g‘ri! 270 ÷ (40 + 50) = 270 ÷ 90 = 3 soat.",
+                "ru": "Верно! 270 ÷ 90 = 3 часа."
+              },
+              "feedbackHint": {
+                "kaa": "270 ÷ (40 + 50) esaplań.",
+                "uz": "270 ÷ (40 + 50) hisoblang.",
+                "ru": "Разделите 270 на 90."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) 85 km/h tezliktegi mashina 55 km/h júk mashinasınan 75 km artta shıqtı. Ol neshe saatta quwıp jetedi?",
+                "uz": "2) 85 km/h tezlikdagi mashina 55 km/h yuk mashinasidan 75 km orqada chiqdi. U necha soatda quvib yetadi?",
+                "ru": "2) Машина (85 км/ч) нагоняет грузовик (55 км/ч) с форой 75 км. Через сколько часов догонит?"
+              },
+              "expectedAnswer": 2.5,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 75 ÷ (85 − 55) = 75 ÷ 30 = 2,5 saat.",
+                "uz": "Barakalla! 75 ÷ (85 − 55) = 75 ÷ 30 = 2,5 soat.",
+                "ru": "Отлично! 75 ÷ 30 = 2,5 часа."
+              },
+              "feedbackHint": {
+                "kaa": "85 − 55 = 30; 75 ÷ 30 esaplań.",
+                "uz": "85 − 55 = 30; 75 ÷ 30 hisoblang.",
+                "ru": "Разделите 75 на (85 − 55)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ekewin de tekserip VII baptı juwmaqlawǵa ótiń.",
+            "uz": "Ikkalasini ham tekshirib VII bobni yakunlashga o‘ting.",
+            "ru": "Проверьте оба задания перед итоговым слайдом главы VII."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 hám 2,5 juwapların kiritip tekseredi.",
+            "uz": "3 va 2,5 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 3 и 2,5."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S23",
+          "order": 23,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "VII bap juwmaǵı: Tezlik hám háreket",
+              "uz": "VII bob yakuni: Tezlik va harakat",
+              "ru": "Итоги главы VII: Скорость и движение"
+            },
+            "prompt": {
+              "kaa": "VII bap dawamında úyrengen barlıq formulalarımızdı bir sistemaǵa keltireyik:",
+              "uz": "VII bob davomida o‘rgangan barcha formulalarimizni bitta tizimga keltiraylik:",
+              "ru": "Систематизируем все формулы главы VII «Скорость»:"
+            },
+            "bullets": {
+              "kaa": [
+                "Bir dene: v = S ÷ t, S = v × t, t = S ÷ v (bóliwde t ≠ 0, v ≠ 0)",
+                "Ortasha tezlik: v_ort = S_jámi ÷ t_jámi",
+                "Qarsı ushırasıw / tarqalıw: v_sal = v₁ + v₂",
+                "Bir baǵıtta quwıp jetiw: v_sal = v₂ − v₁ (v₂ > v₁ bolǵanda ǵana!)"
+              ],
+              "uz": [
+                "Bitta jism: v = S ÷ t, S = v × t, t = S ÷ v (bo‘lishda t ≠ 0, v ≠ 0)",
+                "O‘rtacha tezlik: v_o‘rt = S_jami ÷ t_jami",
+                "Qarama-qarshi uchrashish / uzoqlashish: v_nis = v₁ + v₂",
+                "Bir yo‘nalishda quvib yetish: v_nis = v₂ − v₁ (faqat v₂ > v₁ bo‘lganda!)"
+              ],
+              "ru": [
+                "Одно тело: v = S ÷ t, S = v × t, t = S ÷ v (t ≠ 0, v ≠ 0)",
+                "Средняя скорость: v_ср = S_общ ÷ t_общ",
+                "Навстречу / врозь: v_отн = v₁ + v₂",
+                "Вдогонку: v_отн = v₂ − v₁ (строго при v₂ > v₁!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Qutlıqlaymız! Siz VII «TEZLIK» babınıń barlıq 5 sabaǵın tabıslı juwmaqladıńız!",
+              "uz": "Tabriklaymiz! Siz VII «TEZLIK» bobining barcha 5 darsini muvaffaqiyatli yakunladingiz!",
+              "ru": "Поздравляем! Вы успешно завершили все 5 уроков главы VII «Скорость»!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = s/t", "v₁ + v₂", "v₂ − v₁"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "catchup_headstart",
+              "unit": "km_h",
+              "v1": 45,
+              "v2": 75,
+              "gap": 60,
+              "t": 2,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardan qarsı hám quwıp jetiw formulaların salıstırıp aytıwdı sorań.",
+            "uz": "O‘quvchilardan qarshi va quvib yetish formulalarini taqqoslab aytishni so‘rang.",
+            "ru": "Попросите учеников сопоставить все формулы главы VII."
+          },
+          "expectedStudentAction": {
+            "kaa": "Barlıq formulalardı sistema túrinde qaytalaydı.",
+            "uz": "Barcha formulalarni tizim tarzida takrorlaydi.",
+            "ru": "Обобщают знания по главе VII."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P020-S24",
+          "order": 24,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "abstract",
+          "rubric": "workbook_ref",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [20, 25],
+            "pdfPages1Based": [24, 29],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úyge izertlew hám kelesi VIII bap: Kólem",
+              "uz": "Uyga tadqiqot va keyingi VIII bob: Hajm",
+              "ru": "Домашнее задание и следующая глава VIII: Объём"
+            },
+            "prompt": {
+              "kaa": "Úyde eki dene háreketi boyınsha 2 mısal dúzip, simulyatorda tekseriń!",
+              "uz": "Uyda ikki jism harakati bo‘yicha 2 ta misol tuzib, simulyatorda tekshiring!",
+              "ru": "Составьте 2 задачи на встречу и погоню дома и проверьте их на симуляторе!"
+            },
+            "bullets": {
+              "kaa": [
+                "1) 300 km aralıqta qarsı 65 km/h hám 35 km/h shıqsa → 3 saatta ushırasadı",
+                "2) 400 m jolaqta bir baǵıtta 7 m/s hám 5 m/s júgirse → 200 s ta ozadı",
+                "Kelesi bap (VIII): Kuboidtıń qırların tabıw (G06-P02-C08-P029)"
+              ],
+              "uz": [
+                "1) 300 km masofada qarshi 65 km/h va 35 km/h chiqsa → 3 soatda uchrashadi",
+                "2) 400 m yo‘lakda bir yo‘nalishda 7 m/s va 5 m/s yugursa → 200 s da o‘zadi",
+                "Keyingi bob (VIII): Kuboidning qirrasini topish (G06-P02-C08-P029)"
+              ],
+              "ru": [
+                "1) Навстречу 300 км при 65 и 35 км/ч → встреча через 3 часа",
+                "2) По 400 м в одну сторону при 7 и 5 м/с → обгон через 200 с",
+                "Следующая глава (VIII): Нахождение ребра кубоида (G06-P02-C08-P029)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "VII bap tabıslı tamamlandı! Kelesi VIII bapta 3D kub hám kuboid kólemleri menen tanısamız!",
+              "uz": "VII bob muvaffaqiyatli yakunlandi! Keyingi VIII bobda 3D kub va kuboid hajmlari bilan tanishamiz!",
+              "ru": "Глава VII завершена! В следующей главе VIII перейдём к 3D-геометрии — объёмам куба и кубоида!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["300/(65 + 35) = 3", "400/(7 − 5) = 200"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "meet_opposite",
+              "unit": "km_h",
+              "v1": 65,
+              "v2": 35,
+              "gap": 300,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "VIII bap («Kólem») ke ótiw aldınan 5-klass kólem formulası V = a × b × c nı esletip ótiń.",
+            "uz": "VIII bob («Hajm») ga o‘tishdan oldin 5-sinf hajm formulasi V = a × b × c ni eslating.",
+            "ru": "Перед главой VIII напомните базовую формулу объёма V = a × b × c."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úy izertlew tapsırmasın jazıp aladı.",
+            "uz": "Uy tadqiqot topshirig‘ini yozib oladi.",
+            "ru": "Записывают домашнее задание."
+          }
+        }
+      ]
+    }
+  ]
+}

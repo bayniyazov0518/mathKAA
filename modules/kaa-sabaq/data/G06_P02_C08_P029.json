@@ -1,0 +1,1928 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C08",
+  "chapterTitles": {
+    "kaa": "Kólem",
+    "uz": "Hajm",
+    "ru": "Объём"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C08-P029",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C08",
+      "topicOrder": 1,
+      "titles": {
+        "kaa": "Kuboidtıń qırların tabıw",
+        "uz": "Kuboidning qirrasini topish",
+        "ru": "Нахождение ребра кубоида"
+      },
+      "printedPages": [
+        29,
+        34
+      ],
+      "pdfPages1Based": [
+        33,
+        38
+      ],
+      "pdfPages0Based": [
+        32,
+        37
+      ],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Kólemi hám eki qırı (yamasa ultan maydanı) berilgen kuboidtıń belgisiz úshinshi qırın tabıw."
+        ],
+        "uz": [
+          "Hajmi va ikki qirrasi (yoki asos yuzi) berilgan kuboidning noma’lum uchinchi qirrasini topish."
+        ],
+        "ru": [
+          "Находить неизвестное ребро кубоида по известному объёму и двум другим рёбрам (или площади основания)."
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C08-P029-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kólem belgili — belgisiz qırdı qalay tabamız?",
+              "uz": "Hajm ma’lum — noma’lum qirrani qanday topamiz?",
+              "ru": "Объём известен — как найти неизвестное ребро?"
+            },
+            "prompt": {
+              "kaa": "Mektep sport zalı ushın 360 dm³ kólemli qutınıń uzınlıǵı 10 dm, eni 6 dm bolsa, biyikligi neshe dm boladı?",
+              "uz": "Maktab sport zali uchun 360 dm³ hajmli qutining bo‘yi 10 dm, eni 6 dm bo‘lsa, balandligi necha dm bo‘ladi?",
+              "ru": "Объём коробки равен 360 dm³, длина 10 dm, ширина 6 dm. Чему равна её высота?"
+            },
+            "companionSpeech": {
+              "kaa": "Bugingi maqset — kólem formulasınan keri esaplap, belgisiz uzınlıq, eni yamasa biyiklikti anıqlaw!",
+              "uz": "Bugungi maqsad — hajm formulasidan teskari hisoblab, noma’lum bo‘y, eni yoki balandlikni aniqlash!",
+              "ru": "Сегодня научимся выражать неизвестное измерение кубоида из формулы объёма!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "V = a × b × h",
+              "360 = 10 × 6 × h"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "dm",
+              "V": 360,
+              "a": 10,
+              "b": 6,
+              "h": 6
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eske túsiriw: Birdey kólemli túrli kuboidlar",
+              "uz": "Eslatma: Hajmi bir xil turli kuboidlar",
+              "ru": "Вспомним: разные кубоиды одного объёма"
+            },
+            "prompt": {
+              "kaa": "24 birlik kubtan túrli ólshemli kuboidlar jasaw múmkin: 4×3×2 = 24 hám 6×2×2 = 24.",
+              "uz": "24 ta birlik kubdan turli o‘lchamli kuboidlar yasash mumkin: 4×3×2 = 24 va 6×2×2 = 24.",
+              "ru": "Из 24 единичных кубов можно сложить разные кубоиды: 4×3×2 = 24 и 6×2×2 = 24."
+            },
+            "companionSpeech": {
+              "kaa": "Qatlamlar sanın ózgertip, bir kuboid ishinde neshe birlik kub bar ekenin sanań!",
+              "uz": "Qatlamlar sonini o‘zgartirib, kuboid ichida nechta birlik kub borligini sanang!",
+              "ru": "Меняйте слои, чтобы увидеть, как длина, ширина и высота дают один и тот же объём 24!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 × 3 × 2 = 24",
+              "6 × 2 × 2 = 24"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-UNIT-CUBES",
+            "version": "1.0.0",
+            "initialParams": {
+              "voxels": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "unit": "cm",
+              "showOrthographicViews": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ólshem birligi sáykesligi: 36 cm³ kuboid",
+              "uz": "O‘lchovlar mosligi: 36 cm³ kuboid",
+              "ru": "Разные кубоиды объёмом 36 cm³"
+            },
+            "prompt": {
+              "kaa": "Kólemi 36 cm³ bolǵan kuboidtıń uzınlıǵı 6 cm, eni 3 cm bolsa, onıń neshe qatlamı (biyikligi) bar?",
+              "uz": "Hajmi 36 cm³ bo‘lgan kuboidning bo‘yi 6 cm, eni 3 cm bo‘lsa, uning necha qatlami (balandligi) bor?",
+              "ru": "У кубоида объёмом 36 cm³ длина 6 cm и ширина 3 cm. Сколько слоёв в высоту он содержит?"
+            },
+            "companionSpeech": {
+              "kaa": "Birinshi qatlamda 6 × 3 = 18 kub bar. 36 kubtı toltırıw ushın neshe qatlam kerek?",
+              "uz": "Birinchi qatlamda 6 × 3 = 18 ta kub bor. 36 ta kubni to‘ldirish uchun necha qatlam kerak?",
+              "ru": "В нижнем слое 6 × 3 = 18 кубиков. Сколько таких слоёв нужно для объёма 36?"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 36 / (6 × 3) = 2"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-CUBOID",
+            "version": "1.0.0",
+            "initialParams": {
+              "length": 6,
+              "width": 3,
+              "height": 2,
+              "unit": "cm"
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tiykarǵı qaǵıyda: Belgisiz qırdı tabıw formulaları",
+              "uz": "Asosiy qoida: Noma’lum qirrani topish formulalari",
+              "ru": "Главное правило: формулы неизвестного ребра"
+            },
+            "prompt": {
+              "kaa": "Kólemdi belgili eki qırdıń kóbeymesine (ultan maydanına) bólsek, úshinshi qır shıǵadı.",
+              "uz": "Hajmni ma’lum ikki qirra ko‘paytmasiga (asos yuziga) bo‘lsak, uchinchi qirra chiqadi.",
+              "ru": "Чтобы найти неизвестное ребро, разделите объём на произведение двух известных рёбер."
+            },
+            "companionSpeech": {
+              "kaa": "Qaysı qır kerek bolsa, qalǵan ekewin astına bóliwshi etip qoyamız. Qırlar > 0 bolıwı shárt!",
+              "uz": "Qaysi qirra kerak bo‘lsa, qolgan ikkitasini maxrajga qo‘yamiz. Qirralar > 0 bo‘lishi shart!",
+              "ru": "Любое неизвестное ребро равно частному объёма и произведения двух других рёбер (> 0)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = V / (a × b)",
+              "a = V / (b × h)",
+              "b = V / (a × h)"
+            ],
+            "rulesLatex": [
+              "a > 0, b > 0, h > 0"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 432,
+              "a": 8,
+              "b": 6
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 1: Kólem 480 cm³ bolǵan qutınıń uzınlıǵı",
+              "uz": "Misol 1: Hajmi 480 cm³ qutining bo‘yini topish",
+              "ru": "Пример 1: Нахождение длины при V = 480 cm³"
+            },
+            "prompt": {
+              "kaa": "Qutınıń kólemi 480 cm³, eni 8 cm, biyikligi 5 cm. Uzınlıqtı (a) tabıń.",
+              "uz": "Qutining hajmi 480 cm³, eni 8 cm, balandligi 5 cm. Bo‘yini (a) toping.",
+              "ru": "Объём коробки 480 cm³, ширина 8 cm, высота 5 cm. Найдите длину (a)."
+            },
+            "companionSpeech": {
+              "kaa": "Aldı menen 8 × 5 = 40 cm² maydandı tabamız, keyin 480 ÷ 40 bólemiz.",
+              "uz": "Avval 8 × 5 = 40 cm² yuzni topamiz, so‘ng 480 ÷ 40 ni bo‘lamiz.",
+              "ru": "Сначала умножим 8 × 5 = 40 cm², затем 480 разделим на 40."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "a = 480 / (8 × 5) = 12"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 480,
+              "a": 8,
+              "b": 5
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "b × h = 8 × 5 = 40",
+              "explanation": {
+                "kaa": "Belgili eki qırdıń kóbeymesi 40 cm².",
+                "uz": "Ma’lum ikki qirra ko‘paytmasi 40 cm².",
+                "ru": "Произведение известных рёбер равно 40 cm²."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "a = 480 / 40 = 12",
+              "explanation": {
+                "kaa": "480 dı 40 qa bólip, uzınlıqtıń 12 cm ekenin alamız.",
+                "uz": "480 ni 40 ga bo‘lib, bo‘yi 12 cm ekanini topamiz.",
+                "ru": "Разделив 480 на 40, получаем длину 12 cm."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 2: Onlıq bólshekli ólshem (2,5 × 6)",
+              "uz": "Misol 2: O‘nli kasrli o‘lcham (2,5 × 6)",
+              "ru": "Пример 2: Десятичные измерения (2,5 × 6)"
+            },
+            "prompt": {
+              "kaa": "Kuboidtıń kólemi 127,5 cm³, uzınlıǵı 8,5 cm, eni 6 cm. Biyikligin tabıń.",
+              "uz": "Kuboidning hajmi 127,5 cm³, bo‘yi 8,5 cm, eni 6 cm. Balandligini toping.",
+              "ru": "Объём кубоида 127,5 cm³, длина 8,5 cm, ширина 6 cm. Найдите высоту."
+            },
+            "companionSpeech": {
+              "kaa": "8,5 × 6 = 51. Onlıq útir kóbeygende pútil sanǵa aylanıwı jumıstı jeńillestiredi!",
+              "uz": "8,5 × 6 = 51. O‘nli kasr ko‘payganda butun songa aylanishi hisobni osonlashtiradi!",
+              "ru": "Удобно: 8,5 × 6 = 51. Теперь делим 127,5 на 51!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 127,5 / (8,5 × 6) = 2,5"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 127.5,
+              "a": 8.5,
+              "b": 6
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "S = 8,5 × 6 = 51",
+              "explanation": {
+                "kaa": "Ultan maydanı: 8,5 × 6 = 51 cm².",
+                "uz": "Asos yuzi: 8,5 × 6 = 51 cm².",
+                "ru": "Площадь основания: 8,5 × 6 = 51 cm²."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "h = 127,5 / 51 = 2,5",
+              "explanation": {
+                "kaa": "Biyiklik h = 2,5 cm.",
+                "uz": "Balandlik h = 2,5 cm.",
+                "ru": "Высота h = 2,5 cm."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S07",
+          "order": 7,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 3: Ultan maydanı berilgende biyiklikti tabıw",
+              "uz": "Misol 3: Asos yuzi berilganda balandlikni topish",
+              "ru": "Пример 3: Высота по объёму и площади основания"
+            },
+            "prompt": {
+              "kaa": "Kuboidtıń ultan maydanı 85 cm², al kólemi 1020 cm³. Kuboidtıń biyikligin esaplań.",
+              "uz": "Kuboid asosining yuzi 85 cm², hajmi esa 1020 cm³. Kuboid balandligini hisoblang.",
+              "ru": "Площадь основания кубоида 85 cm², объём 1020 cm³. Найдите высоту кубоида."
+            },
+            "companionSpeech": {
+              "kaa": "Bul jerde a × b tayın túrde 85 cm² etip berilgen: V = S_ultan × h.",
+              "uz": "Bu yerda a × b tayyor holda 85 cm² qilib berilgan: V = S_asos × h.",
+              "ru": "Здесь произведение a × b уже дано как площадь 85 cm²: h = V ÷ S."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 1020 / 85 = 12"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 1020,
+              "a": 17,
+              "b": 5
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "V = S × h",
+              "explanation": {
+                "kaa": "Kólem = ultan maydanı × biyiklik.",
+                "uz": "Hajm = asos yuzi × balandlik.",
+                "ru": "Объём = площадь основания × высота."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "h = 1020 / 85 = 12",
+              "explanation": {
+                "kaa": "1020 ÷ 85 = 12 cm.",
+                "uz": "1020 ÷ 85 = 12 cm.",
+                "ru": "1020 ÷ 85 = 12 cm."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S08",
+          "order": 8,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ólshem birligi: dm³ hám m³ penen islew",
+              "uz": "O‘lchov birligi: dm³ va m³ bilan ishlash",
+              "ru": "Единицы измерения: работа с dm³ и m³"
+            },
+            "prompt": {
+              "kaa": "Úlken ıdıstıń kólemi 1620 m³, uzınlıǵı 18 m, eni 10 m. Biyikligi neshe metr?",
+              "uz": "Katta idishning hajmi 1620 m³, bo‘yi 18 m, eni 10 m. Balandligi necha metr?",
+              "ru": "Объём резервуара 1620 m³, длина 18 m, ширина 10 m. Какова его высота?"
+            },
+            "companionSpeech": {
+              "kaa": "Metr kubtı m² qa bólsek, metr shıǵadı. Birlikler bárha birdey sistemada bolıwı tiyis!",
+              "uz": "Metr kubni m² ga bo‘lsak, metr chiqadi. Birliklar doimo mos bo‘lishi kerak!",
+              "ru": "При делении m³ на m² получаем метры (m)."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 1620 / (18 × 10) = 9"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "m",
+              "V": 1620,
+              "a": 18,
+              "b": 10
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv izertlew: Birdey kólem, ózgergen qırlar",
+              "uz": "Interaktiv tadqiqot: Bir xil hajm, o‘zgargan qirralar",
+              "ru": "Интерактивное исследование: изменяем рёбра"
+            },
+            "prompt": {
+              "kaa": "Modelde V = 432 cm³ saqlanǵanda a hám b ózgerse, c qalay ózgeredi? Qosımsha túrde a = 0 yamasa b = 0 qoyıp nólge bóliw qorǵawın tekseriń.",
+              "uz": "Modelda V = 432 cm³ saqlanganda a va b o‘zgarsa, c qanday o‘zgaradi? Shuningdek, a = 0 qo‘yib nolga bo‘lish himoyasini tekshiring.",
+              "ru": "Как изменится третье ребро при V = 432 cm³, если поменять a и b? Попробуйте также ввести 0."
+            },
+            "companionSpeech": {
+              "kaa": "Slayderdi jıljıtıń: a úlkeyse c kishireyedi — bul keri proporcional baylanıs!",
+              "uz": "Slayderni suring: a kattalashsa c kichrayadi — bu teskari proporsional bog‘lanish!",
+              "ru": "Чем больше площадь основания a × b при постоянном V, тем меньше высота c!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "c = V / (a × b)"
+            ],
+            "rulesLatex": [
+              "a > 0, b > 0"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 432,
+              "a": 8,
+              "b": 6,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S10",
+          "order": 10,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tipik qáte: Bir qırǵa ǵana bóliw yamasa bóliwden aldın qosıw",
+              "uz": "Keng tarqalgan xato: Faqat bitta qirraga bo‘lish",
+              "ru": "Типичная ошибка: забыли перемножить два ребра"
+            },
+            "prompt": {
+              "kaa": "V = 240 cm³, a = 8 cm, b = 5 cm bolsa, h ≠ 240 ÷ (8 + 5)! Tuwrısı: 240 ÷ (8 × 5) = 6 cm.",
+              "uz": "V = 240 cm³, a = 8 cm, b = 5 cm bo‘lsa, h ≠ 240 ÷ (8 + 5)! To‘g‘risi: 240 ÷ (8 × 5) = 6 cm.",
+              "ru": "При V = 240 cm³, a = 8 cm, b = 5 cm нельзя делить на (8 + 5)! Верно: 240 ÷ (8 × 5) = 6 cm."
+            },
+            "companionSpeech": {
+              "kaa": "Eki qırdı qosıp emes, kóbeytip ultan maydanın tabıw shárt!",
+              "uz": "Ikki qirrani qo‘shib emas, ko‘paytirib asos yuzini topish shart!",
+              "ru": "Запомните: основание — это произведение a × b, а не сумма a + b!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 240 / (8 × 5) = 6"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 240,
+              "a": 8,
+              "b": 5
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S11",
+          "order": 11,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kesindili sxema menen salıstırıw: Kólem bólekleri",
+              "uz": "Kesmali sxema bilan solishtirish: Hajm qismlari",
+              "ru": "Ленточная модель: разбиение объёма"
+            },
+            "prompt": {
+              "kaa": "900 cm³ kólemli qutı 5 teń qatlamǵa bólingen. Hár bir qatlamnıń kólemi (ultan maydanı × 1 cm) neshe cm³?",
+              "uz": "900 cm³ hajmli quti 5 ta teng qatlamga bo‘lingan. Har bir qatlamning hajmi necha cm³?",
+              "ru": "Коробка объёмом 900 cm³ разделена на 5 равных слоёв. Каков объём одного слоя?"
+            },
+            "companionSpeech": {
+              "kaa": "900 ÷ 5 = 180 cm³ — bir qatlamnıń kólemi!",
+              "uz": "900 ÷ 5 = 180 cm³ — bitta qatlamning hajmi!",
+              "ru": "Один слой вмещает 900 ÷ 5 = 180 cm³."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "S = 900 / 5 = 180"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "5 qatlamnıń ulıwma kólemi",
+                "uz": "5 ta qatlamning umumiy hajmi",
+                "ru": "Общий объём 5 слоёв"
+              },
+              "unit": {
+                "kaa": "cm³",
+                "uz": "cm³",
+                "ru": "cm³"
+              },
+              "bars": [
+                {
+                  "label": {
+                    "kaa": "900 cm³",
+                    "uz": "900 cm³",
+                    "ru": "900 cm³"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "180",
+                        "uz": "180",
+                        "ru": "180"
+                      },
+                      "value": 180,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "180",
+                        "uz": "180",
+                        "ru": "180"
+                      },
+                      "value": 180,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "180",
+                        "uz": "180",
+                        "ru": "180"
+                      },
+                      "value": 180,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "180",
+                        "uz": "180",
+                        "ru": "180"
+                      },
+                      "value": 180,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "?",
+                        "uz": "?",
+                        "ru": "?"
+                      },
+                      "value": 180,
+                      "unknown": true,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "braces": [
+                {
+                  "barIndex": 0,
+                  "fromIndex": 0,
+                  "toIndex": 4,
+                  "position": "top",
+                  "label": {
+                    "kaa": "Jámi 900 cm³",
+                    "uz": "Jami 900 cm³",
+                    "ru": "Всего 900 cm³"
+                  }
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S12",
+          "order": 12,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalı shınıǵıw 1: Belgisiz eni (b)",
+              "uz": "Bosqichli mashq 1: Noma’lum eni (b)",
+              "ru": "Пошаговая практика 1: неизвестная ширина"
+            },
+            "prompt": {
+              "kaa": "Kuboidtıń kólemi 540 cm³, uzınlıǵı 15 cm, biyikligi 6 cm. Eni b nı esaplań.",
+              "uz": "Kuboidning hajmi 540 cm³, bo‘yi 15 cm, balandligi 6 cm. Eni b ni hisoblang.",
+              "ru": "Объём кубоида 540 cm³, длина 15 cm, высота 6 cm. Найдите ширину b."
+            },
+            "companionSpeech": {
+              "kaa": "Kórsetilgen qádemlerdi ashıp juwabıńızdı tekseriń.",
+              "uz": "Ko‘rsatilgan qadamlarni ochib javobingizni tekshiring.",
+              "ru": "Откройте шаги решения и сверьте ответ."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "b = 540 / (15 × 6) = 6"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 540,
+              "a": 15,
+              "b": 6
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "15 × 6 = 90",
+              "explanation": {
+                "kaa": "Uzınlıq penen biyiklik kóbeymesi 90 cm².",
+                "uz": "Bo‘y va balandlik ko‘paytmasi 90 cm².",
+                "ru": "Произведение длины и высоты равно 90 cm²."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "b = 540 / 90 = 6",
+              "explanation": {
+                "kaa": "Eni b = 6 cm.",
+                "uz": "Eni b = 6 cm.",
+                "ru": "Ширина b = 6 cm."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalı shınıǵıw 2: Birlik aylandırıw (ℓ → cm³)",
+              "uz": "Bosqichli mashq 2: Birlik aylantirish (ℓ → cm³)",
+              "ru": "Пошаговая практика 2: перевод литров в cm³"
+            },
+            "prompt": {
+              "kaa": "Idıstıń sıyımlılıǵı 4,2 litr (4200 cm³). Ultanı 35 cm × 20 cm bolsa, biyikligi neshe cm?",
+              "uz": "Idishning sig‘imi 4,2 litr (4200 cm³). Asosi 35 cm × 20 cm bo‘lsa, balandligi necha cm?",
+              "ru": "Вместимость сосуда 4,2 литра (4200 cm³), основание 35 cm × 20 cm. Найдите высоту в cm."
+            },
+            "companionSpeech": {
+              "kaa": "1 litr = 1000 cm³! Sonlıqtan 4,2 × 1000 = 4200 cm³ qılıp alamız.",
+              "uz": "1 litr = 1000 cm³! Shuning uchun 4,2 × 1000 = 4200 cm³ qilib olamiz.",
+              "ru": "1 литр = 1000 cm³, поэтому сначала переводим 4,2 ℓ в 4200 cm³!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 4200 / (35 × 20) = 6"
+            ],
+            "rulesLatex": [
+              "1 ℓ = 1000 cm³"
+            ]
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 4200,
+              "a": 35,
+              "b": 20
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "V = 4,2 × 1000 = 4200",
+              "explanation": {
+                "kaa": "Litrdi cm³ ke aylandırdıq.",
+                "uz": "Litrni cm³ ga aylantirdik.",
+                "ru": "Перевели литры в cm³."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "h = 4200 / 700 = 6",
+              "explanation": {
+                "kaa": "35 × 20 = 700, 4200 ÷ 700 = 6 cm.",
+                "uz": "35 × 20 = 700, 4200 ÷ 700 = 6 cm.",
+                "ru": "35 × 20 = 700, 4200 ÷ 700 = 6 cm."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe tekseriw 1: Kuboid qırın tabıw",
+              "uz": "Mustaqil tekshiruv 1: Kuboid qirrasini topish",
+              "ru": "Самостоятельная проверка 1"
+            },
+            "prompt": {
+              "kaa": "Tómendegi eki máseleni esaplań hám sanlı juwaptı kiritiń.",
+              "uz": "Quyidagi ikkita masalani hisoblab sonli javobni kiriting.",
+              "ru": "Решите две задачи и введите числовые ответы."
+            },
+            "companionSpeech": {
+              "kaa": "Hár bir máseleni V ÷ (a × b) formulası menen tekseriń!",
+              "uz": "Har bir masalani V ÷ (a × b) formulasi bilan tekshiring!",
+              "ru": "Проверьте каждую задачу по формуле V ÷ (a × b)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = V / (a × b)"
+            ],
+            "rulesLatex": []
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) V = 672 cm³, a = 12 cm, b = 7 cm. Biyikligi h neshe cm?",
+                "uz": "1) V = 672 cm³, a = 12 cm, b = 7 cm. Balandligi h necha cm?",
+                "ru": "1) V = 672 cm³, a = 12 cm, b = 7 cm. Найдите высоту h (cm)."
+              },
+              "expectedAnswer": 8,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 12 × 7 = 84, 672 ÷ 84 = 8 cm.",
+                "uz": "To‘g‘ri! 12 × 7 = 84, 672 ÷ 84 = 8 cm.",
+                "ru": "Верно! 672 ÷ (12 × 7) = 8 cm."
+              },
+              "feedbackHint": {
+                "kaa": "672 nı (12 × 7) = 84 ke bóliń.",
+                "uz": "672 ni (12 × 7) = 84 ga bo‘ling.",
+                "ru": "Разделите 672 на 84."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Ultan maydanı 45 dm², kólemi 540 dm³. Biyikligi neshe dm?",
+                "uz": "2) Asos yuzi 45 dm², hajmi 540 dm³. Balandligi necha dm?",
+                "ru": "2) Площадь основания 45 dm², объём 540 dm³. Найдите высоту (dm)."
+              },
+              "expectedAnswer": 12,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 540 ÷ 45 = 12 dm.",
+                "uz": "Barakalla! 540 ÷ 45 = 12 dm.",
+                "ru": "Отлично! 540 ÷ 45 = 12 dm."
+              },
+              "feedbackHint": {
+                "kaa": "540 ÷ 45 esaplań.",
+                "uz": "540 ÷ 45 ni hisoblang.",
+                "ru": "Вычислите 540 ÷ 45."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe tekseriw 2: Qaysı ólshem durıs?",
+              "uz": "Mustaqil tekshiruv 2: Qaysi o‘lcham to‘g‘ri?",
+              "ru": "Самостоятельная проверка 2"
+            },
+            "prompt": {
+              "kaa": "Kólemi 180 cm³, uzınlıǵı 9 cm hám eni 4 cm bolǵan kuboidtıń biyikligin tańlań.",
+              "uz": "Hajmi 180 cm³, bo‘yi 9 cm va eni 4 cm bo‘lgan kuboidning balandligini tanlang.",
+              "ru": "Выберите высоту кубоида объёмом 180 cm³ с длиной 9 cm и шириной 4 cm."
+            },
+            "companionSpeech": {
+              "kaa": "9 × 4 = 36. Endi 180 nı 36 ǵa bóliń!",
+              "uz": "9 × 4 = 36. Endi 180 ni 36 ga bo‘ling!",
+              "ru": "9 × 4 = 36, осталось 180 разделить на 36!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [],
+            "rulesLatex": []
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "h = 180 ÷ (9 × 4) = ?",
+                "uz": "h = 180 ÷ (9 × 4) = ?",
+                "ru": "h = 180 ÷ (9 × 4) = ?"
+              },
+              "options": [
+                {
+                  "kaa": "4 cm",
+                  "uz": "4 cm",
+                  "ru": "4 cm"
+                },
+                {
+                  "kaa": "5 cm",
+                  "uz": "5 cm",
+                  "ru": "5 cm"
+                },
+                {
+                  "kaa": "6 cm",
+                  "uz": "6 cm",
+                  "ru": "6 cm"
+                },
+                {
+                  "kaa": "20 cm",
+                  "uz": "20 cm",
+                  "ru": "20 cm"
+                }
+              ],
+              "feedbackCorrect": {
+                "kaa": "Tuwrı! 180 ÷ 36 = 5 cm.",
+                "uz": "To‘g‘ri! 180 ÷ 36 = 5 cm.",
+                "ru": "Верно! 180 ÷ 36 = 5 cm."
+              },
+              "feedbackHint": {
+                "kaa": "36 × 5 = 180 ekenin tekseriń.",
+                "uz": "36 × 5 = 180 ekanini tekshiring.",
+                "ru": "Проверьте 36 × 5."
+              },
+              "expectedAnswer": 1
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S16",
+          "order": 16,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Bólshekli kólemdegi qır (1000 ÷ 24 ≈ 41,67)",
+              "uz": "Kasrli o‘lchamda qirra (1000 ÷ 24 ≈ 41,67)",
+              "ru": "Дробный результат (1000 ÷ 24 ≈ 41,67)"
+            },
+            "prompt": {
+              "kaa": "Kólemi 1000 cm³, eni 6 cm, uzınlıǵı 4 cm bolǵan ıdıstıń anıq hám juwaqlanǵan biyikligin salıstırıń.",
+              "uz": "Hajmi 1000 cm³, eni 6 cm, bo‘yi 4 cm idishning aniq va taqribiy balandligini solishtiring.",
+              "ru": "Сравните точное (=) и приближённое (≈) значения при V = 1000 cm³, a = 6 cm, b = 4 cm."
+            },
+            "companionSpeech": {
+              "kaa": "1000 ÷ 24 = 41 2/3 cm — bul anıq (=), al 41,67 cm — juwaqlanǵan (≈) mánis!",
+              "uz": "1000 ÷ 24 = 41 2/3 cm — bu aniq (=), 41,67 cm esa taqribiy (≈) qiymat!",
+              "ru": "1000 ÷ 24 = 41 2/3 (точно =), а 41,67 — приближённо (≈)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 1000 / (6 × 4) = 125 / 3"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 1000,
+              "a": 6,
+              "b": 4
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S17",
+          "order": 17,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Laboratoriya: Qutı joybarlaw (V = 720 cm³)",
+              "uz": "Laboratoriya: Quti loyihalash (V = 720 cm³)",
+              "ru": "Лаборатория: проектирование коробки (720 cm³)"
+            },
+            "prompt": {
+              "kaa": "Modelde V = 720 cm³ qoyıp, úsh túrli (a, b, h) jupın tabıń.",
+              "uz": "Modelda V = 720 cm³ qo‘yib, uchta turli (a, b, h) uchligini toping.",
+              "ru": "Установите V = 720 cm³ и подберите три разных набора (a, b, h)."
+            },
+            "companionSpeech": {
+              "kaa": "Mısalı: 12×10×6 = 720, 15×8×6 = 720, 10×9×8 = 720!",
+              "uz": "Masalan: 12×10×6 = 720, 15×8×6 = 720, 10×9×8 = 720!",
+              "ru": "Например: 12×10×6, 15×8×6 или 10×9×8!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "720 = 12 × 10 × 6"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 720,
+              "a": 12,
+              "b": 10
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S18",
+          "order": 18,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ámeliy másele: Eki bólekli jıynaq qutısı",
+              "uz": "Amaliy masala: Ikki bo‘lakli yig‘ma quti",
+              "ru": "Прикладная задача: составная коробка"
+            },
+            "prompt": {
+              "kaa": "Úlken qutınıń kólemi 1440 cm³, uzınlıǵı 16 cm, eni 9 cm. Biyikliginiń yarımına shekem bólek jaylastırılsa, ol neshe cm boladı?",
+              "uz": "Katta qutining hajmi 1440 cm³, bo‘yi 16 cm, eni 9 cm. Balandligining yarmigacha bo‘lak joylansa, u necha cm bo‘ladi?",
+              "ru": "Объём коробки 1440 cm³, длина 16 cm, ширина 9 cm. Чему равна половина высоты?"
+            },
+            "companionSpeech": {
+              "kaa": "Birinshi tolıq biyiklikti tabamız: 1440 ÷ (16 × 9) = 10 cm, keyin 10 ÷ 2 = 5 cm.",
+              "uz": "Avval to‘liq balandlikni topamiz: 1440 ÷ (16 × 9) = 10 cm, so‘ng 10 ÷ 2 = 5 cm.",
+              "ru": "Сначала найдём полную высоту: 1440 ÷ 144 = 10 cm, затем половину: 5 cm."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = 1440 / (16 × 9) = 10"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-CUBOID",
+            "version": "1.0.0",
+            "initialParams": {
+              "length": 16,
+              "width": 9,
+              "height": 10,
+              "unit": "cm"
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S19",
+          "order": 19,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Platforma quralları menen baylanıs",
+              "uz": "Platforma vositalari bilan bog‘lanish",
+              "ru": "Связь с инструментами платформы"
+            },
+            "prompt": {
+              "kaa": "Tómendegi qurallar arqalı maydan, 3D kuboid hám ólshem birliklerin doskada izertleń.",
+              "uz": "Quyidagi vositalar orqali yuz, 3D kuboid va o‘lchov birliklarini doskada o‘rganing.",
+              "ru": "Изучите площадь грани, 3D-кубоид и единицы измерения с помощью инструментов."
+            },
+            "companionSpeech": {
+              "kaa": "KAALab hám KAAQural sabaqtan tikkeley ashıladı, qaytıwda barlıq juwaplarıńız saqlanadı!",
+              "uz": "KAALab va KAAQural darsdan to‘g‘ridan-to‘g‘ri ochiladi, qaytganda barcha javoblaringiz saqlanadi!",
+              "ru": "При возврате из инструментов ваш слайд и состояние модели сохранятся!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "V = S × h"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-CUBOID",
+            "version": "1.0.0",
+            "initialParams": {
+              "length": 8,
+              "width": 6,
+              "height": 9,
+              "unit": "cm"
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-073",
+              "availability": "active",
+              "label": {
+                "kaa": "Tuwrı tórtmúyeshlik maydanı",
+                "uz": "To‘g‘ri to‘rtburchak yuzi",
+                "ru": "Площадь прямоугольника"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_modal",
+              "resourceId": "QR-023",
+              "availability": "active",
+              "label": {
+                "kaa": "3D kuboid quralı",
+                "uz": "3D kuboid vositasi",
+                "ru": "3D-инструмент кубоида"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_modal",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": {
+                "kaa": "Ólshemler konverteri",
+                "uz": "O‘lchovlar konverteri",
+                "ru": "Конвертер единиц"
+              }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-VOL-REVERSE",
+              "availability": "active",
+              "label": {
+                "kaa": "Doskaǵa shıǵarıw",
+                "uz": "Doskaga chiqarish",
+                "ru": "На электронную доску"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S20",
+          "order": 20,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Shıǵıw tekseriwi: Kuboidtıń qırı",
+              "uz": "Chiqish nazorati: Kuboid qirrasi",
+              "ru": "Итоговая проверка: ребро кубоида"
+            },
+            "prompt": {
+              "kaa": "Sabaqtı juwmaqlaw ushın aqırǵı máseleni sheshiń hám modelde tekseriń.",
+              "uz": "Darsni yakunlash uchun oxirgi masalani yeching va modelda tekshiring.",
+              "ru": "Решите итоговую задачу и проверьте её на 3D-модели."
+            },
+            "companionSpeech": {
+              "kaa": "V = 960 cm³, a = 12 cm, h = 10 cm bolsa, b = 960 ÷ (12 × 10)!",
+              "uz": "V = 960 cm³, a = 12 cm, h = 10 cm bo‘lsa, b = 960 ÷ (12 × 10)!",
+              "ru": "При V = 960 cm³, a = 12 cm, h = 10 cm вычислите 960 ÷ 120!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "b = 960 / (12 × 10) = 8"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 960,
+              "a": 12,
+              "b": 10
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "exit1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Eni b neshe cm?",
+                "uz": "Eni b necha cm?",
+                "ru": "Ширина b (cm)?"
+              },
+              "expectedAnswer": 8,
+              "feedbackCorrect": {
+                "kaa": "Keregi de sol! b = 8 cm.",
+                "uz": "Aynan shunday! b = 8 cm.",
+                "ru": "Точно! b = 8 cm."
+              },
+              "feedbackHint": {
+                "kaa": "960 ÷ 120 = ?",
+                "uz": "960 ÷ 120 = ?",
+                "ru": "960 ÷ 120 = ?"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S21",
+          "order": 21,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq: Belgisiz qırdı tabıw algoritmi",
+              "uz": "Xulosa: Noma’lum qirrani topish algoritmi",
+              "ru": "Итоги: алгоритм нахождения ребра"
+            },
+            "prompt": {
+              "kaa": "1) Ólshem birliklerin sáykeslestiriń. 2) Belgili eki qırdı kóbeytiń (yamasa S_ultan alıń). 3) Kólemdi sol kóbeymege bóliń.",
+              "uz": "1) Birliklarni moslang. 2) Ma’lum ikki qirrani ko‘paytiring (yoki S_asos oling). 3) Hajmni shu ko‘paytmaga bo‘ling.",
+              "ru": "1) Согласуйте единицы. 2) Перемножьте два известных ребра. 3) Разделите V на произведение."
+            },
+            "companionSpeech": {
+              "kaa": "Júdá jaqsı! Kelesi sabaqta kubtıń qırın √S hám ∛V arqalı tabıwdı úyrenemiz.",
+              "uz": "Juda yaxshi! Keyingi darsda kubning qirrasini √S va ∛V orqali topishni o‘rganamiz.",
+              "ru": "Отлично! На следующем уроке найдём ребро куба через √S и ∛V."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "h = V / (a × b)",
+              "h = V / S"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-VOL-REVERSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_edge_dims",
+              "unit": "cm",
+              "V": 432,
+              "a": 8,
+              "b": 6
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        },
+        {
+          "slideId": "G06-P02-C08-P029-S22",
+          "order": 22,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              29,
+              34
+            ],
+            "pdfPages1Based": [
+              33,
+              38
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úy tapsırması hám óz betinshe izertlew",
+              "uz": "Uy vazifasi va mustaqil tadqiqot",
+              "ru": "Домашнее задание"
+            },
+            "prompt": {
+              "kaa": "Úydegi bir qutınıń uzınlıǵı, eni hám biyikligin ólshep kólemin esaplań, soń bir ólshemdi jasırip modelde keri esaplap kóriń.",
+              "uz": "Uydagi bir qutining bo‘yi, eni va balandligini o‘lchab hajmini hisoblang, so‘ng bir o‘lchamni yashirib modelda teskari tekshiring.",
+              "ru": "Измерьте домашнюю коробку, вычислите объём и проверьте обратный расчёт ребра в модели."
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi sabaqta kóriskenshe! Ólshemlerde santimetr menen metrdi aralastırıp jibermeń.",
+              "uz": "Keyingi darsda ko‘rishguncha! O‘lchamlarda santimetr bilan metrni aralashtirib yubormang.",
+              "ru": "До следующего урока! Следите за совпадением единиц измерения."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "V = a × b × h"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-CUBOID",
+            "version": "1.0.0",
+            "initialParams": {
+              "length": 10,
+              "width": 5,
+              "height": 4,
+              "unit": "cm"
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa modeldegi ólshemlerdi ózgertip nátiyjeni tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga modeldagi o‘lchamlarni o‘zgartirib natijani tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся изменять размеры в модели и проверять результат."
+          },
+          "expectedStudentAction": {
+            "kaa": "Ólshemlerdi ózgertedi, formulanı túsindiredi hám juwaptı tekseredi.",
+            "uz": "O‘lchamlarni o‘zgartiradi, formulani tushuntiradi va javobni tekshiradi.",
+            "ru": "Изменяет параметры, объясняет формулу и проверяет ответ."
+          }
+        }
+      ]
+    }
+  ]
+}

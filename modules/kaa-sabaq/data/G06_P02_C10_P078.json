@@ -1,0 +1,2148 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C10",
+  "chapterTitles": {
+    "kaa": "Keńisliktegi deneler hám olardıń jayılmaları",
+    "uz": "Fazoviy jismlar va ularning yoyilmalari",
+    "ru": "Пространственные фигуры и их развёртки"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C10-P078",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C10",
+      "topicOrder": 2,
+      "titles": {
+        "kaa": "Keńisliktegi denelerdi úsh ólshemli noqatlı ketekshede sızıw",
+        "uz": "Uch o‘lchamli panjarada fazoviy jismlarni chizish",
+        "ru": "Построение пространственных фигур на трёхмерной сетке"
+      },
+      "printedPages": [
+        78,
+        81
+      ],
+      "pdfPages1Based": [
+        82,
+        85
+      ],
+      "pdfPages0Based": [
+        81,
+        84
+      ],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Izometrik (úsh ólshemli noqatlı) ketekshede 3 baǵıt boyınsha kub, kuboid, prizma hám piramida sızıw",
+          "Kórinetuǵın qırlar (tutas sızıq) penen kórinbeytuǵın artqı qırlardı (úzilisli sızıq) ajıratıw",
+          "Jasalǵan sızılmadan uzınlıq, eni, biyiklikti hám birlik kublar sanın anıqlaw"
+        ],
+        "uz": [
+          "Izometrik (uch o‘lchamli nuqtali) panjarada 3 yo‘nalish bo‘yicha kub, kuboid, prizma va piramida chizish",
+          "Ko‘rinadigan qirralar (tutash chiziq) va ko‘rinmas orqa qirralarni (shtrix chiziq) ajratish",
+          "Chizilgan shakldan uzunlik, eni, balandlik va birlik kublar sonini aniqlash"
+        ],
+        "ru": [
+          "Строить кубы, кубоиды, призмы и пирамиды на изометрической точечной сетке по трём осям",
+          "Различать видимые (сплошные) и невидимые (пунктирные) рёбра на чертеже",
+          "Определять измерения и число единичных кубов по изометрическому рисунку"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C10-P078-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tegislikte 3D dene súwretin qalay sızamız?",
+              "uz": "Tekislikda 3D jism rasmini qanday chizamiz?",
+              "ru": "Как нарисовать 3D-фигуру на плоскости?"
+            },
+            "prompt": {
+              "kaa": "Úsh ólshemli noqatlı (izometrik) ketekshede 3 × 2 × 2 kuboid sızıw ushın qaysı úsh baǵıtta sızamız?",
+              "uz": "Uch o‘lchamli nuqtali (izometrik) panjarada 3 × 2 × 2 kuboid chizish uchun qaysi uch yo‘nalishda chizamiz?",
+              "ru": "По каким трём направлениям строятся рёбра кубоида 3 × 2 × 2 на изометрической сетке?"
+            },
+            "companionSpeech": {
+              "kaa": "Noqatlı ketekshede tik (90°) hám eki qıya (30°/150°) baǵıtlar teń qádemli kósherler beredi!",
+              "uz": "Nuqtali panjarada tik (90°) va ikki qiya (30°/150°) yo‘nalishlar teng qadamli o‘qlar beradi!",
+              "ru": "На изометрической сетке вертикаль (90°) и две диагонали (30°/150°) задают единые шаги по трём осям!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 / 12 = 1 / 3"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 11,
+              "rows": 9,
+              "targetDimensions": [
+                3,
+                2,
+                2
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Esletpe: Birlik kublar hám 3 kórinis (Joqarıdan, Aldınan, Qaptaldan)",
+              "uz": "Eslatma: Birlik kublar va 3 ko‘rinish",
+              "ru": "Три проекции: сверху, спереди и сбоку"
+            },
+            "prompt": {
+              "kaa": "3D deneni túrli tárepten qaraǵanda (joqarıdan, aldınan, qaptaldan) 2D kvadratlı proekciya payda boladı.",
+              "uz": "3D jismga turli tomondan qaraganda (yuqoridan, oldindan, yondan) 2D kvadratli proyeksiya hosil bo‘ladi.",
+              "ru": "Взгляды сверху, спереди и сбоку дают три плоские проекции."
+            },
+            "companionSpeech": {
+              "kaa": "Aldıńǵı 3 bólikti (3D ↔ Joqarıdan/Aldınan/Qaptaldan) salıstırıp kóriń!",
+              "uz": "3D ko‘rinishni Yuqoridan / Oldindan / Yondan ko‘rinishlar bilan solishtiring!",
+              "ru": "Сравните 3D-фигуру с тремя её ортогональными видами!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "2 × 2 × 2 = 8"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-UNIT-CUBES",
+            "version": "1.0.0",
+            "initialParams": {
+              "voxels": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "unit": "unit",
+              "showOrthographicViews": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qarama-qarsı qırlar paralel hám teń!",
+              "uz": "Qarama-qarshi qirralar parallel va teng!",
+              "ru": "Параллельные рёбра равны и параллельны!"
+            },
+            "prompt": {
+              "kaa": "Kuboidtıń 12 qırı úsh toparǵa bólinedi: 4 uzınlıq (a), 4 eni (b), 4 biyiklik (h). Hár topar bir-birine paralel!",
+              "uz": "Kuboidning 12 qirrasi uch guruhga bo‘linadi: 4 bo‘y (a), 4 en (b), 4 balandlik (h). Har bir guruh o‘zaro parallel!",
+              "ru": "12 рёбер кубоида делятся на 3 четвёрки параллельных отрезков (4/12 = 1/3 на каждое направление)!"
+            },
+            "companionSpeech": {
+              "kaa": "Ketekshede «Qádem · 1/4 → 4/4» túymesin basıp, ultan, tik qırlar hám tóbeniń qalay sızılıwın baqlań!",
+              "uz": "Panjarada «Chizmani ko‘rsatish · 1/4 → 4/4» tugmasini bosib, chizish bosqichlarini kuzating!",
+              "ru": "Нажимайте кнопку шагов 1/4 → 4/4 на изометрической сетке!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 / 12 = 1 / 3"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 10,
+              "rows": 8,
+              "targetDimensions": [
+                4,
+                2,
+                2
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Izometrik ketekshede sızıwdıń 4 qádemi",
+              "uz": "Izometrik panjarada chizishning 4 qadami",
+              "ru": "4 шага изометрического построения"
+            },
+            "prompt": {
+              "kaa": "1) Tómengi úsh jaq/qırdı (ultan) sızıń. 2) 4 tik qırdı h birdey biyiklikke kóteriń. 3) Joqarǵı tóbeni tutastırıń. 4) Ishki kórinbeytuǵın úsh qırdı úzilisli (punktr) etip qaldırıń yamasa óshiriń.",
+              "uz": "1) Pastki asos qirralarini chizing. 2) 4 ta tik qirrani h balandlikka ko‘taring. 3) Yuqori qirralarni tutashtiring. 4) Ko‘rinmas 3 qirrani shtrix qilib belgilang.",
+              "ru": "1) Нижнее основание. 2) 4 вертикальных ребра. 3) Верхняя грань. 4) Выделение видимых и пунктирных рёбер."
+            },
+            "companionSpeech": {
+              "kaa": "Kórinetuǵın qırlar sanı 9 (9/12 = 3/4), al ishki kórinbeytuǵın qırlar sanı 3 (3/12 = 1/4)!",
+              "uz": "Ko‘rinadigan qirralar soni 9 ta (9/12 = 3/4), ko‘rinmas qirralar 3 ta (3/4 dan qolgan 1/4)!",
+              "ru": "В кубоиде обычно 9/12 = 3/4 рёбер видны, а 3/12 = 1/4 скрыты!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "9 / 12 = 3 / 4",
+              "3 / 12 = 1 / 4"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-SOLID-NETS",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "explorer",
+              "solid": "cuboid",
+              "a": 4,
+              "b": 3,
+              "h": 3,
+              "fold": 1
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 1: 3×3×3 kubtı izometrik ketekshede sızıw",
+              "uz": "Misol 1: 3×3×3 kubni izometrik panjarada chizish",
+              "ru": "Пример 1: Построение куба 3 × 3 × 3 на сетке"
+            },
+            "prompt": {
+              "kaa": "Qırı 3 birlik bolǵan kubtı sızıw ushın hár bir baǵıtta neshe aralıqtı (noqatlar arasındaǵı qádemdi) sanań?",
+              "uz": "Qirrasi 3 birlik bo‘lgan kubni chizish uchun har bir yo‘nalishda nechta oraliq sanaymiz?",
+              "ru": "Сколько шагов между точками нужно отложить по каждой оси для куба 3 × 3 × 3?"
+            },
+            "companionSpeech": {
+              "kaa": "3 noqat emes, 3 ARALÍQ (4 noqat!) sanaw kerek — kóp oqıwshı qátelesetuǵın noqat tap usı!",
+              "uz": "3 ta nuqta emas, 3 ta ORALIQ (4 ta nuqta!) sanash kerak — eng ko‘p uchraydigan xato shu!",
+              "ru": "Откладываем 3 промежутка (это 4 точки на каждой стороне)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3 × 3 × 3 = 27"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 10,
+              "rows": 9,
+              "targetDimensions": [
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "a = b = h = 3",
+              "explanation": {
+                "kaa": "Úsh baǵıttıń bárinde 3 birlik qádem bar.",
+                "uz": "Uchala yo‘nalishda ham 3 birlik qadam bor.",
+                "ru": "По всем трём осям откладываем 3 отрезка."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "V = 3 × 3 × 3 = 27",
+              "explanation": {
+                "kaa": "Bul kubta 27 birlik kub jaylasadı.",
+                "uz": "Bu kubda 27 ta birlik kub joylashadi.",
+                "ru": "Объём равен 27 единичным кубикам."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 2: Kuboidtıń yarım sızılmasın juwmaqlaw (4 × 2 × 3)",
+              "uz": "Misol 2: Kuboidning yarim chizmasini yakunlash (4 × 2 × 3)",
+              "ru": "Пример 2: Завершение чертежа кубоида 4 × 2 × 3"
+            },
+            "prompt": {
+              "kaa": "Aldıńǵı bettiń uzınlıǵı 4, biyikligi 3, qaptalı 2 birlik bolsa, artqı qırlar qaysı noqatlarǵa baradı?",
+              "uz": "Oldingi yoqning bo‘yi 4, balandligi 3, yoni 2 birlik bo‘lsa, orqa qirralar qaysi nuqtalarga boradi?",
+              "ru": "Завершите рёбра кубоида 4 × 2 × 3, используя параллельный перенос отрезков."
+            },
+            "companionSpeech": {
+              "kaa": "Qarama-qarsı tóbeden de dál solay 2 birlik oń-joqarıǵa hám 4 birlik shep-joqarıǵa jıljıymız!",
+              "uz": "Qarama-qarshi uchdan ham xuddi shunday 2 birlik o‘ng-yuqoriga va 4 birlik chap-yuqoriga suramiz!",
+              "ru": "От каждой передней вершины сдвигаемся на те же 2 единицы вдоль глубины!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 × 2 × 3 = 24"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 11,
+              "rows": 9,
+              "targetDimensions": [
+                4,
+                2,
+                3
+              ]
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "a = 4, b = 2, h = 3",
+              "explanation": {
+                "kaa": "Ólshemler 4, 2 hám 3 birlik.",
+                "uz": "O‘lchamlar 4, 2 va 3 birlik.",
+                "ru": "Размеры: 4, 2 и 3."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "24 / 12 = 2",
+              "explanation": {
+                "kaa": "Úsh baǵıttaǵı qırlar paralel sızıladı.",
+                "uz": "Uch yo‘nalishdagi qirralar parallel chiziladi.",
+                "ru": "Все параллельные рёбра равны."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S07",
+          "order": 7,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mısal 3: Úshmúyeshli prizma hám piramidanı noqatlı ketekshede sızıw",
+              "uz": "Misol 3: Uchburchakli prizma va piramidani chizish",
+              "ru": "Пример 3: Призма и пирамида на сетке"
+            },
+            "prompt": {
+              "kaa": "Piramidanı sızıwda ultan tórtmúyeshliginiń orayınan tik joqarıǵa tóbe noqatın belgilep, ultannıń 4 tóbesine tutastıramız!",
+              "uz": "Piramidani chizishda asos to‘rtburchagi markazidan tik yuqoriga uch nuqtasini belgilab, asosning 4 uchiga tutashtiramiz!",
+              "ru": "Для пирамиды выбираем вершину над центром основания и соединяем её с 4 углами."
+            },
+            "companionSpeech": {
+              "kaa": "Artqı ultan qırları hám artqı qaptal qırı sızılmada úzilisli sızıq (punktr) penen kórsetiledi!",
+              "uz": "Orqa asos qirralari va orqa yon qirra chizmada shtrix chiziq bilan ko‘rsatiladi!",
+              "ru": "Невидимые задние рёбра рисуем пунктиром!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "5 + 5 - 8 = 2"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-SOLID-NETS",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "explorer",
+              "solid": "rect_pyramid",
+              "a": 5,
+              "h": 7,
+              "fold": 1
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S08",
+          "order": 8,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalshaq (L-kórinisli) birlik kublardı sızıw",
+              "uz": "Pog‘onali (L-shaklli) birlik kublarni chizish",
+              "ru": "Построение составного тела из кубиков"
+            },
+            "prompt": {
+              "kaa": "L-kórinisli 6 birlik kubtan quralǵan deneniń úsh proekciyasın (joqarıdan, aldınan, qaptaldan) baqlań.",
+              "uz": "L-shaklli 6 ta birlik kubdan tuzilgan jismning uch proyeksiyasini (yuqoridan, oldindan, yondan) kuzating.",
+              "ru": "Рассмотрите 3 ортогональные проекции фигуры из 6 кубиков."
+            },
+            "companionSpeech": {
+              "kaa": "Qatlam slayderin hám «Aylantırıw» túymesin basıp, jasıl hám kók kórinislerdi tekseriń!",
+              "uz": "«Aylantirish» tugmasini bosib, har tomondan ko‘rinishni tekshiring!",
+              "ru": "Поворачивайте фигуру и проверяйте виды сверху, спереди и сбоку!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "6 / 1 = 6"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-UNIT-CUBES",
+            "version": "1.0.0",
+            "initialParams": {
+              "voxels": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              "unit": "unit",
+              "showOrthographicViews": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv laboratoriya: Izometrik kuboid 5 × 3 × 2",
+              "uz": "Interaktiv laboratoriya: Izometrik kuboid 5 × 3 × 2",
+              "ru": "Интерактивное построение кубоида 5 × 3 × 2"
+            },
+            "prompt": {
+              "kaa": "Izometrik ketekshede 1/4 → 4/4 sızıw qádemlerin basıp kóriń hám qırlar sanın salıstırıń.",
+              "uz": "Izometrik panjarada 1/4 → 4/4 chizish qadamlarini bosib ko‘ring va qirralar sonini solishtiring.",
+              "ru": "Пройдите все 4 шага построения и повращайте сетку."
+            },
+            "companionSpeech": {
+              "kaa": "1-qádem: ultannıń 4 qırı. 2-qádem: 4 tik qır. 3-qádem: tóbe 4 qırı. 4-qádem: tolıq 3D kuboid!",
+              "uz": "1-qadam: asos 4 qirra. 2-qadam: 4 tik qirra. 3-qadam: tepa 4 qirra. 4-qadam: to‘liq 3D kuboid!",
+              "ru": "4 шага: основание → вертикали → крыша → объёмное тело!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "5 × 3 × 2 = 30"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 12,
+              "rows": 10,
+              "targetDimensions": [
+                5,
+                3,
+                2
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S10",
+          "order": 10,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tipik qáte: 3 birlik ornına 3 NOQAT sanaw!",
+              "uz": "Keng tarqalgan xato: 3 birlik o‘rniga 3 ta NUQTA sanash!",
+              "ru": "Типичная ошибка: считать точки вместо отрезков!"
+            },
+            "prompt": {
+              "kaa": "Eger bir qır 3 birlik uzınlıqta bolsa, ol 4 noqattan ótedi (aralıq = 3)! 3 noqat tek 2 birlikti beredi.",
+              "uz": "Agar bir qirra 3 birlik uzunlikda bo‘lsa, u 4 ta nuqtadan o‘tadi (oraliq = 3)! 3 ta nuqta faqat 2 birlikni beradi.",
+              "ru": "Длина 3 единицы — это 3 промежутка между 4 точками! 3 точки дают длину только 2."
+            },
+            "companionSpeech": {
+              "kaa": "Bárha noqatlar arasındaǵı KESINDILERDI sanań (noqat sanı − 1 = kesindi uzınlıǵı)!",
+              "uz": "Har doim nuqtalar orasidagi KESMALARNI sanang (nuqtalar soni − 1 = uzunlik)!",
+              "ru": "Всегда считайте интервалы между точками, а не сами точки!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 - 1 = 3"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 8,
+              "rows": 8,
+              "targetDimensions": [
+                3,
+                2,
+                1
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S11",
+          "order": 11,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tipik qáte 2: Tik qırlardı hár túrli qıya etip sızıw",
+              "uz": "Keng tarqalgan xato 2: Tik qirralarni turlicha og‘ishda chizish",
+              "ru": "Типичная ошибка 2: непараллельные рёбра"
+            },
+            "prompt": {
+              "kaa": "Kuboidtıń barlıq 4 tik qırı bir-birine paralel (dál vertikal) hám birdey uzınlıqta bolıwı kerek, bolmasa «qıysıq» dene shıǵadı.",
+              "uz": "Kuboidning barcha 4 ta tik qirrasi o‘zaro parallel (vertikal) va teng uzunlikda bo‘lishi kerak.",
+              "ru": "Все 4 вертикальных ребра кубоида должны быть строго вертикальными и равными."
+            },
+            "companionSpeech": {
+              "kaa": "Ketekshedegi vertikal noqat qatarınan shıqpasta sızıń!",
+              "uz": "Panjaradagi vertikal nuqta chizig‘idan chiqmay chizing!",
+              "ru": "Ведите линию строго по вертикальному ряду точек сетки!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "6 + 8 - 12 = 2"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 9,
+              "rows": 8,
+              "targetDimensions": [
+                2,
+                2,
+                4
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S12",
+          "order": 12,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalı shınıǵıw 1: Ketekshedegi kuboidtıń kólemi",
+              "uz": "Bosqichli mashq 1: Panjaradagi kuboid hajmi",
+              "ru": "Пошаговая практика 1: объём по сетке"
+            },
+            "prompt": {
+              "kaa": "Sızılǵan kuboid uzınlıǵı 4 birlik, eni 3 birlik, biyikligi 2 birlik. Onı toltırıw ushın neshe birlik kub kerek?",
+              "uz": "Chizilgan kuboid bo‘yi 4 birlik, eni 3 birlik, balandligi 2 birlik. Uni to‘ldirish uchun nechta birlik kub kerak?",
+              "ru": "Размеры на сетке: 4, 3 и 2 единицы. Сколько единичных кубов его составят?"
+            },
+            "companionSpeech": {
+              "kaa": "Birinshi qatlam 4 × 3 = 12 kub. 2 qatlam = 24 birlik kub!",
+              "uz": "Birinchi qatlam 4 × 3 = 12 ta kub. 2 qatlam = 24 ta birlik kub!",
+              "ru": "12 кубиков в слое × 2 слоя = 24 кубика!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 × 3 × 2 = 24"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-UNIT-CUBES",
+            "version": "1.0.0",
+            "initialParams": {
+              "voxels": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "unit": "unit",
+              "showOrthographicViews": false
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "4 × 3 = 12",
+              "explanation": {
+                "kaa": "Ultan qatlamında 12 birlik kub bar.",
+                "uz": "Asos qatlamida 12 ta birlik kub bor.",
+                "ru": "В нижнем слое 12 кубиков."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "12 × 2 = 24",
+              "explanation": {
+                "kaa": "Jámi 24 birlik kub.",
+                "uz": "Jami 24 ta birlik kub.",
+                "ru": "Всего 24 единичных куба."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Baspalı shınıǵıw 2: Jasırın (kórinbeytuǵın) kublardı sanaw",
+              "uz": "Bosqichli mashq 2: Yashirin kublarni sanash",
+              "ru": "Пошаговая практика 2: невидимые кубики"
+            },
+            "prompt": {
+              "kaa": "3 × 3 × 2 kuboidta artqı-tómengi múyeshte neshe kub kózge kórinbey turadı? (18 jámi − sırtqı kórinetuǵınları).",
+              "uz": "3 × 3 × 2 kuboidda orqa-pastki burchakda nechta kub ko‘rinmay turadi?",
+              "ru": "Сколько кубиков полностью скрыто или частично не видно в сложенном теле 3 × 3 × 2?"
+            },
+            "companionSpeech": {
+              "kaa": "Qatlam slayderin 2 → 1 ge túsirip, tómengi artqı kublardı anıq kóriń!",
+              "uz": "Qatlam slayderini 2 → 1 ga tushirib, pastki orqa kublarni aniq ko‘ring!",
+              "ru": "Опустите слой с 2 до 1, чтобы увидеть нижние кубики изнутри!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3 × 3 × 2 = 18",
+              "1 / 18 = 1 / 18"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-UNIT-CUBES",
+            "version": "1.0.0",
+            "initialParams": {
+              "voxels": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ]
+              ],
+              "unit": "unit",
+              "showOrthographicViews": false
+            }
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "3 × 3 × 2 = 18",
+              "explanation": {
+                "kaa": "Jámi birlik kublar sanı 18.",
+                "uz": "Jami birlik kublar soni 18.",
+                "ru": "Всего 18 единичных кубов."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "9 / 18 = 1 / 2",
+              "explanation": {
+                "kaa": "Hár qatlamda jáminiń yarımı (9 kub) jaylasadı.",
+                "uz": "Har qatlamda jamining yarmi (9 kub) joylashadi.",
+                "ru": "В каждом слое ровно половина — 9 кубов."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe tekseriw 1: Izometrik ólshemler",
+              "uz": "Mustaqil tekshiruv 1: Izometrik o‘lchamlar",
+              "ru": "Самостоятельная проверка 1"
+            },
+            "prompt": {
+              "kaa": "Izometrik ketekshede sızılǵan kuboidlar boyınsha sorawlarǵa juwap beriń.",
+              "uz": "Izometrik panjarada chizilgan kuboidlar bo‘yicha savollarga javob bering.",
+              "ru": "Ответьте на вопросы по построению на 3D-сетке."
+            },
+            "companionSpeech": {
+              "kaa": "Noqattan keyingi aralıqlardı sanań!",
+              "uz": "Nuqtalar orasidagi oraliqlarni sanang!",
+              "ru": "Считайте шаги между соседними точками!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [],
+            "rulesLatex": []
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Qırı 4 birlik kub sızıw ushın ketekshede bir qırda neshe NOQAT belgilenedi?",
+                "uz": "1) Qirrasi 4 birlik kub chizish uchun bitta qirrada nechta NUQTA belgilanadi?",
+                "ru": "1) Через сколько ТОЧЕК сетки проходит ребро длиной 4 единицы?"
+              },
+              "expectedAnswer": 5,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 4 aralıq = 4 + 1 = 5 noqat.",
+                "uz": "To‘g‘ri! 4 oraliq = 4 + 1 = 5 nuqta.",
+                "ru": "Верно! 4 шага проходят через 5 точек."
+              },
+              "feedbackHint": {
+                "kaa": "Aralıq + 1 = noqat sanı.",
+                "uz": "Oraliq + 1 = nuqta soni.",
+                "ru": "Прибавьте 1 к числу шагов."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) 4 × 3 × 2 kuboidta jámi neshe qır sızıladı?",
+                "uz": "2) 4 × 3 × 2 kuboidda jami nechta qirra chiziladi?",
+                "ru": "2) Сколько всего рёбер нужно изобразить для полного каркаса кубоида?"
+              },
+              "expectedAnswer": 12,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 4 + 4 + 4 = 12 qır.",
+                "uz": "Barakalla! 4 + 4 + 4 = 12 qirra.",
+                "ru": "Отлично! Всего 12 рёбер."
+              },
+              "feedbackHint": {
+                "kaa": "Kuboidta neshe qır bar?",
+                "uz": "Kuboidda nechta qirra bor?",
+                "ru": "Сколько рёбер у любого кубоида?"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe tekseriw 2: Qaysı sızılma durıs piramida?",
+              "uz": "Mustaqil tekshiruv 2: Qaysi chizma to‘g‘ri piramida?",
+              "ru": "Самостоятельная проверка 2"
+            },
+            "prompt": {
+              "kaa": "Tórtmúyeshli piramidanı noqatlı ketekshede sızǵanda neshe úzilisli (kórinbeytuǵın) qır bolıwı múmkin?",
+              "uz": "To‘rtburchakli piramidani panjarada chizganda nechta ko‘rinmas qirra bo‘lishi mumkin?",
+              "ru": "Сколько невидимых (пунктирных) рёбер обычно рисуют у четырёхугольной пирамиды?"
+            },
+            "companionSpeech": {
+              "kaa": "Artqı ultannıń 2 qırı hám artqı 1 (yaki 0) qaptal qır kórinbey qaladı!",
+              "uz": "Orqa asosning 2 qirrasi va orqa 1 yon qirra ko‘rinmay qolishi mumkin!",
+              "ru": "Обычно 2 задних ребра основания и 1 заднее боковое ребро = 3!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [],
+            "rulesLatex": []
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Standart perspektivadaǵı piramida qırları:",
+                "uz": "Standart ko‘rinishdagi piramida qirralari:",
+                "ru": "Сколько всего рёбер у 4-уг. пирамиды (видимых + невидимых):"
+              },
+              "options": [
+                {
+                  "kaa": "6 qır",
+                  "uz": "6 qirra",
+                  "ru": "6 рёбер"
+                },
+                {
+                  "kaa": "8 qır (mısalı 5 kórinetuǵın + 3 úzilisli)",
+                  "uz": "8 qirra (5 ko‘rinadigan + 3 shtrix)",
+                  "ru": "8 рёбер (5 видимых + 3 пунктирных)"
+                },
+                {
+                  "kaa": "10 qır",
+                  "uz": "10 qirra",
+                  "ru": "10 рёбер"
+                },
+                {
+                  "kaa": "12 qır",
+                  "uz": "12 qirra",
+                  "ru": "12 рёбер"
+                }
+              ],
+              "feedbackCorrect": {
+                "kaa": "Tuwrı! Barlıǵı 8 qır (5 + 3).",
+                "uz": "To‘g‘ri! Jami 8 qirra (5 + 3).",
+                "ru": "Верно! Всего 8 рёбер."
+              },
+              "feedbackHint": {
+                "kaa": "4 ultan qırı + 4 qaptal qır = ?",
+                "uz": "4 asos qirrasi + 4 yon qirra = ?",
+                "ru": "4 в основании + 4 боковых."
+              },
+              "expectedAnswer": 1
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S16",
+          "order": 16,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ámeliy másele: 3 × 3 × 3 kubtan bólek alıp taslaw",
+              "uz": "Amaliy masala: 3 × 3 × 3 kubdan qism olib tashlash",
+              "ru": "Задача-вызов: тело с вырезом"
+            },
+            "prompt": {
+              "kaa": "3×3×3 kubtan tóbesindegi 1 múyesh kub (1×1×1) alıp taslandı. Qalǵan denede neshe birlik kub bar hám neshe % i qaldı?",
+              "uz": "3×3×3 kubdan tepadagi 1 ta burchak kub olib tashlandi. Qolgan jismda nechta birlik kub bor?",
+              "ru": "Из куба 3×3×3 удалили 1 угловой кубик. Сколько кубиков осталось?"
+            },
+            "companionSpeech": {
+              "kaa": "27 − 1 = 26 birlik kub! Bólshegi: 26/27 (≈ 96,30%)!",
+              "uz": "27 − 1 = 26 birlik kub! Ulushi: 26/27 (≈ 96,30%)!",
+              "ru": "Осталось 26 кубиков из 27 (26/27 ≈ 96,30%)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "27 - 1 = 26",
+              "26 / 27"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-UNIT-CUBES",
+            "version": "1.0.0",
+            "initialParams": {
+              "voxels": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              "unit": "unit",
+              "showOrthographicViews": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S17",
+          "order": 17,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Sızıw hám bólshek baylanısı: 2×2×3 prizmanıń sim uzınlıǵı",
+              "uz": "Chizma va sim uzunligi: 2×2×3 kuboid",
+              "ru": "Сумма длин всех рёбер 2 × 2 × 3"
+            },
+            "prompt": {
+              "kaa": "Ketekshedegi 2 × 2 × 3 kuboidtıń barlıq 12 qırınıń ulıwma uzınlıǵın tabıń.",
+              "uz": "Panjaradagi 2 × 2 × 3 kuboidning barcha 12 qirrasi umumiy uzunligini toping.",
+              "ru": "Найдите сумму длин всех 12 рёбер кубоида 2 × 2 × 3."
+            },
+            "companionSpeech": {
+              "kaa": "4 × (2 + 2 + 3) = 4 × 7 = 28 birlik!",
+              "uz": "4 × (2 + 2 + 3) = 4 × 7 = 28 birlik!",
+              "ru": "4 × (2 + 2 + 3) = 28 единиц!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 × (2 + 2 + 3) = 28"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 9,
+              "rows": 9,
+              "targetDimensions": [
+                2,
+                2,
+                3
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S18",
+          "order": 18,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ólshew hám aylantırıw: 3 × 2 × 4 kuboid proekciyası",
+              "uz": "O‘lchash va aylantirish: 3 × 2 × 4 kuboid proyeksiyasi",
+              "ru": "Поворот 3D-модели 3 × 2 × 4"
+            },
+            "prompt": {
+              "kaa": "Cuboid modelin kórip, onıń 3 proekciyasın (joqarıdan 3×2, aldınan 3×4, qaptaldan 2×4) salıstırıń.",
+              "uz": "Kuboid modelini ko‘rib, uning 3 ta proyeksiyasini (yuqoridan 3×2, oldindan 3×4, yondan 2×4) solishtiring.",
+              "ru": "Сравните три вида с разных сторон для кубоида 3 × 2 × 4."
+            },
+            "companionSpeech": {
+              "kaa": "Hár bir proekciya tuwrı tórtmúyeshlik beredi!",
+              "uz": "Har bir proyeksiya to‘g‘ri to‘rtburchak beradi!",
+              "ru": "Каждая грань проектируется в прямоугольник."
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3 × 2 = 6",
+              "3 × 4 = 12"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-CUBOID",
+            "version": "1.0.0",
+            "initialParams": {
+              "length": 3,
+              "width": 2,
+              "height": 4,
+              "unit": "cm"
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S19",
+          "order": 19,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Platforma quralları: Izometrik ketekshe hám 3D sızılmalar",
+              "uz": "Platforma vositalari: Izometrik panjara va 3D chizmalar",
+              "ru": "Инструменты: изометрическая сетка"
+            },
+            "prompt": {
+              "kaa": "KAAQural (QR-021, QR-023) hám KAALab (LAB-074) járdeminde 3D sızılmalardı úyreniń.",
+              "uz": "KAAQural va KAALab yordamida 3D chizmalarni o‘rganing.",
+              "ru": "Закрепите построение в 3D-инструментах."
+            },
+            "companionSpeech": {
+              "kaa": "Qaytıwda sabaq jaǵdayıńız saqlanadı!",
+              "uz": "Qaytishda dars holatingiz saqlanadi!",
+              "ru": "При возврате состояние урока сохраняется!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 / 12 = 1 / 3"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 10,
+              "rows": 8,
+              "targetDimensions": [
+                3,
+                2,
+                2
+              ]
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-074",
+              "availability": "active",
+              "label": {
+                "kaa": "Kvadrat hám bet maydanı",
+                "uz": "Kvadrat va sirt yuzi",
+                "ru": "Квадрат и поверхность"
+              }
+            },
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-062",
+              "availability": "active",
+              "label": {
+                "kaa": "Úshmúyeshlik jaqları",
+                "uz": "Uchburchak yoqlari",
+                "ru": "Треугольные грани"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_modal",
+              "resourceId": "QR-023",
+              "availability": "active",
+              "label": {
+                "kaa": "3D kuboid hám prizma",
+                "uz": "3D kuboid va prizma",
+                "ru": "3D-фигуры"
+              }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_modal",
+              "resourceId": "QR-024",
+              "availability": "active",
+              "label": {
+                "kaa": "Keńislik kesimleri",
+                "uz": "Fazoviy qatlamlar",
+                "ru": "Пространственные слои"
+              }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-SOLID-NETS",
+              "availability": "active",
+              "label": {
+                "kaa": "Jayılmanı doskaǵa",
+                "uz": "Yoyilmani doskaga",
+                "ru": "Развёртку на доску"
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S20",
+          "order": 20,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Shıǵıw tekseriwi: Izometrik ketekshedegi birlik kublar",
+              "uz": "Chiqish nazorati: Izometrik panjaradagi birlik kublar",
+              "ru": "Итоговая проверка: единичные кубики"
+            },
+            "prompt": {
+              "kaa": "Sızılǵan 3 × 2 × 2 kuboidta neshe birlik kub bar?",
+              "uz": "Chizilgan 3 × 2 × 2 kuboidda nechta birlik kub bor?",
+              "ru": "Сколько единичных кубов образуют кубоид 3 × 2 × 2?"
+            },
+            "companionSpeech": {
+              "kaa": "3 × 2 × 2 = 12 birlik kub!",
+              "uz": "3 × 2 × 2 = 12 birlik kub!",
+              "ru": "3 × 2 × 2 = 12 единичных кубов!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "3 × 2 × 2 = 12"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 10,
+              "rows": 8,
+              "targetDimensions": [
+                3,
+                2,
+                2
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "exit1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "3 × 2 × 2 kuboidta neshe birlik kub bar?",
+                "uz": "3 × 2 × 2 kuboidda nechta birlik kub bor?",
+                "ru": "Число кубиков в кубоиде 3 × 2 × 2?"
+              },
+              "expectedAnswer": 12,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 3 × 2 × 2 = 12.",
+                "uz": "To‘g‘ri! 3 × 2 × 2 = 12.",
+                "ru": "Верно! 12 кубиков."
+              },
+              "feedbackHint": {
+                "kaa": "3 × 2 × 2 esaplań.",
+                "uz": "3 × 2 × 2 ni hisoblang.",
+                "ru": "Перемножьте 3 × 2 × 2."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S21",
+          "order": 21,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq: 3D denelerdi izometrik sızıw",
+              "uz": "Xulosa: 3D jismlarni izometrik chizish",
+              "ru": "Итоги: изометрическое рисование"
+            },
+            "prompt": {
+              "kaa": "Úsh baǵıt (uzınlıq, eni, biyiklik), aralıq sanaw (noqat − 1) hám úzilisli kórinbeytuǵın qırlar 3D súwretti dál jetkeredi.",
+              "uz": "Uch yo‘nalish (bo‘y, en, balandlik), oraliq sanash va shtrix qirralar 3D rasmni aniq beradi.",
+              "ru": "Три оси, счёт шагов и пунктирные скрытые рёбра — основа 3D-черчения."
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi aqırǵı sabaqta 3D denelerdiń tegis JAYÍLMALARÍN ashıp-jıynawdı úyrenemiz!",
+              "uz": "Keyingi oxirgi darsda 3D jismlarning tekis YOYILMALARINI ochib-yig‘ishni o‘rganamiz!",
+              "ru": "На следующем уроке разберём развёртки всех 3D-фигур!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "9 / 12 = 3 / 4"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-ISO-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "cols": 10,
+              "rows": 8,
+              "targetDimensions": [
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C10-P078-S22",
+          "order": 22,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [
+              78,
+              81
+            ],
+            "pdfPages1Based": [
+              82,
+              85
+            ],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úy tapsırması: Ketekshege úsh deneni sızıw",
+              "uz": "Uy vazifasi: Panjaraga uchta jism chizish",
+              "ru": "Домашнее задание"
+            },
+            "prompt": {
+              "kaa": "Dápterge yamasa izometrik ketekshege 2×2×2 kub, 4×2×3 kuboid hám úshmúyeshli piramida sızıń.",
+              "uz": "Daftarga yoki izometrik panjaraga 2×2×2 kub, 4×2×3 kuboid va uchburchakli piramida chizing.",
+              "ru": "Начертите на сетке куб 2×2×2, кубоид 4×2×3 и пирамиду."
+            },
+            "companionSpeech": {
+              "kaa": "Úzilisli artqı qırlardı belgilewdi umıtpań!",
+              "uz": "Shtrix orqa qirralarni belgilashni unutmang!",
+              "ru": "Не забудьте отметить невидимые рёбра пунктиром!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": [
+              "4 × (2 + 2 + 2) = 24"
+            ],
+            "rulesLatex": []
+          },
+          "model": {
+            "modelId": "MOD-3D-CUBOID",
+            "version": "1.0.0",
+            "initialParams": {
+              "length": 4,
+              "width": 2,
+              "height": 3,
+              "unit": "cm"
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa jaqlar (J), tóbeler (T) hám qırlar (Q) sanın sanap Eyler formulasın (J + T − Q = 2) tekseriwdi usınıs etiń.",
+            "uz": "O‘quvchilarga yoqlar (J), uchlar (T) va qirralar (Q) sonini sanab Eyler formulasini (J + T − Q = 2) tekshirishni taklif qiling.",
+            "ru": "Предложите учащимся пересчитать грани, вершины и рёбра и проверить формулу Эйлера."
+          },
+          "expectedStudentAction": {
+            "kaa": "3D dene menen onıń jayılmasın salıstıradı hám ólshem qátelerin tekseredi.",
+            "uz": "3D jism bilan uning yoyilmasini solishtiradi va o‘lcham xatolarini tekshiradi.",
+            "ru": "Сопоставляет объёмное тело с его развёрткой и проверяет корректность параметров."
+          }
+        }
+      ]
+    }
+  ]
+}

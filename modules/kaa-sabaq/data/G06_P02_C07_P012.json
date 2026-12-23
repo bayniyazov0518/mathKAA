@@ -1,0 +1,1568 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C07",
+  "chapterTitles": {
+    "kaa": "Tezlik",
+    "uz": "Tezlik",
+    "ru": "Скорость"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C07-P012",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C07",
+      "topicOrder": 3,
+      "titles": {
+        "kaa": "Eki túrli tezliktegi háreketke baylanıslı tekstli máseleler",
+        "uz": "Ikki xil tezlikdagi harakatga doir matnli masalalar",
+        "ru": "Текстовые задачи на движение с двумя скоростями"
+      },
+      "printedPages": [12, 14],
+      "pdfPages1Based": [16, 18],
+      "pdfPages0Based": [15, 17],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Eki basqıshlı joldı kesindili (bar) model járdeminde bóleklerge ajıratıw: S = S₁ + S₂",
+          "Bólshek waqıt yamasa bólshek aralıq berilgende eki túrli tezlik penen máseleni sheshiw",
+          "Jámi aralıq yamasa qalǵan waqıt arqalı ekinshi basqıshtıń belgisiz tezligin tabıw"
+        ],
+        "uz": [
+          "Ikki bosqichli yo‘lni kesmali (bar) model yordamida bo‘laklarga ajratish: S = S₁ + S₂",
+          "Kasr vaqt yoki kasr masofa berilganda ikki xil tezlik bilan masalani yechish",
+          "Jami masofa yoki qolgan vaqt orqali ikkinchi bosqichning noma’lum tezligini topish"
+        ],
+        "ru": [
+          "Разбивать двухэтапный путь на участки с помощью ленточной модели: S = S₁ + S₂",
+          "Решать задачи с двумя скоростями при дробном времени или долях пути",
+          "Находить неизвестную скорость или время второго участка по общему итогу"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C07-P012-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eki túrli tezliktegi háreketke baylanıslı tekstli máseleler",
+              "uz": "Ikki xil tezlikdagi harakatga doir matnli masalalar",
+              "ru": "Текстовые задачи на движение с двумя скоростями"
+            },
+            "subheading": {
+              "kaa": "Sapar eki basqıshtan ibarat bolǵanda",
+              "uz": "Safar ikki bosqichdan iborat bo‘lganda",
+              "ru": "Когда маршрут состоит из двух участков"
+            },
+            "prompt": {
+              "kaa": "Real saparda transport tezligi joldıń bólegine qarap ózgeredi: qala ishinde ástenirek, trassada tezirek. Bunday máselelerdi kesindili sxema menen sheshemiz.",
+              "uz": "Haqiqiy safarda transport tezligi yo‘lning qismiga qarab o‘zgaradi: shaharda sekinroq, trassada tezroq. Bunday masalalarni kesmali sxema bilan yechamiz.",
+              "ru": "В реальной поездке скорость меняется: по городу медленнее, по шоссе быстрее. Разберём решение таких задач с помощью схемы."
+            },
+            "bullets": {
+              "kaa": [
+                "1-bólim + 2-bólim = Jámi aralıq (S = S₁ + S₂)",
+                "Hár bólim ushın óz aldına v, t, S formulası qollanıladı",
+                "Qalǵan aralıq: S₂ = S_jámi − S₁"
+              ],
+              "uz": [
+                "1-bo‘lak + 2-bo‘lak = Jami masofa (S = S₁ + S₂)",
+                "Har bir bo‘lak uchun alohida v, t, S formulasi qo‘llanadi",
+                "Qolgan masofa: S₂ = S_jami − S₁"
+              ],
+              "ru": [
+                "Участок 1 + Участок 2 = Весь путь (S = S₁ + S₂)",
+                "Для каждого этапа применяем свои v, t, S",
+                "Остаток пути: S₂ = S_общ − S₁"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kesindili modelde joldı eki bólekke bólsek, qaysı san belgisiz ekeni dárriw kórinedi!",
+              "uz": "Kesmali modelda yo‘lni ikki bo‘lakka bo‘lsak, qaysi son noma’lumligi darhol ko‘rinadi!",
+              "ru": "На ленточной схеме сразу видно, какой участок известен, а какой нужно найти!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = S₁ + S₂", "S₂ = S − S₁"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "Eki basqıshlı sapar sxeması", "uz": "Ikki bosqichli safar sxemasi", "ru": "Схема двухэтапного пути" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Jámi jol", "uz": "Jami yo‘l", "ru": "Весь путь" },
+                  "totalValue": 250,
+                  "segments": [
+                    { "label": { "kaa": "1-bólim (50 × 2)", "uz": "1-bo‘lak (50 × 2)", "ru": "Этап 1 (50 × 2)" }, "value": 100, "weight": 2, "tone": "blue" },
+                    { "label": { "kaa": "2-bólim (75 × 2)", "uz": "2-bo‘lak (75 × 2)", "ru": "Этап 2 (75 × 2)" }, "value": 150, "weight": 3, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eki tezlikli máselerde «eki túrli waqıt + eki túrli tezlik» bir sapardı quraytının túsindiriń.",
+            "uz": "Ikki tezlikli masalalarda ikki xil bosqich bitta safarni tashkil etishini tushuntiring.",
+            "ru": "Поясните, что путь состоит из последовательных этапов с разными скоростями."
+          },
+          "expectedStudentAction": {
+            "kaa": "Kesindili modelde 100 km + 150 km = 250 km bóliwdi kózden keshiredi.",
+            "uz": "Kesmali modelda 100 km + 150 km = 250 km bo‘linishini ko‘radi.",
+            "ru": "Знакомятся с разбиением маршрута на два участка."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq jaǵday: Qala hám trassa boylap sapar",
+              "uz": "Hayotiy vaziyat: Shahar va trassa bo‘ylab safar",
+              "ru": "Ситуация: Поездка по городу и по шоссе"
+            },
+            "prompt": {
+              "kaa": "Avtomobil qala ishinde 40 km/h tezlik penen 0,5 saat, al trassada 80 km/h tezlik penen 2 saat júrdi. Jámi qansha jol júrdi?",
+              "uz": "Avtomobil shahar ichida 40 km/h tezlik bilan 0,5 soat, trassada esa 80 km/h tezlik bilan 2 soat yurdi. Jami qancha yo‘l yurdi?",
+              "ru": "Автомобиль ехал 0,5 часа по городу со скоростью 40 км/ч и 2 часа по шоссе со скоростью 80 км/ч. Каков весь путь?"
+            },
+            "bullets": {
+              "kaa": [
+                "Tezliklerdi qosıp 40 + 80 = 120 dew QÁTE — waqıtlar bólek!",
+                "1-bólim: S₁ = 40 × 0,5 = 20 km",
+                "2-bólim: S₂ = 80 × 2 = 160 km; Jámi S = 20 + 160 = 180 km"
+              ],
+              "uz": [
+                "Tezliklarni qo‘shib 40 + 80 = 120 deyish XATO — vaqtlar alohida!",
+                "1-bo‘lak: S₁ = 40 × 0,5 = 20 km",
+                "2-bo‘lak: S₂ = 80 × 2 = 160 km; Jami S = 20 + 160 = 180 km"
+              ],
+              "ru": [
+                "Складывать скорости (40 + 80) НЕЛЬЗЯ — время на этапах разное!",
+                "Участок 1: S₁ = 40 × 0,5 = 20 км",
+                "Участок 2: S₂ = 80 × 2 = 160 км; Весь путь S = 20 + 160 = 180 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Hár bólek aralıqtı óz aldına esaplap, soń qosıw — eń isenimli jol!",
+              "uz": "Har bir bo‘lak masofasini alohida hisoblab, keyin qo‘shish — eng ishonchli yo‘l!",
+              "ru": "Сначала найдём S₁ и S₂ по отдельности, а потом сложим!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["40 × 0,5 = 20", "80 × 2 = 160", "20 + 160 = 180"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 20,
+              "t1": 0.5,
+              "d2": 160,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eki bólekli jolaqta (20 km hám 160 km) aralıqlardıń qosılıwın kórsetiń.",
+            "uz": "Ikki bo‘lakli yo‘lakda (20 km va 160 km) masofalar yig‘indisini ko‘rsating.",
+            "ru": "Покажите на двухцветной дорожке, как складываются участки 20 км и 160 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "1-bólim (20 km) hám 2-bólim (160 km) qosılıp 180 km bolıwın baqlaydı.",
+            "uz": "1-bo‘lak (20 km) va 2-bo‘lak (160 km) qo‘shilib 180 km bo‘lishini kuzatadi.",
+            "ru": "Наблюдают сложение участков: 20 + 160 = 180 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kesindili model: Bólshek aralıqlı sapar",
+              "uz": "Kesmali model: Kasr masofali safar",
+              "ru": "Ленточная модель: Доли пути и две скорости"
+            },
+            "prompt": {
+              "kaa": "240 km joldıń 1/3 bólegin poezd 80 km/h tezlikte, qalǵan bólegin 60 km/h tezlikte júrdi. Hár bólekke neshe saat ketti?",
+              "uz": "240 km yo‘lning 1/3 qismini poyezd 80 km/h tezlikda, qolgan qismini 60 km/h tezlikda yurdi. Har bir bo‘lakka necha soat ketdi?",
+              "ru": "1/3 пути в 240 км поезд шёл со скоростью 80 км/ч, а остаток — 60 км/ч. Сколько часов занял каждый этап?"
+            },
+            "bullets": {
+              "kaa": [
+                "1-bólek aralıǵı: S₁ = 1/3 × 240 = 80 km → t₁ = 80 ÷ 80 = 1 h",
+                "Qalǵan aralıq: S₂ = 240 − 80 = 160 km",
+                "2-bólek waqtı: t₂ = 160 ÷ 60 = 2 2/3 h (2 h 40 min)"
+              ],
+              "uz": [
+                "1-bo‘lak masofasi: S₁ = 1/3 × 240 = 80 km → t₁ = 80 ÷ 80 = 1 h",
+                "Qolgan masofa: S₂ = 240 − 80 = 160 km",
+                "2-bo‘lak vaqti: t₂ = 160 ÷ 60 = 2 2/3 h (2 h 40 min)"
+              ],
+              "ru": [
+                "Этап 1: S₁ = 1/3 × 240 = 80 км → t₁ = 80 ÷ 80 = 1 ч",
+                "Остаток пути: S₂ = 240 − 80 = 160 км",
+                "Время 2: t₂ = 160 ÷ 60 = 2 2/3 ч (2 ч 40 мин)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kesindili sxema joldı 3 teń úleske bólip, 80 km hám 160 km dı anıq kórsetedi!",
+              "uz": "Kesmali sxema yo‘lni 3 teng ulushga bo‘lib, 80 km va 160 km ni aniq ko‘rsatadi!",
+              "ru": "Схема делит 240 км на трети: сразу видны 80 км и 160 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["1/3 × 240 = 80", "160/60 = 2 2/3"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "240 km joldıń 1/3 hám 2/3 bólegi", "uz": "240 km yo‘lning 1/3 va 2/3 qismi", "ru": "1/3 и 2/3 пути в 240 км" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "240 km sapar", "uz": "240 km safar", "ru": "Путь 240 км" },
+                  "totalValue": 240,
+                  "segments": [
+                    { "label": { "kaa": "1/3 (80 km/h)", "uz": "1/3 (80 km/h)", "ru": "1/3 (80 км/ч)" }, "value": 80, "weight": 1, "tone": "blue" },
+                    { "label": { "kaa": "2/3 (60 km/h)", "uz": "2/3 (60 km/h)", "ru": "2/3 (60 км/ч)" }, "value": 160, "weight": 2, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "6-klass 1-bólimde úyrenilgen «bútenniń bólegin tabıw» bilimin tezlik penen biriktiriń.",
+            "uz": "6-sinf 1-qismda o‘rganilgan «butunning qismini topish» bilimini tezlik bilan birlashtiring.",
+            "ru": "Объедините нахождение дроби от числа с формулой времени t = S ÷ v."
+          },
+          "expectedStudentAction": {
+            "kaa": "S₁=80 km, S₂=160 km bóliwlerin hám t₂ = 2 2/3 h nátiyjesin tekseredi.",
+            "uz": "S₁=80 km, S₂=160 km bo‘linishini va t₂ = 2 2/3 h natijasini tekshiradi.",
+            "ru": "Проверяют деление пути и время 2 ч 40 мин."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Eki basqıshlı máseleni sheshiw algoritmi",
+              "uz": "Ikki bosqichli masalani yechish algoritmi",
+              "ru": "Алгоритм решения задач с двумя этапами"
+            },
+            "prompt": {
+              "kaa": "Qálegen eki tezlikli tekstli máseleni tómendegi 4 qádem menen kestelestiremiz:",
+              "uz": "Har qanday ikki tezlikli matnli masalani quyidagi 4 qadam bilan jadvallashtiramiz:",
+              "ru": "Любую задачу с двумя скоростями удобно решать по таблице из 4 шагов:"
+            },
+            "bullets": {
+              "kaa": [
+                "1) 1-bólim maǵlıwmatların jazıń (v₁, t₁, S₁) hám jetispegenin tabıń",
+                "2) Jámi joldan yamasa jámi waqıttan 2-bólim shamaların ajıratıń (S₂ = S − S₁, t₂ = t − t₁)",
+                "3) 2-bólim ushın formula qollanıń (v₂ = S₂ ÷ t₂, t₂ > 0)",
+                "4) Nátiyjeni S₁ + S₂ = S_jámi arqalı tekseriń"
+              ],
+              "uz": [
+                "1) 1-bo‘lak ma’lumotlarini yozing (v₁, t₁, S₁) va yetishmayotganini toping",
+                "2) Jami yo‘l yoki jami vaqtdan 2-bo‘lak kattaliklarini ajrating (S₂ = S − S₁, t₂ = t − t₁)",
+                "3) 2-bo‘lak uchun formulani qo‘llang (v₂ = S₂ ÷ t₂, t₂ > 0)",
+                "4) Natijani S₁ + S₂ = S_jami orqali tekshiring"
+              ],
+              "ru": [
+                "1) Запишите данные 1-го участка (v₁, t₁, S₁) и найдите неизвестное",
+                "2) Найдите остаток пути или времени для 2-го участка (S₂ = S − S₁)",
+                "3) Примените формулу для 2-го участка (v₂ = S₂ ÷ t₂, t₂ > 0)",
+                "4) Выполните проверку: S₁ + S₂ = S_общ"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "S₁ di tapqannan keyin qalǵan jol S₂ = S_jámi − S₁ ekenin umıtpań!",
+              "uz": "S₁ ni topgandan keyin qolgan yo‘l S₂ = S_jami − S₁ ekanini unutmang!",
+              "ru": "После первого участка всегда находите остаток S₂ = S − S₁!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v₁ × t₁ + v₂ × t₂", "S₂ = S − S₁"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_speed",
+              "unit": "km_h",
+              "S": 150,
+              "v": 75,
+              "t": 2,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eki bólim ushın formulalardı ayrıqsha jazıwdı talap etiń.",
+            "uz": "Ikki bo‘lak uchun formulalarni alohida yozishni talab qiling.",
+            "ru": "Требуйте оформлять решение этапа 1 и этапа 2 раздельно."
+          },
+          "expectedStudentAction": {
+            "kaa": "4 qádemli algoritmdi úshmúyeshlik modeli menen baylanıstıradı.",
+            "uz": "4 qadamli algoritmni uchburchak modeli bilan bog‘laydi.",
+            "ru": "Связывают 4 шага алгоритма с треугольником формул."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 1: Ekinshi bólim tezligin tabıw",
+              "uz": "Namuna masala 1: Ikkinchi bo‘lak tezligini topish",
+              "ru": "Пример 1: Поиск скорости второго участка"
+            },
+            "prompt": {
+              "kaa": "Sayaxatshı 270 km aralıqtı 4 saatta júrip ótiwi kerek edi. Dáslepki 2 saatta 60 km/h tezlikte júrdi. Qalǵan joldı waqtında jetiw ushın ol neshe km/h tezlikte júriwi kerek?",
+              "uz": "Sayohatchi 270 km masofani 4 soatda bosib o‘tishi kerak edi. Dastlabki 2 soatda 60 km/h tezlikda yurdi. Qolgan yo‘lni o‘z vaqtida bosish uchun tezligi necha km/h bo‘lishi kerak?",
+              "ru": "Путешественник должен преодолеть 270 км за 4 часа. Первые 2 часа он ехал со скоростью 60 км/ч. С какой скоростью нужно ехать оставшийся путь, чтобы успеть?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) 1-bólim aralıǵı: S₁ = 60 × 2 = 120 km",
+                "2) Qalǵan aralıq: S₂ = 270 − 120 = 150 km; Qalǵan waqıt: t₂ = 4 − 2 = 2 h",
+                "3) Ekinshi tezlik: v₂ = 150 ÷ 2 = 75 km/h"
+              ],
+              "uz": [
+                "1) 1-bo‘lak masofasi: S₁ = 60 × 2 = 120 km",
+                "2) Qolgan masofa: S₂ = 270 − 120 = 150 km; Qolgan vaqt: t₂ = 4 − 2 = 2 h",
+                "3) Ikkinchi tezlik: v₂ = 150 ÷ 2 = 75 km/h"
+              ],
+              "ru": [
+                "1) Пройденный путь: S₁ = 60 × 2 = 120 км",
+                "2) Остаток пути: S₂ = 270 − 120 = 150 км; Остаток времени: t₂ = 4 − 2 = 2 ч",
+                "3) Нужная скорость: v₂ = 150 ÷ 2 = 75 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "«Qádem ashıw» túymesi arqalı hár eki basqıshtıń qalay bólingenin tekseriń!",
+              "uz": "«Qadamni ochish» tugmasi orqali har ikki bosqich qanday ajratilganini tekshiring!",
+              "ru": "Откройте шаги: вычитание даёт 150 км и 2 часа для второго этапа!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["60 × 2 = 120", "270 − 120 = 150", "150/2 = 75"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "S₁ = 60 × 2 = 120",
+              "explanation": {
+                "kaa": "Dáslepki 2 saatta júrilgen aralıq = 120 km.",
+                "uz": "Dastlabki 2 soatda bosilgan masofa = 120 km.",
+                "ru": "За первые 2 часа пройдено S₁ = 120 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "S₂ = 270 − 120 = 150",
+              "explanation": {
+                "kaa": "Qalǵan aralıq = 150 km hám qalǵan waqıt = 4 − 2 = 2 saat.",
+                "uz": "Qolgan masofa = 150 km va qolgan vaqt = 4 − 2 = 2 soat.",
+                "ru": "Осталось проехать 150 км за 4 − 2 = 2 часа."
+              }
+            },
+            {
+              "stepId": "s3",
+              "mathLatex": "v₂ = 150/2 = 75",
+              "explanation": {
+                "kaa": "v₂ = 150 ÷ 2 = 75 km/h.",
+                "uz": "v₂ = 150 ÷ 2 = 75 km/h.",
+                "ru": "Искомая скорость v₂ = 150 ÷ 2 = 75 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Tek 270 ÷ 4 = 67,5 dep tabıwdıń ornına, 2-bólimniń óz waqtına bóliw kerek ekenin atap ótiń.",
+            "uz": "270 ÷ 4 emas, 2-bo‘lak masofasini uning o‘z vaqtiga bo‘lish kerakligini ta’kidlang.",
+            "ru": "Подчеркните, что скорость ищется именно для второго участка: 150 км за 2 часа."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 qádemdi ashıp, v₂ = 75 km/h nátiyjesin analizleydi.",
+            "uz": "3 qadamni ochib, v₂ = 75 km/h natijasini tahlil qiladi.",
+            "ru": "Разбирают все 3 шага и получают ответ 75 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 2: Bólshek waqıt hám aralıq",
+              "uz": "Namuna masala 2: Kasr vaqt va masofa",
+              "ru": "Пример 2: Дробное время на двух участках"
+            },
+            "prompt": {
+              "kaa": "Velosipedshi 2/3 saat dawamında 18 km/h tezlikte, keyin 3/4 saat dawamında 16 km/h tezlikte júrdi. Jámi neshe km júrdi?",
+              "uz": "Velosipedchi 2/3 soat davomida 18 km/h tezlikda, keyin 3/4 soat davomida 16 km/h tezlikda yurdi. Jami necha km yurdi?",
+              "ru": "Велосипедист ехал 2/3 часа со скоростью 18 км/ч, затем 3/4 часа со скоростью 16 км/ч. Каков общий путь?"
+            },
+            "bullets": {
+              "kaa": [
+                "S₁ = 18 × 2/3 = 12 km",
+                "S₂ = 16 × 3/4 = 12 km",
+                "Jámi S = 12 + 12 = 24 km"
+              ],
+              "uz": [
+                "S₁ = 18 × 2/3 = 12 km",
+                "S₂ = 16 × 3/4 = 12 km",
+                "Jami S = 12 + 12 = 24 km"
+              ],
+              "ru": [
+                "S₁ = 18 × 2/3 = 12 км",
+                "S₂ = 16 × 3/4 = 12 км",
+                "Общий путь S = 12 + 12 = 24 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "2/3 saat — sheksiz onlıq (0,666...), sonlıqtan bólshektiń ózi menen kóbeytiw eń anıq!",
+              "uz": "2/3 soat — cheksiz o‘nli kasr (0,666...), shuning uchun kasrning o‘zi bilan ko‘paytirish eng aniq!",
+              "ru": "Дробь 2/3 нельзя точно округлить десятичной — умножаем на обыкновенную дробь!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["18 × 2/3 = 12", "16 × 3/4 = 12", "12 + 12 = 24"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "18 × 2/3 = 12",
+              "explanation": {
+                "kaa": "18 ÷ 3 × 2 = 6 × 2 = 12 km (anıq).",
+                "uz": "18 ÷ 3 × 2 = 6 × 2 = 12 km (aniq).",
+                "ru": "18 ÷ 3 × 2 = 6 × 2 = 12 км (точно)."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "16 × 3/4 = 12",
+              "explanation": {
+                "kaa": "16 ÷ 4 × 3 = 4 × 3 = 12 km.",
+                "uz": "16 ÷ 4 × 3 = 4 × 3 = 12 km.",
+                "ru": "16 ÷ 4 × 3 = 4 × 3 = 12 км."
+              }
+            },
+            {
+              "stepId": "s3",
+              "mathLatex": "12 + 12 = 24",
+              "explanation": {
+                "kaa": "Jámi aralıq: 12 + 12 = 24 km (= anıq).",
+                "uz": "Jami masofa: 12 + 12 = 24 km (= aniq).",
+                "ru": "Итого путь равен точно 24 км."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "2/3 saattı 0,67 ge juwıqlamaǵanımızda 12 km anıq pútin san shıǵıwın kórsetiń.",
+            "uz": "2/3 soatni 0,67 ga yaxlitlamasak 12 km aniq butun son chiqishini ko‘rsating.",
+            "ru": "Обратите внимание: работа с обыкновенной дробью сохраняет точность ответа."
+          },
+          "expectedStudentAction": {
+            "kaa": "Bólshek penen kóbeytiw qádemlerin ashıp, 24 km juwabın tastıyıqlaydı.",
+            "uz": "Kasr bilan ko‘paytirish qadamlarini ochib, 24 km javobini tasdiqlaydi.",
+            "ru": "Вычисляют по шагам и получают точный ответ 24 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S07",
+          "order": 7,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qáte analizi: «Qalǵan joldıń yarımı» hám waqıttı aljastırıw",
+              "uz": "Xato tahlili: Qolgan yo‘l va vaqtni adashtirish",
+              "ru": "Разбор ошибки: Умножение скорости на общее время"
+            },
+            "prompt": {
+              "kaa": "Másele: Avtobus 3 saat 60 km/h, keyin 2 saat 80 km/h júrdi. Oqıwshı: (60 + 80) × (3 + 2) = 700 km dep esapladı. Nege bul qáte?",
+              "uz": "Masala: Avtobus 3 soat 60 km/h, keyin 2 soat 80 km/h yurdi. O‘quvchi: (60 + 80) × (3 + 2) = 700 km deb hisobladi. Nima uchun bu xato?",
+              "ru": "Задача: Автобус шёл 3 ч при 60 км/ч, затем 2 ч при 80 км/ч. Ученик написал: (60 + 80) × (3 + 2) = 700 км. Почему это неверно?"
+            },
+            "bullets": {
+              "kaa": [
+                "Oqıwshı eki tezlikti qosıp (140), jámi 5 saatqa kóbeytip jibergen",
+                "Shınında bir transportta bir waqıtta bir ǵana tezlik boladı!",
+                "Durıs sheshim: 60 × 3 + 80 × 2 = 180 + 160 = 340 km"
+              ],
+              "uz": [
+                "O‘quvchi ikki tezlikni qo‘shib (140), jami 5 soatga ko‘paytirib yuborgan",
+                "Aslida bitta transportda bir vaqtda faqat bitta tezlik bo‘ladi!",
+                "To‘g‘ri yechim: 60 × 3 + 80 × 2 = 180 + 160 = 340 km"
+              ],
+              "ru": [
+                "Ученик сложил две скорости (140) и умножил на всё время 5 ч",
+                "Но один автобус не едет с двумя скоростями одновременно!",
+                "Верно: 60 × 3 + 80 × 2 = 180 + 160 = 340 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Hár tezlik tek ózine tiyisli waqıtqa ǵana kóbeytiledi!",
+              "uz": "Har bir tezlik faqat o‘ziga tegishli vaqtga ko‘paytiriladi!",
+              "ru": "Каждую скорость умножаем только на время её участка!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["60 × 3 + 80 × 2 = 340"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "60 × 3 = 180",
+              "explanation": {
+                "kaa": "1-bólim: 60 km/h tek 3 saat dawam etti → 180 km.",
+                "uz": "1-bo‘lak: 60 km/h faqat 3 soat davom etdi → 180 km.",
+                "ru": "Участок 1: 60 км/ч длился 3 часа → 180 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "180 + 80 × 2 = 340",
+              "explanation": {
+                "kaa": "2-bólim: 80 × 2 = 160 km; Jámi 180 + 160 = 340 km (700 emes!).",
+                "uz": "2-bo‘lak: 80 × 2 = 160 km; Jami 180 + 160 = 340 km (700 emas!).",
+                "ru": "Участок 2: 80 × 2 = 160 км; Итого 340 км (а не 700!)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "«Bir deneniń izbe-iz tezlikleri qosılmaydı» qaǵıydasın «eki qarsı deneniń jaqınlasıw tezligi» menen shatastırmawdı eskertip ótiń.",
+            "uz": "«Bitta jismning ketma-ket tezliklari qo‘shilmaydi» qoidasini ikki jism harakati bilan adashtirmaslikni eslating.",
+            "ru": "Подчеркните разницу между одним телом на двух этапах и двумя разными телами."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qáteni túsindiredi hám 340 km durıs juwabın tabadı.",
+            "uz": "Xatoni tushuntiradi va 340 km to‘g‘ri javobini topadi.",
+            "ru": "Находят ошибку и подтверждают ответ 340 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S08",
+          "order": 8,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv kesindili model: Bólshek aralıqtı bólistiriw",
+              "uz": "Interaktiv kesmali model: Kasr masofani taqsimlash",
+              "ru": "Интерактивная схема: Распределение долей пути"
+            },
+            "prompt": {
+              "kaa": "Jámi 300 km aralıqtıń 2/5 bólegi 60 km/h tezlikte, qalǵanı 90 km/h tezlikte ótildi. Eki bólektiń waqıtların tabıń.",
+              "uz": "Jami 300 km masofaning 2/5 qismi 60 km/h tezlikda, qolgani 90 km/h tezlikda o‘tildi. Ikkala bo‘lakning vaqtlarini toping.",
+              "ru": "Из 300 км пути 2/5 пройдено при 60 км/ч, а остаток — при 90 км/ч. Найдите время каждого этапа."
+            },
+            "companionSpeech": {
+              "kaa": "Kesindili sxema 300 km dı 120 km + 180 km qa bólip kórsetip tur!",
+              "uz": "Kesmali sxema 300 km ni 120 km + 180 km ga bo‘lib ko‘rsatmoqda!",
+              "ru": "На схеме сразу видны части 120 км и 180 км — разделите на скорости!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["2/5 × 300 = 120", "300 − 120 = 180"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "300 km joldıń eki basqıshı", "uz": "300 km yo‘lning ikki bosqichi", "ru": "Два этапа пути 300 км" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Jámi jol", "uz": "Jami yo‘l", "ru": "Весь путь" },
+                  "totalValue": 300,
+                  "segments": [
+                    { "label": { "kaa": "2/5 bólegi (60 km/h)", "uz": "2/5 qismi (60 km/h)", "ru": "2/5 пути (60 км/ч)" }, "value": 120, "weight": 2, "tone": "blue" },
+                    { "label": { "kaa": "Qalǵanı 3/5 (90 km/h)", "uz": "Qolgani 3/5 (90 km/h)", "ru": "Остаток 3/5 (90 км/ч)" }, "value": 180, "weight": 3, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) 1-bólimge (120 km, 60 km/h) neshe saat ketti?",
+                "uz": "1) 1-bo‘lakka (120 km, 60 km/h) necha soat ketdi?",
+                "ru": "1) Сколько часов занял 1-й участок (120 км при 60 км/ч)?"
+              },
+              "expectedAnswer": 2,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 120 ÷ 60 = 2 saat.",
+                "uz": "To‘g‘ri! 120 ÷ 60 = 2 soat.",
+                "ru": "Верно! 120 ÷ 60 = 2 часа."
+              },
+              "feedbackHint": {
+                "kaa": "t₁ = 120 ÷ 60 esaplań.",
+                "uz": "t₁ = 120 ÷ 60 hisoblang.",
+                "ru": "Вычислите 120 ÷ 60."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Eki bólimge jámi neshe saat waqıt ketti?",
+                "uz": "2) Ikkala bo‘lakka jami necha soat vaqt ketdi?",
+                "ru": "2) Сколько всего часов заняла вся дорога?"
+              },
+              "expectedAnswer": 4,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! t₂ = 180 ÷ 90 = 2 h; Jámi 2 + 2 = 4 saat.",
+                "uz": "Barakalla! t₂ = 180 ÷ 90 = 2 h; Jami 2 + 2 = 4 soat.",
+                "ru": "Отлично! t₂ = 180 ÷ 90 = 2 ч; Итого 2 + 2 = 4 часа."
+              },
+              "feedbackHint": {
+                "kaa": "Aldın t₂ = 180 ÷ 90 = 2 h tabıń, soń t₁ + t₂ qosıń.",
+                "uz": "Avval t₂ = 180 ÷ 90 = 2 h toping, keyin t₁ + t₂ qo‘shing.",
+                "ru": "Сначала найдите t₂ = 180 ÷ 90 = 2 ч, затем сложите t₁ + t₂."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Kesindili model arqalı 2/5 + 3/5 = 1 bóliwdi kórsetiń.",
+            "uz": "Kesmali model orqali 2/5 + 3/5 = 1 bo‘linishini ko‘rsating.",
+            "ru": "Покажите на схеме, что 2/5 и 3/5 составляют весь путь 300 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "2 hám 4 juwapların kiritip tekseredi.",
+            "uz": "2 va 4 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 2 и 4."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S09",
+          "order": 9,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq másele: Dárya kemesi aǵıs boylap hám qarsı",
+              "uz": "Hayotiy masala: Daryo kemasi oqim bo‘ylab va qarshi",
+              "ru": "Практика: Катер по шоссе и грунтовой дороге"
+            },
+            "prompt": {
+              "kaa": "Avtomobil asfalt jolda 80 km/h tezlikte 1,5 saat, al topar jolda 45 km/h tezlikte 2 saat júrdi. Jámi neshe km júrdi?",
+              "uz": "Avtomobil asfalt yo‘lda 80 km/h tezlikda 1,5 soat, tuproq yo‘lda 45 km/h tezlikda 2 soat yurdi. Jami necha km yurdi?",
+              "ru": "Автомобиль ехал 1,5 ч по асфальту со скоростью 80 км/ч и 2 ч по просёлку при 45 км/ч. Каков весь путь?"
+            },
+            "companionSpeech": {
+              "kaa": "Asfalt bóleginde 80 × 1,5 = 120 km, topar jolda 45 × 2 = 90 km!",
+              "uz": "Asfalt qismida 80 × 1,5 = 120 km, tuproq yo‘lda 45 × 2 = 90 km!",
+              "ru": "Сложите длины двух участков дороги!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["80 × 1,5 + 45 × 2 = 210"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Avtomobil jámi neshe km jol bastı?",
+                "uz": "Avtomobil jami necha km yo‘l bosdi?",
+                "ru": "Сколько всего километров проехал автомобиль?"
+              },
+              "expectedAnswer": 210,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 120 + 90 = 210 km.",
+                "uz": "To‘g‘ri! 120 + 90 = 210 km.",
+                "ru": "Верно! 120 + 90 = 210 км."
+              },
+              "feedbackHint": {
+                "kaa": "80 × 1,5 = 120 hám 45 × 2 = 90 esaplap qosıń.",
+                "uz": "80 × 1,5 = 120 va 45 × 2 = 90 hisoblab qo‘shing.",
+                "ru": "Вычислите 80 × 1,5 = 120 и 45 × 2 = 90, затем сложите."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Onlıq waqıt 1,5 saattı esaplawda 80 + 40 = 120 mental usılın kórsetiń.",
+            "uz": "O‘nli vaqt 1,5 soatni hisoblashda 80 + 40 = 120 og‘zaki usulini ko‘rsating.",
+            "ru": "Покажите устный приём умножения 80 × 1,5 = 80 + 40 = 120."
+          },
+          "expectedStudentAction": {
+            "kaa": "210 juwabın kiritip tekseredi.",
+            "uz": "210 javobini kiritib tekshiradi.",
+            "ru": "Вводят ответ 210."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S10",
+          "order": 10,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Model arqalı tekseriw: Belgisiz waqıtlı eki basqısh",
+              "uz": "Model orqali tekshirish: Noma’lum vaqtli ikki bosqich",
+              "ru": "Исследование: Поиск времени на втором участке"
+            },
+            "prompt": {
+              "kaa": "Model jolaǵında jámi 290 km sapar kórsetilgen: dáslepki 140 km di 70 km/h penen 2 saatta ótti. Qalǵan 150 km dı 50 km/h penen neshe saatta ótedi?",
+              "uz": "Model yo‘lagida jami 290 km safar ko‘rsatilgan: dastlabki 140 km ni 70 km/h bilan 2 soatda o‘tdi. Qolgan 150 km ni 50 km/h bilan necha soatda o‘tadi?",
+              "ru": "На треке путь 290 км: первые 140 км пройдены за 2 ч (70 км/ч). За сколько часов пройдут оставшиеся 150 км со скоростью 50 км/ч?"
+            },
+            "bullets": {
+              "kaa": [
+                "1-bólim: 140 km ÷ 70 km/h = 2 saat",
+                "2-bólim: 150 km ÷ 50 km/h = 3 saat",
+                "Jámi sapar waqtı = 2 + 3 = 5 saat"
+              ],
+              "uz": [
+                "1-bo‘lak: 140 km ÷ 70 km/h = 2 soat",
+                "2-bo‘lak: 150 km ÷ 50 km/h = 3 soat",
+                "Jami safar vaqti = 2 + 3 = 5 soat"
+              ],
+              "ru": [
+                "Этап 1: 140 км ÷ 70 км/ч = 2 часа",
+                "Этап 2: 150 км ÷ 50 км/ч = 3 часа",
+                "Общее время = 2 + 3 = 5 часов"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Modeldegi 1-bólim (kók) hám 2-bólim (jasıl) kesimlerin salıstırıń!",
+              "uz": "Modeldagi 1-bo‘lak (ko‘k) va 2-bo‘lak (yashil) kesmalarni solishtiring!",
+              "ru": "Сравните синий и бирюзовый отрезки на модели движения!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["140/70 = 2", "150/50 = 3"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 140,
+              "t1": 2,
+              "d2": 150,
+              "t2": 3,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "t₁=0 yamasa t₂=0 qoyıw nólge bóliw qátesin beriwin sınap kórsetiń.",
+            "uz": "t₁=0 yoki t₂=0 qo‘yish nolga bo‘lish xatosini berishini sinab ko‘rsating.",
+            "ru": "Покажите проверку корректности: время этапа не может равняться 0 при ненулевом пути."
+          },
+          "expectedStudentAction": {
+            "kaa": "2 + 3 = 5 saat ekenin hám parameterlerdi ózgertiw múmkinligin sınaydı.",
+            "uz": "2 + 3 = 5 soat ekanini va parametrlarni o‘zgartirishni sinaydi.",
+            "ru": "Анализируют оба этапа на модели."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S11",
+          "order": 11,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 1: Jámi aralıq hám qalǵan jol",
+              "uz": "Mustaqil mashq 1: Jami masofa va qolgan yo‘l",
+              "ru": "Самостоятельная работа 1: Нахождение пути и скорости"
+            },
+            "prompt": {
+              "kaa": "Tómendegi eki máseleni kesindili sxema járdeminde sheshiń.",
+              "uz": "Quyidagi ikki masalani kesmali sxema yordamida yeching.",
+              "ru": "Решите две задачи на двухэтапное движение."
+            },
+            "companionSpeech": {
+              "kaa": "Hár bólekti izbe-iz esaplań: dáslep S₁, soń S₂!",
+              "uz": "Har bir bo‘lakni ketma-ket hisoblang: avval S₁, keyin S₂!",
+              "ru": "Сначала найдите первый участок, затем второй!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = S₁ + S₂"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Poezd 2 saat 70 km/h hám 3 saat 90 km/h tezlikte júrdi. Jámi aralıq neshe km?",
+                "uz": "1) Poyezd 2 soat 70 km/h va 3 soat 90 km/h tezlikda yurdi. Jami masofa necha km?",
+                "ru": "1) Поезд ехал 2 ч при 70 км/ч и 3 ч при 90 км/ч. Какой путь он прошёл (км)?"
+              },
+              "expectedAnswer": 410,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 140 + 270 = 410 km.",
+                "uz": "To‘g‘ri! 140 + 270 = 410 km.",
+                "ru": "Верно! 140 + 270 = 410 км."
+              },
+              "feedbackHint": {
+                "kaa": "70 × 2 = 140 hám 90 × 3 = 270.",
+                "uz": "70 × 2 = 140 va 90 × 3 = 270.",
+                "ru": "70 × 2 = 140 и 90 × 3 = 270."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) 320 km sapardıń dáslepki 3 saatında mashina 60 km/h júrdi. Qalǵan 2 saatta onıń tezligi neshe km/h bolıwı kerek?",
+                "uz": "2) 320 km safarning dastlabki 3 soatida mashina 60 km/h yurdi. Qolgan 2 soatda uning tezligi necha km/h bo‘lishi kerak?",
+                "ru": "2) Из 320 км за первые 3 часа проехали со скоростью 60 км/ч. С какой скоростью нужно ехать оставшиеся 2 часа (км/ч)?"
+              },
+              "expectedAnswer": 70,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 320 − 180 = 140 km; 140 ÷ 2 = 70 km/h.",
+                "uz": "Barakalla! 320 − 180 = 140 km; 140 ÷ 2 = 70 km/h.",
+                "ru": "Отлично! 320 − 180 = 140 км; 140 ÷ 2 = 70 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "Qalǵan jol: 320 − 180 = 140 km, keyin 2 ke bóliń.",
+                "uz": "Qolgan yo‘l: 320 − 180 = 140 km, keyin 2 ga bo‘ling.",
+                "ru": "Остаток 320 − 180 = 140 км разделите на 2 часа."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılar 2-tapsırmada S₁ = 180 di alıwdı umıtpawın tekseriń.",
+            "uz": "O‘quvchilar 2-topshiriqda S₁ = 180 ni ayirishni unutmasligini tekshiring.",
+            "ru": "Проверьте, что в 2-й задаче ученики нашли остаток 140 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "410 hám 70 juwapların kiritip tekseredi.",
+            "uz": "410 va 70 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят ответы 410 и 70."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S12",
+          "order": 12,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 2: Bólshek qatnaslı háreket",
+              "uz": "Mustaqil mashq 2: Kasr ulushli harakat",
+              "ru": "Самостоятельная работа 2: Задачи с дробями"
+            },
+            "prompt": {
+              "kaa": "Bólshek waqıt hám jol úleslerin esaplap anıq juwaplardı tabıń.",
+              "uz": "Kasr vaqt va yo‘l ulushlarini hisoblab aniq javoblarni toping.",
+              "ru": "Решите задачи с долями расстояния и времени."
+            },
+            "companionSpeech": {
+              "kaa": "180 km dıń 2/3 bólegi = 120 km, qalǵanı = 60 km!",
+              "uz": "180 km ning 2/3 qismi = 120 km, qolgani = 60 km!",
+              "ru": "Найдите 2/3 от 180 км и остаток!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["2/3 × 180 = 120"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) 180 km aralıqtıń 2/3 bólegin avtobus 60 km/h tezlikte, qalǵanın 30 km/h tezlikte ótti. Jámi neshe saat ketti?",
+                "uz": "1) 180 km masofaning 2/3 qismini avtobus 60 km/h tezlikda, qolganini 30 km/h tezlikda o‘tdi. Jami necha soat ketdi?",
+                "ru": "1) 2/3 пути в 180 км автобус шёл при 60 км/ч, остаток — при 30 км/ч. Сколько всего часов занял путь?"
+              },
+              "expectedAnswer": 4,
+              "feedbackCorrect": {
+                "kaa": "Durıs! t₁ = 120 ÷ 60 = 2 h; t₂ = 60 ÷ 30 = 2 h; Jámi 4 saat.",
+                "uz": "To‘g‘ri! t₁ = 120 ÷ 60 = 2 h; t₂ = 60 ÷ 30 = 2 h; Jami 4 soat.",
+                "ru": "Верно! 120 ÷ 60 = 2 ч и 60 ÷ 30 = 2 ч; итого 4 часа."
+              },
+              "feedbackHint": {
+                "kaa": "120 ÷ 60 = 2 hám 60 ÷ 30 = 2 esaplap qosıń.",
+                "uz": "120 ÷ 60 = 2 va 60 ÷ 30 = 2 hisoblab qo‘shing.",
+                "ru": "Найдите 120 ÷ 60 и 60 ÷ 30, затем сложите."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "S₁=120 hám S₂=60 bolǵanda hár bir bólimniń tezligine bólek bóliwdi tekseriń.",
+            "uz": "S₁=120 va S₂=60 bo‘lganda har bir bo‘lak tezligiga alohida bo‘lishni tekshiring.",
+            "ru": "Проверьте раздельное деление каждого участка на его скорость."
+          },
+          "expectedStudentAction": {
+            "kaa": "4 saat juwabın kiritip tekseredi.",
+            "uz": "4 soat javobini kiritib tekshiradi.",
+            "ru": "Вводят ответ 4."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S13",
+          "order": 13,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 3: Qansha waqıt tezirek jetemiz?",
+              "uz": "Namuna masala 3: Qancha vaqt tezroq yetamiz?",
+              "ru": "Пример 3: Сравнение времени на обратном пути"
+            },
+            "prompt": {
+              "kaa": "Avtomobil A dan B ǵa shekem (240 km) 60 km/h tezlikte bardı, al qaytarda tezligin 20 km/h qa arttırdı. Qaytıw jolı neshe saatqa az waqıt aldı?",
+              "uz": "Avtomobil A dan B gacha (240 km) 60 km/h tezlikda bordi, qaytishda esa tezligini 20 km/h ga oshirdi. Qaytish yo‘li necha soatga kam vaqt oldi?",
+              "ru": "Автомобиль проехал 240 км при 60 км/ч, а обратно увеличил скорость на 20 км/ч. На сколько часов быстрее прошёл обратный путь?"
+            },
+            "bullets": {
+              "kaa": [
+                "Barıw waqtı: t₁ = 240 ÷ 60 = 4 saat",
+                "Qaytıw tezligi: 60 + 20 = 80 km/h → t₂ = 240 ÷ 80 = 3 saat",
+                "Ayırmashılıq: 4 − 3 = 1 saatqa tezirek!"
+              ],
+              "uz": [
+                "Borish vaqti: t₁ = 240 ÷ 60 = 4 soat",
+                "Qaytish tezligi: 60 + 20 = 80 km/h → t₂ = 240 ÷ 80 = 3 soat",
+                "Farq: 4 − 3 = 1 soatga tezroq!"
+              ],
+              "ru": [
+                "Время туда: t₁ = 240 ÷ 60 = 4 ч",
+                "Скорость обратно: 60 + 20 = 80 км/ч → t₂ = 240 ÷ 80 = 3 ч",
+                "Разница: 4 − 3 = 1 час быстрее!"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "«20 km/h qa arttı» degende jańa tezlik 60 + 20 = 80 km/h boladı!",
+              "uz": "«20 km/h ga oshdi» deganda yangi tezlik 60 + 20 = 80 km/h bo‘ladi!",
+              "ru": "«Увеличил на 20 км/ч» означает, что новая скорость 60 + 20 = 80 км/ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["240/60 = 4", "240/80 = 3", "4 − 3 = 1"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "t₁ = 240/60 = 4",
+              "explanation": {
+                "kaa": "Barıw waqtı: 240 ÷ 60 = 4 h.",
+                "uz": "Borish vaqti: 240 ÷ 60 = 4 h.",
+                "ru": "Время пути туда: 240 ÷ 60 = 4 ч."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "t₂ = 240/80 = 3",
+              "explanation": {
+                "kaa": "Qaytıw tezligi 60 + 20 = 80 km/h → 240 ÷ 80 = 3 h; 4 − 3 = 1 h tezirek.",
+                "uz": "Qaytish tezligi 60 + 20 = 80 km/h → 240 ÷ 80 = 3 h; 4 − 3 = 1 h tezroq.",
+                "ru": "Время обратно: 240 ÷ 80 = 3 ч; экономия 4 − 3 = 1 час."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Barıw-qaytıw jolınıń birdey (240 km) ekenine itibar qaratıń.",
+            "uz": "Borish va qaytish masofasi bir xil (240 km) ekaniga e’tibor qarating.",
+            "ru": "Подчеркните, что путь туда и обратно одинаков — 240 км."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qádemlerdi ashıp 4 − 3 = 1 saat parqın tekseredi.",
+            "uz": "Qadamlarni ochib 4 − 3 = 1 soat farqini tekshiradi.",
+            "ru": "Проверяют экономию 1 часа по шагам."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "play_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mántıqıy tekseriw: Qaysı sıpatlama durıs?",
+              "uz": "Mantiqiy tekshiruv: Qaysi tavsif to‘g‘ri?",
+              "ru": "Логическая задача: Выбор верного плана решения"
+            },
+            "prompt": {
+              "kaa": "Eki basqıshlı máselede durıs ámel izbe-izligin tańlań.",
+              "uz": "Ikki bosqichli masalada to‘g‘ri amallar ketma-ketligini tanlang.",
+              "ru": "Выберите верный порядок действий для двухэтапной задачи."
+            },
+            "companionSpeech": {
+              "kaa": "Aralıq berilse, hár basqısh ushın tezlikti yamasa waqıttı bólek tabamız!",
+              "uz": "Masofa berilsa, har bir bosqich uchun tezlik yoki vaqtni alohida topamiz!",
+              "ru": "Проверяйте смысл каждого действия в ответе!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v₁ × t₁ + v₂ × t₂"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Kater 40 km di 20 km/h tezlikte, al qalǵan 30 km di 15 km/h tezlikte júzdi. Jámi waqıttı qalay tabamız?",
+                "uz": "Kater 40 km ni 20 km/h tezlikda, qolgan 30 km ni 15 km/h tezlikda suzdi. Jami vaqtni qanday topamiz?",
+                "ru": "Катер прошёл 40 км при 20 км/ч и 30 км при 15 км/ч. Как найти общее время?"
+              },
+              "options": [
+                { "kaa": "40 ÷ 20 + 30 ÷ 15 = 2 + 2 = 4 h", "uz": "40 ÷ 20 + 30 ÷ 15 = 2 + 2 = 4 h", "ru": "40 ÷ 20 + 30 ÷ 15 = 2 + 2 = 4 ч" },
+                { "kaa": "(40 + 30) ÷ (20 + 15) = 2 h", "uz": "(40 + 30) ÷ (20 + 15) = 2 h", "ru": "(40 + 30) ÷ (20 + 15) = 2 ч" },
+                { "kaa": "40 × 20 + 30 × 15 = 1250 h", "uz": "40 × 20 + 30 × 15 = 1250 h", "ru": "40 × 20 + 30 × 15 = 1250 ч" }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Hár bólim waqtın bólek tawıp qosamız: 2 + 2 = 4 saat.",
+                "uz": "To‘g‘ri! Har bo‘lak vaqtini alohida topib qo‘shamiz: 2 + 2 = 4 soat.",
+                "ru": "Верно! Находим время каждого участка и складываем: 2 + 2 = 4 часа."
+              },
+              "feedbackHint": {
+                "kaa": "t = t₁ + t₂ = S₁ ÷ v₁ + S₂ ÷ v₂.",
+                "uz": "t = t₁ + t₂ = S₁ ÷ v₁ + S₂ ÷ v₂.",
+                "ru": "Сложите времена участков: t₁ + t₂."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "(40+30) ÷ (20+15) sıyaqlı qáte usıldıń nege 2 ese kishireytip jiberiwin túsindiriń.",
+            "uz": "(40+30) ÷ (20+15) xato usuli nega vaqtni 2 barobar kamaytirib yuborishini tushuntiring.",
+            "ru": "Разберите, почему нельзя делить сумму путей на сумму скоростей одного тела."
+          },
+          "expectedStudentAction": {
+            "kaa": "Birinshi varianttı tańlap dálilleydi.",
+            "uz": "Birinchi variantni tanlab asoslaydi.",
+            "ru": "Выбирают первый вариант."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S15",
+          "order": 15,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "ict",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Laboratoriya hám kesindili modellestiriw",
+              "uz": "Laboratoriya va kesmali modellashtirish",
+              "ru": "Лаборатория и модули MathKAA"
+            },
+            "prompt": {
+              "kaa": "Bólshekli máseleler (LAB-015), tezlik laboratoriya (LAB-018), kalkulyator QR-009, QR-014 hám KAADoska arqalı jańa sapar sxemaların sınap kóriń.",
+              "uz": "Kasrli masalalar (LAB-015), tezlik laboratoriyasi (LAB-018), kalkulyator QR-009, QR-014 va KAADoska orqali yangi safar sxemalarini sinab ko‘ring.",
+              "ru": "Исследуйте дробные и скоростные модели в LAB-015, LAB-018, QR-009, QR-014 и на доске KAADoska."
+            },
+            "companionSpeech": {
+              "kaa": "KAADoskaǵa jiberseńiz, muǵallim doskada jańa sanlar jazıp kórsete aladı!",
+              "uz": "KAADoska ga yuborsangiz, o‘qituvchi doskada yangi sonlar yozib ko‘rsata oladi!",
+              "ru": "Экспортируйте модель на KAADoska или откройте LAB-015!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = S₁ + S₂"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "Barıw hám qaytıw / eki bólek", "uz": "Ikki bo‘lakli harakat", "ru": "Двухэтапный маршрут" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Sapar", "uz": "Safar", "ru": "Маршрут" },
+                  "totalValue": 360,
+                  "segments": [
+                    { "label": { "kaa": "1-bólim (2 saat × 75)", "uz": "1-bo‘lak (2 soat × 75)", "ru": "Этап 1 (2 ч × 75)" }, "value": 150, "weight": 5, "tone": "blue" },
+                    { "label": { "kaa": "2-bólim (3 saat × 70)", "uz": "2-bo‘lak (3 soat × 70)", "ru": "Этап 2 (3 ч × 70)" }, "value": 210, "weight": 7, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-015",
+              "availability": "active",
+              "label": { "kaa": "KAALab: LAB-015", "uz": "KAALab: LAB-015", "ru": "KAALab: LAB-015" }
+            },
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-018",
+              "availability": "active",
+              "label": { "kaa": "KAALab: LAB-018", "uz": "KAALab: LAB-018", "ru": "KAALab: LAB-018" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-009", "uz": "KAAQural: QR-009", "ru": "KAAQural: QR-009" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-014",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-014", "uz": "KAAQural: QR-014", "ru": "KAAQural: QR-014" }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-WORD-BAR",
+              "availability": "active",
+              "label": { "kaa": "KAADoskaǵa jiberiw", "uz": "KAADoska ga yuborish", "ru": "Отправить в KAADoska" }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "LAB-015 hám LAB-018 laboratoriyalarına ótip qayta tikleniwdi kórsetiń.",
+            "uz": "LAB-015 va LAB-018 laboratoriyalariga o‘tib qaytishni ko‘rsating.",
+            "ru": "Продемонстрируйте переходы в LAB-015, LAB-018 и KAADoska."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modullerdi sınap, 15-slaydqa qaytadı.",
+            "uz": "Modullarni sinab, 15-slaydga qaytadi.",
+            "ru": "Тестируют переходы в модули."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S16",
+          "order": 16,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Shıǵıw tekseriwi: Eki tezlikli másele",
+              "uz": "Chiqish tekshiruvi: Ikki tezlikli masala",
+              "ru": "Выходной контроль: Две скорости"
+            },
+            "prompt": {
+              "kaa": "Tómendegi eki sorawdı sheship, 2-basqıshtı tabıwda isenimli bolıń.",
+              "uz": "Quyidagi ikki savolni yechib, 2-bosqichni topishda mahoratingizni tekshiring.",
+              "ru": "Решите две задачи для проверки темы."
+            },
+            "companionSpeech": {
+              "kaa": "Eki bólekti ayrıqsha esaplań — júda ańsat!",
+              "uz": "Ikki bo‘lakni alohida hisoblang — juda oson!",
+              "ru": "Разделите задачу на два простых действия!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v₁ × t₁ + v₂ × t₂"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 180,
+              "v": 60,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Samolyot 2 saat 700 km/h hám 1 saat 850 km/h ushtı. Jámi aralıq neshe km?",
+                "uz": "1) Samolyot 2 soat 700 km/h va 1 soat 850 km/h uchdi. Jami masofa necha km?",
+                "ru": "1) Самолёт летел 2 ч при 700 км/ч и 1 ч при 850 км/ч. Каков весь путь (км)?"
+              },
+              "expectedAnswer": 2250,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 1 400 + 850 = 2 250 km.",
+                "uz": "To‘g‘ri! 1 400 + 850 = 2 250 km.",
+                "ru": "Верно! 1 400 + 850 = 2 250 км."
+              },
+              "feedbackHint": {
+                "kaa": "700 × 2 + 850 × 1 esaplań.",
+                "uz": "700 × 2 + 850 × 1 hisoblang.",
+                "ru": "Вычислите 700 × 2 + 850."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) 150 km joldıń dáslepki 90 km in 45 km/h tezlikte júrdi. Qalǵan 60 km di 2 saatta ótse, ekinshi tezlik neshe km/h?",
+                "uz": "2) 150 km yo‘lning dastlabki 90 km ini 45 km/h tezlikda yurdi. Qolgan 60 km ni 2 soatda o‘tsa, ikkinchi tezlik necha km/h?",
+                "ru": "2) Из 150 км первые 90 км пройдены при 45 км/ч. Остальные 60 км проехали за 2 часа — какова вторая скорость (км/ч)?"
+              },
+              "expectedAnswer": 30,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 60 ÷ 2 = 30 km/h.",
+                "uz": "Barakalla! 60 ÷ 2 = 30 km/h.",
+                "ru": "Отлично! 60 ÷ 2 = 30 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "Qalǵan aralıqtı (60 km) waqıtqa (2 h) bóliń.",
+                "uz": "Qolgan masofani (60 km) vaqtga (2 h) bo‘ling.",
+                "ru": "Разделите остаток 60 км на 2 часа."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "2-sorawda tezlikti tabıw ushın tek qalǵan 60 km di 2 h qa bóliw jetkilikli ekenin kórsetiń.",
+            "uz": "2-savolda tezlikni topish uchun qolgan 60 km ni 2 h ga bo‘lish kifoyaligini ko‘rsating.",
+            "ru": "Обратите внимание на выделение данных именно для второго этапа."
+          },
+          "expectedStudentAction": {
+            "kaa": "2250 hám 30 juwapların kiritip tekseredi.",
+            "uz": "2250 va 30 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 2250 и 30."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S17",
+          "order": 17,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq hám refleksiya: Eki túrli tezliktegi háreket",
+              "uz": "Xulosa va refleksiya: Ikki xil tezlikdagi harakat",
+              "ru": "Итоги и рефлексия: Движение с двумя скоростями"
+            },
+            "prompt": {
+              "kaa": "Búgin úyrengen tiykarǵı qaǵıydalardı kesindili sxema arqalı bekkemleyik!",
+              "uz": "Bugun o‘rgangan asosiy qoidalarni kesmali sxema orqali mustahkamlaymiz!",
+              "ru": "Подведём итоги урока с помощью схемы участков!"
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi aralıq: S = S₁ + S₂ = v₁ × t₁ + v₂ × t₂",
+                "Qalǵan aralıq: S₂ = S_jámi − S₁",
+                "Hár bir bólimniń tezligi tek sol bólimniń aralıǵı hám waqtı menen tabıladı",
+                "Kelesi sabaqta eki bólimli joldıń ORTASHA tezligin esaplaymız!"
+              ],
+              "uz": [
+                "Jami masofa: S = S₁ + S₂ = v₁ × t₁ + v₂ × t₂",
+                "Qolgan masofa: S₂ = S_jami − S₁",
+                "Har bir bo‘lakning tezligi faqat shu bo‘lakning masofa va vaqti bilan topiladi",
+                "Keyingi darsda ikki bo‘lakli yo‘lning O‘RTACHA tezligini hisoblaymiz!"
+              ],
+              "ru": [
+                "Весь путь: S = S₁ + S₂ = v₁ × t₁ + v₂ × t₂",
+                "Остаток пути: S₂ = S_общ − S₁",
+                "Скорость участка вычисляется строго по его пути и времени",
+                "На следующем уроке научимся находить СРЕДНЮЮ скорость всего пути!"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Endi siz ortasha tezlik máselesine kópir tayarladıńız — kelesi sabaqta bunı kórsetemiz!",
+              "uz": "Endi siz o‘rtacha tezlik masalasiga ko‘prik tayyorladingiz — keyingi darsda ko‘ramiz!",
+              "ru": "Отличная подготовка к следующей теме — «Средняя скорость»!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = S₁ + S₂", "S₂ = S − S₁"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "Eki bólimdi biriktiriw", "uz": "Ikki bo‘lakni birlashtirish", "ru": "Объединение двух участков" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "S = S₁ + S₂", "uz": "S = S₁ + S₂", "ru": "S = S₁ + S₂" },
+                  "totalValue": 340,
+                  "segments": [
+                    { "label": { "kaa": "S₁ (v₁ × t₁)", "uz": "S₁ (v₁ × t₁)", "ru": "S₁ (v₁ × t₁)" }, "value": 180, "weight": 9, "tone": "blue" },
+                    { "label": { "kaa": "S₂ (v₂ × t₂)", "uz": "S₂ (v₂ × t₂)", "ru": "S₂ (v₂ × t₂)" }, "value": 160, "weight": 8, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Kelesi sabaq («Ortasha tezlik») ushın «S_jámi hám t_jámi» túsiniklerin eske túsiriń.",
+            "uz": "Keyingi dars («O‘rtacha tezlik») uchun «S_jami va t_jami» tushunchalarini eslating.",
+            "ru": "Свяжите суммарный путь S₁ + S₂ с грядущей темой средней скорости."
+          },
+          "expectedStudentAction": {
+            "kaa": "Tiykarǵı qaǵıydalardı juwmaqlap aytadı.",
+            "uz": "Asosiy qoidalarni umumlashtirib aytadi.",
+            "ru": "Формулируют правила решения задач с двумя скоростями."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P012-S18",
+          "order": 18,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "abstract",
+          "rubric": "workbook_ref",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [12, 14],
+            "pdfPages1Based": [16, 18],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úyge tapsırma hám kelesi sabaq",
+              "uz": "Uyga vazifa va keyingi dars",
+              "ru": "Домашнее задание и следующий урок"
+            },
+            "prompt": {
+              "kaa": "Úyde eki basqıshlı sapar sxemasın dúzip, tómendegi máseleni sheship kóriń!",
+              "uz": "Uyda ikki bosqichli safar sxemasini tuzib, quyidagi masalani yechib ko‘ring!",
+              "ru": "Нарисуйте схему маршрута дома и решите задачу с двумя этапами!"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Poyezd 2,5 saat 80 km/h hám 1,5 saat 100 km/h tezlikte júrdi → Jámi 350 km",
+                "2) 260 km dıń 3/4 bólegin 65 km/h ta júrse, qalǵan 65 km dı neshe saatta ótedi?",
+                "Kelesi sabaq: Ortasha tezlik (G06-P02-C07-P015)"
+              ],
+              "uz": [
+                "1) Poyezd 2,5 soat 80 km/h va 1,5 soat 100 km/h tezlikda yurdi → Jami 350 km",
+                "2) 260 km ning 3/4 qismini 65 km/h da yursa, qolgan 65 km ni necha soatda o‘tadi?",
+                "Keyingi dars: O‘rtacha tezlik (G06-P02-C07-P015)"
+              ],
+              "ru": [
+                "1) Поезд шёл 2,5 ч при 80 км/ч и 1,5 ч при 100 км/ч → Всего 350 км",
+                "2) Пройдено 3/4 от 260 км при 65 км/ч; проверьте время остатка на модели",
+                "Следующий урок: Средняя скорость (G06-P02-C07-P015)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi sabaqta S_jámi ÷ t_jámi arqalı ortasha tezlikti tabıwdı úyrenemiz!",
+              "uz": "Keyingi darsda S_jami ÷ t_jami orqali o‘rtacha tezlikni topishni o‘rganamiz!",
+              "ru": "На следующем уроке изучим среднюю скорость: S_общ ÷ t_общ!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["2,5 × 80 + 1,5 × 100 = 350"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 200,
+              "t1": 2.5,
+              "d2": 150,
+              "t2": 1.5,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "2,5 + 1,5 = 4 saat hám 200 + 150 = 350 km ekenin kórsetip, ortasha tezlikke kópir jasań.",
+            "uz": "2,5 + 1,5 = 4 soat va 200 + 150 = 350 km ekanini ko‘rsatib, o‘rtacha tezlikka ko‘prik yasang.",
+            "ru": "Покажите 350 км за 4 ч как готовый мостик к средней скорости."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úy tapsırmasın jazıp aladı.",
+            "uz": "Uy vazifasini yozib oladi.",
+            "ru": "Записывают домашнее задание."
+          }
+        }
+      ]
+    }
+  ]
+}

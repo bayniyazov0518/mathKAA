@@ -234,10 +234,10 @@ test("SAB-032 SVG Security, Reduced-Motion Caveat & ModelHost Lifecycle for Ch.6
   }
 });
 
-test("SAB-034 Cleanup: Ch.6 localization homoglyph fixes & MODEL_REGISTRY 48 implemented + 6 proposed alignment", () => {
+test("SAB-034 Cleanup: Ch.6 localization homoglyph fixes & MODEL_REGISTRY 54 implemented + 6 proposed alignment", () => {
   const reg = j("../data/MODEL_REGISTRY.json");
-  assert.equal(reg.models.length, 54);
-  assert.equal(reg.models.filter((m) => m.implementationStatus === "implemented").length, 48);
+  assert.equal(reg.models.length, 60);
+  assert.equal(reg.models.filter((m) => m.implementationStatus === "implemented").length, 54);
   assert.equal(reg.models.filter((m) => m.implementationStatus === "proposed").length, 6);
 
   const p134s08 = j("../data/G06_P01_C06_P134.json").lessons[0].slides[7];

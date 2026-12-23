@@ -235,6 +235,7 @@ function renderFocusedPart2Slide(root, state, host) {
         if (!state.value.answers || typeof state.value.answers !== "object") state.value.answers = {};
         state.value.answers[storedKey] = readValue();
         state.save();
+        form.dispatchEvent(new CustomEvent("ks:quiz-feedback", { detail: { ok }, bubbles: true }));
       };
       form.onsubmit = (e) => {
         e.preventDefault();
