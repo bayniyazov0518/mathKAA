@@ -10,7 +10,8 @@
 .choice { display: flex; flex-wrap: wrap; gap: 6px; }
 #newGame { margin-inline-start: auto; }
 
-.play { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+/* The board is sized so that it fits the window height on a laptop. */
+.play { display: grid; grid-template-columns: minmax(0, clamp(420px, (100vh - 240px) * 1.5, 65%)) minmax(280px, 1fr); gap: 18px; align-items: start; }
 .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; }
 .score { padding-bottom: 6px; border-bottom: 5px solid var(--line); }
 .score:last-child { text-align: end; }

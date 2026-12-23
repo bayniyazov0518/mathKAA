@@ -14,7 +14,8 @@ nav { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-co
 .pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; }
 .pips i.on { background: currentColor; }
 
-.play { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr); gap: 18px; align-items: start; }
+/* The board is sized so that it fits the window height on a laptop. */
+.play { display: grid; grid-template-columns: minmax(0, clamp(420px, (100vh - 200px) * 4 / 3, 63%)) minmax(290px, 1fr); gap: 18px; align-items: start; }
 .board-wrap { border-radius: 14px; overflow: hidden; background: linear-gradient(var(--sky), var(--sky-low)); }
 #board { display: block; width: 100%; height: auto; }
 #board text { fill: #fff; font: 600 15px "Inter", "Segoe UI", system-ui, sans-serif; }
