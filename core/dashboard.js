@@ -30,6 +30,11 @@
     window.MathKAAStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
   }
 
+  // Titles come from lessons and games saved in this browser, so they are not trusted HTML.
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  }
+
   function fmtNum(n) {
     const num = Number(n);
     if (!Number.isFinite(num)) return "0";
@@ -253,10 +258,10 @@
         recentEl.innerHTML = list
           .map(
             (item) => `
-            <div class="mk-recent-item" data-rec-type="${item.type}" data-rec-id="${item.id}">
+            <div class="mk-recent-item" data-rec-type="${escapeHtml(item.type)}" data-rec-id="${escapeHtml(item.id)}">
               <div>
-                <div style="font-weight:700; font-size:0.86rem;">${item.title}</div>
-                <div style="font-size:0.74rem; color:var(--text-muted);">${item.module}</div>
+                <div style="font-weight:700; font-size:0.86rem;">${escapeHtml(item.title)}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.module)}</div>
               </div>
               <span class="badge badge-blue">↗</span>
             </div>`

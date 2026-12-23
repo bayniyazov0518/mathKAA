@@ -1053,6 +1053,17 @@ window.TRANSLATIONS = {
     "tools": {
       "openShortcut": "🧰 KAAQural",
       "title": "KAAQural — Muǵallimniń cifrlı quralları"
+    },
+    "deviceData": {
+      "button": "Usı qurılmadaǵı maǵlıwmattı óshiriw",
+      "text": "Oqıwshı atları, juwapları, KAABaha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.",
+      "work": "Meniń sabaqlarım, testlerim, doskalarım hám tapsırmalarım da óshirilsin",
+      "warning": "Óshirilgen maǵlıwmattı qaytarıp bolmaydı.",
+      "cancel": "Biykarlaw",
+      "confirm": "Óshiriw",
+      "done": "Maǵlıwmat óshirildi.",
+      "failed": "Maǵlıwmattıń bir bólegi óshirilmedi. Onı brauzer sazlawlarınan óshiriń.",
+      "close": "Jawıw"
     }
   },
   "uz": {
@@ -2108,6 +2119,17 @@ window.TRANSLATIONS = {
     "tools": {
       "openShortcut": "🧰 KAAQural",
       "title": "KAAQural — O‘qituvchining raqamli vositalari"
+    },
+    "deviceData": {
+      "button": "Shu qurilmadagi ma’lumotni o‘chirish",
+      "text": "O‘quvchi ismlari, javoblari, KAABaha jurnali va KAAQural asboblari saqlagan ma’lumot o‘chiriladi. Til va mavzu o‘zgarmaydi.",
+      "work": "Mening darslarim, testlarim, doskalarim va topshiriqlarim ham o‘chirilsin",
+      "warning": "O‘chirilgan ma’lumotni qaytarib bo‘lmaydi.",
+      "cancel": "Bekor qilish",
+      "confirm": "O‘chirish",
+      "done": "Ma’lumot o‘chirildi.",
+      "failed": "Ma’lumotning bir qismi o‘chirilmadi. Uni brauzer sozlamalaridan o‘chiring.",
+      "close": "Yopish"
     }
   },
   "ru": {
@@ -3163,6 +3185,17 @@ window.TRANSLATIONS = {
     "tools": {
       "openShortcut": "🧰 KAAQural",
       "title": "KAAQural — Цифровые инструменты учителя"
+    },
+    "deviceData": {
+      "button": "Удалить данные на этом устройстве",
+      "text": "Будут удалены имена и ответы учеников, журнал KAABaha и всё, что сохранили инструменты KAAQural. Язык и тема не изменятся.",
+      "work": "Удалить также мои уроки, тесты, доски и задания",
+      "warning": "Удалённые данные нельзя восстановить.",
+      "cancel": "Отмена",
+      "confirm": "Удалить",
+      "done": "Данные удалены.",
+      "failed": "Часть данных не удалена. Удалите её в настройках браузера.",
+      "close": "Закрыть"
     }
   }
 };

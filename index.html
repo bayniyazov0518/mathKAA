@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <script defer src="vendor/katex/katex.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="modules/kaa-doska/workspace.css" />
   <link rel="stylesheet" href="styles/tokens.css" />
@@ -824,8 +824,31 @@
 
       <footer class="mk-footer">
         <span data-i18n="app.footerNote">MathKAA · Kór. Analizle. Anıqla. · Interaktiv matematika platforması</span>
+        <button type="button" class="btn btn-sm btn-outline" id="btnDeviceData" data-i18n="deviceData.button">Usı qurılmadaǵı maǵlıwmattı óshiriw</button>
         <span>v3.0</span>
       </footer>
+      <dialog id="deviceDataDialog" class="device-data-dialog" aria-labelledby="deviceDataTitle">
+        <form method="dialog">
+          <h2 id="deviceDataTitle" data-i18n="deviceData.button">Usı qurılmadaǵı maǵlıwmattı óshiriw</h2>
+          <div data-device-data="ask">
+            <p data-i18n="deviceData.text">Oqıwshı atları, juwapları, KAABaha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.</p>
+            <label><input type="checkbox" id="deviceDataWork" /> <span data-i18n="deviceData.work">Meniń sabaqlarım, testlerim, doskalarım hám tapsırmalarım da óshirilsin</span></label>
+            <p><strong data-i18n="deviceData.warning">Óshirilgen maǵlıwmattı qaytarıp bolmaydı.</strong></p>
+            <div class="device-data-actions">
+              <button type="submit" class="btn btn-outline" autofocus data-i18n="deviceData.cancel">Biykarlaw</button>
+              <button type="button" class="btn btn-danger-ghost" id="deviceDataConfirm" data-i18n="deviceData.confirm">Óshiriw</button>
+            </div>
+          </div>
+          <div data-device-data="done" hidden>
+            <p data-i18n="deviceData.done">Maǵlıwmat óshirildi.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+          <div data-device-data="failed" hidden>
+            <p data-i18n="deviceData.failed">Maǵlıwmattıń bir bólegi óshirilmedi. Onı brauzer sazlawlarınan óshiriń.</p>
+            <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
+          </div>
+        </form>
+      </dialog>
     </div>
   </div>
 
@@ -1040,6 +1063,7 @@
     </aside>
   </div>
 
+  <script defer src="core/device-data.js"></script>
   <script defer src="core/storage.js"></script>
   <script defer src="translations.js"></script>
   <script defer src="data.js"></script>

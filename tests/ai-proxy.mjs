@@ -166,3 +166,25 @@ for (const [route, extra, pick] of [
   }, { problems: QUESTIONS, variants: [{ code: 'A', questions: QUESTIONS }] });
 }
 console.log('PASS AI worksheets hide the answer and show readable math in text');
+
+await withWorker(() => 200, async () => {
+  const { default: worker } = await import(`../cloudflare-worker/worker.mjs?case=${loads++}`);
+  const remaining = async ip => {
+    const response = await worker.fetch(new Request('https://proxy.test/api/aqil/solve', {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+      body: JSON.stringify({ problem: '2x + 5 = 17', locale: 'kaa' }),
+    }), { GEMINI_API_KEY: 'test' });
+    return Number(response.headers.get('X-RateLimit-Remaining-Day'));
+  };
+  // One /64 shares a limit, however its addresses are written.
+  assert.equal(await remaining('2001:db8:0:1::1'), 59);
+  assert.equal(await remaining('2001:DB8:0:1:ffff:2:3:4'), 58);
+  assert.equal(await remaining('2001:0db8:0000:0001::9'), 57);
+  assert.equal(await remaining('2001:db8:0:2::1'), 59);
+  assert.equal(await remaining('2001:db8::1'), 59);
+  assert.equal(await remaining('192.0.2.1'), 59);
+  assert.equal(await remaining('192.0.2.2'), 59);
+  assert.equal(await remaining('::ffff:192.0.2.1'), 58);
+});
+console.log('PASS AI proxy counts one IPv6 /64 network as one visitor');

@@ -12,6 +12,7 @@ const widths = [360, 768, 1024, 1440, 1920];
 const languages = ['kaa', 'uz', 'ru'];
 const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'diagnostics', 'constructor'];
 const mime = {
+  '.woff2': 'font/woff2',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.json': 'application/json', '.mjs': 'text/javascript', '.wasm': 'application/wasm',
@@ -72,6 +73,44 @@ async function runScenarios(browser, origin, width) {
       const text = await page.evaluate(() => [window.APP_DATA.games.length, TRANSLATIONS.kaa.constructor.games.emptyText]);
       assert.equal(await page.locator('#practiceGamesGrid [data-play-game]').count(), text[0]);
       if (!text[0]) assert.equal((await page.locator('#practiceGamesGrid').innerText()).trim(), text[1]);
+    }],
+    ['Clearing device data removes names and results, and own work only when asked', async page => {
+      const markup = '<img src="x" onerror="window.injected = true">';
+      const seed = () => page.evaluate(title => {
+        localStorage.clear();
+        const attempt = { note: 'Aybek' };
+        const values = {
+          vm_lang: 'kaa', vm_diag_history: '[]', vm_custom_lessons: '[]', 'mathkaa.qr007.v3': 'Aybek',
+          'MathKAA.QR-002.v3': 'Aybek', 'mathkaa.kaabaha.v1': 'Aybek', otherSite: 'keep',
+          'mathkaa.assessment.v1': JSON.stringify({ kind: 'k', version: 1, data: { assessments: ['mine'], attempts: [attempt] } }),
+          mk_recent_activity_v1: JSON.stringify([{ id: title, type: title, module: title, title }])
+        };
+        for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
+      }, markup);
+      const clear = async includeWork => {
+        await seed();
+        await page.reload();
+        await page.locator('.mk-recent-item').waitFor({ state: 'attached' });
+        assert.equal(await page.locator('.mk-recent-item img').count(), 0, 'A saved title became HTML');
+        assert.ok((await page.locator('.mk-recent-item').textContent()).includes(markup));
+        await page.locator('#btnDeviceData').click();
+        if (includeWork) await page.locator('#deviceDataWork').check();
+        await page.locator('#deviceDataConfirm').click();
+        await page.locator('[data-device-data="done"]').waitFor();
+        const saved = await page.evaluate(() => ({ ...localStorage }));
+        assert.ok(!JSON.stringify(saved).includes('Aybek'), 'A name stayed on the device');
+        assert.equal(saved.otherSite, 'keep');
+        assert.equal(saved.vm_lang, 'kaa');
+        return saved;
+      };
+      const kept = await clear(false);
+      assert.equal(kept.vm_custom_lessons, '[]');
+      assert.deepEqual(JSON.parse(kept['mathkaa.assessment.v1']).data, { assessments: ['mine'], attempts: [] });
+      const all = await clear(true);
+      assert.equal('vm_custom_lessons' in all, false);
+      assert.equal('mathkaa.assessment.v1' in all, false);
+      await page.reload();
+      assert.equal(await page.locator('#deviceDataDialog').isVisible(), false);
     }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();
