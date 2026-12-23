@@ -29,3 +29,9 @@ npx vite build --base=./
 ```
 
 Replace the whole `app/` folder with `dist/`, leaving out `dist/src/`, then update this table and run `node tests/static.mjs` in MathKAA.
+
+## Source build
+
+| Source repository | Commit | Command | Built |
+| --- | --- | --- | --- |
+| https://github.com/bayniyazov0518/KAATurm-s | 6e0544c | npm run build -- --base=./ (dist/ without dist/src/) | 2026-12-23 |
