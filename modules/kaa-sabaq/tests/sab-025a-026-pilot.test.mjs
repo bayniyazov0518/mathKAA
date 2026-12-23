@@ -40,14 +40,25 @@ test("SAB-025A: CURRICULUM_MAP & manifest include 6 G6 chapters, 22 planned/avai
 
   assert.equal(g5Chapters.length, 13);
   assert.equal(g5Topics.length, 65);
-  assert.equal(g6Chapters.length, 6);
-  assert.equal(g6Topics.length, 22);
+  assert.equal(g6Chapters.length, 10);
+  assert.equal(g6Topics.length, 36);
 
-  // All Chapter I-VI topics (22) are approved & published in manifest (zero coming-soon remaining)
+  // All G06-P01 Chapter I-VI topics (22) + G06-P02 Chapters VII-X (14) are approved & published in manifest
   const publishedTopics = g6Topics.filter((t) =>
-    ["G06-P01-C01", "G06-P01-C02", "G06-P01-C03", "G06-P01-C04", "G06-P01-C05", "G06-P01-C06"].includes(t.chapterId)
+    [
+      "G06-P01-C01",
+      "G06-P01-C02",
+      "G06-P01-C03",
+      "G06-P01-C04",
+      "G06-P01-C05",
+      "G06-P01-C06",
+      "G06-P02-C07",
+      "G06-P02-C08",
+      "G06-P02-C09",
+      "G06-P02-C10"
+    ].includes(t.chapterId) && t.status.publication === "approved"
   );
-  assert.equal(publishedTopics.length, 22);
+  assert.equal(publishedTopics.length, 36);
   for (const tp of publishedTopics) {
     assert.equal(tp.status.publication, "approved");
     assert.ok(manifest.lessons[tp.id], `Approved topic ${tp.id} must be in manifest`);
@@ -56,15 +67,16 @@ test("SAB-025A: CURRICULUM_MAP & manifest include 6 G6 chapters, 22 planned/avai
   const planned = g6Topics.filter((t) => t.status.publication === "coming-soon");
   assert.equal(planned.length, 0);
 
-  // Verify P072, P098, P119, and P153 published <= 26 slides
+  // Verify P072, P098, P119, P153, and G06-P02 P057 planned <= 26 slides
   assert.ok(publishedTopics.find((t) => t.id === "G06-P01-C03-P072")?.plannedSlideCount <= 26);
   assert.ok(publishedTopics.find((t) => t.id === "G06-P01-C04-P098")?.plannedSlideCount <= 26);
   assert.ok(publishedTopics.find((t) => t.id === "G06-P01-C05-P119")?.plannedSlideCount <= 26);
   assert.ok(publishedTopics.find((t) => t.id === "G06-P01-C06-P153")?.plannedSlideCount <= 26);
+  assert.ok(g6Topics.find((t) => t.id === "G06-P02-C09-P057")?.plannedSlideCount <= 26);
 
-  // Summary counts reflect all 87 completed lessons (1518 slides)
-  assert.equal(cm.summaryCounts.interactivePresentations, 87);
-  assert.equal(cm.summaryCounts.totalSlides, 1518);
+  // Summary counts reflect all 101 completed lessons (1820 slides)
+  assert.equal(cm.summaryCounts.interactivePresentations, 101);
+  assert.equal(cm.summaryCounts.totalSlides, 1820);
 
   // MOD-ALG-EXPR-TABLE is registered and implemented
   const modReg = reg.models.find((m) => m.modelId === "MOD-ALG-EXPR-TABLE");

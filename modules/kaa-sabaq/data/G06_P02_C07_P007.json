@@ -1,0 +1,1924 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C07",
+  "chapterTitles": {
+    "kaa": "Tezlik",
+    "uz": "Tezlik",
+    "ru": "Скорость"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C07-P007",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C07",
+      "topicOrder": 2,
+      "titles": {
+        "kaa": "Tezlik, basıp ótilgen aralıq hám waqıttı tabıw",
+        "uz": "Tezlik, bosib o‘tilgan masofa va vaqtni topish",
+        "ru": "Нахождение скорости, расстояния и времени"
+      },
+      "printedPages": [7, 11],
+      "pdfPages1Based": [11, 15],
+      "pdfPages0Based": [10, 14],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Berilgen tezlik hám waqıt boyınsha basıp ótilgen aralıqtı tabıw: S = v × t",
+          "Berilgen aralıq hám tezlik boyınsha waqıttı tabıw: t = S ÷ v (v ≠ 0)",
+          "Birlik waqıt kestesi, háreket grafigi hám formula úshmúyeshligi arqalı úsh túrli máseleni sheshiw"
+        ],
+        "uz": [
+          "Berilgan tezlik va vaqt bo‘yicha bosib o‘tilgan masofani topish: S = v × t",
+          "Berilgan masofa va tezlik bo‘yicha vaqtni topish: t = S ÷ v (v ≠ 0)",
+          "Birlik vaqt jadvali, harakat grafigi va formula uchburchagi orqali uch xil masalani yechish"
+        ],
+        "ru": [
+          "Находить пройденное расстояние по скорости и времени: S = v × t",
+          "Находить время движения по расстоянию и скорости: t = S ÷ v (v ≠ 0)",
+          "Решать прямую и обратные задачи с помощью треугольника формул и графика зависимости"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C07-P007-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Tezlik, basıp ótilgen aralıq hám waqıttı tabıw",
+              "uz": "Tezlik, bosib o‘tilgan masofa va vaqtni topish",
+              "ru": "Нахождение скорости, расстояния и времени"
+            },
+            "subheading": {
+              "kaa": "Úsh shama arasındaǵı óz-ara keri baylanıs",
+              "uz": "Uch kattalik orasidagi o‘zaro bog‘liqlik",
+              "ru": "Взаимосвязь трёх величин движения"
+            },
+            "prompt": {
+              "kaa": "Eki shama belgili bolsa, úshinshi belgisiz shamanı úshmúyeshlik arqalı tabıwdı úyrenemiz.",
+              "uz": "Ikki kattalik ma’lum bo‘lsa, uchinchi noma’lum kattalikni uchburchak orqali topishni o‘rganamiz.",
+              "ru": "Научимся находить любую из трёх величин движения по двум известным."
+            },
+            "bullets": {
+              "kaa": [
+                "Aralıq tabıw: S = v × t",
+                "Tezlik tabıw: v = S ÷ t (t > 0)",
+                "Waqıt tabıw: t = S ÷ v (v > 0)"
+              ],
+              "uz": [
+                "Masofani topish: S = v × t",
+                "Tezlikni topish: v = S ÷ t (t > 0)",
+                "Vaqtni topish: t = S ÷ v (v > 0)"
+              ],
+              "ru": [
+                "Путь: S = v × t",
+                "Скорость: v = S ÷ t (t > 0)",
+                "Время: t = S ÷ v (v > 0)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Aldınǵı sabaqta tezlikti taptıq. Endi S hám t nı tabıwdı da meńgeremiz!",
+              "uz": "Oldingi darsda tezlikni topdik. Endi S va t ni topishni ham o‘zlashtiramiz!",
+              "ru": "На прошлом уроке мы искали скорость, а сегодня освоим поиск пути S и времени t!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "v = s/t", "t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 240,
+              "v": 60,
+              "t": 4,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılarǵa S = v × t teńliginen bóliw arqalı eki keri formula shıǵıwın esletip ótiń.",
+            "uz": "O‘quvchilarga S = v × t tenglikdan bo‘lish orqali ikkita teskari formula chiqishini eslating.",
+            "ru": "Напомните, что из умножения S = v × t следуют два обратных деления."
+          },
+          "expectedStudentAction": {
+            "kaa": "S, v, t rejimlerin basıp úsh formulanıń baylanısın kóredi.",
+            "uz": "S, v, t rejimlarini bosib uchta formulaning bog‘lanishini ko‘radi.",
+            "ru": "Переключают режимы S, v и t на модели и сопоставляют формулы."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Oyın jaǵdayı: Avtobus nege 4 saatta 260 km júredi?",
+              "uz": "Muhokama: Avtobus 4 soatda nega 260 km yuradi?",
+              "ru": "Ситуация: Какой путь проедет автобус за 4 часа?"
+            },
+            "prompt": {
+              "kaa": "Avtobus turaqlı 65 km/h tezlikte júrmekte. 1 saatta 65 km júrse, 4 saatta qansha jol basadı?",
+              "uz": "Avtobus o‘zgarmas 65 km/h tezlikda bormoqda. 1 soatda 65 km yursa, 4 soatda qancha yo‘l bosadi?",
+              "ru": "Автобус движется с постоянной скоростью 65 км/ч. Сколько километров он пройдёт за 4 часа?"
+            },
+            "bullets": {
+              "kaa": [
+                "1 saat → 65 km",
+                "2 saat → 130 km, 3 saat → 195 km",
+                "4 saat → 65 × 4 = 260 km"
+              ],
+              "uz": [
+                "1 soat → 65 km",
+                "2 soat → 130 km, 3 soat → 195 km",
+                "4 soat → 65 × 4 = 260 km"
+              ],
+              "ru": [
+                "1 ч → 65 км",
+                "2 ч → 130 км, 3 ч → 195 км",
+                "4 ч → 65 × 4 = 260 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Grafiktegi tuwrı sızıq hár 1 saatta birdey +65 km qosılıwın kórsetedi!",
+              "uz": "Grafikdagi to‘g‘ri chiziq har 1 soatda bir xil +65 km qo‘shilishini ko‘rsatadi!",
+              "ru": "Прямая на графике показывает: каждый час добавляется ровно 65 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["65 × 4 = 260"]
+          },
+          "model": {
+            "modelId": "MOD-RATE-GRAPH",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "graph",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "65 km/h tezliktegi jol grafigi",
+                    "uz": "65 km/h tezlikdagi yo‘l grafigi",
+                    "ru": "График пути при 65 км/ч"
+                  },
+                  "visual": {
+                    "aUnit": { "kaa": "h", "uz": "h", "ru": "ч" },
+                    "bUnit": { "kaa": "km", "uz": "km", "ru": "км" },
+                    "a": 4,
+                    "b": 260,
+                    "intercept": 0
+                  },
+                  "stages": [
+                    { "expr": "65*1", "expected": "65", "unit": "km" },
+                    { "expr": "65*4", "expected": "260", "unit": "km" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Tuwrı proporcional ósiwdi grafikte kórsetip, 4 saattaǵı koordinatanı oqıwdı sorań.",
+            "uz": "To‘g‘ri proporsional o‘sishni grafikda ko‘rsatib, 4 soatdagi koordinatani o‘qishni so‘rang.",
+            "ru": "Покажите линейный рост пути от времени на координатном графике."
+          },
+          "expectedStudentAction": {
+            "kaa": "Grafik qádemlerin ashıp, (4; 260) noqatın túsindiredi.",
+            "uz": "Grafik qadamlarini ochib, (4; 260) nuqtani tushuntiradi.",
+            "ru": "Открывают шаги на графике и читают точку (4; 260)."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Aralıqtı tabıw: S = v × t modeli",
+              "uz": "Masofani topish: S = v × t modeli",
+              "ru": "Нахождение расстояния: модель S = v × t"
+            },
+            "prompt": {
+              "kaa": "Poezd 75 km/h tezlik penen 4 saat júrse, háreket jolaǵında 4 teń bólek (4 × 75 km) payda boladı.",
+              "uz": "Poyezd 75 km/h tezlik bilan 4 soat yursa, harakat yo‘lagida 4 ta teng bo‘lak (4 × 75 km) hosil bo‘ladi.",
+              "ru": "При скорости 75 км/ч за 4 часа поезд проходит 4 равных отрезка по 75 км."
+            },
+            "bullets": {
+              "kaa": [
+                "Tezlik v — bir saatlıq kesim uzınlıǵı (75 km)",
+                "Waqıt t — usınday kesimler sanı (4)",
+                "Jámi aralıq S = 75 × 4 = 300 km"
+              ],
+              "uz": [
+                "Tezlik v — bir soatlik kesma uzunligi (75 km)",
+                "Vaqt t — shunday kesmalar soni (4)",
+                "Jami masofa S = 75 × 4 = 300 km"
+              ],
+              "ru": [
+                "Скорость v — длина одного часового шага (75 км)",
+                "Время t — число таких шагов (4)",
+                "Весь путь S = 75 × 4 = 300 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "v yamasa t slayderin ózgertip, joldıń kóbeyme túrinde qalay ósiwin baqlań!",
+              "uz": "v yoki t slayderini o‘zgartirib, masofa ko‘paytma sifatida qanday o‘sishini kuzating!",
+              "ru": "Меняйте v и t — наблюдайте, как путь S вычисляется произведением v × t!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "75 × 4 = 300"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 300,
+              "v": 75,
+              "t": 4,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Jolaqtaǵı háreketti «teń kesimlerdi t ret qaytalaǵan qosındı» retinde túsindiriń.",
+            "uz": "Yo‘lakdagi harakatni «teng kesmalarni t marta takrorlash» sifatida izohlang.",
+            "ru": "Покажите геометрический смысл S = v × t как повторения равных шагов."
+          },
+          "expectedStudentAction": {
+            "kaa": "v=75, t=4 mánislerinde S=300 ekenin tekseredi hám v/t nı ózgertip kóredi.",
+            "uz": "v=75, t=4 qiymatlarida S=300 ekanini tekshiradi va v/t ni o‘zgartiradi.",
+            "ru": "Проверяют S = 300 при v = 75, t = 4 и экспериментируют с параметрами."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S04",
+          "order": 4,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Waqıttı tabıw: t = S ÷ v modeli",
+              "uz": "Vaqtni topish: t = S ÷ v modeli",
+              "ru": "Нахождение времени: модель t = S ÷ v"
+            },
+            "prompt": {
+              "kaa": "280 km aralıqtı 70 km/h tezlikte júrip ótiw ushın qansha waqıt kerek? Jámi joldı 1 saatlıq bóleklerge bólemiz.",
+              "uz": "280 km masofani 70 km/h tezlikda bosib o‘tish uchun qancha vaqt kerak? Jami yo‘lni 1 soatlik bo‘laklarga bo‘lamiz.",
+              "ru": "Сколько времени нужно, чтобы пройти 280 км со скоростью 70 км/ч? Делим весь путь на шаги по 70 км."
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi aralıq S = 280 km, tezlik v = 70 km/h",
+                "t = 280 ÷ 70 = 4 saat",
+                "Eger tezlik v = 0 bolsa, dene jıljımaydı hám waqıt tabılmaydı (v ≠ 0)"
+              ],
+              "uz": [
+                "Jami masofa S = 280 km, tezlik v = 70 km/h",
+                "t = 280 ÷ 70 = 4 soat",
+                "Agar tezlik v = 0 bo‘lsa, jism siljimaydi va vaqt topilmaydi (v ≠ 0)"
+              ],
+              "ru": [
+                "Весь путь S = 280 км, скорость v = 70 км/ч",
+                "t = 280 ÷ 70 = 4 часа",
+                "При v = 0 тело стоит на месте — делить на 0 нельзя (v ≠ 0)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Úshmúyeshliktegi t túymesin basıp, S ÷ v bólsheginiń esaplanıwın baqlań!",
+              "uz": "Uchburchakdagi t tugmasini bosib, S ÷ v kasrining hisoblanishini kuzating!",
+              "ru": "Посмотрите, как в треугольнике вычисляется вертикальная дробь S ÷ v!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = s/v", "280/70 = 4"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_time",
+              "unit": "km_h",
+              "S": 280,
+              "v": 70,
+              "t": 4,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Waqıttı tabıwda S penen v nıń birlikleri sáykes bolıwı kerek ekenin (km hám km/h → h) atap ótiń.",
+            "uz": "Vaqtni topishda S va v birliklari mos bo‘lishi kerakligini (km va km/h → h) ta’kidlang.",
+            "ru": "Обратите внимание на согласованность единиц: км и км/ч дают часы."
+          },
+          "expectedStudentAction": {
+            "kaa": "S=280, v=70 mánislerin ózgertip t=S/v nátiyjesin baqlaydı.",
+            "uz": "S=280, v=70 qiymatlarini o‘zgartirib t=S/v natijasini kuzatadi.",
+            "ru": "Проверяют расчёт времени t = S / v на модели."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S05",
+          "order": 5,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birlik waqıt hám úsh tiykarǵı formula qaǵıydası",
+              "uz": "Birlik vaqt va uchta asosiy formula qoidasi",
+              "ru": "Правило выбора формулы из треугольника"
+            },
+            "prompt": {
+              "kaa": "Másele sheshkende úsh qádemnen ibarat algoritmdi qollanamız:",
+              "uz": "Masala yechishda uch qadamli algoritmdan foydalanamiz:",
+              "ru": "При решении задач на движение выполняем три обязательных шага:"
+            },
+            "bullets": {
+              "kaa": [
+                "1-qádem: Qaysı shama belgisiz ekenin anıqlań (S, v yamasa t)",
+                "2-qádem: S hám t yamasa v birliklerin bir sistemaga keltiriń (mısalı 30 min = 0,5 h)",
+                "3-qádem: Formula tańlań — S = v × t, v = S ÷ t (t > 0) yamasa t = S ÷ v (v > 0)"
+              ],
+              "uz": [
+                "1-qadam: Qaysi kattalik noma’lum ekanini aniqlang (S, v yoki t)",
+                "2-qadam: S va t yoki v birliklarini bir tizimga keltiring (masalan 30 min = 0,5 h)",
+                "3-qadam: Formulani tanlang — S = v × t, v = S ÷ t (t > 0) yoki t = S ÷ v (v > 0)"
+              ],
+              "ru": [
+                "Шаг 1: Определите неизвестную величину (S, v или t)",
+                "Шаг 2: Согласуйте единицы измерения (например 30 мин = 0,5 ч)",
+                "Шаг 3: Примените формулу S = v × t, v = S ÷ t или t = S ÷ v"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Minut berilse, saatqa aylandırıwdı umıtpań: 15 min = 0,25 h, 30 min = 0,5 h, 45 min = 0,75 h!",
+              "uz": "Daqiqa berilsa, soatga o‘tkazishni unutmang: 15 min = 0,25 h, 30 min = 0,5 h, 45 min = 0,75 h!",
+              "ru": "Не забывайте переводить минуты в доли часа: 15 мин = 0,25 ч, 30 мин = 0,5 ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "v = s/t", "t = s/v", "30/60 = 0,5"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_time",
+              "unit": "km_h",
+              "S": 180,
+              "v": 72,
+              "t": 2.5,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "180 ÷ 72 = 2,5 h (2 saat 30 min) mısalın onlıq bólshek penen minut arasındaǵı baylanıs sıpatında túsindiriń.",
+            "uz": "180 ÷ 72 = 2,5 h (2 soat 30 min) misolini o‘nli kasr va daqiqa orasidagi bog‘lanish sifatida ko‘rsating.",
+            "ru": "Покажите связь 2,5 ч = 2 часа 30 минут на конкретном расчёте 180 ÷ 72."
+          },
+          "expectedStudentAction": {
+            "kaa": "2,5 h = 2 h 30 min ekenin hám úsh formulanı ajıratadı.",
+            "uz": "2,5 h = 2 h 30 min ekanini va uchta formulani farqlaydi.",
+            "ru": "Усваивают перевод долей часа и три формулы треугольника."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 1: Onlıq waqıt penen aralıq tabıw",
+              "uz": "Namuna masala 1: O‘nli vaqt bilan masofa topish",
+              "ru": "Пример 1: Расстояние при десятичном времени"
+            },
+            "prompt": {
+              "kaa": "Kater 36 km/h tezlik penen 2 saat 15 minut júzdi. Kater qansha aralıq basıp ótti?",
+              "uz": "Kater 36 km/h tezlik bilan 2 soat 15 daqiqa suzdi. Kater qancha masofa bosib o‘tdi?",
+              "ru": "Катер плыл 2 часа 15 минут со скоростью 36 км/ч. Какое расстояние он прошёл?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) 15 minuttı saatqa aylandıramız: 15 ÷ 60 = 0,25 h",
+                "2) Jámi waqıt: t = 2 + 0,25 = 2,25 h",
+                "3) Aralıq: S = 36 × 2,25 = 81 km"
+              ],
+              "uz": [
+                "1) 15 daqiqani soatga o‘tkazamiz: 15 ÷ 60 = 0,25 h",
+                "2) Jami vaqt: t = 2 + 0,25 = 2,25 h",
+                "3) Masofa: S = 36 × 2,25 = 81 km"
+              ],
+              "ru": [
+                "1) Переводим 15 мин в часы: 15 ÷ 60 = 0,25 ч",
+                "2) Общее время: t = 2 + 0,25 = 2,25 ч",
+                "3) Путь: S = 36 × 2,25 = 81 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "«Qádem ashıw» arqalı 2 h 15 min = 2,25 h qalay tabılǵanın kóriń (2,15 EMES!).",
+              "uz": "«Qadamni ochish» orqali 2 h 15 min = 2,25 h qanday topilishini ko‘ring (2,15 EMAS!).",
+              "ru": "Откройте шаги: 2 ч 15 мин — это 2,25 ч, а не 2,15!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["15/60 = 0,25", "36 × 2,25 = 81"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "15/60 = 1/4 = 0,25",
+              "explanation": {
+                "kaa": "1 saatta 60 minut bar, sonlıqtan 15 min = 0,25 h (al 2 h 15 min = 2,25 h).",
+                "uz": "1 soatda 60 daqiqa bor, shuning uchun 15 min = 0,25 h (2 h 15 min = 2,25 h).",
+                "ru": "В 1 часе 60 минут, поэтому 15 мин = 0,25 ч (2 ч 15 мин = 2,25 ч)."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "S = 36 × 2,25 = 81",
+              "explanation": {
+                "kaa": "36 × 2 = 72 hám 36 × 0,25 = 9; jámi S = 72 + 9 = 81 km (= anıq).",
+                "uz": "36 × 2 = 72 va 36 × 0,25 = 9; jami S = 72 + 9 = 81 km (= aniq).",
+                "ru": "36 × 2 = 72 и 36 × 0,25 = 9; итого S = 81 км (= точно)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardıń 2 saat 15 minuttı 2,15 dep qáte jazbawın qadaǵalań.",
+            "uz": "O‘quvchilar 2 soat 15 daqiqani 2,15 deb xato yozmasligini nazorat qiling.",
+            "ru": "Предупредите частую ошибку: 2 ч 15 мин ≠ 2,15 ч (в часе 60 минут, а не 100)."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qádemlerdi ashıp, 2 h 15 min = 2,25 h hám S = 81 km esabın tekseredi.",
+            "uz": "Qadamlarni ochib, 2 h 15 min = 2,25 h va S = 81 km hisobini tekshiradi.",
+            "ru": "Изучают пошаговый перевод и умножение 36 × 2,25 = 81."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S07",
+          "order": 7,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 2: Aralas bólshekli waqıt hám juwıqlaw (≈)",
+              "uz": "Namuna masala 2: Aralash kasrli vaqt va yaxlitlash (≈)",
+              "ru": "Пример 2: Дробное время и округление (≈)"
+            },
+            "prompt": {
+              "kaa": "Júk mashinası 60 km/h tezlik penen 250 km joldı neshe saatta ótedi? Nátiyjeni anıq aralas san hám juwıq onlıq túrinde jazıń.",
+              "uz": "Yuk mashinasi 60 km/h tezlik bilan 250 km yo‘lni necha soatda bosib o‘tadi? Natijani aniq aralash son va yaxlitlangan o‘nli kasrda yozing.",
+              "ru": "За сколько часов грузовик со скоростью 60 км/ч проедет 250 км? Запишите точно (=) и приближённо (≈)."
+            },
+            "bullets": {
+              "kaa": [
+                "t = 250 ÷ 60 = 25/6 = 4 1/6 saat (= anıq)",
+                "Minutqa aylandırsaq: 4 saat + (1/6 × 60) min = 4 saat 10 minut",
+                "Onlıq túrde juwıqlasaq: ≈ 4,17 saat"
+              ],
+              "uz": [
+                "t = 250 ÷ 60 = 25/6 = 4 1/6 soat (= aniq)",
+                "Daqiqaga o‘tkazsak: 4 soat + (1/6 × 60) min = 4 soat 10 daqiqa",
+                "O‘nli ko‘rinishda yaxlitlasak: ≈ 4,17 soat"
+              ],
+              "ru": [
+                "t = 250 ÷ 60 = 25/6 = 4 1/6 часа (= точно)",
+                "В часах и минутах: 4 ч + (1/6 × 60) мин = 4 ч 10 мин",
+                "В десятичной записи: ≈ 4,17 ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "4 1/6 saat = 4 saat 10 minut anıq mánis, al 4,17 saat — juwıqlaw (≈)!",
+              "uz": "4 1/6 soat = 4 soat 10 daqiqa aniq qiymat, 4,17 soat esa yaxlitlash (≈)!",
+              "ru": "4 1/6 часа — это ровно 4 ч 10 мин (=), а 4,17 ч — округление (≈)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["250/60 = 25/6 = 4 1/6", "4 1/6 ≈ 4,17"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "250/60 = 25/6 = 4 1/6",
+              "explanation": {
+                "kaa": "10 ǵa qısqartamız: 25/6 = 4 1/6 saat (= anıq).",
+                "uz": "10 ga qisqartiramiz: 25/6 = 4 1/6 soat (= aniq).",
+                "ru": "Сокращаем на 10: 25/6 = 4 1/6 часа (точное время)."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "1/6 × 60 = 10",
+              "explanation": {
+                "kaa": "1/6 saat = 10 minut, demek anıq waqıt = 4 saat 10 minut (≈ 4,17 h).",
+                "uz": "1/6 soat = 10 daqiqa, demak aniq vaqt = 4 soat 10 daqiqa (≈ 4,17 h).",
+                "ru": "1/6 часа = 10 минут; точный ответ 4 ч 10 мин, округлённо ≈ 4,17 ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1/6 saat = 10 minutqa aylandırıw ámeliy esaplawlarda eń anıq usıl ekenin kórsetiń.",
+            "uz": "1/6 soatni 10 daqiqaga o‘tkazish amaliy hisoblarda eng aniq usul ekanini ko‘rsating.",
+            "ru": "Покажите, как смешанное число 4 1/6 ч легко переводится в 4 ч 10 мин."
+          },
+          "expectedStudentAction": {
+            "kaa": "4 1/6 = 4 h 10 min hám ≈ 4,17 h arasındaki parqtı túsinedi.",
+            "uz": "4 1/6 = 4 h 10 min va ≈ 4,17 h orasidagi farqni tushunadi.",
+            "ru": "Разбирают связь между 4 1/6 ч, 4 ч 10 мин и ≈ 4,17 ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S08",
+          "order": 8,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qáteni tabıń: S hám t almasıp ketken jaǵday",
+              "uz": "Xatoni toping: S va t almashib qolgan holat",
+              "ru": "Разбор ошибки: Перепутанный делитель при поиске времени"
+            },
+            "prompt": {
+              "kaa": "Oqıwshı: «Avtomobil 80 km/h tezlikte 200 km joldı tabıw ushın t = 80 ÷ 200 = 0,4 saatta ótedi» dedi. Qáte qay jerde?",
+              "uz": "O‘quvchi: «Avtomobil 80 km/h tezlikda 200 km yo‘lni t = 80 ÷ 200 = 0,4 soatda o‘tadi» dedi. Xato qayerda?",
+              "ru": "Ученик написал: «При скорости 80 км/ч путь 200 км будет пройден за t = 80 ÷ 200 = 0,4 часа». В чём ошибка?"
+            },
+            "bullets": {
+              "kaa": [
+                "Formula boyınsha alımda ARALÍQ (S), bólimde TEZLIK (v) turadı: t = S ÷ v",
+                "Oqıwshı v ÷ S esaplap jibergen!",
+                "Durısı: t = 200 ÷ 80 = 2,5 saat (2 saat 30 minut)"
+              ],
+              "uz": [
+                "Formula bo‘yicha suratda MASOFA (S), maxrajda TEZLIK (v) turadi: t = S ÷ v",
+                "O‘quvchi v ÷ S deb teskari bo‘lib yuborgan!",
+                "To‘g‘risi: t = 200 ÷ 80 = 2,5 soat (2 soat 30 daqiqa)"
+              ],
+              "ru": [
+                "По формуле в числителе стоит ПУТЬ (S), а в знаменателе СКОРОСТЬ (v): t = S ÷ v",
+                "Ученик ошибочно разделил v ÷ S!",
+                "Верно: t = 200 ÷ 80 = 2,5 часа (2 ч 30 мин)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Úshmúyeshlikte S bárqulla ústinde turadı — hesh qashan tómengi qatarǵa túspeydi!",
+              "uz": "Uchburchakda S har doim yuqorida turadi — hech qachon pastki qatorga tushmaydi!",
+              "ru": "Помните: S всегда на вершине треугольника — при поиске v или t мы делим S!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = s/v", "200/80 = 2,5"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "200/80 = 5/2 = 2,5",
+              "explanation": {
+                "kaa": "Durıs bóliw: t = S ÷ v = 200 ÷ 80 = 2,5 h.",
+                "uz": "To‘g‘ri bo‘lish: t = S ÷ v = 200 ÷ 80 = 2,5 h.",
+                "ru": "Верное деление: t = 200 ÷ 80 = 2,5 ч."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "80 × 2,5 = 200",
+              "explanation": {
+                "kaa": "Tekseriw: 80 km/h × 2,5 h = 200 km (al 0,4 saatta tek 32 km júriledi).",
+                "uz": "Tekshirish: 80 km/h × 2,5 h = 200 km (0,4 soatda faqat 32 km yuriladi).",
+                "ru": "Проверка: 80 × 2,5 = 200 км (а за 0,4 ч прошли бы только 32 км)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Qáte juwap (0,4 saatta 32 km) penen tekserip, nátiyjeniń aqılǵa muwapıqlıǵın tekseriwdi úyretiń.",
+            "uz": "Xato javob (0,4 soatda 32 km) bilan solishtirib, natija mantiqini tekshirishni o‘rgating.",
+            "ru": "Подчеркните важность проверки умножением v × t = S."
+          },
+          "expectedStudentAction": {
+            "kaa": "v ÷ S emes, S ÷ v kerek ekenin dálillep 2,5 h juwabın tabadı.",
+            "uz": "v ÷ S emas, S ÷ v kerakligini isbotlab 2,5 h javobini topadi.",
+            "ru": "Исправляют порядок деления и проверяют ответ 2,5 ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S09",
+          "order": 9,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv úshmúyeshlik: Eki keri másele",
+              "uz": "Interaktiv uchburchak: Ikkita teskari masala",
+              "ru": "Интерактивная лаборатория: Прямая и обратная задачи"
+            },
+            "prompt": {
+              "kaa": "Model járdeminde aralıq hám waqıttı esaplap kóriń, keyin juwaplarıńızdı tekseriń.",
+              "uz": "Model yordamida masofa va vaqtni hisoblang, so‘ng javoblaringizni tekshiring.",
+              "ru": "Вычислите расстояние и время с помощью модели и проверьте ответы."
+            },
+            "companionSpeech": {
+              "kaa": "S = v × t hám t = S ÷ v rejimlerin almashtırıp sınap kóriń!",
+              "uz": "S = v × t va t = S ÷ v rejimlarini almashtirib sinab ko‘ring!",
+              "ru": "Переключайте режимы модели между поиском S и поиском t!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 180,
+              "v": 45,
+              "t": 4,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Velosipedshi 24 km/h tezlikte 3,5 saat júrdi. Aralıq neshe km?",
+                "uz": "1) Velosipedchi 24 km/h tezlikda 3,5 soat yurdi. Masofa necha km?",
+                "ru": "1) Велосипедист ехал 3,5 ч со скоростью 24 км/ч. Найдите путь (км)."
+              },
+              "expectedAnswer": 84,
+              "feedbackCorrect": {
+                "kaa": "Durıs! S = 24 × 3,5 = 84 km.",
+                "uz": "To‘g‘ri! S = 24 × 3,5 = 84 km.",
+                "ru": "Верно! S = 24 × 3,5 = 84 км."
+              },
+              "feedbackHint": {
+                "kaa": "S = v × t: 24 × 3 = 72 hám 24 × 0,5 = 12.",
+                "uz": "S = v × t: 24 × 3 = 72 va 24 × 0,5 = 12.",
+                "ru": "S = 24 × 3 + 24 × 0,5 = 72 + 12."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Poyezd 90 km/h tezlikte 405 km joldı neshe saatta ótedi?",
+                "uz": "2) Poyezd 90 km/h tezlikda 405 km yo‘lni necha soatda o‘tadi?",
+                "ru": "2) За сколько часов поезд со скоростью 90 км/ч пройдёт 405 км?"
+              },
+              "expectedAnswer": 4.5,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! t = 405 ÷ 90 = 4,5 saat.",
+                "uz": "Barakalla! t = 405 ÷ 90 = 4,5 soat.",
+                "ru": "Отлично! t = 405 ÷ 90 = 4,5 ч."
+              },
+              "feedbackHint": {
+                "kaa": "t = S ÷ v: 405 ÷ 90 = 45 ÷ 10.",
+                "uz": "t = S ÷ v: 405 ÷ 90 = 45 ÷ 10.",
+                "ru": "Разделите на 9: 405 ÷ 90 = 45 ÷ 10."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Onlıq kóbeytiw hám bóliwdi model menen baylanıstırıp tekseriń.",
+            "uz": "O‘nli ko‘paytirish va bo‘lishni model bilan bog‘lab tekshiring.",
+            "ru": "Проконтролируйте вычисления 24 × 3,5 и 405 ÷ 90."
+          },
+          "expectedStudentAction": {
+            "kaa": "84 hám 4,5 juwapların kirgizip tekseredi.",
+            "uz": "84 va 4,5 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят ответы 84 и 4,5."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S10",
+          "order": 10,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "calculator_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Nólge bóliw hám ólshem birligi sáykesligi",
+              "uz": "Nolga bo‘lish va o‘lchov birligi mosligi",
+              "ru": "Защита от деления на ноль и единицы измерения"
+            },
+            "prompt": {
+              "kaa": "t = S ÷ v rejiminde v = 0 qoyıp kóriń, sonday-aq m/s birligine ótip 10 m/s × 15 s aralıǵın esaplań.",
+              "uz": "t = S ÷ v rejimida v = 0 qo‘yib ko‘ring, shuningdek m/s birligiga o‘tib 10 m/s × 15 s masofani hisoblang.",
+              "ru": "Проверьте в модели v = 0 в режиме времени t = S ÷ v, а также переключитесь на м/с."
+            },
+            "bullets": {
+              "kaa": [
+                "v = 0 bolǵanda t = S ÷ 0 mánissiz (turaqturǵan dene manzilge jetpeydi)",
+                "t = 0 bolǵanda v = S ÷ 0 mánissiz",
+                "m/s penen sekund kóbeytilse metr (m) shıǵadı: 10 m/s × 15 s = 150 m"
+              ],
+              "uz": [
+                "v = 0 bo‘lganda t = S ÷ 0 ma’nosiz (harakatsiz jism manzilga yetmaydi)",
+                "t = 0 bo‘lganda v = S ÷ 0 ma’nosiz",
+                "m/s bilan soniya ko‘paytirilsa metr (m) hosil bo‘ladi: 10 m/s × 15 s = 150 m"
+              ],
+              "ru": [
+                "При v = 0 время t = S ÷ 0 не существует",
+                "При t = 0 скорость v = S ÷ 0 не определена",
+                "При умножении м/с на с получаем метры: 10 м/с × 15 с = 150 м"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Birlikler kóbeymesinde «sekundlar» qısqarıp, tek metr (m) qaladı!",
+              "uz": "Birliklar ko‘paytmasida «soniyalar» qisqarib, faqat metr (m) qoladi!",
+              "ru": "При умножении м/с на с секунды сокращаются и остаётся расстояние в метрах!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["10 × 15 = 150", "t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_time",
+              "unit": "m_s",
+              "S": 150,
+              "v": 10,
+              "t": 15,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Birliklerdi tańlaw diziminen m/s, m/min hám cm/s rejimlerin sınap kórsetiń.",
+            "uz": "Birliklar ro‘yxatidan m/s, m/min va cm/s rejimlarini almashtirib ko‘rsating.",
+            "ru": "Переключите выпадающий список единиц в модели на м/с и м/мин."
+          },
+          "expectedStudentAction": {
+            "kaa": "v = 0 kirgizip qáte xabarın kóredi hám 150 ÷ 10 = 15 s ekenin tekseredi.",
+            "uz": "v = 0 kiritib xato xabarini ko‘radi va 150 ÷ 10 = 15 s ekanini tekshiradi.",
+            "ru": "Проверяют запрет v = 0 и расчёт 150 ÷ 10 = 15 с."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S11",
+          "order": 11,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq másele: Nókis — Urgenish reysi kestesi",
+              "uz": "Hayotiy masala: Nukus — Urganch yo‘nalishi jadvali",
+              "ru": "Практика: Маршрут Нукус — Ургенч"
+            },
+            "prompt": {
+              "kaa": "Nókis penen Urgenish arası shama menen 170 km. Tez júrer poezd 85 km/h tezlikte baradı. Sapar neshe saatqa sozıladı?",
+              "uz": "Nukus va Urganch orasidagi masofa taxminan 170 km. Tezyurar poyezd 85 km/h tezlikda yuradi. Safar necha soat davom etadi?",
+              "ru": "Расстояние между Нукусом и Ургенчем около 170 км. Поезд идёт со скоростью 85 км/ч. Сколько времени займёт путь?"
+            },
+            "bullets": {
+              "kaa": [
+                "Aralıq S = 170 km",
+                "Tezlik v = 85 km/h",
+                "Grafikte waqıt penen joldıń baylanısın baqlań"
+              ],
+              "uz": [
+                "Masofa S = 170 km",
+                "Tezlik v = 85 km/h",
+                "Grafikda vaqt va yo‘l bog‘lanishini kuzating"
+              ],
+              "ru": [
+                "Расстояние S = 170 км",
+                "Скорость v = 85 км/ч",
+                "Проверьте решение на графике движения"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "170 km dı 85 km/h ǵa bólsek, anıq saat sanı shıǵadı!",
+              "uz": "170 km ni 85 km/h ga bo‘lsak, aniq soat soni chiqadi!",
+              "ru": "Разделите 170 км на 85 км/ч, чтобы найти точное время поездки!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-RATE-GRAPH",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "graph",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "Nókis — Urgenish grafigi",
+                    "uz": "Nukus — Urganch grafigi",
+                    "ru": "График Нукус — Ургенч"
+                  },
+                  "visual": {
+                    "aUnit": { "kaa": "h", "uz": "h", "ru": "ч" },
+                    "bUnit": { "kaa": "km", "uz": "km", "ru": "км" },
+                    "a": 2,
+                    "b": 170,
+                    "intercept": 0
+                  },
+                  "stages": [
+                    { "expr": "170/85", "expected": "2", "unit": "h" }
+                  ]
+                }
+              ]
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Poezd 170 km joldı 85 km/h tezlikte neshe saatta ótedi?",
+                "uz": "Poyezd 170 km yo‘lni 85 km/h tezlikda necha soatda o‘tadi?",
+                "ru": "За сколько часов поезд проедет 170 км при 85 км/ч?"
+              },
+              "expectedAnswer": 2,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 170 ÷ 85 = 2 saat.",
+                "uz": "To‘g‘ri! 170 ÷ 85 = 2 soat.",
+                "ru": "Верно! 170 ÷ 85 = 2 часа."
+              },
+              "feedbackHint": {
+                "kaa": "t = S ÷ v = 170 ÷ 85 esaplań.",
+                "uz": "t = S ÷ v = 170 ÷ 85 hisoblang.",
+                "ru": "Вычислите 170 ÷ 85."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Grafiktegi (2; 170) noqatı arqalı joldıń kestesin qurıwdı kórsetiń.",
+            "uz": "Grafikdagi (2; 170) nuqta orqali harakat jadvalini tuzishni ko‘rsating.",
+            "ru": "Свяжите точку (2; 170) с расписанием движения поездов."
+          },
+          "expectedStudentAction": {
+            "kaa": "2 saat juwabın kiritip grafikte tekseredi.",
+            "uz": "2 soat javobini kiritib grafikda tekshiradi.",
+            "ru": "Вводят ответ 2 ч и проверяют его на графике."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S12",
+          "order": 12,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 3: Bólshek tezlik penen jol tabıw",
+              "uz": "Namuna masala 3: Kasr tezlik bilan yo‘l topish",
+              "ru": "Пример 3: Поиск пути с дробными числами"
+            },
+            "prompt": {
+              "kaa": "Samokat 4,5 m/s tezlik penen 40 sekund júrdi, al drón 12 m/s tezlikte 2,5 minut ushtı. Hár biriniń aralıǵın tabayıq.",
+              "uz": "Samokat 4,5 m/s tezlik bilan 40 soniya yurdi, dron esa 12 m/s tezlikda 2,5 daqiqa uchdi. Har birining masofasini topaylik.",
+              "ru": "Самокат ехал 40 с со скоростью 4,5 м/с, а дрон летел 2,5 мин при 12 м/с. Найдём оба пути."
+            },
+            "bullets": {
+              "kaa": [
+                "Samokat: S = 4,5 × 40 = 180 m",
+                "Drón waqtı sekundqa: 2,5 min × 60 = 150 s",
+                "Drón aralıǵı: S = 12 × 150 = 1 800 m = 1,8 km"
+              ],
+              "uz": [
+                "Samokat: S = 4,5 × 40 = 180 m",
+                "Dron vaqti soniyada: 2,5 min × 60 = 150 s",
+                "Dron masofasi: S = 12 × 150 = 1 800 m = 1,8 km"
+              ],
+              "ru": [
+                "Самокат: S = 4,5 × 40 = 180 м",
+                "Время дрона в секундах: 2,5 мин × 60 = 150 с",
+                "Путь дрона: S = 12 × 150 = 1 800 м = 1,8 км"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "12 m/s penen 2,5 minuttı tikkeley kóbeytiwge bolmaydı — aldın minuttı sekundqa aylandırıń!",
+              "uz": "12 m/s bilan 2,5 daqiqani to‘g‘ridan-to‘g‘ri ko‘paytirib bo‘lmaydi — avval soniyaga o‘tkazing!",
+              "ru": "Нельзя умножать м/с на минуты напрямую — сначала переводим минуты в секунды!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["4,5 × 40 = 180", "2,5 × 60 = 150", "12 × 150 = 1800"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "S = 4,5 × 40 = 180",
+              "explanation": {
+                "kaa": "Samokat birlikleri sáykes (m/s hám s), sonlıqtan S = 4,5 × 40 = 180 m.",
+                "uz": "Samokat birliklari mos (m/s va s), shuning uchun S = 4,5 × 40 = 180 m.",
+                "ru": "Единицы согласованы (м/с и с): 4,5 × 40 = 180 м."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "t = 2,5 × 60 = 150",
+              "explanation": {
+                "kaa": "Drón waqtın sekundqa ótkeremiz: 2,5 min = 150 s.",
+                "uz": "Dron vaqtini soniyaga o‘tkazamiz: 2,5 min = 150 s.",
+                "ru": "Переводим 2,5 минуты в секунды: 2,5 × 60 = 150 с."
+              }
+            },
+            {
+              "stepId": "s3",
+              "mathLatex": "S = 12 × 150 = 1800",
+              "explanation": {
+                "kaa": "Endi S = 12 × 150 = 1 800 m (yamasa 1,8 km).",
+                "uz": "Endi S = 12 × 150 = 1 800 m (yoki 1,8 km).",
+                "ru": "Теперь S = 12 × 150 = 1 800 м (или 1,8 км)."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Birlik sáykes emes bolsa (m/s penen min), minuttı sekundqa ótkeriw zárúrligin bekkemleń.",
+            "uz": "Birlik mos kelmasa (m/s va min), daqiqani soniyaga o‘tkazish zarurligini mustahkamlang.",
+            "ru": "Закрепите перевод минут в секунды перед умножением на м/с."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úsh qádemdi ashıp, birlik túrlendiriw arqalı 1 800 m nátiyjesin tekseredi.",
+            "uz": "Uch qadamni ochib, birlik aylantirish orqali 1 800 m natijasini tekshiradi.",
+            "ru": "Открывают 3 шага и проверяют перевод 2,5 мин = 150 с."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S13",
+          "order": 13,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 1: Aralıqtı esaplaw",
+              "uz": "Mustaqil mashq 1: Masofani hisoblash",
+              "ru": "Самостоятельная работа 1: Нахождение пути"
+            },
+            "prompt": {
+              "kaa": "S = v × t formulasın qollanıp tómendegi eki máseleni sheshiń.",
+              "uz": "S = v × t formulasini qo‘llab quyidagi ikki masalani yeching.",
+              "ru": "Решите две задачи на нахождение расстояния по формуле S = v × t."
+            },
+            "companionSpeech": {
+              "kaa": "Birliklerdi tekserip, anıq sandı kiritiń!",
+              "uz": "Birliklarni tekshirib, aniq sonni kiriting!",
+              "ru": "Проверьте единицы измерения и введите точные числа!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Avtobus 55 km/h tezlikte 6 saat júrdi. Aralıq neshe km?",
+                "uz": "1) Avtobus 55 km/h tezlikda 6 soat yurdi. Masofa necha km?",
+                "ru": "1) Автобус ехал 6 часов со скоростью 55 км/ч. Какое расстояние он проехал (км)?"
+              },
+              "expectedAnswer": 330,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 55 × 6 = 330 km.",
+                "uz": "To‘g‘ri! 55 × 6 = 330 km.",
+                "ru": "Верно! 55 × 6 = 330 км."
+              },
+              "feedbackHint": {
+                "kaa": "50 × 6 + 5 × 6 = 300 + 30.",
+                "uz": "50 × 6 + 5 × 6 = 300 + 30.",
+                "ru": "50 × 6 + 5 × 6 = 300 + 30."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Jıltam poyezd 180 km/h tezlikte 20 minut júrdi. Ol neshe km jol bastı?",
+                "uz": "2) Tezyurar poyezd 180 km/h tezlikda 20 daqiqa yurdi. U necha km yo‘l bosdi?",
+                "ru": "2) Поезд ехал 20 минут со скоростью 180 км/ч. Сколько километров он проехал?"
+              },
+              "expectedAnswer": 60,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 20 minut = 1/3 saat, 180 × 1/3 = 60 km.",
+                "uz": "Barakalla! 20 daqiqa = 1/3 soat, 180 × 1/3 = 60 km.",
+                "ru": "Отлично! 20 минут = 1/3 часа, 180 × 1/3 = 60 км."
+              },
+              "feedbackHint": {
+                "kaa": "20 minut = 20/60 = 1/3 saat. 180 dı 3 ke bóliń!",
+                "uz": "20 daqiqa = 20/60 = 1/3 soat. 180 ni 3 ga bo‘ling!",
+                "ru": "20 минут = 1/3 часа. Разделите 180 на 3."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "20 minut = 1/3 saat bólshegin qollanıw (onlıq 0,33 ten ádewir anıq!) ekenin atap ótiń.",
+            "uz": "20 daqiqa = 1/3 soat kasridan foydalanish (0,33 dan aniqroq!) ekanini ta’kidlang.",
+            "ru": "Покажите удобство обыкновенной дроби: 180 × 1/3 = 60 точно!"
+          },
+          "expectedStudentAction": {
+            "kaa": "330 hám 60 juwapların kiritip tekseredi.",
+            "uz": "330 va 60 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят ответы 330 и 60."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S14",
+          "order": 14,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 2: Waqıttı tabıw",
+              "uz": "Mustaqil mashq 2: Vaqtni topish",
+              "ru": "Самостоятельная работа 2: Нахождение времени"
+            },
+            "prompt": {
+              "kaa": "t = S ÷ v formulasın qollanıp waqıttı saat hám minutlarda tabıń.",
+              "uz": "t = S ÷ v formulasini qo‘llab vaqtni soat va daqiqalarda toping.",
+              "ru": "Найдите время движения по формуле t = S ÷ v."
+            },
+            "companionSpeech": {
+              "kaa": "2-tapsırmada metrdi kilometrge yamasa tezlikti m/min qa keltirip kóriń!",
+              "uz": "2-topshiriqda metrni kilometrga yoki tezlikni m/min ga keltirib ko‘ring!",
+              "ru": "Во 2-м задании согласуйте метры и км/ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["t = s/v"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Velosipedshi 24 km joldı 16 km/h tezlikte neshe saatta ótedi?",
+                "uz": "1) Velosipedchi 24 km yo‘lni 16 km/h tezlikda necha soatda o‘tadi?",
+                "ru": "1) За сколько часов велосипедист проедет 24 км со скоростью 16 км/ч?"
+              },
+              "expectedAnswer": 1.5,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 24 ÷ 16 = 3/2 = 1,5 saat.",
+                "uz": "To‘g‘ri! 24 ÷ 16 = 3/2 = 1,5 soat.",
+                "ru": "Верно! 24 ÷ 16 = 1,5 часа."
+              },
+              "feedbackHint": {
+                "kaa": "24 ÷ 16 nı 8 ge qısqartıń: 3 ÷ 2.",
+                "uz": "24 ÷ 16 ni 8 ga qisqarting: 3 ÷ 2.",
+                "ru": "Сократите на 8: 24 ÷ 16 = 3 ÷ 2."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Jırtqısh qus 450 m aralıqtı 15 m/s tezlikte neshe sekundta ushıp ótedi?",
+                "uz": "2) Yirtqich qush 450 m masofani 15 m/s tezlikda necha soniyada uchib o‘tadi?",
+                "ru": "2) За сколько секунд птица пролетит 450 м со скоростью 15 м/с?"
+              },
+              "expectedAnswer": 30,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 450 ÷ 15 = 30 sekund.",
+                "uz": "Barakalla! 450 ÷ 15 = 30 soniya.",
+                "ru": "Отлично! 450 ÷ 15 = 30 секунд."
+              },
+              "feedbackHint": {
+                "kaa": "45 ÷ 15 = 3, demek 450 ÷ 15 = 30.",
+                "uz": "45 ÷ 15 = 3, demak 450 ÷ 15 = 30.",
+                "ru": "45 ÷ 15 = 3, значит 450 ÷ 15 = 30."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1,5 h = 1 saat 30 minut ekenin qayta esletip ótiń.",
+            "uz": "1,5 h = 1 soat 30 daqiqa ekanini yana eslating.",
+            "ru": "Напомните, что 1,5 ч = 1 ч 30 мин."
+          },
+          "expectedStudentAction": {
+            "kaa": "1,5 hám 30 juwapların kiritip tekseredi.",
+            "uz": "1,5 va 30 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 1,5 и 30."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "play_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Formula tańlaw oyını: Qaysı ámel durıs?",
+              "uz": "Formula tanlash o‘yini: Qaysi amal to‘g‘ri?",
+              "ru": "Выбор формулы: какая операция верна?"
+            },
+            "prompt": {
+              "kaa": "Másele shártine qarap durıs formulalıq sheshimdi tańlań.",
+              "uz": "Masala shartiga qarab to‘g‘ri formulali yechimni tanlang.",
+              "ru": "Определите правильную формулу по условию задачи."
+            },
+            "companionSpeech": {
+              "kaa": "Shártte «neshe km?» bolsa S = v × t, «neshe saat?» bolsa t = S ÷ v!",
+              "uz": "Shartda «necha km?» bo‘lsa S = v × t, «necha soat?» bo‘lsa t = S ÷ v!",
+              "ru": "Если нужно найти время — выбираем t = S ÷ v!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "t = s/v"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Piyada 4 km/h tezlikte 10 km joldı neshe saatta ótiwin tabıw ushın qaysı formula kerek?",
+                "uz": "Piyoda 4 km/h tezlikda 10 km yo‘lni necha soatda o‘tishini topish uchun qaysi formula kerak?",
+                "ru": "Какая формула находит время прохождения 10 км со скоростью 4 км/ч?"
+              },
+              "options": [
+                { "kaa": "t = 10 ÷ 4 = 2,5 h", "uz": "t = 10 ÷ 4 = 2,5 h", "ru": "t = 10 ÷ 4 = 2,5 ч" },
+                { "kaa": "t = 10 × 4 = 40 h", "uz": "t = 10 × 4 = 40 h", "ru": "t = 10 × 4 = 40 ч" },
+                { "kaa": "t = 4 ÷ 10 = 0,4 h", "uz": "t = 4 ÷ 10 = 0,4 h", "ru": "t = 4 ÷ 10 = 0,4 ч" }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Waqıttı tabıw ushın S ÷ v bólemiz: 10 ÷ 4 = 2,5 saat.",
+                "uz": "To‘g‘ri! Vaqtni topish uchun S ÷ v bo‘lamiz: 10 ÷ 4 = 2,5 soat.",
+                "ru": "Верно! Для поиска времени делим путь на скорость: 10 ÷ 4 = 2,5 ч."
+              },
+              "feedbackHint": {
+                "kaa": "Úshmúyeshlikte t nı japsaq S ÷ v qaladı.",
+                "uz": "Uchburchakda t ni yopsak S ÷ v qoladi.",
+                "ru": "Закройте t в треугольнике формул: останется S ÷ v."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ne ushın 4 ÷ 10 = 0,4 h qáte ekenin dawıslap túsindiriwdi sorań.",
+            "uz": "Nima uchun 4 ÷ 10 = 0,4 h xato ekanini og‘zaki tushuntirishni so‘rang.",
+            "ru": "Обсудите, почему вариант v ÷ S даёт неверный ответ."
+          },
+          "expectedStudentAction": {
+            "kaa": "Birinshi varianttı tańlaydı.",
+            "uz": "Birinchi variantni tanlaydi.",
+            "ru": "Выбирают первый вариант: t = 10 ÷ 4 = 2,5 ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S16",
+          "order": 16,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Birlik waqıt kestesi arqalı salıstırıw",
+              "uz": "Birlik vaqt jadvali orqali taqqoslash",
+              "ru": "Сравнение с помощью таблицы пропорций"
+            },
+            "prompt": {
+              "kaa": "Traktor 4 saatta 64 km júrdi. Sol tezlik penen 7 saatta neshe km júredi hám 144 km dı neshe saatta ótedi?",
+              "uz": "Traktor 4 soatda 64 km yurdi. Shu tezlik bilan 7 soatda necha km yuradi va 144 km ni necha soatda o‘tadi?",
+              "ru": "Трактор за 4 ч прошёл 64 км. Сколько км он пройдёт за 7 ч и за сколько часов пройдёт 144 км?"
+            },
+            "bullets": {
+              "kaa": [
+                "1-qádem (tezlik): v = 64 ÷ 4 = 16 km/h",
+                "2-qádem (aralıq): S = 16 × 7 = 112 km",
+                "3-qádem (waqıt): t = 144 ÷ 16 = 9 saat"
+              ],
+              "uz": [
+                "1-qadam (tezlik): v = 64 ÷ 4 = 16 km/h",
+                "2-qadam (masofa): S = 16 × 7 = 112 km",
+                "3-qadam (vaqt): t = 144 ÷ 16 = 9 soat"
+              ],
+              "ru": [
+                "Шаг 1 (скорость): v = 64 ÷ 4 = 16 км/ч",
+                "Шаг 2 (путь): S = 16 × 7 = 112 км",
+                "Шаг 3 (время): t = 144 ÷ 16 = 9 ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Aldın tezlikti (1 saattaǵı joldı) tabıw úsh sorawdı da birdey ańsat qıladı!",
+              "uz": "Avval tezlikni (1 soatdagi yo‘lni) topish uchala savolni ham osonlashtiradi!",
+              "ru": "Сначала найдём скорость — и сразу сможем найти любой путь и любое время!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["64/4 = 16", "16 × 7 = 112", "144/16 = 9"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "v = 64/4 = 16",
+              "explanation": {
+                "kaa": "Tezlik: 64 km ÷ 4 h = 16 km/h.",
+                "uz": "Tezlik: 64 km ÷ 4 h = 16 km/h.",
+                "ru": "Скорость: 64 ÷ 4 = 16 км/ч."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "S = 16 × 7 = 112",
+              "explanation": {
+                "kaa": "7 saattaǵı aralıq: 16 × 7 = 112 km.",
+                "uz": "7 soatdagi masofa: 16 × 7 = 112 km.",
+                "ru": "Путь за 7 ч: 16 × 7 = 112 км."
+              }
+            },
+            {
+              "stepId": "s3",
+              "mathLatex": "t = 144/16 = 9",
+              "explanation": {
+                "kaa": "144 km ushın waqıt: 144 ÷ 16 = 9 h.",
+                "uz": "144 km uchun vaqt: 144 ÷ 16 = 9 h.",
+                "ru": "Время на 144 км: 144 ÷ 16 = 9 ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Bul 3 qádemli usıldı kelesi eki tezlikli máselerge tayarlıq sıpatında kórsetiń.",
+            "uz": "Bu 3 qadamli usulni keyingi ikki tezlikli masalalarga tayyorgarlik sifatida ko‘rsating.",
+            "ru": "Покажите универсальность 3 шагов: найти v, затем найти новое S или t."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 qádemdi ashıp, grafikalıq sáykeslikti tekseredi.",
+            "uz": "3 qadamni ochib, grafik mosligini tekshiradi.",
+            "ru": "Прослеживают 3 шага решения и проверяют ответ 112 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S17",
+          "order": 17,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Keri proporcional baylanıstı izertlew",
+              "uz": "Teskari proporsional bog‘lanishni tekshirish",
+              "ru": "Исследование: скорость и время при одном расстоянии"
+            },
+            "prompt": {
+              "kaa": "Modelde aralıq S = 240 km turaqlı bolsın. Tezlik 40 km/h tan 80 km/h qa eki ese artqanda waqıt qalay ózgeredi?",
+              "uz": "Modelda masofa S = 240 km o‘zgarmas bo‘lsin. Tezlik 40 km/h dan 80 km/h ga ikki marta ortsa, vaqt qanday o‘zgaradi?",
+              "ru": "Зафиксируйте путь S = 240 км. Как изменится время t, если скорость увеличится с 40 до 80 км/ч?"
+            },
+            "bullets": {
+              "kaa": [
+                "v = 40 km/h bolǵanda t = 240 ÷ 40 = 6 h",
+                "v = 60 km/h bolǵanda t = 240 ÷ 60 = 4 h",
+                "v = 80 km/h bolǵanda t = 240 ÷ 80 = 3 h (2 ese az!)"
+              ],
+              "uz": [
+                "v = 40 km/h bo‘lganda t = 240 ÷ 40 = 6 h",
+                "v = 60 km/h bo‘lganda t = 240 ÷ 60 = 4 h",
+                "v = 80 km/h bo‘lganda t = 240 ÷ 80 = 3 h (2 marta kam!)"
+              ],
+              "ru": [
+                "При v = 40 км/ч время t = 240 ÷ 40 = 6 ч",
+                "При v = 60 км/ч время t = 240 ÷ 60 = 4 ч",
+                "При v = 80 км/ч время t = 240 ÷ 80 = 3 ч (в 2 раза меньше!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "v nı eki ese úlkeytsek, t eki ese kishireyedi — bul keri proporcional baylanıs!",
+              "uz": "v ni ikki marta oshirsak, t ikki marta kamayadi — bu teskari proporsional bog‘lanish!",
+              "ru": "Увеличили скорость вдвое — время уменьшилось вдвое!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["240/40 = 6", "240/80 = 3"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_time",
+              "unit": "km_h",
+              "S": 240,
+              "v": 40,
+              "t": 6,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardan v = 120 km/h bolsa t neshe saat bolıwın sorap kóriń (2 saat).",
+            "uz": "O‘quvchilardan v = 120 km/h bo‘lsa t necha soat bo‘lishini so‘rab ko‘ring (2 soat).",
+            "ru": "Спросите у класса: сколько времени понадобится при 120 км/ч (2 ч)?"
+          },
+          "expectedStudentAction": {
+            "kaa": "v slayderin 40, 60, 80, 120 qa qoyıp t nıń ózgerisin baqlaydı.",
+            "uz": "v slayderini 40, 60, 80, 120 ga qo‘yib t ning o‘zgarishini kuzatadi.",
+            "ru": "Меняют v и наблюдают уменьшение t при фиксированном S = 240."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S18",
+          "order": 18,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "abstract",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Grafikten maǵlıwmat oqıw: Kórsetkishlerdi esaplaw",
+              "uz": "Grafikdan ma’lumot o‘qish: Ko‘rsatkichlarni hisoblash",
+              "ru": "Чтение графика: нахождение скорости и времени"
+            },
+            "prompt": {
+              "kaa": "Grafiktegi tuwrı sızıq 3 saatta 195 km aralıqtı kórsetedi. Tezlikti tabıp, 5 saatta neshe km ótiliwin anıqlań.",
+              "uz": "Grafikdagi to‘g‘ri chiziq 3 soatda 195 km masofani ko‘rsatadi. Tezlikni topib, 5 soatda necha km o‘tilishini aniqlang.",
+              "ru": "На графике точка (3; 195). Найдите скорость и путь за 5 часов."
+            },
+            "companionSpeech": {
+              "kaa": "Grafikten 1 saattaǵı joldı (195 ÷ 3 = 65) tabıw jetkilikli!",
+              "uz": "Grafikdan 1 soatdagi yo‘lni (195 ÷ 3 = 65) topish kifoya!",
+              "ru": "По точке (3; 195) найдите путь за 1 час, а затем умножьте на 5!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["195/3 = 65", "65 × 5 = 325"]
+          },
+          "model": {
+            "modelId": "MOD-RATE-GRAPH",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "graph",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "3 saatta 195 km → 5 saatta ?",
+                    "uz": "3 soatda 195 km → 5 soatda ?",
+                    "ru": "3 часа 195 км → 5 часов ?"
+                  },
+                  "visual": {
+                    "aUnit": { "kaa": "h", "uz": "h", "ru": "ч" },
+                    "bUnit": { "kaa": "km", "uz": "km", "ru": "км" },
+                    "a": 3,
+                    "b": 195,
+                    "intercept": 0,
+                    "mode": "total",
+                    "target": 5
+                  },
+                  "stages": [
+                    { "expr": "195/3", "expected": "65", "unit": "km/h" },
+                    { "expr": "65*5", "expected": "325", "unit": "km" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Grafiktiń 2-qádemin ashıp, (5; 325) noqatın kórsetiń.",
+            "uz": "Grafikning 2-qadamini ochib, (5; 325) nuqtasini ko‘rsating.",
+            "ru": "Откройте второй шаг на графике и покажите продолжение прямой до t = 5."
+          },
+          "expectedStudentAction": {
+            "kaa": "Grafik qádemlerin ashıp, 65 km/h hám 325 km nátiyjelerin tekseredi.",
+            "uz": "Grafik qadamlarini ochib, 65 km/h va 325 km natijalarini tekshiradi.",
+            "ru": "Открывают шаги графика и находят 65 км/ч и 325 км."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S19",
+          "order": 19,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "ict",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv laboratoriya hám MathKAA quralları",
+              "uz": "Interaktiv laboratoriya va MathKAA vositalari",
+              "ru": "Лаборатория и инструменты MathKAA"
+            },
+            "prompt": {
+              "kaa": "LAB-018, kalkulyator QR-009, funkcional kesteler QR-011, birlikler QR-014 hám KAADoska arqalı S, v, t baylanısın izertleń.",
+              "uz": "LAB-018, kalkulyator QR-009, funksional jadvallar QR-011, birliklar QR-014 va KAADoska orqali S, v, t bog‘lanishini tekshiring.",
+              "ru": "Исследуйте прямую и обратную пропорциональность в LAB-018, QR-009, QR-011, QR-014 и на доске KAADoska."
+            },
+            "companionSpeech": {
+              "kaa": "KAADoskaǵa jiberip, óz mısallarıńızdı sızıp kóriń!",
+              "uz": "KAADoska ga yuborib, o‘z misollaringizni chizib ko‘ring!",
+              "ru": "Отправьте треугольник на KAADoska или перейдите в LAB-018!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 315,
+              "v": 70,
+              "t": 4.5,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-018",
+              "availability": "active",
+              "label": { "kaa": "KAALab: LAB-018", "uz": "KAALab: LAB-018", "ru": "KAALab: LAB-018" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-009", "uz": "KAAQural: QR-009", "ru": "KAAQural: QR-009" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-011",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-011", "uz": "KAAQural: QR-011", "ru": "KAAQural: QR-011" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-014",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-014", "uz": "KAAQural: QR-014", "ru": "KAAQural: QR-014" }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-SPEED-TRIANGLE",
+              "availability": "active",
+              "label": { "kaa": "KAADoskaǵa jiberiw", "uz": "KAADoska ga yuborish", "ru": "Отправить в KAADoska" }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Qálegen moduldi ashıp, «Sabaqqa qaytıw» túymesi arqalı usı slaydqa qaytıwdı kórsetiń.",
+            "uz": "Istalgan modulni ochib, «Darsga qaytish» tugmasi orqali shu slaydga qaytishni ko‘rsating.",
+            "ru": "Продемонстрируйте переход в модули и возврат к слайду 19."
+          },
+          "expectedStudentAction": {
+            "kaa": "LAB-018, QR-011 yamasa KAADoska baylanısların sınap kóredi.",
+            "uz": "LAB-018, QR-011 yoki KAADoska havolalarini sinab ko‘radi.",
+            "ru": "Открывают модули и возвращаются к уроку."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S20",
+          "order": 20,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Shıǵıw tekseriwi: S hám t máseleleri",
+              "uz": "Chiqish tekshiruvi: S va t masalalari",
+              "ru": "Выходной контроль: Задачи на S и t"
+            },
+            "prompt": {
+              "kaa": "Eki tapsırmanı da sheship, formula úshmúyeshligi menen túsinigińizdi tastıyıqlań.",
+              "uz": "Ikkala topshiriqni ham yechib, formula uchburchagi bilan bilimingizni tasdiqlang.",
+              "ru": "Решите обе задачи для закрепления формул S = v × t и t = S ÷ v."
+            },
+            "companionSpeech": {
+              "kaa": "Aldınǵı misalǵa súyenip, óz betinshe esaplap kóriń!",
+              "uz": "Oldingi misolga suyanib, mustaqil hisoblab ko‘ring!",
+              "ru": "Вычислите самостоятельно и проверьте ответы!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_time",
+              "unit": "km_h",
+              "S": 180,
+              "v": 60,
+              "t": 3,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Motosikl 72 km/h tezlikte 2,5 saat júrdi. Aralıq neshe km?",
+                "uz": "1) Mototsikl 72 km/h tezlikda 2,5 soat yurdi. Masofa necha km?",
+                "ru": "1) Мотоцикл ехал 2,5 ч со скоростью 72 км/ч. Найдите путь (км)."
+              },
+              "expectedAnswer": 180,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 72 × 2,5 = 180 km.",
+                "uz": "To‘g‘ri! 72 × 2,5 = 180 km.",
+                "ru": "Верно! 72 × 2,5 = 180 км."
+              },
+              "feedbackHint": {
+                "kaa": "S = 72 × 2 + 72 × 0,5 = 144 + 36.",
+                "uz": "S = 72 × 2 + 72 × 0,5 = 144 + 36.",
+                "ru": "S = 72 × 2 + 72 × 0,5 = 144 + 36."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Poezd 275 km joldı 55 km/h tezlikte neshe saatta ótedi?",
+                "uz": "2) Poyezd 275 km yo‘lni 55 km/h tezlikda necha soatda o‘tadi?",
+                "ru": "2) За сколько часов поезд проедет 275 км со скоростью 55 км/ч?"
+              },
+              "expectedAnswer": 5,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 275 ÷ 55 = 5 saat.",
+                "uz": "Barakalla! 275 ÷ 55 = 5 soat.",
+                "ru": "Отлично! 275 ÷ 55 = 5 часов."
+              },
+              "feedbackHint": {
+                "kaa": "t = 275 ÷ 55: 55 × 5 nege teń ekenin tekseriń.",
+                "uz": "t = 275 ÷ 55: 55 × 5 nechaga tengligini tekshiring.",
+                "ru": "Проверьте: 55 × 5 = 275."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ekewin de tekserip, S = v × t hám t = S ÷ v qaǵıydaların juwmaqlawǵa ótiń.",
+            "uz": "Ikkalasini ham tekshirib, S = v × t va t = S ÷ v qoidalarini yakunlashga o‘ting.",
+            "ru": "Проверьте оба ответа и перейдите к итогам урока."
+          },
+          "expectedStudentAction": {
+            "kaa": "180 hám 5 juwapların kiritip tekseredi.",
+            "uz": "180 va 5 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 180 и 5."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S21",
+          "order": 21,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq hám refleksiya: Tezlik, aralıq hám waqıt",
+              "uz": "Xulosa va refleksiya: Tezlik, masofa va vaqt",
+              "ru": "Итоги и рефлексия: Скорость, путь и время"
+            },
+            "prompt": {
+              "kaa": "Úsh shama arasındaǵı baylanıstı formula úshmúyeshligi menen qaytalayıq!",
+              "uz": "Uch kattalik orasidagi bog‘liqlikni formula uchburchagi bilan takrorlaymiz!",
+              "ru": "Повторим ключевые правила по треугольнику формул!"
+            },
+            "bullets": {
+              "kaa": [
+                "Aralıq: S = v × t",
+                "Tezlik: v = S ÷ t (t > 0) hám Waqıt: t = S ÷ v (v > 0)",
+                "Waqıt minutta berilse saatqa bólshek yamasa onlıq túrinde ótkeremiz (15 min = 0,25 h)",
+                "Anıq (=) bólshek penen juwıqlanǵan (≈) mánisti ayırıp jazamız"
+              ],
+              "uz": [
+                "Masofa: S = v × t",
+                "Tezlik: v = S ÷ t (t > 0) va Vaqt: t = S ÷ v (v > 0)",
+                "Vaqt daqiqada berilsa soatga kasr yoki o‘nli ko‘rinishda o‘tkazamiz (15 min = 0,25 h)",
+                "Aniq (=) kasr bilan yaxlitlangan (≈) qiymatni farqlaymiz"
+              ],
+              "ru": [
+                "Путь: S = v × t",
+                "Скорость: v = S ÷ t (t > 0) и Время: t = S ÷ v (v > 0)",
+                "Минуты переводим в часы через дробь или десятичную запись (15 мин = 0,25 ч)",
+                "Различаем точное значение (=) и округление (≈)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Úshmúyeshlikti yadta saqlasańız, úsh túrli máseleni de qátesiz sheshe alasız!",
+              "uz": "Uchburchakni esda tutsangiz, uchala turdagi masalani ham xatosiz yechasiz!",
+              "ru": "Треугольник формул помогает уверенно решать все три типа задач!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["S = v × t", "v = s/t", "t = s/v"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 260,
+              "v": 65,
+              "t": 4,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardan úsh formulanı óz sózi menen aytıp beriwdi sorań.",
+            "uz": "O‘quvchilardan uchta formulani o‘z so‘zlari bilan aytib berishni so‘rang.",
+            "ru": "Попросите учеников сформулировать правила нахождения S, v и t."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úsh formulanı hám birlik ótkeriw qaǵıydaların qaytalaydı.",
+            "uz": "Uchta formulani va birlik o‘tkazish qoidalarini takrorlaydi.",
+            "ru": "Повторяют формулы и правила перевода единиц."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P007-S22",
+          "order": 22,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "abstract",
+          "rubric": "workbook_ref",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [7, 11],
+            "pdfPages1Based": [11, 15],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úyge izertlew hám kelesi sabaq",
+              "uz": "Uyga tadqiqot va keyingi dars",
+              "ru": "Домашнее задание и следующий урок"
+            },
+            "prompt": {
+              "kaa": "Úyde óz saparıńızdıń S, v, t kestesin dúziń hám modelde tekserip kóriń.",
+              "uz": "Uyda o‘z safaringizning S, v, t jadvalini tuzing va modelda tekshirib ko‘ring.",
+              "ru": "Составьте таблицу S, v, t для 2 домашних примеров и проверьте их на модели."
+            },
+            "bullets": {
+              "kaa": [
+                "1) 84 km/h tezlikte 1 saat 45 minut júrilgen aralıqtı tabıń (147 km)",
+                "2) 195 km joldı 65 km/h tezlikte neshe saatta ótiwin tabıń (3 saat)",
+                "Kelesi sabaq: Eki túrli tezliktegi háreketke baylanıslı tekstli máseleler (G06-P02-C07-P012)"
+              ],
+              "uz": [
+                "1) 84 km/h tezlikda 1 soat 45 daqiqa yurilgan masofani toping (147 km)",
+                "2) 195 km yo‘lni 65 km/h tezlikda necha soatda o‘tishini toping (3 soat)",
+                "Keyingi dars: Ikki xil tezlikdagi harakatga doir matnli masalalar (G06-P02-C07-P012)"
+              ],
+              "ru": [
+                "1) Найдите путь за 1 ч 45 мин при 84 км/ч (147 км)",
+                "2) За сколько часов проедут 195 км при 65 км/ч (3 часа)",
+                "Следующий урок: Текстовые задачи на движение с двумя скоростями (G06-P02-C07-P012)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi sabaqta bir sapar dawamında tezlik ózgergende jámi joldı kesindili modelde sheshemiz!",
+              "uz": "Keyingi darsda bir safar davomida tezlik o‘zgarganda jami yo‘lni kesmali modelda yechamiz!",
+              "ru": "На следующем уроке разберём задачи, в которых скорость меняется на разных этапах пути!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["84 × 1,75 = 147", "195/65 = 3"]
+          },
+          "model": {
+            "modelId": "MOD-SPEED-TRIANGLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "find_distance",
+              "unit": "km_h",
+              "S": 147,
+              "v": 84,
+              "t": 1.75,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "1 saat 45 minut = 1,75 saat ekenin esletip, kelesi sabaqqa tayarlıqtı belgileń.",
+            "uz": "1 soat 45 daqiqa = 1,75 soat ekanini eslatib, keyingi darsga tayyorgarlikni belgilang.",
+            "ru": "Напомните перевод 1 ч 45 мин = 1,75 ч перед завершением урока."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úy izertlew tapsırmasın jazıp aladı hám modelde 1,75 h × 84 = 147 km dı tekseredi.",
+            "uz": "Uy topshirig‘ini yozib oladi va modelda 1,75 h × 84 = 147 km ni tekshiradi.",
+            "ru": "Записывают задание и проверяют 84 × 1,75 = 147 на модели."
+          }
+        }
+      ]
+    }
+  ]
+}

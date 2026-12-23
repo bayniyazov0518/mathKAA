@@ -1257,8 +1257,11 @@ export function wordBarSvg(params, state, locale = "kaa") {
   const layout = cfg.barLayout || "part_whole";
   const step = state.step || 0;
 
+  const segSummary = bars
+    .flatMap((b) => (b.segments || []).map((s) => s.label?.[locale] || (s.value !== undefined ? fmtAlgComma(s.value) : "?")))
+    .join(", ");
   const titleText = cfg.title?.[locale] || params.title?.[locale] || t.tableTitle;
-  const a11yText = esc(`${titleText} · ${layout} · ${bars.length}`.slice(0, 220));
+  const a11yText = esc(`${titleText} · ${layout} · ${segSummary}`.slice(0, 220));
 
   const r = (x, y, w, h, fill, rx = 8, stroke = "none") =>
     `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
@@ -1276,29 +1279,41 @@ export function wordBarSvg(params, state, locale = "kaa") {
     (b.segments || []).reduce((acc, s) => acc + Math.max(0.5, Number(s.weight ?? Math.abs(s.value ?? 1) ?? 1)), 0)
   );
   const maxTotal = Math.max(1, ...barTotals);
-  const railX = 165;
-  const railMaxW = 590;
+  const railX = 176;
+  const railMaxW = 580;
   const startY = 58;
   const rowStep = bars.length <= 2 ? 96 : 64;
   const barH = bars.length <= 2 ? 48 : 40;
 
   const segCoords = [];
+  const narrowCallouts = [];
 
   bars.forEach((bar, bIdx) => {
     const y = startY + bIdx * rowStep + 14;
     const barTotalW = (barTotals[bIdx] / maxTotal) * railMaxW;
-    svg += tx(152, y + barH / 2 + 5, bar.label?.[locale] || `${t.segCol} ${bIdx + 1}`, 15, "#334155", 700, "end");
+    const rowLbl = bar.label?.[locale] || `${t.segCol} ${bIdx + 1}`;
+    const rowLblSize = Math.min(14, Math.max(10, Math.round((138 / Math.max(6, rowLbl.length * 0.62)) * 10) / 10));
+    svg += tx(railX - 14, y + barH / 2 + 5, rowLbl, rowLblSize, "#334155", 700, "end");
 
     const rawWidths = (bar.segments || []).map((s) => (Math.max(0.5, Number(s.weight ?? Math.abs(s.value ?? 1) ?? 1)) / barTotals[bIdx]) * barTotalW);
     let cx = railX;
     const rowBoxes = [];
     (bar.segments || []).forEach((seg, sIdx) => {
       const sw = Math.max(36, rawWidths[sIdx]);
+      const boxW = Math.max(24, sw - 2);
       const tone = BAR_TONES[seg.tone || (seg.unknown ? "amber" : sIdx % 2 === 0 ? "blue" : "teal")] || BAR_TONES.blue;
-      svg += r(cx, y, sw - 2, barH, tone[0], 6, tone[1]);
+      svg += r(cx, y, boxW, barH, tone[0], 6, tone[1]);
       const segTxt = seg.label?.[locale] || (seg.value !== undefined ? fmtAlgComma(seg.value) : "?");
-      svg += tx(cx + (sw - 2) / 2, y + barH / 2 + 6, segTxt, Math.min(16, Math.max(11, (sw - 6) / Math.max(2, segTxt.length * 0.65))), tone[2], 800, "middle");
-      rowBoxes.push({ x1: cx, x2: cx + sw - 2, yTop: y, yBot: y + barH });
+      const innerW = boxW - 8;
+      if (segTxt.length * 6.4 <= innerW) {
+        svg += tx(cx + boxW / 2, y + barH / 2 + 6, segTxt, Math.min(15.5, Math.max(10.5, innerW / Math.max(2, segTxt.length * 0.62))), tone[2], 800, "middle");
+      } else {
+        const shortCand = seg.value !== undefined ? fmtAlgComma(seg.value) : "?";
+        const inBarTxt = shortCand.length * 6.8 <= innerW ? shortCand : "?";
+        svg += tx(cx + boxW / 2, y + barH / 2 + 5, inBarTxt, 12.5, tone[2], 800, "middle");
+        narrowCallouts.push({ bIdx, midX: cx + boxW / 2, barYTop: y, barYBot: y + barH, text: segTxt, tone });
+      }
+      rowBoxes.push({ x1: cx, x2: cx + boxW, yTop: y, yBot: y + barH });
       cx += sw;
     });
     segCoords.push(rowBoxes);
@@ -1320,6 +1335,28 @@ export function wordBarSvg(params, state, locale = "kaa") {
     svg += ln(x1 + 2, by, x1 + 2, by + tick, "#0f172a", 2);
     svg += ln(x2 - 2, by, x2 - 2, by + tick, "#0f172a", 2);
     svg += tx((x1 + x2) / 2, isTop ? by - 5 : by + 16, br.label?.[locale] || "?", 14, "#b45309", 800, "middle");
+  }
+
+  // Render non-overlapping callout pills for narrow proportional segments
+  for (const bIdx of new Set(narrowCallouts.map((c) => c.bIdx))) {
+    const rowCalls = narrowCallouts.filter((c) => c.bIdx === bIdx);
+    const hasBotBrace = braces.some((br) => (br.barIndex ?? 0) === bIdx && br.position !== "top");
+    const putAbove = hasBotBrace || (bars.length > 2 && bIdx > 0);
+    let lastRight = railX - 6;
+    rowCalls.forEach((c, idx) => {
+      const pillW = Math.min(220, Math.max(66, Math.round(c.text.length * 6.5 + 16)));
+      const idealX = Math.max(railX, Math.min(railX + railMaxW - pillW, Math.round(c.midX - pillW / 2)));
+      const stagger = idealX < lastRight + 4 ? (idx % 2) * 24 : 0;
+      const pillX = Math.max(railX, Math.min(railX + railMaxW - pillW, idealX));
+      lastRight = pillX + pillW;
+      const pillY = putAbove ? c.barYTop - 28 - stagger : c.barYBot + 14 + stagger;
+      const stemY1 = putAbove ? c.barYTop : c.barYBot;
+      const stemY2 = putAbove ? pillY + 20 : pillY;
+      const anchorX = Math.round(c.midX * 10) / 10;
+      svg += ln(anchorX, stemY1, anchorX, stemY2, c.tone[1], 1.8);
+      svg += `<rect x="${pillX}" y="${pillY}" width="${pillW}" height="20" rx="7" fill="${c.tone[0]}" stroke="${c.tone[1]}" stroke-width="1.5" data-seg-callout="${bIdx}"/>`;
+      svg += tx(pillX + pillW / 2, pillY + 14, c.text, 11.5, c.tone[2], 800, "middle");
+    });
   }
 
   // Stage equation derivation strip at bottom

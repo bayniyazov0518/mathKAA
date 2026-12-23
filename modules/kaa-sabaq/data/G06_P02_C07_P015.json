@@ -1,0 +1,1894 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageType": "chapter_package",
+  "grade": 6,
+  "part": 2,
+  "chapterId": "G06-P02-C07",
+  "chapterTitles": {
+    "kaa": "Tezlik",
+    "uz": "Tezlik",
+    "ru": "Скорость"
+  },
+  "textbookRefs": {
+    "kaa": "TB-G06-P02-KAA-2024",
+    "uz": "TB-G06-P02-UZ-2024",
+    "ru": "TB-G06-P02-RU-2024"
+  },
+  "lessons": [
+    {
+      "id": "G06-P02-C07-P015",
+      "grade": 6,
+      "part": 2,
+      "chapterId": "G06-P02-C07",
+      "topicOrder": 4,
+      "titles": {
+        "kaa": "Ortasha tezlik",
+        "uz": "O‘rtacha tezlik",
+        "ru": "Средняя скорость"
+      },
+      "printedPages": [15, 19],
+      "pdfPages1Based": [19, 23],
+      "pdfPages0Based": [18, 22],
+      "workbookRef": null,
+      "status": {
+        "contentReadiness": "verified",
+        "mathematicalQa": "passed",
+        "localizationQa": "passed",
+        "publication": "approved"
+      },
+      "objectives": {
+        "kaa": [
+          "Ortasha tezlik formulası: v_ort = Jámi aralıq ÷ Jámi waqıt (S_jámi ÷ t_jámi, t_jámi > 0)",
+          "Nege (v₁ + v₂) ÷ 2 arifmetikalıq ortashası hár túrli waqıtlarda QÁTE bolatuǵının dálillew",
+          "Bólshek waqıtlar hám teń aralıqlı saparlarda ortasha tezlikti anıq (=) hám juwıq (≈) esaplaw"
+        ],
+        "uz": [
+          "O‘rtacha tezlik formulasi: v_o‘rt = Jami masofa ÷ Jami vaqt (S_jami ÷ t_jami, t_jami > 0)",
+          "Nima uchun (v₁ + v₂) ÷ 2 arifmetik o‘rtachasi turlicha vaqtlarda XATO bo‘lishini isbotlash",
+          "Kasr vaqtlar va teng masofali safarlarda o‘rtacha tezlikni aniq (=) va taqribiy (≈) hisoblash"
+        ],
+        "ru": [
+          "Применять формулу средней скорости: v_ср = Весь путь ÷ Всё время (S_общ ÷ t_общ, t_общ > 0)",
+          "Доказывать, почему среднее арифметическое (v₁ + v₂) ÷ 2 ошибочно при разном времени",
+          "Вычислять среднюю скорость при дробном времени и равных участках точно (=) и приближённо (≈)"
+        ]
+      },
+      "slides": [
+        {
+          "slideId": "G06-P02-C07-P015-S01",
+          "order": 1,
+          "template": "T01_TITLE_OBJECTIVES",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Ortasha tezlik",
+              "uz": "O‘rtacha tezlik",
+              "ru": "Средняя скорость"
+            },
+            "subheading": {
+              "kaa": "Pútkil sapar ushın birdey ortasha tezlikti tabıw",
+              "uz": "Butun safar uchun o‘rtacha tezlikni topish",
+              "ru": "Нахождение средней скорости на всём маршруте"
+            },
+            "prompt": {
+              "kaa": "Eger transport joldıń bir bólegin ásten, ekinshi bólegin tezirek júrse, pútkil sapardıń ortasha tezligi qalay tabıladı?",
+              "uz": "Agar transport yo‘lning bir qismini sekin, ikkinchi qismini tezroq yursa, butun safarning o‘rtacha tezligi qanday topiladi?",
+              "ru": "Если транспорт ехал с разными скоростями на разных участках, как найти среднюю скорость всего пути?"
+            },
+            "bullets": {
+              "kaa": [
+                "Tiykarǵı formula: v_ort = (S₁ + S₂) ÷ (t₁ + t₂)",
+                "Jol teń bolsa da, waqıt hár túrli bolıwı múmkin — sol ushın (v₁ + v₂) ÷ 2 QÁTE!",
+                "Jámi aralıqtı (S_jámi) jámi waqıtqa (t_jámi) bólemiz"
+              ],
+              "uz": [
+                "Asosiy formula: v_o‘rt = (S₁ + S₂) ÷ (t₁ + t₂)",
+                "Masofa teng bo‘lsa ham vaqt har xil bo‘lishi mumkin — shuning uchun (v₁ + v₂) ÷ 2 XATO!",
+                "Jami masofani (S_jami) jami vaqtga (t_jami) bo‘lamiz"
+              ],
+              "ru": [
+                "Главная формула: v_ср = (S₁ + S₂) ÷ (t₁ + t₂)",
+                "Среднее арифметическое (v₁ + v₂) ÷ 2 почти всегда НЕВЕРНО!",
+                "Делим ВЕСЬ путь на ВСЁ время движения (включая остановки, если указаны)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Ortasha tezlik = Jámi aralıq ÷ Jámi waqıt! Basqasha formula joq!",
+              "uz": "O‘rtacha tezlik = Jami masofa ÷ Jami vaqt! Boshqa formula yo‘q!",
+              "ru": "Запомните главное правило: Весь путь делим на Всё время!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(180 + 120)/(3 + 2) = 60"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 180,
+              "t1": 3,
+              "d2": 120,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Baslanıwdan-aq «(v₁ + v₂) ÷ 2» duzaǵın qızıl qálem menen kórsetiń.",
+            "uz": "Boshidanoq «(v₁ + v₂) ÷ 2» tuzog‘ini alohida ta’kidlang.",
+            "ru": "Сразу покажите на модели красный блок предупреждения о ловушке (v₁+v₂)/2."
+          },
+          "expectedStudentAction": {
+            "kaa": "180+120=300 km hám 3+2=5 h → 60 km/h ekenin modelden kóredi.",
+            "uz": "180+120=300 km va 3+2=5 h → 60 km/h ekanini modeldan ko‘radi.",
+            "ru": "Изучают расчёт 300 ÷ 5 = 60 км/ч на модели."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S02",
+          "order": 2,
+          "template": "T02_INTRO_DISCUSSION",
+          "cpaPhase": "concrete",
+          "rubric": "discuss",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Mántıqıy sınav: Nege 50 hám 20 nıń ortashası 35 EMES?",
+              "uz": "Mantiqiy sinov: Nega 50 va 20 ning o‘rtachasi 35 EMAS?",
+              "ru": "Парадокс: Почему средняя скорость 50 и 20 км/ч не равна 35?"
+            },
+            "prompt": {
+              "kaa": "Velosipedshi 100 km dı 50 km/h tezlikte (2 saatta), soń jáne 100 km dı 20 km/h tezlikte (5 saatta) júrdi. Ortasha tezlik 35 km/h boladı ma?",
+              "uz": "Velosipedchi 100 km ni 50 km/h tezlikda (2 soatda), so‘ng yana 100 km ni 20 km/h tezlikda (5 soatda) yurdi. O‘rtacha tezlik 35 km/h bo‘ladimi?",
+              "ru": "100 км пройдено со скоростью 50 км/ч (2 ч) и ещё 100 км — со скоростью 20 км/ч (5 ч). Равна ли средняя скорость (50 + 20) ÷ 2 = 35 км/ч?"
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi aralıq: 100 + 100 = 200 km",
+                "Jámi waqıt: 2 + 5 = 7 saat (20 km/h tezlikte KÓBIREK waqıt ketti!)",
+                "Anıq ortasha tezlik: 200 ÷ 7 = 28 4/7 km/h ≈ 28,57 km/h (35 EMES!)"
+              ],
+              "uz": [
+                "Jami masofa: 100 + 100 = 200 km",
+                "Jami vaqt: 2 + 5 = 7 soat (20 km/h tezlikda KO‘PROQ vaqt ketdi!)",
+                "Aniq o‘rtacha tezlik: 200 ÷ 7 = 28 4/7 km/h ≈ 28,57 km/h (35 EMAS!)"
+              ],
+              "ru": [
+                "Весь путь: 100 + 100 = 200 км",
+                "Всё время: 2 + 5 = 7 часов (на медленном участке ехали дольше!)",
+                "Средняя скорость: 200 ÷ 7 = 28 4/7 км/ч ≈ 28,57 км/ч (не 35!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Ásten júrgen bólikte 5 saat, tez bólikte tek 2 saat júrdik — sol ushın ortasha tezlik 35 ten kishi!",
+              "uz": "Sekin yurilgan bo‘lakda 5 soat, tez bo‘lakda faqat 2 soat yurdik — shuning uchun o‘rtacha tezlik 35 dan kichik!",
+              "ru": "Медленный участок занял 5 часов из 7, поэтому средняя скорость ближе к 20, а не 35!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["200/7 = 28 4/7", "28 4/7 ≈ 28,57"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 100,
+              "t1": 2,
+              "d2": 100,
+              "t2": 5,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eger t₁ = t₂ bolsa ǵana (v₁ + v₂) ÷ 2 durıs shıǵatuǵının kórsetiń (mısalı d₁=100, t₁=2 hám d₂=40, t₂=2).",
+            "uz": "Faqat t₁ = t₂ bo‘lgandagina (v₁ + v₂) ÷ 2 to‘g‘ri chiqishini ko‘rsating.",
+            "ru": "Уточните, что (v₁+v₂)/2 верно лишь тогда, когда время обоих участков одинаково (t₁ = t₂)."
+          },
+          "expectedStudentAction": {
+            "kaa": "Modelde 28 4/7 ≠ 35 ekenin kóz benen kóredi.",
+            "uz": "Modelda 28 4/7 ≠ 35 ekanini ko‘z bilan ko‘radi.",
+            "ru": "Убеждаются по модели, что 28 4/7 ≠ 35."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S03",
+          "order": 3,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Kesindili model: Ortasha tezlik — barlıq joldı teńlestiriw",
+              "uz": "Kesmali model: O‘rtacha tezlik — butun yo‘lni tenglashtirish",
+              "ru": "Визуальная модель: Выравнивание пути по средней скорости"
+            },
+            "prompt": {
+              "kaa": "Keme 1-bólimde 60 km di 2 saatta, 2-bólimde 90 km di 3 saatta júzdi. Jámi 150 km di 5 saatta ótiw hár saatta neshe km boladı?",
+              "uz": "Kema 1-bo‘lakda 60 km ni 2 soatda, 2-bo‘lakda 90 km ni 3 soatda suzdi. Jami 150 km ni 5 soatda o‘tish har soatda necha km bo‘ladi?",
+              "ru": "Судно прошло 60 км за 2 ч и 90 км за 3 ч. Какая постоянная скорость дала бы тот же путь 150 км за те же 5 часов?"
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi aralıq S_jámi = 60 + 90 = 150 km",
+                "Jámi waqıt t_jámi = 2 + 3 = 5 saat",
+                "Ortasha tezlik v_ort = 150 ÷ 5 = 30 km/h (hár saatta teń 30 km)"
+              ],
+              "uz": [
+                "Jami masofa S_jami = 60 + 90 = 150 km",
+                "Jami vaqt t_jami = 2 + 3 = 5 soat",
+                "O‘rtacha tezlik v_o‘rt = 150 ÷ 5 = 30 km/h (har soatda teng 30 km)"
+              ],
+              "ru": [
+                "Весь путь S_общ = 60 + 90 = 150 км",
+                "Всё время t_общ = 2 + 3 = 5 ч",
+                "Средняя скорость v_ср = 150 ÷ 5 = 30 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Ortasha tezlik — bul «qanday turaqlı tezlik penen tap sol waqıtta tap sol jol ótiletuǵın edi?» degen sorawdıń juwabı!",
+              "uz": "O‘rtacha tezlik — «qanday doimiy tezlikda aynan shu vaqtda shu yo‘l bosiladi?» savolining javobi!",
+              "ru": "Средняя скорость — это такая постоянная скорость, с которой весь путь прошли бы за то же время!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(60 + 90)/(2 + 3) = 150/5 = 30"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "150 km joldı 5 saatqa teń bóliw → 30 km/h", "uz": "150 km yo‘lni 5 soatga bo‘lish → 30 km/h", "ru": "150 км за 5 ч → 30 км/ч" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Haqıyqıy sapar", "uz": "Haqiqiy safar", "ru": "Фактический путь" },
+                  "totalValue": 150,
+                  "segments": [
+                    { "label": { "kaa": "2 h × 30 = 60", "uz": "2 h × 30 = 60", "ru": "2 ч × 30 = 60" }, "value": 60, "weight": 2, "tone": "blue" },
+                    { "label": { "kaa": "3 h × 30 = 90", "uz": "3 h × 30 = 90", "ru": "3 ч × 30 = 90" }, "value": 90, "weight": 3, "tone": "teal" }
+                  ]
+                },
+                {
+                  "label": { "kaa": "Ortasha (1 saat)", "uz": "O‘rtacha (1 soat)", "ru": "Средняя (1 час)" },
+                  "totalValue": 30,
+                  "segments": [
+                    { "label": { "kaa": "150 ÷ 5 = 30", "uz": "150 ÷ 5 = 30", "ru": "150 ÷ 5 = 30" }, "value": 30, "weight": 1, "tone": "amber" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Eki bólimdi biriktirip, ulıwma 1 saatlıq birlikke keltiriw (150 ÷ 5) mánisin kórsetiń.",
+            "uz": "Ikki bo‘lakni birlashtirib, umumiy 1 soatlik birlikka keltirish (150 ÷ 5) ma’nosini ko‘rsating.",
+            "ru": "Покажите физический смысл средней скорости как равномерного эквивалента."
+          },
+          "expectedStudentAction": {
+            "kaa": "60 + 90 = 150 km di 5 saatqa bólip 30 km/h tabadı.",
+            "uz": "60 + 90 = 150 km ni 5 soatga bo‘lib 30 km/h topadi.",
+            "ru": "Убеждаются в делении 150 ÷ 5 = 30 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S04",
+          "order": 4,
+          "template": "T04_DEFINITION_RULE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Anıqlama: Ortasha tezlik formulası hám bólshek waqıt",
+              "uz": "Ta’rif: O‘rtacha tezlik formulasi va kasr vaqt",
+              "ru": "Определение и правило расчёта средней скорости"
+            },
+            "prompt": {
+              "kaa": "Birneshe bólimnen turatuǵın hárekettiń ortasha tezligin tabıw ushın:",
+              "uz": "Bir nechta bo‘lakdan iborat harakatning o‘rtacha tezligini topish uchun:",
+              "ru": "Чтобы найти среднюю скорость движения из нескольких участков:"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Barlıq bólimlerdiń aralıqların tabıń hám qosıń: S_jámi = S₁ + S₂ + ...",
+                "2) Barlıq bólimlerdiń waqıtların (dem alıw waqtı berilse onı da!) qosıń: t_jámi = t₁ + t₂ + ...",
+                "3) Bóliwdi orınlań: v_ort = S_jámi ÷ t_jámi (t_jámi > 0)"
+              ],
+              "uz": [
+                "1) Barcha bo‘laklar masofalarini toping va qo‘shing: S_jami = S₁ + S₂ + ...",
+                "2) Barcha bo‘laklar vaqtlarini (dam olish vaqti berilsa uni ham!) qo‘shing: t_jami = t₁ + t₂ + ...",
+                "3) Bo‘lishni bajaring: v_o‘rt = S_jami ÷ t_jami (t_jami > 0)"
+              ],
+              "ru": [
+                "1) Найдите и сложите пути всех участков: S_общ = S₁ + S₂ + ...",
+                "2) Сложите всё время движения (и остановки, если они есть в пути!): t_общ = t₁ + t₂ + ...",
+                "3) Разделите: v_ср = S_общ ÷ t_общ (t_общ > 0)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Eger sapar ortasında toqtaw (dem alıs) bolsa, S = 0 qosıladı, biraq toqtaw waqtı t_jámi ga KIRGIZILEDİ!",
+              "uz": "Agar safar o‘rtasida to‘xtash (tanaffus) bo‘lsa, masofaga 0 qo‘shiladi, lekin to‘xtash vaqti t_jami ga KIRITILADI!",
+              "ru": "Важно: если была остановка на 0,5 ч, в путь добавляется 0, а во время — +0,5 ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 120,
+              "t1": 2,
+              "d2": 0,
+              "t2": 0.5,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Modelde d₂=0, t₂=0,5 mısalın (toqtaw waqtı) kórsetiń: 120 ÷ 2,5 = 48 km/h!",
+            "uz": "Modelda d₂=0, t₂=0,5 misolini (to‘xtash vaqti) ko‘rsating: 120 ÷ 2,5 = 48 km/h!",
+            "ru": "Покажите случай остановки на модели: d₂ = 0, t₂ = 0,5 ч → 120 ÷ 2,5 = 48 км/ч!"
+          },
+          "expectedStudentAction": {
+            "kaa": "d₂=0 bolǵanda da t₂=0,5 nıń ortasha tezlikti 60 tan 48 ge túsiriwin kóredi.",
+            "uz": "d₂=0 bo‘lganda ham t₂=0,5 o‘rtacha tezlikni 60 dan 48 ga tushirishini ko‘radi.",
+            "ru": "Видят на модели, что 0,5 ч остановки снижают среднюю скорость до 48 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S05",
+          "order": 5,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "watch_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 1: Birinshi bólim aralıǵı berilmegen jaǵday",
+              "uz": "Namuna masala 1: Masofalar tezlik va vaqt bilan berilganda",
+              "ru": "Пример 1: Нахождение средней скорости по (v₁, t₁) и (v₂, t₂)"
+            },
+            "prompt": {
+              "kaa": "Avtomobil 2 saat 70 km/h tezlik penen, soń 3 saat 55 km/h tezlik penen júrdi. Pútkil sapardıń ortasha tezligin tabıń.",
+              "uz": "Avtomobil 2 soat 70 km/h tezlik bilan, so‘ng 3 soat 55 km/h tezlik bilan yurdi. Butun safarning o‘rtacha tezligini toping.",
+              "ru": "Автомобиль ехал 2 часа со скоростью 70 км/ч, затем 3 часа со скоростью 55 км/ч. Найдите среднюю скорость."
+            },
+            "bullets": {
+              "kaa": [
+                "S₁ = 70 × 2 = 140 km hám S₂ = 55 × 3 = 165 km",
+                "Jámi aralıq: S = 140 + 165 = 305 km; Jámi waqıt: t = 2 + 3 = 5 h",
+                "Ortasha tezlik: v_ort = 305 ÷ 5 = 61 km/h (= anıq)"
+              ],
+              "uz": [
+                "S₁ = 70 × 2 = 140 km va S₂ = 55 × 3 = 165 km",
+                "Jami masofa: S = 140 + 165 = 305 km; Jami vaqt: t = 2 + 3 = 5 h",
+                "O‘rtacha tezlik: v_o‘rt = 305 ÷ 5 = 61 km/h (= aniq)"
+              ],
+              "ru": [
+                "S₁ = 70 × 2 = 140 км и S₂ = 55 × 3 = 165 км",
+                "Весь путь: 140 + 165 = 305 км; Всё время: 2 + 3 = 5 ч",
+                "Средняя скорость: v_ср = 305 ÷ 5 = 61 км/ч (= точно)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "70 penen 55 tiń ápiwayı ortashası 62,5 bolatuǵın edi, biraq 55 km/h tezlikte kóbirek júrgenlikten durısı 61 km/h!",
+              "uz": "70 va 55 ning oddiy o‘rtachasi 62,5 bo‘lar edi, lekin 55 km/h da ko‘proq yurilgani uchun to‘g‘risi 61 km/h!",
+              "ru": "Среднее арифметическое дало бы 62,5, но точная средняя скорость равна 61 км/ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(140 + 165)/(2 + 3) = 305/5 = 61"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "S = 70 × 2 + 55 × 3 = 305",
+              "explanation": {
+                "kaa": "Jámi aralıq: 140 + 165 = 305 km.",
+                "uz": "Jami masofa: 140 + 165 = 305 km.",
+                "ru": "Сложим участки пути: 140 + 165 = 305 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "v = 305/5 = 61",
+              "explanation": {
+                "kaa": "Jámi waqıt 2 + 3 = 5 h → v_ort = 305 ÷ 5 = 61 km/h.",
+                "uz": "Jami vaqt 2 + 3 = 5 h → v_o‘rt = 305 ÷ 5 = 61 km/h.",
+                "ru": "Делим 305 км на 5 часов: 61 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "61 km/h ≠ 62,5 km/h ekenin sıńar salıstırıw arqalı tastıyıqlań.",
+            "uz": "61 km/h ≠ 62,5 km/h ekanini qiyoslash orqali tasdiqlang.",
+            "ru": "Сравните ответ 61 с ошибочным 62,5."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qádemlerdi ashıp, 305 ÷ 5 = 61 km/h esabın tastıyıqlaydı.",
+            "uz": "Qadamlarni ochib, 305 ÷ 5 = 61 km/h hisobini tasdiqlaydi.",
+            "ru": "Проверяют оба шага и подтверждают 61 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S06",
+          "order": 6,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "hands_on",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 2: Bólshek waqıtlar menen ortasha tezlik",
+              "uz": "Namuna masala 2: Kasr vaqtlar bilan o‘rtacha tezlik",
+              "ru": "Пример 2: Дробное время и округление (≈)"
+            },
+            "prompt": {
+              "kaa": "Juwrıwshı 15 minutta 3 km, al keyingi 30 minutta 5 km juwırdı. Onıń ortasha tezligin km/h túrinde anıq (=) hám juwıq (≈) jazıń.",
+              "uz": "Yuguruvchi 15 daqiqada 3 km, keyingi 30 daqiqada 5 km yugurdi. Uning o‘rtacha tezligini km/h da aniq (=) va taqribiy (≈) yozing.",
+              "ru": "Бегун пробежал 3 км за 15 мин и 5 км за 30 мин. Найдите среднюю скорость в км/ч точно (=) и приближённо (≈)."
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi aralıq: 3 + 5 = 8 km",
+                "Jámi waqıt: 15 min + 30 min = 45 min = 3/4 saat (= 0,75 h)",
+                "Ortasha tezlik: 8 ÷ 3/4 = 32/3 = 10 2/3 km/h ≈ 10,67 km/h"
+              ],
+              "uz": [
+                "Jami masofa: 3 + 5 = 8 km",
+                "Jami vaqt: 15 min + 30 min = 45 min = 3/4 soat (= 0,75 h)",
+                "O‘rtacha tezlik: 8 ÷ 3/4 = 32/3 = 10 2/3 km/h ≈ 10,67 km/h"
+              ],
+              "ru": [
+                "Весь путь: 3 + 5 = 8 км",
+                "Всё время: 15 мин + 30 мин = 45 мин = 3/4 ч (= 0,75 ч)",
+                "Средняя скорость: 8 ÷ 3/4 = 32/3 = 10 2/3 км/ч ≈ 10,67 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "10 2/3 — anıq (=) bólshek, al 10,67 — júzdik úleske shekem juwıqlaw (≈)!",
+              "uz": "10 2/3 — aniq (=) kasr, 10,67 esa yuzdan birlargacha yaxlitlash (≈)!",
+              "ru": "Обратите внимание: 10 2/3 — точное равенство (=), а 10,67 — округление (≈)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["8/(3/4) = 32/3 = 10 2/3", "10 2/3 ≈ 10,67"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "(15 + 30)/60 = 45/60 = 3/4",
+              "explanation": {
+                "kaa": "Jámi 45 minuttı saatqa aylandıramız: 3/4 h = 0,75 h.",
+                "uz": "Jami 45 daqiqani soatga o‘tkazamiz: 3/4 h = 0,75 h.",
+                "ru": "Переводим 45 минут в часы: 45/60 = 3/4 ч."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "8 × 4/3 = 32/3 = 10 2/3",
+              "explanation": {
+                "kaa": "8 ÷ (3/4) = 32/3 = 10 2/3 km/h (=) ≈ 10,67 km/h.",
+                "uz": "8 ÷ (3/4) = 32/3 = 10 2/3 km/h (=) ≈ 10,67 km/h.",
+                "ru": "Делим 8 на 3/4: получаем 10 2/3 км/ч ≈ 10,67 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "6-klass 1-bólim II bap «Bólshekke bóliw» qaǵıydasın (keri sanǵa kóbeytiw) esletip ótiń.",
+            "uz": "6-sinf 1-qism II bob «Kasrga bo‘lish» qoidasini (teskari songa ko‘paytirish) eslating.",
+            "ru": "Напомните деление на дробь (умножение на перевёрнутую дробь) из 1-й части учебника."
+          },
+          "expectedStudentAction": {
+            "kaa": "45 min = 3/4 h hám 8 ÷ 3/4 = 10 2/3 nátiyjesin tekseredi.",
+            "uz": "45 min = 3/4 h va 8 ÷ 3/4 = 10 2/3 natijasini tekshiradi.",
+            "ru": "Проверяют деление 8 на 3/4 и округление ≈ 10,67."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S07",
+          "order": 7,
+          "template": "T06_ERROR_ANALYSIS",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Qátelerdi analizlew: «Barıw hám qaytıw» duzaǵı",
+              "uz": "Xatolarni tahlil qilish: «Borish va qaytish» tuzog‘i",
+              "ru": "Разбор ошибки: Ловушка пути туда и обратно"
+            },
+            "prompt": {
+              "kaa": "Kater eki port arasındaǵı 60 km aralıqqa 30 km/h tezlikte barıp, 20 km/h tezlikte qayttı. Oqıwshı: (30 + 20) ÷ 2 = 25 km/h dedi. Nege bul QÁTE?",
+              "uz": "Kater ikki port orasidagi 60 km masofaga 30 km/h tezlikda borib, 20 km/h tezlikda qaytdi. O‘quvchi: (30 + 20) ÷ 2 = 25 km/h dedi. Nima uchun bu XATO?",
+              "ru": "Катер прошёл 60 км туда при 30 км/ч и вернулся при 20 км/ч. Ученик ответил: (30 + 20) ÷ 2 = 25 км/ч. Почему это ошибка?"
+            },
+            "bullets": {
+              "kaa": [
+                "Barıw waqtı: t₁ = 60 ÷ 30 = 2 saat",
+                "Qaytıw waqtı: t₂ = 60 ÷ 20 = 3 saat (ástenirek, demek KÓBIREK waqıt!)",
+                "Durıs ortasha tezlik: (60 + 60) ÷ (2 + 3) = 120 ÷ 5 = 24 km/h (25 emes!)"
+              ],
+              "uz": [
+                "Borish vaqti: t₁ = 60 ÷ 30 = 2 soat",
+                "Qaytish vaqti: t₂ = 60 ÷ 20 = 3 soat (sekinroq, demak KO‘PROQ vaqt!)",
+                "To‘g‘ri o‘rtacha tezlik: (60 + 60) ÷ (2 + 3) = 120 ÷ 5 = 24 km/h (25 emas!)"
+              ],
+              "ru": [
+                "Время туда: t₁ = 60 ÷ 30 = 2 ч",
+                "Время обратно: t₂ = 60 ÷ 20 = 3 ч (медленнее → дольше!)",
+                "Верная средняя скорость: (60 + 60) ÷ (2 + 3) = 120 ÷ 5 = 24 км/ч (не 25!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Eki tárep teń bolsa da, qaytıwda 3 saat júrdik! Durıs juwap — 24 km/h!",
+              "uz": "Ikki tomon teng bo‘lsa ham, qaytishda 3 soat yurdik! To‘g‘ri javob — 24 km/h!",
+              "ru": "На обратный путь ушло 3 часа вместо 2 — поэтому средняя скорость 24 км/ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(60 + 60)/(2 + 3) = 120/5 = 24"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "60/30 + 60/20 = 2 + 3 = 5",
+              "explanation": {
+                "kaa": "Jámi waqıt = 2 + 3 = 5 saat.",
+                "uz": "Jami vaqt = 2 + 3 = 5 soat.",
+                "ru": "Всё время пути: 2 + 3 = 5 часов."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "120/5 = 24",
+              "explanation": {
+                "kaa": "Jámi jol 60 + 60 = 120 km → v_ort = 120 ÷ 5 = 24 km/h (25 emes!).",
+                "uz": "Jami yo‘l 60 + 60 = 120 km → v_o‘rt = 120 ÷ 5 = 24 km/h (25 emas!).",
+                "ru": "Весь путь 120 км делим на 5 часов: 24 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Eger aralıq 60 ornına 120 km bolsa da (t₁=4, t₂=6 → 240 ÷ 10 = 24) juwap bárqulla 24 shıǵıwın atap ótiń.",
+            "uz": "Masofa 60 o‘rniga 120 km bo‘lsa ham javob doim 24 chiqishini ta’kidlang.",
+            "ru": "Покажите, что при равных расстояниях туда и обратно (60 и 60) ответ всегда 24 км/ч."
+          },
+          "expectedStudentAction": {
+            "kaa": "t₁=2, t₂=3 hám 120 ÷ 5 = 24 dálilin ashıp kóredi.",
+            "uz": "t₁=2, t₂=3 va 120 ÷ 5 = 24 dalilini ochib ko‘radi.",
+            "ru": "Находят время 2 ч и 3 ч и верную среднюю скорость 24 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S08",
+          "order": 8,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Interaktiv laboratoriya: Teń hám hár túrli waqıtlardı salıstırıw",
+              "uz": "Interaktiv laboratoriya: Teng va har xil vaqtlarni solishtirish",
+              "ru": "Исследование: Когда v_ср и (v₁+v₂)/2 совпадают или отличаются?"
+            },
+            "prompt": {
+              "kaa": "Modelde d₁=60, t₁=2 hám d₂=60, t₂=3 (24 ≠ 25) jaǵdayın kóriń, keyin d₂=40, t₂=2 qoyıp waqıtlar teń bolǵanda ne bolıwın tekseriń.",
+              "uz": "Modelda d₁=60, t₁=2 va d₂=60, t₂=3 (24 ≠ 25) holatini ko‘ring, so‘ng d₂=40, t₂=2 qo‘yib vaqtlar teng bo‘lganda nima bo‘lishini tekshiring.",
+              "ru": "Сравните на модели d₁=60, t₁=2 и d₂=60, t₂=3 (24 ≠ 25), затем проверьте случай t₁ = t₂ = 2."
+            },
+            "companionSpeech": {
+              "kaa": "Modeldegi qızıl qatar tek t₁ = t₂ bolǵanda ǵana «=» belgisin beredi!",
+              "uz": "Modeldagi qizil qator faqat t₁ = t₂ bo‘lgandagina «=» belgisini beradi!",
+              "ru": "Красная строка в модели показывает знак ≠, когда времена участков разные!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(60 + 60)/(2 + 3) = 24"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 60,
+              "t1": 2,
+              "d2": 60,
+              "t2": 3,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": true
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) d₁ = 60 km (t₁ = 2 h) hám d₂ = 60 km (t₂ = 3 h) bolǵanda anıq ortasha tezlik neshe km/h?",
+                "uz": "1) d₁ = 60 km (t₁ = 2 h) va d₂ = 60 km (t₂ = 3 h) bo‘lganda aniq o‘rtacha tezlik necha km/h?",
+                "ru": "1) Чему равна точная средняя скорость (км/ч) при d₁=60 (2 ч) и d₂=60 (3 ч)?"
+              },
+              "expectedAnswer": 24,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 120 ÷ 5 = 24 km/h.",
+                "uz": "To‘g‘ri! 120 ÷ 5 = 24 km/h.",
+                "ru": "Верно! 120 ÷ 5 = 24 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "(60 + 60) ÷ (2 + 3) esaplań.",
+                "uz": "(60 + 60) ÷ (2 + 3) hisoblang.",
+                "ru": "Вычислите (60 + 60) ÷ (2 + 3)."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Eger d₁ = 60 km (t₁ = 2 h) hám d₂ = 40 km (t₂ = 2 h) bolsa, ortasha tezlik neshe km/h?",
+                "uz": "2) Agar d₁ = 60 km (t₁ = 2 h) va d₂ = 40 km (t₂ = 2 h) bo‘lsa, o‘rtacha tezlik necha km/h?",
+                "ru": "2) Если d₁ = 60 км (2 ч) и d₂ = 40 км (2 ч), чему равна средняя скорость (км/ч)?"
+              },
+              "expectedAnswer": 25,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 100 ÷ 4 = 25 km/h (waqıtlar teń bolǵanda (30+20)÷2=25 teń shıǵadı).",
+                "uz": "Barakalla! 100 ÷ 4 = 25 km/h (vaqtlar teng bo‘lganda (30+20)÷2=25 teng chiqadi).",
+                "ru": "Отлично! 100 ÷ 4 = 25 км/ч (при равном времени среднее арифметическое совпало!)."
+              },
+              "feedbackHint": {
+                "kaa": "Modelde d₂=40, t₂=2 qoyıp kóriń: (60 + 40) ÷ (2 + 2).",
+                "uz": "Modelda d₂=40, t₂=2 qo‘yib ko‘ring: (60 + 40) ÷ (2 + 2).",
+                "ru": "Установите d₂ = 40, t₂ = 2 и разделите 100 на 4."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardan qashan (v₁+v₂)÷2 durıs bolıwın óz sózi menen juwmaqlawdı sorań.",
+            "uz": "O‘quvchilardan qachon (v₁+v₂)÷2 to‘g‘ri bo‘lishini o‘z so‘zlari bilan xulosalashni so‘rang.",
+            "ru": "Попросите сформулировать правило: (v₁+v₂)/2 работает только при t₁ = t₂."
+          },
+          "expectedStudentAction": {
+            "kaa": "24 hám 25 juwapların kiritip tekseredi.",
+            "uz": "24 va 25 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 24 и 25 и сравнивают оба случая."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S09",
+          "order": 9,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Turmıslıq másele: Sayaxatshı marshrutı hám dem alıs",
+              "uz": "Hayotiy masala: Sayohatchi marshruti va tanaffus",
+              "ru": "Практика: Маршрут с остановкой в пути"
+            },
+            "prompt": {
+              "kaa": "Turist 2 saatta 8 km júrip, 1 saat dem aldı, keyin jáne 2 saatta 12 km júrdi. Turisttiń barlıq sapardaǵı ortasha tezligi neshe km/h?",
+              "uz": "Sayyoh 2 soatda 8 km yurib, 1 soat dam oldi, keyin yana 2 soatda 12 km yurdi. Sayyohning butun safardagi o‘rtacha tezligi necha km/h?",
+              "ru": "Турист шёл 2 часа (8 км), отдыхал 1 час и прошёл ещё 12 км за 2 часа. Найдите среднюю скорость на всём маршруте."
+            },
+            "bullets": {
+              "kaa": [
+                "Jámi aralıq: 8 + 0 + 12 = 20 km",
+                "Jámi waqıt: 2 + 1 + 2 = 5 saat (dem alıw waqtı qosıladı!)",
+                "Ortasha tezlik: 20 ÷ 5 = 4 km/h"
+              ],
+              "uz": [
+                "Jami masofa: 8 + 0 + 12 = 20 km",
+                "Jami vaqt: 2 + 1 + 2 = 5 soat (dam olish vaqti qo‘shiladi!)",
+                "O‘rtacha tezlik: 20 ÷ 5 = 4 km/h"
+              ],
+              "ru": [
+                "Весь путь: 8 + 0 + 12 = 20 км",
+                "Всё время: 2 + 1 + 2 = 5 часов (привал включаем в общее время!)",
+                "Средняя скорость: 20 ÷ 5 = 4 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Dem alıs waqtı sapardıń ulıwma waqtına qosıladı — onı taslap ketiwge bolmaydı!",
+              "uz": "Dam olish vaqti safarning umumiy vaqtiga qo‘shiladi — uni tashlab ketib bo‘lmaydi!",
+              "ru": "Время отдыха входит в общее время пути!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(8 + 12)/(2 + 1 + 2) = 20/5 = 4"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Turisttiń ulıwma sapar boyınsha ortasha tezligi neshe km/h?",
+                "uz": "Sayyohning umumiy safar bo‘yicha o‘rtacha tezligi necha km/h?",
+                "ru": "Чему равна средняя скорость туриста за всё время пути (км/ч)?"
+              },
+              "expectedAnswer": 4,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 20 ÷ 5 = 4 km/h.",
+                "uz": "To‘g‘ri! 20 ÷ 5 = 4 km/h.",
+                "ru": "Верно! 20 ÷ 5 = 4 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "20 km dı 2 + 1 + 2 = 5 saatqa bóliń.",
+                "uz": "20 km ni 2 + 1 + 2 = 5 soatga bo‘ling.",
+                "ru": "Разделите 20 км на 5 часов."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Dem alıs bolmaǵanda 20 ÷ 4 = 5 km/h bolatuǵının, biraq dem alıs penen 4 km/h qa túsiwin kórsetiń.",
+            "uz": "Dam olish bo‘lmaganda 20 ÷ 4 = 5 km/h bo‘lishini, dam olish bilan 4 km/h ga tushishini ko‘rsating.",
+            "ru": "Сравните результат с привалом (4 км/ч) и без привала (5 км/ч)."
+          },
+          "expectedStudentAction": {
+            "kaa": "4 juwabın kiritip tekseredi.",
+            "uz": "4 javobini kiritib tekshiradi.",
+            "ru": "Вводят ответ 4."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S10",
+          "order": 10,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "calculator_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwıq mánis (≈) hám nólge bóliw qorǵawı",
+              "uz": "Taqribiy qiymat (≈) va nolga bo‘lish himoyasi",
+              "ru": "Округление средней скорости (≈) и запрет t_общ = 0"
+            },
+            "prompt": {
+              "kaa": "Modelde t₁=0, t₂=0 qoyıw t_jámi = 0 qátesin beriwin sınap kóriń, sonday-aq 100+100 km / 2+5 h mısalında ≈ 28,57 nátiyjesin kóriń.",
+              "uz": "Modelda t₁=0, t₂=0 qo‘yish t_jami = 0 xatosini berishini sinab ko‘ring, shuningdek 100+100 km / 2+5 h misolida ≈ 28,57 natijasini ko‘ring.",
+              "ru": "Протестируйте запрет t₁=0, t₂=0 на модели и разберите пример 100+100 км за 2+5 ч (≈ 28,57)."
+            },
+            "bullets": {
+              "kaa": [
+                "t_jámi = 0 bolǵanda ortasha tezlik anıqlanbaydı (nólge bóliw múmkin emes!)",
+                "Anıq aralas san: 200/7 = 28 4/7 km/h (=)",
+                "Onlıq juwıqlaw: ≈ 28,57 km/h"
+              ],
+              "uz": [
+                "t_jami = 0 bo‘lganda o‘rtacha tezlik aniqlanmaydi (nolga bo‘lish mumkin emas!)",
+                "Aniq aralash son: 200/7 = 28 4/7 km/h (=)",
+                "O‘nli yaxlitlash: ≈ 28,57 km/h"
+              ],
+              "ru": [
+                "При t_общ = 0 деление на ноль запрещено",
+                "Точное значение: 200/7 = 28 4/7 км/ч (=)",
+                "Округление: ≈ 28,57 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Waqıt maydanlarına 0 kiritseńiz, qızıl qorǵaw xabarı dárriw eskertedi!",
+              "uz": "Vaqt maydonlariga 0 kiritsangiz, qizil himoya xabari darhol ogohlantiradi!",
+              "ru": "Попробуйте ввести нулевое время — сработает математическая защита!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["200/7 = 28 4/7", "200/7 ≈ 28,57"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 100,
+              "t1": 2,
+              "d2": 100,
+              "t2": 5,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Anıq aralas san (28 4/7) penen juwıq onlıqtı (≈ 28,57) ajıratıp kórsetiń.",
+            "uz": "Aniq aralash son (28 4/7) bilan yaxlitlangan o‘nli sonni (≈ 28,57) ajratib ko‘rsating.",
+            "ru": "Снова закрепите разницу знаков = и ≈."
+          },
+          "expectedStudentAction": {
+            "kaa": "t=0 kirgizip qorǵaw xabarın tekseredi hám 28 4/7 ≈ 28,57 mánisin oqıydı.",
+            "uz": "t=0 kiritib himoya xabarini tekshiradi va 28 4/7 ≈ 28,57 qiymatini o‘qiydi.",
+            "ru": "Тестируют t = 0 и читают дробный/округлённый результат."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S11",
+          "order": 11,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "do_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 1: Ortasha tezlikti tabıw",
+              "uz": "Mustaqil mashq 1: O‘rtacha tezlikni topish",
+              "ru": "Самостоятельная работа 1: Вычисление средней скорости"
+            },
+            "prompt": {
+              "kaa": "Eki bólimniń jámi aralıǵı menen jámi waqtın tawıp, ortasha tezlikti esaplań.",
+              "uz": "Ikki bo‘lakning jami masofasi va jami vaqtini topib, o‘rtacha tezlikni hisoblang.",
+              "ru": "Найдите общий путь, общее время и среднюю скорость в обеих задачах."
+            },
+            "companionSpeech": {
+              "kaa": "Formula birdey: v_ort = (S₁ + S₂) ÷ (t₁ + t₂)!",
+              "uz": "Formula bir xil: v_o‘rt = (S₁ + S₂) ÷ (t₁ + t₂)!",
+              "ru": "Используйте единую формулу: (S₁ + S₂) ÷ (t₁ + t₂)!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Poezd dáslepki 140 km di 2 saatta, keyingi 260 km di 3 saatta ótti. Ortasha tezlik neshe km/h?",
+                "uz": "1) Poyezd dastlabki 140 km ni 2 soatda, keyingi 260 km ni 3 soatda o‘tdi. O‘rtacha tezlik necha km/h?",
+                "ru": "1) Поезд прошёл 140 км за 2 часа и 260 км за 3 часа. Найдите среднюю скорость (км/ч)."
+              },
+              "expectedAnswer": 80,
+              "feedbackCorrect": {
+                "kaa": "Durıs! (140 + 260) ÷ (2 + 3) = 400 ÷ 5 = 80 km/h.",
+                "uz": "To‘g‘ri! (140 + 260) ÷ (2 + 3) = 400 ÷ 5 = 80 km/h.",
+                "ru": "Верно! 400 ÷ 5 = 80 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "400 ÷ 5 esaplań.",
+                "uz": "400 ÷ 5 hisoblang.",
+                "ru": "Вычислите 400 ÷ 5."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Velosipedshi 2 saat 15 km/h hám 3 saat 20 km/h tezlikte júrdi. Ortasha tezlik neshe km/h?",
+                "uz": "2) Velosipedchi 2 soat 15 km/h va 3 soat 20 km/h tezlikda yurdi. O‘rtacha tezlik necha km/h?",
+                "ru": "2) Велосипедист ехал 2 ч при 15 км/ч и 3 ч при 20 км/ч. Найдите среднюю скорость (км/ч)."
+              },
+              "expectedAnswer": 18,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! S = 30 + 60 = 90 km, t = 5 h → 90 ÷ 5 = 18 km/h.",
+                "uz": "Barakalla! S = 30 + 60 = 90 km, t = 5 h → 90 ÷ 5 = 18 km/h.",
+                "ru": "Отлично! S = 30 + 60 = 90 км, t = 5 ч → 18 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "Aldın S₁=15×2=30 hám S₂=20×3=60 tabıń, soń 90 ÷ 5 bóliń.",
+                "uz": "Avval S₁=15×2=30 va S₂=20×3=60 toping, keyin 90 ÷ 5 bo‘ling.",
+                "ru": "Сложите 30 + 60 = 90 км и разделите на 5 ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "1-sorawda (S berilgen) hám 2-sorawda (v berilgen) usıl ayırmashılıǵın atap ótiń.",
+            "uz": "1-savolda (S berilgan) va 2-savolda (v berilgan) yechish farqini ta’kidlang.",
+            "ru": "Обратите внимание на разницу условий в 1-м и 2-м заданиях."
+          },
+          "expectedStudentAction": {
+            "kaa": "80 hám 18 juwapların kiritip tekseredi.",
+            "uz": "80 va 18 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 80 и 18."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S12",
+          "order": 12,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz betinshe shınıǵıw 2: Aralıq teń bolǵanda hám juwıqlaw",
+              "uz": "Mustaqil mashq 2: Masofa teng bo‘lganda va yaxlitlash",
+              "ru": "Самостоятельная работа 2: Равные участки и округление"
+            },
+            "prompt": {
+              "kaa": "Tómendegi máselelerde ortasha tezlikti tabıń (2-sorawdı 0,01 ge shekem juwıqlań).",
+              "uz": "Quyidagi masalalarda o‘rtacha tezlikni toping (2-savolni 0,01 gacha yaxlitlang).",
+              "ru": "Найдите среднюю скорость (во 2-м задании округлите до сотых)."
+            },
+            "companionSpeech": {
+              "kaa": "Jámi waqıttı hár eki bólim ushın tabıwdı umıtpań!",
+              "uz": "Jami vaqtni har ikki bo‘lak uchun topishni unutmang!",
+              "ru": "Найдите t₁ и t₂ для каждого участка пути!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Mashina 120 km ǵa 60 km/h tezlikte barıp, 40 km/h tezlikte qayttı. Ortasha tezlik neshe km/h?",
+                "uz": "1) Mashina 120 km ga 60 km/h tezlikda borib, 40 km/h tezlikda qaytdi. O‘rtacha tezlik necha km/h?",
+                "ru": "1) Машина проехала 120 км при 60 км/ч и вернулась при 40 км/ч. Какова средняя скорость (км/ч)?"
+              },
+              "expectedAnswer": 48,
+              "feedbackCorrect": {
+                "kaa": "Durıs! t₁ = 2 h, t₂ = 3 h; 240 ÷ 5 = 48 km/h (50 emes!).",
+                "uz": "To‘g‘ri! t₁ = 2 h, t₂ = 3 h; 240 ÷ 5 = 48 km/h (50 emas!).",
+                "ru": "Верно! 240 ÷ (2 + 3) = 48 км/ч (а не 50!)."
+              },
+              "feedbackHint": {
+                "kaa": "t₁ = 120 ÷ 60 = 2 h, t₂ = 120 ÷ 40 = 3 h; Jámi jol = 240 km.",
+                "uz": "t₁ = 120 ÷ 60 = 2 h, t₂ = 120 ÷ 40 = 3 h; Jami yo‘l = 240 km.",
+                "ru": "Найдите 120÷60 = 2 ч и 120÷40 = 3 ч, затем 240 ÷ 5."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "2) Juwrıwshı 60 m di 8 s ta hám 40 m di 6 s ta júgirdi. Ortasha tezlik neshe m/s (0,01 ge shekem)?",
+                "uz": "2) Yuguruvchi 60 m ni 8 s da va 40 m ni 6 s da yugurdi. O‘rtacha tezlik necha m/s (0,01 gacha)?",
+                "ru": "2) Бегун пробежал 60 м за 8 с и 40 м за 6 с. Найдите среднюю скорость (м/с, до сотых)."
+              },
+              "expectedAnswer": 7.14,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! 100 ÷ 14 = 50/7 = 7 1/7 ≈ 7,14 m/s.",
+                "uz": "Barakalla! 100 ÷ 14 = 50/7 = 7 1/7 ≈ 7,14 m/s.",
+                "ru": "Отлично! 100 ÷ 14 = 7 1/7 ≈ 7,14 м/с."
+              },
+              "feedbackHint": {
+                "kaa": "(60 + 40) ÷ (8 + 6) = 100 ÷ 14 = 7,1428...",
+                "uz": "(60 + 40) ÷ (8 + 6) = 100 ÷ 14 = 7,1428...",
+                "ru": "Разделите 100 на 14 и округлите до сотых."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "2-sorawda anıq bólshek 7 1/7 penen juwıq 7,14 útirli jazıwın salıstırıń.",
+            "uz": "2-savolda aniq kasr 7 1/7 bilan yaxlitlangan 7,14 vergulli yozuvini solishtiring.",
+            "ru": "Покажите оба числа: точное 7 1/7 и округление ≈ 7,14."
+          },
+          "expectedStudentAction": {
+            "kaa": "48 hám 7,14 juwapların kiritip tekseredi.",
+            "uz": "48 va 7,14 javoblarini kiritib tekshiradi.",
+            "ru": "Вводят 48 и 7,14."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S13",
+          "order": 13,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úlgi másele 3: Keri esaplaw — 2-bólim tezligin tabıw",
+              "uz": "Namuna masala 3: Teskari masala — 2-bo‘lak tezligini topish",
+              "ru": "Пример 3: По заданной средней скорости найти скорость участка"
+            },
+            "prompt": {
+              "kaa": "Avtomobil 5 saat dawamında ortasha 64 km/h tezlikte júrdi. Dáslepki 2 saatta ol 55 km/h tezlikte júrdi. Qalǵan 3 saatta qanday tezlikte júrgen?",
+              "uz": "Avtomobil 5 soat davomida o‘rtacha 64 km/h tezlikda yurdi. Dastlabki 2 soatda u 55 km/h tezlikda yurdi. Qolgan 3 soatda qanday tezlikda yurgan?",
+              "ru": "За 5 часов средняя скорость составила 64 км/ч. Первые 2 часа машина ехала со скоростью 55 км/ч. С какой скоростью она ехала остальные 3 часа?"
+            },
+            "bullets": {
+              "kaa": [
+                "1) Jámi aralıq: S_jámi = 64 × 5 = 320 km",
+                "2) 1-bólim: S₁ = 55 × 2 = 110 km → S₂ = 320 − 110 = 210 km",
+                "3) Ekinshi tezlik: v₂ = 210 ÷ 3 = 70 km/h"
+              ],
+              "uz": [
+                "1) Jami masofa: S_jami = 64 × 5 = 320 km",
+                "2) 1-bo‘lak: S₁ = 55 × 2 = 110 km → S₂ = 320 − 110 = 210 km",
+                "3) Ikkinchi tezlik: v₂ = 210 ÷ 3 = 70 km/h"
+              ],
+              "ru": [
+                "1) Весь путь: S_общ = 64 × 5 = 320 км",
+                "2) Участок 1: 55 × 2 = 110 км → Остаток: 320 − 110 = 210 км",
+                "3) Скорость 2: v₂ = 210 ÷ 3 = 70 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Ortasha tezlik penen jámi waqıttı kóbeytsek, pútkil joldı tabamız: 64 × 5 = 320 km!",
+              "uz": "O‘rtacha tezlik bilan jami vaqtni ko‘paytirsak, butun yo‘lni topamiz: 64 × 5 = 320 km!",
+              "ru": "Умножьте среднюю скорость на всё время, чтобы получить весь путь 320 км!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["64 × 5 = 320", "(320 − 110)/3 = 70"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "S = 64 × 5 = 320",
+              "explanation": {
+                "kaa": "Jámi jol: ortasha tezlik × jámi waqıt = 320 km.",
+                "uz": "Jami yo‘l: o‘rtacha tezlik × jami vaqt = 320 km.",
+                "ru": "Найдём весь путь: 64 × 5 = 320 км."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "320 − 110 = 210",
+              "explanation": {
+                "kaa": "Qalǵan aralıq: 320 − 55 × 2 = 210 km.",
+                "uz": "Qolgan masofa: 320 − 55 × 2 = 210 km.",
+                "ru": "Путь 2-го этапа: 320 − 110 = 210 км."
+              }
+            },
+            {
+              "stepId": "s3",
+              "mathLatex": "v₂ = 210/3 = 70",
+              "explanation": {
+                "kaa": "v₂ = 210 ÷ 3 = 70 km/h.",
+                "uz": "v₂ = 210 ÷ 3 = 70 km/h.",
+                "ru": "Скорость на втором участке: 210 ÷ 3 = 70 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Bul keri másele túri testlerde jiyi ushırasadı — S_jámi = v_ort × t_jámi qádemin bekkemleń.",
+            "uz": "Bu teskari masala turi testlarda ko‘p uchraydi — S_jami = v_o‘rt × t_jami qadamini mustahkamlang.",
+            "ru": "Закрепите ключевой приём: S_общ = v_ср × t_общ."
+          },
+          "expectedStudentAction": {
+            "kaa": "3 qádemdi ashıp, v₂ = 70 km/h juwabın analizleydi.",
+            "uz": "3 qadamni ochib, v₂ = 70 km/h javobini tahlil qiladi.",
+            "ru": "Разбирают обратную задачу и получают 70 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S14",
+          "order": 14,
+          "template": "T03_VISUAL_CONCEPT",
+          "cpaPhase": "pictorial",
+          "rubric": "recall",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úsh bólimli joldıń ortasha tezligi",
+              "uz": "Uch bo‘lakli yo‘lning o‘rtacha tezligi",
+              "ru": "Средняя скорость на маршруте из трёх этапов"
+            },
+            "prompt": {
+              "kaa": "Poezd: 1) 1 saat 60 km/h, 2) 2 saat 80 km/h, 3) 2 saat 90 km/h júrdi. Jámi 5 saatta 400 km → v_ort = 80 km/h!",
+              "uz": "Poyezd: 1) 1 soat 60 km/h, 2) 2 soat 80 km/h, 3) 2 soat 90 km/h yurdi. Jami 5 soatda 400 km → v_o‘rt = 80 km/h!",
+              "ru": "Поезд ехал: 1) 1 ч при 60 км/ч, 2) 2 ч при 80 км/ч, 3) 2 ч при 90 км/ч. Всего 400 км за 5 ч → v_ср = 80 км/ч!"
+            },
+            "bullets": {
+              "kaa": [
+                "S₁ = 60 km, S₂ = 160 km, S₃ = 180 km → Jámi 400 km",
+                "t = 1 + 2 + 2 = 5 saat",
+                "v_ort = 400 ÷ 5 = 80 km/h (al (60+80+90)÷3 = 76 2/3 QÁTE!)"
+              ],
+              "uz": [
+                "S₁ = 60 km, S₂ = 160 km, S₃ = 180 km → Jami 400 km",
+                "t = 1 + 2 + 2 = 5 soat",
+                "v_o‘rt = 400 ÷ 5 = 80 km/h ((60+80+90)÷3 = 76 2/3 XATO!)"
+              ],
+              "ru": [
+                "S₁ = 60 км, S₂ = 160 км, S₃ = 180 км → Итого 400 км",
+                "Время t = 1 + 2 + 2 = 5 ч",
+                "v_ср = 400 ÷ 5 = 80 км/ч (а (60+80+90)÷3 = 76 2/3 — НЕВЕРНО!)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Úsh, tórt — qansha bólim bolsa da qaǵıyda ózgermeydi: barlıq S ÷ barlıq t!",
+              "uz": "Uchta, to‘rtta — nechta bo‘lak bo‘lsa ham qoida o‘zgarmaydi: jami S ÷ jami t!",
+              "ru": "Даже для 3 и более участков формула прежняя: весь путь ÷ всё время!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(60 + 160 + 180)/5 = 400/5 = 80"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "Úsh basqıshlı 400 km sapar", "uz": "Uch bosqichli 400 km safar", "ru": "Три этапа маршрута (400 км)" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "400 km / 5 h", "uz": "400 km / 5 h", "ru": "400 км / 5 ч" },
+                  "totalValue": 400,
+                  "segments": [
+                    { "label": { "kaa": "60 km (1 h)", "uz": "60 km (1 h)", "ru": "60 км (1 ч)" }, "value": 60, "weight": 3, "tone": "blue" },
+                    { "label": { "kaa": "160 km (2 h)", "uz": "160 km (2 h)", "ru": "160 км (2 ч)" }, "value": 160, "weight": 8, "tone": "teal" },
+                    { "label": { "kaa": "180 km (2 h)", "uz": "180 km (2 h)", "ru": "180 км (2 ч)" }, "value": 180, "weight": 9, "tone": "amber" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Kesindili modelde úsh bólektiń qatnasın kórsetiń.",
+            "uz": "Kesmali modelda uchta bo‘lak nisbatini ko‘rsating.",
+            "ru": "Покажите диаграмму из трёх последовательных участков."
+          },
+          "expectedStudentAction": {
+            "kaa": "400 ÷ 5 = 80 km/h ekenin tekseredi.",
+            "uz": "400 ÷ 5 = 80 km/h ekanini tekshiradi.",
+            "ru": "Проверяют расчёт 400 ÷ 5 = 80 км/ч."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S15",
+          "order": 15,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "play_learn",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Duzaqtan saqlan: Durıs pikirdi tańlań!",
+              "uz": "Tuzoqdan saqlan: To‘g‘ri fikrni tanlang!",
+              "ru": "Логическая проверка: Найдите истинное утверждение!"
+            },
+            "prompt": {
+              "kaa": "Kóp oqıwshı usı jerde aljasadı — qayta tekserip durıs varianttı belgileń.",
+              "uz": "Ko‘p o‘quvchilar shu yerda adashadi — tekshirib to‘g‘ri variantni belgilang.",
+              "ru": "Проверьте утверждения о средней скорости и выберите верное."
+            },
+            "companionSpeech": {
+              "kaa": "Eger eki bólek teń aralıq bolsa, waqıt ásten bólikte kóbirek boladı!",
+              "uz": "Agar ikki bo‘lak teng masofa bo‘lsa, vaqt sekin bo‘lakda ko‘proq bo‘ladi!",
+              "ru": "При равных расстояниях на более низкой скорости времени уходит больше!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "Avtomobil 120 km dı 60 km/h penen barıp, 30 km/h penen qayttı. Ortasha tezlik qaysısı?",
+                "uz": "Avtomobil 120 km ga 60 km/h bilan borib, 30 km/h bilan qaytdi. O‘rtacha tezlik qaysi?",
+                "ru": "Машина проехала 120 км при 60 км/ч и обратно при 30 км/ч. Какова средняя скорость?"
+              },
+              "options": [
+                { "kaa": "40 km/h (sebep 240 ÷ (2 + 4) = 40)", "uz": "40 km/h (chunki 240 ÷ (2 + 4) = 40)", "ru": "40 км/ч (так как 240 ÷ (2 + 4) = 40)" },
+                { "kaa": "45 km/h (sebep (60 + 30) ÷ 2 = 45)", "uz": "45 km/h (chunki (60 + 30) ÷ 2 = 45)", "ru": "45 км/ч (так как (60 + 30) ÷ 2 = 45)" },
+                { "kaa": "90 km/h (sebep 60 + 30 = 90)", "uz": "90 km/h (chunki 60 + 30 = 90)", "ru": "90 км/ч (так как 60 + 30 = 90)" }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Durıs! Barıw 2 saat, qaytıw 4 saat; 240 ÷ 6 = 40 km/h.",
+                "uz": "To‘g‘ri! Borish 2 soat, qaytish 4 soat; 240 ÷ 6 = 40 km/h.",
+                "ru": "Верно! 2 ч + 4 ч = 6 ч; 240 ÷ 6 = 40 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "t₁ = 120 ÷ 60 = 2 h, t₂ = 120 ÷ 30 = 4 h. Jámi 240 ÷ 6 tabıń.",
+                "uz": "t₁ = 120 ÷ 60 = 2 h, t₂ = 120 ÷ 30 = 4 h. Jami 240 ÷ 6 toping.",
+                "ru": "Время: 2 ч + 4 ч = 6 ч; путь: 240 км."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ne ushın 45 km/h qáte ekenin barlıq klass penen tastıyıqlań.",
+            "uz": "Nima uchun 45 km/h xato ekanini sinf bilan muhokama qiling.",
+            "ru": "Убедитесь, что никто не путает 40 км/ч с 45 км/ч."
+          },
+          "expectedStudentAction": {
+            "kaa": "Birinshi varianttı tańlaydı (40 km/h).",
+            "uz": "Birinchi variantni tanlaydi (40 km/h).",
+            "ru": "Выбирают первый вариант (40 км/ч)."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S16",
+          "order": 16,
+          "template": "T05_WORKED_EXAMPLE",
+          "cpaPhase": "abstract",
+          "rubric": "think",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "sardar"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Bólshek aralıqlı ortasha tezlik máselesi",
+              "uz": "Kasr masofali o‘rtacha tezlik masalasi",
+              "ru": "Пример 4: Средняя скорость с долей пути"
+            },
+            "prompt": {
+              "kaa": "Avtobus 200 km aralıqtıń 1/4 bólegin 50 km/h tezlikte, qalǵan bólegin 75 km/h tezlikte júrdi. Ortasha tezligin tabıń.",
+              "uz": "Avtobus 200 km masofaning 1/4 qismini 50 km/h tezlikda, qolgan qismini 75 km/h tezlikda yurdi. O‘rtacha tezligini toping.",
+              "ru": "Автобус проехал 1/4 пути в 200 км со скоростью 50 км/ч, а остаток — при 75 км/ч. Найдите среднюю скорость."
+            },
+            "bullets": {
+              "kaa": [
+                "S₁ = 200 ÷ 4 = 50 km → t₁ = 50 ÷ 50 = 1 saat",
+                "S₂ = 200 − 50 = 150 km → t₂ = 150 ÷ 75 = 2 saat",
+                "v_ort = 200 ÷ (1 + 2) = 200/3 = 66 2/3 km/h ≈ 66,67 km/h"
+              ],
+              "uz": [
+                "S₁ = 200 ÷ 4 = 50 km → t₁ = 50 ÷ 50 = 1 soat",
+                "S₂ = 200 − 50 = 150 km → t₂ = 150 ÷ 75 = 2 soat",
+                "v_o‘rt = 200 ÷ (1 + 2) = 200/3 = 66 2/3 km/h ≈ 66,67 km/h"
+              ],
+              "ru": [
+                "S₁ = 200 ÷ 4 = 50 км → t₁ = 50 ÷ 50 = 1 ч",
+                "S₂ = 200 − 50 = 150 км → t₂ = 150 ÷ 75 = 2 ч",
+                "v_ср = 200 ÷ 3 = 66 2/3 км/ч ≈ 66,67 км/ч"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "200/3 = 66 2/3 — anıq mánis, al 66,67 — juwıqlanǵan mánis!",
+              "uz": "200/3 = 66 2/3 — aniq qiymat, 66,67 esa yaxlitlangan qiymat!",
+              "ru": "Точный ответ 66 2/3 км/ч, приближённый ≈ 66,67 км/ч!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["200/3 = 66 2/3", "66 2/3 ≈ 66,67"]
+          },
+          "revealSteps": [
+            {
+              "stepId": "s1",
+              "mathLatex": "50/50 + 150/75 = 1 + 2 = 3",
+              "explanation": {
+                "kaa": "S₁ = 50 km (t₁ = 1 h) hám S₂ = 150 km (t₂ = 2 h); Jámi t = 3 h.",
+                "uz": "S₁ = 50 km (t₁ = 1 h) va S₂ = 150 km (t₂ = 2 h); Jami t = 3 h.",
+                "ru": "Время 1 ч + 2 ч = 3 часа."
+              }
+            },
+            {
+              "stepId": "s2",
+              "mathLatex": "200/3 = 66 2/3 ≈ 66,67",
+              "explanation": {
+                "kaa": "v_ort = 200 ÷ 3 = 66 2/3 km/h (=) ≈ 66,67 km/h.",
+                "uz": "v_o‘rt = 200 ÷ 3 = 66 2/3 km/h (=) ≈ 66,67 km/h.",
+                "ru": "Делим 200 на 3: 66 2/3 ≈ 66,67 км/ч."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Bólimge 1/4 × 200 hám ortasha tezlikti biriktiriwdi kórsetiń.",
+            "uz": "Kasr topish va o‘rtacha tezlikni birlashtirishni ko‘rsating.",
+            "ru": "Покажите синтез дробей и средней скорости."
+          },
+          "expectedStudentAction": {
+            "kaa": "Qádemlerdi ashıp 66 2/3 ≈ 66,67 nátiyjesin tekseredi.",
+            "uz": "Qadamlarni ochib 66 2/3 ≈ 66,67 natijasini tekshiradi.",
+            "ru": "Изучают решение по шагам."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S17",
+          "order": 17,
+          "template": "T08_REAL_LIFE_APPLICATION",
+          "cpaPhase": "pictorial",
+          "rubric": "math_in_life",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Sport hám fizika: 100 m + 100 m estafeta",
+              "uz": "Sport va fizika: 100 m + 100 m estafeta",
+              "ru": "Спорт и физика: Спринт и скорость в м/с"
+            },
+            "prompt": {
+              "kaa": "Eki juwrıwshıdan birinshisi 100 m di 12 s ta, ekinshisi 100 m di 13 s ta juwırıp ótti. Komandanıń ortasha tezligi neshe m/s?",
+              "uz": "Ikki yuguruvchidan birinchisi 100 m ni 12 s da, ikkinchisi 100 m ni 13 s da yugurib o‘tdi. Jamoaning o‘rtacha tezligi necha m/s?",
+              "ru": "Первый бегун пробежал 100 м за 12 с, второй — 100 м за 13 с. Какова средняя скорость команды (м/с)?"
+            },
+            "companionSpeech": {
+              "kaa": "Jámi aralıq 200 m, jámi waqıt 25 s → 200 ÷ 25 = 8 m/s!",
+              "uz": "Jami masofa 200 m, jami vaqt 25 s → 200 ÷ 25 = 8 m/s!",
+              "ru": "Весь путь 200 м за 25 секунд — разделите 200 на 25!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(100 + 100)/(12 + 13) = 200/25 = 8"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "m_s",
+              "d1": 100,
+              "t1": 12,
+              "d2": 100,
+              "t2": 13,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "Komandanıń ortasha tezligi neshe m/s?",
+                "uz": "Jamoaning o‘rtacha tezligi necha m/s?",
+                "ru": "Найдите среднюю скорость эстафеты (м/с):"
+              },
+              "expectedAnswer": 8,
+              "feedbackCorrect": {
+                "kaa": "Durıs! 200 ÷ 25 = 8 m/s (= 28,8 km/h).",
+                "uz": "To‘g‘ri! 200 ÷ 25 = 8 m/s (= 28,8 km/h).",
+                "ru": "Верно! 200 ÷ 25 = 8 м/с (= 28,8 км/ч)."
+              },
+              "feedbackHint": {
+                "kaa": "200 m ÷ (12 + 13) s esaplań.",
+                "uz": "200 m ÷ (12 + 13) s hisoblang.",
+                "ru": "Разделите 200 м на 25 с."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "m/s birliginde de ortasha tezlik formulası tap solay isleywin kórsetiń.",
+            "uz": "m/s birligida ham o‘rtacha tezlik formulasi xuddi shunday ishlashini ko‘rsating.",
+            "ru": "Покажите, что формула работает одинаково в м/с и км/ч."
+          },
+          "expectedStudentAction": {
+            "kaa": "8 juwabın kiritip tekseredi.",
+            "uz": "8 javobini kiritib tekshiradi.",
+            "ru": "Вводят ответ 8."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S18",
+          "order": 18,
+          "template": "T07_INTERACTIVE_MODEL",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "pair_work",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "robi"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Óz mısalıńızdı dúziń: Ortasha tezlik konstruktorı",
+              "uz": "O‘z misolingizni tuzing: O‘rtacha tezlik modeli",
+              "ru": "Исследование: Зависимость средней скорости от времён этапов"
+            },
+            "prompt": {
+              "kaa": "Modelde t₁ hám t₂ slayderlerin ózgertip kóriń: tez bólimniń waqtı uzayǵan sayın ortasha tezlik joqarılaydı!",
+              "uz": "Modelda t₁ va t₂ slayderlarini o‘zgartirib ko‘ring: tez bo‘lakning vaqti uzaygan sari o‘rtacha tezlik oshadi!",
+              "ru": "Меняйте t₁ и t₂ на модели: чем дольше длится быстрый участок, тем выше средняя скорость!"
+            },
+            "companionSpeech": {
+              "kaa": "«Háreketlendiriw» túymesin basıp, eki bólektiń jolaqtaǵı uzınlıǵın baqlań!",
+              "uz": "«Harakatlantirish» tugmasini bosib, ikki bo‘lakning yo‘lakdagi uzunligini kuzating!",
+              "ru": "Нажмите кнопку движения и сравните длины участков!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 180,
+              "t1": 3,
+              "d2": 120,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Jup bolıp islep, hár jup óz sanları ushın (v₁+v₂)÷2 den parqın tekseriwdi usınıń.",
+            "uz": "Juftlikda ishlab, har bir juftlik o‘z sonlari uchun (v₁+v₂)÷2 dan farqini tekshirishini taklif qiling.",
+            "ru": "Попросите учеников в парах проверить свои числовые примеры на модели."
+          },
+          "expectedStudentAction": {
+            "kaa": "Slayderler hám úlgi mısallar arqalı ortasha tezlik ózgerisin baqlaydı.",
+            "uz": "Slayderlar va misollar orqali o‘rtacha tezlik o‘zgarishini kuzatadi.",
+            "ru": "Исследуют модель с помощью слайдеров и примеров."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S19",
+          "order": 19,
+          "template": "T10_VIRTUAL_LAB_ACTIVITY",
+          "cpaPhase": "cpa_integrated",
+          "rubric": "ict",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "MathKAA laboratoriyası hám doska integraciyası",
+              "uz": "MathKAA laboratoriyasi va doska integratsiyasi",
+              "ru": "Виртуальная лаборатория и интеграция MathKAA"
+            },
+            "prompt": {
+              "kaa": "LAB-018, kalkulyator QR-009, ólshem túrlendirgish QR-014 hám KAADoska arqalı ortasha tezlik esaplawların sınap kóriń.",
+              "uz": "LAB-018, kalkulyator QR-009, o‘lchov aylantirgich QR-014 va KAADoska orqali o‘rtacha tezlik hisoblashlarini sinab ko‘ring.",
+              "ru": "Откройте LAB-018, QR-009, QR-014 или экспортируйте схему средней скорости на доску KAADoska."
+            },
+            "companionSpeech": {
+              "kaa": "Doskaǵa jiberip, sabaqtıń dál usı betine qaytıp keliw múmkin!",
+              "uz": "Doskaga yuborib, darsning aynan shu betiga qaytib kelish mumkin!",
+              "ru": "После работы в LAB-018 вы легко вернётесь на этот же слайд!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 210,
+              "t1": 3,
+              "d2": 140,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": true,
+              "allowPresets": true
+            }
+          },
+          "bridgeActions": [
+            {
+              "targetModule": "KAALab",
+              "action": "open_lab",
+              "resourceId": "LAB-018",
+              "availability": "active",
+              "label": { "kaa": "KAALab: LAB-018", "uz": "KAALab: LAB-018", "ru": "KAALab: LAB-018" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-009",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-009", "uz": "KAAQural: QR-009", "ru": "KAAQural: QR-009" }
+            },
+            {
+              "targetModule": "KAAQural",
+              "action": "open_tool_dock",
+              "resourceId": "QR-014",
+              "availability": "active",
+              "label": { "kaa": "KAAQural: QR-014", "uz": "KAAQural: QR-014", "ru": "KAAQural: QR-014" }
+            },
+            {
+              "targetModule": "KAADoska",
+              "action": "export_svg_to_board",
+              "resourceId": "MOD-AVG-MOTION",
+              "availability": "active",
+              "label": { "kaa": "KAADoskaǵa jiberiw", "uz": "KAADoska ga yuborish", "ru": "Отправить в KAADoska" }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "«KAADoskaǵa jiberiw» túymesin sınap kóriń.",
+            "uz": "«KAADoska ga yuborish» tugmasini sinab ko‘ring.",
+            "ru": "Продемонстрируйте экспорт модели MOD-AVG-MOTION на доску."
+          },
+          "expectedStudentAction": {
+            "kaa": "LAB-018 hám KAADoska ótiwlerin tekseredi.",
+            "uz": "LAB-018 va KAADoska o‘tishlarini tekshiradi.",
+            "ru": "Тестируют переходы в LAB-018 и KAADoska."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S20",
+          "order": 20,
+          "template": "T09_INTERACTIVE_EXERCISE",
+          "cpaPhase": "abstract",
+          "rubric": "self_check",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "akmal"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Shıǵıw tekseriwi: Ortasha tezlikti bekkemlew",
+              "uz": "Chiqish tekshiruvi: O‘rtacha tezlikni mustahkamlash",
+              "ru": "Выходной контроль: Средняя скорость"
+            },
+            "prompt": {
+              "kaa": "Tómendegi eki sorawǵa juwap berip, ortasha tezlik máselesin juwmaqlawǵa ótiń.",
+              "uz": "Quyidagi ikki savolga javob berib, o‘rtacha tezlik mavzusini yakunlang.",
+              "ru": "Решите два итоговых задания по теме «Средняя скорость»."
+            },
+            "companionSpeech": {
+              "kaa": "Bárqulla S_jámi hám t_jámi dı ayrıqsha esaplań!",
+              "uz": "Har doim S_jami va t_jami ni alohida hisoblang!",
+              "ru": "Вычислите весь путь и всё время — и ответ сразу готов!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 180,
+              "t1": 3,
+              "d2": 120,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
+          "interactiveItems": [
+            {
+              "itemId": "q1",
+              "kind": "numeric_exact",
+              "prompt": {
+                "kaa": "1) Avtobus 3 saatta 165 km hám 1 saatta 75 km júrdi. Ortasha tezlik neshe km/h?",
+                "uz": "1) Avtobus 3 soatda 165 km va 1 soatda 75 km yurdi. O‘rtacha tezlik necha km/h?",
+                "ru": "1) Автобус прошёл 165 км за 3 ч и 75 км за 1 ч. Найдите среднюю скорость (км/ч)."
+              },
+              "expectedAnswer": 60,
+              "feedbackCorrect": {
+                "kaa": "Durıs! (165 + 75) ÷ (3 + 1) = 240 ÷ 4 = 60 km/h.",
+                "uz": "To‘g‘ri! (165 + 75) ÷ (3 + 1) = 240 ÷ 4 = 60 km/h.",
+                "ru": "Верно! 240 ÷ 4 = 60 км/ч."
+              },
+              "feedbackHint": {
+                "kaa": "165 + 75 = 240 km, 3 + 1 = 4 h → 240 ÷ 4.",
+                "uz": "165 + 75 = 240 km, 3 + 1 = 4 h → 240 ÷ 4.",
+                "ru": "240 ÷ 4 = 60."
+              }
+            },
+            {
+              "itemId": "q2",
+              "kind": "multiple_choice",
+              "prompt": {
+                "kaa": "2) Qaysı pikir bárqulla DURÍS?",
+                "uz": "2) Qaysi fikr har doim TO‘G‘RI?",
+                "ru": "2) Какое утверждение всегда ВЕРНО?"
+              },
+              "options": [
+                { "kaa": "Ortasha tezlik = Jámi aralıq ÷ Jámi waqıt", "uz": "O‘rtacha tezlik = Jami masofa ÷ Jami vaqt", "ru": "Средняя скорость = Весь путь ÷ Всё время" },
+                { "kaa": "Ortasha tezlik = (v₁ + v₂) ÷ 2", "uz": "O‘rtacha tezlik = (v₁ + v₂) ÷ 2", "ru": "Средняя скорость = (v₁ + v₂) ÷ 2" },
+                { "kaa": "Dem alıw waqtı t_jámi ǵa kirmeydi", "uz": "Dam olish vaqti t_jami ga kirmaydi", "ru": "Время остановок не учитывается" }
+              ],
+              "expectedAnswer": 0,
+              "feedbackCorrect": {
+                "kaa": "Ájayıp! Usı anıqlama bárqulla durıs!",
+                "uz": "Barakalla! Shu ta’rif har doim to‘g‘ri!",
+                "ru": "Отлично! Это определение верно всегда!"
+              },
+              "feedbackHint": {
+                "kaa": "Ortasha tezliktiń tiykarǵı anıqlamasın tańlań.",
+                "uz": "O‘rtacha tezlikning asosiy ta’rifini tanlang.",
+                "ru": "Выберите базовое определение средней скорости."
+              }
+            }
+          ],
+          "teacherGuidance": {
+            "kaa": "Ekewin de tekserip sabaqtı juwmaqlawǵa ótiń.",
+            "uz": "Ikkalasini ham tekshirib darsni yakunlashga o‘ting.",
+            "ru": "Проверьте оба ответа перед итоговым слайдом."
+          },
+          "expectedStudentAction": {
+            "kaa": "60 hám birinshi varianttı tańlaydı.",
+            "uz": "60 va birinchi variantni tanlaydi.",
+            "ru": "Вводят 60 и выбирают первый вариант."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S21",
+          "order": 21,
+          "template": "T11_KNOWLEDGE_CHECK_SUMMARY",
+          "cpaPhase": "abstract",
+          "rubric": "share_learned",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "madina"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Juwmaq hám refleksiya: Ortasha tezlik",
+              "uz": "Xulosa va refleksiya: O‘rtacha tezlik",
+              "ru": "Итоги и рефлексия: Средняя скорость"
+            },
+            "prompt": {
+              "kaa": "Búgingi sabaqtan esimizde qalatuǵın tiykarǵı qaǵıydalar:",
+              "uz": "Bugungi darsdan esimizda qoladigan asosiy qoidalar:",
+              "ru": "Главные выводы сегодняшнего урока:"
+            },
+            "bullets": {
+              "kaa": [
+                "v_ort = Jámi aralıq ÷ Jámi waqıt (t_jámi > 0)",
+                "(v₁ + v₂) ÷ 2 tek t₁ = t₂ bolǵanda ǵana sáykes keledi, basqa waqıtta QÁTE!",
+                "Toqtaw/dem alıw waqtı bar bolsa, t_jámi ǵa qosıladı",
+                "Keri másele: S_jámi = v_ort × t_jámi"
+              ],
+              "uz": [
+                "v_o‘rt = Jami masofa ÷ Jami vaqt (t_jami > 0)",
+                "(v₁ + v₂) ÷ 2 faqat t₁ = t₂ bo‘lgandagina to‘g‘ri keladi, aks holda XATO!",
+                "To‘xtash/dam olish vaqti bo‘lsa, t_jami ga qo‘shiladi",
+                "Teskari masala: S_jami = v_o‘rt × t_jami"
+              ],
+              "ru": [
+                "v_ср = Весь путь ÷ Всё время (t_общ > 0)",
+                "(v₁ + v₂) ÷ 2 верно лишь при t₁ = t₂, иначе это ОШИБКА!",
+                "Время остановок обязательно входит в t_общ",
+                "Обратная формула: S_общ = v_ср × t_общ"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Endi siz ortasha tezlik duzaǵına hesh qashan túspeysiz!",
+              "uz": "Endi siz o‘rtacha tezlik tuzog‘iga hech qachon tushmaysiz!",
+              "ru": "Теперь вы всегда будете безошибочно находить среднюю скорость!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["v = (S₁ + S₂)/(t₁ + t₂)"]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": { "kaa": "Ortasha tezlik qaǵıydası", "uz": "O‘rtacha tezlik qoidasi", "ru": "Правило средней скорости" },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Jámi jol S = S₁ + S₂", "uz": "Jami yo‘l S = S₁ + S₂", "ru": "Весь путь S = S₁ + S₂" },
+                  "totalValue": 300,
+                  "segments": [
+                    { "label": { "kaa": "S₁ (t₁)", "uz": "S₁ (t₁)", "ru": "S₁ (t₁)" }, "value": 180, "weight": 3, "tone": "blue" },
+                    { "label": { "kaa": "S₂ (t₂)", "uz": "S₂ (t₂)", "ru": "S₂ (t₂)" }, "value": 120, "weight": 2, "tone": "teal" }
+                  ]
+                }
+              ]
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "Oqıwshılardan v_ort = S_jámi ÷ t_jámi qaǵıydasın óz sózi menen qaytalawdı sorań.",
+            "uz": "O‘quvchilardan v_o‘rt = S_jami ÷ t_jami qoidasini o‘z so‘zlari bilan aytishni so‘rang.",
+            "ru": "Попросите учеников сформулировать формулу средней скорости."
+          },
+          "expectedStudentAction": {
+            "kaa": "Tiykarǵı qaǵıydalardı juwmaqlap aytadı.",
+            "uz": "Asosiy qoidalarni umumlashtirib aytadi.",
+            "ru": "Повторяют ключевые выводы урока."
+          }
+        },
+        {
+          "slideId": "G06-P02-C07-P015-S22",
+          "order": 22,
+          "template": "T12_HOMEWORK_REFERENCES",
+          "cpaPhase": "abstract",
+          "rubric": "workbook_ref",
+          "sourceTrace": {
+            "origin": "mathkaa_supplementary",
+            "printedPages": [15, 19],
+            "pdfPages1Based": [19, 23],
+            "exerciseRef": null,
+            "workbookRef": null,
+            "companionId": "aziza"
+          },
+          "i18n": {
+            "heading": {
+              "kaa": "Úyge izertlew hám kelesi bap bólimi",
+              "uz": "Uyga tadqiqot va keyingi dars",
+              "ru": "Домашнее задание и следующий урок"
+            },
+            "prompt": {
+              "kaa": "Úyde eki basqıshlı sapar ushın ortasha tezlikti tabıń hám modelde tekseriń.",
+              "uz": "Uyda ikki bosqichli safar uchun o‘rtacha tezlikni toping va modelda tekshiring.",
+              "ru": "Выполните домашнее исследование и проверьте расчёт на модели."
+            },
+            "bullets": {
+              "kaa": [
+                "1) Mashina 150 km dı 50 km/h tezlikte, keyin 150 km dı 75 km/h tezlikte júrdi → v_ort = 60 km/h",
+                "2) Piyada 1 saat 4 km/h júrip, 30 min dem aldı, keyin 1 saat 5 km/h júrdi → v_ort = 3,6 km/h",
+                "Kelesi sabaq: Eki dene háreketine baylanıslı tekstli máseleler (G06-P02-C07-P020)"
+              ],
+              "uz": [
+                "1) Mashina 150 km ni 50 km/h tezlikda, keyin 150 km ni 75 km/h tezlikda yurdi → v_o‘rt = 60 km/h",
+                "2) Piyoda 1 soat 4 km/h yurib, 30 min dam oldi, keyin 1 soat 5 km/h yurdi → v_o‘rt = 3,6 km/h",
+                "Keyingi dars: Ikkita jism harakatiga doir matnli masalalar (G06-P02-C07-P020)"
+              ],
+              "ru": [
+                "1) Машина проехала 150 км при 50 км/ч и 150 км при 75 км/ч → v_ср = 60 км/ч",
+                "2) Пешеход шёл 1 ч (4 км/ч), отдыхал 30 мин, шёл 1 ч (5 км/ч) → v_ср = 3,6 км/ч",
+                "Следующий урок: Текстовые задачи на движение двух тел (G06-P02-C07-P020)"
+              ]
+            },
+            "companionSpeech": {
+              "kaa": "Kelesi sabaqta eki avtomobil yamasa eki juwrıwshı birgelikte háreketlengendegi máselelerdi kóremiz!",
+              "uz": "Keyingi darsda ikkita avtomobil yoki ikkita yuguruvchi birgalikda harakatlangandagi masalalarni ko‘ramiz!",
+              "ru": "На следующем уроке перейдём к движению двух тел навстречу, в разные стороны и вдогонку!"
+            }
+          },
+          "mathData": {
+            "identitiesLatex": ["(150 + 150)/(3 + 2) = 60"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 150,
+              "t1": 3,
+              "d2": 150,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": true
+            }
+          },
+          "teacherGuidance": {
+            "kaa": "300 ÷ 5 = 60 km/h (al (50+75)÷2 = 62,5 emes!) ekenin kórsetip, sabaqtı juwmaqlang.",
+            "uz": "300 ÷ 5 = 60 km/h ekanini ko‘rsatib, darsni yakunlang.",
+            "ru": "Завершите урок на примере 150+150 км за 3+2 ч = 60 км/ч."
+          },
+          "expectedStudentAction": {
+            "kaa": "Úy izertlew tapsırmasın jazıp aladı.",
+            "uz": "Uy tadqiqot topshirig‘ini yozib oladi.",
+            "ru": "Записывают домашнее задание."
+          }
+        }
+      ]
+    }
+  ]
+}

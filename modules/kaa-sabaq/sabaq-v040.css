@@ -1737,7 +1737,7 @@ dialog#kaasabaqModal .module-resource-meta small {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 170px;
   gap: 20px;
-  align-items: center;
+  align-items: start;
 }
 
 #kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-stage.no-companion {
@@ -1750,6 +1750,21 @@ dialog#kaasabaqModal .module-resource-meta small {
   border-radius: 18px;
   padding: 16px;
   min-width: 0;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-visual:empty {
+  display: none;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-stage:has(> .ks-p2-visual:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-stage:has(> .ks-p2-visual:empty) .ks-p2-companion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
 }
 
 #kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-companion {
@@ -1813,6 +1828,22 @@ dialog#kaasabaqModal .module-resource-meta small {
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-formulas .ks-p2-formula {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 14px;
+  margin: 0;
 }
 
 #kaasabaqPlayerOverlay.ks-focused-part2 .ks-p2-formula {
@@ -2074,6 +2105,7 @@ dialog#kaasabaqModal .module-resource-meta small {
 
 #kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table-wrap {
   margin-top: 12px;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -2099,6 +2131,18 @@ dialog#kaasabaqModal .module-resource-meta small {
   padding: 8px 10px;
   border: 1px solid var(--line);
   text-align: center;
+}
+
+@media (max-width: 520px) {
+  #kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table {
+    font-size: 13px;
+  }
+
+  #kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table th,
+  #kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table td {
+    padding: 6px;
+    overflow-wrap: anywhere;
+  }
 }
 
 #kaasabaqPlayerOverlay.ks-focused-part2 .g6-alg-table thead th {
@@ -2230,4 +2274,156 @@ dialog#kaasabaqModal .module-resource-meta small {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* =========================================================
+ * SAB-038 — G06 P2 Speed Triangle + Classroom Whiteboard / Pen / Sound
+ * ========================================================= */
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-model {
+  display: grid;
+  gap: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-modes,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-ctrls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-modes button,
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-ctrls button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-modes button[aria-pressed="true"] {
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-grp input[type="number"],
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-grp select {
+  min-height: 44px;
+  min-width: 74px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-grp .g6-perc-slider {
+  min-height: 44px;
+  min-width: 110px;
+  accent-color: #2563EB;
+  cursor: pointer;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-model .g6-geo-err {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid #dc2626;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay.ks-focused-part2 .g6-speed-svg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Classroom Whiteboard Mode + Pen Annotation Layer */
+#kaasabaqPlayerOverlay.ks-whiteboard-mode,
+#kaasabaqPlayerOverlay.ks-whiteboard-mode .ks-player-shell,
+#kaasabaqPlayerOverlay.ks-whiteboard-mode .player-stage {
+  background: #ffffff;
+  color: #0F172A;
+}
+
+#kaasabaqPlayerOverlay.ks-whiteboard-mode #ks-slide,
+#kaasabaqPlayerOverlay.ks-whiteboard-mode .player-top,
+#kaasabaqPlayerOverlay.ks-whiteboard-mode .lesson-module-bar,
+#kaasabaqPlayerOverlay.ks-whiteboard-mode .dock {
+  background: #ffffff;
+  color: #0F172A;
+  border-color: #0F172A;
+  box-shadow: none;
+}
+
+#kaasabaqPlayerOverlay .ks-classroom-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#kaasabaqPlayerOverlay .ks-classroom-tools button[aria-pressed="true"] {
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  font-weight: 700;
+}
+
+#kaasabaqPlayerOverlay .ks-pen-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#kaasabaqPlayerOverlay .ks-pen-swatch {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+
+#kaasabaqPlayerOverlay .ks-pen-swatch[aria-pressed="true"] {
+  outline: 3px solid #F59E0B;
+  outline-offset: 1px;
+}
+
+#kaasabaqPlayerOverlay .player-stage {
+  position: relative;
+}
+
+#kaasabaqPlayerOverlay .ks-pen-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  touch-action: none;
+}
+
+#kaasabaqPlayerOverlay.ks-pen-active .ks-pen-canvas {
+  pointer-events: auto;
+  cursor: crosshair;
 }

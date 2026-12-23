@@ -36,12 +36,12 @@ test("Schema & Validator: supports C10-C19 chapters, 28 slides, uniqueItems, 46 
   const manifest = j("../data/manifest.json");
   const validate = createValidator(schema, reg);
 
-  assert.equal(reg.models.length, 54);
+  assert.equal(reg.models.length, 60);
   assert.equal(manifest.rightsStatus, "original_mathkaa_public_verified");
   assert.equal(cm.publicationRightsStatus, "original_mathkaa_public_verified");
-  assert.equal(Object.keys(manifest.lessons).length, 87);
-  assert.equal(cm.chapters.length, 19);
-  assert.equal(cm.topics.length, 87);
+  assert.equal(Object.keys(manifest.lessons).length, 101);
+  assert.equal(cm.chapters.length, 23);
+  assert.equal(cm.topics.length, 101);
 
   // Preserve exact Grade 5 baseline alongside Grade 6 catalog additions
   assert.equal(cm.chapters.filter((c) => c.chapterId.startsWith("G05-")).length, 13);
@@ -69,7 +69,7 @@ test("Schema & Validator: supports C10-C19 chapters, 28 slides, uniqueItems, 46 
     }
   }
   assert.equal(g5SlideCount, 1073);
-  assert.equal(slideCount, 1518);
+  assert.equal(slideCount, 1820);
 
   // Strict uniqueItems keyword enforced by validator.mjs
   const checkUnique = compile({ type: "array", uniqueItems: true });

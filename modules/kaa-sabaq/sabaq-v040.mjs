@@ -180,6 +180,34 @@ const moduleText = {
   }
 };
 
+const classroomText = {
+  kaa: {
+    whiteboard: "Aq doska",
+    pen: "Qálem",
+    penClear: "Tazalaw",
+    soundOff: "Ses: Óshirilgen",
+    soundOn: "Ses: Qosılǵan",
+    penColor: "Qálem reńi"
+  },
+  uz: {
+    whiteboard: "Oq doska",
+    pen: "Qalam",
+    penClear: "Tozalash",
+    soundOff: "Ovoz: O‘chiq",
+    soundOn: "Ovoz: Yoniq",
+    penColor: "Qalam rangi"
+  },
+  ru: {
+    whiteboard: "Белая доска",
+    pen: "Карандаш",
+    penClear: "Очистить",
+    soundOff: "Звук: Выкл",
+    soundOn: "Звук: Вкл",
+    penColor: "Цвет карандаша"
+  }
+};
+
+const PEN_COLORS = ["#0F172A", "#2563EB", "#0D9488", "#F59E0B"];
 const BRIDGE_MODULES = ["KAADoska", "KAAQural", "KAALab"];
 const LAST_LESSON_KEY = "mathkaa.sab003.preview.lastLesson";
 const PILOT_ID = "G05-P01-C01-P004";
@@ -188,6 +216,13 @@ const DATA_BASE = new URL("./data/", import.meta.url);
 let locale = "kaa";
 let theme = "light";
 let grade = 5;
+let whiteboardMode = false;
+let penActive = false;
+let penColor = "#2563EB";
+let soundEnabled = false;
+const penStrokesBySlide = new Map();
+let activePenStroke = null;
+let audioCtx = null;
 let part = 1;
 let chapter = null;
 let subject = "algebra";
@@ -671,6 +706,207 @@ function openOverview() {
   showModal("overview", $("ks-overview"));
 }
 
+function getPenCanvas() {
+  const stage = document.querySelector("#kaasabaqPlayerOverlay .player-stage");
+  if (!stage) return null;
+  let canvas = $("ks-pen-canvas");
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "ks-pen-canvas";
+    canvas.className = "ks-pen-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    stage.appendChild(canvas);
+    wirePenCanvas(canvas, stage);
+  }
+  return canvas;
+}
+
+function redrawPenCanvas() {
+  const stage = document.querySelector("#kaasabaqPlayerOverlay .player-stage");
+  const canvas = getPenCanvas();
+  if (!stage || !canvas) return;
+  const w = Math.max(1, stage.clientWidth || stage.scrollWidth || 800);
+  const h = Math.max(1, stage.scrollHeight || stage.clientHeight || 500);
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const sid = engine?.state?.slide?.slideId;
+  const strokes = (sid && penStrokesBySlide.get(sid)) || [];
+  for (const st of strokes) {
+    if (!st.pts.length) continue;
+    ctx.strokeStyle = st.color || "#2563EB";
+    ctx.lineWidth = st.width || 3.5;
+    ctx.beginPath();
+    ctx.moveTo(st.pts[0][0] * w, st.pts[0][1] * h);
+    for (let i = 1; i < st.pts.length; i++) {
+      ctx.lineTo(st.pts[i][0] * w, st.pts[i][1] * h);
+    }
+    if (st.pts.length === 1) ctx.lineTo(st.pts[0][0] * w + 0.5, st.pts[0][1] * h + 0.5);
+    ctx.stroke();
+  }
+}
+
+function wirePenCanvas(canvas, stage) {
+  const pt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const w = Math.max(1, r.width);
+    const h = Math.max(1, r.height);
+    return [Math.max(0, Math.min(1, (e.clientX - r.left) / w)), Math.max(0, Math.min(1, (e.clientY - r.top) / h))];
+  };
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!penActive || !engine?.state?.slide?.slideId) return;
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    const sid = engine.state.slide.slideId;
+    if (!penStrokesBySlide.has(sid)) penStrokesBySlide.set(sid, []);
+    activePenStroke = { color: penColor, width: 3.5, pts: [pt(e)] };
+    penStrokesBySlide.get(sid).push(activePenStroke);
+    redrawPenCanvas();
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!activePenStroke) return;
+    activePenStroke.pts.push(pt(e));
+    redrawPenCanvas();
+  });
+  const endStroke = () => { activePenStroke = null; };
+  canvas.addEventListener("pointerup", endStroke);
+  canvas.addEventListener("pointercancel", endStroke);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(() => redrawPenCanvas()).observe(stage);
+  }
+}
+
+function ensureClassroomTools() {
+  const bar = $("ks-lesson-module-bar");
+  if (!bar) return;
+  let wrap = $("ks-classroom-tools");
+  if (!wrap) {
+    wrap = document.createElement("span");
+    wrap.id = "ks-classroom-tools";
+    wrap.className = "ks-classroom-tools";
+
+    const wb = document.createElement("button");
+    wb.type = "button";
+    wb.id = "ks-whiteboard";
+    wb.onclick = () => {
+      whiteboardMode = !whiteboardMode;
+      syncClassroomTools();
+    };
+
+    const pen = document.createElement("button");
+    pen.type = "button";
+    pen.id = "ks-pen-toggle";
+    pen.onclick = () => {
+      penActive = !penActive;
+      getPenCanvas();
+      syncClassroomTools();
+    };
+
+    const swatches = document.createElement("span");
+    swatches.id = "ks-pen-swatches";
+    swatches.className = "ks-pen-swatches";
+    for (const c of PEN_COLORS) {
+      const sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "ks-pen-swatch";
+      sw.dataset.color = c;
+      sw.style.background = c;
+      sw.onclick = () => {
+        penColor = c;
+        syncClassroomTools();
+      };
+      swatches.appendChild(sw);
+    }
+
+    const clr = document.createElement("button");
+    clr.type = "button";
+    clr.id = "ks-pen-clear";
+    clr.onclick = () => {
+      const sid = engine?.state?.slide?.slideId;
+      if (sid) penStrokesBySlide.delete(sid);
+      redrawPenCanvas();
+      syncClassroomTools();
+    };
+
+    const snd = document.createElement("button");
+    snd.type = "button";
+    snd.id = "ks-sound-toggle";
+    snd.onclick = () => {
+      soundEnabled = !soundEnabled;
+      syncClassroomTools();
+    };
+
+    wrap.append(wb, pen, swatches, clr, snd);
+    bar.appendChild(wrap);
+  }
+  syncClassroomTools();
+}
+
+function syncClassroomTools() {
+  const ct = classroomText[locale] || classroomText.kaa;
+  const overlay = $("kaasabaqPlayerOverlay");
+  overlay?.classList.toggle("ks-whiteboard-mode", whiteboardMode);
+  overlay?.classList.toggle("ks-pen-active", penActive);
+
+  const wb = $("ks-whiteboard");
+  if (wb) {
+    wb.textContent = "⬜ " + ct.whiteboard;
+    wb.setAttribute("aria-pressed", String(whiteboardMode));
+  }
+  const pen = $("ks-pen-toggle");
+  if (pen) {
+    pen.textContent = "✏️ " + ct.pen;
+    pen.setAttribute("aria-pressed", String(penActive));
+  }
+  const swatches = $("ks-pen-swatches");
+  if (swatches) {
+    swatches.hidden = !penActive;
+    for (const sw of swatches.querySelectorAll(".ks-pen-swatch")) {
+      const active = sw.dataset.color === penColor;
+      sw.setAttribute("aria-pressed", String(active));
+      sw.setAttribute("aria-label", `${ct.penColor}: ${sw.dataset.color}`);
+    }
+  }
+  const clr = $("ks-pen-clear");
+  if (clr) {
+    const sid = engine?.state?.slide?.slideId;
+    const hasStrokes = Boolean(sid && penStrokesBySlide.get(sid)?.length);
+    clr.textContent = ct.penClear;
+    clr.hidden = !(penActive || hasStrokes);
+  }
+  const snd = $("ks-sound-toggle");
+  if (snd) {
+    snd.textContent = soundEnabled ? "🔊 " + ct.soundOn : "🔇 " + ct.soundOff;
+    snd.setAttribute("aria-pressed", String(soundEnabled));
+  }
+}
+
+function playFeedbackSound(ok) {
+  if (!soundEnabled) return;
+  try {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return;
+    if (!audioCtx) audioCtx = new Ctor();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = ok ? 587 : 260;
+    gain.gain.value = 0.05;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + (ok ? 0.12 : 0.16));
+  } catch {
+    /* ignore audio blocked */
+  }
+}
+
 function updateModuleBar() {
   const a = moduleText[locale] || moduleText.kaa;
   const bar = $("ks-lesson-module-bar");
@@ -683,6 +919,7 @@ function updateModuleBar() {
     b.title = mod + " · " + a.title;
     b.setAttribute("aria-label", mod);
   }
+  ensureClassroomTools();
 }
 
 function updatePlayer(s) {
@@ -728,6 +965,7 @@ function updatePlayer(s) {
     s.slide.mathData.exercise2_digitsToWords
   );
   $("ks-reset").disabled = !(s.slide.model || !$("ks-reveal").disabled);
+  requestAnimationFrame(() => redrawPenCanvas());
 }
 
 function getResourceTitle(mod, resourceId) {
@@ -897,8 +1135,12 @@ async function closePlayer() {
   suspendedForHandoff = false;
   window.kaasabaqEngine = null;
   const overlay = $("kaasabaqPlayerOverlay");
+  whiteboardMode = false;
+  penActive = false;
+  activePenStroke = null;
+  penStrokesBySlide.clear();
   if (overlay) {
-    overlay.classList.remove("ks-focused-part2");
+    overlay.classList.remove("ks-focused-part2", "ks-whiteboard-mode", "ks-pen-active");
     overlay.hidden = true;
   }
   document.body.style.overflow = "";
@@ -1056,6 +1298,10 @@ function wireEvents() {
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       engine.action(dx < 0 ? "next" : "prev");
     }
+  });
+
+  stage.addEventListener("ks:quiz-feedback", (e) => {
+    playFeedbackSound(Boolean(e.detail?.ok));
   });
 
   window.addEventListener("pagehide", () => engine?.destroy(), { once: true });
