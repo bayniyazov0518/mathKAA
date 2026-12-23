@@ -4,6 +4,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openUploadedLesson } from "./uploaded-lesson.mjs";
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const localTool = new URL('../modules/kaa-qural/04/QR-031.html', import.meta.url);
@@ -294,9 +295,7 @@ try {
 
   await check('Canonical catalog, KAASabaq return and one ACKed/undoable Bridge v1 object', async page => {
     await page.goto(origin);
-    await page.locator('[data-mod-nav="lessons"]').click();
-    await page.locator('[data-cview="all"]').click();
-    await page.locator('button[data-open-iframe]').first().click();
+    await openUploadedLesson(page);
     const lesson = page.locator('#lessonIframe');
     const src = await lesson.getAttribute('src');
     await page.locator('#btnIframeOpenQural').click();

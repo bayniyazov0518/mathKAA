@@ -9,4 +9,4 @@
 - **RU:** Практические задания — Создание тестов, банк вопросов и результаты
 
 ## Architecture
-Professional assessments open in `#section-constructor`. KAAOyın lists the games and launches the existing `games/` assets.
+Professional assessments open in `#section-constructor`. KAAOyın is a separate section.

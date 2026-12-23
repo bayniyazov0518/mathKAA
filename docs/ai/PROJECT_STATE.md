@@ -15,14 +15,14 @@
 | Layer | Exact Paths | Purpose / Global Exports |
 |---|---|---|
 | Shell & Routes | `index.html`, `app.js`, `styles.css`, `styles/{tokens,layout,components,animations,responsive}.css` | SPA views, overlays, global `Ctrl+K` search, `#visuals` hash support, theme & language switchers |
-| Curriculum & Quiz Data | `data.js`, `math.js`, `curriculum.json` | `window.APP_DATA` (lessons, diagnostics quiz questions, math parser) |
+| Curriculum & Quiz Data | `data.js`, `math.js` | `window.APP_DATA` (`questions`: diagnostics quiz, `games`: KAAOyın catalog, now empty), math parser |
 | Localization | `translations.js`, `locales/{kaa,uz,ru}.json` | Canonical `window.TRANSLATIONS` + mirrored JSON files |
 | Core Engines | `core/icons.js`, `core/module-registry.js`, `core/lab-registry.js`, `core/dashboard.js` | `MathKAAIcons`, `ModuleRegistry`, `CentralLabRegistry`, `MathKAADashboard` |
-| KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/*.json,generator.js,exporter.js,lessons/*.html}` | KAASabaq `v0.5.9` Universal Lesson Engine (`13` chapters / `65` lessons / `1,073` slides public MathKAA catalog), `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs, legacy 20 HTML decks |
+| KAASabaq (Lessons) | `modules/kaa-sabaq/{sabaq-v040.{mjs,css},host-adapter.mjs,engine/*.mjs,models/*.mjs,data/*.json,generator.js,exporter.js}` | KAASabaq `v0.5.9` Universal Lesson Engine (`13` chapters / `65` lessons / `1,073` slides public MathKAA catalog), `MathKAALessonHostV1` bridge (`KAADoska`/`KAAQural`/`KAALab`), focused Part 2 player, `46` model specs |
 | KAALab (Labs) | `modules/kaa-lab/{catalog-150.js,catalog-ui.js,universal-lab-engine.js}`, `modules/kaa-lab/shared/{lab-common.css,lab-common.js,lab-studio.js}`, `modules/kaa-lab/01-arithmetic/*`..`15-creative-math/` | 15-category × 150-lab registry (`50` active: `LAB-001`–`005` 6-tab studios, `LAB-006`–`030`, `LAB-061`–`080`), `#kaalabHtmlViewerBackdrop`, `KAALabShared` |
 | KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,catalog-search,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (40 entries, all active), draggable/resizable `KAAQuralHost` |
 | KAADoska (Board) | `modules/kaa-doska/` | Multipage canvas, classroom tools, KAASabaq/KAALab/KAAQural library, recording and project files |
-| KAASınaw (Games) | `modules/kaa-sinaw/games/*.html` | 5 standalone HTML math games |
+| KAAOyın (Games) | `data.js` `APP_DATA.games`, `#section-play` | Old games removed 2026-12-23; new games are being made |
 | QA & AI Workspace | `AGENTS.md`, `HANDOVER.md`, `TASKS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, `tests/*`, `imports/` | Shared Codex/Antigravity/Gemini workflow, CI tests, batch import & validation scripts |
 
 > KAAQural Bridge v1 accepts QR-009–025 and QR-030–033 over same-origin HTTP(S) and inserts one undoable image on the active board page. PED-001 preserves tool IDs across registry gaps and retains historical storage keys. See [PED-001 review notes](PEDAGOGICAL_PACK_01.md), [GEO-002 release and QA](GEOMETRY_PACK_02.md), and [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
@@ -33,7 +33,7 @@
 
 > CRE-004EF adds separate Professional routes for QR-046 and QR-047 and a shared 01–40 display-order mapping. Canonical IDs, legacy routes and the 40-tool inventory remain stable. [Final inventory and audit](QURAL_FINAL_AUDIT.md).
 
-> SAB-009 through SAB-020 + SAB-RELEASE-002 provide the `KAASabaq v0.5.9` Universal Lesson Engine (`#kaasabaqV040Catalog`, `#kaasabaqPlayerOverlay` flex-column viewport shell with non-overlapping `.dock`, focused Part 2 player, `window.MathKAALessonHostV1`, `core/storage.js` multi-item `slideId:itemId` persistence, Ch 07–13 accessible SVG models, classic `file://` HTTP-launch notice, `LESSON_SCHEMA.json` `C01–C19` & `28`-slide support) and the audited public Grade 5 curriculum (`13` chapters / `65` lessons / `1,073` slides, `rightsStatus: "original_mathkaa_public_verified"`) cleanly alongside preserved `20` legacy HTML lessons. `LAB-RESTORE-001` (merged PR #26 at `77602b7`) restored the original 6-tab studios for `LAB-001`–`LAB-005`.
+> SAB-009 through SAB-020 + SAB-RELEASE-002 provide the `KAASabaq v0.5.9` Universal Lesson Engine (`#kaasabaqV040Catalog`, `#kaasabaqPlayerOverlay` flex-column viewport shell with non-overlapping `.dock`, focused Part 2 player, `window.MathKAALessonHostV1`, `core/storage.js` multi-item `slideId:itemId` persistence, Ch 07–13 accessible SVG models, classic `file://` HTTP-launch notice, `LESSON_SCHEMA.json` `C01–C19` & `28`-slide support) and the audited public Grade 5 curriculum (`13` chapters / `65` lessons / `1,073` slides, `rightsStatus: "original_mathkaa_public_verified"`). The 20 legacy HTML lessons were removed on 2026-12-23. `LAB-RESTORE-001` (merged PR #26 at `77602b7`) restored the original 6-tab studios for `LAB-001`–`LAB-005`.
 
 ## 3. Module Registry (`core/module-registry.js`)
 

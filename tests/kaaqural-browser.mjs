@@ -6,6 +6,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { openUploadedLesson } from "./uploaded-lesson.mjs";
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -185,9 +186,7 @@ async function run(browser, origin) {
     await page.frameLocator('#frame').locator('#mins').waitFor();
     assert.equal(await page.frameLocator('#frame').locator('html').getAttribute('lang'), 'uz');
     await page.goto(origin);
-    await page.locator('[data-mod-nav="lessons"]').click();
-    await page.locator('[data-cview="all"]').click();
-    await page.locator('button[data-open-iframe]').first().click();
+    await openUploadedLesson(page);
     await id('btnIframeOpenQural').click();
     await id('kaaquralHostPane').waitFor();
     await open(1);

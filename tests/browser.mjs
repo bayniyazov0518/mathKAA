@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openUploadedLesson } from './uploaded-lesson.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const widths = [360, 768, 1024, 1440, 1920];
@@ -68,9 +69,9 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#sinaw-professional [data-action="new-test"]').waitFor();
       assert.equal(await page.locator('#section-constructor #practiceGamesGrid').count(), 0);
       await goToModule(page, 'play');
-      const games = page.locator('#section-play #practiceGamesGrid [data-play-game]');
-      await games.first().waitFor();
-      assert.equal(await games.count(), 4);
+      const text = await page.evaluate(() => [window.APP_DATA.games.length, TRANSLATIONS.kaa.constructor.games.emptyText]);
+      assert.equal(await page.locator('#practiceGamesGrid [data-play-game]').count(), text[0]);
+      if (!text[0]) assert.equal((await page.locator('#practiceGamesGrid').innerText()).trim(), text[1]);
     }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();
@@ -218,17 +219,16 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#kaalabHtmlViewerBackdrop').waitFor({state:'hidden'});
       assert.equal(await launch.evaluate(el=>el===document.activeElement),true);
     }]),
-    ['KAASabaq opens a local HTML lesson', async page => {
+    ['KAASabaq shows the library, and own lessons only when saved', async page => {
       await goToModule(page, 'lessons');
-      await page.locator('[data-cview="all"]').click();
-      await page.locator('button[data-open-iframe]').first().click();
-      const iframe = page.locator('#lessonIframe');
-      await iframe.waitFor();
-      const src = await iframe.getAttribute('src');
-      assert.match(src, /\.html\?lang=kaa$/);
-      const frame = await (await iframe.elementHandle()).contentFrame();
-      await frame.waitForURL(new URL(src, origin).href);
-      await frame.locator('body > :not(script):not(style)').first().waitFor({ state: 'attached' });
+      await page.locator('#ks-topics button').first().waitFor();
+      assert.equal(await page.locator('#catalogModeTabs').isVisible(), false);
+      assert.equal(await page.locator('[data-cview="hierarchy"], #hierarchyCatalogView').count(), 0);
+      await openUploadedLesson(page);
+      await page.frameLocator('#lessonIframe').locator('#uploaded').waitFor();
+      assert.doesNotMatch(await page.locator('#lessonIframe').getAttribute('sandbox'), /allow-same-origin/);
+      await page.locator('#btnCloseIframeLesson').click();
+      assert.equal(await page.locator('#lessonsGrid .lesson-card').count(), 1, 'A removed archive lesson is still listed');
     }],
     ['Uploaded HTML is isolated from platform storage', async page => {
       const upload = `<!-- lesson --><!DOCTYPE html><html lang="kaa"><head><meta charset="utf-8"></head><body><form><button>Ǵ</button></form><script>
@@ -242,14 +242,17 @@ async function runScenarios(browser, origin, width) {
         const title = { title: 'Isolated upload', desc: '' };
         localStorage.setItem('vm_admin_pin', '4321');
         localStorage.setItem('vm_diag_history', '[]');
-        localStorage.setItem('vm_practice_games_v1', JSON.stringify([...window.APP_DATA.games,
+        localStorage.setItem('vm_practice_games_v1', JSON.stringify([
+          { id: 'removed', grade: '5', filePath: 'games/fraction_speed_game.html', i18n: { kaa: title, uz: title, ru: title } },
+          { id: 'packaged', grade: '5', filePath: './labs/lab_071.html', i18n: { kaa: title, uz: title, ru: title } },
           { id: 'upload', grade: '5', htmlContent, preferInlineHtml: true, i18n: { kaa: title, uz: title, ru: title } }]));
       }, upload);
       await page.reload();
       assert.equal(await page.evaluate(() => localStorage.getItem('vm_admin_pin')), null, 'The old PIN is still stored');
       assert.equal(await page.locator('#btnToggleAdmin, [id*="admin" i]').count(), 0);
       await goToModule(page, 'play');
-      await page.locator('.game-card', { hasText: 'Isolated upload' }).locator('[data-play-game]').click();
+      assert.equal(await page.locator('[data-play-game="removed"]').count(), 0, 'A removed game is still listed');
+      await page.locator('[data-play-game="upload"]').click();
       const iframe = page.locator('#lessonIframe');
       const body = page.frameLocator('#lessonIframe').locator('body[data-result]');
       assert.equal(await body.getAttribute('data-result'), 'CSS1Compat|null|blocked|null|kept|1');
@@ -258,8 +261,8 @@ async function runScenarios(browser, origin, width) {
       assert.doesNotMatch(await iframe.getAttribute('sandbox'), /allow-same-origin/);
       assert.equal(await page.evaluate(() => localStorage.getItem('own')), null);
       await page.locator('#btnCloseIframeLesson').click();
-      // Bundled games are trusted and keep their own saved progress.
-      await page.locator('[data-play-game]').first().click();
+      // Packaged files are trusted and keep their own saved progress.
+      await page.locator('[data-play-game="packaged"]').click();
       await page.locator('#iframeLessonOverlay[aria-hidden="false"]').waitFor();
       assert.equal(await iframe.getAttribute('sandbox'), null);
     }],
@@ -278,7 +281,7 @@ async function runScenarios(browser, origin, width) {
       }, unsafe);
       await page.reload();
       await goToModule(page, 'play');
-      const launch = page.locator('[data-play-game]');
+      const launch = page.locator('[data-play-game^="saved-"]');
       assert.equal(await launch.count(), unsafe.length);
       for (let i = 0; i < unsafe.length; i++) {
         await launch.nth(i).click();
@@ -676,7 +679,13 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await blue(65, 90), true);
     }],
     ['KAADoska Professional inserts resources and presents without changing ink', async page => {
-      await page.evaluate(() => localStorage.setItem('mathkaa.kaadoska', '{recover-me'));
+      await page.evaluate(() => {
+        localStorage.setItem('mathkaa.kaadoska', '{recover-me');
+        // The lesson filter lists only the teacher's own lessons.
+        localStorage.setItem('vm_custom_lessons', JSON.stringify([{ id: 'custom-1', isCustom: true, grade: '7',
+          rawContent: { title: 'Own lesson', objective: 'Solve 2x = 14' } }]));
+      });
+      await page.reload();
       await goToModule(page, 'eboard');
       const id = name => page.locator('#eboard' + name);
       const active = () => page.evaluate(() => EBoard.getState());

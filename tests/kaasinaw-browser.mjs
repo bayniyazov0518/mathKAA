@@ -346,44 +346,24 @@ async function legacyRoutes(page) {
   assert.equal(await action(page, "games").count(), 0);
   await go(page, "play");
   const launch = page.locator("#section-play [data-play-game]");
-  const bundled = await page.evaluate(() => APP_DATA.games.map(({ id, filePath, i18n }) => ({ id, filePath, i18n })));
-  assert.equal(bundled.length, 4);
-  assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
   for (const lang of ["uz", "ru", "kaa"]) {
     await page.locator('.lang-btn[data-lang="' + lang + '"]').click();
     assert.equal(await page.locator("#section-play h1").textContent(),
       await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.heading, lang));
-    assert.deepEqual(await page.locator("#section-play .game-card-title").allTextContents(),
-      bundled.map(game => game.i18n[lang].title));
-    assert.equal(await launch.count(), 4);
+    assert.equal(await launch.count(), await page.evaluate(() => APP_DATA.games.length));
   }
-  for (const [i, game] of bundled.entries()) {
-    const ready = page.waitForResponse(response => new URL(response.url()).pathname === new URL(game.filePath, origin).pathname);
-    await launch.nth(i).click();
-    assert((await ready).ok());
-    await page.locator('#iframeLessonOverlay[aria-hidden="false"]').waitFor();
-    const url = new URL(await page.locator("#lessonIframe").getAttribute("src"), origin);
-    assert.equal(url.pathname, new URL(game.filePath, origin).pathname);
-    assert.equal(url.searchParams.get("lang"), "kaa");
-    await page.locator("#btnCloseIframeLesson").click();
-    await page.locator("#section-play.active").waitFor();
-  }
-  await page.locator("#globalSearchInput").fill("Ekspediciyası");
-  const gameHit = page.locator("#globalSearchDropdown .mk-search-hit").filter({ hasText: "KAAOyın •" });
-  assert.equal(await gameHit.count(), 1);
-  await gameHit.click();
-  await page.locator('#iframeLessonOverlay[aria-hidden="false"]').waitFor();
-  await page.locator("#btnCloseIframeLesson").click();
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")), history);
-  assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), null);
-  const savedCatalog = JSON.stringify(bundled.map(game => ({ ...game, filePath: game.filePath.split("/").slice(-2).join("/") })));
+  // A catalog saved before the old games were removed stays stored but lists none of them.
+  const title = { title: "Old game", desc: "" };
+  const savedCatalog = JSON.stringify([{ id: "game-life-expedition", grade: "5", i18n: { kaa: title, uz: title, ru: title },
+    filePath: "games/turmisliq_matematika_ekspediciyasi.html" }]);
   await page.evaluate(value => localStorage.setItem("vm_practice_games_v1", value), savedCatalog);
   await page.reload();
   await go(page, "play");
-  assert.deepEqual(await launch.evaluateAll(items => items.map(item => item.dataset.playGame)), bundled.map(game => game.id));
+  assert.equal(await page.locator('[data-play-game="game-life-expedition"]').count(), 0);
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), savedCatalog);
   assert.equal(await page.locator('#btnToggleAdmin, [data-del-game], [id*="admin" i]').count(), 0);
-  console.log("PASS all 17 routes, legacy diagnostics, four unique localized games, original launch paths, saved catalog, and no Admin controls");
+  console.log("PASS all 17 routes, legacy diagnostics, localized KAAOyın page, removed games in a saved catalog, and no Admin controls");
 }
 
 async function layouts() {
@@ -527,8 +507,8 @@ async function directFile() {
     await page.locator("#sinaw-launch-notice").waitFor({ state: "visible" });
     assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
     await go(page, "play");
-    assert.equal(await page.locator("#section-play [data-play-game]").count(), 4);
-    console.log("PASS direct file preview provides KAAOyın games and KAASınaw HTTP guidance");
+    assert.equal(await page.locator("#section-play [data-play-game]").count(), await page.evaluate(() => APP_DATA.games.length));
+    console.log("PASS direct file preview opens KAAOyın and KAASınaw HTTP guidance");
   } finally {
     await context.close();
   }

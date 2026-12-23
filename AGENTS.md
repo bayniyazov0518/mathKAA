@@ -54,7 +54,7 @@ These standards apply to MathKAA contributors and AI agents, including Gemini in
 ## 7. Unified AI Workspace & Collaboration Protocol (`v1.0`)
 Shared engineering workflow across **ChatGPT**, **Gemini**, **Codex**, **Antigravity**, and **GitHub**:
 
-- **Session Entry Order (Token Efficiency):** Read `AGENTS.md`, `docs/ai/PROJECT_STATE.md`, and `docs/ai/HANDOFF.md` first. Never run full-repo dumps or re-read large data/locale bundles (`data.js`, `curriculum.json`, `locales/*.json`, `modules/kaa-lab/catalog-150.js`, `Sabaqlıq/`, `.git/`) unless directly editing them.
+- **Session Entry Order (Token Efficiency):** Read `AGENTS.md`, `docs/ai/PROJECT_STATE.md`, and `docs/ai/HANDOFF.md` first. Never run full-repo dumps or re-read large data/locale bundles (`data.js`, `locales/*.json`, `modules/kaa-lab/catalog-150.js`, `Sabaqlıq/`, `.git/`) unless directly editing them.
 - **Role Separation:**
   - *ChatGPT / Architect:* Specs, pedagogical design, topic prioritization.
   - *Gemini Lab Factory:* Isolated single-lab HTML authoring using exported `LAB_REGISTRY.json` + approved `REFERENCE_LAB.html` (no access to main repo or core integration files).
