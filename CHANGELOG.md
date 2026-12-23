@@ -1,5 +1,12 @@
 # Changelog
 
+## Security fixes (2026-12-23)
+
+- KaTeX 0.16.11 is served from `vendor/katex` instead of a CDN, so no outside script runs on the main page and formulas work offline.
+- A footer button deletes the data MathKAA saved on this device: names, answers, grades and KAAQural data. A teacher's own lessons, tests, boards and tasks are deleted only when a checkbox is ticked.
+- Recent activity shows saved titles as text, never as HTML.
+- The AI proxy (2.7, needs a separate Cloudflare deploy) counts one IPv6 `/64` network as one visitor.
+
 ## Content separated from code (2026-12-23)
 
 - Interface text (`locales/*.json`), KAAOray puzzles, the KAALab catalog and the KAAQural catalog (`content/*.json`) are now edited as JSON. `scripts/build-content.mjs` checks them and generates the scripts the platform loads. It replaces `scripts/sync-locales.mjs`.

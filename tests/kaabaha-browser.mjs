@@ -12,7 +12,7 @@ const captures = process.env.QA_BAHA_SCREENSHOTS;
 const root = fileURLToPath(new URL("../", import.meta.url));
 const mime = {
   ".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".mjs":"text/javascript; charset=utf-8",
-  ".css":"text/css; charset=utf-8", ".svg":"image/svg+xml", ".json":"application/json",
+  ".css":"text/css; charset=utf-8", ".svg":"image/svg+xml", ".woff2":"font/woff2", ".json":"application/json",
   ".png":"image/png", ".webp":"image/webp", ".jpg":"image/jpeg", ".ttf":"font/ttf", ".wasm":"application/wasm"
 };
 const server = createServer(async (request,response) => {
