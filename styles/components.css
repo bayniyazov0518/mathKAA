@@ -1390,3 +1390,19 @@
     transform: none !important;
   }
 }
+
+.device-data-dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+.device-data-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+.device-data-dialog h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.device-data-dialog p { margin: 0 0 0.85rem; line-height: 1.5; }
+.device-data-dialog label { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 0.85rem; cursor: pointer; }
+.device-data-dialog input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; }
+.device-data-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; }

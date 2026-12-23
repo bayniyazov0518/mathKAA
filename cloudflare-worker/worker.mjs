@@ -286,6 +286,19 @@ async function incrementCounter(key, ttlSeconds, env) {
   return existing.count;
 }
 
+/** One IPv6 customer controls a whole /64, so its addresses share a single limit. */
+function rateLimitAddress(ip) {
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (mapped) return mapped[1];
+  if (!ip.includes(':')) return ip;
+  const [head, tail] = ip.toLowerCase().split('::');
+  const start = head ? head.split(':') : [];
+  const end = tail ? tail.split(':') : [];
+  const gap = tail === undefined ? [] : Array(Math.max(0, 8 - start.length - end.length)).fill('0');
+  const groups = [...start, ...gap, ...end].slice(0, 4).map(group => group.replace(/^0+(?=.)/, ''));
+  return `${groups.join(':')}::/64`;
+}
+
 async function enforceIpRateLimit(request, env) {
   const limitPerMin = parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120);
   const limitPerDay = parsePositiveInt(env?.RATE_LIMIT_PER_DAY, 60, 1, 5000);
@@ -295,7 +308,7 @@ async function enforceIpRateLimit(request, env) {
     request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
     'unknown';
   const salt = typeof env?.RATE_LIMIT_SALT === 'string' ? env.RATE_LIMIT_SALT : 'mathkaa-rl-v1';
-  const ipHash = await sha256Hex(`${salt}:${rawIp}`);
+  const ipHash = await sha256Hex(`${salt}:${rateLimitAddress(rawIp)}`);
 
   const nowMs = Date.now();
   const minuteBucket = Math.floor(nowMs / 60_000);
@@ -948,7 +961,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.6',
+          version: '2.7',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),

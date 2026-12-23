@@ -7,7 +7,7 @@ MathKAA includes the open source components below. Their own licenses apply to t
 | Komponent | Litsenziya | Qay jerde |
 |---|---|---|
 | React, React DOM, Scheduler | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula |
-| KaTeX (kod hám shriftler) | MIT | KAAAqıl, KAATapsırma, KAAFormula; tiykarǵı bette CDN arqalı |
+| KaTeX (kod hám shriftler) | MIT | KAAAqıl, KAATapsırma, KAAFormula; tiykarǵı bette [0.16.11](vendor/katex/LICENSE) |
 | Lucide | ISC, MIT (Feather) | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula |
 | Tailwind CSS | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula |
 | PDF.js 6.5.438 | Apache-2.0 | KAADoska, [tolıq tekst](modules/kaa-doska/vendor/pdfjs/LICENSE) |

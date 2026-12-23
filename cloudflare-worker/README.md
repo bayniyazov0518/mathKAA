@@ -8,6 +8,7 @@ Bul Cloudflare Worker **MathKAA** platformasınıń eki bólimi — **KAATapsır
 - **Hár bir IP ushın limit (`CF-Connecting-IP`)**:
   - Minutına: **8 soraw** (`RATE_LIMIT_PER_MIN`)
   - Kúnine: **60 soraw** (`RATE_LIMIT_PER_DAY`)
+  - IPv6 adresleri `/64` tarmaǵı boyınsha birge sanaladı.
   - Limit asıp ketkende HTTP `429` hám `Retry-After` qaytadı.
 - **Kiriw maǵlıwmatların tekseriw**: soraw kólemi maks. 16 KB, barlıq parametrler tekseriledi.
 
