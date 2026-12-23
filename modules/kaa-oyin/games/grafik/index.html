@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juldızlı grafik</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <main class="game">
+    <header>
+      <div>
+        <h1 data-ui="title">Juldızlı grafik</h1>
+        <p data-ui="goal"></p>
+      </div>
+      <div class="langs" id="langs" role="group" hidden></div>
+    </header>
+
+    <nav>
+      <div class="chapters" id="chapters"></div>
+      <div class="levels" id="levels"></div>
+    </nav>
+
+    <div class="play">
+      <div class="board-wrap">
+        <svg id="board" viewBox="0 0 640 480" role="img"></svg>
+      </div>
+
+      <section class="panel">
+        <div class="formula" id="formula" aria-live="polite"></div>
+        <div class="general" id="general"></div>
+        <div id="params"></div>
+        <div class="actions">
+          <button type="button" class="primary" id="launch" data-ui="launch"></button>
+          <button type="button" class="primary" id="next" data-ui="next" hidden></button>
+          <button type="button" id="reset" data-ui="reset"></button>
+          <button type="button" id="hintBtn" data-ui="hint" aria-expanded="false" aria-controls="hint"></button>
+        </div>
+        <p class="hint" id="hint" hidden></p>
+        <div class="feedback" id="feedback" role="status"></div>
+        <label class="coords"><input type="checkbox" id="coords" /><span data-ui="coords"></span></label>
+      </section>
+    </div>
+  </main>
+  <script src="math.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
