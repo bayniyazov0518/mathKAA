@@ -4,6 +4,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openUploadedLesson } from "./uploaded-lesson.mjs";
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const localTool = new URL('../modules/kaa-qural/04/QR-030.html', import.meta.url);
@@ -237,11 +238,10 @@ try {
     await page.goto(origin);
     await page.locator('[data-mod-nav="lessons"]').click();
     await page.locator('#section-lessons').waitFor();
-    await page.locator('[data-cview="all"]').click();
-    await page.locator('button[data-open-iframe]').first().click();
+    await openUploadedLesson(page);
     const lesson = page.locator('#lessonIframe');
     const lessonSrc = await lesson.getAttribute('src');
-    assert.match(lessonSrc, /\.html\?lang=kaa$/);
+    assert.match(lessonSrc, /^blob:/);
     await page.locator('#btnIframeOpenQural').click();
     const registry = await page.evaluate(() => ({
       tools: KAA_TOOLS.length, categories: new Set(KAA_TOOLS.map(item => item.category)).size,
