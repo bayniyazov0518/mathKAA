@@ -3698,17 +3698,15 @@
         const title = gt.title || game.id;
         const desc = gt.desc || "";
         const gradeBadge = `${escapeHtml(game.grade || "5–9")}${escapeHtml(t("constructor.games.gradeSuffix"))}`;
-        const pathLabel = resolveModuleResourcePath(game.filePath, "game") || "";
         return `
           <article class="game-card" data-game-id="${escapeHtml(game.id)}">
             <div>
               <div class="game-card-top">
                 <span class="badge badge-amber">${gradeBadge}</span>
-                <span class="badge badge-blue">${escapeHtml(game.badge || "HTML5")}</span>
+                ${game.badge ? `<span class="badge badge-blue">${escapeHtml(game.badge)}</span>` : ""}
               </div>
               <h3 class="game-card-title">${escapeHtml(title)}</h3>
               <p class="game-card-desc">${escapeHtml(desc)}</p>
-              <div class="game-card-path">${escapeHtml(t("constructor.games.fileLabel"))} ${escapeHtml(pathLabel)}</div>
             </div>
             <div class="game-card-actions">
               <button type="button" class="btn btn-sm btn-primary" data-play-game="${escapeHtml(game.id)}">${escapeHtml(t("constructor.games.playBtn"))}</button>

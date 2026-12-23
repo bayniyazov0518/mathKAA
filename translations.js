@@ -784,10 +784,9 @@ window.TRANSLATIONS = {
       },
       games: {
         heading: "Matematikalıq oyınlar",
-        subtitle: "Hár bir oyın bólek .html fayl túrinde tolıq ekranda ashıladı hám platforma tilin (KAA / O‘Z / RU) avtomat aladı.",
+        subtitle: "Oylanıp oynań: hár oyında matematikanıń ózi júris boladı.",
         playBtn: "▶ Oyındı ashıw",
         emptyText: "Jańa oyınlar tayarlanıp atır. Olar usı jerde payda boladı.",
-        fileLabel: "Fayl:",
         gradeSuffix: "-klass"
       },
       generator: {
@@ -1840,10 +1839,9 @@ window.TRANSLATIONS = {
       },
       games: {
         heading: "Matematik o‘yinlar",
-        subtitle: "Har bir o‘yin alohida .html fayl ko‘rinishida to‘liq ekranda ochiladi va platforma tilini (KAA / O‘Z / RU) avtomatik oladi.",
+        subtitle: "O‘ylab o‘ynang: har bir o‘yinda matematikaning o‘zi yurish bo‘ladi.",
         playBtn: "▶ O‘yinni ochish",
         emptyText: "Yangi o‘yinlar tayyorlanmoqda. Ular shu yerda paydo bo‘ladi.",
-        fileLabel: "Fayl:",
         gradeSuffix: "-sinf"
       },
       generator: {
@@ -2896,10 +2894,9 @@ window.TRANSLATIONS = {
       },
       games: {
         heading: "Математические игры",
-        subtitle: "Каждая игра открывается в полноэкранном режиме как отдельный .html файл и автоматически синхронизирует язык (KAA / O‘Z / RU).",
+        subtitle: "Играйте и думайте: в каждой игре ход делается с помощью математики.",
         playBtn: "▶ Открыть игру",
         emptyText: "Новые игры готовятся. Они появятся здесь.",
-        fileLabel: "Файл:",
         gradeSuffix: " класс"
       },
       generator: {

@@ -73,6 +73,24 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await page.locator('#practiceGamesGrid [data-play-game]').count(), text[0]);
       if (!text[0]) assert.equal((await page.locator('#practiceGamesGrid').innerText()).trim(), text[1]);
     }],
+    ['KAAOyın games open in the platform language and keep their state when it changes', async page => {
+      await goToModule(page, 'play');
+      const game = page.frameLocator('#lessonIframe');
+      for (const [id, setup, ready] of [
+        ['oyin-maydan', '[data-mode="area"]', '#modes [data-mode="area"][aria-pressed="true"]'],
+        ['oyin-grafik', '[data-chapter="1"]', '#chapters [data-chapter="1"][aria-pressed="true"]']
+      ]) {
+        await page.locator(`[data-play-game="${id}"]`).click();
+        await game.locator(setup).click();
+        await game.locator(ready).waitFor();
+        assert.equal(await game.locator('#langs').isVisible(), false);
+        await page.evaluate(() => document.querySelector('[data-lang="ru"]').click());
+        await game.locator('html[lang="ru"]').waitFor({ state: 'attached' });
+        await game.locator(ready).waitFor();
+        await page.evaluate(() => document.querySelector('[data-lang="kaa"]').click());
+        await page.locator('#btnCloseIframeLesson').click();
+      }
+    }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();
       for (const lang of languages) {

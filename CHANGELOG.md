@@ -1,5 +1,10 @@
 # Changelog
 
+## New KAAOyın games (2026-12-23)
+
+- Added "Maydan iyelew" (grades 5–6) and "Juldızlı grafik" (grades 7–11) in `modules/kaa-oyin/games`. Texts, levels and task values are in JSON files.
+- Game cards no longer show the file path and the "HTML5" label.
+
 ## KAASabaq archive and old KAAOyın games removed (2026-12-23)
 
 - Removed the lesson archive: 28 lesson records, the grade/section/chapter catalog, 20 HTML decks and `curriculum.json`. The interactive lesson library is unchanged.
