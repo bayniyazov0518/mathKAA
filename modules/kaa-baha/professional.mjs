@@ -452,12 +452,6 @@ function mount(container) {
     try {
       switch (action) {
         case "nav": show(key); break;
-        case "legacy": {
-          const target = document.getElementById("baha-legacy-diagnostics");
-          target?.focus();
-          target?.scrollIntoView({ block: "start" });
-          break;
-        }
         case "new-scale": editScale(); break;
         case "edit-scale": editScale(gradebook.scales.find(item => item.id === key)); break;
         case "duplicate-scale": editScale(choices().find(item => item.id === key), true); break;

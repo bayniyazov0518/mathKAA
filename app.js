@@ -14,7 +14,6 @@
     LANG: "vm_lang",
     THEME: "vm_theme",
     CUSTOM_LESSONS: "vm_custom_lessons",
-    DIAG_HISTORY: "vm_diag_history",
     CURRICULUM: "vm_curriculum_v1",
     GAMES: "vm_practice_games_v1"
   };
@@ -126,14 +125,6 @@
       g5ch1_tenMillion: { milSteps: 10, sample: "3594627", cards: [7, 2, 9, 1, 4, 0, 6] },
       g5ch1_tableChart: { threshold: 5000000, sorted: false }
     },
-    quiz: {
-      topic: "all",
-      index: 0,
-      selectedIndex: null,
-      checked: false,
-      answers: []
-    },
-    diagHistory: loadDiagHistory(),
     pendingAttachment: null,
     activeFormulaField: "cFormula",
     activeAutoFormulaField: "gParams",
@@ -178,15 +169,6 @@
 
   function saveCustomLessons() {
     storage.setItem(STORAGE_KEYS.CUSTOM_LESSONS, JSON.stringify(state.customLessons));
-  }
-
-  function loadDiagHistory() {
-    return storage.readJSON(STORAGE_KEYS.DIAG_HISTORY, value => records(value) && value.every(row =>
-      row.pct === undefined || Number.isFinite(row.pct))) ?? [];
-  }
-
-  function saveDiagHistory() {
-    storage.setItem(STORAGE_KEYS.DIAG_HISTORY, JSON.stringify(state.diagHistory.slice(0, 6)));
   }
 
   function t(path) {
@@ -416,7 +398,7 @@
     renderHome();
     renderLessons();
     renderVisualWorkspace();
-    renderDiagnostics();
+    window.KAABahaDiagnostics.render();
     renderFormulaToolbar();
     updateFormulaPreview();
     renderConstructorPreview();
@@ -748,7 +730,7 @@
           lessons: (window.KAASabaqV040 && window.KAASabaqV040.getTopicCount()) || allLessons.length,
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
-          diagnostics: window.APP_DATA.questions.length,
+          diagnostics: window.KAABahaDiagnostics.questionCount,
           games: state.practiceGames.length
         },
         openSection: switchSection,
@@ -1252,11 +1234,9 @@
     const goQuiz = document.getElementById("modalGoQuizBtn");
     if (goQuiz) {
       goQuiz.addEventListener("click", () => {
-        state.quiz.topic = "linear";
-        resetQuizState();
         closeLessonModal();
         switchSection("diagnostics");
-        renderDiagnostics();
+        window.KAABahaDiagnostics.open("linear-7");
       });
     }
 
@@ -3351,194 +3331,6 @@
     }
   }
 
-  /* ================= SECTION 4: DIAGNOSTICS ================= */
-  function getFilteredQuestions() {
-    return window.APP_DATA.questions.filter((q) => state.quiz.topic === "all" || q.topic === state.quiz.topic);
-  }
-
-  function resetQuizState() {
-    state.quiz.index = 0;
-    state.quiz.selectedIndex = null;
-    state.quiz.checked = false;
-    state.quiz.answers = [];
-  }
-
-  function renderDiagnostics() {
-    const questions = getFilteredQuestions();
-    const container = document.getElementById("quizContainer");
-    const sidebar = document.getElementById("diagSidebar");
-
-    if (state.quiz.index >= questions.length) {
-      const correctCount = state.quiz.answers.filter((a) => a.isCorrect).length;
-      const pct = Math.round((correctCount / Math.max(questions.length, 1)) * 100);
-      container.innerHTML = `
-        <div class="score-summary-box">
-          <div class="score-circle">
-            <span class="big-num">${pct}%</span>
-            <span style="font-size:0.78rem;">${correctCount} / ${questions.length}</span>
-          </div>
-          <h2 style="color:var(--blue-900); margin-bottom:0.4rem;">${escapeHtml(t("diagnostics.completedTitle"))}</h2>
-          <p class="section-desc" style="margin-bottom:1.25rem;">${escapeHtml(t("diagnostics.scoreText"))} ${correctCount} / ${questions.length}</p>
-          <button type="button" class="btn btn-primary" id="btnRestartQuiz">${escapeHtml(t("diagnostics.restartBtn"))}</button>
-        </div>
-      `;
-      document.getElementById("btnRestartQuiz").addEventListener("click", () => {
-        resetQuizState();
-        renderDiagnostics();
-      });
-    } else {
-      const q = questions[state.quiz.index];
-      const qContent = q.i18n[state.lang] || q.i18n.uz;
-      const progressPct = ((state.quiz.index + (state.quiz.checked ? 1 : 0)) / questions.length) * 100;
-      const bloomName =
-        q.bloom === "remember"
-          ? t("diagnostics.bloomRemember")
-          : q.bloom === "apply"
-          ? t("diagnostics.bloomApply")
-          : t("diagnostics.bloomAnalyze");
-
-      const letters = ["A", "B", "C", "D"];
-      const optionsHtml = qContent.options
-        .map((opt, idx) => {
-          const classes = ["quiz-option"];
-          if (state.quiz.checked) {
-            if (idx === q.correctIndex) classes.push("correct");
-            else if (idx === state.quiz.selectedIndex) classes.push("wrong");
-          } else if (idx === state.quiz.selectedIndex) {
-            classes.push("selected");
-          }
-          return `
-          <button type="button" class="${classes.join(" ")}" data-opt-idx="${idx}" ${state.quiz.checked ? "disabled" : ""}>
-            <span class="option-letter">${letters[idx]}</span>
-            <span>${renderMath(opt)}</span>
-          </button>`;
-        })
-        .join("");
-
-      const feedbackHtml = state.quiz.checked
-        ? (() => {
-            const ok = state.quiz.selectedIndex === q.correctIndex;
-            return `
-            <div class="quiz-feedback ${ok ? "ok" : "err"}">
-              <strong>${escapeHtml(ok ? t("diagnostics.correctMsg") : t("diagnostics.wrongMsg"))}</strong>
-              <div>${renderMath(qContent.explanation)}</div>
-            </div>`;
-          })()
-        : "";
-
-      const isLast = state.quiz.index === questions.length - 1;
-      container.innerHTML = `
-        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${progressPct}%"></div></div>
-        <div class="quiz-meta-row">
-          <span class="badge badge-blue">${escapeHtml(t("diagnostics.questionLabel"))} ${state.quiz.index + 1} ${escapeHtml(t("diagnostics.ofLabel"))} ${questions.length}</span>
-          <span class="badge badge-emerald">${escapeHtml(bloomName)}</span>
-        </div>
-        <div class="quiz-question-text">${renderMath(qContent.question)}</div>
-        <div class="quiz-options">${optionsHtml}</div>
-        ${feedbackHtml}
-        <div class="quiz-nav-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="btnQuizResetInline">${escapeHtml(t("diagnostics.restartBtn"))}</button>
-          ${
-            !state.quiz.checked
-              ? `<button type="button" class="btn btn-primary" id="btnCheckQuiz" ${state.quiz.selectedIndex === null ? "disabled" : ""}>${escapeHtml(t("diagnostics.checkBtn"))}</button>`
-              : `<button type="button" class="btn btn-emerald" id="btnNextQuiz">${escapeHtml(isLast ? t("diagnostics.finishBtn") : t("diagnostics.nextBtn"))}</button>`
-          }
-        </div>
-      `;
-
-      container.querySelectorAll("[data-opt-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.quiz.selectedIndex = parseInt(btn.dataset.optIdx, 10);
-          renderDiagnostics();
-        });
-      });
-
-      const checkBtn = document.getElementById("btnCheckQuiz");
-      if (checkBtn) {
-        checkBtn.addEventListener("click", () => {
-          state.quiz.checked = true;
-          state.quiz.answers.push({
-            id: q.id,
-            bloom: q.bloom,
-            isCorrect: state.quiz.selectedIndex === q.correctIndex
-          });
-          renderDiagnostics();
-        });
-      }
-
-      const nextBtn = document.getElementById("btnNextQuiz");
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          state.quiz.index += 1;
-          state.quiz.selectedIndex = null;
-          state.quiz.checked = false;
-          if (state.quiz.index >= questions.length) {
-            const correctCount = state.quiz.answers.filter((a) => a.isCorrect).length;
-            state.diagHistory.unshift({
-              score: `${correctCount}/${questions.length}`,
-              pct: Math.round((correctCount / questions.length) * 100),
-              date: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-            });
-            saveDiagHistory();
-          }
-          renderDiagnostics();
-        });
-      }
-
-      document.getElementById("btnQuizResetInline").addEventListener("click", () => {
-        resetQuizState();
-        renderDiagnostics();
-      });
-    }
-
-    // Render sidebar Bloom breakdown & history
-    const bloomCounts = { remember: [0, 0], apply: [0, 0], analyze: [0, 0] };
-    state.quiz.answers.forEach((a) => {
-      if (!bloomCounts[a.bloom]) return;
-      bloomCounts[a.bloom][1] += 1;
-      if (a.isCorrect) bloomCounts[a.bloom][0] += 1;
-    });
-
-    const bloomRows = [
-      ["remember", t("diagnostics.bloomRemember")],
-      ["apply", t("diagnostics.bloomApply")],
-      ["analyze", t("diagnostics.bloomAnalyze")]
-    ]
-      .map(([key, label]) => {
-        const [ok, total] = bloomCounts[key];
-        const pct = total ? Math.round((ok / total) * 100) : 0;
-        return `
-        <div class="bloom-row">
-          <div class="bloom-label-row">
-            <span>${escapeHtml(label)}</span>
-            <span>${ok}/${total} (${pct}%)</span>
-          </div>
-          <div class="bloom-bar"><div class="bloom-bar-fill" style="width:${pct}%"></div></div>
-        </div>`;
-      })
-      .join("");
-
-    const historyHtml = state.diagHistory.length
-      ? state.diagHistory
-          .slice(0, 5)
-          .map(
-            (h) => `
-          <div class="history-item">
-            <span>${escapeHtml(h.date)}</span>
-            <strong>${escapeHtml(h.score)} (${h.pct}%)</strong>
-          </div>`
-          )
-          .join("")
-      : `<p class="panel-subtitle">${escapeHtml(t("diagnostics.noHistory"))}</p>`;
-
-    sidebar.innerHTML = `
-      <div class="panel-header"><h2>${escapeHtml(t("diagnostics.sidebarBloomTitle"))}</h2></div>
-      <div style="margin-bottom:1.25rem;">${bloomRows}</div>
-      <div class="panel-header"><h2>${escapeHtml(t("diagnostics.sidebarHistoryTitle"))}</h2></div>
-      <div class="history-list">${historyHtml}</div>
-    `;
-  }
-
   /* ================= SECTION 5: METHODOLOGICAL CONSTRUCTOR ================= */
   const FORMULA_TEMPLATES = [
     { label: "y = kx + b", latex: "y = kx + b" },
@@ -4428,12 +4220,7 @@
       renderVisualWorkspace();
     });
 
-    // Diagnostics topic selector
-    document.getElementById("quizTopicSelect").addEventListener("change", (e) => {
-      state.quiz.topic = e.target.value;
-      resetQuizState();
-      renderDiagnostics();
-    });
+    window.KAABahaDiagnostics.bind();
 
     // Constructor Mode Tabs & 45-min Auto Generator events
     document.querySelectorAll("#constructorModeTabs .env-tab").forEach((tab) => {

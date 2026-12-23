@@ -15,7 +15,7 @@ const mime = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".webp": "image/webp",
-  ".jpg": "image/jpeg", ".ttf": "font/ttf", ".wasm": "application/wasm"
+  ".jpg": "image/jpeg", ".ttf": "font/ttf", ".woff": "font/woff", ".woff2": "font/woff2", ".wasm": "application/wasm"
 };
 const server = createServer(async (request, response) => {
   try {
@@ -331,15 +331,7 @@ async function legacyRoutes(page) {
   assert.equal(entries.length, 17);
   for (const entry of entries) await go(page, entry.id, entry.status === "soon" ? "soon" : entry.id);
   await go(page, "diagnostics");
-  await page.locator("#quizTopicSelect").selectOption("functions");
-  await page.locator("#quizContainer [data-opt-idx]").first().click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  await page.locator("#quizContainer [data-opt-idx]").first().click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  assert.equal(await page.locator("#diagSidebar .bloom-row").count(), 3);
-  await page.locator("#diagSidebar .history-item").first().waitFor();
+  await page.locator("[data-diag-option]").first().waitFor();
   const history = await page.evaluate(() => localStorage.getItem("vm_diag_history"));
   await go(page, "constructor");
   assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
@@ -424,6 +416,7 @@ async function storageDenial() {
     await waitForText(workspace(page).locator("[data-result-score]"), "2 / 2");
     await go(page, "diagnostics");
     const gradebook = page.locator("#baha-professional");
+    await page.locator("#bahaTabGrading").click();
     await gradebook.locator('[data-action="nav"][data-id="attempts"]').click();
     await gradebook.getByText("Session only", { exact: true }).first().waitFor();
     await page.reload();
@@ -585,6 +578,7 @@ async function authorMedia() {
     await waitForText(workspace(page).locator("[data-result-score]"), "4 / 5");
     await go(page, "diagnostics");
     const gradebook = page.locator("#baha-professional");
+    await page.locator("#bahaTabGrading").click();
     await gradebook.locator('[data-action="nav"][data-id="attempts"]').click();
     await gradebook.locator('[data-action="open-attempt"]').click();
     await gradebook.getByRole("img", { name: "One shaded part" }).waitFor();

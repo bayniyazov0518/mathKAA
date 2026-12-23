@@ -1,0 +1,133 @@
+#section-diagnostics [hidden] { display: none; }
+.baha-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 0 1.25rem; }
+.baha-tabs button, .diag-picker button {
+  min-height: 46px;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.baha-tabs button[aria-selected="true"], .diag-picker button[aria-pressed="true"] {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-surface);
+}
+
+#diagRoot {
+  --diag-right: #0f766e;
+  --diag-right-bg: #e6f7f3;
+  --diag-mid: #b45309;
+  --diag-wrong: #c2410c;
+  --diag-wrong-bg: #fff3ea;
+  --diag-line: #1d4ed8;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  color: var(--text-main);
+}
+[data-theme="dark"] #diagRoot {
+  --diag-right: #5eead4;
+  --diag-right-bg: #0d2e2a;
+  --diag-mid: #fbbf24;
+  --diag-wrong: #fdba74;
+  --diag-wrong-bg: #3b2110;
+  --diag-line: #93c5fd;
+}
+#diagRoot :is(h2, h3, p, ul, ol, figure) { margin: 0; }
+#diagRoot :is(h2, h3) { color: var(--text-heading); line-height: 1.35; overflow-wrap: anywhere; }
+#diagRoot h2 { font-size: 1.15rem; }
+#diagRoot h3 { font-size: 1rem; }
+#diagRoot h2:focus { outline: none; }
+#diagRoot [data-diag-heading] { scroll-margin-top: 9rem; }
+#diagRoot button:focus-visible, .baha-tabs button:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+.diag-muted { color: var(--text-secondary); line-height: 1.5; }
+
+.diag-picker { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.diag-grades, .diag-topics { display: flex; flex-wrap: wrap; gap: .4rem; }
+.diag-grades button { min-width: 46px; padding-inline: .5rem; }
+
+.diag-columns { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.diag-side, .diag-result { display: grid; gap: 1.25rem; min-width: 0; }
+.diag-card {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+.diag-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; color: var(--text-secondary); font-weight: 600; font-size: .9rem; }
+.diag-bar { height: 8px; border-radius: 4px; background: var(--border-color); overflow: hidden; }
+.diag-bar span { display: block; height: 100%; border-radius: 4px; background: var(--diag-right); }
+#diagRoot .diag-question h2 { font-size: clamp(1.15rem, 1rem + .7vw, 1.45rem); }
+
+.diag-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.diag-options button {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+  min-height: 58px;
+  padding: .5rem .9rem;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.diag-options button span { min-width: 0; }
+.diag-options button:hover:not(:disabled) { background: var(--bg-subtle); }
+.diag-options button[aria-pressed="true"] { border-color: var(--diag-line); background: var(--bg-ice); }
+.diag-options button:disabled { cursor: default; }
+.diag-options button.right { border-color: var(--diag-right); background: var(--diag-right-bg); }
+.diag-options button.wrong { border-color: var(--diag-wrong); border-style: dashed; background: var(--diag-wrong-bg); }
+
+.diag-feedback { display: grid; gap: .4rem; padding: .9rem 1rem; border-radius: var(--radius-md); line-height: 1.55; overflow-wrap: anywhere; }
+.diag-feedback.right { background: var(--diag-right-bg); }
+.diag-feedback.wrong { background: var(--diag-wrong-bg); }
+p.diag-feedback { display: block; }
+.diag-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.diag-actions .btn { min-height: 46px; }
+
+.diag-graph { display: grid; gap: .6rem; justify-items: center; }
+.diag-graph svg { width: 100%; max-height: 380px; }
+.diag-graph .grid { stroke: var(--border-color); stroke-width: 1; }
+.diag-graph .axes { stroke: var(--text-secondary); stroke-width: 2; }
+.diag-graph .ticks { fill: var(--text-secondary); font-size: 12px; font-weight: 600; stroke: var(--bg-surface); stroke-width: 3; paint-order: stroke; }
+.diag-graph line.right { stroke: var(--diag-line); stroke-width: 3; }
+.diag-graph line.wrong { stroke: var(--diag-wrong); stroke-width: 3; stroke-dasharray: 8 6; }
+.diag-graph circle.right { fill: var(--diag-line); }
+.diag-graph circle.wrong { fill: var(--bg-surface); stroke: var(--diag-wrong); stroke-width: 3.5; }
+.diag-graph figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .9rem; color: var(--text-secondary); }
+.diag-graph .key::before { content: ""; display: inline-block; width: 24px; margin-inline-end: .5rem; border-top: 3px solid var(--diag-line); vertical-align: middle; }
+.diag-graph .key.wrong::before { border-top: 3px dashed var(--diag-wrong); }
+
+.diag-history { display: grid; gap: .5rem; padding: 0; list-style: none; }
+.diag-history li { display: flex; justify-content: space-between; gap: .75rem; padding: .6rem .75rem; border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: .9rem; }
+.diag-history strong { white-space: nowrap; }
+
+.diag-result-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.5rem; }
+.diag-result-head > div { display: grid; gap: .35rem; min-width: 0; }
+#diagRoot .diag-result-head h2 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.2; }
+.diag-score { font-size: 2.6rem; line-height: 1; white-space: nowrap; }
+.diag-skills { display: grid; gap: 1.1rem; padding: 0; list-style: none; }
+.diag-skills li { display: grid; gap: .4rem; }
+.diag-skills li > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; }
+.diag-skills span { font-weight: 700; color: var(--diag-right); }
+.diag-skills .partial span { color: var(--diag-mid); }
+.diag-skills .weak span { color: var(--diag-wrong); }
+.diag-skills .partial .diag-bar span { background: var(--diag-mid); }
+.diag-mistakes { display: grid; gap: 1.5rem; padding-inline-start: 1.4rem; }
+.diag-mistakes li > * + * { margin-top: .6rem !important; }
+
+@media (max-width: 900px) { .diag-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .diag-options { grid-template-columns: minmax(0, 1fr); } }

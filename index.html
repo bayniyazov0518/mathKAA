@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="modules/kaa-oray/hero.css" />
   <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
   <link rel="stylesheet" href="modules/kaa-baha/professional.css" />
+  <link rel="stylesheet" href="modules/kaa-baha/diagnostics.css" />
   <link rel="stylesheet" href="modules/kaa-sabaq/sabaq-v040.css" />
 </head>
 <body>
@@ -714,37 +715,25 @@
 
       <!-- SECTION 4: Diagnostika va baholash -->
       <section id="section-diagnostics" class="view-section">
-        <div id="baha-professional" hidden></div>
-        <p id="baha-launch-notice" data-i18n="bahaMvp.localServer" hidden></p>
         <div class="section-head">
           <div class="section-title-wrap">
             <div class="section-logo-badge logo-diag" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/></svg>
             </div>
             <div>
-              <h1 id="baha-legacy-diagnostics" tabindex="-1" data-i18n="diagnostics.title">Diagnostika va baholash</h1>
-              <p class="section-desc" data-i18n="diagnostics.subtitle">
-                O‘quvchilarning vizual-grafik tushunish darajasini tezkor tekshirish va metodik tahlil olish
-              </p>
+              <h1 data-i18n="diagnostics.title">Diagnostika hám bahalaw</h1>
+              <p class="section-desc" data-i18n="diagnostics.subtitle"></p>
             </div>
           </div>
-          <div class="diag-topic-select">
-            <label for="quizTopicSelect" data-i18n="diagnostics.selectTopicLabel">Test mavzusi</label>
-            <select id="quizTopicSelect" class="form-control">
-              <option value="all" data-i18n="diagnostics.topicAll">Barcha mavzular (Aralash)</option>
-              <option value="linear" data-i18n="diagnostics.topicLinear">7-sinf: Chiziqli funksiya y = kx + b</option>
-              <option value="functions" data-i18n="diagnostics.topicGeneral">Algebra va geometriya vizual asoslari</option>
-            </select>
-          </div>
         </div>
-
-        <div class="diag-layout">
-          <div class="panel-card quiz-card" id="quizContainer">
-            <!-- Rendered by JS -->
-          </div>
-          <div class="panel-card diag-sidebar" id="diagSidebar">
-            <!-- Rendered by JS: Progress, Bloom breakdown, Recent history -->
-          </div>
+        <div class="baha-tabs" role="tablist" aria-label="KAABaha">
+          <button type="button" role="tab" id="bahaTabDiagnostics" data-baha-tab="diagnostics" aria-controls="diagRoot" aria-selected="true" data-i18n="diagnostics.tabDiagnostics">Diagnostika</button>
+          <button type="button" role="tab" id="bahaTabGrading" data-baha-tab="grading" aria-controls="bahaGrading" aria-selected="false" tabindex="-1" data-i18n="diagnostics.tabGrading">Bahalaw</button>
+        </div>
+        <div id="diagRoot" role="tabpanel" aria-labelledby="bahaTabDiagnostics"></div>
+        <div id="bahaGrading" role="tabpanel" aria-labelledby="bahaTabGrading" hidden>
+          <p id="baha-launch-notice" data-i18n="bahaMvp.localServer" hidden></p>
+          <div id="baha-professional" hidden></div>
         </div>
       </section>
 
@@ -1075,6 +1064,8 @@
   <script defer src="modules/kaa-oray/challenge-bank.js"></script>
   <script defer src="modules/kaa-oray/challenge-engine.js"></script>
   <script defer src="modules/kaa-oray/hero-controller.js"></script>
+  <script defer src="modules/kaa-baha/diagnostics-bank.js"></script>
+  <script defer src="modules/kaa-baha/diagnostics.js"></script>
   <script defer src="core/ai-proxy-config.js"></script>
   <script defer src="core/dashboard.js"></script>
   <script defer src="core/snow-effect.js"></script>

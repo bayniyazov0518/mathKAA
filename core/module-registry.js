@@ -92,9 +92,9 @@
       componentReference: "section-diagnostics",
       version: "3.0.0",
       translations: {
-        kaa: { label: "Diagnostika hám bahalaw", desc: "Vizual testler, Blum dárejeleri hám nátiyjeler tariyxı" },
-        uz: { label: "Diagnostika va baholash", desc: "Vizual testlar, Blum darajalari va natijalar tarixi" },
-        ru: { label: "Диагностика и оценивание", desc: "Визуальные тесты, уровни Блума и история оценок" }
+        kaa: { label: "Diagnostika hám bahalaw", desc: "Qátelik sebebin kórsetetuǵın diagnostika hám bahalaw quralları" },
+        uz: { label: "Diagnostika va baholash", desc: "Xato sababini ko‘rsatadigan diagnostika va baholash vositalari" },
+        ru: { label: "Диагностика и оценивание", desc: "Диагностика с разбором ошибок и инструменты оценивания" }
       }
     },
     {

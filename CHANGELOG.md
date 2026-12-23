@@ -1,5 +1,12 @@
 # Changelog
 
+## KAABaha diagnostics rebuilt (2026-12-23)
+
+- The section opens on two tabs, "Diagnostika" and "Bahalaw". The teacher's grading workspace moved to the second one unchanged.
+- Diagnostics ask 10 questions on the linear function (grade 7), two for each of five skills. Every wrong option names its cause and both answers are drawn on one graph. The result shows the skills, the mistakes and a repeat of the weak skills.
+- Questions live in `content/diagnostics.json`; `scripts/build-content.mjs` checks them. The six earlier questions stay in the KAASınaw question bank.
+- Results are kept with date and topic in `mathkaa.diagnostics.v1`. Results saved earlier in `vm_diag_history` are still shown and are not changed.
+
 ## Content separated from code (2026-12-23)
 
 - Interface text (`locales/*.json`), KAAOray puzzles, the KAALab catalog and the KAAQural catalog (`content/*.json`) are now edited as JSON. `scripts/build-content.mjs` checks them and generates the scripts the platform loads. It replaces `scripts/sync-locales.mjs`.

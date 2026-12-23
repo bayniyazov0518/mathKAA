@@ -64,7 +64,7 @@ async function runScenarios(browser, origin, width) {
     }],
     ['KAABaha, KAASınaw and KAAOyın render their content', async page => {
       await goToModule(page, 'diagnostics');
-      await page.locator('#diagSidebar').waitFor();
+      await page.locator('#diagRoot [data-diag-option]').first().waitFor();
       await goToModule(page, 'constructor');
       await page.locator('#sinaw-professional [data-action="new-test"]').waitFor();
       assert.equal(await page.locator('#section-constructor #practiceGamesGrid').count(), 0);

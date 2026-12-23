@@ -5,6 +5,7 @@
  *
  *   locales/{kaa,uz,ru}.json -> translations.js
  *   content/puzzles.json     -> modules/kaa-oray/challenge-bank.js
+ *   content/diagnostics.json -> modules/kaa-baha/diagnostics-bank.js and the questions in data.js
  *   content/labs.json        -> modules/kaa-lab/catalog-150.js
  *   content/tools.json       -> modules/kaa-qural/tool-registry.js
  *
@@ -84,6 +85,37 @@ function checkPuzzles({ categories, puzzles }) {
   }
 }
 
+function checkDiagnostics({ topics, testBank }) {
+  const file = "content/diagnostics.json";
+  uniqueIds(file, topics);
+  uniqueIds(file, topics.flatMap(topic => topic.questions));
+  uniqueIds(file, testBank);
+  const pairs = value => value === undefined || (Array.isArray(value) && value.length > 0
+    && value.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite)));
+  const validGraph = graph => Boolean(graph) && Boolean(graph.lines || graph.points) && pairs(graph.lines) && pairs(graph.points);
+  for (const topic of topics) {
+    const skills = uniqueIds(file, topic.skills);
+    expect(Number.isInteger(topic.grade) && topic.grade >= 5 && topic.grade <= 11, `${file}: ${topic.id} has a wrong grade`);
+    expect(translated(topic.title) && topic.skills.every(skill => translated(skill.title)), `${file}: ${topic.id} needs its title and skills in 3 languages`);
+    for (const skill of skills) expect(topic.questions.some(item => item.skill === skill), `${file}: ${topic.id} has no question for ${skill}`);
+    for (const item of topic.questions) {
+      const at = `${file}: ${item.id}`;
+      expect(skills.has(item.skill), `${at} has an unknown skill`);
+      expect(translated(item.prompt) && translated(item.explanation), `${at} needs a prompt and an explanation in 3 languages`);
+      expect(item.options.length === 4 && item.options.every(option => translated(option.text)), `${at} needs 4 options in 3 languages`);
+      expect(new Set(item.options.map(option => option.text.kaa)).size === item.options.length, `${at} has two equal options`);
+      expect(Boolean(item.options[item.correctIndex]), `${at} has a correctIndex outside its options`);
+      item.options.forEach((option, i) => {
+        expect(i === item.correctIndex ? !option.cause : translated(option.cause), `${at} option ${i + 1}: every wrong option, and no other, needs a cause in 3 languages`);
+        expect(option.graph === undefined || validGraph(option.graph), `${at} option ${i + 1} has a wrong graph`);
+      });
+      expect(validGraph(item.graph), `${at} needs a graph`);
+      expect((item.graph?.points ?? []).every(([x, y]) => item.graph.lines?.some(([k, b]) => Math.abs(k * x + b - y) < 1e-6)),
+        `${at} has a point outside its lines`);
+    }
+  }
+}
+
 function checkLabs({ categories, labs }) {
   const file = "content/labs.json";
   const ids = uniqueIds(file, categories);
@@ -130,10 +162,12 @@ function region(file, source, body) {
 
 const locales = Object.fromEntries(languages.map(lang => [lang, json(`locales/${lang}.json`)]));
 const puzzles = json("content/puzzles.json");
+const diagnostics = json("content/diagnostics.json");
 const labs = json("content/labs.json");
 const tools = json("content/tools.json");
 checkLocales(locales);
 checkPuzzles(puzzles);
+checkDiagnostics(diagnostics);
 checkLabs(labs);
 checkTools(tools);
 if (problems.length) {
@@ -146,6 +180,8 @@ const outputs = {
   "translations.js": `${header("locales/{kaa,uz,ru}.json")}window.TRANSLATIONS = ${JSON.stringify(locales, null, 2)};\n`,
   "modules/kaa-oray/challenge-bank.js": region("modules/kaa-oray/challenge-bank.js", "content/puzzles.json",
     `  const CATEGORIES = ${list(puzzles.categories, "  ")};\n\n  const CHALLENGES = ${list(puzzles.puzzles, "  ")};\n`),
+  "modules/kaa-baha/diagnostics-bank.js": `${header("content/diagnostics.json")}window.KAA_DIAGNOSTICS = ${JSON.stringify(diagnostics.topics, null, 2)};\n`,
+  "data.js": region("data.js", "content/diagnostics.json", `  questions: ${list(diagnostics.testBank, "  ")},\n`),
   "modules/kaa-lab/catalog-150.js": region("modules/kaa-lab/catalog-150.js", "content/labs.json",
     `  const CATEGORIES_15 = ${list(labs.categories, "  ")};\n\n  const LABS = ${list(labs.labs, "  ")};\n`),
   "modules/kaa-qural/tool-registry.js": `${header("content/tools.json")}window.KAA_TOOLS = ${list(tools.tools, "")};\n\n`
@@ -163,5 +199,5 @@ if (process.argv.includes("--check")) {
 } else {
   for (const file of stale) writeFileSync(join(root, file), outputs[file]);
 }
-console.log(`PASS: ${puzzles.puzzles.length} puzzles, ${labs.labs.length} labs, ${tools.tools.length} tools and 3 languages`
+console.log(`PASS: ${puzzles.puzzles.length} puzzles, ${diagnostics.topics.length} diagnostic topic(s), ${labs.labs.length} labs, ${tools.tools.length} tools and 3 languages`
   + (stale.length ? `; wrote ${stale.join(", ")}` : "; scripts match"));

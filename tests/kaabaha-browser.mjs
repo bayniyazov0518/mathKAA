@@ -77,6 +77,7 @@ async function go(page,id,target = id) {
 
 async function open(page) {
   await go(page,"diagnostics");
+  await page.locator("#bahaTabGrading").click();
   await workspace(page).waitFor({ state:"visible" });
 }
 
@@ -343,26 +344,58 @@ async function backups(page) {
   console.log("PASS validated backup recovery, preservation of corrupt data, default scale restoration and duplicate grades skipped");
 }
 
-async function legacy(page) {
-  assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")),legacyFixture);
+async function diagnostics(page) {
+  const diag = page.locator("#diagRoot");
+  const option = i => diag.locator(`[data-diag-option="${i}"]`);
+  const act = name => diag.locator(`[data-diag-action="${name}"]`);
   const entries = await page.evaluate(() => ModuleRegistry.getAll().map(({id,status}) => ({id,status})));
   assert.equal(entries.length,17);
-  assert.equal(await page.evaluate(() => APP_DATA.questions.length),6);
   for (const {id,status} of entries) await go(page,id,status === "soon" ? "soon" : id);
-  await open(page);
-  await action(page,"legacy").click();
-  await has(page.locator("#diagSidebar"),"08:00");
-  await page.locator("#quizTopicSelect").selectOption("functions");
-  await page.locator('#quizContainer [data-opt-idx="1"]').click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  await page.locator('#quizContainer [data-opt-idx="2"]').click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  assert.equal(await page.locator("#diagSidebar .bloom-row").count(),3);
-  await has(page.locator("#diagSidebar"),"2/2");
-  await has(page.locator("#diagSidebar"),"08:00");
-  console.log("PASS all 17 navigation entries, original six-question data, and legacy diagnostic completion with Bloom breakdown and existing history");
+  await go(page,"diagnostics");
+  await page.locator("#bahaTabDiagnostics").click();
+  await has(diag,"08:00");
+  const bank = await page.evaluate(() => KAA_DIAGNOSTICS[0].questions);
+  assert.equal(bank.length,10);
+
+  // Both parallel questions and one OX question are answered wrongly.
+  const wrong = new Set(["lin7-07","lin7-09","lin7-10"]);
+  for (const question of bank) {
+    const choice = wrong.has(question.id) ? question.options.findIndex(item => item.cause) : question.correctIndex;
+    assert.equal(await act("check").isDisabled(),true);
+    assert.equal(await diag.locator(".diag-graph").count(),0);
+    await option(choice).click();
+    if (question.id === "lin7-07") {
+      await page.locator('[data-lang="ru"]').click();
+      assert.equal(await option(choice).getAttribute("aria-pressed"),"true");
+      await page.locator('[data-lang="kaa"]').click();
+    }
+    await act("check").click();
+    await diag.locator(".diag-feedback." + (wrong.has(question.id) ? "wrong" : "right")).waitFor();
+    assert.equal(await option(question.correctIndex).getAttribute("class"),"right");
+    assert.equal(await diag.locator(".diag-graph .key.wrong").count(),wrong.has(question.id) ? 1 : 0);
+    await act("next").click();
+  }
+  await has(diag.locator(".diag-score"),"7 / 10");
+  await has(diag.locator(".diag-result-head"),"Parallel tuwrılar");
+  assert.deepEqual(await diag.locator(".diag-skills li").evaluateAll(items => items.map(item => item.className)),
+    ["strong","strong","strong","partial","weak"]);
+  assert.equal(await diag.locator(".diag-mistakes li").count(),3);
+  await act("repeat").click();
+  await has(diag.locator(".diag-meta"),"4 sorawdan 1-soraw");
+  await page.reload();
+  await go(page,"diagnostics");
+  await has(diag.locator(".diag-history"),"7 / 10");
+  await has(diag.locator(".diag-history"),"08:00");
+  assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")),legacyFixture);
+  await diag.locator('[data-diag-grade="9"]').click();
+  await has(diag,"9-klass ushın sorawlar ele joq");
+  await diag.locator('[data-diag-grade="7"]').click();
+  await option(0).waitFor();
+  await page.locator("#bahaTabDiagnostics").focus();
+  await page.keyboard.press("ArrowRight");
+  await workspace(page).waitFor({ state:"visible" });
+  assert.equal(await diag.isVisible(),false);
+  console.log("PASS all 17 navigation entries, diagnostics with causes, graphs, skills, repeat, saved and earlier history, and tabs");
 }
 
 async function layouts() {
@@ -380,6 +413,13 @@ async function layouts() {
           assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
           assert(await workspace(page).evaluate(node => node.scrollWidth <= node.clientWidth + 1));
         }
+        await page.locator("#bahaTabDiagnostics").click();
+        await page.locator('[data-diag-option="0"]').click();
+        await page.locator('[data-diag-action="check"]').click();
+        assert(await page.locator("#diagRoot").evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.locator('[data-diag-action="next"]').click();
+        await page.locator("#bahaTabGrading").click();
       }
       await nav(page,"rubrics").click();
       await action(page,"new-rubric").click();
@@ -452,7 +492,7 @@ try {
     await writtenWorkflow(page);
     await sinawToBaha(page,context);
     await backups(page);
-    await legacy(page);
+    await diagnostics(page);
   } finally { await context.close(); }
   await layouts();
   await denied();
@@ -461,9 +501,10 @@ try {
     const page = await prepare(direct,{load:false});
     await page.goto(pathToFileURL(path.join(root,"index.html")).href);
     await go(page,"diagnostics");
+    await page.locator("[data-diag-option]").first().waitFor();
+    await page.locator("#bahaTabGrading").click();
     await page.locator("#baha-launch-notice").waitFor({state:"visible"});
-    await page.locator("#quizContainer [data-opt-idx]").first().waitFor();
-    console.log("PASS direct-file preview retains legacy diagnostics and explains local HTTP for the professional workspace");
+    console.log("PASS direct-file preview runs diagnostics and explains local HTTP for the professional workspace");
   } finally { await direct.close(); }
   assert.deepEqual(errors,[]);
 } finally {
