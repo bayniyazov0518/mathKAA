@@ -56,7 +56,7 @@ KAALab continues to send snapshots through `EBoard.loadSnapshot(dataUrl, title)`
   selected page locally with the bundled PDF.js worker over HTTP(S). Inserted
   PDF pages and imported images use the existing movable, resizable and
   lockable object controls. No file or recording is uploaded automatically.
-- Maintain messages in `translations.js` and the KAA, UZ and RU JSON exports.
+- Maintain messages in `locales/{kaa,uz,ru}.json` and run `node scripts/build-content.mjs`.
 
 ## Creative Professional control layout
 

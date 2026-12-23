@@ -1,0 +1,4065 @@
+{
+  "categories": [
+    {
+      "id": "patterns",
+      "icon": "grid",
+      "label": {
+        "kaa": "Nızamlıqlar",
+        "uz": "Qonuniyatlar",
+        "ru": "Закономерности"
+      }
+    },
+    {
+      "id": "matchsticks",
+      "icon": "match",
+      "label": {
+        "kaa": "Shırpı basqatırması",
+        "uz": "Gugurt boshqotirmasi",
+        "ru": "Головоломки со спичками"
+      }
+    },
+    {
+      "id": "cubes",
+      "icon": "cube",
+      "label": {
+        "kaa": "Jasırın kublar",
+        "uz": "Yashirin kublar",
+        "ru": "Скрытые кубы"
+      }
+    },
+    {
+      "id": "scales",
+      "icon": "scale",
+      "label": {
+        "kaa": "Tárezi teńsalmaqlıǵı",
+        "uz": "Tarozi muvozanati",
+        "ru": "Весы и равновесие"
+      }
+    },
+    {
+      "id": "symmetry",
+      "icon": "sym",
+      "label": {
+        "kaa": "Simmetriya",
+        "uz": "Simmetriya",
+        "ru": "Симметрия"
+      }
+    },
+    {
+      "id": "tangram",
+      "icon": "tangram",
+      "label": {
+        "kaa": "Tangram hám maydan",
+        "uz": "Tangram va yuza",
+        "ru": "Танграм и площадь"
+      }
+    },
+    {
+      "id": "water",
+      "icon": "water",
+      "label": {
+        "kaa": "Suw ıdısları",
+        "uz": "Suv idishlari",
+        "ru": "Задачи на переливание"
+      }
+    },
+    {
+      "id": "spatial",
+      "icon": "spatial",
+      "label": {
+        "kaa": "Keńislikte oylaw",
+        "uz": "Fazoviy fikrlash",
+        "ru": "Пространственное мышление"
+      }
+    },
+    {
+      "id": "logic",
+      "icon": "logic",
+      "label": {
+        "kaa": "Turmıslıq logika",
+        "uz": "Hayotiy mantiq",
+        "ru": "Жизненная логика"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "CH-001",
+      "category": "patterns",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Úshmúyeshlik noqatları",
+          "prompt": "1, 3, 6, 10 noqatlı úshmúyeshliklerden keyingi 5-qádemde neshe noqat boladı?",
+          "explanation": "Hár qádemde jańa qatar qosıladı: 10 + 5 = 15 noqat (T₅ = 5·6/2 = 15)."
+        },
+        "uz": {
+          "title": "Uchburchak nuqtalari",
+          "prompt": "1, 3, 6, 10 nuqtali uchburchaklardan keyingi 5-qadamda nechta nuqta bo‘ladi?",
+          "explanation": "Har qadamda yangi qator qo‘shiladi: 10 + 5 = 15 nuqta (T₅ = 5·6/2 = 15)."
+        },
+        "ru": {
+          "title": "Треугольные числа",
+          "prompt": "Сколько точек будет на 5-м шаге после треугольников из 1, 3, 6, 10 точек?",
+          "explanation": "На каждом шаге добавляется новый ряд: 10 + 5 = 15 точек (T₅ = 5·6/2 = 15)."
+        }
+      },
+      "options": [
+        "12",
+        "14",
+        "15",
+        "16"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "dotPattern",
+        "kind": "triangular",
+        "steps": [
+          1,
+          3,
+          6,
+          10
+        ],
+        "next": 15
+      }
+    },
+    {
+      "id": "CH-002",
+      "category": "patterns",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "L-tárizli kvadrat ósiwi",
+          "prompt": "1×1 den 2×2 ge (+3), keyin 3×3 ke (+5) ósti. 4×4 ke ótiw ushın neshe jańa kvadrat qosıladı?",
+          "explanation": "Kvadratlar ayırması taq sanlar qatarı: 4² − 3² = 16 − 9 = 7."
+        },
+        "uz": {
+          "title": "L-shaklli kvadrat o‘sishi",
+          "prompt": "1×1 dan 2×2 ga (+3), so‘ng 3×3 ga (+5) o‘sdi. 4×4 ga o‘tish uchun nechta yangi kvadrat qo‘shiladi?",
+          "explanation": "Kvadratlar farqi toq sonlar qatori: 4² − 3² = 16 − 9 = 7."
+        },
+        "ru": {
+          "title": "Рост квадрата уголками",
+          "prompt": "От 1×1 к 2×2 добавили 3 клетки, к 3×3 — 5. Сколько клеток нужно до 4×4?",
+          "explanation": "Разности квадратов — нечётные числа: 4² − 3² = 16 − 9 = 7."
+        }
+      },
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "dotPattern",
+        "kind": "squareL",
+        "n": 4,
+        "added": 7
+      }
+    },
+    {
+      "id": "CH-003",
+      "category": "patterns",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Aylanıwshı kórsetkish",
+          "prompt": "Kórsetkish hár qádemde saat strelkası boyınsha 90° burıladı: ↑ → ↓ ←. 7-qádemde qay jaqqa qaraydı?",
+          "explanation": "Cikl uzınlıǵı 4. 7 = 4·1 + 3, demek 3-poziciya — tómenge (↓)."
+        },
+        "uz": {
+          "title": "Aylanuvchi ko‘rsatkich",
+          "prompt": "Ko‘rsatkich har qadamda soat strelkasi bo‘ylab 90° buriladi: ↑ → ↓ ←. 7-qadamda qayerga qaraydi?",
+          "explanation": "Sikl uzunligi 4. 7 = 4·1 + 3, demak 3-holat — pastga (↓)."
+        },
+        "ru": {
+          "title": "Вращающаяся стрелка",
+          "prompt": "Стрелка поворачивается на 90° по часовой стрелке: ↑ → ↓ ←. Куда она укажет на 7-м шаге?",
+          "explanation": "Период равен 4. 7 = 4·1 + 3, значит 3-я позиция — вниз (↓)."
+        }
+      },
+      "options": [
+        "↑",
+        "→",
+        "↓",
+        "←"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "rotationSeq",
+        "arrows": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "answerAngle": 180
+      }
+    },
+    {
+      "id": "CH-004",
+      "category": "patterns",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Kvadrat ramka torı",
+          "prompt": "4×4 ólshemli kvadratnıń tek sırtqı shetindegi kletkaları boyaldı. Neshe kletka boyalǵan?",
+          "explanation": "Barlıǵı 4×4 = 16, ishki 2×2 = 4 kletka bos: 16 − 4 = 12 kletka."
+        },
+        "uz": {
+          "title": "Kvadrat ramka to‘ri",
+          "prompt": "4×4 o‘lchamli kvadratning faqat tashqi chetidagi kataklari bo‘yaldi. Nechta katak bo‘yalgan?",
+          "explanation": "Jami 4×4 = 16, ichki 2×2 = 4 katak bo‘sh: 16 − 4 = 12 katak."
+        },
+        "ru": {
+          "title": "Рамка квадрата",
+          "prompt": "В квадрате 4×4 закрашены только крайние клетки по периметру. Сколько клеток закрашено?",
+          "explanation": "Всего 4×4 = 16, внутри 2×2 = 4 пустых: 16 − 4 = 12 клеток."
+        }
+      },
+      "options": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "gridBorder",
+        "size": 4,
+        "answer": 12
+      }
+    },
+    {
+      "id": "CH-005",
+      "category": "patterns",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Altımúyeshli gúl qatlamı",
+          "prompt": "Orayda 1 kletka, 1-sheńberde 6 kletka, 2-sheńberde 12 kletka bar. 3-sheńberde neshe kletka boladı?",
+          "explanation": "Hár kelesi altımúyeshli qatlamda 6 kletka kóbeyedi: 6·3 = 18."
+        },
+        "uz": {
+          "title": "Oltiburchakli gul qatlami",
+          "prompt": "Markazda 1 katak, 1-halqada 6 katak, 2-halqada 12 katak bor. 3-halqada nechta katak bo‘ladi?",
+          "explanation": "Har keyingi oltiburchakli halqa 6 taga ortadi: 6·3 = 18."
+        },
+        "ru": {
+          "title": "Шестиугольные кольца",
+          "prompt": "В центре 1 ячейка, в 1-м кольце 6, во 2-м — 12. Сколько ячеек в 3-м кольце?",
+          "explanation": "Каждое следующее гексагональное кольцо растёт на 6: 6·3 = 18."
+        }
+      },
+      "options": [
+        "16",
+        "18",
+        "19",
+        "24"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "hexRing",
+        "rings": [
+          1,
+          6,
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "id": "CH-006",
+      "category": "patterns",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Shaxmat taxtasındaǵı múyeshler",
+          "prompt": "5×5 shaxmat taxtasınıń tórt múyeshi qara. Taxtada barlıǵı neshe qara kletka bar?",
+          "explanation": "Taq ólshemli (5×5) taxtada múyeshler reńi bir kletka kóp boladı: (25 + 1)/2 = 13."
+        },
+        "uz": {
+          "title": "Shaxmat taxtasidagi burchaklar",
+          "prompt": "5×5 shaxmat taxtasining to‘rt burchagi qora. Taxtada jami nechta qora katak bor?",
+          "explanation": "Toq o‘lchamli (5×5) taxtada burchak rangi 1 taga ko‘p bo‘ladi: (25 + 1)/2 = 13."
+        },
+        "ru": {
+          "title": "Чёрные клетки 5×5",
+          "prompt": "На шахматной доске 5×5 все четыре угла чёрные. Сколько всего чёрных клеток?",
+          "explanation": "На доске нечётного размера цвет углов преобладает на 1: (25 + 1)/2 = 13."
+        }
+      },
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "checkerBoard",
+        "size": 5,
+        "darkCount": 13
+      }
+    },
+    {
+      "id": "CH-007",
+      "category": "patterns",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Paskal qatarınıń jıyındısı",
+          "prompt": "Paskal úshmúyeshliginde 1-qatar: 1, 2-qatar: 1+1=2, 3-qatar: 1+2+1=4. 6-qatardıń jıyındısı neshe?",
+          "explanation": "n-qatar jıyındısı 2ⁿ⁻¹ boladı. 6-qatar ushın 2⁵ = 32."
+        },
+        "uz": {
+          "title": "Paskal qatorining yig‘indisi",
+          "prompt": "Paskal uchburchagida 1-qator: 1, 2-qator: 2, 3-qator: 4. 6-qator yig‘indisi nechaga teng?",
+          "explanation": "n-qator yig‘indisi 2ⁿ⁻¹ ga teng. 6-qator uchun 2⁵ = 32."
+        },
+        "ru": {
+          "title": "Сумма строки Паскаля",
+          "prompt": "В треугольнике Паскаля суммы строк: 1, 2, 4... Чему равна сумма 6-й строки?",
+          "explanation": "Сумма n-й строки равна 2ⁿ⁻¹. Для 6-й строки это 2⁵ = 32."
+        }
+      },
+      "options": [
+        "16",
+        "24",
+        "32",
+        "64"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "pascal",
+        "rows": 6,
+        "highlightRow": 5
+      }
+    },
+    {
+      "id": "CH-008",
+      "category": "patterns",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Tiyisken kóp múyeshlikler",
+          "prompt": "1 kvadrattıń 4 qabırǵası bar, 2 qosılǵan kvadrattıń sırtqı perimetri 6, 3 ewiniki 8. 10 qosılǵan kvadrattıń perimetri neshe?",
+          "explanation": "Hár jańa kvadrat perimetrge 2 qabırǵa qosadı: P(n) = 2n + 2 → 2·10 + 2 = 22."
+        },
+        "uz": {
+          "title": "Tutash kvadratlar zanjiri",
+          "prompt": "1 kvadrat perimetri 4, 2 tutash kvadratniki 6, 3 tasiniki 8. 10 ta tutash kvadratning perimetri necha?",
+          "explanation": "Har yangi kvadrat perimetrga 2 qo‘shadi: P(n) = 2n + 2 → 2·10 + 2 = 22."
+        },
+        "ru": {
+          "title": "Цепочка квадратов",
+          "prompt": "Периметр 1 квадрата равен 4, двух смежных — 6, трёх — 8. Каков периметр 10 квадратов в ряд?",
+          "explanation": "Каждый новый квадрат добавляет 2 к периметру: P(n) = 2n + 2 = 22."
+        }
+      },
+      "options": [
+        "20",
+        "22",
+        "24",
+        "30"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "chainShape",
+        "count": 4,
+        "targetN": 10,
+        "formula": "2n + 2"
+      }
+    },
+    {
+      "id": "CH-009",
+      "category": "patterns",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Sheńberdi bóliwshi xordalar",
+          "prompt": "Sheńber ishindegi 3 tuwrı sızıq onı eń kóp degende neshe bólekke bóle aladı?",
+          "explanation": "n tuwrı ushın maksimum bólekler sanı 1 + n(n+1)/2 = 1 + 6 = 7."
+        },
+        "uz": {
+          "title": "Doirani bo‘luvchi chiziqlar",
+          "prompt": "Doirani 3 ta to‘g‘ri chiziq bilan eng ko‘pi bilan nechta bo‘lakka bo‘lish mumkin?",
+          "explanation": "n ta chiziq uchun maksimum: 1 + n(n+1)/2 = 1 + 6 = 7."
+        },
+        "ru": {
+          "title": "Разбиение круга прямыми",
+          "prompt": "На какое наибольшее число частей 3 прямые могут разделить круг?",
+          "explanation": "Максимум для n прямых равен 1 + n(n+1)/2 = 1 + 6 = 7 частей."
+        }
+      },
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "circleCuts",
+        "lines": 3,
+        "regions": 7
+      }
+    },
+    {
+      "id": "CH-010",
+      "category": "patterns",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Fibonachchi baspaldaǵı",
+          "prompt": "Baspaldaqtı bir qádemde 1 yamasa 2 basqısh atlap shıǵıw múmkin. 5 basqıshlı baspaldaqtı neshe usıl menen shıǵıwǵa boladı?",
+          "explanation": "Usıllar sanı Fibonachchi izbe-izligi: F(1)=1, F(2)=2, F(3)=3, F(4)=5, F(5)=8."
+        },
+        "uz": {
+          "title": "Fibonachchi zinapoyasi",
+          "prompt": "Zinadan bir qadamda 1 yoki 2 pog‘ona sakrab chiqish mumkin. 5 pog‘onali zinani nechta usulda chiqish mumkin?",
+          "explanation": "Usullar soni Fibonachchi ketma-ketligi: 1, 2, 3, 5, 8."
+        },
+        "ru": {
+          "title": "Лестница Фибоначчи",
+          "prompt": "На лестницу можно шагать через 1 или 2 ступеньки. Сколькими способами можно подняться на 5 ступенек?",
+          "explanation": "Число способов подчиняется ряду Фибоначчи: 1, 2, 3, 5, 8."
+        }
+      },
+      "options": [
+        "5",
+        "7",
+        "8",
+        "10"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "stairs",
+        "steps": 5,
+        "ways": 8
+      }
+    },
+    {
+      "id": "CH-011",
+      "category": "patterns",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Kóp múyeshlik diagonalları",
+          "prompt": "Qabarıq 6-múyeshliktiń barlıq neshe diagonalı bar?",
+          "explanation": "Formula: n(n − 3)/2 = 6·3/2 = 9 diagonal."
+        },
+        "uz": {
+          "title": "Ko‘pburchak diagonallari",
+          "prompt": "Qavariq 6-burchakning jami nechta diagonali bor?",
+          "explanation": "Formula: n(n − 3)/2 = 6·3/2 = 9 ta diagonal."
+        },
+        "ru": {
+          "title": "Диагонали шестиугольника",
+          "prompt": "Сколько всего диагоналей у выпуклого шестиугольника?",
+          "explanation": "По формуле n(n − 3)/2 = 6·3/2 = 9 диагоналей."
+        }
+      },
+      "options": [
+        "6",
+        "9",
+        "12",
+        "15"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "polygonDiags",
+        "sides": 6,
+        "diags": 9
+      }
+    },
+    {
+      "id": "CH-012",
+      "category": "patterns",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Spiral diagonalları",
+          "prompt": "Oraydan 1 den baslap spiral boylap toltırılǵan 3×3 keste múyeshlerinde 3, 5, 7, 9 tur. 5×5 spiraldıń eń úlken múyesh sanı neshe?",
+          "explanation": "k×k taq spiraldıń sırtqı oń-joqarı múyeshi bárqulla k² boladı: 5² = 25."
+        },
+        "uz": {
+          "title": "Spiral burchaklari",
+          "prompt": "Markazdan 1 dan boshlab spiral to‘ldirilgan 3×3 jadvalda maksimal burchak 9. 5×5 spiralning eng katta burchak soni necha?",
+          "explanation": "k×k toq spiralning oxirgi burchagi doim k² bo‘ladi: 5² = 25."
+        },
+        "ru": {
+          "title": "Угол числовой спирали",
+          "prompt": "В спирали 3×3 от 1 из центра наибольший угол равен 9. Каково наибольшее угловое число в спирали 5×5?",
+          "explanation": "В спирали k×k наибольший угол всегда равен k² = 25."
+        }
+      },
+      "options": [
+        "21",
+        "23",
+        "25",
+        "27"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "spiralGrid",
+        "size": 3,
+        "answer": 25
+      }
+    },
+    {
+      "id": "CH-013",
+      "category": "matchsticks",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Shırpıdan 2 kvadrat",
+          "prompt": "12 shırpıdan 2×2 tor jasalǵan. Ishki eki qońsı shırpını alıp taslasaq, barlıǵı neshe kvadrat qaladı?",
+          "explanation": "Ishki eki qońsı qabırǵa alınsa, 1 úlken (2×2) hám 1 kishi (1×1) kvadrat qaladı — jámi 2 kvadrat."
+        },
+        "uz": {
+          "title": "Gugurtdan 2 kvadrat",
+          "prompt": "12 ta gugurtdan 2×2 to‘r yasalgan. Ichki ikki qo‘shni gugurtni olib tashlasak, jami nechta kvadrat qoladi?",
+          "explanation": "Ichki ikki qo‘shni cho‘p olinsa, 1 katta (2×2) va 1 kichik (1×1) kvadrat qoladi — jami 2 ta."
+        },
+        "ru": {
+          "title": "Два квадрата из спичек",
+          "prompt": "Из 12 спичек сложена сетка 2×2. Если убрать 2 внутренние смежные спички, сколько квадратов останется?",
+          "explanation": "Останутся ровно 1 большой (2×2) и 1 маленький (1×1) — всего 2 квадрата."
+        }
+      },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "grid2x2",
+        "removeIdx": [
+          4,
+          7
+        ],
+        "label": "−2 → 2 □"
+      }
+    },
+    {
+      "id": "CH-014",
+      "category": "matchsticks",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "6 + 4 = 4 teńlemesin dúzetiw",
+          "prompt": "Shırpılardan «6 + 4 = 4» jazılǵan. 1 shırpını jıljıtıp «8 − 4 = 4» alıw ushın shırpı qay jerden alınadı?",
+          "explanation": "«+» belgisindegi tik shırpı «6» ǵa qoyıladı hám «8 − 4 = 4» durıs teńlemesi shıǵadı."
+        },
+        "uz": {
+          "title": "6 + 4 = 4 tenglamasini tuzatish",
+          "prompt": "Gugurtlardan «6 + 4 = 4» yozilgan. 1 ta gugurtni siljitib «8 − 4 = 4» hosil qilinganda, qaysi belgidan cho‘p olinadi?",
+          "explanation": "«+» belgisidagi tik gugurt «6» ga o‘tkaziladi va «8 − 4 = 4» to‘g‘ri tenglama chiqadi."
+        },
+        "ru": {
+          "title": "Исправь 6 + 4 = 4",
+          "prompt": "Из спичек выложено «6 + 4 = 4». Переложив 1 спичку, получаем верное равенство «8 − 4 = 4». Откуда взяли спичку?",
+          "explanation": "Вертикальную спичку из знака «+» переносим в цифру «6», получая «8 − 4 = 4»."
+        }
+      },
+      "options": [
+        {
+          "kaa": "«+» belgisinen",
+          "uz": "«+» belgisidan",
+          "ru": "Из знака «+»"
+        },
+        {
+          "kaa": "«=» belgisinen",
+          "uz": "«=» belgisidan",
+          "ru": "Из знака «=»"
+        },
+        {
+          "kaa": "Birinshi «4» ten",
+          "uz": "Birinchi «4» dan",
+          "ru": "Из первой «4»"
+        },
+        {
+          "kaa": "Ekinshi «4» ten",
+          "uz": "Ikkinchi «4» dan",
+          "ru": "Из второй «4»"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "matchEq",
+        "before": "6 + 4 = 4",
+        "after": "8 − 4 = 4"
+      }
+    },
+    {
+      "id": "CH-015",
+      "category": "matchsticks",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "5 shırpıdan úshmúyeshlikler",
+          "prompt": "Teń qabırǵalı úshmúyeshliklerdi 1 qabırǵasın ortaq etip qoysaq, 5 shırpıdan neshe úshmúyeshlik shıǵadı?",
+          "explanation": "Birinshi úshmúyeshlikke 3, ekinshisine tek 2 shırpı jetkilikli (3 + 2 = 5) — jámi 2 úshmúyeshlik."
+        },
+        "uz": {
+          "title": "5 gugurtdan uchburchaklar",
+          "prompt": "Teng tomonli uchburchaklar 1 tomonini umumiy qilsa, 5 ta gugurtdan nechta uchburchak chiqadi?",
+          "explanation": "Birinchisiga 3, ikkinchisiga 2 gugurt yetarli (3 + 2 = 5) — jami 2 ta."
+        },
+        "ru": {
+          "title": "Треугольники из 5 спичек",
+          "prompt": "Сколько равносторонних треугольников с общей стороной можно сложить из 5 спичек на плоскости?",
+          "explanation": "Первый требует 3 спички, второй — ещё 2 (3 + 2 = 5), итого 2 треугольника."
+        }
+      },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "twoTriangles",
+        "removeIdx": [],
+        "label": "5 → 2 △"
+      }
+    },
+    {
+      "id": "CH-016",
+      "category": "matchsticks",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "9 − 3 = 8 teńlemesi",
+          "prompt": "Shırpılı «9 − 3 = 8» qáte jazılǵan. 1 shırpını jıljıtıp qaysı durıs teńlemeni alıw múmkin?",
+          "explanation": "«9» nıń oń-joqarı shırpısın «−» belgisiniń ústine qoysaq, «5 + 3 = 8» durıs teńlemesi shıǵadı!"
+        },
+        "uz": {
+          "title": "9 − 3 = 8 tenglamasi",
+          "prompt": "Gugurtli «9 − 3 = 8» xato. 1 gugurtni siljitib qaysi to‘g‘ri tenglamani hosil qilish mumkin?",
+          "explanation": "«9» ning yuqori-o‘ng gugurtini «−» belgisiga qo‘ysak, «5 + 3 = 8» chiqadi!"
+        },
+        "ru": {
+          "title": "Исправь 9 − 3 = 8",
+          "prompt": "Выложено «9 − 3 = 8». Какое верное равенство получится, если переложить ровно 1 спичку?",
+          "explanation": "Переносим правую верхнюю спичку из «9» в «−»: получаем «5 + 3 = 8»!"
+        }
+      },
+      "options": [
+        "5 + 3 = 8",
+        "9 − 5 = 3",
+        "8 − 3 = 6",
+        "9 + 3 = 8"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "matchEq",
+        "before": "9 − 3 = 8",
+        "after": "5 + 3 = 8"
+      }
+    },
+    {
+      "id": "CH-017",
+      "category": "matchsticks",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "6 shırpıdan 4 úshmúyeshlik",
+          "prompt": "6 birdey shırpıdan qabırǵası 1 shırpıǵa teń bolǵan 4 teń qabırǵalı úshmúyeshlikti qalay qurıw múmkin?",
+          "explanation": "Tegislikte múmkin emes, biraq keńislikte (3D) turaqlı tetraedr (úshmúyeshli piramida) 6 qır hám 4 jaqtan ibarat!"
+        },
+        "uz": {
+          "title": "6 gugurtdan 4 uchburchak",
+          "prompt": "6 ta bir xil gugurtdan tomoni 1 gugurtga teng 4 ta teng tomonli uchburchakni qanday yasash mumkin?",
+          "explanation": "Tekislikda iloji yo‘q, lekin fazoda (3D) muntazam tetraedr 6 qirra va 4 yoqdan iborat!"
+        },
+        "ru": {
+          "title": "4 треугольника из 6 спичек",
+          "prompt": "Как из 6 одинаковых спичек сложить 4 равносторонних треугольника со стороной в 1 спичку?",
+          "explanation": "На плоскости невозможно, но в 3D это правильный тетраэдр: 6 рёбер и 4 треугольные грани!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "3D tetraedr qurıp",
+          "uz": "3D tetraedr yasab",
+          "ru": "Собрать 3D-тетраэдр"
+        },
+        {
+          "kaa": "Tek tegislikte",
+          "uz": "Faqat tekislikda",
+          "ru": "Только на плоскости"
+        },
+        {
+          "kaa": "Shırpılardı sındırıp",
+          "uz": "Gugurtlarni sindirib",
+          "ru": "Ломая спички"
+        },
+        {
+          "kaa": "Múmkin emes",
+          "uz": "Mumkin emas",
+          "ru": "Невозможно"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "tetrahedron",
+        "removeIdx": [],
+        "label": "6 → 4 △ (3D)"
+      }
+    },
+    {
+      "id": "CH-018",
+      "category": "matchsticks",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Rim cifrları: VI = IV − III",
+          "prompt": "Shırpılı «VI = IV − III» qáte. 1 shırpını jıljıtıp durıs Rim teńlemesin alıń.",
+          "explanation": "Oń jaqtaǵı «III» ten 1 shırpını «−» belgisiniń ústine qoysaq, «VI = IV + II» (6 = 4 + 2) durıs teńlemesi shıǵadı!"
+        },
+        "uz": {
+          "title": "Rim raqamlari: VI = IV − III",
+          "prompt": "Gugurtli «VI = IV − III» noto‘g‘ri. 1 ta gugurtni siljitib qaysi to‘g‘ri Rim tenglamasi chiqadi?",
+          "explanation": "O‘ngdagi «III» ning 1 tayoqchasini «−» ustiga qo‘yib «VI = IV + II» hosil bo‘ladi!"
+        },
+        "ru": {
+          "title": "Римские спички: VI = IV − III",
+          "prompt": "Выложено неверное равенство «VI = IV − III». Что получится, если переложить 1 спичку?",
+          "explanation": "Переносим одну «I» из «III» на знак «−» — получаем «VI = IV + II» (6 = 4 + 2)!"
+        }
+      },
+      "options": [
+        "VI = IV + II",
+        "V = IV + III",
+        "VI = V − I",
+        "IV = VI − III"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "matchEq",
+        "before": "VI = IV − III",
+        "after": "VI = IV + II"
+      }
+    },
+    {
+      "id": "CH-019",
+      "category": "matchsticks",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "12 shırpılı 3 kvadrat",
+          "prompt": "12 shırpıdan 2×2 tor jasalǵan (4 kishi kvadrat). 3 shırpını jıljıtıp dál 3 birdey kvadrat jasaw múmkin be, hám olardıń ortaq qabırǵası neshe?",
+          "explanation": "3 bólek birdey kvadrat ushın 3×4 = 12 shırpı kerek — demek ortaq qabırǵa 0 boladı (tek ushları tiyisedi)."
+        },
+        "uz": {
+          "title": "12 gugurtdan 3 ta teng kvadrat",
+          "prompt": "12 gugurtdan 3 ta alohida teng kvadrat yasalsa, ularning umumiy tomonlari soni nechta bo‘ladi?",
+          "explanation": "Har bir alohida kvadratga 4 ta gugurt ketadi: 3×4 = 12, demak umumiy tomon 0 ta."
+        },
+        "ru": {
+          "title": "3 равных квадрата из 12 спичек",
+          "prompt": "Если из 12 спичек сложить ровно 3 равных квадрата, сколько общих сторон у них будет?",
+          "explanation": "На 3 квадрата без общих сторон нужно 3×4 = 12 спичек — значит общих сторон ровно 0."
+        }
+      },
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "threeDiagSquares",
+        "removeIdx": [],
+        "label": "12 = 3 × 4"
+      }
+    },
+    {
+      "id": "CH-020",
+      "category": "matchsticks",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "9 shırpıdan 5 úshmúyeshlik",
+          "prompt": "9 shırpıdan qabırǵası 2 shırpılı úlken úshmúyeshlik hám onıń ishinde 4 kishi úshmúyeshlik bar. Barlıǵı neshe úshmúyeshlik kórinedi?",
+          "explanation": "4 kishi (qabırǵası 1) + 1 úlken (qabırǵası 2) = jámi 5 úshmúyeshlik!"
+        },
+        "uz": {
+          "title": "9 gugurtdan uchburchaklar",
+          "prompt": "9 ta gugurtdan tomoni 2 gugurtli katta uchburchak ichida 4 ta kichik uchburchak yasaldi. Jami nechta uchburchak bor?",
+          "explanation": "4 ta kichik + 1 ta katta = jami 5 ta uchburchak."
+        },
+        "ru": {
+          "title": "Треугольник из 9 спичек",
+          "prompt": "Из 9 спичек сложен треугольник со стороной 2, разбитый на маленькие. Сколько всего треугольников на рисунке?",
+          "explanation": "4 маленьких треугольника + 1 большой внешний = всего 5 треугольников."
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "tri9",
+        "removeIdx": [],
+        "label": "4 + 1 = 5 △"
+      }
+    },
+    {
+      "id": "CH-021",
+      "category": "matchsticks",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "3×3 tordaǵı barlıq shırpılar",
+          "prompt": "3×3 kvadrat torın tolıq shırpılardan qurıw ushın barlıǵı neshe shırpı kerek?",
+          "explanation": "4 gorizontal qatarda 3 ten (12) + 4 vertikal qatarda 3 ten (12) = 2n(n+1) = 2·3·4 = 24 shırpı."
+        },
+        "uz": {
+          "title": "3×3 to‘rdagi jami gugurtlar",
+          "prompt": "3×3 kvadrat to‘rini gugurtlardan to‘liq qurish uchun jami nechta gugurt kerak?",
+          "explanation": "Formula 2n(n+1): 2·3·4 = 24 ta gugurt (12 gorizontal + 12 vertikal)."
+        },
+        "ru": {
+          "title": "Спички в сетке 3×3",
+          "prompt": "Сколько спичек требуется, чтобы полностью выложить квадратную сетку 3×3?",
+          "explanation": "По формуле 2n(n+1) = 2·3·4 = 24 спички (12 горизонтальных и 12 вертикальных)."
+        }
+      },
+      "options": [
+        "18",
+        "20",
+        "24",
+        "27"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "grid3x3",
+        "removeIdx": [],
+        "label": "2·3·4 = 24"
+      }
+    },
+    {
+      "id": "CH-022",
+      "category": "matchsticks",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "508 den eń úlken san",
+          "prompt": "Shırpılı 7-segmentli «508» sanınan 2 shırpını jıljıtıp eń úlken qaysı 3 cifrlı san alıw múmkin?",
+          "explanation": "«8» den sol-tómen shırpını «5» ke qoyıp «9», «0» den sol-tómen shırpını ortasına jıljıtıp «9» etemiz → «999»!"
+        },
+        "uz": {
+          "title": "508 dan eng katta 3 xonali son",
+          "prompt": "Gugurtli «508» sonidan aynan 2 ta gugurtni siljitib hosil qilinadigan eng katta 3 xonali son qaysi?",
+          "explanation": "«8» dan 1 gugurt «5» ga o‘tib «9» bo‘ladi, «0» dagi 1 gugurt markazga ko‘chib «9» bo‘ladi → «999»!"
+        },
+        "ru": {
+          "title": "Максимум из 508",
+          "prompt": "Какое наибольшее трёхзначное число можно получить из спичечного «508», переложив ровно 2 спички?",
+          "explanation": "Из «8» берём левую нижнюю спичку в «5» (→ 9), а в «0» переносим левую нижнюю в центр (→ 9): получаем «999»!"
+        }
+      },
+      "options": [
+        "909",
+        "968",
+        "998",
+        "999"
+      ],
+      "answerIndex": 3,
+      "visual": {
+        "type": "matchEq",
+        "before": "5 0 8",
+        "after": "9 9 9"
+      }
+    },
+    {
+      "id": "CH-023",
+      "category": "matchsticks",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "3×3 torda barlıq kvadratlardı buzıw",
+          "prompt": "3×3 shırpı torında (24 shırpı) birde-bir kvadrat (1×1, 2×2, 3×3) qalmawı ushın eń keminde neshe shırpı alıw kerek?",
+          "explanation": "Ár 1×1 kvadratta keminde 1 qabırǵa alınıwı shárt; 9 kishi kvadrat eń kóp 2-den ortaq qabırǵa bólisedi, biraq eń minimal jabıw 6 shırpı!"
+        },
+        "uz": {
+          "title": "3×3 to‘rda barcha kvadratlarni yo‘qotish",
+          "prompt": "3×3 gugurt to‘rida birorta ham (1×1, 2×2, 3×3) kvadrat qolmasligi uchun kamida nechta gugurt olish kerak?",
+          "explanation": "Barcha 1×1, 2×2 va 3×3 kvadratlarni buzish uchun minimal soni 6 ta gugurtdir."
+        },
+        "ru": {
+          "title": "Разрушить все квадраты 3×3",
+          "prompt": "Какое наименьшее число спичек нужно убрать из сетки 3×3, чтобы не осталось ни одного квадрата любого размера?",
+          "explanation": "Чтобы разрушить все 14 квадратов (1×1, 2×2 и 3×3), необходимо и достаточно убрать 6 спичек."
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "matchsticks",
+        "layout": "grid3x3",
+        "removeIdx": [
+          1,
+          5,
+          8,
+          13,
+          16,
+          22
+        ],
+        "label": "min = 6"
+      }
+    },
+    {
+      "id": "CH-024",
+      "category": "cubes",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "2×2×2 kub minarası",
+          "prompt": "2×2×2 úlken kubı kishi birlik kublardan quralǵan. Bir múyeshten qaraǵanda 7 kub kórinedi. Neshe kub jasırın tur?",
+          "explanation": "Barlıǵı 2×2×2 = 8 kub. 7 ewi kórinedi, demek artqı tómengi múyeshte 8 − 7 = 1 kub jasırın."
+        },
+        "uz": {
+          "title": "2×2×2 kub minorasi",
+          "prompt": "2×2×2 katta kub birlik kublardan tuzilgan. Bir burchakdan qaraganda 7 ta kub ko‘rinadi. Nechta kub yashirin?",
+          "explanation": "Jami 2×2×2 = 8 kub. 7 tasi ko‘rinadi, demak orqa pastki burchakda 8 − 7 = 1 kub yashirin."
+        },
+        "ru": {
+          "title": "Скрытый куб в 2×2×2",
+          "prompt": "Большой куб 2×2×2 собран из кубиков. С одного угла видны 7 кубиков. Сколько кубиков скрыто?",
+          "explanation": "Всего 2³ = 8 кубиков. Видны 7, значит в дальнем нижнем углу скрыт ровно 1 кубик."
+        }
+      },
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "isoCubes",
+        "heights": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "hiddenCount": 1
+      }
+    },
+    {
+      "id": "CH-025",
+      "category": "cubes",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Baspaldaq piramida",
+          "prompt": "Birinshi qatarda 3, ekinshisinde 2, úshinshisinde 1 kub biyikligindegi 2×2 baspaldaq figura bar (biyiklikler: 3, 2, 2, 1). Barlıǵı neshe kub bar?",
+          "explanation": "Biyiklikler jıyındısı: 3 + 2 + 2 + 1 = 8 kub."
+        },
+        "uz": {
+          "title": "Zinapoya piramida",
+          "prompt": "2×2 asosli figurada ustun balandliklari 3, 2, 2 va 1 kub. Figurada jami nechta kub bor?",
+          "explanation": "Ustunlar yig‘indisi: 3 + 2 + 2 + 1 = 8 ta kub."
+        },
+        "ru": {
+          "title": "Ступенчатая башня",
+          "prompt": "На основании 2×2 стоят столбики высотой 3, 2, 2 и 1 кубик. Сколько всего кубиков?",
+          "explanation": "Складываем высоты столбиков: 3 + 2 + 2 + 1 = 8 кубиков."
+        }
+      },
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "isoCubes",
+        "heights": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "hiddenCount": 2
+      }
+    },
+    {
+      "id": "CH-026",
+      "category": "cubes",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Tóbesi bos minara",
+          "prompt": "3×3 kublıq tiykarǵı qabat tolıq (9 kub), ústinde tek múyeshlerde 4 kub tur. Barlıǵı neshe kub bar?",
+          "explanation": "Tómengi qabat 9 + joqarǵı 4 múyesh = 13 kub."
+        },
+        "uz": {
+          "title": "Burchakli minora",
+          "prompt": "3×3 pastki qavat to‘liq (9 kub), uning ustida faqat 4 burchakda 1 tadan kub bor. Jami nechta kub?",
+          "explanation": "Pastki qavat 9 + yuqoridagi 4 burchak = 13 ta kub."
+        },
+        "ru": {
+          "title": "Башня с зубцами",
+          "prompt": "Нижний слой 3×3 заполнен полностью (9 кубиков), а сверху стоят по 1 кубику на 4 углах. Сколько всего?",
+          "explanation": "9 + 4 = 13 кубиков."
+        }
+      },
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "isoCubes",
+        "heights": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "hiddenCount": 3
+      }
+    },
+    {
+      "id": "CH-027",
+      "category": "cubes",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Toliq 3×3×3 kubqa neshe jetpeydi?",
+          "prompt": "3×3×3 kubtan joqarǵı aldıńǵı 2×2 múyeshinen 4 kub alınıp taslandı. Neshe kub qaldı?",
+          "explanation": "Tolıq kub 27 kubtan ibarat: 27 − 4 = 23 kub qaldı."
+        },
+        "uz": {
+          "title": "3×3×3 kubdan olingan bo‘lak",
+          "prompt": "3×3×3 kubning yuqori old qismidan 4 ta kub olindi. Nechta kub qoldi?",
+          "explanation": "To‘liq kub 27 ta: 27 − 4 = 23 ta kub qoldi."
+        },
+        "ru": {
+          "title": "Вырез в кубе 3×3×3",
+          "prompt": "Из куба 3×3×3 вынули 4 верхних передних кубика. Сколько кубиков осталось?",
+          "explanation": "Всего было 27 кубиков: 27 − 4 = 23 кубика."
+        }
+      },
+      "options": [
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "isoCubes",
+        "heights": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "hiddenCount": 8
+      }
+    },
+    {
+      "id": "CH-028",
+      "category": "cubes",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "3×3×3 boyalǵan kub: 0 jaǵı boyalǵan",
+          "prompt": "3×3×3 kub sırtınan kók reńge boyalıp, 27 kishi kubqa bólindi. Birde-bir jaǵı boyalmaǵan neshe kub bar?",
+          "explanation": "Tek eń oraydaǵı (3−2)³ = 1³ = 1 kub sırtqa shıqpaydı."
+        },
+        "uz": {
+          "title": "Bo‘yalgan 3×3×3 kub: bo‘yalmaganlar",
+          "prompt": "3×3×3 kub tashqaridan bo‘yalib, 27 kichik kubga bo‘lindi. Birorta yog‘i bo‘yalmagan nechta kub bor?",
+          "explanation": "Faqat markazdagi (3−2)³ = 1 ta kub bo‘yalmaydi."
+        },
+        "ru": {
+          "title": "Окрашенный куб 3×3×3: внутри",
+          "prompt": "Куб 3×3×3 покрасили снаружи и распилили на 27 кубиков. Сколько кубиков вообще не окрашены?",
+          "explanation": "Не окрашен только центральный внутренний кубик: (3−2)³ = 1."
+        }
+      },
+      "options": [
+        "0",
+        "1",
+        "6",
+        "8"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "paintedCube",
+        "size": 3,
+        "highlight": "inner"
+      }
+    },
+    {
+      "id": "CH-029",
+      "category": "cubes",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "3×3×3 boyalǵan kub: 2 jaǵı boyalǵan",
+          "prompt": "Sırtı boyalǵan 3×3×3 kubtan dál 2 jaǵı boyalǵan neshe kishi kub shıǵadı?",
+          "explanation": "Kubtıń 12 qırında múyeshlerden basqa 1-den kub bar: 12 × 1 = 12 kub."
+        },
+        "uz": {
+          "title": "Bo‘yalgan 3×3×3 kub: 2 yog‘i bo‘yalgan",
+          "prompt": "Tashqarisi bo‘yalgan 3×3×3 kubda aynan 2 ta yog‘i bo‘yalgan nechta kichik kub bor?",
+          "explanation": "Kubning 12 qirrasining har birida o‘rtada 1 tadan: 12 × 1 = 12 ta."
+        },
+        "ru": {
+          "title": "Окрашенный куб 3×3×3: 2 грани",
+          "prompt": "В окрашенном кубе 3×3×3 сколько маленьких кубиков имеют ровно 2 окрашенные грани?",
+          "explanation": "На каждом из 12 рёбер между углами стоит по 1 кубику: 12 × 1 = 12."
+        }
+      },
+      "options": [
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "paintedCube",
+        "size": 3,
+        "highlight": "edge"
+      }
+    },
+    {
+      "id": "CH-030",
+      "category": "cubes",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "3×3×3 boyalǵan kub: 1 jaǵı boyalǵan",
+          "prompt": "Sırtı boyalǵan 3×3×3 kubtan dál 1 jaǵı boyalǵan neshe kishi kub shıǵadı?",
+          "explanation": "6 jaqtıń hár biriniń dál orayında 1 kubtan bar: 6 × 1 = 6 kub."
+        },
+        "uz": {
+          "title": "Bo‘yalgan 3×3×3 kub: 1 yog‘i bo‘yalgan",
+          "prompt": "Tashqarisi bo‘yalgan 3×3×3 kubda aynan 1 yog‘i bo‘yalgan nechta kub bor?",
+          "explanation": "6 yoqning har biri markazida 1 tadan: 6 × 1 = 6 ta."
+        },
+        "ru": {
+          "title": "Окрашенный куб 3×3×3: 1 грань",
+          "prompt": "Сколько маленьких кубиков в окрашенном кубе 3×3×3 имеют ровно 1 окрашенную грань?",
+          "explanation": "В центре каждой из 6 граней находится по 1 такому кубику: 6 × 1 = 6."
+        }
+      },
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "paintedCube",
+        "size": 3,
+        "highlight": "face"
+      }
+    },
+    {
+      "id": "CH-031",
+      "category": "cubes",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Piramida baspaldaǵı",
+          "prompt": "3×3 tiykarda arqa múyesh 3, onıń qasındaǵılar 2, shetindegiler 1 biyiklikte ([[3,2,1],[2,2,1],[1,1,1]]). Barlıǵı neshe kub?",
+          "explanation": "Qatarlar boyınsha: (3+2+1) + (2+2+1) + (1+1+1) = 6 + 5 + 3 = 14 kub."
+        },
+        "uz": {
+          "title": "Piramida zinasi",
+          "prompt": "3×3 asosda balandliklar: [3,2,1], [2,2,1], [1,1,1]. Jami nechta kub bor?",
+          "explanation": "Qatorlar bo‘yicha yig‘indi: 6 + 5 + 3 = 14 ta kub."
+        },
+        "ru": {
+          "title": "Каскадная пирамида",
+          "prompt": "На сетке 3×3 высоты: [3,2,1], [2,2,1], [1,1,1]. Сколько всего кубиков?",
+          "explanation": "Суммируем по рядам: 6 + 5 + 3 = 14 кубиков."
+        }
+      },
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "isoCubes",
+        "heights": [
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "hiddenCount": 5
+      }
+    },
+    {
+      "id": "CH-032",
+      "category": "cubes",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "4×4×4 kub: ishki boyalmaǵanlar",
+          "prompt": "4×4×4 kub sırtınan boyalıp, 64 kubqa bólindi. Birde-bir jaǵı boyalmaǵan neshe kub bar?",
+          "explanation": "Ishki yadro 2×2×2 kub: (4 − 2)³ = 8 kub."
+        },
+        "uz": {
+          "title": "4×4×4 kub: ichki bo‘yalmaganlar",
+          "prompt": "4×4×4 kub tashqaridan bo‘yalib, 64 kubga bo‘lindi. Bo‘yalmagan nechta kub bor?",
+          "explanation": "Ichki qism 2×2×2 kubni tashkil etadi: (4 − 2)³ = 8 ta."
+        },
+        "ru": {
+          "title": "Куб 4×4×4: неокрашенные",
+          "prompt": "Куб 4×4×4 покрасили снаружи и распилили на 64 кубика. Сколько кубиков без краски?",
+          "explanation": "Внутреннее ядро имеет размер 2×2×2: (4 − 2)³ = 8 кубиков."
+        }
+      },
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "paintedCube",
+        "size": 4,
+        "highlight": "inner"
+      }
+    },
+    {
+      "id": "CH-033",
+      "category": "cubes",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "4×4×4 kub: 2 jaǵı boyalǵanlar",
+          "prompt": "Sırtı boyalǵan 4×4×4 kubta dál 2 jaǵı boyalǵan neshe kub bar?",
+          "explanation": "12 qırdıń hár birinde (4 − 2) = 2 kub bar: 12 × 2 = 24 kub."
+        },
+        "uz": {
+          "title": "4×4×4 kub: 2 yog‘i bo‘yalganlar",
+          "prompt": "Tashqarisi bo‘yalgan 4×4×4 kubda aynan 2 yog‘i bo‘yalgan nechta kub bor?",
+          "explanation": "12 qirraning har birida 4 − 2 = 2 tadan: 12 × 2 = 24 ta."
+        },
+        "ru": {
+          "title": "Куб 4×4×4: ровно 2 грани",
+          "prompt": "Сколько кубиков в окрашенном кубе 4×4×4 имеют ровно 2 окрашенные грани?",
+          "explanation": "На каждом из 12 рёбер по (4 − 2) = 2 кубика: 12 × 2 = 24."
+        }
+      },
+      "options": [
+        "16",
+        "20",
+        "24",
+        "32"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "paintedCube",
+        "size": 4,
+        "highlight": "edge"
+      }
+    },
+    {
+      "id": "CH-034",
+      "category": "cubes",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "3×3×3 kubtan ótken 3 tunnel",
+          "prompt": "3×3×3 kubtıń 3 oraylıq ósi boylap (X, Y, Z) tolıq tesik ashıldı. Neshe kishi kub qaldı?",
+          "explanation": "Oraydaǵı 1 kub + 6 jaq orayı = 7 kub alındı. Qalǵanı: 27 − 7 = 20 kub."
+        },
+        "uz": {
+          "title": "3×3×3 kubdagi 3 tunnel",
+          "prompt": "3×3×3 kubning uch o‘qi bo‘ylab markaziy teshiklar ochildi. Nechta kichik kub qoldi?",
+          "explanation": "Markazdagi 1 kub va 6 yoq markazi (jami 7 ta) olib tashlandi: 27 − 7 = 20 kub."
+        },
+        "ru": {
+          "title": "Три сквозных туннеля",
+          "prompt": "В кубе 3×3×3 проделали 3 сквозных центральных туннеля вдоль осей X, Y, Z. Сколько кубиков осталось?",
+          "explanation": "Убрали 1 центр и 6 центров граней (7 кубиков): 27 − 7 = 20 кубиков."
+        }
+      },
+      "options": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "isoCubes",
+        "heights": [
+          [
+            3,
+            2,
+            3
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "hiddenCount": 4
+      }
+    },
+    {
+      "id": "CH-035",
+      "category": "scales",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Eki shar hám bir kub",
+          "prompt": "Tárezdiń sol jaǵında 2 birdey shar, oń jaǵında 14 kg gir turıp teńlesti. 1 shardıń massası neshe kg?",
+          "explanation": "2 ● = 14 → ● = 14 / 2 = 7 kg."
+        },
+        "uz": {
+          "title": "Ikki shar va gir",
+          "prompt": "Tarozining chap tomonida 2 bir xil shar, o‘ng tomonida 14 kg tosh muvozanatda. 1 sharning massasi necha kg?",
+          "explanation": "2 ● = 14 → ● = 7 kg."
+        },
+        "ru": {
+          "title": "Два шара на весах",
+          "prompt": "На левой чаше 2 одинаковых шара, на правой гиря 14 кг — весы в равновесии. Чему равна масса 1 шара?",
+          "explanation": "2 ● = 14 → ● = 7 кг."
+        }
+      },
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "●",
+          "●"
+        ],
+        "right": [
+          "14"
+        ],
+        "eq": "2● = 14"
+      }
+    },
+    {
+      "id": "CH-036",
+      "category": "scales",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Kub hám gir teńsalmaqlıǵı",
+          "prompt": "Sol jaqta 2 kub hám 3 kg, oń jaqta 11 kg turıp tárez teńlesti. 1 kub neshe kg?",
+          "explanation": "Eki jaqtan 3 kg alsaq: 2 ■ = 8 → ■ = 4 kg."
+        },
+        "uz": {
+          "title": "Kub va tosh muvozanati",
+          "prompt": "Chapda 2 kub va 3 kg, o‘ngda 11 kg tosh muvozanatda. 1 kub necha kg?",
+          "explanation": "Ikki tomondan 3 kg olib tashlaymiz: 2 ■ = 8 → ■ = 4 kg."
+        },
+        "ru": {
+          "title": "Кубы и гиря",
+          "prompt": "Слева 2 куба и 3 кг, справа 11 кг — весы в равновесии. Сколько весит 1 куб?",
+          "explanation": "Убираем по 3 кг с обеих чаш: 2 ■ = 8 → ■ = 4 кг."
+        }
+      },
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "■",
+          "■",
+          "3"
+        ],
+        "right": [
+          "11"
+        ],
+        "eq": "2■ + 3 = 11"
+      }
+    },
+    {
+      "id": "CH-037",
+      "category": "scales",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Úshmúyeshlik hám shar",
+          "prompt": "1 úshmúyeshlik = 2 shar. Eger 1 shar = 5 g bolsa, 1 úshmúyeshlik + 1 shar neshe g?",
+          "explanation": "▲ = 2·5 = 10 g. Demek ▲ + ● = 10 + 5 = 15 g."
+        },
+        "uz": {
+          "title": "Uchburchak va shar",
+          "prompt": "1 uchburchak = 2 shar. Agar 1 shar = 5 g bo‘lsa, 1 uchburchak + 1 shar necha g?",
+          "explanation": "▲ = 10 g, demak ▲ + ● = 10 + 5 = 15 g."
+        },
+        "ru": {
+          "title": "Пирамида и шар",
+          "prompt": "1 треугольник уравновешивает 2 шара. Если 1 шар весит 5 г, сколько весят 1 треугольник и 1 шар вместе?",
+          "explanation": "▲ = 2·5 = 10 г, итого 10 + 5 = 15 г."
+        }
+      },
+      "options": [
+        "10",
+        "12",
+        "15",
+        "20"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "▲"
+        ],
+        "right": [
+          "●",
+          "●"
+        ],
+        "eq": "● = 5"
+      }
+    },
+    {
+      "id": "CH-038",
+      "category": "scales",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "3 teńgeden jalǵanın tabıw",
+          "prompt": "3 birdey teńgeniń birewi jeńilirek. Girlersiz eki tabaqlı tárezde eń keminde neshe ólshew menen jeńil teńgeni anıq tabıwǵa boladı?",
+          "explanation": "2 teńgeni tárezge qoyamız: qaysısı joqarı kóterilse sol jeńil; teń bolsa 3-teńge jeńil. Tek 1 ólshew jetkilikli!"
+        },
+        "uz": {
+          "title": "3 tangadan yengilini topish",
+          "prompt": "3 bir xil tangadan bittasi yengilroq. Toshlarsiz tarozida kamida nechta tortishda uni aniq topish mumkin?",
+          "explanation": "2 tangani qo‘yamiz: yengili ko‘tariladi; teng bo‘lsa 3-tanga yengil. 1 ta tortish yetarli!"
+        },
+        "ru": {
+          "title": "Фальшивая монета из 3",
+          "prompt": "Из 3 монет одна легче остальных. За какое минимальное число взвешиваний на чашечных весах без гирь её можно найти?",
+          "explanation": "Взвешиваем 2 монеты: если равны — третья фальшивая, иначе та, что выше. Хватит 1 взвешивания!"
+        }
+      },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "🪙₁"
+        ],
+        "right": [
+          "🪙₂"
+        ],
+        "eq": "🪙₃ ?"
+      }
+    },
+    {
+      "id": "CH-039",
+      "category": "scales",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Eki basqıshlı tárez",
+          "prompt": "1-tárezde: ■ + ● = 13. 2-tárezde: ■ + ■ + ● = 21. ● (shar) neshege teń?",
+          "explanation": "Ekinshi teńlemeden birinshisin alsaq: ■ = 21 − 13 = 8. Demek ● = 13 − 8 = 5."
+        },
+        "uz": {
+          "title": "Ikki bosqichli tarozi",
+          "prompt": "1-tarozida: ■ + ● = 13. 2-tarozida: ■ + ■ + ● = 21. ● (shar) nechaga teng?",
+          "explanation": "Ikkinchisidan birinchisini ayiramiz: ■ = 8. Demak ● = 13 − 8 = 5."
+        },
+        "ru": {
+          "title": "Система на весах",
+          "prompt": "На 1-х весах ■ + ● = 13, на 2-х: ■ + ■ + ● = 21. Чему равен ●?",
+          "explanation": "Вычитаем первое из второго: ■ = 8, значит ● = 13 − 8 = 5."
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "■",
+          "■",
+          "●"
+        ],
+        "right": [
+          "21"
+        ],
+        "eq": "■ + ● = 13"
+      }
+    },
+    {
+      "id": "CH-040",
+      "category": "scales",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "9 teńgeden jeńil teńge",
+          "prompt": "9 teńgeniń birewi jeńil. Eki tabaqlı tárezde (girsiz) onı kepilli túrde tabıw ushın eń keminde neshe ólshew kerek?",
+          "explanation": "3-3-3 etip bólemiz: 1-ólshew jeńil úshlikti anıqlaydı, 2-ólshew sol úshlikten anıq teńgeni tabadı → 2 ólshew (3² = 9)."
+        },
+        "uz": {
+          "title": "9 tangadan yengilini topish",
+          "prompt": "9 tangadan bittasi yengil. Toshsiz tarozida uni kafolatli topish uchun kamida nechta tortish kerak?",
+          "explanation": "3-3-3 ga bo‘lamiz: 1-tortish guruhni, 2-tortish aniq tangani topadi → 2 ta tortish."
+        },
+        "ru": {
+          "title": "Фальшивая монета из 9",
+          "prompt": "Среди 9 монет одна легче. За сколько минимально взвешиваний без гирь её гарантированно найти?",
+          "explanation": "Делим на группы 3-3-3: 1-е взвешивание выделяет тройку, 2-е — нужную монету. Итого 2."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "3🪙"
+        ],
+        "right": [
+          "3🪙"
+        ],
+        "eq": "+ 3🪙"
+      }
+    },
+    {
+      "id": "CH-041",
+      "category": "scales",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Úsh figura sisteması",
+          "prompt": "● + ▲ = 10, ▲ + ■ = 14, ● + ■ = 12. Úshewiniń jıyındısı (● + ▲ + ■) neshege teń?",
+          "explanation": "Úsh teńlemeni qossaq: 2(● + ▲ + ■) = 36 → ● + ▲ + ■ = 18."
+        },
+        "uz": {
+          "title": "Uch shakl tizimi",
+          "prompt": "● + ▲ = 10, ▲ + ■ = 14, ● + ■ = 12. Uchala shakl yig‘indisi (● + ▲ + ■) nechaga teng?",
+          "explanation": "Uch tenglamani qo‘shamiz: 2(● + ▲ + ■) = 36 → ● + ▲ + ■ = 18."
+        },
+        "ru": {
+          "title": "Сумма трёх фигур",
+          "prompt": "● + ▲ = 10, ▲ + ■ = 14, ● + ■ = 12. Чему равна сумма ● + ▲ + ■?",
+          "explanation": "Складываем все три равенства: 2(● + ▲ + ■) = 36 → сумма равна 18."
+        }
+      },
+      "options": [
+        "16",
+        "18",
+        "20",
+        "24"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "●",
+          "▲",
+          "■"
+        ],
+        "right": [
+          "?"
+        ],
+        "eq": "10, 14, 12"
+      }
+    },
+    {
+      "id": "CH-042",
+      "category": "scales",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Teń almastırıw",
+          "prompt": "2 ■ = 3 ▲ hám 1 ▲ = 4 ●. Onda 1 ■ neshe ● (shar) ǵa teń?",
+          "explanation": "2 ■ = 3 · (4 ●) = 12 ● → 1 ■ = 6 ●."
+        },
+        "uz": {
+          "title": "Teng almashtirish",
+          "prompt": "2 ■ = 3 ▲ va 1 ▲ = 4 ●. Unda 1 ■ nechta ● (shar) ga teng?",
+          "explanation": "2 ■ = 3 · 4 ● = 12 ● → 1 ■ = 6 ●."
+        },
+        "ru": {
+          "title": "Цепочка равновесий",
+          "prompt": "2 ■ уравновешивают 3 ▲, а 1 ▲ равен 4 ●. Сколько ● уравновесят 1 ■?",
+          "explanation": "2 ■ = 3 · 4 ● = 12 ● → 1 ■ = 6 ●."
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "■",
+          "■"
+        ],
+        "right": [
+          "▲",
+          "▲",
+          "▲"
+        ],
+        "eq": "▲ = 4●"
+      }
+    },
+    {
+      "id": "CH-043",
+      "category": "scales",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "27 teńgeden jeńil teńge",
+          "prompt": "27 teńgeniń birewi jeńilirek. Girsiz tárezde onı kepilli tabıw ushın eń keminde neshe ólshew jetkilikli?",
+          "explanation": "Hár ólshew múmkinshilikti 3 ese qısqartadı: 3³ = 27, demek 3 ólshew jetkilikli."
+        },
+        "uz": {
+          "title": "27 tangadan yengili",
+          "prompt": "27 tangadan bittasi yengilroq. Toshsiz tarozida uni kafolatli topish uchun kamida nechta tortish yetarli?",
+          "explanation": "Har tortish variantlarni 3 barobar qisqartiradi: 3³ = 27 → 3 ta tortish."
+        },
+        "ru": {
+          "title": "Фальшивая монета из 27",
+          "prompt": "Из 27 монет одна легче. Каково минимальное число взвешиваний без гирь?",
+          "explanation": "Каждое взвешивание даёт 3 исхода: 3³ = 27, значит достаточно 3 взвешиваний."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "9🪙"
+        ],
+        "right": [
+          "9🪙"
+        ],
+        "eq": "+ 9🪙"
+      }
+    },
+    {
+      "id": "CH-044",
+      "category": "scales",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Baxet girleri (1, 3, 9 kg)",
+          "prompt": "1 kg, 3 kg hám 9 kg lıq 3 girden eki tabaqqa da qoyıp paydalanıp, 1 kg nan neshe kg ǵa shekemgi barlıq pútin massalardı ólshew múmkin?",
+          "explanation": "Úshlik simmetriyalıq sistemada 1 + 3 + 9 = 13 kg ǵa shekemgi barlıq pútin sanlar ólshenedi (mısalı 7 = 9 + 1 − 3)."
+        },
+        "uz": {
+          "title": "Bashe toshlari (1, 3, 9 kg)",
+          "prompt": "1, 3 va 9 kg toshlarni ikki pallaga ham qo‘yib, 1 kg dan necha kg gacha barcha butun massalarni tortish mumkin?",
+          "explanation": "1 + 3 + 9 = 13 kg gacha bo‘lgan barcha butun massalar (masalan, 7 = 9 + 1 − 3)."
+        },
+        "ru": {
+          "title": "Гири 1, 3 и 9 кг",
+          "prompt": "Имея гири 1, 3 и 9 кг и кладя их на обе чаши, какие целые массы от 1 до N кг можно взвесить?",
+          "explanation": "Все целые массы до 1 + 3 + 9 = 13 кг (например, 7 = 9 + 1 − 3)."
+        }
+      },
+      "options": [
+        "9",
+        "12",
+        "13",
+        "15"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "1",
+          "9"
+        ],
+        "right": [
+          "3",
+          "?"
+        ],
+        "eq": "1, 3, 9 kg"
+      }
+    },
+    {
+      "id": "CH-045",
+      "category": "scales",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "5 qap altın teńge",
+          "prompt": "5 qaptıń 4 ewinde 10 g lıq haqıyqıy, birewinde 9 g lıq jalǵan teńgeler bar. Elektron (sanlı) tárezde 1 ret ólshep jalǵan qaptı tabıw ushın qaplardan nesheden teńge alınadı?",
+          "explanation": "1-qaptan 1, 2-qaptan 2, 3-ten 3, 4-ten 4, 5-ten 5 teńge (jámi 15) alınadı; 150 g nan kemeygen gramm sanı qap nomerin beredi!"
+        },
+        "uz": {
+          "title": "5 qop tilla tanga",
+          "prompt": "5 qopdan 4 tasida 10 g, bittasida 9 g tangalar bor. Raqamli tarozida 1 marta tortib soxta qopni topish uchun jami nechta tanga olinadi?",
+          "explanation": "1+2+3+4+5 = 15 ta tanga olinadi; 150 g dan farq qaysi qop soxtaligini ko‘rsatadi."
+        },
+        "ru": {
+          "title": "5 мешков монет",
+          "prompt": "В 4 мешках монеты по 10 г, в одном — по 9 г. Чтобы найти фальшивый мешок за 1 взвешивание на цифровых весах, сколько монет берут по правилу 1, 2, 3, 4, 5?",
+          "explanation": "Берут 1 + 2 + 3 + 4 + 5 = 15 монет; недостача от 150 г равна номеру мешка!"
+        }
+      },
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "1+2+3+4+5"
+        ],
+        "right": [
+          "150−k"
+        ],
+        "eq": "10g vs 9g"
+      }
+    },
+    {
+      "id": "CH-046",
+      "category": "scales",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Rıchag (iyin) teńsalmaqlıǵı",
+          "prompt": "Tárez tayansh noqatınan sol jaqqa 3 birlik qashıqlıqta 8 kg júk tur. Oń jaqta 4 birlik qashıqlıqta neshe kg júk onı teńlestiredi?",
+          "explanation": "Momentler teńligi: 3 × 8 = 4 × m → m = 24 / 4 = 6 kg."
+        },
+        "uz": {
+          "title": "Richag muvozanati",
+          "prompt": "Tayanchdan chapda 3 birlik masofada 8 kg yuk turibdi. O‘ngda 4 birlik masofada necha kg yuk muvozanatlaydi?",
+          "explanation": "Momentlar tengligi: 3 × 8 = 4 × m → m = 6 kg."
+        },
+        "ru": {
+          "title": "Равновесие рычага",
+          "prompt": "Слева на расстоянии 3 от опоры лежит 8 кг. Какой груз на расстоянии 4 справа уравновесит рычаг?",
+          "explanation": "По правилу моментов: 3 × 8 = 4 × m → m = 6 кг."
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "scale",
+        "left": [
+          "8 (×3)"
+        ],
+        "right": [
+          "? (×4)"
+        ],
+        "eq": "3·8 = 4·m"
+      }
+    },
+    {
+      "id": "CH-047",
+      "category": "symmetry",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Kvadrattıń simmetriya ósleri",
+          "prompt": "Kvadrattıń barlıǵı neshe simmetriya ósi bar?",
+          "explanation": "2 ortalıq (gorizontal hám vertikal) + 2 diagonal = jámi 4 simmetriya ósi."
+        },
+        "uz": {
+          "title": "Kvadratning simmetriya o‘qlari",
+          "prompt": "Kvadratda jami nechta simmetriya o‘qi bor?",
+          "explanation": "2 ta o‘rta chiziq + 2 ta diagonal = jami 4 ta simmetriya o‘qi."
+        },
+        "ru": {
+          "title": "Оси симметрии квадрата",
+          "prompt": "Сколько всего осей симметрии у квадрата?",
+          "explanation": "2 срединные линии + 2 диагонали = всего 4 оси симметрии."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "symAxes",
+        "shape": "square",
+        "axes": 4
+      }
+    },
+    {
+      "id": "CH-048",
+      "category": "symmetry",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Tuwrı múyeshliktiń ósleri",
+          "prompt": "Kvadrat bolmaǵan tuwrı múyeshliktiń neshe simmetriya ósi bar?",
+          "explanation": "Tek 2 simmetriya ósi bar (qabırǵalar ortasınan ótetuǵın); diagonalları simmetriya ósi emes."
+        },
+        "uz": {
+          "title": "To‘g‘ri to‘rtburchak o‘qlari",
+          "prompt": "Kvadrat bo‘lmagan to‘g‘ri to‘rtburchakning nechta simmetriya o‘qi bor?",
+          "explanation": "Faqat 2 ta (tomonlar o‘rtasidan o‘tuvchi); diagonallari o‘q bo‘lmaydi."
+        },
+        "ru": {
+          "title": "Оси прямоугольника",
+          "prompt": "Сколько осей симметрии у прямоугольника (не квадрата)?",
+          "explanation": "Ровно 2 оси (через середины сторон); диагонали осями не являются."
+        }
+      },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "symAxes",
+        "shape": "rect",
+        "axes": 2
+      }
+    },
+    {
+      "id": "CH-049",
+      "category": "symmetry",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Aynalıq kletkanı toltırıw",
+          "prompt": "4×4 torda vertikal ayna ósi sol jaqta 3 boyalǵan kletkaǵa iye. Simmetriyalıq súwret shıǵıwı ushın oń jaqta neshe kletka boyalıwı kerek?",
+          "explanation": "Ayna simmetriyası boyınsha sol jaqtaǵı hár 1 kletkaǵa oń jaqta 1 kletka sáykes keledi: jámi 3 kletka."
+        },
+        "uz": {
+          "title": "Ko‘zgu kataklarini to‘ldirish",
+          "prompt": "4×4 to‘rda vertikal o‘qning chap tomonida 3 ta katak bo‘yalgan. Simmetrik shakl uchun o‘ng tomonda nechta katak bo‘yalishi kerak?",
+          "explanation": "Ko‘zgu aksida chapdagi har bir katakka o‘ngda bitta katak mos keladi: 3 ta."
+        },
+        "ru": {
+          "title": "Зеркальная сетка",
+          "prompt": "Слева от вертикальной оси на сетке 4×4 закрашено 3 клетки. Сколько клеток нужно закрасить справа для симметрии?",
+          "explanation": "Каждой клетке слева соответствует ровно одна симметричная клетка справа: 3 клетки."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "mirrorGrid",
+        "size": 4,
+        "leftCells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "id": "CH-050",
+      "category": "symmetry",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Búklengen qaǵazdaǵı tesik",
+          "prompt": "Kvadrat qaǵaz ortasınan 2 ret búklenip (4 qabat), orayǵa jaqın jerinen 1 tesik tesildi. Qaǵazdı ashqanda neshe tesik kórinedi?",
+          "explanation": "4 qabat birge tesilgeni ushın ashqanda 4 tesik payda boladı."
+        },
+        "uz": {
+          "title": "Buklangan qog‘ozdagi teshik",
+          "prompt": "Kvadrat qog‘oz o‘rtasidan 2 marta buklanib (4 qavat), ichki qismidan 1 teshik teshildi. Ochilganda nechta teshik ko‘rinadi?",
+          "explanation": "4 qavat birga teshilgani uchun ochilganda 4 ta teshik chiqadi."
+        },
+        "ru": {
+          "title": "Отверстия на сложенном листе",
+          "prompt": "Квадратный лист сложили пополам дважды (4 слоя) и пробили 1 дырку не на сгибе. Сколько дырок будет на развёрнутом листе?",
+          "explanation": "Пробито 4 слоя одновременно, поэтому на листе окажется 4 отверстия."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "paperFold",
+        "folds": 2,
+        "holes": 4
+      }
+    },
+    {
+      "id": "CH-051",
+      "category": "symmetry",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Aynadaǵı saat",
+          "prompt": "Sifrsız mexanikalıq saat aynada 3:00 di kórsetip tur. Haqıyqıy waqıt neshe?",
+          "explanation": "Vertikal aynada 3 ↔ 9 bolıp almasadı: 12:00 − 3:00 = 9:00."
+        },
+        "uz": {
+          "title": "Ko‘zgudagi soat",
+          "prompt": "Raqamsiz soat ko‘zguda 3:00 ni ko‘rsatmoqda. Haqiqiy vaqt necha?",
+          "explanation": "Vertikal ko‘zguda 3 va 9 almashadi: 12:00 − 3:00 = 9:00."
+        },
+        "ru": {
+          "title": "Часы в зеркале",
+          "prompt": "Часы без цифр в зеркале показывают 3:00. Который сейчас час на самом деле?",
+          "explanation": "В вертикальном зеркале 3 отражается в 9: 12:00 − 3:00 = 9:00."
+        }
+      },
+      "options": [
+        "6:00",
+        "8:00",
+        "9:00",
+        "10:00"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "mirrorClock",
+        "mirrorH": 3,
+        "mirrorM": 0,
+        "realH": 9,
+        "realM": 0
+      }
+    },
+    {
+      "id": "CH-052",
+      "category": "symmetry",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Aynadaǵı saat (minutlar menen)",
+          "prompt": "Saat aynada 4:20 nı kórsetip tur. Haqıyqıy waqıt neshe?",
+          "explanation": "11:60 − 4:20 = 7:40!"
+        },
+        "uz": {
+          "title": "Ko‘zgudagi soat (daqiqalar bilan)",
+          "prompt": "Soat ko‘zguda 4:20 ni ko‘rsatmoqda. Haqiqiy vaqt necha?",
+          "explanation": "11:60 − 4:20 = 7:40!"
+        },
+        "ru": {
+          "title": "Зеркальные часы с минутами",
+          "prompt": "В зеркале часы показывают 4:20. Каково настоящее время?",
+          "explanation": "Вычитаем из 11:60: 11:60 − 4:20 = 7:40!"
+        }
+      },
+      "options": [
+        "7:20",
+        "7:40",
+        "8:20",
+        "8:40"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "mirrorClock",
+        "mirrorH": 4,
+        "mirrorM": 20,
+        "realH": 7,
+        "realM": 40
+      }
+    },
+    {
+      "id": "CH-053",
+      "category": "symmetry",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Turaqlı altımúyeshlik",
+          "prompt": "Turaqlı 6-múyeshliktiń barlıǵı neshe simmetriya ósi bar?",
+          "explanation": "3 qarama-qarsı ushlardan + 3 qarama-qarsı qabırǵa ortasınan = 6 simmetriya ósi."
+        },
+        "uz": {
+          "title": "Muntazam oltiburchak",
+          "prompt": "Muntazam 6-burchakning jami nechta simmetriya o‘qi bor?",
+          "explanation": "3 ta qarama-qarshi uchdan va 3 ta tomon o‘rtasidan = 6 ta o‘q."
+        },
+        "ru": {
+          "title": "Оси правильного шестиугольника",
+          "prompt": "Сколько осей симметрии у правильного шестиугольника?",
+          "explanation": "3 через противоположные вершины + 3 через середины сторон = 6 осей."
+        }
+      },
+      "options": [
+        "3",
+        "4",
+        "6",
+        "12"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "symAxes",
+        "shape": "hex",
+        "axes": 6
+      }
+    },
+    {
+      "id": "CH-054",
+      "category": "symmetry",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Hárip simmetriyası",
+          "prompt": "H, N, S, Z háripleriniń qaysısı HÁM vertikal, HÁM gorizontal ayna simmetriyasına iye?",
+          "explanation": "N, S, Z tek oraylıq (180°) simmetriyaǵa iye; tek «H» hám vertikal, hám gorizontal ayna simmetriyasına iye!"
+        },
+        "uz": {
+          "title": "Harf simmetriyasi",
+          "prompt": "H, N, S, Z harflaridan qaysi biri HAM vertikal, HAM gorizontal ko‘zgu simmetriyasiga ega?",
+          "explanation": "N, S, Z faqat markaziy (180°) simmetriyaga ega; «H» esa ikkala o‘qqa nisbatan simmetrik!"
+        },
+        "ru": {
+          "title": "Симметрия букв",
+          "prompt": "Какая из букв H, N, S, Z имеет И вертикальную, И горизонтальную ось зеркальной симметрии?",
+          "explanation": "N, S, Z имеют лишь центральную симметрию (180°), а «H» симметрична относительно обеих осей!"
+        }
+      },
+      "options": [
+        "H",
+        "N",
+        "S",
+        "Z"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "letterSym",
+        "letters": [
+          "H",
+          "N",
+          "S",
+          "Z"
+        ],
+        "answer": "H"
+      }
+    },
+    {
+      "id": "CH-055",
+      "category": "symmetry",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Aylanba simmetriya múyeshi",
+          "prompt": "5-ushtlı turaqlı juldız óz-ózine dál túsiwi ushın eń kishi neshe gradusqa burılıwı kerek?",
+          "explanation": "360° / 5 = 72°."
+        },
+        "uz": {
+          "title": "Aylanma simmetriya burchagi",
+          "prompt": "5 qirrali muntazam yulduz o‘z-o‘ziga tushishi uchun eng kamida necha gradus burilishi kerak?",
+          "explanation": "360° / 5 = 72°."
+        },
+        "ru": {
+          "title": "Угол поворотной симметрии",
+          "prompt": "На какой наименьший угол нужно повернуть правильную 5-конечную звезду, чтобы она совпала сама с собой?",
+          "explanation": "360° / 5 = 72°."
+        }
+      },
+      "options": [
+        "36°",
+        "60°",
+        "72°",
+        "90°"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "symAxes",
+        "shape": "star5",
+        "axes": 5
+      }
+    },
+    {
+      "id": "CH-056",
+      "category": "symmetry",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Eki ayna arasındaǵı keskinler",
+          "prompt": "Eki tegis ayna bir-birine 90° múyesh penen qoyılǵan. Olar arasındaǵı 1 predmettiń aynalarda barlıǵı neshe keskin (súwret) kórinedi?",
+          "explanation": "Formula: 360°/α − 1 = 360°/90° − 1 = 3 keskin (2 tuwrı + 1 qos shaǵılıw)."
+        },
+        "uz": {
+          "title": "Ikki ko‘zgu orasidagi tasvirlar",
+          "prompt": "Ikki tekis ko‘zgu o‘zaro 90° burchak ostida qo‘yilgan. Oradagi 1 buyumning jami nechta tasviri ko‘rinadi?",
+          "explanation": "Formula: 360°/90° − 1 = 3 ta tasvir."
+        },
+        "ru": {
+          "title": "Два зеркала под 90°",
+          "prompt": "Два плоских зеркала поставлены под углом 90°. Сколько отражений одного предмета будет видно?",
+          "explanation": "По формуле 360°/90° − 1 = 3 отражения (2 прямых и 1 двойное в углу)."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "mirrorAngle",
+        "angle": 90,
+        "images": 3
+      }
+    },
+    {
+      "id": "CH-057",
+      "category": "symmetry",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Úsh ret búklengen qaǵaz",
+          "prompt": "Kvadrat qaǵaz 3 ret teń ortasınan búklenip (8 qabat), búklew sızıǵına tiymeytuǵın 1 tesik tesildi. Ashqanda neshe tesik shıǵadı?",
+          "explanation": "Hár búklew qabatlar sanın 2 ese arttıradı: 2³ = 8 tesik."
+        },
+        "uz": {
+          "title": "Uch marta buklangan qog‘oz",
+          "prompt": "Qog‘oz 3 marta teng buklanib (8 qavat), buklama chetiga tegmaydigan 1 teshik teshildi. Ochilganda nechta teshik chiqadi?",
+          "explanation": "Har buklash qavatlarni 2 barobar oshiradi: 2³ = 8 ta teshik."
+        },
+        "ru": {
+          "title": "Трижды сложенный лист",
+          "prompt": "Лист сложили пополам 3 раза и прокололи 1 отверстие вдали от сгибов. Сколько отверстий окажется на листе?",
+          "explanation": "После 3 сгибов получается 2³ = 8 слоёв, значит 8 отверстий."
+        }
+      },
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "paperFold",
+        "folds": 3,
+        "holes": 8
+      }
+    },
+    {
+      "id": "CH-058",
+      "category": "tangram",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Tangramnıń úlken úshmúyeshligi",
+          "prompt": "Klassikalıq 7 bólekli kvadrat tangramda 1 úlken úshmúyeshlik barlıq maydannıń qanday bólegin iyeleydi?",
+          "explanation": "Eki úlken úshmúyeshlik kvadrattıń teń yarımın (1/2) iyeleydi, demek birewi 1/4 bólegi."
+        },
+        "uz": {
+          "title": "Tangramning katta uchburchagi",
+          "prompt": "Klassik 7 bo‘lakli kvadrat tangramda 1 ta katta uchburchak butun yuzaning qanday ulushini egallaydi?",
+          "explanation": "Ikki katta uchburchak kvadratning yarmini (1/2) egallaydi, demak bittasi 1/4 qismi."
+        },
+        "ru": {
+          "title": "Большой треугольник танграма",
+          "prompt": "Какую долю площади всего квадрата занимает 1 большой треугольник классического танграма?",
+          "explanation": "Два больших треугольника составляют ровно половину квадрата, значит один — ровно 1/4."
+        }
+      },
+      "options": [
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/16"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "tangram",
+        "highlight": "bigTri",
+        "fraction": "1/4"
+      }
+    },
+    {
+      "id": "CH-059",
+      "category": "tangram",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Tangramdaǵı kishi kvadrat",
+          "prompt": "7 bólekli tangramnıń maydanı 16 sm² bolsa, ishindegi kishi kvadrat bóleginiń maydanı neshe sm²?",
+          "explanation": "Kishi kvadrat tangramnıń 1/8 bólegi: 16 / 8 = 2 sm²."
+        },
+        "uz": {
+          "title": "Tangramdagi kichik kvadrat",
+          "prompt": "7 bo‘lakli tangram yuzasi 16 sm² bo‘lsa, ichidagi kichik kvadrat bo‘lagining yuzasi necha sm²?",
+          "explanation": "Kichik kvadrat tangramning 1/8 qismi: 16 / 8 = 2 sm²."
+        },
+        "ru": {
+          "title": "Малый квадрат танграма",
+          "prompt": "Если площадь всего танграма 16 см², какова площадь его маленького квадрата?",
+          "explanation": "Малый квадрат составляет 1/8 всей площади: 16 / 8 = 2 см²."
+        }
+      },
+      "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "tangram",
+        "highlight": "square",
+        "fraction": "1/8"
+      }
+    },
+    {
+      "id": "CH-060",
+      "category": "tangram",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Tangramnıń eń kishi úshmúyeshligi",
+          "prompt": "Klassikalıq tangramda 1 kishi kvadrat neshe kishi úshmúyeshlikten quraladı?",
+          "explanation": "Kishi kvadrat (1/8) dál 2 kishi úshmúyeshlikke (2 × 1/16) teń."
+        },
+        "uz": {
+          "title": "Tangramning eng kichik uchburchagi",
+          "prompt": "Klassik tangramda 1 kichik kvadrat nechta eng kichik uchburchakdan iborat?",
+          "explanation": "Kichik kvadrat (1/8) aynan 2 ta eng kichik uchburchak (1/16) ga teng."
+        },
+        "ru": {
+          "title": "Маленькие треугольники",
+          "prompt": "Из скольких самых маленьких треугольников танграма можно сложить его малый квадрат?",
+          "explanation": "Малый квадрат (1/8) складывается ровно из 2 маленьких треугольников (по 1/16)."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "tangram",
+        "highlight": "smallTri",
+        "fraction": "1/16"
+      }
+    },
+    {
+      "id": "CH-061",
+      "category": "tangram",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Ortalar kvadrati",
+          "prompt": "Maydanı 20 sm² bolǵan kvadrattıń 4 qabırǵası ortaların qosıp ishki kvadrat sızıldı. Ishki kvadrattıń maydanı neshe sm²?",
+          "explanation": "Sırtqı 4 múyeshli úshmúyeshlik ishki kvadratqa búklenip dál jabısadı — ishki kvadrat bárqulla yarım maydan: 20 / 2 = 10 sm²."
+        },
+        "uz": {
+          "title": "O‘rtalar kvadrati",
+          "prompt": "Yuzasi 20 sm² kvadratning 4 tomoni o‘rtalarini tutashtirib ichki kvadrat chizildi. Ichki kvadrat yuzasi necha sm²?",
+          "explanation": "Tashqi 4 burchak uchburchagi ichki kvadratga teng — ichki kvadrat doim yarmi: 20 / 2 = 10 sm²."
+        },
+        "ru": {
+          "title": "Квадрат из середин сторон",
+          "prompt": "Соединили середины сторон квадрата площадью 20 см². Чему равна площадь внутреннего квадрата?",
+          "explanation": "4 угловых треугольника в сумме равны внутреннему квадрату, значит его площадь ровно половина: 10 см²."
+        }
+      },
+      "options": [
+        "5",
+        "8",
+        "10",
+        "12"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "midSquare",
+        "outerArea": 20,
+        "innerArea": 10
+      }
+    },
+    {
+      "id": "CH-062",
+      "category": "tangram",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Tangram parallelogrammı",
+          "prompt": "Tangramdaǵı parallelogramm hám kishi kvadratnıń maydanları qanday qatnasta?",
+          "explanation": "Eki figura da dál 2 kishi úshmúyeshlikten (1/8) quralǵan — maydanları teń (1:1)!"
+        },
+        "uz": {
+          "title": "Tangram parallelogrammi",
+          "prompt": "Tangramdagi parallelogramm va kichik kvadrat yuzalari qanday nisbatda?",
+          "explanation": "Ikkalasi ham 2 ta kichik uchburchakdan (1/8) iborat — yuzalari teng (1:1)!"
+        },
+        "ru": {
+          "title": "Параллелограмм танграма",
+          "prompt": "Как относятся площади параллелограмма и малого квадрата в классическом танграме?",
+          "explanation": "Обе фигуры состоят из 2 маленьких треугольников (по 1/8) — их площади равны (1:1)!"
+        }
+      },
+      "options": [
+        "1 : 1",
+        "1 : 2",
+        "2 : 3",
+        "3 : 4"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "tangram",
+        "highlight": "para",
+        "fraction": "1/8"
+      }
+    },
+    {
+      "id": "CH-063",
+      "category": "tangram",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Tuwrı múyeshlik ishindegi úshmúyeshlik",
+          "prompt": "Maydanı 24 bolǵan tuwrı múyeshliktiń tómengi qabırǵası tolıq tiykar, úshinshi ushı joqarǵı qabırǵada jatqan úshmúyeshliktiń maydanı neshe?",
+          "explanation": "Tiykar = a, biyiklik = b bolǵanlıqtan, S = ab/2 = 24/2 = 12 (ushı qayerde bolıwınan qáttiy názer!)."
+        },
+        "uz": {
+          "title": "To‘rtburchak ichidagi uchburchak",
+          "prompt": "Yuzasi 24 bo‘lgan to‘g‘ri to‘rtburchak ichida asosi pastki tomon, uchi yuqori tomonda yotgan uchburchak yuzasi necha?",
+          "explanation": "Asos a, balandlik b bo‘lgani uchun S = ab/2 = 12 (uchining joyidan qat’i nazar)."
+        },
+        "ru": {
+          "title": "Треугольник в прямоугольнике",
+          "prompt": "Основание треугольника — нижняя сторона прямоугольника площадью 24, вершина лежит на верхней стороне. Чему равна его площадь?",
+          "explanation": "Основание равно a, высота равна b, поэтому S = ab/2 = 12 независимо от положения вершины!"
+        }
+      },
+      "options": [
+        "8",
+        "10",
+        "12",
+        "16"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "rectTri",
+        "rectArea": 24,
+        "triArea": 12
+      }
+    },
+    {
+      "id": "CH-064",
+      "category": "tangram",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Boyalǵan «jelken» maydanı",
+          "prompt": "4×4 birlik kvadratta 1 kletka qıyalap kesilgen (0;0)→(4;0)→(2;4) úshmúyeshlik maydanı neshe birlik²?",
+          "explanation": "Tiykar = 4, biyiklik = 4 → S = 4·4 / 2 = 8 birlik²."
+        },
+        "uz": {
+          "title": "Bo‘yalgan «yelkan» yuzasi",
+          "prompt": "4×4 birlik kvadratda asosi 4 va balandligi 4 bo‘lgan uchburchak yuzasi necha birlik²?",
+          "explanation": "S = (4 × 4) / 2 = 8 birlik²."
+        },
+        "ru": {
+          "title": "Площадь паруса на сетке",
+          "prompt": "На сетке 4×4 построен треугольник с вершинами (0,0), (4,0), (2,4). Чему равна его площадь?",
+          "explanation": "Основание 4, высота 4 → S = 4·4 / 2 = 8 кв. ед."
+        }
+      },
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "rectTri",
+        "rectArea": 16,
+        "triArea": 8
+      }
+    },
+    {
+      "id": "CH-065",
+      "category": "tangram",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Domino menen jabıw",
+          "prompt": "4×4 kvadrat taxtadan qarama-qarsı 2 múyesh kletkası kesip taslandı (14 kletka qaldı). Onı 7 dana 1×2 domino menen tolıq jabıw múmkin be?",
+          "explanation": "Qarama-qarsı múyeshler birdey reńde (mısalı, 2 aq kesildi: 8 qara, 6 aq qaldı). Hár domino 1 aq + 1 qara jabatuǵınlıqtan, MÚMKIN EMES!"
+        },
+        "uz": {
+          "title": "Domino bilan qoplash",
+          "prompt": "4×4 shaxmat taxtasidan qarama-qarshi 2 burchak katagi kesildi (14 katak). Uni 7 ta 1×2 domino bilan qoplash mumkinmi?",
+          "explanation": "Qarama-qarshi burchaklar bir xil rangda, shuning uchun oq va qora kataklar soni teng emas (6 va 8). Mumkin emas!"
+        },
+        "ru": {
+          "title": "Покрытие доминошками",
+          "prompt": "Из доски 4×4 вырезали 2 противоположных угла (осталось 14 клеток). Можно ли замостить её 7 доминошками 1×2?",
+          "explanation": "Противоположные углы одного цвета, поэтому осталось 8 чёрных и 6 белых клеток. Каждая доминошка закрывает 1+1 — невозможно!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "Yaq, reńler teń emes",
+          "uz": "Yo‘q, ranglar teng emas",
+          "ru": "Нет, цветов не поровну"
+        },
+        {
+          "kaa": "Awa, 7 domino jetedi",
+          "uz": "Ha, 7 domino yetadi",
+          "ru": "Да, 7 доминошек хватит"
+        },
+        {
+          "kaa": "Tek 6 domino menen",
+          "uz": "Faqat 6 domino bilan",
+          "ru": "Только 6 доминошками"
+        },
+        {
+          "kaa": "Tek múyeshten baslasa",
+          "uz": "Faqat burchakdan boshlasa",
+          "ru": "Только от угла"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "checkerBoard",
+        "size": 4,
+        "cutCorners": true
+      }
+    },
+    {
+      "id": "CH-066",
+      "category": "tangram",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "L-tromino hám 4×4 taxta",
+          "prompt": "4×4 taxtadan qálegen 1 kletka alınǵanda, qalǵan 15 kletkanı 3 kletkalı L-tromino bólekleri menen tolıq jabıw ushın neshe L-tromino kerek?",
+          "explanation": "15 / 3 = 5 L-tromino (hám 2ⁿ×2ⁿ taxtada 1 kletka alınǵanda bárqulla tolıq jabıladı!)."
+        },
+        "uz": {
+          "title": "L-tromino va 4×4 taxta",
+          "prompt": "4×4 taxtadan istalgan 1 katak olinganda, qolgan 15 katakni nechta 3 katakli L-tromino bilan to‘liq qoplash mumkin?",
+          "explanation": "15 / 3 = 5 ta L-tromino bilan har doim to‘liq qoplanadi."
+        },
+        "ru": {
+          "title": "Уголки на доске 4×4",
+          "prompt": "Из доски 4×4 удалили любую 1 клетку. Сколько L-тримино (из 3 клеток) полностью закроют оставшуюся часть?",
+          "explanation": "15 / 3 = 5 уголков (по индукции для любой доски 2ⁿ×2ⁿ без одной клетки)."
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "trominoGrid",
+        "size": 4,
+        "pieces": 5
+      }
+    },
+    {
+      "id": "CH-067",
+      "category": "tangram",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Kvadrat ishindegi eki qabatlı ortalar",
+          "prompt": "Maydanı 32 bolǵan kvadrattıń ortaların qosıp 2-kvadrat, onıń ortaların qosıp 3-kvadrat sızıldı. 3-kvadrattıń maydanı neshe?",
+          "explanation": "Hár qádemde maydan 2 ese kishireyedi: 32 → 16 → 8."
+        },
+        "uz": {
+          "title": "Ikki marta ichki kvadrat",
+          "prompt": "Yuzasi 32 kvadratning o‘rtalaridan 2-kvadrat, uning o‘rtalaridan 3-kvadrat chizildi. 3-kvadrat yuzasi necha?",
+          "explanation": "Har qadamda yuza 2 barobar kamayadi: 32 → 16 → 8."
+        },
+        "ru": {
+          "title": "Двойной вписанный квадрат",
+          "prompt": "В квадрат площадью 32 вписали квадрат по серединам сторон, а в него — ещё один. Какова площадь третьего квадрата?",
+          "explanation": "На каждом шаге площадь уменьшается вдвое: 32 → 16 → 8."
+        }
+      },
+      "options": [
+        "4",
+        "8",
+        "12",
+        "16"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "midSquare",
+        "outerArea": 32,
+        "innerArea": 8,
+        "nested": true
+      }
+    },
+    {
+      "id": "CH-068",
+      "category": "tangram",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Qıya kvadrat (Pifagor kesimi)",
+          "prompt": "5×5 torda ushları (1,0), (5,1), (4,5), (0,4) noqatlarında jatqan qıya kvadrattıń maydanı neshe?",
+          "explanation": "Qabırǵası √(4² + 1²) = √17, demek maydanı S = 17 (yamasa 25 − 4·(4·1/2) = 17)."
+        },
+        "uz": {
+          "title": "Qiya kvadrat yuzasi",
+          "prompt": "5×5 to‘rda uchlari (1,0), (5,1), (4,5), (0,4) bo‘lgan qiya kvadrat yuzasi nechaga teng?",
+          "explanation": "Tomoni √(4² + 1²) = √17, demak yuzasi S = 17 (yoki 25 − 8 = 17)."
+        },
+        "ru": {
+          "title": "Наклонный квадрат на сетке",
+          "prompt": "На сетке 5×5 построен квадрат с вершинами (1,0), (5,1), (4,5), (0,4). Чему равна его площадь?",
+          "explanation": "Сторона равна √(4² + 1²) = √17, площадь S = 17 (или 25 − 4·2 = 17)."
+        }
+      },
+      "options": [
+        "13",
+        "15",
+        "17",
+        "19"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "tiltedSquare",
+        "a": 4,
+        "b": 1,
+        "area": 17
+      }
+    },
+    {
+      "id": "CH-069",
+      "category": "water",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "5 L hám 3 L ıdıstan 2 L alıw",
+          "prompt": "5 L hám 3 L bos ıdıslar bar. 5 L dı toltırıp 3 L ǵa quysańız, 5 L ıdısta neshe litr suw qaladı?",
+          "explanation": "5 − 3 = 2 litr! Tek 2 hárekette anıq 2 L alınadı."
+        },
+        "uz": {
+          "title": "5 L va 3 L idishdan 2 L olish",
+          "prompt": "5 L va 3 L bo‘sh idishlar bor. 5 L ni to‘ldirib 3 L ga quysangiz, katta idishda necha litr qoladi?",
+          "explanation": "5 − 3 = 2 litr!"
+        },
+        "ru": {
+          "title": "2 литра из 5 л и 3 л",
+          "prompt": "Есть пустые сосуды 5 л и 3 л. Наполнив 5 л и перелив в 3 л, сколько литров останется в большом?",
+          "explanation": "5 − 3 = 2 литра!"
+        }
+      },
+      "options": [
+        "1 L",
+        "2 L",
+        "3 L",
+        "4 L"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 5,
+        "capB": 3,
+        "target": 2,
+        "solA": 2,
+        "solB": 3
+      }
+    },
+    {
+      "id": "CH-070",
+      "category": "water",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "5 L hám 3 L ıdıstan 4 L alıw",
+          "prompt": "Klassikalıq másele: 5 L hám 3 L ıdıslar menen dál 4 L suwdı alıw ushın eń az neshe quyıw/toltırıw qádemi kerek?",
+          "explanation": "5→toltır (1), 5→3 (2: 2L qaldı), 3→tók (3), 2L→3 (4), 5→toltır (5), 5→3 ke 1L (6: 5L de 4L qaldı) = 6 qádem!"
+        },
+        "uz": {
+          "title": "5 L va 3 L idishdan 4 L olish",
+          "prompt": "5 L va 3 L idishlar yordamida aynan 4 L suv olish uchun eng kamida nechta amal kerak?",
+          "explanation": "5 to‘ldir → 3 ga quy (2 qoladi) → 3 ni to‘k → 2 ni 3 ga quy → 5 to‘ldir → 1 L ni 3 ga quy = 6 amal."
+        },
+        "ru": {
+          "title": "Классика: 4 л из 5 л и 3 л",
+          "prompt": "За сколько минимально шагов (налить/вылить/перелить) можно отмерить ровно 4 л сосудами 5 л и 3 л?",
+          "explanation": "Налить 5 → в 3 (осталось 2) → вылить 3 → перелить 2 в 3 → налить 5 → долить 1 в 3 = 6 шагов!"
+        }
+      },
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 5,
+        "capB": 3,
+        "target": 4,
+        "solA": 4,
+        "solB": 3
+      }
+    },
+    {
+      "id": "CH-071",
+      "category": "water",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "7 L hám 4 L ıdıstan 3 L alıw",
+          "prompt": "7 L hám 4 L bos ıdıslar bar. 3 L suwdı alıw ushın eń keminde neshe háreket jetkilikli?",
+          "explanation": "1) 7 L dı toltıramız; 2) 7 L dan 4 L ǵa quyamız → 7 L ıdısta 3 L qaladı. Jámi 2 háreket!"
+        },
+        "uz": {
+          "title": "7 L va 4 L idishdan 3 L",
+          "prompt": "7 L va 4 L idishlar bilan 3 L suv olish uchun eng kamida nechta amal yetarli?",
+          "explanation": "1) 7 L to‘ldiramiz; 2) 4 L ga quyamiz → 3 L qoladi. Jami 2 amal!"
+        },
+        "ru": {
+          "title": "3 литра из 7 л и 4 л",
+          "prompt": "За сколько минимально действий можно получить ровно 3 л сосудами 7 л и 4 л?",
+          "explanation": "1) Налить 7 л; 2) Перелить в 4 л — останется 3 л. Всего 2 действия!"
+        }
+      },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 7,
+        "capB": 4,
+        "target": 3,
+        "solA": 3,
+        "solB": 4
+      }
+    },
+    {
+      "id": "CH-072",
+      "category": "water",
+      "gradeBand": "5-7",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "9 L hám 4 L ıdıstan 1 L alıw",
+          "prompt": "9 L dı toltırıp, 4 L ıdısqa 2 ret toltırıp tóksek, 9 L ıdısta neshe litr qaladı?",
+          "explanation": "9 − 4 − 4 = 1 litr!"
+        },
+        "uz": {
+          "title": "9 L va 4 L idishdan 1 L",
+          "prompt": "9 L ni to‘ldirib, 4 L idishga 2 marta to‘ldirib to‘ksak, 9 L idishda necha litr qoladi?",
+          "explanation": "9 − 4 − 4 = 1 litr!"
+        },
+        "ru": {
+          "title": "1 литр из 9 л и 4 л",
+          "prompt": "Наполнили 9 л и дважды отлили по 4 л. Сколько литров осталось в большом сосуде?",
+          "explanation": "9 − 4 − 4 = 1 литр!"
+        }
+      },
+      "options": [
+        "1 L",
+        "2 L",
+        "3 L",
+        "5 L"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 9,
+        "capB": 4,
+        "target": 1,
+        "solA": 1,
+        "solB": 0
+      }
+    },
+    {
+      "id": "CH-073",
+      "category": "water",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "6 L hám 4 L ıdıstan 3 L alıw múmkin be?",
+          "prompt": "Tek 6 L hám 4 L ıdıslar menen dál 3 L suw ólshep alıw múmkin be?",
+          "explanation": "EÚUB(6, 4) = 2. Barlıq alına alatuǵın kólemler jup sanlar (2, 4, 6); taq 3 L alıw MÚMKIN EMES!"
+        },
+        "uz": {
+          "title": "6 L va 4 L idishdan 3 L olish",
+          "prompt": "Faqat 6 L va 4 L idishlar bilan aynan 3 L suv o‘lchab olish mumkinmi?",
+          "explanation": "EKUB(6, 4) = 2. Faqat juft litrlar (2, 4, 6) olinadi; 3 L olish mumkin emas!"
+        },
+        "ru": {
+          "title": "Можно ли получить 3 л из 6 л и 4 л?",
+          "prompt": "Можно ли сосудами 6 л и 4 л отмерить ровно 3 л воды?",
+          "explanation": "НОД(6, 4) = 2, значит любые комбинации дадут лишь чётное число литров — 3 л невозможно!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "Yaq, tek jup litrlar shıǵadı",
+          "uz": "Yo‘q, faqat juft litrlar chiqadi",
+          "ru": "Нет, получаются только чётные"
+        },
+        {
+          "kaa": "Awa, 4 qádemde",
+          "uz": "Ha, 4 qadamda",
+          "ru": "Да, за 4 шага"
+        },
+        {
+          "kaa": "Awa, 6 qádemde",
+          "uz": "Ha, 6 qadamda",
+          "ru": "Да, за 6 шагов"
+        },
+        {
+          "kaa": "Awa, 8 qádemde",
+          "uz": "Ha, 8 qadamda",
+          "ru": "Да, за 8 шагов"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 6,
+        "capB": 4,
+        "target": 3,
+        "impossible": true,
+        "solA": 2,
+        "solB": 4
+      }
+    },
+    {
+      "id": "CH-074",
+      "category": "water",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "8 L suwdı teń eki bóliw",
+          "prompt": "8 L tolı gúze, bos 5 L hám 3 L gúzeler bar. Suwdı tókpesten 4 L + 4 L etip bóliwdiń eń qısqa jolında birinshi quyıw qanday?",
+          "explanation": "8→5 (3,5,0), 5→3 (3,2,3), 3→8 (6,2,0), 5→3 (6,0,2), 8→5 (1,5,2), 5→3 (1,4,3), 3→8 (4,4,0) — eń qısqa 7 qádem 8→5 ten baslanadı!"
+        },
+        "uz": {
+          "title": "8 L suvni teng bo‘lish",
+          "prompt": "8 L to‘la ko‘za, bo‘sh 5 L va 3 L ko‘zalar bor. Suvni to‘kmasdan 4 L + 4 L qilishning eng qisqa yo‘lida 1-qadam qanday?",
+          "explanation": "8 L dan 5 L ga quyib boshlanadi (7 qadam): (3,5,0) → (3,2,3) → ... → (4,4,0)."
+        },
+        "ru": {
+          "title": "Разделить 8 л пополам",
+          "prompt": "Полный кувшин 8 л и пустые 5 л и 3 л. С какого переливания начинается кратчайший путь к 4 л + 4 л?",
+          "explanation": "Начинаем с 8 л → 5 л: (3,5,0) → (3,2,3) → (6,2,0) → (6,0,2) → (1,5,2) → (1,4,3) → (4,4,0)."
+        }
+      },
+      "options": [
+        "8 L → 5 L",
+        "5 L → 3 L",
+        "3 L → 8 L",
+        {
+          "kaa": "Bóliw múmkin emes",
+          "uz": "Bo‘lish mumkin emas",
+          "ru": "Невозможно"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 8,
+        "capB": 5,
+        "target": 4,
+        "solA": 4,
+        "solB": 4
+      }
+    },
+    {
+      "id": "CH-075",
+      "category": "water",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "7 L hám 5 L ıdıstan 6 L",
+          "prompt": "7 L hám 5 L ıdıslar menen 6 L alıw jolında: 7→5 (2 qaldı), 5 tók, 2→5, 7 toltır, 7→5 (3 quyıldı). Endi 7 L ıdısta neshe qaldı?",
+          "explanation": "7 − 3 = 4 L. Sol jol menen dawam etip: 5 tók, 4→5, 7 toltır, 7→5 (1 quyıldı) → 6 L alınadı! Sorawdaǵı qádemde 4 L."
+        },
+        "uz": {
+          "title": "7 L va 5 L idishdan oraliq qadam",
+          "prompt": "7→5 (2 qoldi), 5 to‘k, 2→5, 7 to‘ldir, 7→5 (3 quyildi). Shu bosqichda 7 L idishda necha litr qoldi?",
+          "explanation": "5 L idishda 2 L bor edi, yana 3 L sig‘di: 7 − 3 = 4 L qoldi!"
+        },
+        "ru": {
+          "title": "Промежуточный шаг (7 л и 5 л)",
+          "prompt": "Налили 7→5 (осталось 2), вылили 5, перелили 2→5, наполнили 7 и долили 5 до краёв. Сколько осталось в 7 л?",
+          "explanation": "В сосуд 5 л долили 5 − 2 = 3 л, значит в 7 л осталось 7 − 3 = 4 л."
+        }
+      },
+      "options": [
+        "2 L",
+        "3 L",
+        "4 L",
+        "6 L"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 7,
+        "capB": 5,
+        "target": 4,
+        "solA": 4,
+        "solB": 5
+      }
+    },
+    {
+      "id": "CH-076",
+      "category": "water",
+      "gradeBand": "8-9",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "6 L hám 9 L ıdıslar múmkinshiligi",
+          "prompt": "Tek 6 L hám 9 L ıdıslar járdeminde tómendegi kólemlerdiń QAYSISIN ólshep alıw MÚMKIN?",
+          "explanation": "EÚUB(6, 9) = 3. Tek 3 ke bólinetuǵın sanlar (3, 6, 9) alınadı — demek 3 L!"
+        },
+        "uz": {
+          "title": "6 L va 9 L idishlar imkoniyati",
+          "prompt": "Faqat 6 L va 9 L idishlar yordamida quyidagilardan QAYSI birini o‘lchash mumkin?",
+          "explanation": "EKUB(6, 9) = 3, demak faqat 3 ga karrali hajmlar (3, 6, 9) olinadi — 3 L!"
+        },
+        "ru": {
+          "title": "Что отмерить сосудами 6 л и 9 л?",
+          "prompt": "Какой из объёмов МОЖНО отмерить сосудами 6 л и 9 л?",
+          "explanation": "НОД(6, 9) = 3, поэтому доступны только кратные 3 литрам — 3 л!"
+        }
+      },
+      "options": [
+        "2 L",
+        "3 L",
+        "4 L",
+        "5 L"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 9,
+        "capB": 6,
+        "target": 3,
+        "solA": 3,
+        "solB": 6
+      }
+    },
+    {
+      "id": "CH-077",
+      "category": "water",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Bezu teoreması hám ıdıslar",
+          "prompt": "8 L hám 11 L ıdıslar menen 1 den 11 ge shekemgi barlıq pútin litrlerdi alıw múmkin be?",
+          "explanation": "EÚUB(8, 11) = 1 (óz-ara ápiwayı sanlar), demek Bezu teoreması boyınsha 1..11 barlıq pútin litr alınadı!"
+        },
+        "uz": {
+          "title": "Bezu teoremasi va idishlar",
+          "prompt": "8 L va 11 L idishlar yordamida 1 dan 11 gacha barcha butun litrlarni olish mumkinmi?",
+          "explanation": "EKUB(8, 11) = 1 (o‘zaro tub), demak 1 dan 11 gacha barcha butun hajmlar olinadi!"
+        },
+        "ru": {
+          "title": "Взаимно простые сосуды 8 л и 11 л",
+          "prompt": "Можно ли сосудами 8 л и 11 л отмерить любой целый объём от 1 до 11 литров?",
+          "explanation": "НОД(8, 11) = 1, по теореме Безу доступен любой целый объём от 1 до 11 л!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "Awa, EÚUB(8,11)=1",
+          "uz": "Ha, EKUB(8,11)=1",
+          "ru": "Да, так как НОД(8,11)=1"
+        },
+        {
+          "kaa": "Yaq, tek jup sanlar",
+          "uz": "Yo‘q, faqat juftlar",
+          "ru": "Нет, только чётные"
+        },
+        {
+          "kaa": "Tek 3 hám 5 L",
+          "uz": "Faqat 3 va 5 L",
+          "ru": "Только 3 и 5 л"
+        },
+        {
+          "kaa": "Yaq, 1 L alınbaydı",
+          "uz": "Yo‘q, 1 L olinmaydi",
+          "ru": "Нет, 1 л нельзя"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 11,
+        "capB": 8,
+        "target": 1,
+        "solA": 1,
+        "solB": 8
+      }
+    },
+    {
+      "id": "CH-078",
+      "category": "water",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "10 L dı 7 L hám 3 L menen 5+5 bóliw",
+          "prompt": "10 L tolı ıdıs hám bos 7 L, 3 L ıdıslar bar. 10→7, 7→3, 3→10, 4→3, 3→10 nan keyin ıdıslarda (10, 7, 3) neshe litrden bar?",
+          "explanation": "Qádemler: (10,0,0)→(3,7,0)→(3,4,3)→(6,4,0)→(6,1,3)→(9,1,0). Demek 7 L ıdısta 1 L qaldı!"
+        },
+        "uz": {
+          "title": "10 L ni 7 L va 3 L bilan bo‘lish",
+          "prompt": "(10,0,0) → 10→7 → 7→3 → 3→10 → 7→3 → 3→10 qadamlaridan so‘ng 7 L idishda necha litr qoladi?",
+          "explanation": "(3,7,0)→(3,4,3)→(6,4,0)→(6,1,3)→(9,1,0): 7 L idishda 1 L qoladi."
+        },
+        "ru": {
+          "title": "Раздел 10 л с помощью 7 л и 3 л",
+          "prompt": "После шагов 10→7, 7→3, 3→10, 7→3, 3→10 сколько литров окажется в сосуде 7 л?",
+          "explanation": "(3,7,0)→(3,4,3)→(6,4,0)→(6,1,3)→(9,1,0): в сосуде 7 л останется ровно 1 л."
+        }
+      },
+      "options": [
+        "1 L",
+        "2 L",
+        "4 L",
+        "5 L"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 10,
+        "capB": 7,
+        "target": 1,
+        "solA": 9,
+        "solB": 1
+      }
+    },
+    {
+      "id": "CH-079",
+      "category": "water",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Eki qum saatı (7 min hám 4 min)",
+          "prompt": "7 minutlıq hám 4 minutlıq qum saatların bir waqıtta baslap, 4 min pitkende onı awdaramız. 7 min pitkende 4 likte neshe minut qalǵan boladı?",
+          "explanation": "4 minutlıq saat awdarılǵannan keyin 7 − 4 = 3 minut ótti, demek onda 4 − 3 = 1 minut qaldı!"
+        },
+        "uz": {
+          "title": "Ikki qum soati (7 min va 4 min)",
+          "prompt": "7 va 4 daqiqalik qum soatlari birga boshlandi. 4 daqiqa tugagach u ag‘darildi. 7 daqiqa tugaganda 4 likda necha daqiqa qolgan bo‘ladi?",
+          "explanation": "4 lik ag‘darilgandan 3 daqiqa o‘tdi, unda 4 − 3 = 1 daqiqa qoldi!"
+        },
+        "ru": {
+          "title": "Песочные часы 7 мин и 4 мин",
+          "prompt": "Часы на 7 и 4 мин запустили вместе. Когда 4 мин истекли, их перевернули. Сколько минут останется в 4-минутных в момент окончания 7-минутных?",
+          "explanation": "После переворота прошло 7 − 4 = 3 мин, значит осталось 4 − 3 = 1 мин."
+        }
+      },
+      "options": [
+        "1 min",
+        "2 min",
+        "3 min",
+        "4 min"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "waterJugs",
+        "capA": 7,
+        "capB": 4,
+        "target": 1,
+        "solA": 0,
+        "solB": 1
+      }
+    },
+    {
+      "id": "CH-080",
+      "category": "spatial",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Kub jayılmısı (qarama-qarsı jaq)",
+          "prompt": "Krest tárizli kub jayılmısında 1-jaq joqarıda, 2-3-4-5 ortaq belbewde, 6 tómende. 2-jaqqa qarama-qarsı qaysı jaq túsedi?",
+          "explanation": "Ortaq 4 jaqlı qatarda birew atlap turǵanlar qarama-qarsı: 2 ↔ 4 (hám 3 ↔ 5, 1 ↔ 6)."
+        },
+        "uz": {
+          "title": "Kub yoyilmasi (qarama-qarshi yoq)",
+          "prompt": "Xoch shaklidagi kub yoyilmasida 2-3-4-5 o‘rta qatorda, 1 tepada, 6 pastda. 2-yoqqa qarama-qarshi qaysi yoq tushadi?",
+          "explanation": "O‘rta qatorda bitta oralab turganlar qarama-qarshi: 2 ↔ 4."
+        },
+        "ru": {
+          "title": "Развёртка куба",
+          "prompt": "В крестообразной развёртке в среднем ряду идут грани 2–3–4–5, сверху 1, снизу 6. Какая грань напротив 2?",
+          "explanation": "В ряду из 4 граней противоположны грани через одну: 2 напротив 4."
+        }
+      },
+      "options": [
+        "1",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "cubeNet",
+        "highlightA": 2,
+        "highlightB": 4
+      }
+    },
+    {
+      "id": "CH-081",
+      "category": "spatial",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Úsh tisli dóńgelek (shesternya)",
+          "prompt": "3 tisli dóńgelek qatar ilinisken. Birinshisi saat strelkası boyınsha (↻) aylansa, 3-dóńgelek qay baǵıtta aylanadı?",
+          "explanation": "1: ↻, 2: ↺ (keri), 3: ↻ (saat strelkası boyınsha)."
+        },
+        "uz": {
+          "title": "Uch tishli g‘ildirak",
+          "prompt": "3 ta tishli g‘ildirak ketma-ket ilashgan. 1-g‘ildirak soat strelkasi bo‘ylab (↻) aylansa, 3-g‘ildirak qaysi tomonga aylanadi?",
+          "explanation": "1: ↻, 2: ↺, 3: ↻ (soat strelkasi bo‘ylab)."
+        },
+        "ru": {
+          "title": "Три шестерёнки в ряд",
+          "prompt": "Три шестерёнки сцеплены в ряд. Если 1-я вращается по часовой стрелке (↻), куда вращается 3-я?",
+          "explanation": "1-я: ↻, 2-я: ↺, 3-я: снова по часовой стрелке (↻)."
+        }
+      },
+      "options": [
+        {
+          "kaa": "Saat boyınsha (↻)",
+          "uz": "Soat bo‘ylab (↻)",
+          "ru": "По часовой (↻)"
+        },
+        {
+          "kaa": "Keri (↺)",
+          "uz": "Teskari (↺)",
+          "ru": "Против часовой (↺)"
+        },
+        {
+          "kaa": "Aylanbaydı",
+          "uz": "Aylanmaydi",
+          "ru": "Заклинит"
+        },
+        {
+          "kaa": "Ólshemge baylanıslı",
+          "uz": "O‘lchamga bog‘liq",
+          "ru": "Зависит от размера"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "gears",
+        "count": 3,
+        "ring": false
+      }
+    },
+    {
+      "id": "CH-082",
+      "category": "spatial",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Cilindrdiń kóleńkeleri",
+          "prompt": "Tik turǵan cilindrdiń tóbeden kóleńkesi — sheńber. Onıń qaptaldan (gorizontal) proekciyası qanday figura?",
+          "explanation": "Cilindrdiń qaptal proekciyası — tuwrı múyeshlik!"
+        },
+        "uz": {
+          "title": "Silindrning soyalari",
+          "prompt": "Tik turgan silindrning yuqoridan ko‘rinishi — doira. Yon tomondan proyeksiyasi qanday shakl?",
+          "explanation": "Silindrning yon proyeksiyasi — to‘g‘ri to‘rtburchak."
+        },
+        "ru": {
+          "title": "Проекция цилиндра",
+          "prompt": "Вид прямого цилиндра сверху — круг. Какую фигуру даёт его проекция сбоку?",
+          "explanation": "Боковая проекция прямого цилиндра — прямоугольник."
+        }
+      },
+      "options": [
+        {
+          "kaa": "Tuwrı múyeshlik",
+          "uz": "To‘g‘ri to‘rtburchak",
+          "ru": "Прямоугольник"
+        },
+        {
+          "kaa": "Úshmúyeshlik",
+          "uz": "Uchburchak",
+          "ru": "Треугольник"
+        },
+        {
+          "kaa": "Sheńber",
+          "uz": "Doira",
+          "ru": "Круг"
+        },
+        {
+          "kaa": "Trapeciya",
+          "uz": "Trapetsiya",
+          "ru": "Трапеция"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "projection",
+        "solid": "cylinder"
+      }
+    },
+    {
+      "id": "CH-083",
+      "category": "spatial",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Konustıń kóleńkesi",
+          "prompt": "Tik konustıń qaptaldan (gorizontal nurda) kóleńkesi qanday figura boladı?",
+          "explanation": "Konustıń qaptal proekciyası — teń qabırǵalı/teń qaptallı úshmúyeshlik!"
+        },
+        "uz": {
+          "title": "Konusning soyasi",
+          "prompt": "Tik konusning yon tomondan soyasi qanday shakl bo‘ladi?",
+          "explanation": "Konusning yon proyeksiyasi — teng yonli uchburchak."
+        },
+        "ru": {
+          "title": "Тень конуса",
+          "prompt": "Какую фигуру образует боковая тень прямого конуса?",
+          "explanation": "Боковая проекция прямого конуса — равнобедренный треугольник."
+        }
+      },
+      "options": [
+        {
+          "kaa": "Úshmúyeshlik",
+          "uz": "Uchburchak",
+          "ru": "Треугольник"
+        },
+        {
+          "kaa": "Kvadrat",
+          "uz": "Kvadrat",
+          "ru": "Квадрат"
+        },
+        {
+          "kaa": "Romb",
+          "uz": "Romb",
+          "ru": "Ромб"
+        },
+        {
+          "kaa": "Sheńber",
+          "uz": "Doira",
+          "ru": "Круг"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "projection",
+        "solid": "cone"
+      }
+    },
+    {
+      "id": "CH-084",
+      "category": "spatial",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Sheńber bolıp ilinisken 3 shesternya",
+          "prompt": "3 tisli dóńgelek bir-birine úshmúyeshlik (tuwıq sheńber) etip ilinisken. Birinshisin burasaq ne boladı?",
+          "explanation": "1: ↻ → 2: ↺ → 3: ↻ bolıwı kerek, biraq 3 penen 1 de ilinisken (qarama-qarsı bolıwı shárt) — sistema QATIP QALADI (aylanbaydı)!"
+        },
+        "uz": {
+          "title": "Halqa shaklida 3 tishli g‘ildirak",
+          "prompt": "3 ta tishli g‘ildirak bir-biriga yopiq uchburchak bo‘lib ilashgan. Birinchisini aylantirsak nima bo‘ladi?",
+          "explanation": "Taq sonli yopiq halqada qarama-qarshi yo‘nalishlar ziddiyatga keladi — mexanizm QOTIB QOLADI!"
+        },
+        "ru": {
+          "title": "Кольцо из 3 шестерёнок",
+          "prompt": "Три шестерёнки сцеплены друг с другом в замкнутый треугольник. Что произойдёт при попытке покрутить первую?",
+          "explanation": "В замкнутой цепи из нечётного числа шестерёнок возникает противоречие направлений — механизм заклинит!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "Aylanbaydı (qatıp qaladı)",
+          "uz": "Aylanmaydi (qotib qoladi)",
+          "ru": "Заклинит (не сдвинется)"
+        },
+        {
+          "kaa": "Barlıǵı ↻ aylanadı",
+          "uz": "Barchasi ↻ aylanadi",
+          "ru": "Все крутятся ↻"
+        },
+        {
+          "kaa": "Barlıǵı ↺ aylanadı",
+          "uz": "Barchasi ↺ aylanadi",
+          "ru": "Все крутятся ↺"
+        },
+        {
+          "kaa": "Tek ekewi aylanadı",
+          "uz": "Faqat ikkitasi aylanadi",
+          "ru": "Крутятся только две"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "gears",
+        "count": 3,
+        "ring": true
+      }
+    },
+    {
+      "id": "CH-085",
+      "category": "spatial",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Shesternya tisleri qatnası",
+          "prompt": "24 tisli úlken dóńgelek 1 tolıq aylanǵanda, oǵan ilinisken 8 tisli kishi dóńgelek neshe ret tolıq aylanadı?",
+          "explanation": "Tisler sanı qatnası: 24 / 8 = 3 ret tolıq aylanadı."
+        },
+        "uz": {
+          "title": "Tishlar nisbati",
+          "prompt": "24 tishli katta g‘ildirak 1 marta to‘liq aylanganda, unga ilashgan 8 tishli kichik g‘ildirak necha marta aylanadi?",
+          "explanation": "24 / 8 = 3 marta to‘liq aylanadi."
+        },
+        "ru": {
+          "title": "Передаточное число",
+          "prompt": "Большая шестерня (24 зуба) сделала 1 полный оборот. Сколько оборотов сделает сцепленная с ней шестерня (8 зубьев)?",
+          "explanation": "Отношение числа зубьев: 24 / 8 = 3 полных оборота."
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "gears",
+        "count": 2,
+        "teethA": 24,
+        "teethB": 8
+      }
+    },
+    {
+      "id": "CH-086",
+      "category": "spatial",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Standart kubik (oyın súyegi)",
+          "prompt": "Standart kubikte qarama-qarsı jaqlar jıyındısı bárqulla 7. Tómende 2 hám aldında 3 turǵan bolsa, joqarıdaǵı jaq neshe?",
+          "explanation": "Tómengi 2 ge qarama-qarsı joqarǵı jaq: 7 − 2 = 5."
+        },
+        "uz": {
+          "title": "Standart kubik",
+          "prompt": "Standart o‘yin kubigida qarama-qarshi yoqlar yig‘indisi 7. Pastda 2 bo‘lsa, tepada qaysi son turadi?",
+          "explanation": "7 − 2 = 5."
+        },
+        "ru": {
+          "title": "Игральный кубик",
+          "prompt": "На стандартном кубике сумма противоположных граней равна 7. Если снизу 2, какое число сверху?",
+          "explanation": "7 − 2 = 5."
+        }
+      },
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "cubeNet",
+        "highlightA": 2,
+        "highlightB": 5,
+        "dice": true
+      }
+    },
+    {
+      "id": "CH-087",
+      "category": "spatial",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Tordaǵı eń qısqa jol",
+          "prompt": "3×2 kletkalıq tordıń tómengi-sol múyeshinen joqarǵı-oń múyeshine tek OŃǴA hám JOQARÍ júrip neshe qısqa jol bar?",
+          "explanation": "3 ońǵa (R) hám 2 joqarı (U) qádemdi jaylastırıw: C(5, 2) = 5·4 / 2 = 10 jol."
+        },
+        "uz": {
+          "title": "To‘rdagi eng qisqa yo‘llar",
+          "prompt": "3×2 to‘rning pastki-chap burchagidan yuqori-o‘ng burchagiga faqat O‘NGGA va YUQORIGA yurib nechta yo‘l bor?",
+          "explanation": "3 o‘ng + 2 yuqori qadam: C(5, 2) = 10 ta yo‘l."
+        },
+        "ru": {
+          "title": "Кратчайшие пути по сетке",
+          "prompt": "Сколько путей ведут из левого нижнего в правый верхний угол сетки 3×2, если идти только вправо и вверх?",
+          "explanation": "Нужно выбрать 2 шага вверх из 5: C(5, 2) = 10 путей."
+        }
+      },
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "gridPaths",
+        "w": 3,
+        "h": 2,
+        "paths": 10
+      }
+    },
+    {
+      "id": "CH-088",
+      "category": "spatial",
+      "gradeBand": "10-11",
+      "complex": true,
+      "text": {
+        "kaa": {
+          "title": "Qumırsqanıń kub betindegi jolı",
+          "prompt": "Qabırǵası 1 bolǵan kubtıń bir múyeshinen qarama-qarsı (eń uzaq) múyeshine kubtıń SIRTQÍ BETI boylap eń qısqa jol uzınlıǵı neshe?",
+          "explanation": "Eki qońsı jaqtı tegislikke jaysaq 2×1 tuwrı múyeshlik shıǵadı: diagonalı √(2² + 1²) = √5!"
+        },
+        "uz": {
+          "title": "Chumolining kub sirtidagi yo‘li",
+          "prompt": "Qirrasi 1 bo‘lgan kubning bir uchidan eng uzoq uchigacha sirt bo‘ylab eng qisqa yo‘l uzunligi qancha?",
+          "explanation": "Ikki qo‘shni yoqni yoysak 2×1 to‘rtburchak chiqadi: diagonali √(2² + 1²) = √5!"
+        },
+        "ru": {
+          "title": "Путь муравья по кубу",
+          "prompt": "Чему равна длина кратчайшего пути муравья по поверхности единичного куба между противоположными вершинами?",
+          "explanation": "Разворачиваем две смежные грани в прямоугольник 2×1: гипотенуза равна √(2² + 1²) = √5!"
+        }
+      },
+      "options": [
+        "√3",
+        "2",
+        "√5",
+        "3"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "antCube",
+        "unfoldW": 2,
+        "unfoldH": 1
+      }
+    },
+    {
+      "id": "CH-089",
+      "category": "spatial",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Eyler formulası (Kópjaqlılar)",
+          "prompt": "Qabarıq kópjaqlınıń 8 ushı (V) hám 6 jaǵı (F) bar. Eyler formulası boyınsha onıń neshe qırı (E) bar?",
+          "explanation": "V − E + F = 2 → 8 − E + 6 = 2 → E = 12 qır."
+        },
+        "uz": {
+          "title": "Eyler formulasi",
+          "prompt": "Qavariq ko‘pyoqlining 8 uchi (V) va 6 yog‘i (F) bor. Eyler formulasiga ko‘ra nechta qirrasi (E) bor?",
+          "explanation": "V − E + F = 2 → E = 8 + 6 − 2 = 12 ta qirra."
+        },
+        "ru": {
+          "title": "Формула Эйлера",
+          "prompt": "У выпуклого многогранника 8 вершин (V) и 6 граней (F). Сколько у него рёбер (E)?",
+          "explanation": "По формуле Эйлера V − E + F = 2 → E = 8 + 6 − 2 = 12 рёбер."
+        }
+      },
+      "options": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "projection",
+        "solid": "euler",
+        "V": 8,
+        "F": 6,
+        "E": 12
+      }
+    },
+    {
+      "id": "CH-090",
+      "category": "spatial",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Móbius lentasın kesip kórsek",
+          "prompt": "1 ret yarım buralǵan (180°) Móbius lentasınıń dál ortasınan uzınasına kesilse ne payda boladı?",
+          "explanation": "Eki bólekke bólinbeydi! Uzınlıǵı 2 ese úlken bolǵan 1 dana úlken halqa payda boladı."
+        },
+        "uz": {
+          "title": "Myobius lentasini kesish",
+          "prompt": "180° buralgan Myobius lentasini qoq o‘rtasidan uzunasi bo‘ylab kesilsa nima hosil bo‘ladi?",
+          "explanation": "Ikki bo‘lakka bo‘linmaydi — uzunligi 2 barobar katta 1 ta katta halqa chiqadi!"
+        },
+        "ru": {
+          "title": "Разрез ленты Мёбиуса",
+          "prompt": "Что получится, если разрезать классическую ленту Мёбиуса ровно вдоль середины?",
+          "explanation": "Она не распадётся на две части, а превратится в одно большое кольцо вдвое длиннее!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "1 úlken halqa",
+          "uz": "1 ta katta halqa",
+          "ru": "Одно большое кольцо"
+        },
+        {
+          "kaa": "2 bólek halqa",
+          "uz": "2 ta alohida halqa",
+          "ru": "Два отдельных кольца"
+        },
+        {
+          "kaa": "2 ilinisken halqa",
+          "uz": "2 ta ilashgan halqa",
+          "ru": "Два сцепленных кольца"
+        },
+        {
+          "kaa": "1 tuwrı lenta",
+          "uz": "1 ta to‘g‘ri lenta",
+          "ru": "Одна прямая полоска"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "projection",
+        "solid": "mobius"
+      }
+    },
+    {
+      "id": "CH-091",
+      "category": "logic",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Qarańǵı bólmedegi shulıqlar",
+          "prompt": "Jáshikte 5 aq hám 5 qara shulıq aralas tur. Qaramastan birdey reńli 1 jup (2 dana) shulıq alıwǵa kepillik beriw ushın eń az neshe shulıq alıw kerek?",
+          "explanation": "Dirixle principine bola 2 reń ushın 3 shulıq alsaq, keminde 2 ewi birdey reńde boladı!"
+        },
+        "uz": {
+          "title": "Qorong‘i xonadagi paypoqlar",
+          "prompt": "Qutida 5 oq va 5 qora paypoq aralash turibdi. Qaramasdan bir xil rangli 1 juft olishni kafolatlash uchun kamida nechta paypoq olish kerak?",
+          "explanation": "Dirixle prinsipiga ko‘ra 2 rang uchun 3 ta paypoq olsangiz, kamida 2 tasi bir xil bo‘ladi!"
+        },
+        "ru": {
+          "title": "Носки в темноте",
+          "prompt": "В ящике 5 белых и 5 чёрных носков. Сколько носков нужно вытащить наугад, чтобы гарантированно получить пару одного цвета?",
+          "explanation": "По принципу Дирихле для 2 цветов достаточно взять 3 носка!"
+        }
+      },
+      "options": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "pigeonhole",
+        "colors": 2,
+        "pick": 3
+      }
+    },
+    {
+      "id": "CH-092",
+      "category": "logic",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Qol qısıwlar sanı",
+          "prompt": "5 dos ushırasıp, hárbiri qalǵan barlıq dosları menen bir retten qol qıstı. Barlıǵı neshe qol qısıw boldı?",
+          "explanation": "n(n − 1)/2 = 5·4 / 2 = 10 qol qısıw."
+        },
+        "uz": {
+          "title": "Qo‘l siqishishlar soni",
+          "prompt": "5 do‘st uchrashib, har biri qolgan barcha do‘stlari bilan bir martadan ko‘rishdi. Jami nechta qo‘l siqishish bo‘ldi?",
+          "explanation": "n(n − 1)/2 = 5·4 / 2 = 10 marta."
+        },
+        "ru": {
+          "title": "Рукопожатия друзей",
+          "prompt": "Встретились 5 друзей, и каждый пожал руку каждому ровно один раз. Сколько всего было рукопожатий?",
+          "explanation": "Число пар из 5 человек: 5·4 / 2 = 10 рукопожатий."
+        }
+      },
+      "options": [
+        "8",
+        "10",
+        "15",
+        "20"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "handshakes",
+        "n": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "CH-093",
+      "category": "logic",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Ulıǵa qurt hám terek",
+          "prompt": "Ulıǵa qurt 5 m biyik terekke kúndiz 3 m kóteriledi, túnde 2 m túsip ketedi. Ol terek ushına neshenshi kúni jetedi?",
+          "explanation": "1-kún aqırında 1 m, 2-kún aqırında 2 m; 3-kúni kúndiz 2 + 3 = 5 m ge jetedi — 3-kúni!"
+        },
+        "uz": {
+          "title": "Shilliqqurt va daraxt",
+          "prompt": "Shilliqqurt 5 m daraxtga kunduzi 3 m chiqadi, kechasi 2 m tushadi. Nechanchi kuni uchiga yetadi?",
+          "explanation": "1-kun oxirida 1 m, 2-kun oxirida 2 m, 3-kuni kunduzi 2 + 3 = 5 m ga yetadi!"
+        },
+        "ru": {
+          "title": "Улитка и дерево",
+          "prompt": "Улитка ползёт на дерево высотой 5 м: днём +3 м, ночью −2 м. На какой день она достигнет вершины?",
+          "explanation": "После 1-х суток 1 м, после 2-х — 2 м, на 3-й день днём 2 + 3 = 5 м!"
+        }
+      },
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "snail",
+        "h": 5,
+        "up": 3,
+        "down": 2,
+        "day": 3
+      }
+    },
+    {
+      "id": "CH-094",
+      "category": "logic",
+      "gradeBand": "5-7",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Dáryadan ótiw (qasqır, eshki, kapusta)",
+          "prompt": "Qayıqqa diyqan hám tek 1 zat sıyadı. Qasqır, eshki hám kapustanı aman ótkeriw ushın diyqan birinshi bolıp neni ótkeriwi kerek?",
+          "explanation": "Tek eshkini birinshi ótkergende qasqır kapustanı jemeydi!"
+        },
+        "uz": {
+          "title": "Daryodan o‘tish",
+          "prompt": "Qayiqqa dehqon va faqat 1 narsa sig‘adi. Bo‘ri, echki va karamni o‘tkazish uchun birinchi bo‘lib nimani o‘tkazish kerak?",
+          "explanation": "Echkini birinchi o‘tkazilsa, bo‘ri karamni yemaydi!"
+        },
+        "ru": {
+          "title": "Переправа: волк, коза, капуста",
+          "prompt": "В лодку помещается крестьянин и лишь один груз. Кого нужно перевезти первым, чтобы никто никого не съел?",
+          "explanation": "Сначала везём козу: волк не тронет капусту!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "Eshkini",
+          "uz": "Echkini",
+          "ru": "Козу"
+        },
+        {
+          "kaa": "Qasqırdı",
+          "uz": "Bo‘rini",
+          "ru": "Волка"
+        },
+        {
+          "kaa": "Kapustanı",
+          "uz": "Karamni",
+          "ru": "Капусту"
+        },
+        {
+          "kaa": "Bos ótiw",
+          "uz": "Bo‘sh o‘tish",
+          "ru": "Пустую лодку"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "river"
+      }
+    },
+    {
+      "id": "CH-095",
+      "category": "logic",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Qarańǵı kópir hám fonar",
+          "prompt": "4 adam (1, 2, 5, 10 min) kópirde tek 2 adam birge hám 1 fonar menen óte aladı. Barlıǵı eń az neshe minutta ótedi?",
+          "explanation": "1+2→ (2), 1← (3), 5+10→ (13), 2← (15), 1+2→ (17 min)! Eń áste ekewin birge ótkeriw 2 min utadı."
+        },
+        "uz": {
+          "title": "Qorong‘i ko‘prik va fonar",
+          "prompt": "4 kishi (1, 2, 5, 10 min) ko‘prikdan ko‘pi bilan 2 kishi va 1 fonar bilan o‘tadi. Hammasi eng kamida necha daqiqada o‘tadi?",
+          "explanation": "1+2 (2), 1 qaytadi (3), 5+10 (13), 2 qaytadi (15), 1+2 (17 min)!"
+        },
+        "ru": {
+          "title": "Мост и фонарик",
+          "prompt": "4 человека (1, 2, 5 и 10 мин) переходят мост максимум вдвоём с одним фонариком. Каково минимальное время?",
+          "explanation": "1+2→ (2), 1← (3), 5+10→ (13), 2← (15), 1+2→ (17 мин)!"
+        }
+      },
+      "options": [
+        "15",
+        "17",
+        "18",
+        "19"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "bridge",
+        "times": [
+          1,
+          2,
+          5,
+          10
+        ],
+        "best": 17
+      }
+    },
+    {
+      "id": "CH-096",
+      "category": "logic",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Saat strelkaları múyeshi (3:30)",
+          "prompt": "Saat dál 3:30 dı kórsetkende, saat hám minut strelkaları arasındaǵı múyesh neshe gradus?",
+          "explanation": "3:30 da minut 180° da, saat 3 penen 4 ortasında 105° da: 180° − 105° = 75°!"
+        },
+        "uz": {
+          "title": "Soat strelkalari burchagi (3:30)",
+          "prompt": "Soat 3:30 ni ko‘rsatganda soat va daqiqa strelkalari orasidagi burchak necha gradus?",
+          "explanation": "Daqiqa 180° da, soat 3 va 4 o‘rtasida 105° da: 180° − 105° = 75°!"
+        },
+        "ru": {
+          "title": "Угол между стрелками в 3:30",
+          "prompt": "Чему равен угол между часовой и минутной стрелками ровно в 3:30?",
+          "explanation": "Минутная на 180°, часовая ровно между 3 и 4 на 105°: 180° − 105° = 75°!"
+        }
+      },
+      "options": [
+        "60°",
+        "75°",
+        "80°",
+        "90°"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "mirrorClock",
+        "mirrorH": 3,
+        "mirrorM": 30,
+        "realH": 3,
+        "realM": 30,
+        "showAngle": 75
+      }
+    },
+    {
+      "id": "CH-097",
+      "category": "logic",
+      "gradeBand": "8-9",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Olimpiada turniri (shıǵıp qalıw)",
+          "prompt": "32 oyınshı qatnasqan «jeńilgen shıǵıp qaladı» turnirinde chempiondı anıqlaw ushın barlıǵı neshe oyın ótkeriledi?",
+          "explanation": "Hár oyında 1 oyınshı shıǵıp qaladı. 1 chempion qalıwı ushın 31 oyınshı shıǵıwı kerek → 31 oyın!"
+        },
+        "uz": {
+          "title": "Olimpiya tizimi turniri",
+          "prompt": "32 ishtirokchili «mag‘lub chiqib ketadi» turnirida chempionni aniqlash uchun jami nechta o‘yin o‘tkaziladi?",
+          "explanation": "Har o‘yinda 1 kishi chiqib ketadi, demak 32 − 1 = 31 ta o‘yin!"
+        },
+        "ru": {
+          "title": "Турнир на выбывание",
+          "prompt": "В турнире на выбывание участвуют 32 игрока. Сколько всего матчей нужно сыграть, чтобы выявить чемпиона?",
+          "explanation": "В каждом матче выбывает ровно 1 игрок; чтобы остался 1 чемпион, нужно 32 − 1 = 31 матч!"
+        }
+      },
+      "options": [
+        "16",
+        "30",
+        "31",
+        "32"
+      ],
+      "answerIndex": 2,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "bracket",
+        "players": 32,
+        "matches": 31
+      }
+    },
+    {
+      "id": "CH-098",
+      "category": "logic",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Rıcarlar hám ótirikshiler",
+          "prompt": "Rıcar bárqulla ras, ótirikshi bárqulla jalǵan sóyleydi. A: «Ekkewimiz de ótirikshimiz» dedi. A hám B kim?",
+          "explanation": "Rıcar ózin ótirikshi dey almaydı, demek A — ótirikshi. Onıń gápi jalǵan bolǵanlıqtan ekkewi de ótirikshi emes → B — rıcar!"
+        },
+        "uz": {
+          "title": "Ritsarlar va yolg‘onchilar",
+          "prompt": "Ritsar doim rost, yolg‘onchi doim yolg‘on gapiradi. A: «Ikkalamiz ham yolg‘onchimiz» dedi. A va B kim?",
+          "explanation": "Ritsar bunday deya olmaydi, demak A — yolg‘onchi. Gapi yolg‘on bo‘lgani uchun B — ritsar!"
+        },
+        "ru": {
+          "title": "Рыцари и лжецы",
+          "prompt": "Рыцарь всегда говорит правду, лжец — ложь. A сказал: «Мы оба лжецы». Кто A и кто B?",
+          "explanation": "Рыцарь не может назвать себя лжецом, значит A — лжец. Его фраза ложна, следовательно B — рыцарь!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "A — ótirikshi, B — rıcar",
+          "uz": "A — yolg‘onchi, B — ritsar",
+          "ru": "A — лжец, B — рыцарь"
+        },
+        {
+          "kaa": "A — rıcar, B — ótirikshi",
+          "uz": "A — ritsar, B — yolg‘onchi",
+          "ru": "A — рыцарь, B — лжец"
+        },
+        {
+          "kaa": "Ekkewi de ótirikshi",
+          "uz": "Ikkalasi ham yolg‘onchi",
+          "ru": "Оба лжецы"
+        },
+        {
+          "kaa": "Ekkewi de rıcar",
+          "uz": "Ikkalasi ham ritsar",
+          "ru": "Оба рыцари"
+        }
+      ],
+      "answerIndex": 0,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "knights"
+      }
+    },
+    {
+      "id": "CH-099",
+      "category": "logic",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "Hár 12 saatta strelkalar ushırasıwı",
+          "prompt": "12 saat dawamında (00:00 den 12:00 ge shekem, 12:00 di qospastan) saat hám minut strelkaları neshe ret dál ústpe-úst túsedi?",
+          "explanation": "Minut strelkası 12 aylanıs, saat strelkası 1 aylanıs etedi: 12 − 1 = 11 ret ushırasadı!"
+        },
+        "uz": {
+          "title": "12 soatda strelkalar uchrashuvi",
+          "prompt": "12 soat davomida (00:00 dan 12:00 gacha, 12:00 dan tashqari) soat va daqiqa strelkalari necha marta ustma-ust tushadi?",
+          "explanation": "Daqiqa strelkasi 12, soat strelkasi 1 aylanish qiladi: 12 − 1 = 11 marta!"
+        },
+        "ru": {
+          "title": "Совпадение стрелок за 12 часов",
+          "prompt": "Сколько раз за 12 часов (от 00:00 до 12:00, не считая 12:00 повторно) часовая и минутная стрелки точно совпадают?",
+          "explanation": "Минутная делает 12 оборотов, часовая 1: 12 − 1 = 11 совпадений!"
+        }
+      },
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "mirrorClock",
+        "mirrorH": 12,
+        "mirrorM": 0,
+        "realH": 12,
+        "realM": 0,
+        "showAngle": 0
+      }
+    },
+    {
+      "id": "CH-100",
+      "category": "logic",
+      "gradeBand": "10-11",
+      "complex": false,
+      "text": {
+        "kaa": {
+          "title": "100 kúnden keyingi hápte kúni",
+          "prompt": "Búgin Dúyshembi bolsa, dál 100 kúnden keyin hápteniń qaysı kúni boladı?",
+          "explanation": "100 = 7·14 + 2. Dúyshembige +2 kún qossaq — Sárshembi!"
+        },
+        "uz": {
+          "title": "100 kundan keyingi hafta kuni",
+          "prompt": "Bugun Dushanba bo‘lsa, aynan 100 kundan keyin haftaning qaysi kuni bo‘ladi?",
+          "explanation": "100 = 7·14 + 2. Dushanba + 2 kun = Chorshanba!"
+        },
+        "ru": {
+          "title": "День недели через 100 дней",
+          "prompt": "Если сегодня понедельник, какой день недели будет ровно через 100 дней?",
+          "explanation": "100 = 7·14 + 2. Понедельник + 2 дня = среда!"
+        }
+      },
+      "options": [
+        {
+          "kaa": "Siyshembi",
+          "uz": "Seshanba",
+          "ru": "Вторник"
+        },
+        {
+          "kaa": "Sárshembi",
+          "uz": "Chorshanba",
+          "ru": "Среда"
+        },
+        {
+          "kaa": "Piyshembi",
+          "uz": "Payshanba",
+          "ru": "Четверг"
+        },
+        {
+          "kaa": "Juma",
+          "uz": "Juma",
+          "ru": "Пятница"
+        }
+      ],
+      "answerIndex": 1,
+      "visual": {
+        "type": "logicDiagram",
+        "kind": "calendar",
+        "mod": 2
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ These standards apply to MathKAA contributors and AI agents, including Gemini in
 
 ## 2. Three-Language Localization (`KAA | UZ | RU`)
 - Default language is `kaa` (Karakalpak). Never fall back silently to hardcoded Uzbek-only UI.
-- Update `translations.js` and regenerate `locales/{kaa,uz,ru}.json`.
+- Edit interface text in `locales/{kaa,uz,ru}.json`, and puzzles, labs and tools in `content/*.json`. Then run `node scripts/build-content.mjs`, which checks them and regenerates `translations.js` and the catalog scripts. Never edit the generated parts by hand.
 - Use proper Karakalpak Unicode glyphs: `Á á Ó ó Ú ú Ǵ ǵ Ń ń Í ı`.
 - Language switches must **never** wipe active lab parameters, E-board strokes, or open lesson/game state.
 
@@ -59,7 +59,7 @@ Shared engineering workflow across **ChatGPT**, **Gemini**, **Codex**, **Antigra
   - *ChatGPT / Architect:* Specs, pedagogical design, topic prioritization.
   - *Gemini Lab Factory:* Isolated single-lab HTML authoring using exported `LAB_REGISTRY.json` + approved `REFERENCE_LAB.html` (no access to main repo or core integration files).
   - *Codex / Antigravity:* Batch validation, core registry/runtime integration, localization sync, deterministic checks, and headless browser QA.
-- **Deterministic Tooling First:** Run `node scripts/validate-workspace.mjs`, `node scripts/sync-locales.mjs`, and `node scripts/export-lab-registry.mjs` instead of ad-hoc manual scanning or manual `locales/*.json` edits.
+- **Deterministic Tooling First:** Run `node scripts/validate-workspace.mjs`, `node scripts/build-content.mjs`, and `node scripts/export-lab-registry.mjs` instead of ad-hoc manual scanning or manual `locales/*.json` edits.
 - **Laboratory Import Boundary:** Stage external/Gemini labs in `imports/batch-XXX/`, validate with `--batch`, ensure `modules/kaa-lab/shared/lab-common.{css,js}` integration (`setLang` + `setTheme`), then promote to `modules/kaa-lab/<categoryId>/LAB-XXX-<slug>.html` and update `modules/kaa-lab/catalog-150.js`.
 - **State Handoff Discipline:** Update `docs/ai/HANDOFF.md` concisely at task completion; update `docs/ai/PROJECT_STATE.md` only when architecture, routes, counts, or integration contracts change.
 - **Git Discipline:** Never commit, push, merge, or revert unrelated local changes without explicit user approval.
