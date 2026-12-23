@@ -22,7 +22,7 @@ const matching = pattern => [...files].filter(file => pattern.test(file));
 const read = file => readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '');
 const htmlFiles = matching(/\.html$/i);
 const scripts = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
-const context = vm.createContext({ window: { localStorage: { getItem: () => null } } });
+const context = vm.createContext({ URL, window: { localStorage: { getItem: () => null } } });
 
 function runtime(file, global) {
   if (!context.window[global]) {
@@ -235,6 +235,11 @@ check('KAAKlass codes name exactly one material', () => {
     }
   }
   assert.ok(opened <= 6, opened + ' of 248 one-character mistakes open a task');
+  assert.equal(code.fileUrl(' drive.google.com/file/d/1/view '), 'https://drive.google.com/file/d/1/view');
+  for (const bad of ['javascript:alert(1)', 'http://drive.google.com/a', 'https://drive.google.com', 'https://drive.google.com.evil.uz/a',
+    'https://drive.google.com@evil.uz/a', 'https://evil.uz/drive.google.com', 'https://t.me:8443/a', 'data:text/html,a', '']) {
+    assert.equal(code.fileUrl(bad), null, bad);
+  }
   assert.equal(code.dayFromInput('2026-12-31'), 365);
   assert.equal(code.dayLabel(365), '31.12.2026');
   assert.equal(code.dayFromInput('2025-01-01'), null);

@@ -12,6 +12,13 @@
   // Messengers cut messages longer than 4096 characters.
   const MAX_LINK_DATA = 3800;
   const MAX_TEST_JSON = 400000;
+  const MAX_FILES = 5;
+  // Links to files are followed by pupils, so they may lead only to services teachers share files on.
+  const FILE_HOSTS = new Set([
+    "drive.google.com", "docs.google.com", "youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "t.me",
+    "disk.yandex.ru", "disk.yandex.com", "disk.yandex.uz", "yadi.sk", "1drv.ms", "onedrive.live.com",
+    "dropbox.com", "www.dropbox.com"
+  ]);
   const EPOCH = Date.UTC(2026, 0, 1);
 
   function fnv(text) {
@@ -109,8 +116,23 @@
     return new Uint8Array(await new Blob(chunks).arrayBuffer());
   }
 
-  async function encodeTest({ test, day = null, attempts = 0 }) {
-    const json = new TextEncoder().encode(JSON.stringify({ day, attempts, test }));
+  // Returns the address in its normal form, or null when a pupil should not be sent there.
+  function fileUrl(value) {
+    if (typeof value !== "string" || value.length > 1000) return null;
+    let text = value.trim();
+    if (!/^[a-z][a-z\d+.-]*:/i.test(text)) text = `https://${text}`;
+    let url;
+    try { url = new URL(text); } catch { return null; }
+    if (url.protocol !== "https:" || url.username || url.password || url.port || !FILE_HOSTS.has(url.hostname)) return null;
+    return url.pathname === "/" && !url.search ? null : url.href;
+  }
+  const validFiles = files => Array.isArray(files) && files.length <= MAX_FILES && files.every(file =>
+    file !== null && typeof file === "object" && typeof file.name === "string" && file.name.trim() !== "" &&
+    file.name.length <= 80 && fileUrl(file.url) === file.url);
+  const onlyFiles = files => files.map(({ name, url }) => ({ name, url }));
+
+  async function pack(value) {
+    const json = new TextEncoder().encode(JSON.stringify(value));
     if (json.length > MAX_TEST_JSON) throw new RangeError("too-large");
     const packed = await pipe(json, new CompressionStream("deflate"), MAX_TEST_JSON);
     if (packed.length > MAX_LINK_DATA) throw new RangeError("too-large");
@@ -119,18 +141,33 @@
     return data;
   }
 
-  // The caller still has to validate `test` with the assessment model.
-  async function decodeTest(data) {
+  async function unpack(data) {
     if (typeof data !== "string" || data.length > MAX_LINK_DATA || !/^[\w-]+$/.test(data)) throw new TypeError("invalid-link");
     const packed = Uint8Array.from(atob(data.replace(/-/g, "+").replace(/_/g, "/")), char => char.charCodeAt(0));
     const value = JSON.parse(new TextDecoder().decode(await pipe(packed, new DecompressionStream("deflate"), MAX_TEST_JSON)));
-    if (!value || typeof value !== "object" || !validDay(value.day) ||
-        !Number.isInteger(value.attempts) || value.attempts < 0 || value.attempts > 10) throw new TypeError("invalid-link");
-    return { day: value.day, attempts: value.attempts, test: value.test };
+    if (!value || typeof value !== "object" || !validDay(value.day) || !validFiles(value.files ?? [])) throw new TypeError("invalid-link");
+    return { ...value, files: onlyFiles(value.files ?? []) };
+  }
+
+  const encodeTest = ({ test, day = null, attempts = 0, files = [] }) => pack({ day, attempts, files, test });
+  // The caller still has to validate `test` with the assessment model.
+  async function decodeTest(data) {
+    const { day, attempts, files, test } = await unpack(data);
+    if (!Number.isInteger(attempts) || attempts < 0 || attempts > 10) throw new TypeError("invalid-link");
+    return { day, attempts, files, test };
+  }
+
+  // A lesson, lab or game with files. The caller still has to find the material in its own lists.
+  const encodeTask = ({ type, ref, day = null, files }) => pack({ type, ref, day, files });
+  async function decodeTask(data) {
+    const { type, ref, day, files } = await unpack(data);
+    if (!TYPES.includes(type) || typeof ref !== "string") throw new TypeError("invalid-link");
+    return { type, ref, day, files };
   }
 
   window.KAAKlassCode = Object.freeze({
-    TYPES, MAX_LINK_DATA, encodeCode, decodeCode, compactTest, encodeTest, decodeTest,
+    TYPES, MAX_LINK_DATA, MAX_FILES, encodeCode, decodeCode, compactTest, encodeTest, decodeTest,
+    encodeTask, decodeTask, fileUrl, validFiles,
     validDay, dayOf, dayFromInput, dayToInput, dayLabel, materialHash
   });
 })();

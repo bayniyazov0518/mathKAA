@@ -232,6 +232,65 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await page.evaluate(() => window.injected), undefined);
       assert.equal(await page.locator('img[src="x"]').count(), 0);
     }],
+    ['KAAKlass sends files with a task and refuses other addresses', async page => {
+      const root = page.locator('#kaaklass');
+      const act = (name, id) => root.locator('[data-act="' + name + '"]' + (id ? '[data-id="' + id + '"]' : '')).first().click();
+      const submit = () => root.locator('form button[type="submit"]').click();
+      const fits = async view => assert.ok(await page.evaluate(() =>
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth), view + ' is wider than the screen');
+      const markup = '<img src=x onerror="window.injected = true">';
+      const url = 'https://drive.google.com/file/d/1AbC/view?usp=sharing';
+      await goToModule(page, 'live');
+      await act('new-class');
+      await root.locator('[name="className"]').fill('7-A');
+      await submit();
+      await act('wizard');
+      await act('material-type', 'lab');
+      await act('choose', 'LAB-001');
+      for (let index = 0; index < 3; index++) await act('add-file');
+      await root.locator('[name="fileName"]').nth(0).fill(markup);
+      await root.locator('[name="fileUrl"]').nth(0).fill('https://example.com/a.pdf');
+      await root.locator('[name="fileUrl"]').nth(1).fill('t.me/mathkaa/12');
+      await page.locator('[data-lang="ru"]').click();
+      await page.locator('[data-lang="kaa"]').click();
+      assert.equal(await root.locator('[name="fileUrl"]').nth(1).inputValue(), 't.me/mathkaa/12', 'A language switch lost the files');
+      await fits('Files form');
+      await submit();
+      await root.locator('.klass-notice.is-error').waitFor();
+      await root.locator('[name="fileUrl"]').nth(0).fill(url);
+      await submit();
+      const link = await root.locator('[name="link"]').inputValue();
+      assert.ok(link.includes('#klass-task='));
+      await fits('Code page with files');
+      await act('board');
+      await page.locator('.klass-qr svg').waitFor();
+      assert.ok(await page.locator('.klass-board').evaluate(board => board.scrollWidth <= board.clientWidth), 'The big screen is cut off');
+      await page.locator('.klass-board [data-board="close"]').click();
+      const forged = await page.evaluate(async data => {
+        const task = await KAAKlassCode.decodeTask(data);
+        const pack = files => KAAKlassCode.encodeTask({ ...task, files });
+        return [await pack([{ name: 'a', url: 'javascript:window.injected=1' }]), await pack([{ name: 'a', url: 'https://example.com/a' }]),
+          await KAAKlassCode.encodeTask({ ...task, ref: 'LAB-999' })];
+      }, link.split('klass-task=')[1]);
+      await page.evaluate(() => localStorage.clear());
+      await page.goto('about:blank');
+      await page.goto(link);
+      const files = root.locator('.klass-files a');
+      await files.first().waitFor();
+      assert.deepEqual(await files.evaluateAll(items => items.map(item => [item.href, item.target, item.rel])),
+        [[url, '_blank', 'noopener noreferrer'], ['https://t.me/mathkaa/12', '_blank', 'noopener noreferrer']]);
+      assert.equal(await files.locator('strong').first().innerText(), markup);
+      await fits('Student page with files');
+      await page.reload();
+      await files.first().waitFor();
+      for (const data of forged) {
+        await page.goto('about:blank');
+        await page.goto(link.split('#')[0] + '#klass-task=' + data);
+        await root.locator('.klass-notice.is-error').waitFor();
+        assert.equal(await files.count(), 0);
+      }
+      assert.equal(await page.evaluate(() => window.injected), undefined);
+    }],
     ['KAAKlass sends a KAASınaw test in a link and counts its attempts', async page => {
       page.on('dialog', dialog => dialog.accept());
       const markup = '<img src=x onerror="window.injected = true">';

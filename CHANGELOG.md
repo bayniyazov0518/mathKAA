@@ -1,5 +1,12 @@
 # Changelog
 
+## Files in KAAKlass tasks (2026-12-23)
+
+- A teacher can add up to five files to a task by link: Google Drive, Telegram, Yandex Disk, OneDrive, Dropbox or YouTube. Other addresses are refused, both when giving a task and when opening one. Files themselves are not stored, because there is no server.
+- Files travel in the link. The 8-character code has no room for them and opens the task without files; the pages say so.
+- The big screen shows a QR code of the link (`vendor/qrcode`, MIT), so a test or a task with files can be opened in class without typing.
+- The big screen says that capital letters in the site address matter: `/mathKAA/` opens, `/mathkaa/` does not.
+
 ## KAAKlass, stage 1 (2026-12-23)
 
 - New section for classes and tasks, without a server. A teacher opens a class, picks a lesson, lab, game or KAASınaw test, and gets a link; everything except a test also gets an 8-character code. Classes, names and marks stay in the teacher's browser.

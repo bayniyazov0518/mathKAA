@@ -1131,7 +1131,7 @@ window.TRANSLATIONS = {
       "unarchive": "Arxivten qaytarıw",
       "deleteClass": "Klasstı óshiriw",
       "step1": "Materialdı tańlaw",
-      "step2": "Múddet",
+      "step2": "Múddet hám fayllar",
       "step3": "Kod hám silteme",
       "type_lesson": "Sabaq",
       "type_lab": "Laboratoriya",
@@ -1213,7 +1213,19 @@ window.TRANSLATIONS = {
       "openFailed": "Ashılmadı. Internetti tekserip, qayta urınıń.",
       "deleteTaskConfirm": "Tapsırma hám onıń belgilengen nátiyjeleri óshiriledi. Jiberilgen kod hám silteme isley beredi. Óshireyik pe?",
       "deleteStudentConfirm": "Oqıwshı hám onıń nátiyjeleri usı klasstan óshiriledi. Óshireyik pe?",
-      "deleteClassConfirm": "«{name}» klassı, oqıwshıları hám nátiyjeleri óshiriledi. Onı qaytarıw múmkin emes. Óshireyik pe?"
+      "deleteClassConfirm": "«{name}» klassı, oqıwshıları hám nátiyjeleri óshiriledi. Onı qaytarıw múmkin emes. Óshireyik pe?",
+      "files": "Biriktirilgen fayllar",
+      "fileCount": "{count} fayl",
+      "filesOptional": "Qosımsha fayllar (májbúriy emes)",
+      "addFile": "Fayl qosıw",
+      "fileName": "Fayl atı",
+      "fileLink": "Fayldıń siltemesi",
+      "fileDefault": "{number}-fayl",
+      "filesHow": "Fayldı Google Drive, Telegram, Yandex Disk, OneDrive yamasa Dropbox ishine júkleń hám siltemesin usı jerge qoyıń. YouTube siltemesi de boladı.",
+      "filesPublic": "Fayl «siltemesi bar hár kim kóre aladı» etip ashılǵan bolsın, bolmasa oqıwshı onı kóre almaydı. Oqıwshılardıń jeke maǵlıwmatı bar fayldı qoymań.",
+      "badFile": "Bul siltemeni qosıwǵa bolmaydı. Google Drive, Telegram, Yandex Disk, OneDrive, Dropbox yamasa YouTube siltemesin qoyıń.",
+      "codeNoFiles": "Fayllar tek silteme yamasa QR kod arqalı kórinedi. 8 belgili kod tapsırmanı faylsız ashadı.",
+      "boardScan": "Telefon kamerası menen skanerleń."
     }
   },
   "uz": {
@@ -2347,7 +2359,7 @@ window.TRANSLATIONS = {
       "unarchive": "Arxivdan qaytarish",
       "deleteClass": "Sinfni o‘chirish",
       "step1": "Materialni tanlash",
-      "step2": "Muddat",
+      "step2": "Muddat va fayllar",
       "step3": "Kod va havola",
       "type_lesson": "Dars",
       "type_lab": "Laboratoriya",
@@ -2429,7 +2441,19 @@ window.TRANSLATIONS = {
       "openFailed": "Ochilmadi. Internetni tekshirib, qayta urining.",
       "deleteTaskConfirm": "Topshiriq va uning belgilangan natijalari o‘chiriladi. Yuborilgan kod va havola ishlayveradi. O‘chiramizmi?",
       "deleteStudentConfirm": "O‘quvchi va uning natijalari shu sinfdan o‘chiriladi. O‘chiramizmi?",
-      "deleteClassConfirm": "«{name}» sinfi, o‘quvchilari va natijalari o‘chiriladi. Uni qaytarib bo‘lmaydi. O‘chiramizmi?"
+      "deleteClassConfirm": "«{name}» sinfi, o‘quvchilari va natijalari o‘chiriladi. Uni qaytarib bo‘lmaydi. O‘chiramizmi?",
+      "files": "Biriktirilgan fayllar",
+      "fileCount": "{count} ta fayl",
+      "filesOptional": "Qo‘shimcha fayllar (majburiy emas)",
+      "addFile": "Fayl qo‘shish",
+      "fileName": "Fayl nomi",
+      "fileLink": "Faylning havolasi",
+      "fileDefault": "{number}-fayl",
+      "filesHow": "Faylni Google Drive, Telegram, Yandex Disk, OneDrive yoki Dropboxga yuklang va havolasini shu yerga qo‘ying. YouTube havolasi ham bo‘ladi.",
+      "filesPublic": "Fayl «havolasi bor har kim ko‘ra oladi» qilib ochilgan bo‘lsin, aks holda o‘quvchi uni ko‘ra olmaydi. O‘quvchilarning shaxsiy ma’lumoti bor faylni qo‘ymang.",
+      "badFile": "Bu havolani qo‘shib bo‘lmaydi. Google Drive, Telegram, Yandex Disk, OneDrive, Dropbox yoki YouTube havolasini qo‘ying.",
+      "codeNoFiles": "Fayllar faqat havola yoki QR kod orqali ko‘rinadi. 8 belgili kod topshiriqni faylsiz ochadi.",
+      "boardScan": "Telefon kamerasi bilan skanerlang."
     }
   },
   "ru": {
@@ -3563,7 +3587,7 @@ window.TRANSLATIONS = {
       "unarchive": "Вернуть из архива",
       "deleteClass": "Удалить класс",
       "step1": "Выбор материала",
-      "step2": "Срок",
+      "step2": "Срок и файлы",
       "step3": "Код и ссылка",
       "type_lesson": "Урок",
       "type_lab": "Лаборатория",
@@ -3645,7 +3669,19 @@ window.TRANSLATIONS = {
       "openFailed": "Не открылось. Проверьте интернет и попробуйте снова.",
       "deleteTaskConfirm": "Задание и отмеченные результаты будут удалены. Отправленные код и ссылка продолжат работать. Удалить?",
       "deleteStudentConfirm": "Ученик и его результаты будут удалены из класса. Удалить?",
-      "deleteClassConfirm": "Класс «{name}», его ученики и результаты будут удалены без возможности вернуть. Удалить?"
+      "deleteClassConfirm": "Класс «{name}», его ученики и результаты будут удалены без возможности вернуть. Удалить?",
+      "files": "Прикреплённые файлы",
+      "fileCount": "Файлов: {count}",
+      "filesOptional": "Дополнительные файлы (необязательно)",
+      "addFile": "Добавить файл",
+      "fileName": "Название файла",
+      "fileLink": "Ссылка на файл",
+      "fileDefault": "Файл {number}",
+      "filesHow": "Загрузите файл в Google Drive, Telegram, Яндекс Диск, OneDrive или Dropbox и вставьте сюда ссылку. Подойдёт и ссылка на YouTube.",
+      "filesPublic": "Откройте доступ «всем, у кого есть ссылка», иначе ученик не увидит файл. Не прикрепляйте файлы с личными данными учеников.",
+      "badFile": "Эту ссылку добавить нельзя. Вставьте ссылку Google Drive, Telegram, Яндекс Диска, OneDrive, Dropbox или YouTube.",
+      "codeNoFiles": "Файлы видны только по ссылке или QR-коду. Код из 8 знаков открывает задание без файлов.",
+      "boardScan": "Наведите камеру телефона."
     }
   }
 };

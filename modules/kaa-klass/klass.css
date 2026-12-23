@@ -210,12 +210,12 @@
 .klass-return span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .klass-return .btn { flex: none; min-height: 44px; }
 
-.klass-board { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: clamp(1rem, 3vw, 2.5rem); border: 0; background: var(--bg-page); color: var(--text-main); }
+.klass-board { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: clamp(1rem, 3vh, 2.5rem) clamp(1rem, 3vw, 2.5rem); border: 0; background: var(--bg-page); color: var(--text-main); }
 .klass-board[open] { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; }
 .klass-board header, .klass-board footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .klass-board footer { justify-content: center; }
 .klass-board .btn { min-height: 52px; padding-inline: 1.4rem; font-size: 1.1rem; }
-.klass-board .klass-type { font-size: 1.2rem; }
+.klass-board header .klass-chosen, .klass-board .klass-type { font-size: 1.2rem; }
 .klass-board-main { display: grid; align-content: center; justify-items: center; gap: clamp(.8rem, 2.5vh, 1.8rem); text-align: center; font-size: clamp(1.1rem, .8rem + 1.3vw, 2rem); }
 .klass-board-main :is(h2, p, ol) { margin: 0; overflow-wrap: anywhere; }
 .klass-board-main ol { display: grid; gap: .5rem; padding: 0; list-style-position: inside; }
@@ -228,4 +228,44 @@
 }
 @media (max-width: 480px) {
   .klass-row .klass-actions .btn, .klass-ready .btn, .klass-task .btn { flex: 1 1 auto; justify-content: center; }
+}
+
+.klass-fieldset { display: grid; gap: .75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.klass-fieldset legend { margin-bottom: .5rem; padding: 0; font-weight: 600; }
+.klass-fieldset > .btn { justify-self: start; }
+.klass-file-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 44px; align-items: end; gap: .75rem; }
+.klass-files { display: grid; gap: .6rem; }
+.klass-files ul { display: grid; gap: .5rem; }
+.klass-files a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem 1rem;
+  min-height: 48px;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--blue-700);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.klass-files a:hover { border-color: var(--mk-blue); background: var(--bg-subtle); }
+.klass-files a:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+
+/* A QR code must stay dark on white in both themes. */
+.klass-board-ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 4.5rem); max-width: 100%; }
+.klass-board-ways > div { display: grid; justify-items: center; gap: clamp(.5rem, 2vh, 1.4rem); min-width: 0; }
+.klass-qr { width: clamp(180px, min(40vh, 34vw), 620px); border-radius: var(--radius-sm); background: #fff; }
+.klass-qr svg { display: block; width: 100%; height: auto; }
+.klass-board-note { max-width: 60ch; font-size: .8em; color: var(--text-secondary); }
+
+@media (min-width: 900px) {
+  .klass-board-ways.has-qr { flex-wrap: nowrap; }
+  .klass-board-ways.has-qr > div { font-size: .82em; }
+  .klass-board-ways.has-qr .klass-board-code { font-size: clamp(3rem, 8.6vw, 11rem); }
+}
+@media (max-width: 600px) {
+  .klass-file-row { grid-template-columns: minmax(0, 1fr) 44px; padding-bottom: .75rem; border-bottom: 1px solid var(--border-color); }
+  .klass-file-row label:nth-child(2) { grid-row: 2; }
 }
