@@ -249,10 +249,9 @@
         </div>
 
         <!-- Catalog View Mode Switch -->
-        <div class="catalog-mode-bar" id="catalogModeTabs">
+        <div class="catalog-mode-bar" id="catalogModeTabs" hidden>
           <button type="button" class="catalog-mode-btn active" data-cview="library" data-i18n="lessons.v040LibraryTab">Interaktiv kitapxana</button>
-          <button type="button" class="catalog-mode-btn" data-cview="hierarchy" data-i18n="lessons.hierarchyMode">Iyerarxiyalıq katalog</button>
-          <button type="button" class="catalog-mode-btn" data-cview="all" data-i18n="lessons.allListMode">Barlıq temalar &amp; izlew</button>
+          <button type="button" class="catalog-mode-btn" data-cview="all" data-i18n="lessons.allListMode">Meniń sabaqlarım</button>
         </div>
 
         <!-- KAASabaq Professional v0.4.0 Universal Lesson Engine Catalog -->
@@ -318,13 +317,7 @@
           </section>
         </div>
 
-        <!-- Hierarchical Navigation Container (Legacy Klass -> Bólim -> Bap -> Sabaq/Slayd) -->
-        <div id="hierarchyCatalogView" style="display:none;">
-          <div class="hierarchy-breadcrumb" id="catalogBreadcrumb"></div>
-          <div id="hierarchyContent"></div>
-        </div>
-
-        <!-- Classic Filter & Search View -->
+        <!-- Lessons made or uploaded in this browser -->
         <div id="allCatalogView" style="display:none;">
           <!-- Grade Quick Tabs (5–9) -->
           <div class="grade-tabs-bar" id="lessonGradeTabs">
@@ -357,14 +350,6 @@
                 <option value="all" data-i18n="lessons.filterAll">Barchasi</option>
                 <option value="algebra" data-i18n="common.algebra">Algebra</option>
                 <option value="geometry" data-i18n="common.geometry">Geometriya</option>
-              </select>
-            </div>
-            <div class="filter-group">
-              <label for="filterSource" data-i18n="lessons.filterSourceLabel">Manba</label>
-              <select id="filterSource" class="form-control">
-                <option value="all" data-i18n="lessons.filterAll">Barchasi</option>
-                <option value="builtin" data-i18n="lessons.sourceBuiltin">Asosiy katalog</option>
-                <option value="custom" data-i18n="lessons.sourceCustom">Mualliflik (Konstruktor)</option>
               </select>
             </div>
             <div class="filter-group filter-search">

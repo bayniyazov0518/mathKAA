@@ -1,5 +1,11 @@
 # Changelog
 
+## KAASabaq archive and old KAAOyın games removed (2026-12-23)
+
+- Removed the lesson archive: 28 lesson records, the grade/section/chapter catalog, 20 HTML decks and `curriculum.json`. The interactive lesson library is unchanged.
+- Removed the five old game files and their catalog entries. KAAOyın shows a notice until new games are added.
+- Lessons and games a teacher uploaded and saved in a browser still open, under "Meniń sabaqlarım" and in KAAOyın. Saved data is not deleted.
+
 ## Admin PIN and browser-only Admin mode removed (2026-12-23)
 
 - Removed the Admin button, the PIN, and the add, delete, import, export and reset controls for lessons, games and labs. The default PIN was public in `app.js`, and changes were saved only in the visitor's own browser.

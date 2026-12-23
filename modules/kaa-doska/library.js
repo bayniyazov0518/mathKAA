@@ -237,7 +237,8 @@
     function localize() {
       const current = filter.value;
       entries = catalog(language(), document.baseURI);
-      filter.replaceChildren(new Option(t("libraryAll"), ""), ...Object.keys(folders).map(kind => new Option(category(kind), kind)));
+      filter.replaceChildren(new Option(t("libraryAll"), ""), ...Object.keys(folders)
+        .filter(kind => [...entries.values()].some(entry => entry.kind === kind)).map(kind => new Option(category(kind), kind)));
       filter.value = current;
       find.placeholder = t("librarySearch");
       if (selected && entries.has(selected)) notes(entries.get(selected));

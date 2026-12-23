@@ -37,13 +37,6 @@ export async function checkStorageReliability({ browser, prepare, go, origin }) 
         const routes = await page.evaluate(() => ModuleRegistry.getAll().map(({ id, status }) => ({ id, status })));
         assert.equal(routes.length, 17);
         for (const { id, status } of routes) await go(page, id, status === "soon" ? "soon" : id);
-        for (const name of ["turmisliq_matematika_ekspediciyasi", "gemini-code-1796388606647"]) {
-          await page.goto(origin + "/modules/kaa-sinaw/games/" + name + ".html");
-          await page.locator("#nextBtn").click();
-          assert.match(await page.locator("#questIndexLabel").textContent(), /2/);
-          await page.locator('.lang-btn[data-lang="ru"]').click();
-          await warning.filter({ hasText: "Скопируйте" }).waitFor();
-        }
       }
       if (mode === "quota" || mode === "stale") {
         const [raw, current, status] = await page.evaluate(() => [localStorage.getItem("vm_theme"),
@@ -54,7 +47,7 @@ export async function checkStorageReliability({ browser, prepare, go, origin }) 
       }
       if (mode === "malformed") {
         await go(page, "play");
-        assert.equal(await page.locator("#section-play [data-play-game]").count(), 4);
+        assert.equal(await page.locator("#section-play [data-play-game]").count(), await page.evaluate(() => APP_DATA.games.length));
         assert.deepEqual(await page.evaluate(() => {
           MathKAAStorage.setItem("vm_practice_games_v1", "[]");
           return [localStorage.getItem("vm_lang"), localStorage.getItem("vm_curriculum_v1"),

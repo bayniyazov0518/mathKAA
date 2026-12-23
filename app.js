@@ -28,45 +28,6 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
-  function buildDefaultCurriculum() {
-    const rawHier = window.APP_DATA.hierarchy || [];
-    const grades = rawHier.map((g) => {
-      const gStr = String(g.grade);
-      const books = g.textbooks || [];
-      const sections = books.map((tb, sIdx) => {
-        const sNum = sIdx + 1;
-        const tbKaa = tb.i18n && tb.i18n.kaa ? tb.i18n.kaa : { title: `${sNum}-bólim`, subtitle: "" };
-        const tbUz = tb.i18n && tb.i18n.uz ? tb.i18n.uz : { title: `${sNum}-bo‘lim`, subtitle: "" };
-        const tbRu = tb.i18n && tb.i18n.ru ? tb.i18n.ru : { title: `Раздел ${sNum}`, subtitle: "" };
-        return {
-          id: tb.id || `g${gStr}-sec-${sNum}`,
-          num: String(sNum),
-          i18n: {
-            kaa: { title: `${sNum}-bólim • ${tbKaa.title}`, subtitle: tbKaa.subtitle || "" },
-            uz: { title: `${sNum}-bo‘lim • ${tbUz.title}`, subtitle: tbUz.subtitle || "" },
-            ru: { title: `Раздел ${sNum} • ${tbRu.title}`, subtitle: tbRu.subtitle || "" }
-          },
-          chapters: deepClone(tb.chapters || [])
-        };
-      });
-      return {
-        id: `grade-${gStr}`,
-        num: gStr,
-        i18n: {
-          kaa: { title: `${gStr}-klass`, subtitle: sections[0] ? sections[0].i18n.kaa.title : "" },
-          uz: { title: `${gStr}-sinf`, subtitle: sections[0] ? sections[0].i18n.uz.title : "" },
-          ru: { title: `${gStr} класс`, subtitle: sections[0] ? sections[0].i18n.ru.title : "" }
-        },
-        sections
-      };
-    });
-
-    return {
-      grades,
-      lessons: deepClone(window.APP_DATA.lessons || [])
-    };
-  }
-
   function resolveModuleResourcePath(rawPath, kind) {
     if (!rawPath || typeof rawPath !== "string") return rawPath;
     const trimmed = rawPath.trim();
@@ -122,34 +83,12 @@
     return html.slice(0, at) + SANDBOX_STORAGE_SHIM + html.slice(at);
   }
 
-  function normalizeCurriculum(raw) {
-    if (!raw || !Array.isArray(raw.grades) || !Array.isArray(raw.lessons)) return null;
-    const grades = raw.grades.map((g, gi) => {
-      const num = String(g.num !== undefined ? g.num : g.grade || gi + 1);
-      const rawSecs = Array.isArray(g.sections) ? g.sections : Array.isArray(g.textbooks) ? g.textbooks : [];
-      const sections = rawSecs.map((sec, si) => ({
-        id: sec.id || `g${num}-sec-${si + 1}`,
-        num: String(sec.num !== undefined ? sec.num : si + 1),
-        i18n: sec.i18n || { kaa: { title: `${si + 1}-bólim`, subtitle: "" }, uz: { title: `${si + 1}-bo‘lim`, subtitle: "" }, ru: { title: `Раздел ${si + 1}`, subtitle: "" } },
-        chapters: Array.isArray(sec.chapters) ? sec.chapters : []
-      }));
-      return {
-        id: g.id || `grade-${num}`,
-        num,
-        i18n: g.i18n || { kaa: { title: `${num}-klass`, subtitle: "" }, uz: { title: `${num}-sinf`, subtitle: "" }, ru: { title: `${num} класс`, subtitle: "" } },
-        sections
-      };
-    });
-    const lessons = raw.lessons.map((l) => (l && l.lessonUrl ? { ...l, lessonUrl: resolveModuleResourcePath(l.lessonUrl, "lesson") } : l));
-    return { grades, lessons };
-  }
-
-  function loadCurriculum() {
-    const saved = storage.readJSON(STORAGE_KEYS.CURRICULUM, value =>
-      isRecord(value) && records(value.grades) && records(value.lessons) && value.grades.every(grade =>
-        records(grade.sections ?? grade.textbooks ?? []) && (grade.sections ?? grade.textbooks ?? []).every(section =>
-          records(section.chapters ?? []))));
-    return saved ? normalizeCurriculum(saved) : buildDefaultCurriculum();
+  // The lesson archive was removed. HTML lessons a teacher uploaded to it are kept in this
+  // browser's saved catalog, so they still open. The saved catalog itself is not changed.
+  function loadUploadedLessons() {
+    const saved = storage.readJSON(STORAGE_KEYS.CURRICULUM, value => isRecord(value) && records(value.lessons));
+    return (saved?.lessons ?? []).filter(lesson => typeof lesson.htmlContent === "string" && lesson.htmlContent)
+      .map(({ lessonUrl, ...lesson }) => ({ ...lesson, preferInlineHtml: true }));
   }
 
   // The browser-only Admin mode was removed. Drop the PIN it left behind.
@@ -161,11 +100,11 @@
     visualAnswerHidden: false,
     activeSection: "home",
     activeBlobUrl: null,
-    curriculum: loadCurriculum(),
+    uploadedLessons: loadUploadedLessons(),
     practiceGames: loadPracticeGames(),
     customLessons: loadCustomLessons(),
-    filters: { grade: "all", branch: "all", source: "all", search: "" },
-    catalogNav: { viewMode: "library", gradeId: null, sectionId: null, chapterId: null },
+    filters: { grade: "all", branch: "all", search: "" },
+    catalogView: "library",
     iframeOpen: false,
     openIframeLessonId: null,
     openIframeGameId: null,
@@ -220,18 +159,17 @@
   function normalizePracticeGame(g) {
     if (!g || typeof g !== "object") return g;
     const next = g.filePath ? { ...g, filePath: resolveModuleResourcePath(g.filePath, "game") } : { ...g };
-    if (next.i18n && next.i18n.kaa && typeof next.i18n.kaa.title === "string" && next.i18n.kaa.title.includes("Bólshekler Jarıspası")) {
-      next.i18n = {
-        ...next.i18n,
-        kaa: { ...next.i18n.kaa, title: next.i18n.kaa.title.replace(/Bólshekler Jarıspası/g, "Bólshekler Jarısı") }
-      };
-    }
     return next;
   }
 
   function loadPracticeGames() {
-    const saved = storage.readJSON(STORAGE_KEYS.GAMES, records);
-    return (saved ?? deepClone(window.APP_DATA?.games || [])).map(normalizePracticeGame);
+    const bundled = deepClone(window.APP_DATA.games);
+    const ids = new Set(bundled.map(game => game.id));
+    // Add the games a teacher saved in this browser. A saved catalog can also list the
+    // removed games, whose files no longer exist, and must not hide newly bundled ones.
+    const saved = (storage.readJSON(STORAGE_KEYS.GAMES, records) ?? []).map(normalizePracticeGame).filter(game =>
+      !ids.has(game.id) && (game.htmlContent || !/^(?:\.\/)?modules\/kaa-sinaw\/games\//.test(game.filePath ?? "")));
+    return [...bundled, ...saved];
   }
 
   function loadCustomLessons() {
@@ -280,9 +218,9 @@
     return Object.is(rounded, -0) ? "0" : String(rounded);
   }
 
+  // Lessons this browser's teacher made or uploaded. The interactive library is KAASabaqV040.
   function getAllLessons() {
-    const base = (state.curriculum && state.curriculum.lessons) || window.APP_DATA.lessons || [];
-    return [...state.customLessons, ...base];
+    return [...state.customLessons, ...state.uploadedLessons];
   }
 
   function getLessonContent(lesson) {
@@ -302,7 +240,7 @@
       content.tips].filter(value => typeof value === "string" && value.trim())
       .slice(0, 24).map(value => value.slice(0, 1400));
     return { id: lesson.id, title: content.title || lesson.id, notes,
-      file: lesson.isCustom ? null : resolveModuleResourcePath(lesson.lessonUrl, "lesson") };
+      file: null };
   }));
 
   function getEnvLabel(envKey) {
@@ -820,7 +758,8 @@
             return;
           }
           const found = getAllLessons().find((l) => l.id === id);
-          if (found && (found.lessonUrl || found.htmlContent)) openIframeLessonById(id);
+          if (!found) switchSection("lessons"); // A recent item can name a removed archive lesson.
+          else if (found.lessonUrl || found.htmlContent) openIframeLessonById(id);
           else openLessonModal(id);
         },
         openLabById: (id) => {
@@ -834,36 +773,15 @@
             window.KAAQuralCatalog.openToolModal(id);
           }
         },
-        openGameById: openIframeGameById
+        openGameById: (id) => {
+          if (state.practiceGames.some((game) => game.id === id)) openIframeGameById(id);
+          else switchSection("play");
+        }
       });
     }
   }
 
-  /* ================= SECTION 2: LESSONS CATALOG (HIERARCHY + ALL) ================= */
-  function resolveLessonChapterId(lesson) {
-    if (lesson.chapterKey) return lesson.chapterKey;
-    const sk = lesson.sectionKey || "";
-    if (sk.startsWith("ch1-") || sk === "natural-numbers") return "g5-ch1";
-    if (sk === "fractions") return "g5-ch2";
-    if (sk === "triangle-area") return "g5-ch3";
-    if (sk === "volume") return "g5-ch4";
-    if (sk === "ratios") return "g5-ch5";
-    const gEntry = (state.curriculum.grades || []).find((g) => String(g.num) === String(lesson.grade));
-    if (gEntry && gEntry.sections[0] && gEntry.sections[0].chapters[0]) {
-      return gEntry.sections[0].chapters[0].id;
-    }
-    return null;
-  }
-
-  function countLessonsForChapter(gradeNum, chId, allLessons) {
-    return allLessons.filter((l) => String(l.grade) === String(gradeNum) && resolveLessonChapterId(l) === chId).length;
-  }
-
-  function countLessonsForSection(gradeNum, secObj, allLessons) {
-    const chIds = new Set((secObj.chapters || []).map((c) => c.id));
-    return allLessons.filter((l) => String(l.grade) === String(gradeNum) && chIds.has(resolveLessonChapterId(l))).length;
-  }
-
+  /* ================= SECTION 2: LESSONS (LIBRARY + OWN LESSONS) ================= */
   function bindLessonCardActions(container) {
     container.querySelectorAll("[data-open-iframe]").forEach((btn) => {
       btn.addEventListener("click", () => openIframeLessonById(btn.dataset.openIframe));
@@ -1006,281 +924,25 @@
     }
   }
 
-  function renderHierarchyCatalog() {
-    const bcEl = document.getElementById("catalogBreadcrumb");
-    const contentEl = document.getElementById("hierarchyContent");
-    if (!bcEl || !contentEl) return;
-
-    const grades = state.curriculum.grades || [];
-    const nav = state.catalogNav;
-    const allLessons = getAllLessons();
-    const gObj = nav.gradeId ? grades.find((g) => g.id === nav.gradeId || String(g.num) === String(nav.gradeId)) : null;
-    const secObj = gObj && nav.sectionId ? (gObj.sections || []).find((s) => s.id === nav.sectionId) : null;
-    const chObj = secObj && nav.chapterId ? (secObj.chapters || []).find((c) => c.id === nav.chapterId) : null;
-
-    // 4-level Breadcrumb: Klass -> Bólim -> Bap -> Sabaq/Slayd
-    const crumbs = [];
-    if (!gObj) {
-      crumbs.push(`<span class="crumb-current">${escapeHtml(t("lessons.breadcrumbRoot"))}</span>`);
-    } else {
-      crumbs.push(`<button type="button" class="crumb-btn" data-nav-root="1">${escapeHtml(t("lessons.breadcrumbRoot"))}</button>`);
-      crumbs.push(`<span class="crumb-sep">›</span>`);
-      const gTitle = (gObj.i18n[state.lang] || gObj.i18n.uz).title;
-      if (!secObj) {
-        crumbs.push(`<span class="crumb-current">${escapeHtml(gTitle)}</span>`);
-      } else {
-        crumbs.push(`<button type="button" class="crumb-btn" data-nav-grade="${escapeHtml(gObj.id)}">${escapeHtml(gTitle)}</button>`);
-        crumbs.push(`<span class="crumb-sep">›</span>`);
-        const secTitle = (secObj.i18n[state.lang] || secObj.i18n.uz).title;
-        if (!chObj) {
-          crumbs.push(`<span class="crumb-current">${escapeHtml(secTitle)}</span>`);
-        } else {
-          crumbs.push(`<button type="button" class="crumb-btn" data-nav-section="${escapeHtml(secObj.id)}">${escapeHtml(secTitle)}</button>`);
-          crumbs.push(`<span class="crumb-sep">›</span>`);
-          const chTitle = (chObj.i18n[state.lang] || chObj.i18n.uz).title;
-          crumbs.push(`<span class="crumb-current">${escapeHtml(chTitle)}</span>`);
-        }
-      }
-    }
-    bcEl.innerHTML = crumbs.join("");
-    bcEl.querySelectorAll("[data-nav-root]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        nav.gradeId = null;
-        nav.sectionId = null;
-        nav.chapterId = null;
-        renderHierarchyCatalog();
-      });
-    });
-    bcEl.querySelectorAll("[data-nav-grade]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        nav.gradeId = btn.dataset.navGrade;
-        nav.sectionId = null;
-        nav.chapterId = null;
-        renderHierarchyCatalog();
-      });
-    });
-    bcEl.querySelectorAll("[data-nav-section]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        nav.sectionId = btn.dataset.navSection;
-        nav.chapterId = null;
-        renderHierarchyCatalog();
-      });
-    });
-
-    // Step 1: Select Klass (Grade)
-    if (!gObj) {
-      contentEl.innerHTML = `
-        <div class="hierarchy-grid">
-          ${grades
-            .map((g) => {
-              const gText = g.i18n[state.lang] || g.i18n.uz;
-              const secCount = (g.sections || []).length;
-              const topicCount = allLessons.filter((l) => String(l.grade) === String(g.num)).length;
-              return `
-                <div class="hierarchy-card-wrap">
-                  <button type="button" class="hierarchy-card" data-pick-grade="${escapeHtml(g.id)}">
-                    <div>
-                      <div class="lesson-badges" style="margin-bottom:0.4rem;">
-                        <span class="badge badge-blue">${escapeHtml(gText.title)}</span>
-                        <span class="badge badge-slate">${secCount} ${escapeHtml(t("lessons.sectionsCountSuffix"))}</span>
-                        <span class="badge badge-emerald">${topicCount} ${escapeHtml(t("lessons.topicsCountSuffix"))}</span>
-                      </div>
-                      <div class="hierarchy-card-title">${escapeHtml(gText.title)}</div>
-                      <div class="hierarchy-card-sub">${escapeHtml(gText.subtitle || "")}</div>
-                    </div>
-                  </button>
-                </div>`;
-            })
-            .join("")}
-        </div>`;
-
-      contentEl.querySelectorAll("[data-pick-grade]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          nav.gradeId = btn.dataset.pickGrade;
-          nav.sectionId = null;
-          nav.chapterId = null;
-          renderHierarchyCatalog();
-        });
-      });
-      return;
-    }
-
-    // Step 2: Select Bólim (Section / Part)
-    if (!secObj) {
-      const gInfo = gObj.i18n[state.lang] || gObj.i18n.uz;
-      const sections = gObj.sections || [];
-      contentEl.innerHTML = `
-        <div class="textbook-banner">
-          <div>
-            <span class="badge badge-emerald" style="margin-bottom:0.35rem;">${escapeHtml(gInfo.title)}</span>
-            <h2>${escapeHtml(t("lessons.sectionsHeading"))}</h2>
-            <p>${escapeHtml(gInfo.subtitle || "")}</p>
-          </div>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-outline" data-back-grades="1">${escapeHtml(t("lessons.backBtn"))}</button>
-          </div>
-        </div>
-        ${
-          sections.length
-            ? `<div class="hierarchy-grid">
-                ${sections
-                  .map((sec) => {
-                    const secText = sec.i18n[state.lang] || sec.i18n.uz;
-                    const chapCount = (sec.chapters || []).length;
-                    const topicCount = countLessonsForSection(gObj.num, sec, allLessons);
-                    return `
-                      <div class="hierarchy-card-wrap">
-                        <button type="button" class="hierarchy-card" data-pick-section="${escapeHtml(sec.id)}">
-                          <div>
-                            <div class="lesson-badges" style="margin-bottom:0.4rem;">
-                              <span class="badge badge-blue">${chapCount} ${escapeHtml(t("lessons.chaptersCountSuffix"))}</span>
-                              <span class="badge badge-emerald">${topicCount} ${escapeHtml(t("lessons.topicsCountSuffix"))}</span>
-                            </div>
-                            <div class="hierarchy-card-title">${escapeHtml(secText.title)}</div>
-                            <div class="hierarchy-card-sub">${escapeHtml(secText.subtitle || "")}</div>
-                          </div>
-                        </button>
-                      </div>`;
-                  })
-                  .join("")}
-              </div>`
-            : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("lessons.emptyGradeDesc"))}</p></div>`
-        }`;
-
-      contentEl.querySelector('[data-back-grades="1"]').addEventListener("click", () => {
-        nav.gradeId = null;
-        nav.sectionId = null;
-        nav.chapterId = null;
-        renderHierarchyCatalog();
-      });
-      contentEl.querySelectorAll("[data-pick-section]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          nav.sectionId = btn.dataset.pickSection;
-          nav.chapterId = null;
-          renderHierarchyCatalog();
-        });
-      });
-      return;
-    }
-
-    // Step 3: Select Bap (Chapter)
-    if (!chObj) {
-      const gInfo = gObj.i18n[state.lang] || gObj.i18n.uz;
-      const secInfo = secObj.i18n[state.lang] || secObj.i18n.uz;
-      const chapters = secObj.chapters || [];
-      contentEl.innerHTML = `
-        <div class="textbook-banner">
-          <div>
-            <span class="badge badge-emerald" style="margin-bottom:0.35rem;">${escapeHtml(gInfo.title)}</span>
-            <h2>${escapeHtml(secInfo.title)}</h2>
-            <p>${escapeHtml(secInfo.subtitle || "")}</p>
-          </div>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-outline" data-back-sections="1">${escapeHtml(t("lessons.backBtn"))}</button>
-          </div>
-        </div>
-        <div class="hierarchy-subhead">
-          <h3>${escapeHtml(t("lessons.chaptersHeading"))}</h3>
-        </div>
-        ${
-          chapters.length
-            ? `<div class="hierarchy-grid">
-                ${chapters
-                  .map((ch) => {
-                    const chText = ch.i18n[state.lang] || ch.i18n.uz;
-                    const topicCount = countLessonsForChapter(gObj.num, ch.id, allLessons);
-                    return `
-                      <div class="hierarchy-card-wrap">
-                        <button type="button" class="hierarchy-card" data-pick-chapter="${escapeHtml(ch.id)}">
-                          <div>
-                            <div class="lesson-badges" style="margin-bottom:0.4rem;">
-                              <span class="badge badge-blue">${escapeHtml(ch.num)}-${escapeHtml(t("lessons.chaptersCountSuffix"))}</span>
-                              <span class="badge badge-emerald">${topicCount} ${escapeHtml(t("lessons.topicsCountSuffix"))}</span>
-                            </div>
-                            <div class="hierarchy-card-title">${escapeHtml(chText.title)}</div>
-                            <div class="hierarchy-card-sub">${escapeHtml(chText.desc || "")}</div>
-                          </div>
-                        </button>
-                      </div>`;
-                  })
-                  .join("")}
-              </div>`
-            : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("lessons.emptySectionDesc"))}</p></div>`
-        }`;
-
-      contentEl.querySelector('[data-back-sections="1"]').addEventListener("click", () => {
-        nav.sectionId = null;
-        nav.chapterId = null;
-        renderHierarchyCatalog();
-      });
-      contentEl.querySelectorAll("[data-pick-chapter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          nav.chapterId = btn.dataset.pickChapter;
-          renderHierarchyCatalog();
-        });
-      });
-      return;
-    }
-
-    // Step 4: Chapter Sabaq / Slayd List
-    const gInfo = gObj.i18n[state.lang] || gObj.i18n.uz;
-    const secInfo = secObj.i18n[state.lang] || secObj.i18n.uz;
-    const chInfo = chObj.i18n[state.lang] || chObj.i18n.uz;
-    const chapterLessons = allLessons.filter(
-      (l) => String(l.grade) === String(gObj.num) && resolveLessonChapterId(l) === chObj.id
-    );
-    const cardsHtml = chapterLessons.length
-      ? `<div class="lessons-grid">${chapterLessons.map((l) => buildLessonCardHtml(l, false)).join("")}</div>`
-      : `<div class="panel-card" style="text-align:center; padding:1.6rem;"><p class="section-desc">${escapeHtml(t("lessons.emptyChapterDesc"))}</p></div>`;
-
-    contentEl.innerHTML = `
-      <div class="textbook-banner">
-        <div>
-          <span class="badge badge-blue" style="margin-bottom:0.35rem;">${escapeHtml(gInfo.title)} • ${escapeHtml(secInfo.title)}</span>
-          <h2>${escapeHtml(chInfo.title)}</h2>
-          <p>${escapeHtml(chInfo.desc || "")}</p>
-        </div>
-        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-outline" data-back-chapters="1">${escapeHtml(t("lessons.backBtn"))}</button>
-        </div>
-      </div>
-      <div class="hierarchy-subhead">
-        <h3>${escapeHtml(t("lessons.topicsHeading"))} (${chapterLessons.length})</h3>
-      </div>
-      ${cardsHtml}`;
-
-    contentEl.querySelector('[data-back-chapters="1"]').addEventListener("click", () => {
-      nav.chapterId = null;
-      renderHierarchyCatalog();
-    });
-    bindLessonCardActions(contentEl);
-  }
-
   function renderLessons() {
-    const mode = state.catalogNav.viewMode || "library";
+    const hasOwnLessons = getAllLessons().length > 0;
+    if (!hasOwnLessons) state.catalogView = "library";
+    const mode = state.catalogView;
+    document.getElementById("catalogModeTabs").hidden = !hasOwnLessons;
     document.querySelectorAll("#catalogModeTabs .catalog-mode-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.cview === mode);
     });
     const libEl = document.getElementById("kaasabaqV040Catalog");
-    const hierEl = document.getElementById("hierarchyCatalogView");
     const allEl = document.getElementById("allCatalogView");
     if (libEl) libEl.style.display = mode === "library" ? "block" : "none";
-    if (hierEl) hierEl.style.display = mode === "hierarchy" ? "block" : "none";
     if (allEl) allEl.style.display = mode === "all" ? "block" : "none";
 
-    if (mode === "hierarchy") {
-      renderHierarchyCatalog();
-    }
-
-    const { grade, branch, source, search } = state.filters;
+    const { grade, branch, search } = state.filters;
     const query = search.trim().toLowerCase();
 
     const filtered = getAllLessons().filter((lesson) => {
       if (grade !== "all" && String(lesson.grade) !== grade) return false;
       if (branch !== "all" && lesson.branch !== branch) return false;
-      if (source === "custom" && !lesson.isCustom) return false;
-      if (source === "builtin" && lesson.isCustom) return false;
-
       if (query) {
         const content = getLessonContent(lesson);
         const hay = `${content.title || ""} ${content.sectionTitle || ""} ${content.objective || ""} ${lesson.formula || ""} ${content.author || ""}`.toLowerCase();
@@ -1549,7 +1211,7 @@
             : ""
         }
         ${
-          lesson.id === "lesson-linear-7" || lesson.visualEnv === "linear"
+          lesson.visualEnv === "linear"
             ? `<button type="button" class="btn btn-primary" id="modalGoQuizBtn">${escapeHtml(t("common.startQuiz"))}</button>`
             : ""
         }
@@ -4036,7 +3698,7 @@
         const title = gt.title || game.id;
         const desc = gt.desc || "";
         const gradeBadge = `${escapeHtml(game.grade || "5–9")}${escapeHtml(t("constructor.games.gradeSuffix"))}`;
-        const pathLabel = resolveModuleResourcePath(game.filePath, "game") || "./modules/kaa-sinaw/games/...";
+        const pathLabel = resolveModuleResourcePath(game.filePath, "game") || "";
         return `
           <article class="game-card" data-game-id="${escapeHtml(game.id)}">
             <div>
@@ -4695,14 +4357,10 @@
       }
     });
 
-    document.getElementById("btnOpenFlagshipLesson")?.addEventListener("click", () => {
-      openLessonModal("lesson-linear-7");
-    });
-
-    // Catalog View Mode Tabs (Hierarchy / All)
+    // Catalog View Mode Tabs (library / own lessons)
     document.querySelectorAll("#catalogModeTabs .catalog-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.catalogNav.viewMode = btn.dataset.cview;
+        state.catalogView = btn.dataset.cview;
         renderLessons();
       });
     });
@@ -4728,10 +4386,6 @@
     });
     document.getElementById("filterBranch").addEventListener("change", (e) => {
       state.filters.branch = e.target.value;
-      renderLessons();
-    });
-    document.getElementById("filterSource").addEventListener("change", (e) => {
-      state.filters.source = e.target.value;
       renderLessons();
     });
     document.getElementById("filterSearch").addEventListener("input", (e) => {

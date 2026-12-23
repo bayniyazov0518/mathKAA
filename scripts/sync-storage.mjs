@@ -8,7 +8,7 @@ const source = readFileSync(join(root, "core/storage.js"), "utf8").trim();
 const marker = /<script data-mathkaa-storage>[\s\S]*?<\/script>/;
 const block = "<script data-mathkaa-storage>\n" + source + "\n</script>";
 let count = 0;
-for (const dir of ["labs", "modules/kaa-sinaw/games", "modules/kaa-qural"]) {
+for (const dir of ["labs", "modules/kaa-qural"]) {
   for (const name of readdirSync(join(root, dir), { recursive: true })) {
     if (!name.endsWith(".html")) continue;
     const path = join(root, dir, name);

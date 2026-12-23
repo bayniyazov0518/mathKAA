@@ -4,6 +4,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { openUploadedLesson } from "./uploaded-lesson.mjs";
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(import.meta.url);
@@ -267,8 +268,7 @@ try {
     await page.goto(origin);
     assert.equal(await page.locator('[data-mod-nav]').evaluateAll(x=>new Set(x.map(n=>n.dataset.modNav)).size),17);
     await launchNav(page,'lessons');
-    await page.locator('[data-cview="all"]').click();
-    await page.locator('button[data-open-iframe]').first().click();
+    await openUploadedLesson(page);
     const lesson=page.locator('#lessonIframe');
     const src=await lesson.getAttribute('src');
     await page.locator('#btnIframeOpenQural').click();

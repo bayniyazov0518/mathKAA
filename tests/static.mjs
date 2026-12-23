@@ -123,13 +123,8 @@ const markupRefs = htmlFiles.flatMap(file => {
   });
 });
 
-check('HTML links and curriculum targets', () => {
-  const { lessons, games } = runtime('data.js', 'APP_DATA');
-  const dataTargets = [
-    ...lessons.map(lesson => lesson.lessonUrl),
-    ...games.map(game => game.filePath)
-  ].filter(Boolean);
-  assert.ok(dataTargets.length, 'No curriculum links found');
+check('HTML links and game targets', () => {
+  const dataTargets = runtime('data.js', 'APP_DATA').games.map(game => game.filePath).filter(Boolean);
   const links = markupRefs.filter(([, url]) => /\.html?(?:[?#]|$)/i.test(url));
   return verifyReferences(links.concat([...new Set(dataTargets)].map(url => ['data.js', url])));
 });
