@@ -6,7 +6,7 @@
   const code = window.KAAKlassCode;
   const TEACHER_KEY = "mathkaa.kaaklass.v1";
   const STUDENT_KEY = "mathkaa.kaaklass.student.v1";
-  const SITE = "https://bayniyazov0518.github.io/mathkaa/";
+  const SITE = "https://bayniyazov0518.github.io/mathKAA/";
   const GRADES = [5, 6, 7, 8, 9, 10, 11];
   const LIMITS = { classes: 100, students: 100, tasks: 500, recent: 20, name: 60 };
   const MATERIAL_TYPES = ["lesson", "lab", "game", "test"];
@@ -596,7 +596,7 @@
     dialog.setAttribute("aria-label", titleOf(entry));
     dialog.innerHTML = `<header>${badge(entry.type)}<button type="button" class="btn btn-outline" data-board="close">✕ ${tx("close")}</button></header>
       <div class="klass-board-main"><h2>${esc(titleOf(entry))}</h2>
-      ${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b></li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
+      ${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b>${/[A-Z]/.test(address) ? `<br><small>${tx("boardCase")}</small>` : ""}</li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
         : `<p>${tx("boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>`}
       <p>${esc(deadline(entry.day))}</p></div>
       <footer><span class="klass-board-clock" data-clock role="timer">${boardClock()}</span>
