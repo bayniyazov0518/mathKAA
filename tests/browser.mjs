@@ -170,6 +170,120 @@ async function runScenarios(browser, origin, width) {
         assert.equal(await page.evaluate(() => window.injected), undefined, tool);
       }
     }],
+    ['KAAKlass gives a task by code, and a student opens it and shows the result', async page => {
+      page.on('dialog', dialog => dialog.accept());
+      const root = page.locator('#kaaklass');
+      const act = (name, id) => root.locator('[data-act="' + name + '"]' + (id ? '[data-id="' + id + '"]' : '')).first().click();
+      const fits = async view => assert.ok(await page.evaluate(() =>
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth), view + ' is wider than the screen');
+      const markup = '<img src=x onerror="window.injected = true">';
+      await goToModule(page, 'live');
+      await act('new-class');
+      await root.locator('[name="className"]').fill('6-A ' + markup.slice(0, 20));
+      await root.locator('form button[type="submit"]').click();
+      await act('tab', 'students');
+      await root.locator('[name="names"]').fill('Aybek\nDilnaz\naybek\n' + markup);
+      await root.locator('form button[type="submit"]').click();
+      assert.equal(await root.locator('.klass-names li').count(), 3, 'Equal names must not be added twice');
+      await fits('Students');
+      await act('wizard');
+      await root.locator('.klass-materials button').first().waitFor();
+      await act('material-type', 'lab');
+      await root.locator('[name="query"]').fill('LAB-001');
+      await act('choose', 'LAB-001');
+      await root.locator('[name="day"]').fill('2036-05-25');
+      await root.locator('form button[type="submit"]').click();
+      const code = await root.locator('.klass-code').innerText();
+      const link = await root.locator('[name="link"]').inputValue();
+      assert.ok(link.endsWith('/#klass=' + code));
+      for (const lang of languages) {
+        await page.locator('[data-lang="' + lang + '"]').click();
+        await fits('Code page ' + lang);
+        assert.equal(await root.locator('.klass-code').innerText(), code);
+      }
+      await act('board');
+      await page.locator('.klass-board [data-board="toggle"]').click();
+      await page.locator('.klass-board [data-clock]').filter({ hasText: '00:01' }).waitFor();
+      assert.ok(await page.locator('.klass-board').evaluate(board => board.scrollWidth <= board.clientWidth), 'The big screen is cut off');
+      await page.locator('.klass-board [data-board="close"]').click();
+      await act('class-page');
+      await act('tab', 'results');
+      await root.locator('[data-mark="score"]').first().fill('80');
+      assert.ok(await root.locator('[data-mark="done"]').first().isChecked());
+      await root.locator('[data-mark="score"]').first().fill('180');
+      const marks = () => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('mathkaa.kaaklass.v1')).classes[0].tasks[0].marks));
+      assert.deepEqual(await marks(), [{ done: true, score: 80 }]);
+      await fits('Results');
+      await act('nav', 'enter');
+      await root.locator('[name="code"]').fill('0000-0000');
+      await root.locator('form button[type="submit"]').click();
+      await root.locator('.klass-notice.is-error').waitFor();
+      await root.locator('[name="code"]').fill(code.toLowerCase());
+      await root.locator('[name="profile"]').fill('Aybek27');
+      await fits('Code entry');
+      await root.locator('form button[type="submit"]').click();
+      await act('start-task');
+      await page.locator('#section-visuals.active').waitFor();
+      await page.locator('#kaalabViewerCloseBtn').click();
+      await page.locator('[data-return="open"]').click();
+      await act('finish-task');
+      assert.equal(await root.locator('[data-result-name]').innerText(), 'Aybek27');
+      await fits('Result');
+      assert.equal(await page.evaluate(() => window.injected), undefined);
+      assert.equal(await page.locator('img[src="x"]').count(), 0);
+    }],
+    ['KAAKlass sends a KAASınaw test in a link and counts its attempts', async page => {
+      page.on('dialog', dialog => dialog.accept());
+      const markup = '<img src=x onerror="window.injected = true">';
+      const option = index => 'opt-' + String(index).repeat(32);
+      const questions = Array.from({ length: 20 }, (_, index) => ({
+        version: 1, id: 'q-' + String(index).padStart(32, 'f'), type: 'single-choice', points: 1, difficulty: 'standard',
+        prompt: markup + ' ' + index + ' + 3 = ?', options: [1, 2, 3, 4].map(option),
+        labels: Object.fromEntries([1, 2, 3, 4].map(place => [option(place), String(index + 1 + place)])), answer: option(2)
+      }));
+      const test = { version: 1, id: 'test-1', title: 'Qosıw ' + markup, grade: 5, subject: 'mathematics', topic: 'Qosıw',
+        mode: 'practice', shuffle: true, timeLimitSeconds: null, questions };
+      await page.evaluate(assessment => localStorage.setItem('mathkaa.assessment.v1', JSON.stringify({
+        kind: 'mathkaa-assessment-backup', version: 1, data: { version: 1, assessments: [assessment], attempts: [], questions: [],
+          gradingScales: [], rubrics: [], preferences: { questionLayout: 'single' } }
+      })), test);
+      const root = page.locator('#kaaklass');
+      const act = name => root.locator('[data-act="' + name + '"]').first().click();
+      await goToModule(page, 'live');
+      await act('new-class');
+      await root.locator('[name="className"]').fill('5-B');
+      await root.locator('form button[type="submit"]').click();
+      await act('wizard');
+      await root.locator('[data-act="material-type"][data-id="test"]').click();
+      await act('choose');
+      await root.locator('[name="attempts"]').selectOption('1');
+      await root.locator('form button[type="submit"]').click();
+      const link = await root.locator('[name="link"]').inputValue();
+      assert.equal(await root.locator('.klass-code').count(), 0, 'A test has no code without a server');
+      // The student has none of the teacher's data.
+      await page.evaluate(() => localStorage.clear());
+      await page.goto('about:blank');
+      await page.goto(link);
+      await act('start-task');
+      const sinaw = page.locator('#sinaw-professional');
+      for (let index = 0; index < 20; index++) {
+        const prompt = await sinaw.locator('#sinaw-active-prompt').innerText();
+        const sum = Number(/(\d+) \+ 3/.exec(prompt)[1]) + (index < 15 ? 3 : 2);
+        await sinaw.locator('[data-active-question] label').filter({ hasText: new RegExp('^\\s*' + sum + '\\s*$') }).click();
+        if (index < 19) await sinaw.locator('[data-action="next"]').click();
+      }
+      await sinaw.locator('[data-action="submit"]').first().click();
+      await page.locator('[data-return="open"]').click();
+      assert.equal(await root.locator('.klass-result b').innerText(), '75%');
+      assert.equal(await root.locator('[data-act="start-task"]').count(), 0, 'The only attempt was used');
+      for (const bad of ['klass-test=' + link.split('klass-test=')[1].slice(0, -40), 'klass-test=AAAA', 'klass=%3Cimg%20src=x%3E']) {
+        await page.goto('about:blank');
+        await page.goto(link.split('#')[0] + '#' + bad);
+        await root.locator('.klass-notice.is-error').waitFor();
+      }
+      assert.equal(await page.evaluate(() => window.injected), undefined);
+      assert.equal(await page.locator('img[src="x"]').count(), 0);
+    }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();
       for (const lang of languages) {
