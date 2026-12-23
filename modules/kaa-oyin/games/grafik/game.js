@@ -1,53 +1,27 @@
 /**
  * Juldızlı grafik: game page. All texts and levels come from levels.json.
- * Language: ?lang= and the platform's "setLang" message. Changing it keeps the current level.
+ * Changing the language keeps the current level.
  */
 (async function () {
   "use strict";
 
   const G = window.GrafikMath;
   const $ = id => document.getElementById(id);
-  const LANGS = ["kaa", "uz", "ru"];
   const SAVE_KEY = "mathkaa_oyin_grafik_v1";
-  const query = new URLSearchParams(location.search);
 
-  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const systemTheme = () => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  function setTheme(theme) {
-    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-  }
-  if (!document.documentElement.dataset.theme) {
-    setTheme([query.get("theme"), read("vm_theme")].find(v => v === "dark" || v === "light") || systemTheme());
-  }
+  const shell = await window.GameShell.load("levels.json", () => drawTexts());
+  if (!shell) return;
+  const { data, store, t, raw, pick } = shell;
 
-  let lang = LANGS.includes(query.get("lang")) ? query.get("lang") : "kaa";
-  let data;
-  try {
-    const inline = $("game-data");
-    data = inline ? JSON.parse(inline.textContent) : await (await fetch("levels.json")).json();
-  } catch {
-    $("feedback").textContent = {
-      kaa: "Oyın maǵlıwmatı júklenbedi. Betti internet arqalı ashıp kóriń.",
-      uz: "O‘yin ma’lumotlari yuklanmadi. Sahifani internet orqali ochib ko‘ring.",
-      ru: "Данные игры не загрузились. Откройте страницу через интернет."
-    }[lang];
-    return;
-  }
-
-  const saved = (() => { try { return JSON.parse(read(SAVE_KEY)) || {}; } catch { return {}; } })();
+  const saved = store.read(SAVE_KEY) || {};
   const best = saved.best && typeof saved.best === "object" ? saved.best : {};
-  const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ best, last: level.id })); } catch { /* Progress is optional. */ } };
+  const save = () => store.write(SAVE_KEY, { best, last: level.id });
 
   let chapter, level, params;
   let tries = [];        // Parameter choices already launched on this level.
   let result = null;     // Result of the last finished launch.
   let flying = 0;        // Animation frame id.
 
-  const escape = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const fill = (text, vars) => escape(text).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
-  // For innerHTML. Use raw() with textContent and setAttribute.
-  const t = (key, vars = {}) => fill(data.ui[lang][key] ?? "", vars);
-  const raw = (key, vars = {}) => (data.ui[lang][key] ?? "").replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
   const key = p => JSON.stringify(p);
 
   /* ---------- Board ---------- */
@@ -190,7 +164,7 @@
       vars.A = G.num(Math.abs(p.A));
       vars.T = G.piLabel(2 / p.k);
     }
-    return fill(chapter.analysis[kind][lang], vars);
+    return pick(chapter.analysis[kind], vars);
   }
 
   function drawFeedback() {
@@ -248,20 +222,15 @@
 
   function drawNav() {
     $("chapters").innerHTML = data.chapters.map((c, i) =>
-      `<button type="button" data-chapter="${i}" aria-pressed="${c === chapter}">${escape(c.name[lang])}<small>${escape(c.grade)}${t("gradeSuffix")}</small></button>`).join("");
+      `<button type="button" data-chapter="${i}" aria-pressed="${c === chapter}">${pick(c.name)}<small>${shell.escape(c.grade)}${t("gradeSuffix")}</small></button>`).join("");
     $("levels").innerHTML = chapter.levels.map((l, i) => {
       const n = best[l.id] || 0;
       return `<button type="button" data-level="${i}" aria-pressed="${l === level}" aria-label="${t("level")} ${i + 1}, ${t("earned", { n })}">${i + 1}<span class="pips">${[1, 2, 3].map(k => `<i class="${k <= n ? "on" : ""}"></i>`).join("")}</span></button>`;
     }).join("");
-    $("langs").innerHTML = LANGS.map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${{ kaa: "KAA", uz: "O‘Z", ru: "RU" }[l]}</button>`).join("");
-    $("langs").setAttribute("aria-label", raw("language"));
   }
 
   function drawTexts() {
-    document.documentElement.lang = lang;
-    document.title = raw("title");
-    document.querySelectorAll("[data-ui]").forEach(el => { el.textContent = raw(el.dataset.ui); });
-    $("hint").textContent = chapter.hint[lang];
+    $("hint").textContent = chapter.hint[shell.lang];
     drawNav();
     drawParams();
     setControls(Boolean(flying));
@@ -311,24 +280,7 @@
     if (b) setParam(b.dataset.param, Number($(`in-${b.dataset.param}`).value) + Number(b.dataset.step));
   });
   $("params").addEventListener("input", e => { if (e.target.dataset.param) setParam(e.target.dataset.param, Number(e.target.value)); });
-  $("langs").addEventListener("click", e => {
-    const b = e.target.closest("[data-lang]");
-    if (b) setLang(b.dataset.lang);
-  });
 
-  function setLang(next) {
-    if (!LANGS.includes(next) || next === lang) return;
-    lang = next;
-    drawTexts();
-  }
-  addEventListener("message", e => {
-    if (location.origin !== "null" && e.origin !== location.origin) return;
-    if (e.data?.type === "setLang") setLang(e.data.lang);
-    if (e.data?.type === "setTheme") setTheme(e.data.theme);
-  });
-
-  // The platform has its own language switch; show ours only when opened on its own.
-  $("langs").hidden = query.has("lang");
   const lastChapter = data.chapters.find(c => c.levels.some(l => l.id === saved.last)) || data.chapters[0];
   open(lastChapter, lastChapter.levels.find(l => l.id === saved.last) || lastChapter.levels[0]);
 })();

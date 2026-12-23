@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maydan iyelew</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <main class="game">
+    <header>
+      <div>
+        <h1 data-ui="title">Maydan iyelew</h1>
+        <p data-ui="goal"></p>
+      </div>
+      <div class="langs" id="langs" role="group" hidden></div>
+    </header>
+
+    <div class="setup">
+      <div id="modes" class="choice" role="group"></div>
+      <div id="opponents" class="choice" role="group"></div>
+      <button type="button" id="newGame" data-ui="newGame"></button>
+    </div>
+
+    <div class="play">
+      <div>
+        <div class="scores" id="scores"></div>
+        <svg id="board" tabindex="0" role="application"></svg>
+      </div>
+      <section class="panel">
+        <div class="turn" id="turn"></div>
+        <div class="task" id="task"></div>
+        <p id="ask"></p>
+        <div class="actions">
+          <button type="button" class="primary" id="place" data-ui="place"></button>
+          <button type="button" id="rotate" data-ui="rotate"></button>
+        </div>
+        <div class="feedback" id="feedback" role="status"></div>
+      </section>
+    </div>
+  </main>
+  <script src="math.js"></script>
+  <script src="../shared/shell.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

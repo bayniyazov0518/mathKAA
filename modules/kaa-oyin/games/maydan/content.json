@@ -1,0 +1,98 @@
+{
+  "board": { "cols": 18, "rows": 12 },
+  "rounds": 10,
+  "modes": [
+    {
+      "id": "sides", "dice": [1, 6],
+      "name": { "kaa": "Tárepler", "uz": "Tomonlar", "ru": "Стороны" },
+      "task": {
+        "kaa": "Tárepleri {a} hám {b} bolǵan tuwrı tórtmúyeshlik sızıń.",
+        "uz": "Tomonlari {a} va {b} bo‘lgan to‘g‘ri to‘rtburchak chizing.",
+        "ru": "Начертите прямоугольник со сторонами {a} и {b}."
+      }
+    },
+    {
+      "id": "area", "values": [6, 8, 9, 10, 12, 15, 16, 18, 20, 24],
+      "name": { "kaa": "Maydan", "uz": "Yuza", "ru": "Площадь" },
+      "task": {
+        "kaa": "Maydanı {v} ketekshe bolǵan tuwrı tórtmúyeshlik sızıń. Táreplerin ózińiz tabıń.",
+        "uz": "Yuzi {v} katak bo‘lgan to‘g‘ri to‘rtburchak chizing. Tomonlarini o‘zingiz toping.",
+        "ru": "Начертите прямоугольник площадью {v} клеток. Стороны найдите сами."
+      }
+    },
+    {
+      "id": "perimeter", "values": [8, 10, 12, 14, 16, 18, 20],
+      "name": { "kaa": "Perimetr", "uz": "Perimetr", "ru": "Периметр" },
+      "task": {
+        "kaa": "Perimetri {v} bolǵan tuwrı tórtmúyeshlik sızıń. Maydanı eń úlken bolatuǵının tańlań.",
+        "uz": "Perimetri {v} bo‘lgan to‘g‘ri to‘rtburchak chizing. Yuzi eng katta bo‘ladiganini tanlang.",
+        "ru": "Начертите прямоугольник с периметром {v}. Выберите тот, у которого площадь больше."
+      }
+    }
+  ],
+  "ui": {
+    "kaa": {
+      "title": "Maydan iyelew",
+      "goal": "Tuwrı tórtmúyeshlikler sızıp, qarsılasıńızdan kóbirek ketekshe iyeleń.",
+      "language": "Til", "mode": "Tapsırma túri", "opponent": "Qarsılas", "computer": "Kompyuter", "friend": "Eki oyınshı",
+      "p0": "Kók", "p1": "Qızǵılt sarı", "you": "Siz",
+      "turn": "Náwbet: {p}", "round": "{n}-raund, jámi {all}", "cells": "{n} ketekshe",
+      "place": "Qoyıw", "rotate": "Burıw", "newGame": "Jańa oyın",
+      "draw": "Maydanda barmaq yamasa tıshqan menen múyeshten múyeshke tartıń.",
+      "first": "Birinshi figura óz múyeshińizdegi ketekshede turıwı kerek.",
+      "touch": "Figura óz maydanıńızǵa tárepi menen tiyip turıwı kerek.",
+      "busy": "Bul jerde bánt ketekshe bar.",
+      "wrongSides": "Siz {w} × {h} sızdıńız. Kerek: {a} × {b}.",
+      "wrongArea": "{w} × {h} = {s}. Kerek maydan: {v}.",
+      "wrongPerimeter": "2 · ({w} + {h}) = {s}. Kerek perimetr: {v}.",
+      "placed": "{p}: {w} × {h} = {s}.",
+      "bigger": "Usı perimetr menen {w} × {h} = {s} shıǵarıw da múmkin edi.",
+      "noMove": "{p}: bul figuraǵa orın joq, náwbet ótedi.",
+      "thinking": "Kompyuter oylanbaqta…",
+      "win": "{p} jeńdi! {a} : {b}", "tie": "Teń boldı! {a} : {b}",
+      "board": "Oyın maydanı, {c} × {r} ketekshe. Baǵdar túymeleri menen júriń, Enter menen múyeshlerdi belgileń."
+    },
+    "uz": {
+      "title": "Maydon egallash",
+      "goal": "To‘g‘ri to‘rtburchaklar chizib, raqibingizdan ko‘proq katak egallang.",
+      "language": "Til", "mode": "Topshiriq turi", "opponent": "Raqib", "computer": "Kompyuter", "friend": "Ikki o‘yinchi",
+      "p0": "Ko‘k", "p1": "To‘q sariq", "you": "Siz",
+      "turn": "Navbat: {p}", "round": "{n}-raund, jami {all}", "cells": "{n} katak",
+      "place": "Qo‘yish", "rotate": "Burish", "newGame": "Yangi o‘yin",
+      "draw": "Maydonda barmoq yoki sichqoncha bilan burchakdan burchakka torting.",
+      "first": "Birinchi shakl o‘z burchagingizdagi katakda turishi kerak.",
+      "touch": "Shakl o‘z maydoningizga tomoni bilan tegib turishi kerak.",
+      "busy": "Bu yerda band katak bor.",
+      "wrongSides": "Siz {w} × {h} chizdingiz. Kerak: {a} × {b}.",
+      "wrongArea": "{w} × {h} = {s}. Kerakli yuza: {v}.",
+      "wrongPerimeter": "2 · ({w} + {h}) = {s}. Kerakli perimetr: {v}.",
+      "placed": "{p}: {w} × {h} = {s}.",
+      "bigger": "Shu perimetr bilan {w} × {h} = {s} hosil qilish ham mumkin edi.",
+      "noMove": "{p}: bu shaklga joy yo‘q, navbat o‘tadi.",
+      "thinking": "Kompyuter o‘ylamoqda…",
+      "win": "{p} yutdi! {a} : {b}", "tie": "Durang! {a} : {b}",
+      "board": "O‘yin maydoni, {c} × {r} katak. Yo‘nalish tugmalari bilan yuring, Enter bilan burchaklarni belgilang."
+    },
+    "ru": {
+      "title": "Захват площади",
+      "goal": "Чертите прямоугольники и займите больше клеток, чем соперник.",
+      "language": "Язык", "mode": "Вид задания", "opponent": "Соперник", "computer": "Компьютер", "friend": "Два игрока",
+      "p0": "Синий", "p1": "Оранжевый", "you": "Вы",
+      "turn": "Ход: {p}", "round": "Раунд {n} из {all}", "cells": "Клеток: {n}",
+      "place": "Поставить", "rotate": "Повернуть", "newGame": "Новая игра",
+      "draw": "Проведите по полю пальцем или мышью от угла до угла.",
+      "first": "Первая фигура должна закрывать клетку в вашем углу.",
+      "touch": "Фигура должна касаться стороной вашей территории.",
+      "busy": "Здесь есть занятая клетка.",
+      "wrongSides": "Вы начертили {w} × {h}. Нужно: {a} × {b}.",
+      "wrongArea": "{w} × {h} = {s}. Нужная площадь: {v}.",
+      "wrongPerimeter": "2 · ({w} + {h}) = {s}. Нужный периметр: {v}.",
+      "placed": "{p}: {w} × {h} = {s}.",
+      "bigger": "С таким периметром здесь можно было получить {w} × {h} = {s}.",
+      "noMove": "{p}: для этой фигуры нет места, ход переходит.",
+      "thinking": "Компьютер думает…",
+      "win": "Победа: {p}! {a} : {b}", "tie": "Ничья! {a} : {b}",
+      "board": "Игровое поле {c} × {r} клеток. Двигайтесь стрелками, углы отмечайте клавишей Enter."
+    }
+  }
+}

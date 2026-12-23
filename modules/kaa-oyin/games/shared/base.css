@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light;
+  --page: #f4f7fb; --surface: #fff; --ink: #0f172a; --soft: #475569; --line: #c5d4e8;
+  --blue: #2563eb; --on-blue: #fff; --blue-soft: #dbeafe; --good: #15803d; --bad: #b91c1c;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b1220; --surface: #131e33; --ink: #edf4ff; --soft: #b6c4d8; --line: #374b70;
+  --blue: #60a5fa; --on-blue: #0b1220; --blue-soft: #1c3a66; --good: #4ade80; --bad: #fca5a5;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.5 "Inter", "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+.game { max-width: 1180px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+h1 { margin: 0; font-size: 1.6rem; line-height: 1.15; text-wrap: balance; }
+header p { margin: 4px 0 0; color: var(--soft); max-width: 62ch; }
+
+button {
+  min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover { border-color: var(--blue); }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button[aria-pressed="true"], .primary { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.langs { display: flex; gap: 6px; }
+
+@media (max-width: 520px) {
+  .game { padding: 12px; }
+  header { flex-wrap: wrap; }
+  h1 { font-size: 1.35rem; }
+}
