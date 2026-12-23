@@ -1055,7 +1055,7 @@ window.TRANSLATIONS = {
       "title": "KAAQural — Muǵallimniń cifrlı quralları"
     },
     "deviceData": {
-      "button": "Usı qurılmadaǵı maǵlıwmattı óshiriw",
+      "button": "Meniń maǵlıwmatım",
       "text": "Oqıwshı atları, juwapları, KAABaha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.",
       "work": "Meniń sabaqlarım, testlerim, doskalarım hám tapsırmalarım da óshirilsin",
       "warning": "Óshirilgen maǵlıwmattı qaytarıp bolmaydı.",
@@ -1063,7 +1063,18 @@ window.TRANSLATIONS = {
       "confirm": "Óshiriw",
       "done": "Maǵlıwmat óshirildi.",
       "failed": "Maǵlıwmattıń bir bólegi óshirilmedi. Onı brauzer sazlawlarınan óshiriń.",
-      "close": "Jawıw"
+      "close": "Jawıw",
+      "intro": "Jumıslarıńız tek usı brauzerde saqlanadı. Olardı faylǵa saqlap, basqa kompyuterde ashıwǵa boladı.",
+      "save": "Faylǵa saqlaw",
+      "open": "Fayldan ashıw",
+      "delete": "Usı qurılmadan óshiriw",
+      "saved": "Fayl júklendi. Onıń ishinde oqıwshı atları hám bahaları bolıwı múmkin, basqalarǵa bermeń.",
+      "empty": "Saqlaytuǵın maǵlıwmat ele joq.",
+      "restoreText": "Usı qurılmadaǵı sáykes jumıslar fayldaǵısı menen almastırıladı. Tek óz faylıńızdı ashıń.",
+      "restore": "Almastırıw",
+      "restored": "Jumıslarıńız fayldan ashıldı.",
+      "invalid": "Bul MathKAA faylı emes yamasa ol buzılǵan. Hesh nárse ózgermedi.",
+      "full": "Brauzerde orın jetpedi. Hesh nárse ózgermedi."
     }
   },
   "uz": {
@@ -2121,7 +2132,7 @@ window.TRANSLATIONS = {
       "title": "KAAQural — O‘qituvchining raqamli vositalari"
     },
     "deviceData": {
-      "button": "Shu qurilmadagi ma’lumotni o‘chirish",
+      "button": "Mening ma’lumotlarim",
       "text": "O‘quvchi ismlari, javoblari, KAABaha jurnali va KAAQural asboblari saqlagan ma’lumot o‘chiriladi. Til va mavzu o‘zgarmaydi.",
       "work": "Mening darslarim, testlarim, doskalarim va topshiriqlarim ham o‘chirilsin",
       "warning": "O‘chirilgan ma’lumotni qaytarib bo‘lmaydi.",
@@ -2129,7 +2140,18 @@ window.TRANSLATIONS = {
       "confirm": "O‘chirish",
       "done": "Ma’lumot o‘chirildi.",
       "failed": "Ma’lumotning bir qismi o‘chirilmadi. Uni brauzer sozlamalaridan o‘chiring.",
-      "close": "Yopish"
+      "close": "Yopish",
+      "intro": "Ishlaringiz faqat shu brauzerda saqlanadi. Ularni faylga saqlab, boshqa kompyuterda ochish mumkin.",
+      "save": "Faylga saqlash",
+      "open": "Fayldan ochish",
+      "delete": "Shu qurilmadan o‘chirish",
+      "saved": "Fayl yuklandi. Unda o‘quvchi ismlari va baholari bo‘lishi mumkin, boshqalarga bermang.",
+      "empty": "Saqlanadigan ma’lumot hali yo‘q.",
+      "restoreText": "Shu qurilmadagi mos ishlar fayldagisi bilan almashtiriladi. Faqat o‘z faylingizni oching.",
+      "restore": "Almashtirish",
+      "restored": "Ishlaringiz fayldan ochildi.",
+      "invalid": "Bu MathKAA fayli emas yoki u buzilgan. Hech narsa o‘zgarmadi.",
+      "full": "Brauzerda joy yetmadi. Hech narsa o‘zgarmadi."
     }
   },
   "ru": {
@@ -3187,7 +3209,7 @@ window.TRANSLATIONS = {
       "title": "KAAQural — Цифровые инструменты учителя"
     },
     "deviceData": {
-      "button": "Удалить данные на этом устройстве",
+      "button": "Мои данные",
       "text": "Будут удалены имена и ответы учеников, журнал KAABaha и всё, что сохранили инструменты KAAQural. Язык и тема не изменятся.",
       "work": "Удалить также мои уроки, тесты, доски и задания",
       "warning": "Удалённые данные нельзя восстановить.",
@@ -3195,7 +3217,18 @@ window.TRANSLATIONS = {
       "confirm": "Удалить",
       "done": "Данные удалены.",
       "failed": "Часть данных не удалена. Удалите её в настройках браузера.",
-      "close": "Закрыть"
+      "close": "Закрыть",
+      "intro": "Ваши работы хранятся только в этом браузере. Их можно сохранить в файл и открыть на другом компьютере.",
+      "save": "Сохранить в файл",
+      "open": "Открыть из файла",
+      "delete": "Удалить с этого устройства",
+      "saved": "Файл загружен. В нём могут быть имена и оценки учеников, не передавайте его другим.",
+      "empty": "Сохранять пока нечего.",
+      "restoreText": "Такие же работы на этом устройстве будут заменены работами из файла. Открывайте только свой файл.",
+      "restore": "Заменить",
+      "restored": "Ваши работы открыты из файла.",
+      "invalid": "Это не файл MathKAA или он повреждён. Ничего не изменилось.",
+      "full": "В браузере не хватило места. Ничего не изменилось."
     }
   }
 };
