@@ -24,7 +24,7 @@
 
 - **Category Progress:** `activeCount / categoryLabsCount * 100%` (`CentralLabRegistry.getCategoryStats(catId)`)
 - **Overall Progress:** `activeCount / totalLabsCount * 100%` (`CentralLabRegistry.getStats()`)
-- Zero hardcoded numbers: updating any status via `registerLab(...)` or PIN-protected Admin Mode (`vm_kaalab_registry_overrides_v1`) automatically updates dashboard counters, category progress bars, and search/filter views.
+- Zero hardcoded numbers: updating any status via `registerLab(...)` automatically updates dashboard counters, category progress bars, and search/filter views.
 
 ## 3. Current Readiness Status (`0 / 150` — Topic Re-Planning Phase)
 

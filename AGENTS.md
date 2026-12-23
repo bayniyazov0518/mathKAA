@@ -42,8 +42,8 @@ These standards apply to MathKAA contributors and AI agents, including Gemini in
 - Planned labs use the canonical lab status `coming-soon` (`Tez arada` / `Tez orada` / `Скоро`). Publish active status only when the simulation works through its normal launch path.
 
 ## 5. Preservation & Regression QA
-- Preserve all existing curriculum lessons (`KAASabaq`), labs (`KAALab`), board tools (`KAADoska`), quizzes (`KAABaha`), `.html` games (`KAASınaw`), and PIN-protected Admin controls.
-- Keep `localStorage` schemas backward-compatible (`vm_curriculum_v1`, `vm_practice_games_v1`, `vm_admin_pin`, etc.).
+- Preserve all existing curriculum lessons (`KAASabaq`), labs (`KAALab`), board tools (`KAADoska`), quizzes (`KAABaha`), and `.html` games (`KAASınaw`). The platform has no Admin mode: never add a PIN or password check to browser code, because visitors can read and bypass it.
+- Keep `localStorage` schemas backward-compatible (`vm_curriculum_v1`, `vm_practice_games_v1`, etc.).
 - After every change, run headless browser QA across `360px`–`1920px` viewports, `KAA`/`UZ`/`RU`, Light/Dark modes, and verify `0` runtime/console errors before reporting completion.
 
 ## 6. Security & Git Workflow

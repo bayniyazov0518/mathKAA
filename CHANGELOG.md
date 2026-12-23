@@ -1,5 +1,10 @@
 # Changelog
 
+## Admin PIN and browser-only Admin mode removed (2026-12-23)
+
+- Removed the Admin button, the PIN, and the add, delete, import, export and reset controls for lessons, games and labs. The default PIN was public in `app.js`, and changes were saved only in the visitor's own browser.
+- Lessons, games and lab overrides already saved in a browser still load. A stored `vm_admin_pin` is deleted on the next visit.
+
 ## ORAY-001 / KAAOray v3.1.0 Compact Interactive Hero (2026-12-11, ready for commit approval)
 
 - Reconciled cleanly onto `origin/main` (`b60f06c651712df1f2fc2949836daf43ae65392f`, post-ASM-002), preserving all ASM-002 authoring, media, formula, weighted grading, and JSON functionality.

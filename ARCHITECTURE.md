@@ -21,5 +21,5 @@ MathKAA uses a progressive modular vanilla ES6+ client-side architecture designe
 ## State & Persistence
 
 All user preferences and custom content persist locally in browser `localStorage`:
-- `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_admin_pin`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `mk_recent_activity_v1`.
+- `vm_lang`, `vm_theme`, `vm_curriculum_v1`, `vm_practice_games_v1`, `vm_lab_embeds_v1`, `vm_custom_lessons`, `vm_diag_history`, `mk_recent_activity_v1`.
 - Switching `KAA | UZ | RU` or `Light | Dark` preserves active laboratory parameters, E-board canvas strokes, and current route.

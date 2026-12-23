@@ -2,7 +2,7 @@
 
 ## Phase A — Core Platform (Completed v3.0)
 - `KAAOray`, `KAASabaq`, `KAALab`, `KAADoska`, `KAABaha`, `KAASınaw`
-- Three-language engine (`KAA` / `UZ` / `RU`), Light & Dark Mode, Admin CRUD, Module & Lab Registries
+- Three-language engine (`KAA` / `UZ` / `RU`), Light & Dark Mode, Module & Lab Registries
 
 ## Phase B — Authoring & Classroom Expansion
 - `KAATapsırma` — Interactive task builder with GeoGebra/KaTeX auto-validation
