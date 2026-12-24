@@ -247,6 +247,10 @@ const runAccounts = async width => {
   assert.equal(await pupil.evaluate(() => localStorage.getItem("mathkaa.session.v1")), null);
   await pupil.reload();
   await pupil.waitForFunction(() => document.querySelector("#kaaklass .klass-nav-account")?.textContent.includes("Dana"));
+
+  // Every width uses the one administrator account, so deleting it also makes room for the next.
+  await act(admin, "acc-delete").click();
+  await act(admin, "acc-role", "teacher").waitFor();
   for (const page of [admin, pupil]) await page.context().close();
 };
 
