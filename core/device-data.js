@@ -17,15 +17,16 @@
   // A teacher's own work, deleted only when the checkbox is ticked.
   const TEACHER_WORK = new Set([
     "vm_custom_lessons", "vm_curriculum_v1", "vm_practice_games_v1", "vm_kaalab_registry_overrides_v1",
-    "mathkaa.kaadoska", "mathkaa_tapsirma_saved_v1", "mathkaa.kaaklass.v1", ASSESSMENT_KEY
+    "mathkaa.kaadoska", "mathkaa_tapsirma_saved_v1", "mathkaa.kaaklass.v1", "mathkaa.kaaklass.names.v1", ASSESSMENT_KEY
   ]);
 
   const BACKUP_KIND = "mathkaa-backup";
   const MAX_BACKUP_CHARS = 12 * 1024 * 1024;
-  const RETIRED = new Set(["vm_admin_pin"]);
+  // A sign-in opens an account, so it never goes into a file that people pass on.
+  const NOT_IN_FILE = new Set(["vm_admin_pin", "mathkaa.session.v1"]);
 
   // Files come from outside, so they pass the same key rules as saving does.
-  const isPortable = key => OWNED.test(key) && !PREFERENCES.has(key) && !RETIRED.has(key);
+  const isPortable = key => OWNED.test(key) && !PREFERENCES.has(key) && !NOT_IN_FILE.has(key);
 
   function readBackup(raw) {
     const file = JSON.parse(raw);
