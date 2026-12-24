@@ -1,7 +1,9 @@
 // Runs the site and the KAAKlass server on this computer:  node klass-server/dev.mjs
+// On Windows MathKAA-lokal.bat does the same with a double click; --open also opens the browser.
 // Open http://localhost:5200 . Nothing goes to the internet, and Cloudflare is not needed.
+import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { readFile, realpath } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -9,7 +11,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { openDatabase } from "./local-db.mjs";
 import worker from "./worker.mjs";
 
-const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// The real path, because each requested file is compared with it: Windows can name one folder in two ways.
+const SITE = realpathSync.native(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
 const LOCAL = path.join(SITE, "klass-server", ".local");
 const CONFIG = "/core/klass-server-config.js";
 const MIME = {
@@ -87,12 +90,30 @@ export function startLocalServer({ port = 5200, database = path.join(LOCAL, "kla
   });
 }
 
+function openBrowser(url) {
+  const [command, ...args] = { win32: ["cmd", "/c", "start", "", url], darwin: ["open", url] }[process.platform] ?? ["xdg-open", url];
+  // Without a browser to open, the address is still on the screen.
+  spawn(command, args, { stdio: "ignore", detached: true }).on("error", () => {}).unref();
+}
+
+// A second double click finds MathKAA already running.
+const isRunning = url => fetch(`${url}/api/health`).then(async answer => (await answer.json()).ok === true).catch(() => false);
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const port = Number(process.env.PORT) || 5200;
+  const open = process.argv.includes("--open");
   try {
-    const { url } = await startLocalServer({ port: Number(process.env.PORT) || 5200 });
-    console.log(`\n  MathKAA iske tústi: ${url}\n\n  Bul adresti brauzerde ashıń. Toqtatıw ushın Ctrl+C basıń.\n  Maǵlıwmatlar: klass-server/.local/klass.sqlite\n`);
+    const { url } = await startLocalServer({ port });
+    console.log(`\n  MathKAA iske tústi: ${url}/#klass\n\n  Bul aynanı jappań: jabılsa, sayt toqtaydı. Toqtatıw ushın Ctrl+C basıń.\n  Maǵlıwmatlar: klass-server/.local/klass.sqlite\n`);
+    if (open) openBrowser(`${url}/#klass`);
   } catch (error) {
-    console.error(error.code === "EADDRINUSE" ? "\n  5200-port bánt. Aldınǵı aynanı jabıń yamasa basqa port beriń: PORT=5300\n" : error);
-    process.exit(1);
+    const url = `http://localhost:${port}`;
+    if (error.code === "EADDRINUSE" && await isRunning(url)) {
+      console.log(`\n  MathKAA aldın iske túsken: ${url}/#klass\n`);
+      if (open) openBrowser(`${url}/#klass`);
+    } else {
+      console.error(error.code === "EADDRINUSE" ? `\n  ${port}-port bánt. Basqa port beriń: PORT=5300\n` : error);
+      process.exitCode = 1;
+    }
   }
 }

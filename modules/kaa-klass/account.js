@@ -22,7 +22,7 @@ window.createKAAKlassAccount = ({ server, tx, t, esc, lang, button, heading, sho
 
   function outsideButtons() {
     const own = server.devLogin ? `<form class="klass-form klass-dev" data-form="acc-dev"><p class="klass-hint">${tx("devNote")}</p>
-      ${input("account", "devAccount", `required pattern="[a-z0-9]{1,20}" placeholder="${state.role === "teacher" ? "ustaz1" : "oqiwshi1"}"`)}
+      ${input("account", "devAccount", 'required pattern="[a-z0-9]{1,20}"')}
       <button type="submit" class="btn btn-outline"${state.busy ? " disabled" : ""}>${tx("devEnter")}</button></form>` : "";
     return `${server.google ? '<div data-google-button></div>' : ""}${own}${server.google || own ? "" : `<p class="klass-warning">${tx("error_googleOff")}</p>`}`;
   }
@@ -187,6 +187,7 @@ window.createKAAKlassAccount = ({ server, tx, t, esc, lang, button, heading, sho
   const actions = {
     "acc-role": id => {
       Object.assign(state, { role: id, mode: "in", shownHint: null });
+      setTestAccount();
       show("account");
     },
     "acc-mode": id => {
@@ -211,10 +212,15 @@ window.createKAAKlassAccount = ({ server, tx, t, esc, lang, button, heading, sho
     else if (name === "acc-remember") state.remember = checked;
     else if (FIELDS.includes(name.slice(4))) state.fields[name.slice(4)] = value;
   }
+  // On a teacher's own computer the test account is ready, so one press is enough.
+  function setTestAccount() {
+    if (server.devLogin) state.fields.account = state.role === "teacher" ? "ustaz1" : "oqiwshi1";
+  }
   // Opening the page fills the profile form with what is saved.
   function open(role = null) {
     const user = server.user();
     state = { ...blank(), role };
+    setTestAccount();
     if (user) {
       state.icon = user.icon;
       state.fields.name = user.name;

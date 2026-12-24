@@ -770,6 +770,11 @@
   const wrongCode = () => (server ? "badServerCode" : "badCode");
   async function openHash() {
     const hash = location.hash;
+    if (hash === "#klass") {
+      window.MathKAAShell.switchSection("live");
+      show("classes");
+      return;
+    }
     if (hash === "#kod") {
       window.MathKAAShell.switchSection("live");
       show("enter");

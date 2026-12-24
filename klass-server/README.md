@@ -6,13 +6,17 @@ Muǵallim hám oqıwshı akkauntları, klasslar, tapsırmalar hám nátiyjeler. 
 
 Kerek: [Node.js](https://nodejs.org) 22.13 yamasa onnan jańa. Basqa hesh nárse ornatılmaydı.
 
+**Windows:** bas papkadaǵı `MathKAA-lokal.bat` faylın eki ret basıń. Brauzer KAAKlass bólimin ózi ashadı. Qara aynanı jappań, jabılsa sayt toqtaydı.
+
+**Mac, Linux yamasa terminal arqalı:**
+
 ```
 node klass-server/dev.mjs
 ```
 
-Brauzerde `http://localhost:5200` ashıń, KAAKlass bólimine kiriń. Toqtatıw: `Ctrl+C`.
+Brauzerde `http://localhost:5200/#klass` ashıń. Toqtatıw: `Ctrl+C`.
 
-- **Muǵallim:** «Kiriw» → «Muǵallim» → sınaw akkauntı, mısalı `ustaz1`. Google ornına tek lokal túrde isleydi.
+- **Muǵallim:** «Kiriw» → «Muǵallim» → «Sınaw ushın kiriw». `ustaz1` akkauntı tayar turadı. Google ornına tek lokal túrde isleydi.
 - **Oqıwshı:** basqa brauzerde yamasa jasırın aynada (Ctrl+Shift+N) klass kodın jazıń.
 - **Administrator:** sınaw akkauntı `admin`. «Profil» betinde waqıtsha parol beriw shıǵadı.
 
