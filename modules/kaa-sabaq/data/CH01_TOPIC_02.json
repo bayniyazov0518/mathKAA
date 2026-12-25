@@ -117,6 +117,16 @@
             "kaa": "Tapsırmanı orınlaydı hám juwabın túsindiredi.",
             "uz": "Topshiriqni bajaradi va javobini tushuntiradi.",
             "ru": "Выполняют задание и объясняют ответ."
+          },
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 3594627,
+              "maxPlaces": 7,
+              "showPeriodBraces": true,
+              "editableDigits": true
+            }
           }
         },
         {
@@ -238,7 +248,17 @@
               },
               "expectedAnswer": 10
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-NUM-DISCS",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "skip_count",
+              "denomination": 1000000,
+              "count": 10,
+              "interactiveAddRemove": true
+            }
+          }
         },
         {
           "slideId": "G05-P01-C01-P008-S04",
@@ -640,7 +660,17 @@
               "expectedAnswer": 100,
               "mathExpression": "3 400 000 ÷ 34 000 = ?"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 3400000,
+              "maxPlaces": 7,
+              "showPeriodBraces": true,
+              "editableDigits": true
+            }
+          }
         },
         {
           "slideId": "G05-P01-C01-P008-S09",
@@ -730,7 +760,17 @@
               },
               "expectedAnswer": 9230364
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 3065481,
+              "maxPlaces": 7,
+              "showPeriodBraces": true,
+              "editableDigits": true
+            }
+          }
         },
         {
           "slideId": "G05-P01-C01-P008-S10",
@@ -816,6 +856,15 @@
             "kaa": "Tapsırmanı orınlaydı hám juwabın túsindiredi.",
             "uz": "Topshiriqni bajaradi va javobini tushuntiradi.",
             "ru": "Выполняют задание и объясняют ответ."
+          },
+          "model": {
+            "modelId": "MOD-NUM-DECOMPOSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 2360500,
+              "decompositionMode": "period_split",
+              "splitAtPowerOf10": 1000
+            }
           }
         },
         {
@@ -911,7 +960,16 @@
               "expectedAnswer": 6200034,
               "mathExpression": "? = 6 000 000 + 200 000 + 34"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-NUM-DECOMPOSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 4276000,
+              "decompositionMode": "additive_expanded",
+              "splitAtPowerOf10": 1000
+            }
+          }
         },
         {
           "slideId": "G05-P01-C01-P008-S12",
@@ -954,6 +1012,23 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-NUM-DIGIT-CARDS",
+            "version": "1.0.0",
+            "initialParams": {
+              "slotCount": 7,
+              "cards": [
+                8,
+                0,
+                1,
+                5,
+                4,
+                2,
+                9
+              ],
+              "disallowLeadingZero": true
+            }
           }
         }
       ]

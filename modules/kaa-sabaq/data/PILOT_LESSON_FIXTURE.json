@@ -136,6 +136,16 @@
             "kaa": "Sabaq teması hám úyreniletuǵın úsh tiykarǵı maqset penen tanısadı.",
             "uz": "Dars mavzusi va o‘rganiladigan uchta asosiy maqsad bilan tanishadi.",
             "ru": "Знакомятся с темой урока и тремя основными учебными целями."
+          },
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 354120,
+              "maxPlaces": 6,
+              "showPeriodBraces": true,
+              "editableDigits": true
+            }
           }
         },
         {
@@ -243,6 +253,71 @@
             "kaa": "53 462 sanınıń razryadların aytadı hám 146 000 menen 1 000 000 sanlarınıń tańbalar sanın salıstıradı.",
             "uz": "53 462 sonining xonalarini aytadi hamda 146 000 va 1 000 000 sonlarining xonalar sonini taqqoslaydi.",
             "ru": "Называют разряды числа 53 462 и сравнивают количество цифр в числах 146 000 и 1 000 000."
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "comparison",
+              "title": {
+                "kaa": "Arxiv hújjetleriniń ósiwi",
+                "uz": "Arxiv hujjatlarining o‘sishi",
+                "ru": "Рост документов архива"
+              },
+              "unit": {
+                "kaa": "",
+                "uz": "",
+                "ru": ""
+              },
+              "bars": [
+                {
+                  "id": "old",
+                  "label": {
+                    "kaa": "Burınǵı (5 tańbalı)",
+                    "uz": "Avvalgi (5 xonali)",
+                    "ru": "Ранее (5-знач.)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "53 462",
+                        "uz": "53 462",
+                        "ru": "53 462"
+                      },
+                      "weight": 53462,
+                      "tone": "teal",
+                      "value": 53462
+                    }
+                  ]
+                },
+                {
+                  "id": "now",
+                  "label": {
+                    "kaa": "Házirgi (6 tańbalı)",
+                    "uz": "Hozirgi (6 xonali)",
+                    "ru": "Сейчас (6-знач.)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "146 000",
+                        "uz": "146 000",
+                        "ru": "146 000"
+                      },
+                      "weight": 146000,
+                      "tone": "blue",
+                      "value": 146000
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "146 000 − 53 462",
+                  "result": "+92 538"
+                }
+              ]
+            }
           }
         },
         {
@@ -406,6 +481,16 @@
             "kaa": "1 millionda 10 júz mıńlıq yamasa 1000 mıńlıq bar ekenligin esaplap tabadı.",
             "uz": "1 millionda 10 ta yuz ming yoki 1000 ta ming borligini topadi.",
             "ru": "Определяют, что в 1 миллионе 10 сотен тысяч или 1000 тысяч."
+          },
+          "model": {
+            "modelId": "MOD-NUM-DISCS",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "skip_count",
+              "denomination": 100000,
+              "count": 10,
+              "interactiveAddRemove": true
+            }
           }
         },
         {
@@ -742,6 +827,19 @@
             "kaa": "70 099 sanı «jetpis mıń toqsan toǵız» ekenligin anıqlaydı hám durıs 700 099 sanın jazadı.",
             "uz": "70 099 soni «yetmish ming to‘qson to‘qqiz» ekanini topadi va to‘g‘ri 700 099 sonini yozadi.",
             "ru": "Объясняют, что 70 099 — это «семьдесят тысяч девяносто девять», и записывают 700 099."
+          },
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 700099,
+              "maxPlaces": 6,
+              "showPeriodBraces": true,
+              "editableDigits": true,
+              "highlightPlaces": [
+                4
+              ]
+            }
           }
         },
         {
@@ -989,6 +1087,16 @@
             "kaa": "146 000 hám 166 600 sanların oqıydı hám razryad qosılıwshılarına ajıratadı.",
             "uz": "146 000 va 166 600 sonlarini o‘qiydi va xona qo‘shiluvchilariga ajratadi.",
             "ru": "Читают числа 146 000 и 166 600 и раскладывают их на разрядные слагаемые."
+          },
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 146000,
+              "maxPlaces": 6,
+              "showPeriodBraces": true,
+              "editableDigits": true
+            }
           }
         },
         {
@@ -1270,7 +1378,16 @@
               ],
               "assertion": "All 5 missing-number identities of Ex.3 hold"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-NUM-DECOMPOSE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 491862,
+              "decompositionMode": "period_split",
+              "splitAtPowerOf10": 1000
+            }
+          }
         },
         {
           "slideId": "G05-P01-C01-P004-S11",
@@ -1345,6 +1462,16 @@
             "kaa": "Onlıq sanaq sistemasında hár bir razryad 10 ese artıp barıwın tájiriybede baqlaydı.",
             "uz": "O‘nli sanoq sistemasida har bir xona 10 marta ortib borishini tajribada kuzatadi.",
             "ru": "Экспериментально проверяют десятичный принцип группировки разрядов."
+          },
+          "model": {
+            "modelId": "MOD-NUM-DISCS",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "skip_count",
+              "denomination": 100000,
+              "count": 10,
+              "interactiveAddRemove": true
+            }
           }
         },
         {
@@ -1455,6 +1582,19 @@
             "kaa": "Ekspress-sorawlarǵa juwap beredi hám óz túsiniw dárejesin bahalaydı.",
             "uz": "Ekspress-savollarga javob beradi va o‘z tushunish darajasini baholaydi.",
             "ru": "Отвечают на экспресс-вопросы и оценивают уровень собственного понимания."
+          },
+          "model": {
+            "modelId": "MOD-NUM-PLACE-TABLE",
+            "version": "1.0.0",
+            "initialParams": {
+              "value": 704835,
+              "maxPlaces": 6,
+              "showPeriodBraces": true,
+              "editableDigits": true,
+              "highlightPlaces": [
+                4
+              ]
+            }
           }
         },
         {
@@ -1514,6 +1654,22 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-NUM-DIGIT-CARDS",
+            "version": "1.0.0",
+            "initialParams": {
+              "slotCount": 6,
+              "cards": [
+                7,
+                0,
+                4,
+                8,
+                3,
+                5
+              ],
+              "disallowLeadingZero": true
+            }
           }
         }
       ]

@@ -111,6 +111,18 @@
             "kaa": "Esaplaydı, nátiyjeni túsindiredi.",
             "uz": "Hisoblaydi, natijani tushuntiradi.",
             "ru": "Вычисляют и объясняют результат."
+          },
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                124,
+                "×",
+                10
+              ]
+            }
           }
         },
         {
@@ -228,7 +240,19 @@
               },
               "expectedAnswer": 62540
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                6254,
+                "×",
+                10
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S04",
@@ -398,7 +422,19 @@
               },
               "expectedAnswer": 529600
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                5296,
+                "×",
+                100
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S07",
@@ -567,7 +603,19 @@
               },
               "expectedAnswer": 3084000
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                3084,
+                "×",
+                1000
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S10",
@@ -745,7 +793,92 @@
               },
               "expectedAnswer": 55000
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "comparison",
+              "title": {
+                "kaa": "2-topar upayı (3 ese kóp)",
+                "uz": "2-guruh ochkosi (3 marta ko‘p)",
+                "ru": "Баллы 2-й группы (в 3 раза больше)"
+              },
+              "unit": {
+                "kaa": "upay",
+                "uz": "ball",
+                "ru": "балл"
+              },
+              "bars": [
+                {
+                  "id": "g1",
+                  "label": {
+                    "kaa": "1-topar",
+                    "uz": "1-guruh",
+                    "ru": "1-группа"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "20 000",
+                        "uz": "20 000",
+                        "ru": "20 000"
+                      },
+                      "weight": 1,
+                      "tone": "teal",
+                      "value": 20000
+                    }
+                  ]
+                },
+                {
+                  "id": "g2",
+                  "label": {
+                    "kaa": "2-topar",
+                    "uz": "2-guruh",
+                    "ru": "2-группа"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "20 000",
+                        "uz": "20 000",
+                        "ru": "20 000"
+                      },
+                      "weight": 1,
+                      "tone": "blue",
+                      "value": 20000
+                    },
+                    {
+                      "label": {
+                        "kaa": "20 000",
+                        "uz": "20 000",
+                        "ru": "20 000"
+                      },
+                      "weight": 1,
+                      "tone": "blue",
+                      "value": 20000
+                    },
+                    {
+                      "label": {
+                        "kaa": "20 000",
+                        "uz": "20 000",
+                        "ru": "20 000"
+                      },
+                      "weight": 1,
+                      "tone": "blue",
+                      "value": 20000
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "20 000 × 3",
+                  "result": "60 000"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S12",
@@ -840,7 +973,19 @@
               "mathExpression": "100 × 805 = ?",
               "expectedAnswer": 80500
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                53,
+                "×",
+                10
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S13",
@@ -935,7 +1080,19 @@
               "mathExpression": "1 000 × 4 008 = ?",
               "expectedAnswer": 4008000
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                1932,
+                "×",
+                100
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S14",
@@ -1041,7 +1198,19 @@
               "expectedAnswer": 72850,
               "mathExpression": "? × 10 = 728 500"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                4008,
+                "×",
+                1000
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P014-S15",
@@ -1084,6 +1253,18 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "shift_10_100_1000",
+              "expressionTokens": [
+                805,
+                "×",
+                100
+              ]
+            }
           }
         }
       ]
@@ -1184,6 +1365,18 @@
             "kaa": "Esaplaydı, nátiyjeni túsindiredi.",
             "uz": "Hisoblaydi, natijani tushuntiradi.",
             "ru": "Вычисляют и объясняют результат."
+          },
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "factor_tens_hundreds",
+              "expressionTokens": [
+                24,
+                "×",
+                300
+              ]
+            }
           }
         },
         {
@@ -1898,7 +2091,19 @@
               "mathExpression": "300 × 64 = ?",
               "expectedAnswer": 19200
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "factor_tens_hundreds",
+              "expressionTokens": [
+                241,
+                "×",
+                50
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P019-S10",
@@ -1993,7 +2198,19 @@
               "mathExpression": "6 000 × 14 = ?",
               "expectedAnswer": 84000
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "factor_tens_hundreds",
+              "expressionTokens": [
+                227,
+                "×",
+                600
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C02-P019-S11",
@@ -2036,6 +2253,18 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-ARITH-OPS",
+            "version": "1.0.0",
+            "initialParams": {
+              "subMode": "factor_tens_hundreds",
+              "expressionTokens": [
+                14,
+                "×",
+                6000
+              ]
+            }
           }
         }
       ]
