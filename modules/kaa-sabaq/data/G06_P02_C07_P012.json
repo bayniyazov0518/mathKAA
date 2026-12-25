@@ -457,6 +457,34 @@
               }
             }
           ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "270 km (4 saat): 2-bólim tezligin tabıw",
+                "uz": "270 km (4 soat): 2-bo‘lak tezligini topish",
+                "ru": "270 км (4 ч): поиск скорости 2-го участка"
+              },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Jámi jol (4 saat)", "uz": "Jami yo‘l (4 soat)", "ru": "Весь путь (4 ч)" },
+                  "totalValue": 270,
+                  "segments": [
+                    { "label": { "kaa": "1-bólim: 60 × 2", "uz": "1-bo‘lak: 60 × 2", "ru": "Этап 1: 60 × 2" }, "value": 120, "weight": 4, "tone": "blue" },
+                    { "label": { "kaa": "2-bólim: 2 saat · v₂ = ?", "uz": "2-bo‘lak: 2 soat · v₂ = ?", "ru": "Этап 2: 2 ч · v₂ = ?" }, "value": 150, "weight": 5, "tone": "amber", "unknown": true }
+                  ]
+                }
+              ],
+              "stages": [
+                { "expr": "60 × 2", "result": "120" },
+                { "expr": "270 − 120", "result": "150" },
+                { "expr": "150 ÷ 2", "result": "75" }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "Tek 270 ÷ 4 = 67,5 dep tabıwdıń ornına, 2-bólimniń óz waqtına bóliw kerek ekenin atap ótiń.",
             "uz": "270 ÷ 4 emas, 2-bo‘lak masofasini uning o‘z vaqtiga bo‘lish kerakligini ta’kidlang.",
@@ -548,6 +576,34 @@
               }
             }
           ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Bólshek waqıtlı háreket: 2/3 hám 3/4 saat",
+                "uz": "Kasr vaqtli harakat: 2/3 va 3/4 soat",
+                "ru": "Дробное время: 2/3 и 3/4 часа"
+              },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "Jámi jol = 24 km", "uz": "Jami yo‘l = 24 km", "ru": "Весь путь = 24 км" },
+                  "totalValue": 24,
+                  "segments": [
+                    { "label": { "kaa": "18 × 2/3 = 12", "uz": "18 × 2/3 = 12", "ru": "18 × 2/3 = 12" }, "value": 12, "weight": 1, "tone": "blue" },
+                    { "label": { "kaa": "16 × 3/4 = 12", "uz": "16 × 3/4 = 12", "ru": "16 × 3/4 = 12" }, "value": 12, "weight": 1, "tone": "teal" }
+                  ]
+                }
+              ],
+              "stages": [
+                { "expr": "18 × 2/3", "result": "12" },
+                { "expr": "16 × 3/4", "result": "12" },
+                { "expr": "12 + 12", "result": "24" }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "2/3 saattı 0,67 ge juwıqlamaǵanımızda 12 km anıq pútin san shıǵıwın kórsetiń.",
             "uz": "2/3 soatni 0,67 ga yaxlitlamasak 12 km aniq butun son chiqishini ko‘rsating.",
@@ -630,6 +686,21 @@
               }
             }
           ],
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 180,
+              "t1": 3,
+              "d2": 160,
+              "t2": 2,
+              "progress": 1,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
           "teacherGuidance": {
             "kaa": "«Bir deneniń izbe-iz tezlikleri qosılmaydı» qaǵıydasın «eki qarsı deneniń jaqınlasıw tezligi» menen shatastırmawdı eskertip ótiń.",
             "uz": "«Bitta jismning ketma-ket tezliklari qo‘shilmaydi» qoidasini ikki jism harakati bilan adashtirmaslikni eslating.",
@@ -781,6 +852,21 @@
           "mathData": {
             "identitiesLatex": ["80 × 1,5 + 45 × 2 = 210"]
           },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 120,
+              "t1": 1.5,
+              "d2": 90,
+              "t2": 2,
+              "progress": 0.5,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -925,6 +1011,41 @@
           "mathData": {
             "identitiesLatex": ["S = S₁ + S₂"]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "1) Poezd (410 km) hám 2) Mashina (320 km)",
+                "uz": "1) Poyezd (410 km) va 2) Mashina (320 km)",
+                "ru": "1) Поезд (410 км) и 2) Машина (320 км)"
+              },
+              "unit": { "kaa": "km", "uz": "km", "ru": "км" },
+              "bars": [
+                {
+                  "label": { "kaa": "1) Poezd: 2 h + 3 h", "uz": "1) Poyezd: 2 h + 3 h", "ru": "1) Поезд: 2 ч + 3 ч" },
+                  "totalValue": 410,
+                  "segments": [
+                    { "label": { "kaa": "2 × 70 = 140", "uz": "2 × 70 = 140", "ru": "2 × 70 = 140" }, "value": 140, "weight": 14, "tone": "blue" },
+                    { "label": { "kaa": "3 × 90 = 270", "uz": "3 × 90 = 270", "ru": "3 × 90 = 270" }, "value": 270, "weight": 27, "tone": "teal" }
+                  ]
+                },
+                {
+                  "label": { "kaa": "2) Mashina: 320 km", "uz": "2) Mashina: 320 km", "ru": "2) Машина: 320 км" },
+                  "totalValue": 320,
+                  "segments": [
+                    { "label": { "kaa": "3 × 60 = 180", "uz": "3 × 60 = 180", "ru": "3 × 60 = 180" }, "value": 180, "weight": 18, "tone": "blue" },
+                    { "label": { "kaa": "2 h · v₂ = ?", "uz": "2 h · v₂ = ?", "ru": "2 ч · v₂ = ?" }, "value": 140, "weight": 14, "tone": "amber", "unknown": true }
+                  ]
+                }
+              ],
+              "stages": [
+                { "expr": "70 × 2 + 90 × 3", "result": "410" },
+                { "expr": "(320 − 180) ÷ 2", "result": "70" }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1011,6 +1132,21 @@
           },
           "mathData": {
             "identitiesLatex": ["2/3 × 180 = 120"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 120,
+              "t1": 2,
+              "d2": 60,
+              "t2": 2,
+              "progress": 0.5,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
           },
           "interactiveItems": [
             {
@@ -1116,6 +1252,40 @@
               }
             }
           ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "comparison",
+              "title": {
+                "kaa": "240 km: barıw (60 km/h) hám qaytıw (80 km/h)",
+                "uz": "240 km: borish (60 km/h) va qaytish (80 km/h)",
+                "ru": "240 км: туда (60 км/ч) и обратно (80 км/ч)"
+              },
+              "unit": { "kaa": "saat", "uz": "soat", "ru": "ч" },
+              "bars": [
+                {
+                  "label": { "kaa": "Barıw: 240 ÷ 60", "uz": "Borish: 240 ÷ 60", "ru": "Туда: 240 ÷ 60" },
+                  "totalValue": 4,
+                  "segments": [
+                    { "label": { "kaa": "4 saat", "uz": "4 soat", "ru": "4 ч" }, "value": 4, "weight": 4, "tone": "blue" }
+                  ]
+                },
+                {
+                  "label": { "kaa": "Qaytıw: 240 ÷ 80", "uz": "Qaytish: 240 ÷ 80", "ru": "Обратно: 240 ÷ 80" },
+                  "totalValue": 3,
+                  "segments": [
+                    { "label": { "kaa": "3 saat", "uz": "3 soat", "ru": "3 ч" }, "value": 3, "weight": 3, "tone": "teal" }
+                  ]
+                }
+              ],
+              "stages": [
+                { "expr": "240 ÷ 60", "result": "4" },
+                { "expr": "240 ÷ (60 + 20)", "result": "3" },
+                { "expr": "4 − 3", "result": "1" }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "Barıw-qaytıw jolınıń birdey (240 km) ekenine itibar qaratıń.",
             "uz": "Borish va qaytish masofasi bir xil (240 km) ekaniga e’tibor qarating.",
@@ -1160,6 +1330,21 @@
           },
           "mathData": {
             "identitiesLatex": ["S = v₁ × t₁ + v₂ × t₂"]
+          },
+          "model": {
+            "modelId": "MOD-AVG-MOTION",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "average_speed",
+              "unit": "km_h",
+              "d1": 40,
+              "t1": 2,
+              "d2": 30,
+              "t2": 2,
+              "progress": 0.5,
+              "allowModeSwitch": false,
+              "allowPresets": false
+            }
           },
           "interactiveItems": [
             {
