@@ -816,8 +816,9 @@ export function circleMeasureSvg(params = {}, state = {}, locale = "kaa") {
     // Straight track 0..3.5d
     for (let k = 0; k <= 3; k++) {
       const tx = startX + k * dPx;
+      const labelX = k === 3 ? tx - 8 : tx;
       parts.push(`<line x1="${tx}" y1="${baseY - 8}" x2="${tx}" y2="${baseY + 14}" stroke="#64748B" stroke-width="2"/>`);
-      parts.push(`<text x="${tx}" y="${baseY + 32}" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">${k === 0 ? "0" : `${k}d`}</text>`);
+      parts.push(`<text x="${labelX}" y="${baseY + 32}" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">${k === 0 ? "0" : `${k}d`}</text>`);
     }
     const piEndX = startX + circPx;
     parts.push(`<line x1="${startX}" y1="${baseY}" x2="${startX + 3.4 * dPx}" y2="${baseY}" stroke="#94A3B8" stroke-width="3"/>`);
@@ -825,7 +826,7 @@ export function circleMeasureSvg(params = {}, state = {}, locale = "kaa") {
     parts.push(`<line x1="${startX}" y1="${baseY}" x2="${curX.toFixed(1)}" y2="${baseY}" stroke="#D97706" stroke-width="7" stroke-linecap="round"/>`);
     if (prog > 0.96) {
       parts.push(`<line x1="${piEndX.toFixed(1)}" y1="${baseY - 12}" x2="${piEndX.toFixed(1)}" y2="${baseY + 14}" stroke="#0D9488" stroke-width="3"/>`);
-      parts.push(`<text x="${(piEndX + 26).toFixed(1)}" y="${baseY + 32}" text-anchor="middle" font-size="15" font-weight="800" fill="#0D9488">πd ≈ 3,14d</text>`);
+      parts.push(`<text x="${(piEndX + 8).toFixed(1)}" y="${baseY + 32}" text-anchor="start" font-size="15" font-weight="800" fill="#0D9488">πd ≈ 3,14d</text>`);
     }
 
     // Wheel at (curX, wheelCy)

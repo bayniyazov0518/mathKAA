@@ -127,6 +127,19 @@
               "△ = 180°   |   Tórtmúyeshlik = 360°   |   AB ∥ CD"
             ]
           },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "triangle_iso",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "cx": 3,
+              "cy": 4.5
+            }
+          },
           "teacherGuidance": {
             "kaa": "5-klasstaǵı múyeshler temasınan 6-klass quramalı figuralarǵa ótiw kópirin atap ótiń.",
             "uz": "5-sinf burchak qoidalarini 6-sinf murakkab shakllariga bog‘lang.",
@@ -429,6 +442,19 @@
               "Berilgen (∥, =, ⊥, °)  ⇒  Teorema  ⇒  Dálillengen múyesh"
             ]
           },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "straight_vertical",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 62,
+              "beta": 45
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -716,6 +742,18 @@
             "identitiesLatex": [
               "AB ∥ CD  ⇒  68° + ∠MND = 180°"
             ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "parallel_transversal",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 68
+            }
           },
           "revealSteps": [
             {
@@ -1042,6 +1080,81 @@
               "(a) (180° − 40°) ÷ 2 = ?",
               "(b) 180° − 2 × 52° = ?"
             ]
+          },
+          "model": {
+            "modelId": "MOD-TRI-ANGLES",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "angle",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "Teń qaptallı (40°, 70°, 70°)",
+                    "uz": "Teng yonli (40°, 70°, 70°)",
+                    "ru": "Равнобедренный (40°, 70°, 70°)"
+                  },
+                  "visual": {
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        5,
+                        0
+                      ],
+                      [
+                        2.5,
+                        4
+                      ]
+                    ],
+                    "mode": "angle",
+                    "metric": "angle",
+                    "target": 0,
+                    "knownAngles": [
+                      0,
+                      1
+                    ],
+                    "knownSides": [
+                      1,
+                      2
+                    ],
+                    "diagonal": false,
+                    "construction": "none",
+                    "fact": {
+                      "kaa": "AB=AC, ∠B=∠C=70°, ∠A=40°",
+                      "uz": "AB=AC, ∠B=∠C=70°",
+                      "ru": "∠B=∠C=70°, ∠A=40°"
+                    }
+                  },
+                  "stages": [
+                    {
+                      "expr": "180-40",
+                      "expected": "140",
+                      "unit": "°"
+                    },
+                    {
+                      "expr": "140/2",
+                      "expected": "70",
+                      "unit": "°"
+                    }
+                  ],
+                  "instructions": [
+                    {
+                      "kaa": "180° − 40° = 140°",
+                      "uz": "180° − 40° = 140°",
+                      "ru": "180° − 40° = 140°"
+                    },
+                    {
+                      "kaa": "140° ÷ 2 = 70°",
+                      "uz": "140° ÷ 2 = 70°",
+                      "ru": "140° ÷ 2 = 70°"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1509,6 +1622,18 @@
               "∠Q + 118° = 180°"
             ]
           },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "trapezium_iso",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 62
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "a",
@@ -1704,6 +1829,18 @@
               "∠FED = 180° − 160° = 20°"
             ]
           },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "para_rhombus_tri",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 80
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "a",
@@ -1798,6 +1935,18 @@
             "identitiesLatex": [
               "L_3 ∥ L_1 ∥ L_2  ⇒  ∠K = 38° + 47° = 85°"
             ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "parallel_transversal",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 85
+            }
           },
           "revealSteps": [
             {
@@ -1905,6 +2054,19 @@
               "Tórtmúyeshlik = 360°"
             ]
           },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "triangle_iso",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "cx": 3,
+              "cy": 3.6
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1997,6 +2159,35 @@
               "∠N = ∠L",
               "∠LKN = 180° − 112° = 68°"
             ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "quad_playground",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "quad": [
+                [
+                  0.8,
+                  1
+                ],
+                [
+                  5.8,
+                  1
+                ],
+                [
+                  7,
+                  4.4
+                ],
+                [
+                  2,
+                  4.4
+                ]
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -2094,6 +2285,18 @@
               "DA = AE  ⇒  ∠AED = (180° − 30°) ÷ 2"
             ]
           },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "para_rhombus_tri",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 90
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -2168,6 +2371,19 @@
             "identitiesLatex": [
               "∠A + ∠C = 128°  ⇒  ∠C = 128° − 55°"
             ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "triangle_iso",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "cx": 3.6,
+              "cy": 4.3
+            }
           },
           "interactiveItems": [
             {
@@ -2244,6 +2460,83 @@
               "95° + 110° + 85° + x = 360°"
             ]
           },
+          "model": {
+            "modelId": "MOD-QUAD-ANGLES",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "angle",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "Tórtmúyeshlik (95°, 110°, 85°, 70°)",
+                    "uz": "To‘rtburchak (95°, 110°, 85°, ?)",
+                    "ru": "Четырёхугольник (95°, 110°, 85°, ?)"
+                  },
+                  "visual": {
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        6,
+                        0
+                      ],
+                      [
+                        5.4,
+                        3.8
+                      ],
+                      [
+                        1.2,
+                        4.2
+                      ]
+                    ],
+                    "mode": "angle",
+                    "metric": "angle",
+                    "target": 0,
+                    "knownAngles": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "knownSides": [],
+                    "diagonal": false,
+                    "construction": "none",
+                    "fact": {
+                      "kaa": "360° − (95° + 110° + 85°) = 70°",
+                      "uz": "360° − 290° = 70°",
+                      "ru": "360° − 290° = 70°"
+                    }
+                  },
+                  "stages": [
+                    {
+                      "expr": "95+110+85",
+                      "expected": "290",
+                      "unit": "°"
+                    },
+                    {
+                      "expr": "360-290",
+                      "expected": "70",
+                      "unit": "°"
+                    }
+                  ],
+                  "instructions": [
+                    {
+                      "kaa": "Úsh múyeshti qosıń: 290°",
+                      "uz": "Uch burchak yig‘indisi: 290°",
+                      "ru": "Сумма трёх углов: 290°"
+                    },
+                    {
+                      "kaa": "360° − 290° = 70°",
+                      "uz": "360° − 290° = 70°",
+                      "ru": "360° − 290° = 70°"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -2318,6 +2611,18 @@
             "identitiesLatex": [
               "ABCE romb (α = 70°) + △CDE  ⇒  ∠AED = 110° + 60° = ?"
             ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "para_rhombus_tri",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "alpha": 70
+            }
           },
           "interactiveItems": [
             {
@@ -2500,6 +2805,35 @@
             "identitiesLatex": [
               "5-bap: 24 slayd · Geometriya dálilleri tamamlandı!"
             ]
+          },
+          "model": {
+            "modelId": "MOD-GEO-ANGLE-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "quad_playground",
+              "aux": true,
+              "initialStep": 3,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "quad": [
+                [
+                  0.8,
+                  0.8
+                ],
+                [
+                  6.6,
+                  0.9
+                ],
+                [
+                  5.8,
+                  4.6
+                ],
+                [
+                  1.4,
+                  4.1
+                ]
+              ]
+            }
           },
           "teacherGuidance": {
             "kaa": "Oqıwshılardı 5-baptı jetik tamamlagani menen qutlıqlań.",

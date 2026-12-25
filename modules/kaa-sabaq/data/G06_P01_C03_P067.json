@@ -127,6 +127,24 @@
               "A:B = a:b,  B:C = c:d  ⇒  A : B : C"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 2,
+              "b1": 3,
+              "c1": 4,
+              "delta": 180,
+              "title": {
+                "kaa": "Úsh muǵdar: A : B : C = 2 : 3 : 4",
+                "uz": "Uch miqdor: 2 : 3 : 4",
+                "ru": "Три величины: 2 : 3 : 4"
+              }
+            }
+          },
           "teacherGuidance": {
             "kaa": "5-klasstaǵı úsh muǵdar qatnası (p.54) menen baylanıstı esletiń.",
             "uz": "3 hadli nisbatni qisqartirishni eslating.",
@@ -363,6 +381,88 @@
               "A : B = a : b,   B : C = c : d   ⇒   EÚE(b, c)"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Ortaq B ni EÚE arqalı biriktiriw",
+                "uz": "Umumiy B ni birlashtirish",
+                "ru": "Связывание общего B через НОК"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A",
+                    "uz": "A",
+                    "ru": "A"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "2×4 = 8",
+                        "uz": "8",
+                        "ru": "8"
+                      },
+                      "weight": 8,
+                      "tone": "blue"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B (EÚE)",
+                    "uz": "B (EÚE)",
+                    "ru": "B (EÚE)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3×4 = 12",
+                        "uz": "12",
+                        "ru": "12"
+                      },
+                      "weight": 12,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "label": {
+                    "kaa": "C",
+                    "uz": "C",
+                    "ru": "C"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "5×3 = 15",
+                        "uz": "15",
+                        "ru": "15"
+                      },
+                      "weight": 15,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "EÚE(3, 4) = 12",
+                  "result": "8 : 12 : 15"
+                }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "Keste túrinde A / B / C baǵanaların taxtaǵa sızıp kórsetiń.",
             "uz": "Doskada A, B, C ustunlari jadvalini ko‘rsating.",
@@ -415,6 +515,88 @@
             "identitiesLatex": [
               "A : B = 6 : 8,  A : C = 6 : 15  ⇒  A : B : C = 6 : 8 : 15"
             ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "A ortaq: A:B=3:4, A:C=2:5 ⇒ 6:8:15",
+                "uz": "A umumiy: 6 : 8 : 15",
+                "ru": "Общая A: 6 : 8 : 15"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A (6)",
+                    "uz": "A (6)",
+                    "ru": "A (6)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6",
+                        "uz": "6",
+                        "ru": "6"
+                      },
+                      "weight": 6,
+                      "tone": "blue"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B (8)",
+                    "uz": "B (8)",
+                    "ru": "B (8)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "8",
+                        "uz": "8",
+                        "ru": "8"
+                      },
+                      "weight": 8,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "label": {
+                    "kaa": "C (15)",
+                    "uz": "C (15)",
+                    "ru": "C (15)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "15",
+                        "uz": "15",
+                        "ru": "15"
+                      },
+                      "weight": 15,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "EÚE(3, 2) = 6",
+                  "result": "A:B:C = 6:8:15"
+                }
+              ]
+            }
           },
           "revealSteps": [
             {
@@ -527,6 +709,24 @@
             "identitiesLatex": [
               "A:B = 6:4, B:C = 4:5 ⇒ A:B:C = 6:4:5"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 6,
+              "b1": 4,
+              "c1": 5,
+              "delta": 150,
+              "title": {
+                "kaa": "A:B = 3:2, B:C = 4:5 ⇒ 6 : 4 : 5",
+                "uz": "A:B:C = 6 : 4 : 5",
+                "ru": "A:B:C = 6 : 4 : 5"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -730,6 +930,24 @@
               "1 bólek = 10 kg ⇒ Cement = 30 kg"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 3,
+              "b1": 6,
+              "c1": 8,
+              "delta": 170,
+              "title": {
+                "kaa": "Beton qospası 3:6:8 = 170 kg (Cement = 30 kg)",
+                "uz": "Beton 3:6:8 = 170 kg",
+                "ru": "Бетон 3:6:8 = 170 кг"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -804,6 +1022,24 @@
             "identitiesLatex": [
               "A : B = 2 : 3,  B : C = 3 : 4  ⇒  A : B : C = 2 : 3 : 4"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 2,
+              "b1": 3,
+              "c1": 4,
+              "delta": 90,
+              "title": {
+                "kaa": "Bólshekten úsh qatnas: A:B:C = 2 : 3 : 4",
+                "uz": "Kasrdan 2 : 3 : 4",
+                "ru": "Отношение 2 : 3 : 4"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1005,6 +1241,88 @@
               "Y = 6 × 8 = 48 sm²"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Figuralar: (10 − 3) bólek = 56 ⇒ Y = 48 sm²",
+                "uz": "Shakllar: Y = 48 sm²",
+                "ru": "Фигуры: Y = 48 см²"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "x",
+                  "label": {
+                    "kaa": "X (10)",
+                    "uz": "X (10)",
+                    "ru": "X (10)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "10 bólek = 80",
+                        "uz": "10 qism = 80",
+                        "ru": "10 ч. = 80"
+                      },
+                      "weight": 10,
+                      "tone": "blue"
+                    }
+                  ]
+                },
+                {
+                  "id": "y",
+                  "label": {
+                    "kaa": "Y (6)",
+                    "uz": "Y (6)",
+                    "ru": "Y (6)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6 bólek = 48",
+                        "uz": "6 qism = 48",
+                        "ru": "6 ч. = 48"
+                      },
+                      "weight": 6,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "z",
+                  "label": {
+                    "kaa": "Z (3)",
+                    "uz": "Z (3)",
+                    "ru": "Z (3)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 bólek = 24",
+                        "uz": "3 qism = 24",
+                        "ru": "3 ч. = 24"
+                      },
+                      "weight": 3,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "56 ÷ 7 = 8",
+                  "result": "6 × 8 = 48 sm²"
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1081,6 +1399,88 @@
               "14 bólek = 42 ⇒ 1 bólek = 3",
               "A = 15 × 3 = 45"
             ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Úsh sebet alma: A:B:C = 15:12:14",
+                "uz": "Uch savat olma: 15:12:14",
+                "ru": "Три корзины: 15:12:14"
+              },
+              "unit": {
+                "kaa": "kg",
+                "uz": "kg",
+                "ru": "кг"
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A (15)",
+                    "uz": "A (15)",
+                    "ru": "A (15)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "45 kg",
+                        "uz": "45 kg",
+                        "ru": "45 кг"
+                      },
+                      "weight": 15,
+                      "tone": "blue"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B (12)",
+                    "uz": "B (12)",
+                    "ru": "B (12)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "36 kg",
+                        "uz": "36 kg",
+                        "ru": "36 кг"
+                      },
+                      "weight": 12,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "label": {
+                    "kaa": "C (14)",
+                    "uz": "C (14)",
+                    "ru": "C (14)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "42 kg",
+                        "uz": "42 kg",
+                        "ru": "42 кг"
+                      },
+                      "weight": 14,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "42 ÷ 14 = 3",
+                  "result": "A = 15 × 3 = 45 kg"
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1159,6 +1559,24 @@
               "5 × 20 = 100"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 5,
+              "b1": 4,
+              "c1": 4,
+              "delta": 260,
+              "title": {
+                "kaa": "260 ÷ 13 = 20 ⇒ 5×20 = 100",
+                "uz": "260 ÷ 13 = 20 ⇒ 100",
+                "ru": "260 ÷ 13 = 20 ⇒ 100"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1236,6 +1654,24 @@
               "Jámi = 33 × 3 = 99 km"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 15,
+              "b1": 10,
+              "c1": 8,
+              "delta": 99,
+              "title": {
+                "kaa": "Joldıń úsh bólegi: 15 : 10 : 8 = 99 km",
+                "uz": "Yo‘l: 15 : 10 : 8 = 99 km",
+                "ru": "Дорога: 15 : 10 : 8 = 99 км"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1310,6 +1746,24 @@
             "identitiesLatex": [
               "A:C = 4:6, B:C = 5:6 ⇒ A:B:C = 4:5:6"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 4,
+              "b1": 5,
+              "c1": 6,
+              "delta": 150,
+              "title": {
+                "kaa": "C ortaq: A:C=2:3, B:C=5:6 ⇒ 4:5:6",
+                "uz": "C umumiy: 4:5:6",
+                "ru": "Общая C: 4:5:6"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1404,6 +1858,24 @@
               "4 × 20° = 80°"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 2,
+              "b1": 3,
+              "c1": 4,
+              "delta": 180,
+              "title": {
+                "kaa": "Múyeshler 2:3:4 ⇒ 9 bólek = 180°",
+                "uz": "Burchaklar 2:3:4 = 180°",
+                "ru": "Углы 2:3:4 = 180°"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1478,6 +1950,24 @@
             "identitiesLatex": [
               "A:B = 2:3, B:C = 4:5  ⇒  8:12:15 (≠ 2:7:5)"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 8,
+              "b1": 12,
+              "c1": 15,
+              "delta": 350,
+              "title": {
+                "kaa": "Qáte analizi: 8 : 12 : 15 (≠ 2:7:5)",
+                "uz": "Xato: 8 : 12 : 15",
+                "ru": "Ошибка: 8 : 12 : 15"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1572,6 +2062,24 @@
               "29 bólek = 290 ⇒ B = 6 × 10 = 60"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 8,
+              "b1": 6,
+              "c1": 15,
+              "delta": 290,
+              "title": {
+                "kaa": "8 : 6 : 15 = 290 ⇒ B = 60",
+                "uz": "8 : 6 : 15 = 290 ⇒ B = 60",
+                "ru": "8 : 6 : 15 = 290 ⇒ B = 60"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1646,6 +2154,24 @@
             "identitiesLatex": [
               "18 : 27 : 36 = 2 : 3 : 4"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 2,
+              "b1": 3,
+              "c1": 4,
+              "delta": 81,
+              "title": {
+                "kaa": "18 : 27 : 36 = 2 : 3 : 4",
+                "uz": "18 : 27 : 36 = 2 : 3 : 4",
+                "ru": "18 : 27 : 36 = 2 : 3 : 4"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1790,6 +2316,24 @@
             "identitiesLatex": [
               "A : B : C  —  EÚE ortaq kópiri"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 6,
+              "b1": 8,
+              "c1": 15,
+              "delta": 290,
+              "title": {
+                "kaa": "3.3 juwmaǵı: A : B : C",
+                "uz": "3.3 xulosa: A : B : C",
+                "ru": "Итог 3.3: A : B : C"
+              }
+            }
           },
           "teacherGuidance": {
             "kaa": "Keyingi P072 sabaǵına úzliksiz ótiwdi tayarlań.",

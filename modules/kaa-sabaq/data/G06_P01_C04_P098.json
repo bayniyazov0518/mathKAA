@@ -128,6 +128,24 @@
               "B_aldınǵı = B_keyingi"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "4.3: Izbe-iz payızlar (+20%, −20%)",
+                "uz": "4.3: Ketma-ket foizlar (+20%, −20%)",
+                "ru": "4.3: Последовательные проценты"
+              },
+              "a": 100000,
+              "b": 96000,
+              "p1": 20,
+              "p2": -20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "teacherGuidance": {
             "kaa": "Bul sabaqta bir neshe qádemli real máseleler kesindili barlar hám MOD-PERC-CHANGE járdeminde sheshiletuǵının aytıp ótiń.",
             "uz": "Bu darsda modellar hamda kesma usulidan foydalanamiz.",
@@ -181,6 +199,24 @@
               "100 000 × 1,20 = 120 000",
               "120 000 × 0,80 = 96 000"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "+20% hám −20% = 96 000 sum (−4%)",
+                "uz": "+20% va −20% = 96 000 so‘m",
+                "ru": "+20% и −20% = 96 000 сум"
+              },
+              "a": 100000,
+              "b": 96000,
+              "p1": 20,
+              "p2": -20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "teacherGuidance": {
             "kaa": "Oqıwshılardan áwele boljaw sorań: kóbisi «100 000 qaladı» dep oylaydı.",
@@ -336,6 +372,24 @@
               "A_2 = A_0 × (1 ± p_1/100) × (1 ± p_2/100)"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "Faktorlar: (1 ± p₁/100)(1 ± p₂/100)",
+                "uz": "Ko‘paytuvchilar formulasi",
+                "ru": "Формула множителей"
+              },
+              "a": 250000,
+              "b": 180000,
+              "p1": -10,
+              "p2": -20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "revealSteps": [
             {
               "stepId": "r1",
@@ -418,6 +472,24 @@
               "250 000 × 0,90 = 225 000",
               "225 000 × 0,80 = 180 000"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "Qos shegirme (−10%, −20%): 180 000",
+                "uz": "Qo‘sh chegirma: 180 000",
+                "ru": "Двойная скидка: 180 000"
+              },
+              "a": 250000,
+              "b": 180000,
+              "p1": -10,
+              "p2": -20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "interactiveItems": [
             {
@@ -725,6 +797,23 @@
               "30 000 ÷ 0,60 = 50 000"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "reverse_dec",
+              "title": {
+                "kaa": "0,80 × 0,75 = 0,60 ⇒ 30 000 ÷ 0,60 = 50 000",
+                "uz": "30 000 ÷ 0,60 = 50 000",
+                "ru": "30 000 ÷ 0,60 = 50 000"
+              },
+              "a": 50000,
+              "b": 30000,
+              "p1": 40,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -800,6 +889,24 @@
               "100% − 20% − 25% = 55% (QÁTE)",
               "80% × 75% = 60% (DURÍS)"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "«Qaldıqtıń 25% i»: 80% × 75% = 60%",
+                "uz": "«Qoldiqning 25% i» = 60%",
+                "ru": "25% остатка: 60%"
+              },
+              "a": 100,
+              "b": 60,
+              "p1": -20,
+              "p2": -25,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "interactiveItems": [
             {
@@ -1320,6 +1427,87 @@
               "ΔA = 120 − 70 = 50"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Turaqlı B = 280: A₀ = 70 → A₁ = 120",
+                "uz": "O‘zgarmas B = 280: 70 → 120",
+                "ru": "Пост. B = 280: 70 → 120"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "old",
+                  "label": {
+                    "kaa": "Aldın (350)",
+                    "uz": "Oldin (350)",
+                    "ru": "Было (350)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "B (80%): 280",
+                        "uz": "B: 280",
+                        "ru": "B: 280"
+                      },
+                      "weight": 28,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "A₀: 70",
+                        "uz": "A₀: 70",
+                        "ru": "A₀: 70"
+                      },
+                      "weight": 7,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "new",
+                  "label": {
+                    "kaa": "Keyin (400)",
+                    "uz": "Keyin (400)",
+                    "ru": "Стало (400)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "B (70%): 280",
+                        "uz": "B: 280",
+                        "ru": "B: 280"
+                      },
+                      "weight": 28,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "A₁: 120",
+                        "uz": "A₁: 120",
+                        "ru": "A₁: 120"
+                      },
+                      "weight": 12,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "280÷0,8=350; 280÷0,7=400",
+                  "result": "400 − 350 = +50"
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1497,6 +1685,24 @@
               "400 000 × 0,75 = 300 000",
               "400 000 × 0,85 × 0,90 = 306 000"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "Akciya salıstırması: 300 000 vs 306 000",
+                "uz": "Aksiya: 300 000 vs 306 000",
+                "ru": "Сравнение: 300 000 и 306 000"
+              },
+              "a": 400000,
+              "b": 306000,
+              "p1": -15,
+              "p2": -10,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "interactiveItems": [
             {
@@ -1678,6 +1884,23 @@
               "(70 + 35) / (350 + 35) = 105 / 385 ≈ 27,27% ≠ 30%"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "pct_change",
+              "title": {
+                "kaa": "Jámi de ósetti: 105 / 385 ≈ 27,27% ≠ 30%",
+                "uz": "Jami ham oshdi: 27,27% ≠ 30%",
+                "ru": "Целое тоже изменилось: ≈ 27,27%"
+              },
+              "a": 350,
+              "b": 385,
+              "p1": 10,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1769,6 +1992,24 @@
             "identitiesLatex": [
               "100  →(+25%)  125  →(−20%)  ?"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "+25% hám −20% ⇒ 100%",
+                "uz": "+25% va −20% ⇒ 100%",
+                "ru": "+25% и −20% ⇒ 100%"
+              },
+              "a": 100,
+              "b": 100,
+              "p1": 25,
+              "p2": -20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "interactiveItems": [
             {
@@ -1865,6 +2106,24 @@
               "x × 0,70 × 0,50 = 70  ⇒  x × 0,35 = 70"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "x × 0,70 × 0,50 = 70 ⇒ x = 200",
+                "uz": "x × 0,35 = 70 ⇒ x = 200",
+                "ru": "x × 0,35 = 70 ⇒ x = 200"
+              },
+              "a": 200,
+              "b": 70,
+              "p1": -30,
+              "p2": -50,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1942,6 +2201,87 @@
               "100 − 80 = 20"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Shaxmat–Shashka: B = 60 turaqlı (+20)",
+                "uz": "Shaxmat–Shashka: +20",
+                "ru": "Шахматы–Шашки: +20"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "old",
+                  "label": {
+                    "kaa": "Aldın (80)",
+                    "uz": "Oldin (80)",
+                    "ru": "Было (80)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Shashka: 60",
+                        "uz": "Shashka: 60",
+                        "ru": "Шашки: 60"
+                      },
+                      "weight": 60,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "20",
+                        "uz": "20",
+                        "ru": "20"
+                      },
+                      "weight": 20,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "new",
+                  "label": {
+                    "kaa": "Keyin (100)",
+                    "uz": "Keyin (100)",
+                    "ru": "Стало (100)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Shashka: 60",
+                        "uz": "Shashka: 60",
+                        "ru": "Шашки: 60"
+                      },
+                      "weight": 60,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "40",
+                        "uz": "40",
+                        "ru": "40"
+                      },
+                      "weight": 40,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "60÷0,75=80; 60÷0,60=100",
+                  "result": "100 − 80 = +20"
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -2016,6 +2356,23 @@
             "identitiesLatex": [
               "100% − 12,5% = 87,5% = 7/8 = 140 000"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "reverse_dec",
+              "title": {
+                "kaa": "87,5% = 140 000 ⇒ 100% = 160 000",
+                "uz": "87,5% = 140 000 ⇒ 160 000",
+                "ru": "87,5% = 140 000 ⇒ 160 000"
+              },
+              "a": 160000,
+              "b": 140000,
+              "p1": 12.5,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "interactiveItems": [
             {
@@ -2179,6 +2536,24 @@
               "1,10 × 1,20 = 1,32  ⇒  +?%"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "1,10 × 1,20 = 1,32 (+32%)",
+                "uz": "1,10 × 1,20 = 1,32 (+32%)",
+                "ru": "1,10 × 1,20 = 1,32 (+32%)"
+              },
+              "a": 100,
+              "b": 132,
+              "p1": 10,
+              "p2": 20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -2301,6 +2676,41 @@
               "? × 1,12 = ?"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERCENT-FINANCE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "receipt",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "Shegirme (−20%) + 12% QQS",
+                    "uz": "Chegirma (−20%) + 12% QQS",
+                    "ru": "Скидка −20% + НДС 12%"
+                  },
+                  "visual": {
+                    "mode": "tax",
+                    "total": 240000,
+                    "rate": 12,
+                    "unit": "sum"
+                  },
+                  "stages": [
+                    {
+                      "expr": "300000*0.80",
+                      "expected": "240000",
+                      "unit": "sum"
+                    },
+                    {
+                      "expr": "240000*1.12",
+                      "expected": "268800",
+                      "unit": "sum"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "a",
@@ -2412,6 +2822,24 @@
             "identitiesLatex": [
               "4-bap: 3 sabaq · 66 slayd tamamlandı!"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "successive",
+              "title": {
+                "kaa": "4-bap juwmaǵı: Payızlar tamamlandı!",
+                "uz": "4-bob xulosa: Foizlar yakunlandi!",
+                "ru": "Итог главы IV: Проценты!"
+              },
+              "a": 1000,
+              "b": 1080,
+              "p1": 20,
+              "p2": -10,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
           },
           "teacherGuidance": {
             "kaa": "Oqıwshılardı 4-baptı jetik tamamlagani menen qutlıqlań.",

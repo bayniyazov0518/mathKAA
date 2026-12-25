@@ -127,6 +127,37 @@
               "p% = A  ⇒  1% = A ÷ p  ⇒  100% = (A ÷ p) × 100"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERCENT-AMOUNT",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "bar",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "p% = A ⇒ 100%",
+                    "uz": "p% = A ⇒ 100%",
+                    "ru": "p% = A ⇒ 100%"
+                  },
+                  "visual": {
+                    "total": 240000,
+                    "rate": 35,
+                    "part": 84000,
+                    "mode": "ratio",
+                    "unit": "sum"
+                  },
+                  "stages": [
+                    {
+                      "expr": "84000/35*100",
+                      "expected": "240000",
+                      "unit": "sum"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "5-klasstaǵı «sanınıń payızın tabıw» menen búgingi keri másele arasındaǵı ayırmashılıqtı atap ótiń.",
             "uz": "5-sinfdagi to‘g‘ri masala bilan bugungi teskari masalani solishtiring.",
@@ -529,6 +560,23 @@
               "X = (A ÷ p) × 100 = A ÷ (p/100)"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "reverse_inc",
+              "title": {
+                "kaa": "Birlik (1%) usılı: A ÷ (p/100)",
+                "uz": "Birlik (1%) usuli: A ÷ (p/100)",
+                "ru": "Метод 1%: A ÷ (p/100)"
+              },
+              "a": 100,
+              "b": 112,
+              "p1": 12,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "revealSteps": [
             {
               "stepId": "st1",
@@ -611,6 +659,42 @@
               "1% = 84 000 ÷ 35 = 2 400",
               "100% = 2 400 × 100 = 240 000"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERCENT-AMOUNT",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "bar",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "35% = 84 000 ⇒ 100% = 240 000",
+                    "uz": "35% = 84 000 ⇒ 240 000",
+                    "ru": "35% = 84 000 ⇒ 240 000"
+                  },
+                  "visual": {
+                    "total": 240000,
+                    "rate": 35,
+                    "part": 84000,
+                    "mode": "ratio",
+                    "unit": "sum"
+                  },
+                  "stages": [
+                    {
+                      "expr": "84000/35",
+                      "expected": "2400",
+                      "unit": "sum"
+                    },
+                    {
+                      "expr": "2400*100",
+                      "expected": "240000",
+                      "unit": "sum"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1020,6 +1104,23 @@
               "100% = 120 000,   12% = 14 400"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "reverse_inc",
+              "title": {
+                "kaa": "Chek: 112% = 134 400 ⇒ 100% = 120 000",
+                "uz": "Chek: 112% = 134 400 ⇒ 120 000",
+                "ru": "Чек: 112% = 134 400 ⇒ 120 000"
+              },
+              "a": 120000,
+              "b": 134400,
+              "p1": 12,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1202,6 +1303,23 @@
               "184 000 ÷ 0,80 = 230 000"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "reverse_dec",
+              "title": {
+                "kaa": "Qáte analizi: 184 000 ÷ 0,80 = 230 000",
+                "uz": "Xato: 184 000 ÷ 0,80 = 230 000",
+                "ru": "Ошибка: 184 000 ÷ 0,80 = 230 000"
+              },
+              "a": 230000,
+              "b": 184000,
+              "p1": 20,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1294,6 +1412,37 @@
               "(a) 12% = 18 kg",
               "(b) 85% = 170 000"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERCENT-AMOUNT",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "bar",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "(a) 12% = 18 kg ⇒ 150 kg",
+                    "uz": "(a) 12% = 18 kg ⇒ 150 kg",
+                    "ru": "(а) 12% = 18 кг ⇒ 150 кг"
+                  },
+                  "visual": {
+                    "total": 150,
+                    "rate": 12,
+                    "part": 18,
+                    "mode": "ratio",
+                    "unit": "kg"
+                  },
+                  "stages": [
+                    {
+                      "expr": "18/12*100",
+                      "expected": "150",
+                      "unit": "kg"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1390,6 +1539,23 @@
               "125% = 350  ⇒  100% = 350 ÷ 1,25 = 280"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERC-CHANGE",
+            "version": "1.0.0",
+            "initialParams": {
+              "mode": "reverse_inc",
+              "title": {
+                "kaa": "125% = 350 ⇒ 100% = 280",
+                "uz": "125% = 350 ⇒ 100% = 280",
+                "ru": "125% = 350 ⇒ 100% = 280"
+              },
+              "a": 280,
+              "b": 350,
+              "p1": 25,
+              "allowModeSwitch": false,
+              "allowCustomInputs": true
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1465,6 +1631,40 @@
               "8% = 6  ⇒  100% = 75",
               "32% = 4 × 8% = 4 × 6 = 24"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERCENT-GRID",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "grid",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "8% = 6 ⇒ 32% = 24 (Pútin = 75)",
+                    "uz": "8% = 6 ⇒ 32% = 24",
+                    "ru": "8% = 6 ⇒ 32% = 24"
+                  },
+                  "visual": {
+                    "n": 8,
+                    "d": 100,
+                    "mode": "frac_to_pct"
+                  },
+                  "stages": [
+                    {
+                      "expr": "6/8*100",
+                      "expected": "75",
+                      "unit": ""
+                    },
+                    {
+                      "expr": "75*32/100",
+                      "expected": "24",
+                      "unit": ""
+                    }
+                  ]
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1624,6 +1824,37 @@
               "40% = 64  ⇒  100% = ?"
             ]
           },
+          "model": {
+            "modelId": "MOD-PERCENT-AMOUNT",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "bar",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "40% = 64 ⇒ 100% = 160",
+                    "uz": "40% = 64 ⇒ 100% = 160",
+                    "ru": "40% = 64 ⇒ 100% = 160"
+                  },
+                  "visual": {
+                    "total": 160,
+                    "rate": 40,
+                    "part": 64,
+                    "mode": "ratio",
+                    "unit": ""
+                  },
+                  "stages": [
+                    {
+                      "expr": "64/40*100",
+                      "expected": "160",
+                      "unit": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1761,6 +1992,41 @@
             "identitiesLatex": [
               "100% = (A ÷ p) × 100"
             ]
+          },
+          "model": {
+            "modelId": "MOD-PERCENT-FINANCE",
+            "version": "1.0.0",
+            "initialParams": {
+              "kind": "receipt",
+              "quiz": false,
+              "cases": [
+                {
+                  "label": {
+                    "kaa": "4.1 juwmaǵı: Bólegine qaray pútin",
+                    "uz": "4.1 xulosa: Qismga ko‘ra butun",
+                    "ru": "Итог 4.1: Целое по проценту"
+                  },
+                  "visual": {
+                    "mode": "tax",
+                    "total": 120000,
+                    "rate": 12,
+                    "unit": "sum"
+                  },
+                  "stages": [
+                    {
+                      "expr": "120000*0.12",
+                      "expected": "14400",
+                      "unit": "sum"
+                    },
+                    {
+                      "expr": "120000+14400",
+                      "expected": "134400",
+                      "unit": "sum"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           "teacherGuidance": {
             "kaa": "Oqıwshılardan úsh tiykarǵı qaǵıydanı qısqasha qaytalap beriwin sorań.",
