@@ -2427,3 +2427,70 @@ dialog#kaasabaqModal .module-resource-meta small {
   pointer-events: auto;
   cursor: crosshair;
 }
+
+/* G05-P01 Universal Responsive Support for ch07 / word-bar / modular SVGs */
+#kaasabaqPlayerOverlay .model,
+#kaasabaqPlayerOverlay .ch07-model {
+  max-width: 100%;
+  min-width: 0;
+}
+
+#kaasabaqPlayerOverlay .ch07-visual,
+#kaasabaqPlayerOverlay .g6-speed-svg,
+#kaasabaqPlayerOverlay .g6-alg-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#kaasabaqPlayerOverlay .ch07-visual svg,
+#kaasabaqPlayerOverlay .model svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#kaasabaqPlayerOverlay .ch07-visual svg {
+  width: 100%;
+}
+
+#kaasabaqPlayerOverlay .ch07-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+#kaasabaqPlayerOverlay .ch07-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+#kaasabaqPlayerOverlay .ch07-ledger-step {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--fg);
+}
+
+#kaasabaqPlayerOverlay .g6-alg-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+#kaasabaqPlayerOverlay .g6-alg-table th,
+#kaasabaqPlayerOverlay .g6-alg-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}

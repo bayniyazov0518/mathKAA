@@ -99,6 +99,16 @@
             "kaa": "Modeldi baqlaydı, juwaptı tańlaydı hám sheshimdi tekseredi.",
             "uz": "Modelni kuzatadi, javobni tanlaydi va yechimni tekshiradi.",
             "ru": "Наблюдает за моделью, выбирает ответ и проверяет решение."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 2,
+              "d1": 5,
+              "n2": 9,
+              "d2": 5
+            }
           }
         },
         {
@@ -462,7 +472,17 @@
               "expectedAnswer": 2,
               "mathExpression": "15/7 × 3/5"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 5,
+              "d1": 6,
+              "n2": 9,
+              "d2": 5
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P075-S05",
@@ -505,6 +525,16 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 12,
+              "d1": 5,
+              "n2": 2,
+              "d2": 3
+            }
           }
         }
       ]
@@ -593,6 +623,16 @@
             "kaa": "Modeldi baqlaydı, juwaptı tańlaydı hám sheshimdi tekseredi.",
             "uz": "Modelni kuzatadi, javobni tanlaydi va yechimni tekshiradi.",
             "ru": "Наблюдает за моделью, выбирает ответ и проверяет решение."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 9,
+              "d1": 8,
+              "n2": 2,
+              "d2": 3
+            }
           }
         },
         {
@@ -882,7 +922,17 @@
                 "ru": "Перемножьте числители и знаменатели отдельно."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 9,
+              "d1": 8,
+              "n2": 2,
+              "d2": 3
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S05",
@@ -1114,7 +1164,17 @@
               "expectedAnswer": 0,
               "mathExpression": "3/4 × 2/3"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 3,
+              "d1": 4,
+              "n2": 2,
+              "d2": 3
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S07",
@@ -1243,7 +1303,17 @@
               "expectedAnswer": 0,
               "mathExpression": "24/5 × 1/2"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 4,
+              "d1": 5,
+              "n2": 5,
+              "d2": 4
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S08",
@@ -1372,7 +1442,17 @@
               "expectedAnswer": 0,
               "mathExpression": "4/4 × 3/3"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 7,
+              "d1": 2,
+              "n2": 3,
+              "d2": 2
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S09",
@@ -1525,7 +1605,98 @@
               ],
               "expectedAnswer": 2
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "comparison",
+              "title": {
+                "kaa": "Úsh kóbeyme toplamın salıstırıw",
+                "uz": "Uch ko‘paytma to‘plamini solishtirish",
+                "ru": "Сравнение трёх наборов произведений"
+              },
+              "unit": {
+                "kaa": "bólek",
+                "uz": "qism",
+                "ru": "часть"
+              },
+              "bars": [
+                {
+                  "id": "s1",
+                  "label": {
+                    "kaa": "1-toplam (< 1)",
+                    "uz": "1-to‘plam (< 1)",
+                    "ru": "1-й набор (< 1)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "2/15 · 3/16 · 1/2",
+                        "uz": "2/15 · 3/16 · 1/2",
+                        "ru": "2/15 · 3/16 · 1/2"
+                      },
+                      "weight": 1,
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "label": {
+                    "kaa": "2-toplam (<1, =1, >1)",
+                    "uz": "2-to‘plam (<1, =1, >1)",
+                    "ru": "2-й набор"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "5/8 (<1)",
+                        "uz": "5/8 (<1)",
+                        "ru": "5/8 (<1)"
+                      },
+                      "weight": 1,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "1 (=1)",
+                        "uz": "1 (=1)",
+                        "ru": "1 (=1)"
+                      },
+                      "weight": 1,
+                      "tone": "amber"
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "label": {
+                    "kaa": "3-toplam (>= 1)",
+                    "uz": "3-to‘plam (>= 1)",
+                    "ru": "3-й набор (>= 1)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3/2 · 21/4 · 1",
+                        "uz": "3/2 · 21/4 · 1",
+                        "ru": "3/2 · 21/4 · 1"
+                      },
+                      "weight": 2,
+                      "tone": "blue"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "a × b < 1",
+                  "result": "≥ 1"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S10",
@@ -1654,7 +1825,17 @@
               "expectedAnswer": 1,
               "mathExpression": "18/7 × 21/4"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 12,
+              "d1": 5,
+              "n2": 3,
+              "d2": 4
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S11",
@@ -1783,7 +1964,17 @@
               "expectedAnswer": 1,
               "mathExpression": "17/6 × 2/9"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 9,
+              "d1": 8,
+              "n2": 2,
+              "d2": 3
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S12",
@@ -1912,7 +2103,15 @@
               "expectedAnswer": 1,
               "mathExpression": "16/5 × 3/8"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 16,
+              "denominator": 5
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S13",
@@ -2069,7 +2268,17 @@
               "expectedAnswer": 2,
               "mathExpression": "8/3 × 12/7"
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 8,
+              "d1": 5,
+              "n2": 5,
+              "d2": 4
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P076-S14",
@@ -2112,6 +2321,16 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "n1": 8,
+              "d1": 3,
+              "n2": 12,
+              "d2": 7
+            }
           }
         }
       ]
@@ -2200,6 +2419,23 @@
             "kaa": "Modeldi baqlaydı, juwaptı tańlaydı hám sheshimdi tekseredi.",
             "uz": "Modelni kuzatadi, javobni tanlaydi va yechimni tekshiradi.",
             "ru": "Наблюдает за моделью, выбирает ответ и проверяет решение."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-MIXED",
+            "version": "1.0.0",
+            "initialParams": {
+              "operation": "multiply_int",
+              "a": {
+                "whole": 5,
+                "numerator": 1,
+                "denominator": 3
+              },
+              "b": {
+                "whole": 6,
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
           }
         },
         {
@@ -3063,7 +3299,24 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-MIXED",
+            "version": "1.0.0",
+            "initialParams": {
+              "operation": "multiply_int",
+              "a": {
+                "whole": 5,
+                "numerator": 1,
+                "denominator": 3
+              },
+              "b": {
+                "whole": 6,
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P079-S10",
@@ -3156,7 +3409,24 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-MIXED",
+            "version": "1.0.0",
+            "initialParams": {
+              "operation": "multiply_int",
+              "a": {
+                "whole": 4,
+                "numerator": 2,
+                "denominator": 5
+              },
+              "b": {
+                "whole": 10,
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P079-S11",
@@ -3249,7 +3519,24 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-MIXED",
+            "version": "1.0.0",
+            "initialParams": {
+              "operation": "multiply_int",
+              "a": {
+                "whole": 2,
+                "numerator": 1,
+                "denominator": 2
+              },
+              "b": {
+                "whole": 4,
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P079-S12",
@@ -4221,7 +4508,62 @@
                 "ru": "Используйте цену за 1 кг из своего издания."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "3 1/2 kg konfet bahası (1 kg = 60 000 sum)",
+                "uz": "3 1/2 kg konfet narxi",
+                "ru": "Цена 3 1/2 кг конфет"
+              },
+              "unit": {
+                "kaa": "sum",
+                "uz": "so‘m",
+                "ru": "сум"
+              },
+              "bars": [
+                {
+                  "id": "kg",
+                  "label": {
+                    "kaa": "3 1/2 kg",
+                    "uz": "3 1/2 kg",
+                    "ru": "3 1/2 кг"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 × 60 000 = 180 000",
+                        "uz": "3 × 60 000 = 180 000",
+                        "ru": "3 × 60 000 = 180 000"
+                      },
+                      "weight": 3,
+                      "tone": "blue",
+                      "value": 180000
+                    },
+                    {
+                      "label": {
+                        "kaa": "1/2 × 60 000 = 30 000",
+                        "uz": "1/2 × 60 000 = 30 000",
+                        "ru": "1/2 × 60 000 = 30 000"
+                      },
+                      "weight": 0.5,
+                      "tone": "teal",
+                      "value": 30000
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "3 × 60 000 + 30 000",
+                  "result": "210 000"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P079-S21",
@@ -4264,6 +4606,23 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-MIXED",
+            "version": "1.0.0",
+            "initialParams": {
+              "operation": "multiply_int",
+              "a": {
+                "whole": 3,
+                "numerator": 1,
+                "denominator": 2
+              },
+              "b": {
+                "whole": 4,
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
           }
         }
       ]
@@ -4352,6 +4711,16 @@
             "kaa": "Modeldi baqlaydı, juwaptı tańlaydı hám sheshimdi tekseredi.",
             "uz": "Modelni kuzatadi, javobni tanlaydi va yechimni tekshiradi.",
             "ru": "Наблюдает за моделью, выбирает ответ и проверяет решение."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 1,
+              "denominator": 3,
+              "remainderNumerator": 1,
+              "remainderDenominator": 2
+            }
           }
         },
         {
@@ -4601,6 +4970,16 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 2,
+              "denominator": 5,
+              "remainderNumerator": 1,
+              "remainderDenominator": 3
+            }
           }
         }
       ]
@@ -4689,6 +5068,16 @@
             "kaa": "Modeldi baqlaydı, juwaptı tańlaydı hám sheshimdi tekseredi.",
             "uz": "Modelni kuzatadi, javobni tanlaydi va yechimni tekshiradi.",
             "ru": "Наблюдает за моделью, выбирает ответ и проверяет решение."
+          },
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 3,
+              "denominator": 7,
+              "remainderNumerator": 1,
+              "remainderDenominator": 4
+            }
           }
         },
         {
@@ -5248,7 +5637,17 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 3,
+              "denominator": 7,
+              "remainderNumerator": 1,
+              "remainderDenominator": 4
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S07",
@@ -5341,7 +5740,97 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "1 701 oqıwshınıń 3/7 si ul balalar (= 9 × muǵallim)",
+                "uz": "1 701 o‘quvchining 3/7 qismi o‘g‘il bolalar",
+                "ru": "3/7 от 1 701 учеников — мальчики"
+              },
+              "unit": {
+                "kaa": "adam",
+                "uz": "kishi",
+                "ru": "чел."
+              },
+              "bars": [
+                {
+                  "id": "boys",
+                  "label": {
+                    "kaa": "Ul balalar: 729",
+                    "uz": "O‘g‘il bolalar: 729",
+                    "ru": "Мальчики: 729"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 bólek (729)",
+                        "uz": "3 qism (729)",
+                        "ru": "3 части (729)"
+                      },
+                      "weight": 3,
+                      "tone": "blue",
+                      "value": 729
+                    }
+                  ]
+                },
+                {
+                  "id": "girls",
+                  "label": {
+                    "kaa": "Qız balalar: 972",
+                    "uz": "Qizlar: 972",
+                    "ru": "Девочки: 972"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "4 bólek (972)",
+                        "uz": "4 qism (972)",
+                        "ru": "4 части (972)"
+                      },
+                      "weight": 4,
+                      "tone": "teal",
+                      "value": 972
+                    }
+                  ]
+                },
+                {
+                  "id": "teach",
+                  "label": {
+                    "kaa": "Muǵallimler (729 ÷ 9)",
+                    "uz": "O‘qituvchilar",
+                    "ru": "Учителя"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "81",
+                        "uz": "81",
+                        "ru": "81"
+                      },
+                      "weight": 0.5,
+                      "tone": "amber",
+                      "value": 81,
+                      "unknown": true
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "1701 × 3/7",
+                  "result": "729"
+                },
+                {
+                  "expr": "729 ÷ 9",
+                  "result": "81"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S08",
@@ -5590,7 +6079,73 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Modullar bólistiriliwi (Aq − Jasıl = 36 = 3 bólek)",
+                "uz": "Modullar taqsimoti",
+                "ru": "Распределение модулей"
+              },
+              "unit": {
+                "kaa": "modul",
+                "uz": "modul",
+                "ru": "модуль"
+              },
+              "bars": [
+                {
+                  "id": "tot",
+                  "label": {
+                    "kaa": "12 bólek = 144",
+                    "uz": "12 qism = 144",
+                    "ru": "12 частей = 144"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Qızıl: 3",
+                        "uz": "Qizil: 3",
+                        "ru": "Красн.: 3"
+                      },
+                      "weight": 3,
+                      "tone": "amber"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Jasıl: 3",
+                        "uz": "Yashil: 3",
+                        "ru": "Зелён.: 3"
+                      },
+                      "weight": 3,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Aq: 6 (+3 bólek = 36)",
+                        "uz": "Oq: 6 (+3 qism = 36)",
+                        "ru": "Белые: 6 (+36)"
+                      },
+                      "weight": 6,
+                      "tone": "blue"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "36 ÷ 3",
+                  "result": "12"
+                },
+                {
+                  "expr": "12 × 12",
+                  "result": "144"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S10",
@@ -5683,7 +6238,66 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "3/10 bólegi = 18 000 sum ⇒ Dáslepki qarjı?",
+                "uz": "3/10 qismi = 18 000 so‘m",
+                "ru": "3/10 суммы = 18 000 сум"
+              },
+              "unit": {
+                "kaa": "sum",
+                "uz": "so‘m",
+                "ru": "сум"
+              },
+              "bars": [
+                {
+                  "id": "m",
+                  "label": {
+                    "kaa": "10/10 qarjı",
+                    "uz": "10/10 mablag‘",
+                    "ru": "10/10 суммы"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 bólek = 18 000",
+                        "uz": "3 qism = 18 000",
+                        "ru": "3 ч. = 18 000"
+                      },
+                      "weight": 3,
+                      "tone": "blue",
+                      "value": 18000
+                    },
+                    {
+                      "label": {
+                        "kaa": "7 bólek = 42 000",
+                        "uz": "7 qism = 42 000",
+                        "ru": "7 ч. = 42 000"
+                      },
+                      "weight": 7,
+                      "tone": "teal",
+                      "value": 42000
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "18 000 ÷ 3",
+                  "result": "6 000"
+                },
+                {
+                  "expr": "6 000 × 10",
+                  "result": "60 000"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S11",
@@ -5776,7 +6390,17 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 4,
+              "denominator": 9,
+              "remainderNumerator": 2,
+              "remainderDenominator": 5
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S12",
@@ -5869,7 +6493,17 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 5,
+              "denominator": 12,
+              "remainderNumerator": 2,
+              "remainderDenominator": 7
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S13",
@@ -5962,7 +6596,17 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 3,
+              "denominator": 4,
+              "remainderNumerator": 4,
+              "remainderDenominator": 5
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S14",
@@ -6055,7 +6699,82 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "4 kolba × 1 1/2 L × 9 000 sum",
+                "uz": "4 kolba × 1 1/2 l × 9 000 so‘m",
+                "ru": "4 колбы × 1 1/2 л × 9 000 сум"
+              },
+              "unit": {
+                "kaa": "sum",
+                "uz": "so‘m",
+                "ru": "сум"
+              },
+              "bars": [
+                {
+                  "id": "vol",
+                  "label": {
+                    "kaa": "Jámi 6 L mineral suw",
+                    "uz": "Jami 6 l",
+                    "ru": "Всего 6 л"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "1,5 L (13 500)",
+                        "uz": "1,5 l",
+                        "ru": "1,5 л"
+                      },
+                      "weight": 1,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "1,5 L (13 500)",
+                        "uz": "1,5 l",
+                        "ru": "1,5 л"
+                      },
+                      "weight": 1,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "1,5 L (13 500)",
+                        "uz": "1,5 l",
+                        "ru": "1,5 л"
+                      },
+                      "weight": 1,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "1,5 L (13 500)",
+                        "uz": "1,5 l",
+                        "ru": "1,5 л"
+                      },
+                      "weight": 1,
+                      "tone": "teal"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "4 × 3/2",
+                  "result": "6"
+                },
+                {
+                  "expr": "6 × 9 000",
+                  "result": "54 000"
+                }
+              ]
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S15",
@@ -6148,7 +6867,15 @@
                 "ru": "Проверьте результат."
               }
             }
-          ]
+          ],
+          "model": {
+            "modelId": "MOD-FRAC-BARS",
+            "version": "1.0.0",
+            "initialParams": {
+              "numerator": 1,
+              "denominator": 5
+            }
+          }
         },
         {
           "slideId": "G05-P01-C03-P083-S16",
@@ -6191,6 +6918,59 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Bólshekli máseleni qádemlep sheshiw",
+                "uz": "Kasrli masalani bosqichma-bosqich yechish",
+                "ru": "Пошаговое решение дробной задачи"
+              },
+              "unit": {
+                "kaa": "bólek",
+                "uz": "qism",
+                "ru": "часть"
+              },
+              "bars": [
+                {
+                  "id": "rem",
+                  "label": {
+                    "kaa": "Pútin = 1",
+                    "uz": "Butun = 1",
+                    "ru": "Целое = 1"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "1-bólek",
+                        "uz": "1-qism",
+                        "ru": "1-часть"
+                      },
+                      "weight": 2,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Qalǵanınıń bólegi",
+                        "uz": "Qoldiq qismi",
+                        "ru": "Часть остатка"
+                      },
+                      "weight": 1,
+                      "tone": "teal"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "1 − a/b",
+                  "result": "× c/d"
+                }
+              ]
+            }
           }
         }
       ]

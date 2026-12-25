@@ -99,6 +99,17 @@
             "kaa": "Sızılmanı baqlań, sheshimdi túsindiriń.",
             "uz": "Chizmani kuzating, yechimni tushuntiring.",
             "ru": "Рассмотрите чертёж и объясните решение."
+          },
+          "model": {
+            "modelId": "MOD-GEO-TRIANGLE-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "base": 8,
+              "height": 5,
+              "apexOffset": 8,
+              "showEnclosingRectangle": true,
+              "selectedBaseSide": "BC"
+            }
           }
         },
         {
@@ -812,6 +823,17 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-GEO-TRIANGLE-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "base": 10,
+              "height": 6,
+              "apexOffset": 3,
+              "showEnclosingRectangle": true,
+              "selectedBaseSide": "BC"
+            }
           }
         }
       ]
@@ -900,6 +922,17 @@
             "kaa": "Sızılmanı baqlań, sheshimdi túsindiriń.",
             "uz": "Chizmani kuzating, yechimni tushuntiring.",
             "ru": "Рассмотрите чертёж и объясните решение."
+          },
+          "model": {
+            "modelId": "MOD-GEO-TRIANGLE-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "base": 12,
+              "height": 7,
+              "apexOffset": 4,
+              "showEnclosingRectangle": true,
+              "selectedBaseSide": "BC"
+            }
           }
         },
         {
@@ -2534,6 +2567,17 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-GEO-TRIANGLE-AREA",
+            "version": "1.0.0",
+            "initialParams": {
+              "base": 9,
+              "height": 8,
+              "apexOffset": 2,
+              "showEnclosingRectangle": true,
+              "selectedBaseSide": "BC"
+            }
           }
         }
       ]
@@ -2622,6 +2666,55 @@
             "kaa": "Sızılmanı baqlań, sheshimdi túsindiriń.",
             "uz": "Chizmani kuzating, yechimni tushuntiring.",
             "ru": "Рассмотрите чертёж и объясните решение."
+          },
+          "model": {
+            "modelId": "MOD-GEO-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "strategy": "decompose_sum",
+              "primitives": [
+                {
+                  "label": "A",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      6
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  "op": "add"
+                },
+                {
+                  "label": "B",
+                  "points": [
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      10,
+                      0
+                    ],
+                    [
+                      6,
+                      6
+                    ]
+                  ],
+                  "op": "add"
+                }
+              ]
+            }
           }
         },
         {
@@ -4539,6 +4632,55 @@
             "kaa": "Tiykarǵı juwmaqtı aytadı hám óz mısalınıń durıslıǵın tekseredi.",
             "uz": "Asosiy xulosani aytadi va o‘z misolining to‘g‘riligini tekshiradi.",
             "ru": "Формулирует главный вывод и проверяет собственный пример."
+          },
+          "model": {
+            "modelId": "MOD-GEO-COMPOSITE",
+            "version": "1.0.0",
+            "initialParams": {
+              "strategy": "decompose_sum",
+              "primitives": [
+                {
+                  "label": "R1",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      5
+                    ],
+                    [
+                      0,
+                      5
+                    ]
+                  ],
+                  "op": "add"
+                },
+                {
+                  "label": "T2",
+                  "points": [
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      12,
+                      0
+                    ],
+                    [
+                      8,
+                      5
+                    ]
+                  ],
+                  "op": "add"
+                }
+              ]
+            }
           }
         }
       ]

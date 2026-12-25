@@ -919,3 +919,33 @@ test("G06-P01 Complete Simulations: all 22 lessons (445 slides) reference implem
   }
   assert.equal(slideCount, 445);
 });
+
+test("G05-P01 Complete Simulations: all 37 lessons (529 slides) reference implemented models without raw LaTeX leaks", () => {
+  const manifest = j("../data/manifest.json");
+  const reg = j("../data/MODEL_REGISTRY.json");
+  const implementedModels = new Set(reg.models.filter((m) => m.implementationStatus === "implemented").map((m) => m.modelId));
+  const g5p1Paths = [...new Set(
+    Object.entries(manifest.lessons)
+      .filter(([id]) => id.startsWith("G05-P01-"))
+      .map(([, entry]) => entry.path)
+  )];
+  assert.equal(g5p1Paths.length, 10);
+
+  let lessonCount = 0;
+  let slideCount = 0;
+  for (const pkgPath of g5p1Paths) {
+    const pkg = j(`../data/${pkgPath}`);
+    for (const lesson of pkg.lessons) {
+      lessonCount += 1;
+      for (const s of lesson.slides) {
+        slideCount += 1;
+        assert.ok(s.model?.modelId, `${s.slideId} must not omit a visual simulation`);
+        assert.ok(implementedModels.has(s.model.modelId), `${s.slideId} references unimplemented model ${s.model.modelId}`);
+        const modelStr = JSON.stringify(s.model.initialParams || {});
+        assert.doesNotMatch(modelStr, /\\(?:frac|times|approx)\b/, `${s.slideId} model contains raw LaTeX leak`);
+      }
+    }
+  }
+  assert.equal(lessonCount, 37);
+  assert.equal(slideCount, 529);
+});
