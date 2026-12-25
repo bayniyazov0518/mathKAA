@@ -127,6 +127,87 @@
               "m/p · A = n/q · B  ⇒  Alımlardı teńlestiriw!"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Alımlardı teńlestiriw: 2/3 A = 3/4 B",
+                "uz": "Suratlarni tenglash: 2/3 A = 3/4 B",
+                "ru": "Уравнивание числителей: 2/3 A = 3/4 B"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A (9)",
+                    "uz": "A (9)",
+                    "ru": "A (9)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6 bólek = K",
+                        "uz": "6 qism",
+                        "ru": "6 частей"
+                      },
+                      "weight": 6,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "3",
+                        "uz": "3",
+                        "ru": "3"
+                      },
+                      "weight": 3,
+                      "tone": "slate"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B (8)",
+                    "uz": "B (8)",
+                    "ru": "B (8)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6 bólek = K",
+                        "uz": "6 qism",
+                        "ru": "6 частей"
+                      },
+                      "weight": 6,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "2",
+                        "uz": "2",
+                        "ru": "2"
+                      },
+                      "weight": 2,
+                      "tone": "slate"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "6/9 A = 6/8 B",
+                  "result": "A : B = 9 : 8"
+                }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "Bul sabaqta kesindili bar modeli nege eń qolaylı ekenin túsindiriń.",
             "uz": "Kesma modelining afzalligini tushuntiring.",
@@ -322,6 +403,87 @@
               "2/3 · A = 3/4 · B  ⇒  6/9 · A = 6/8 · B  ⇒  A : B = 9 : 8"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Algoritm: Alımlardı EÚE ke keltiriw",
+                "uz": "Algoritm: EKUB/EKUK bilan tenglash",
+                "ru": "Алгоритм: уравнивание числителей"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A",
+                    "uz": "A",
+                    "ru": "A"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6",
+                        "uz": "6",
+                        "ru": "6"
+                      },
+                      "weight": 6,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "3",
+                        "uz": "3",
+                        "ru": "3"
+                      },
+                      "weight": 3,
+                      "tone": "amber"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B",
+                    "uz": "B",
+                    "ru": "B"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6",
+                        "uz": "6",
+                        "ru": "6"
+                      },
+                      "weight": 6,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "2",
+                        "uz": "2",
+                        "ru": "2"
+                      },
+                      "weight": 2,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "2/3 A = 3/4 B",
+                  "result": "A : B = 9 : 8"
+                }
+              ]
+            }
+          },
           "teacherGuidance": {
             "kaa": "Alımlardı nege teńlestiretuǵınımızdı («teń bólekler sanı») túsindiriń.",
             "uz": "Nima uchun suratlarni tenglashtirishimizni izohlang.",
@@ -455,6 +617,23 @@
               "6 − 5 = 1 bólek = 18  ⇒  X = 90"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 5,
+              "b1": 6,
+              "delta": 198,
+              "title": {
+                "kaa": "3/5 X = 1/2 Y ⇒ X:Y = 5:6 (X = 90)",
+                "uz": "X:Y = 5:6 (X = 90)",
+                "ru": "X:Y = 5:6 (X = 90)"
+              }
+            }
+          },
           "revealSteps": [
             {
               "stepId": "s1",
@@ -549,6 +728,78 @@
             "identitiesLatex": [
               "3/5 A = 2/1 B  ⇒  6/10 A = 6/3 B  ⇒  A : B = 10 : 3"
             ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "3/5 A = 2/1 B ⇒ A : B = 10 : 3",
+                "uz": "3/5 A = 2/1 B ⇒ A : B = 10 : 3",
+                "ru": "3/5 A = 2/1 B ⇒ A : B = 10 : 3"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A (10)",
+                    "uz": "A (10)",
+                    "ru": "A (10)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6/10 A",
+                        "uz": "6/10 A",
+                        "ru": "6/10 A"
+                      },
+                      "weight": 6,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "4",
+                        "uz": "4",
+                        "ru": "4"
+                      },
+                      "weight": 4,
+                      "tone": "slate"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B (3)",
+                    "uz": "B (3)",
+                    "ru": "B (3)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "6/3 B",
+                        "uz": "6/3 B",
+                        "ru": "6/3 B"
+                      },
+                      "weight": 3,
+                      "tone": "teal"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "6/10 A = 6/3 B",
+                  "result": "A : B = 10 : 3"
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -724,6 +975,23 @@
               "1 bólek = 5 L  ⇒  V₂ = 75 L"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 8,
+              "b1": 15,
+              "delta": 115,
+              "title": {
+                "kaa": "Eki suw baǵı: 8 + 15 = 23 bólek = 115 L",
+                "uz": "Ikki suv baki: 115 L",
+                "ru": "Два бака: 115 л"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -799,6 +1067,87 @@
               "(1 − 1/4) A = (1 − 2/5) S",
               "3/4 A = 3/5 S  ⇒  A : S = 4 : 5"
             ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Qaldıqlar teń: 3/4 A = 3/5 S ⇒ A : S = 4 : 5",
+                "uz": "Qoldiqlar teng: A : S = 4 : 5",
+                "ru": "Равные остатки: A : S = 4 : 5"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A (4)",
+                    "uz": "A (4)",
+                    "ru": "A (4)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 bólek",
+                        "uz": "3 qism",
+                        "ru": "3 части"
+                      },
+                      "weight": 3,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "1/4",
+                        "uz": "1/4",
+                        "ru": "1/4"
+                      },
+                      "weight": 1,
+                      "tone": "slate"
+                    }
+                  ]
+                },
+                {
+                  "id": "s",
+                  "label": {
+                    "kaa": "S (5)",
+                    "uz": "S (5)",
+                    "ru": "S (5)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 bólek",
+                        "uz": "3 qism",
+                        "ru": "3 части"
+                      },
+                      "weight": 3,
+                      "tone": "teal"
+                    },
+                    {
+                      "label": {
+                        "kaa": "2/5",
+                        "uz": "2/5",
+                        "ru": "2/5"
+                      },
+                      "weight": 2,
+                      "tone": "slate"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "3/4 A = 3/5 S",
+                  "result": "A : S = 4 : 5"
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1166,6 +1515,59 @@
               "Boyalmaǵan T = 5 × 6 = 30 sm²"
             ]
           },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Qabatlasqan figuralar: 8 bólek = 48 ⇒ S_T = 42",
+                "uz": "Qoplangan shakllar: S_T = 42 sm²",
+                "ru": "Перекрытие фигур: S_T = 42 см²"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "f",
+                  "label": {
+                    "kaa": "Kvadrat/Tórtm.",
+                    "uz": "Shakl",
+                    "ru": "Фигуры"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "Boyalmaǵan 7: 42",
+                        "uz": "Bo‘yalmagan: 42",
+                        "ru": "Незакраш.: 42"
+                      },
+                      "weight": 7,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "Ortaq: 6",
+                        "uz": "Umumiy: 6",
+                        "ru": "Общ.: 6"
+                      },
+                      "weight": 1,
+                      "tone": "amber"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "48 ÷ 8 = 6",
+                  "result": "7 × 6 = 42 sm²"
+                }
+              ]
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1261,6 +1663,25 @@
               "6/14 · K₁ = 6/11 · K₂  ⇒  K₁ : K₂ = 14 : 11"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 14,
+              "b1": 11,
+              "a2": 28,
+              "b2": 22,
+              "factor": 2,
+              "title": {
+                "kaa": "Eki kitapxana: K₁ : K₂ = 14 : 11",
+                "uz": "Ikki kutubxona: 14 : 11",
+                "ru": "Две библиотеки: 14 : 11"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1354,6 +1775,23 @@
               "1 bólek = 14 ⇒ E = 6 × 14 = 84"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 5,
+              "b1": 6,
+              "delta": 154,
+              "title": {
+                "kaa": "Terekler sanı: A : E = 5 : 6 (E = 84)",
+                "uz": "Daraxtlar: A : E = 5 : 6 (E = 84)",
+                "ru": "Деревья: 5 : 6 (E = 84)"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1430,6 +1868,23 @@
               "90 ÷ 9 × 4 = 40"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 4,
+              "b1": 5,
+              "delta": 90,
+              "title": {
+                "kaa": "10/12 A = 10/15 B ⇒ A:B = 4:5 (A = 40)",
+                "uz": "A:B = 4:5 (A = 40)",
+                "ru": "A:B = 4:5 (A = 40)"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1504,6 +1959,78 @@
             "identitiesLatex": [
               "8 · A = 9 · B  ⇒  A : B = 9 : 8  (≠ 8 : 9)"
             ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Qáte analizi: 8A = 9B ⇒ A : B = 9 : 8",
+                "uz": "Xato tahlili: 8A = 9B ⇒ 9 : 8",
+                "ru": "Разбор ошибки: 8A = 9B ⇒ 9 : 8"
+              },
+              "unit": {
+                "kaa": "birlik",
+                "uz": "birlik",
+                "ru": "ед."
+              },
+              "bars": [
+                {
+                  "id": "a",
+                  "label": {
+                    "kaa": "A (9)",
+                    "uz": "A (9)",
+                    "ru": "A (9)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "8/9 A",
+                        "uz": "8/9 A",
+                        "ru": "8/9 A"
+                      },
+                      "weight": 8,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "1",
+                        "uz": "1",
+                        "ru": "1"
+                      },
+                      "weight": 1,
+                      "tone": "slate"
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "label": {
+                    "kaa": "B (8)",
+                    "uz": "B (8)",
+                    "ru": "B (8)"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "B",
+                        "uz": "B",
+                        "ru": "B"
+                      },
+                      "weight": 8,
+                      "tone": "teal"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "8·A = 9·B",
+                  "result": "A : B = 9 : 8 (≠ 8 : 9)"
+                }
+              ]
+            }
           },
           "interactiveItems": [
             {
@@ -1596,6 +2123,25 @@
             "identitiesLatex": [
               "6/16 · X = 6/15 · Y  ⇒  X : Y = 16 : 15"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 16,
+              "b1": 15,
+              "a2": 32,
+              "b2": 30,
+              "factor": 2,
+              "title": {
+                "kaa": "6/16 X = 6/15 Y ⇒ X : Y = 16 : 15",
+                "uz": "X : Y = 16 : 15",
+                "ru": "X : Y = 16 : 15"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1751,6 +2297,25 @@
             "identitiesLatex": [
               "m/p · A = n/q · B  ⇒  Alımlar teń!"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 9,
+              "b1": 8,
+              "a2": 18,
+              "b2": 16,
+              "factor": 2,
+              "title": {
+                "kaa": "3.2 juwmaǵı: Alımlardı teńlestiriw",
+                "uz": "3.2 xulosa: Suratlarni tenglash",
+                "ru": "Итог 3.2: Уравнивание числителей"
+              }
+            }
           },
           "teacherGuidance": {
             "kaa": "Sabaqtı juwmaqlap, oqıwshılardı úsh muǵdarlı qatnasqa tayarlań.",

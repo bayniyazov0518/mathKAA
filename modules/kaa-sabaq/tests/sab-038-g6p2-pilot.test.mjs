@@ -892,3 +892,30 @@ test("G06-P02 UI Polish: C09 narrow pie sectors (<30 deg) render non-overlapping
   assert.match(wbSvg, /aria-label="[^"]*Qalǵanı: 60 km/);
   assert.doesNotMatch(wbSvg, /<script|<foreignObject|<style\b|\bclass=|\son[a-z]+=|javascript:/i);
 });
+
+test("G06-P01 Complete Simulations: all 22 lessons (445 slides) reference implemented models without raw LaTeX leaks", () => {
+  const manifest = j("../data/manifest.json");
+  const reg = j("../data/MODEL_REGISTRY.json");
+  const implementedModels = new Set(reg.models.filter((m) => m.implementationStatus === "implemented").map((m) => m.modelId));
+  const g6p1Paths = [...new Set(
+    Object.entries(manifest.lessons)
+      .filter(([id]) => id.startsWith("G06-P01-"))
+      .map(([, entry]) => entry.path)
+  )];
+  assert.equal(g6p1Paths.length, 22);
+
+  let slideCount = 0;
+  for (const pkgPath of g6p1Paths) {
+    const pkg = j(`../data/${pkgPath}`);
+    for (const lesson of pkg.lessons) {
+      for (const s of lesson.slides) {
+        slideCount += 1;
+        assert.ok(s.model?.modelId, `${s.slideId} must not omit a visual simulation`);
+        assert.ok(implementedModels.has(s.model.modelId), `${s.slideId} references unimplemented model ${s.model.modelId}`);
+        const modelStr = JSON.stringify(s.model.initialParams || {});
+        assert.doesNotMatch(modelStr, /\\(?:frac|times|approx)\b/, `${s.slideId} model contains raw LaTeX leak`);
+      }
+    }
+  }
+  assert.equal(slideCount, 445);
+});

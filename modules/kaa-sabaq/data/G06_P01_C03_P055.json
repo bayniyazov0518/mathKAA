@@ -128,6 +128,25 @@
               "A/(A+B) = a/(a+b)"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 3,
+              "b1": 5,
+              "a2": 6,
+              "b2": 10,
+              "factor": 2,
+              "title": {
+                "kaa": "Qatnas hám bólshek: A : B = a : b",
+                "uz": "Nisbat va kasr: A : B = a : b",
+                "ru": "Отношение и дробь: A : B = a : b"
+              }
+            }
+          },
           "teacherGuidance": {
             "kaa": "Sabaq basında 5-klasstaǵı a:b jazılıwın eske túsiriń.",
             "uz": "Boshida 5-sinfdagi a:b tushunchasini eslating.",
@@ -480,6 +499,25 @@
               "B = 8/5 A = 1 3/5 A"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 5,
+              "b1": 8,
+              "a2": 10,
+              "b2": 16,
+              "factor": 2,
+              "title": {
+                "kaa": "Bólshekten qatnasqa: A = 5/8 B ⇒ 5 : 8",
+                "uz": "Kasrdan nisbatga: 5 : 8",
+                "ru": "От дроби к отношению: 5 : 8"
+              }
+            }
+          },
           "revealSteps": [
             {
               "stepId": "s1",
@@ -591,6 +629,25 @@
             "identitiesLatex": [
               "3/5 ≠ 6/11  (3 × 11 = 33 ≠ 5 × 6 = 30)"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 3,
+              "b1": 5,
+              "a2": 6,
+              "b2": 11,
+              "factor": 2,
+              "title": {
+                "kaa": "Teń kúshli qatnastı tekseriw: 3:5 ≠ 6:11",
+                "uz": "Teng kuchli nisbatni tekshirish: 3:5 ≠ 6:11",
+                "ru": "Проверка пропорции: 3:5 ≠ 6:11"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -874,6 +931,24 @@
               "45 min : 90 min = 1 : 2"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "unit_convert",
+              "a1": 45,
+              "b1": 90,
+              "scale1": 1,
+              "scale2": 1,
+              "title": {
+                "kaa": "45 min : 90 min = 1 : 2",
+                "uz": "45 min : 90 min = 1 : 2",
+                "ru": "45 мин : 90 мин = 1 : 2"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -967,6 +1042,63 @@
               "1 bólek = 8 000 sum",
               "3 bólek = 24 000 sum"
             ]
+          },
+          "model": {
+            "modelId": "MOD-WORD-BAR",
+            "version": "1.0.0",
+            "initialParams": {
+              "barLayout": "part_whole",
+              "title": {
+                "kaa": "Bólip berilgen summa: 8 bólek = 64 000",
+                "uz": "Bo‘lingan summa: 8 qism = 64 000",
+                "ru": "Деление суммы: 8 долей = 64 000"
+              },
+              "unit": {
+                "kaa": "sum",
+                "uz": "so‘m",
+                "ru": "сум"
+              },
+              "bars": [
+                {
+                  "id": "s",
+                  "label": {
+                    "kaa": "64 000 sum",
+                    "uz": "64 000 so‘m",
+                    "ru": "64 000 сум"
+                  },
+                  "segments": [
+                    {
+                      "label": {
+                        "kaa": "3 bólek: 24 000",
+                        "uz": "3 qism: 24 000",
+                        "ru": "3 доли: 24 000"
+                      },
+                      "weight": 3,
+                      "tone": "blue"
+                    },
+                    {
+                      "label": {
+                        "kaa": "5 bólek: 40 000",
+                        "uz": "5 qism: 40 000",
+                        "ru": "5 долей: 40 000"
+                      },
+                      "weight": 5,
+                      "tone": "teal"
+                    }
+                  ]
+                }
+              ],
+              "stages": [
+                {
+                  "expr": "64 000 ÷ 8",
+                  "result": "8 000 sum"
+                },
+                {
+                  "expr": "3 × 8 000",
+                  "result": "24 000 sum"
+                }
+              ]
+            }
           },
           "revealSteps": [
             {
@@ -1063,6 +1195,23 @@
               "4 bólek = 28  ⇒  1 bólek = 7",
               "9 × 7 = 63"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 4,
+              "b1": 5,
+              "delta": 63,
+              "title": {
+                "kaa": "4 bólek = 28 ⇒ 9 × 7 = 63",
+                "uz": "4 qism = 28 ⇒ 9 × 7 = 63",
+                "ru": "4 части = 28 ⇒ 9 × 7 = 63"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1203,6 +1352,25 @@
               "1² : 4² = 1 : 16"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 1,
+              "b1": 16,
+              "a2": 1,
+              "b2": 4,
+              "factor": 1,
+              "title": {
+                "kaa": "Maydanlar qatnası: 1² : 4² = 1 : 16",
+                "uz": "Yuzalar nisbati: 1 : 16",
+                "ru": "Отношение площадей: 1 : 16"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1296,6 +1464,23 @@
               "125 × 10 = 1 250 g"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 2,
+              "b1": 3,
+              "delta": 1250,
+              "title": {
+                "kaa": "Palaw recepti: 500 ÷ 4 × 10 = 1 250 g",
+                "uz": "Osh retsepti: 1 250 g",
+                "ru": "Рецепт плова: 1 250 г"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1371,6 +1556,23 @@
               "Gósh: 400 × 2,5 = 1 000 g",
               "May: 160 × 2,5 = 400 ml"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 5,
+              "b1": 2,
+              "delta": 1400,
+              "title": {
+                "kaa": "Gósh (1 000 g) hám may (400 ml)",
+                "uz": "Go‘sht (1 000 g) va yog‘ (400 ml)",
+                "ru": "Мясо (1 000 г) и масло (400 мл)"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1468,6 +1670,23 @@
               "5 × 7 = 35 m"
             ]
           },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 5,
+              "b1": 7,
+              "delta": 84,
+              "title": {
+                "kaa": "84 ÷ 12 = 7 ⇒ 5 × 7 = 35 m",
+                "uz": "84 ÷ 12 = 7 ⇒ 35 m",
+                "ru": "84 ÷ 12 = 7 ⇒ 35 м"
+              }
+            }
+          },
           "interactiveItems": [
             {
               "itemId": "q1",
@@ -1543,6 +1762,33 @@
               "Qızlar / Uldar = 4/3",
               "Qızlar / Jámi = 4/7"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "divide_ratio",
+              "a1": 4,
+              "b1": 3,
+              "delta": 70,
+              "labelA": {
+                "kaa": "Qızlar",
+                "uz": "Qizlar",
+                "ru": "Девочки"
+              },
+              "labelB": {
+                "kaa": "Uldar",
+                "uz": "O‘g‘il bolalar",
+                "ru": "Мальчики"
+              },
+              "title": {
+                "kaa": "Qızlar / Jámi = 4 / 7",
+                "uz": "Qizlar / Jami = 4 / 7",
+                "ru": "Девочки / Всего = 4 / 7"
+              }
+            }
           },
           "interactiveItems": [
             {
@@ -1808,6 +2054,25 @@
               "A : B = a : b  ⇔  a × d = b × c",
               "S₁ : S₂ = k₁² : k₂²"
             ]
+          },
+          "model": {
+            "modelId": "MOD-RATIO-INVARIANT",
+            "version": "1.0.0",
+            "initialParams": {
+              "allowModeSwitch": false,
+              "allowCustomInputs": true,
+              "mode": "table_scale",
+              "a1": 4,
+              "b1": 7,
+              "a2": 8,
+              "b2": 14,
+              "factor": 2,
+              "title": {
+                "kaa": "3.1 juwmaǵı: Qatnas hám bólshek",
+                "uz": "3.1 xulosa: Nisbat va kasr",
+                "ru": "Итог 3.1: Отношение и дробь"
+              }
+            }
           },
           "teacherGuidance": {
             "kaa": "Oqiwshılardan úsh qaǵıydanı óz sózleri menen aytıp beriwdi sorań.",
