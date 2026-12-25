@@ -121,7 +121,7 @@
       brandSuffix: "Oyın",
       brandName: "KAAOyın",
       group: "core",
-      status: "active",
+      status: "soon",
       route: "play",
       icon: "play",
       color: "#8B5CF6",

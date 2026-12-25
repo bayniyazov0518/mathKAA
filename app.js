@@ -694,7 +694,8 @@
       sectionName = "life";
     }
     const mod = window.ModuleRegistry ? window.ModuleRegistry.getById(sectionName) : null;
-    if (mod && mod.status === "soon") {
+    // Games a teacher saved in this browser stay reachable while KAAOyın is "soon".
+    if (mod && mod.status === "soon" && !(mod.id === "play" && state.practiceGames.length)) {
       state.activeSection = "soon";
       state.activeSoonModuleId = mod.id;
       renderSoonModule(mod.id);
