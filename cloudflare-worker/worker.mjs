@@ -1003,6 +1003,8 @@ const JARAT_FORMATS = {
   },
 };
 
+const JARAT_RETRY_MIN_MS = 35_000;
+
 async function handleJaratCards(body, apiKey) {
   const topic = typeof body.topic === 'string' ? body.topic.trim().slice(0, 180) : '';
   const format = Object.hasOwn(JARAT_FORMATS, body.format) ? JARAT_FORMATS[body.format] : null;
@@ -1014,7 +1016,7 @@ async function handleJaratCards(body, apiKey) {
   const count = parsePositiveInt(body.count, 6, 4, 10);
   const extraNote = typeof body.extraNote === 'string' ? body.extraNote.trim().slice(0, 240) : '';
 
-  const parsed = await callGeminiJson({
+  const request = {
     apiKey,
     systemInstruction: [
       'You are a senior school mathematics teacher preparing printed classroom cards for the MathKAA platform.',
@@ -1039,18 +1041,44 @@ async function handleJaratCards(body, apiKey) {
       .filter(Boolean)
       .join('\n'),
     schema: { type: 'object', properties: { [format.key]: format.schema }, required: [format.key] },
-    timing: WORKSHEET_TIMING,
-  });
+  };
 
+  // Now and then the model returns too few usable cards. One more try usually helps, if there is time for it.
+  const startedAt = Date.now();
+  let received = 0;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const totalMs = WORKSHEET_TIMING.totalMs - (Date.now() - startedAt);
+    if (attempt > 0 && totalMs < JARAT_RETRY_MIN_MS) break;
+    const parsed = await callGeminiJson({ ...request, timing: { ...WORKSHEET_TIMING, totalMs } });
+    // Some models leave out the outer object or wrap it in a list.
+    const raw =
+      parsed?.[format.key] ?? (Array.isArray(parsed) ? (parsed[0]?.[format.key] ?? parsed) : parsed);
+    const content = jaratContent({ key: format.key, raw, locale, count, topic });
+    if (content) {
+      return {
+        ok: true,
+        deckPatch: { title: topic, subtitle: JARAT_LABELS[locale].subtitle(grade), [format.key]: content },
+      };
+    }
+    received = Array.isArray(raw) ? raw.length : 0;
+    console.warn(`Incomplete ${format.key}: ${JSON.stringify(parsed)?.slice(0, 600)}`);
+  }
+  throw Object.assign(new Error(`The model returned an incomplete card set (${format.key}: ${received}).`), {
+    httpStatus: 502,
+    safeMessage: true,
+  });
+}
+
+/** Checked cards in the shape KAAJarat uses, or null when too little of the answer is usable. */
+function jaratContent({ key, raw, locale, count, topic }) {
   const words = (value) => plainMath(typeof value === 'string' ? value : '', locale).slice(0, 400);
   const latex = (value) =>
     (typeof value === 'string' ? value : '').trim().replace(/^\$+|\$+$/g, '').trim().slice(0, 400);
-  const raw = parsed?.[format.key];
   const items = (Array.isArray(raw) ? raw : []).filter((item) => item && typeof item === 'object');
   const labels = JARAT_LABELS[locale];
-  let content;
+  let content = null;
 
-  if (format.key === 'pairs') {
+  if (key === 'pairs') {
     const answers = new Set();
     content = items
       .map((item) => ({
@@ -1068,7 +1096,7 @@ async function handleJaratCards(body, apiKey) {
       .slice(0, count)
       .map((pair, idx) => ({ id: `ai-p-${idx}`, ...pair }));
     if (content.length < 4) content = null;
-  } else if (format.key === 'errorSpots') {
+  } else if (key === 'errorSpots') {
     content = items
       .map((item) => ({
         taskPrompt: words(item.taskPrompt),
@@ -1079,7 +1107,7 @@ async function handleJaratCards(body, apiKey) {
       .filter((card) => card.wrongWorkLatex && card.correctLatex && card.wrongWorkLatex !== card.correctLatex)
       .slice(0, 6)
       .map((card, idx) => ({ id: `ai-es-${idx}`, title: labels.card(idx + 1), ...card }));
-  } else if (format.key === 'tieredCards') {
+  } else if (key === 'tieredCards') {
     content = items
       .map((item) => ({
         tier: ['A', 'B', 'C'].includes(item.tier) ? item.tier : 'B',
@@ -1092,7 +1120,7 @@ async function handleJaratCards(body, apiKey) {
       .sort((one, two) => one.tier.localeCompare(two.tier))
       .slice(0, 6)
       .map((card, idx) => ({ id: `ai-tr-${idx}`, ...card }));
-  } else if (format.key === 'exitTicket') {
+  } else if (key === 'exitTicket') {
     const [answer1, answer2] = [latex(raw?.answer1Latex), latex(raw?.answer2Latex)];
     if (answer1 && answer2) {
       content = {
@@ -1114,10 +1142,7 @@ async function handleJaratCards(body, apiKey) {
     };
   }
 
-  if (!content || content.length === 0) {
-    throw Object.assign(new Error('The model returned an incomplete card set.'), { httpStatus: 502 });
-  }
-  return { ok: true, deckPatch: { title: topic, subtitle: labels.subtitle(grade), [format.key]: content } };
+  return content?.length === 0 ? null : content;
 }
 
 export default {
@@ -1143,7 +1168,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.9',
+          version: '2.10',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
