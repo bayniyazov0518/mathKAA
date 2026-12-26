@@ -81,7 +81,7 @@ async function runScenarios(browser, origin, width) {
         await studio.getByText(save, { exact: true }).waitFor();
         assert.equal(await title.inputValue(), 'Meniń toplamım');
       }
-      assert.equal(await studio.getByText('KAAAqıl').count(), 0, 'AI is offered without a server for it');
+      await studio.getByText('KAAAqıl járdeminde jaratıw').waitFor();
       await studio.getByText('Saqlaw', { exact: true }).click();
       assert.ok((await page.evaluate(() => localStorage.getItem('mathkaa.kaajarat.decks.v2'))).includes('Meniń toplamım'));
       await page.goto(new URL('modules/kaa-jarat/app/index.html?embed=1&format=exit_ticket&topic=fractions', page.url()).href);

@@ -9,7 +9,7 @@ Integrated into **MathKAA** (`modules/kaa-jarat/app/`) from a separate source re
 - **Platform integration:**
   - Active core module `id: "studio"` (`section-studio`) in `core/module-registry.js` and `modules/kaa-jarat/module.json`.
   - Language and theme come from the MathKAA shell through URL parameters and same-origin `postMessage`. With `embed=1` the app hides its own switches.
-- **AI is off here.** The source can make cards for any topic through its own server (`POST /api/jarat/generate-cards`), but the MathKAA AI proxy has no such route. Without `VITE_AI_PROXY_URL` at build time the AI buttons are not shown.
+- **AI cards** for any topic come from the shared AI proxy (`POST /api/jarat/generate-cards`, Worker 2.8 or later). `bun run build:mathkaa` sets its address; it cannot come from a link. With an older Worker the button says that AI is not ready yet, and the 40 offline topics keep working.
 
 ## Browser storage
 
@@ -25,7 +25,7 @@ Integrated into **MathKAA** (`modules/kaa-jarat/app/`) from a separate source re
 | Field | Value |
 |---|---|
 | Source repository | https://github.com/bayniyazov0518/KAAJarat |
-| Source commit | `b09c816799655456e85f134de8aac9816aee1de2` (2026-12-26) |
+| Source commit | `4248131970379f26322243e16f30bcafc0cd6a72` (2026-12-26) |
 | Verification | Built from that commit on 2026-12-26 |
 
 `app/` is build output. Do not edit it here. To update it, run in the source repository:
@@ -33,7 +33,7 @@ Integrated into **MathKAA** (`modules/kaa-jarat/app/`) from a separate source re
 ```bash
 bun install --frozen-lockfile
 bun run test
-npx vite build --base=./
+bun run build:mathkaa
 ```
 
 Replace the whole `app/` folder with `dist/`, leaving out `dist/src/`, then update this table and run `node tests/static.mjs` in MathKAA.
