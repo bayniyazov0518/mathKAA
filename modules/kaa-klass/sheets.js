@@ -67,9 +67,16 @@ window.createKAAKlassSheets = ({ server, code, store, tx, t, esc, button, headin
   }
   const waits = task => server.waiting(task).some(item => item.owner === server.user()?.id);
 
-  async function load(task) {
+  // Called before the page is drawn, so an earlier copy never shows in place of the new one.
+  function begin(task) {
     clearTimeout(timer);
+    timer = 0;
     open = { code: task, loading: true };
+  }
+  async function load(task) {
+    begin(task);
+    // What was typed last must reach the server before the copy is read back.
+    await saving;
     const { sheet, answers, rest } = await server.request("GET", `tasks/${task}/copy`);
     if (open?.code !== task) return;
     if (!code.validSheet(sheet) || !code.validSheetAnswers(answers)) throw new TypeError("invalid-sheet");
@@ -86,17 +93,22 @@ window.createKAAKlassSheets = ({ server, code, store, tx, t, esc, button, headin
     const line = document.querySelector("[data-sheet-status]");
     if (line) line.textContent = key ? t(key) : "";
   }
-  async function save() {
+  let saving = Promise.resolve();
+  function save() {
     clearTimeout(timer);
     timer = 0;
     const current = open;
+    saving = saving.then(() => saveNow(current));
+    return saving;
+  }
+  async function saveNow(current) {
     if (!current?.sheet || current.preview || current.state === "sent" || !server.user() || waits(current.code)) return;
     const key = draftKey(current.code);
     const sent = JSON.stringify(current.answers);
     if (!drafts()[key]) return;
     try {
       await server.request("PUT", `tasks/${current.code}/copy`, { answers: current.answers });
-      if (JSON.stringify(current.answers) !== sent) return later();
+      if (JSON.stringify(current.answers) !== sent) return saveNow(current);
       keepDraft(key, null);
       if (open === current) setStatus("sheetSaved");
     } catch (error) {
@@ -104,7 +116,8 @@ window.createKAAKlassSheets = ({ server, code, store, tx, t, esc, button, headin
       if (error.key === "alreadySent") {
         // Handed in from another device.
         keepDraft(key, null);
-        return load(current.code).catch(fail);
+        load(current.code).catch(fail);
+        return;
       }
       setStatus("sheetNotSaved");
       if (error.status === 0 || error.status === 429 || error.status >= 500) later(SAVE_EVERY * 3);
@@ -225,7 +238,7 @@ window.createKAAKlassSheets = ({ server, code, store, tx, t, esc, button, headin
   };
 
   return Object.freeze({
-    actions, editorView, listTop, rowActions, studentView, load, sent, copyCard, openCopy, copyPath,
+    actions, editorView, listTop, rowActions, studentView, begin, load, sent, copyCard, openCopy, copyPath,
     list: () => templates().sheets.map(item => ({ type: "sheet", ref: item.id, title: item.title, grades: [], exercises: item.items.length })).reverse(),
     template,
     edit(id) {

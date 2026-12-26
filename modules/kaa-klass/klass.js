@@ -1115,6 +1115,7 @@
     "open-mine": async id => {
       const entry = cloud.mine.flatMap(item => item.tasks).find(item => item.code === id);
       const known = recordOf(`server-${id}`);
+      if (entry.type === "sheet") sheets.begin(id);
       setServerTask({ task: entry, test: null }, entry.sent && !(isMine(known) && known.result?.sent === entry.sent)
         ? { score: entry.score, items: null, at: entry.last, sent: entry.sent } : null);
       if (entry.type === "sheet") await sheets.load(id);

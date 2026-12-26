@@ -317,6 +317,11 @@ const runSheets = async width => {
   await act(student, "nav", "my").click();
   await act(student, "open-mine").click();
   const answer = student.locator('#kaaklass [name="sheet-answer"]');
+  // A slow connection: an earlier copy must not show, or be typed into, while the new one is on its way.
+  await student.route("**/copy", async route => {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await route.continue();
+  });
   await answer.first().fill("6");
   await answer.nth(1).fill("x = 3 ");
   await act(student, "sheet-symbol", "√").click();
@@ -337,7 +342,13 @@ const runSheets = async width => {
   // Answers typed without the internet are not lost, and the work goes out later.
   await act(student, "nav", "my").click();
   await act(student, "open-mine").click();
+  assert.equal(await answer.count(), 0, "the copy is loading");
+  await answer.nth(1).fill("x = 4");
+  // Opened again before the last save has finished: what was typed is still there.
+  await act(student, "nav", "my").click();
+  await act(student, "open-mine").click();
   await answer.nth(1).waitFor();
+  assert.equal(await answer.nth(1).inputValue(), "x = 4");
   await student.route("**/api/**", route => route.abort());
   await answer.nth(1).fill("x = 3");
   await act(student, "sheet-hand-in").click();
