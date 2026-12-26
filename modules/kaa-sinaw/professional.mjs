@@ -4,6 +4,7 @@ import { answerFraction, asNumber } from "../shared/assessment/answers.mjs";
 import { remainingSeconds, resultFor, saveAnswer, startAttempt, submitAttempt } from "../shared/assessment/attempt.mjs";
 import { diagnosticQuestions, validAssessment, validQuestion } from "../shared/assessment/model.mjs";
 import { assessmentForImport, assessmentStorageKey, assessmentStore, emptyAssessmentData, exportAssessment, importAssessment } from "../shared/assessment/storage.mjs";
+import { mountGrading } from "../shared/grading/workspace.mjs";
 import { choiceType, createViews, types, usableTest } from "./professional-views.mjs";
 
 const root = document.getElementById("sinaw-professional");
@@ -43,6 +44,11 @@ function mount(container) {
     return value.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
   };
   const views = createViews(t, localized, number, date);
+  // The teacher checks and grades submitted tests here. The marks go to the journal in KAAKlass.
+  const gradingRoot = document.createElement("div");
+  gradingRoot.id = "sinaw-grading";
+  gradingRoot.className = "baha-workspace";
+  let grading = null;
 
   function locale() {
     return ["kaa", "uz", "ru"].includes(html.lang) ? html.lang : "kaa";
@@ -130,12 +136,18 @@ function mount(container) {
         break;
       }
       case "history": content = views.history(data.attempts); break;
+      case "grading": content = ""; break;
       default: content = views.dashboard(data, legacy);
     }
     container.innerHTML = views.nav(view) + '<p data-storage-warning class="sinaw-warning" role="status" hidden></p>' +
       '<p data-feedback class="sinaw-status" role="status" hidden></p>' + '<div class="sinaw-content">' + content + '</div>';
+    if (view === "grading") {
+      container.querySelector(".sinaw-content").append(gradingRoot);
+      if (grading) grading.refresh();
+      else grading = mountGrading(gradingRoot, ["attempts"]);
+    }
     updateMessages();
-    if (focus) container.querySelector("[data-sinaw-heading]")?.focus();
+    if (focus) container.querySelector("[data-sinaw-heading], [data-heading]")?.focus();
     if (view === "attempt") {
       refreshAttempt();
       if (view === "attempt" && recordAttempt().assessment.timeLimitSeconds !== null) {
@@ -145,7 +157,9 @@ function mount(container) {
   }
 
   function show(target, message = "") {
-    if (target === "overview" || target === "history") refreshSavedData();
+    // Grading saves reviews into the same record.
+    if (target === "overview" || target === "history" || view === "grading") refreshSavedData();
+    if (target === "grading") grading?.reset();
     notice = message;
     view = target;
     render(true);
@@ -498,7 +512,8 @@ function mount(container) {
     switch (action) {
       case "overview":
       case "bank":
-      case "history": exitEditor(action); break;
+      case "history":
+      case "grading": exitEditor(action); break;
       case "new-test": newEditor(); show("editor"); break;
       case "edit-test": newEditor(existingTest(key)); show("editor"); break;
       case "preview-test":
@@ -645,6 +660,7 @@ function mount(container) {
 
   const section = container.closest(".view-section");
   function refreshVisibleResults() {
+    if (view === "grading") return;
     if (section?.classList.contains("active") && ["overview", "history", "result"].includes(view) &&
         refreshSavedData(view === "result")) render();
   }

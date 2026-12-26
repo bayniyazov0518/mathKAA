@@ -182,7 +182,7 @@
       const statDefs = [
         { val: counts.lessons, lbl: t("home.statLessons"), color: "#2563EB", icon: "lessons" },
         { val: counts.labs, lbl: t("home.statVisuals"), color: "#0D9488", icon: "visuals" },
-        { val: counts.diagnostics, lbl: t("home.statDiag"), color: "#4F46E5", icon: "diagnostics" },
+        { val: counts.tools, lbl: t("home.statTools"), color: "#0284C7", icon: "tools" },
         { val: counts.games, lbl: t("constructor.games.heading"), color: "#8B5CF6", icon: "play" }
       ];
       statsEl.innerHTML = statDefs
@@ -213,13 +213,13 @@
         lessons: counts.lessons,
         visuals: counts.labs,
         tools: counts.tools,
-        diagnostics: counts.diagnostics,
         play: counts.games
       };
       tilesEl.innerHTML = mods
         .map((m) => {
           const mt = m.translations[lang] || m.translations.kaa;
-          const cnt = countLookup[m.id];
+          // KAASınaw has the ID "constructor", which every plain object already has.
+          const cnt = Object.hasOwn(countLookup, m.id) ? countLookup[m.id] : undefined;
           const footText =
             m.status === "soon"
               ? t("home.statusSoon") || "Tez arada"

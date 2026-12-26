@@ -1,5 +1,5 @@
-import { escapeHtml as esc, imageHtml, mathText } from "../shared/assessment/presentation.mjs";
-import { resultFor } from "../shared/assessment/attempt.mjs";
+import { escapeHtml as esc, imageHtml, mathText } from "../assessment/presentation.mjs";
+import { resultFor } from "../assessment/attempt.mjs";
 import { sampleScaleId, scoreEntry } from "./gradebook.mjs";
 
 export function gradebookViews(t, local, number, date) {
@@ -249,11 +249,10 @@ export function gradebookViews(t, local, number, date) {
   }
 
   const section = key => ({ evaluate: "rubrics", review: "attempts", entry: "history" })[key] ?? key;
-  function shell(view, content) {
-    return `<div class="baha-banner"><div><h1>${label("title")}</h1><p>${label("subtitle")}</p></div>
-      ${button("legacy", "legacy")}</div>
-      <nav class="baha-nav" aria-label="${label("title")}">${["quick","scales","rubrics","written","attempts","history"].map(key =>
-        `<button type="button" data-action="nav" data-id="${key}"${key === section(view) ? ' aria-current="page"' : ""}>${label(key)}</button>`).join("")}</nav>
+  function shell(view, tabs, content) {
+    const nav = tabs.length < 2 ? "" : `<nav class="baha-nav" aria-label="${label("title")}">${tabs.map(key =>
+      `<button type="button" data-action="nav" data-id="${key}"${key === section(view) ? ' aria-current="page"' : ""}>${label(key)}</button>`).join("")}</nav>`;
+    return `${nav}
       <p class="baha-warning" data-warning role="status" hidden></p>
       <p class="baha-status" data-message role="status" hidden></p>${content}`;
   }

@@ -1,26 +1,28 @@
-import { asNumber } from "../shared/assessment/answers.mjs";
-import { resultFor } from "../shared/assessment/attempt.mjs";
-import { validScale } from "../shared/assessment/grading.mjs";
-import { assessmentStorageKey, assessmentStore } from "../shared/assessment/storage.mjs";
+import { asNumber } from "../assessment/answers.mjs";
+import { resultFor } from "../assessment/attempt.mjs";
+import { validScale } from "../assessment/grading.mjs";
+import { assessmentStorageKey, assessmentStore } from "../assessment/storage.mjs";
 import {
   applyReviews, attemptGradeIdentity, bahaKey, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
   importGradebook, mergeGradebooks, rubricIsValid, sampleScaleId, scoreEntry, validEntry, validGradebook
 } from "./gradebook.mjs";
-import { gradebookViews } from "./professional-views.mjs";
+import { gradebookViews } from "./views.mjs";
 
-const root = document.getElementById("baha-professional");
-if (root) mount(root);
+const getter = () => window.MathKAAStorage;
+const persistent = key => getter().status(key) === "persistent";
+const store = gradebookStore(getter);
+const attemptsStore = assessmentStore(getter);
 
-function mount(container) {
-  const getter = () => window.MathKAAStorage;
-  const persistent = key => getter().status(key) === "persistent";
-  const store = gradebookStore(getter);
-  const attemptsStore = assessmentStore(getter);
-  const initial = store.read();
-  let gradebook = initial.data ?? emptyGradebook();
-  let revision = initial.revision;
-  let saveStatus = initial.status;
-  let view = "quick";
+// KAASınaw and KAAKlass show different tabs of one gradebook, so they share it here. Two copies
+// would report each other's saves as conflicts.
+const initial = store.read();
+let gradebook = initial.data ?? emptyGradebook();
+let revision = initial.revision;
+let saveStatus = initial.status;
+
+// `tabs` are the parts to show: "attempts", "history", "quick", "written", "rubrics", "scales".
+export function mountGrading(container, tabs) {
+  let view = tabs[0];
   let lang = locale();
   let message = "";
   let calculated = null;
@@ -154,7 +156,7 @@ function mount(container) {
         view === "entry" ? gradebook.history.find(entry => entry.id === historyId) : null); break;
       default: content = views.quick(quick, choices(), choice(quick), calculated);
     }
-    container.innerHTML = views.shell(view, content);
+    container.innerHTML = views.shell(view, tabs, content);
     notices();
     if (focus) container.querySelector("[data-heading]")?.focus();
   }
@@ -369,7 +371,7 @@ function mount(container) {
     const url = URL.createObjectURL(new Blob([exportGradebook(gradebook)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "kaabaha-v1.json";
+    link.download = "mathkaa-baha-jurnali.json";
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -452,12 +454,6 @@ function mount(container) {
     try {
       switch (action) {
         case "nav": show(key); break;
-        case "legacy": {
-          const target = document.getElementById("baha-legacy-diagnostics");
-          target?.focus();
-          target?.scrollIntoView({ block: "start" });
-          break;
-        }
         case "new-scale": editScale(); break;
         case "edit-scale": editScale(gradebook.scales.find(item => item.id === key)); break;
         case "duplicate-scale": editScale(choices().find(item => item.id === key), true); break;
@@ -531,4 +527,13 @@ function mount(container) {
   });
 
   render();
+  return {
+    refresh: () => render(),
+    // The next draw starts at the first tab, not in a record that was left open.
+    reset() {
+      view = tabs[0];
+      message = "";
+      calculated = null;
+    }
+  };
 }

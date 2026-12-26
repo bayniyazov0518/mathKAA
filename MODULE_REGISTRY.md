@@ -10,7 +10,7 @@ All navigation menus, dashboard cards, header breadcrumbs, and global search que
 | `KAASabaq` | `lessons` | Interaktiv sabaqlar | Interaktiv darslar | Интерактивные уроки |
 | `KAALab` | `visuals` | Virtual laboratoriyalar | Virtual laboratoriyalar | Виртуальные лаборатории |
 | `KAADoska` | `eboard` | Elektron doska | Elektron doska | Электронная доска |
-| `KAABaha` | `diagnostics` | Diagnostika hám bahalaw | Diagnostika va baholash | Диагностика и оценивание |
+| `KAASat` | `sat` (soon) | SAT imtixanına tayarlıq | SAT imtihoniga tayyorgarlik | Подготовка к SAT |
 | `KAASınaw` | `constructor` | Ámeliy sınawlar | Amaliy sinovlar | Практические задания |
 | `KAAKlass` | `live` | Klass hám tapsırmalar | Sinf va topshiriqlar | Класс и задания |
 
