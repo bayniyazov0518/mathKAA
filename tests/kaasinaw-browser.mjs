@@ -338,7 +338,7 @@ async function legacyRoutes(page) {
   for (const lang of ["uz", "ru", "kaa"]) {
     await page.locator('.lang-btn[data-lang="' + lang + '"]').click();
     assert.equal(await page.locator("#section-play h2").textContent(),
-      await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.savedHeading, lang));
+      await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.classHeading, lang));
     assert.equal(await launch.count(), await page.evaluate(() => APP_DATA.games.length));
   }
   // A catalog saved before the old games were removed stays stored but lists none of them.

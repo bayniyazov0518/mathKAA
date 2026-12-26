@@ -130,9 +130,9 @@
       version: "4.0.0",
       gameCount: 7,
       translations: {
-        kaa: { label: "Matematikalıq oyınlar", desc: "Jeti oyın: Tez Esap, Kakuro, Sudoku, 2048, shaxmat, shashka hám domino" },
-        uz: { label: "Matematik o‘yinlar", desc: "Yetti o‘yin: Tez Hisob, Kakuro, Sudoku, 2048, shaxmat, shashka va domino" },
-        ru: { label: "Математические игры", desc: "Семь игр: Быстрый счёт, Какуро, Судоку, 2048, шахматы, шашки и домино" }
+        kaa: { label: "Matematikalıq oyınlar", desc: "Toǵız oyın: Maydan iyelew, Juldızlı grafik, Tez Esap, Kakuro, Sudoku, 2048, shaxmat, shashka hám domino" },
+        uz: { label: "Matematik o‘yinlar", desc: "To‘qqiz o‘yin: Maydon egallash, Yulduzli grafik, Tez Hisob, Kakuro, Sudoku, 2048, shaxmat, shashka va domino" },
+        ru: { label: "Математические игры", desc: "Девять игр: Захват площади, Звёздный график, Быстрый счёт, Какуро, Судоку, 2048, шахматы, шашки и домино" }
       }
     },
 

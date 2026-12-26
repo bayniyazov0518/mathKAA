@@ -188,5 +188,26 @@ window.APP_DATA = {
       }
     }
   ],
-  games: []
+  games: [
+    {
+      id: "oyin-maydan",
+      grade: "5–6",
+      filePath: "./modules/kaa-oyin/games/maydan/index.html",
+      i18n: {
+        kaa: { title: "Maydan iyelew", desc: "Tárepleri, maydanı yamasa perimetri boyınsha tuwrı tórtmúyeshlik sızıp, qarsılasıńızdan kóbirek ketekshe iyeleń. Kompyuterge qarsı yamasa eki oyınshı." },
+        uz: { title: "Maydon egallash", desc: "Tomonlari, yuzi yoki perimetri bo‘yicha to‘g‘ri to‘rtburchak chizib, raqibingizdan ko‘proq katak egallang. Kompyuterga qarshi yoki ikki o‘yinchi." },
+        ru: { title: "Захват площади", desc: "Чертите прямоугольники по сторонам, площади или периметру и займите больше клеток, чем соперник. Против компьютера или вдвоём." }
+      }
+    },
+    {
+      id: "oyin-grafik",
+      grade: "7–11",
+      filePath: "./modules/kaa-oyin/games/grafik/index.html",
+      i18n: {
+        kaa: { title: "Juldızlı grafik", desc: "Funkciyanıń parametrlerin tańlap, grafikti barlıq juldızdan ótkeriń: tuwrı sızıq, parabola, kórsetkishli funkciya hám sinus. 25 basqısh." },
+        uz: { title: "Yulduzli grafik", desc: "Funksiya parametrlarini tanlab, grafikni barcha yulduzlardan o‘tkazing: to‘g‘ri chiziq, parabola, ko‘rsatkichli funksiya va sinus. 25 bosqich." },
+        ru: { title: "Звёздный график", desc: "Подберите параметры функции, чтобы график прошёл через все звёзды: прямая, парабола, показательная функция и синус. 25 уровней." }
+      }
+    }
+  ]
 };

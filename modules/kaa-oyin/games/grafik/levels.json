@@ -1,0 +1,154 @@
+{
+  "ui": {
+    "kaa": {
+      "gradeSuffix": "-klass", "title": "Juldızlı grafik",
+      "goal": "Funkciyanı sonday tańlań, onıń grafigi barlıq juldızdan ótsin hám tosıqlarǵa tiymesin.",
+      "launch": "Iske túsiriw", "reset": "Qaytadan", "next": "Keyingi basqısh", "level": "Basqısh",
+      "hint": "Kómek", "coords": "Juldızlardıń koordinataların kórsetiw", "attempts": "Urınıs: {n}",
+      "ready": "Parametrlerdi tańlap, grafikti iske túsiriń.",
+      "win": "Barlıq juldız jıynaldı!", "same": "Bul mánislerdi sınap kórdińiz. Parametrdi ózgertiń.",
+      "miss": "x = {x} bolǵanda y {eq} {y} shıqtı, al juldız ({x}; {sy}) noqatında.",
+      "crash": "Grafik x ≈ {x} mánisinde tosıqqa tiydi.",
+      "less": "{p} mánisin kemeytiw", "more": "{p} mánisin arttırıw",
+      "earned": "3 juldızdan {n}", "board": "Koordinata tegisligi: juldızlar {s}, tosıqlar {o}",
+      "language": "Til"
+    },
+    "uz": {
+      "gradeSuffix": "-sinf", "title": "Yulduzli grafik",
+      "goal": "Funksiyani shunday tanlangki, uning grafigi barcha yulduzlardan o‘tsin va to‘siqlarga tegmasin.",
+      "launch": "Ishga tushirish", "reset": "Qaytadan", "next": "Keyingi bosqich", "level": "Bosqich",
+      "hint": "Yordam", "coords": "Yulduzlar koordinatalarini ko‘rsatish", "attempts": "Urinish: {n}",
+      "ready": "Parametrlarni tanlab, grafikni ishga tushiring.",
+      "win": "Barcha yulduzlar yig‘ildi!", "same": "Bu qiymatlarni sinab ko‘rdingiz. Parametrni o‘zgartiring.",
+      "miss": "x = {x} bo‘lganda y {eq} {y} chiqdi, yulduz esa ({x}; {sy}) nuqtada.",
+      "crash": "Grafik x ≈ {x} qiymatda to‘siqqa tegdi.",
+      "less": "{p} qiymatini kamaytirish", "more": "{p} qiymatini oshirish",
+      "earned": "3 yulduzdan {n}", "board": "Koordinata tekisligi: yulduzlar {s}, to‘siqlar {o}",
+      "language": "Til"
+    },
+    "ru": {
+      "gradeSuffix": " класс", "title": "Звёздный график",
+      "goal": "Подберите функцию так, чтобы её график прошёл через все звёзды и не задел препятствия.",
+      "launch": "Запустить", "reset": "Сначала", "next": "Следующий уровень", "level": "Уровень",
+      "hint": "Подсказка", "coords": "Показать координаты звёзд", "attempts": "Попытка: {n}",
+      "ready": "Выберите параметры и запустите график.",
+      "win": "Все звёзды собраны!", "same": "Эти значения вы уже пробовали. Измените параметр.",
+      "miss": "При x = {x} получилось y {eq} {y}, а звезда в точке ({x}; {sy}).",
+      "crash": "График задел препятствие при x ≈ {x}.",
+      "less": "Уменьшить {p}", "more": "Увеличить {p}",
+      "earned": "{n} из 3 звёзд", "board": "Координатная плоскость: звёзд {s}, препятствий {o}",
+      "language": "Язык"
+    }
+  },
+  "chapters": [
+    {
+      "id": "linear", "type": "linear", "grade": "7", "general": "y = kx + b",
+      "name": { "kaa": "Tuwrı sızıq", "uz": "To‘g‘ri chiziq", "ru": "Прямая" },
+      "hint": {
+        "kaa": "b sanı grafik OY kósherin qay jerde kesetuǵının kórsetedi. k sanı x 1 birlikke artqanda y qansha ózgeretuǵının kórsetedi.",
+        "uz": "b soni grafik OY o‘qini qayerda kesishini ko‘rsatadi. k soni x 1 birlikka ortganda y qancha o‘zgarishini ko‘rsatadi.",
+        "ru": "Число b показывает, где график пересекает ось OY. Число k показывает, на сколько меняется y, когда x увеличивается на 1."
+      },
+      "analysis": {
+        "flat": {"kaa": "k = 0: grafik OX kósherine parallel, y hámme jerde {b}.", "uz": "k = 0: grafik OX o‘qiga parallel, y hamma joyda {b}.", "ru": "k = 0: график параллелен оси OX, y везде равен {b}."},
+        "up": {"kaa": "k > 0: funkciya ósiwshi. x 1 birlikke artqanda y {k} birlikke artadı.", "uz": "k > 0: funksiya o‘suvchi. x 1 birlikka ortganda y {k} birlikka ortadi.", "ru": "k > 0: функция возрастает. При увеличении x на 1 значение y увеличивается на {k}."},
+        "down": {"kaa": "k < 0: funkciya kemiwshi. x 1 birlikke artqanda y {k} birlikke kemeyedi.", "uz": "k < 0: funksiya kamayuvchi. x 1 birlikka ortganda y {k} birlikka kamayadi.", "ru": "k < 0: функция убывает. При увеличении x на 1 значение y уменьшается на {k}."}
+      },
+      "params": [ { "id": "k", "min": -4, "max": 4, "step": 0.5 }, { "id": "b", "min": -6, "max": 6, "step": 1 } ],
+      "start": { "k": 1, "b": 0 },
+      "levels": [
+        { "id": "linear-1", "stars": [[-3, -2], [0, 1], [3, 4]], "obstacles": [], "solution": { "k": 1, "b": 1 } },
+        { "id": "linear-2", "stars": [[0, 3], [2, -1], [4, -5]], "obstacles": [], "solution": { "k": -2, "b": 3 } },
+        { "id": "linear-3", "stars": [[-4, -4], [2, -1], [6, 1]], "obstacles": [], "solution": { "k": 0.5, "b": -2 } },
+        { "id": "linear-4", "stars": [[-5, -3], [4, -3]], "obstacles": [[0, 1, 1]], "solution": { "k": 0, "b": -3 } },
+        { "id": "linear-5", "stars": [[2, 2]], "obstacles": [[-3, 2, 1], [0, 0, 1], [5, 4, 1], [5, -1, 1]], "solution": { "k": -0.5, "b": 3 } }
+      ]
+    },
+    {
+      "id": "vertex", "type": "vertex", "grade": "8", "general": "y = a(x − m)² + n",
+      "name": { "kaa": "Parabola tóbesi", "uz": "Parabola uchi", "ru": "Вершина параболы" },
+      "hint": {
+        "kaa": "Parabola tóbesi (m; n) noqatında. a > 0 bolsa shaqaları joqarıǵa, a < 0 bolsa tómenge qaraydı.",
+        "uz": "Parabola uchi (m; n) nuqtada. a > 0 bo‘lsa shoxlari yuqoriga, a < 0 bo‘lsa pastga qaraydi.",
+        "ru": "Вершина параболы в точке (m; n). При a > 0 ветви направлены вверх, при a < 0 вниз."
+      },
+      "analysis": {
+        "up": {"kaa": "Parabola tóbesi ({m}; {n}) noqatında, shaqaları joqarıǵa qaraǵan.", "uz": "Parabola uchi ({m}; {n}) nuqtada, shoxlari yuqoriga qaragan.", "ru": "Вершина параболы ({m}; {n}), ветви направлены вверх."},
+        "down": {"kaa": "Parabola tóbesi ({m}; {n}) noqatında, shaqaları tómenge qaraǵan.", "uz": "Parabola uchi ({m}; {n}) nuqtada, shoxlari pastga qaragan.", "ru": "Вершина параболы ({m}; {n}), ветви направлены вниз."}
+      },
+      "params": [ { "id": "a", "min": -2, "max": 2, "step": 0.5, "nonzero": true }, { "id": "m", "min": -6, "max": 6, "step": 1 }, { "id": "n", "min": -5, "max": 5, "step": 1 } ],
+      "start": { "a": 1, "m": 0, "n": 0 },
+      "levels": [
+        { "id": "vertex-1", "stars": [[-2, 0], [0, -4], [2, 0]], "obstacles": [], "solution": { "a": 1, "m": 0, "n": -4 } },
+        { "id": "vertex-2", "stars": [[1, 2], [3, -2], [5, 2]], "obstacles": [], "solution": { "a": 1, "m": 3, "n": -2 } },
+        { "id": "vertex-3", "stars": [[-4, 1], [-2, 5], [0, 1]], "obstacles": [[4, 3, 1]], "solution": { "a": -1, "m": -2, "n": 5 } },
+        { "id": "vertex-4", "stars": [[-5, -4], [1, 2], [3, -4]], "obstacles": [], "solution": { "a": -0.5, "m": -1, "n": 4 } },
+        { "id": "vertex-5", "stars": [[1, 1], [5, 1]], "obstacles": [[3, 2, 1], [0, -3, 1]], "solution": { "a": 0.5, "m": 3, "n": -1 } }
+      ]
+    },
+    {
+      "id": "zeros", "type": "zeros", "grade": "9", "general": "y = a(x − p)(x − q)",
+      "name": { "kaa": "Funkciya nolleri", "uz": "Funksiya nollari", "ru": "Нули функции" },
+      "hint": {
+        "kaa": "x = p hám x = q bolǵanda y = 0, yaǵnıy grafik OX kósherin usı eki noqatta kesedi. a sanın úshinshi juldızdan tabıń.",
+        "uz": "x = p va x = q bo‘lganda y = 0, ya’ni grafik OX o‘qini shu ikki nuqtada kesadi. a sonini uchinchi yulduzdan toping.",
+        "ru": "При x = p и x = q получается y = 0: в этих точках график пересекает ось OX. Число a найдите по третьей звезде."
+      },
+      "analysis": {
+        "any": {"kaa": "Funkciya nolleri: {p} hám {q}. Grafik OX kósherin usı eki noqatta kesedi.", "uz": "Funksiya nollari: {p} va {q}. Grafik OX o‘qini shu ikki nuqtada kesadi.", "ru": "Нули функции: {p} и {q}. В этих точках график пересекает ось OX."}
+      },
+      "params": [ { "id": "a", "min": -2, "max": 2, "step": 0.5, "nonzero": true }, { "id": "p", "min": -7, "max": 7, "step": 1 }, { "id": "q", "min": -7, "max": 7, "step": 1 } ],
+      "start": { "a": 1, "p": -1, "q": 1 },
+      "levels": [
+        { "id": "zeros-1", "stars": [[-1, 0], [1, -4], [3, 0]], "obstacles": [], "solution": { "a": 1, "p": -1, "q": 3 } },
+        { "id": "zeros-2", "stars": [[-4, 0], [-2, 4], [0, 0]], "obstacles": [], "solution": { "a": -1, "p": -4, "q": 0 } },
+        { "id": "zeros-3", "stars": [[-2, 0], [0, -4], [4, 0]], "obstacles": [], "solution": { "a": 0.5, "p": -2, "q": 4 } },
+        { "id": "zeros-4", "stars": [[-5, 0], [-1, 4], [1, 0]], "obstacles": [[4, 3, 1]], "solution": { "a": -0.5, "p": -5, "q": 1 } },
+        { "id": "zeros-5", "stars": [[1, 0], [3, -4], [6, 5]], "obstacles": [[-3, 0, 1]], "solution": { "a": 1, "p": 1, "q": 5 } }
+      ]
+    },
+    {
+      "id": "exponent", "type": "exponent", "grade": "10–11", "general": "y = a<sup>x − m</sup> + n",
+      "name": { "kaa": "Kórsetkishli funkciya", "uz": "Ko‘rsatkichli funksiya", "ru": "Показательная функция" },
+      "hint": {
+        "kaa": "a > 1 bolsa funkciya ósedi, 0 < a < 1 bolsa kemiydi. Grafik y = n tuwrı sızıǵına jaqınlasadı, x = m bolǵanda y = n + 1.",
+        "uz": "a > 1 bo‘lsa funksiya o‘sadi, 0 < a < 1 bo‘lsa kamayadi. Grafik y = n to‘g‘ri chiziqqa yaqinlashadi, x = m bo‘lganda y = n + 1.",
+        "ru": "При a > 1 функция возрастает, при 0 < a < 1 убывает. График приближается к прямой y = n, а при x = m получается y = n + 1."
+      },
+      "analysis": {
+        "up": {"kaa": "a > 1: funkciya ósiwshi. Grafik y = {n} tuwrı sızıǵına jaqınlasadı.", "uz": "a > 1: funksiya o‘suvchi. Grafik y = {n} to‘g‘ri chiziqqa yaqinlashadi.", "ru": "a > 1: функция возрастает. График приближается к прямой y = {n}."},
+        "down": {"kaa": "0 < a < 1: funkciya kemiwshi. Grafik y = {n} tuwrı sızıǵına jaqınlasadı.", "uz": "0 < a < 1: funksiya kamayuvchi. Grafik y = {n} to‘g‘ri chiziqqa yaqinlashadi.", "ru": "0 < a < 1: функция убывает. График приближается к прямой y = {n}."}
+      },
+      "params": [ { "id": "a", "values": [0.25, 0.5, 2, 3, 4] }, { "id": "m", "min": -4, "max": 4, "step": 1 }, { "id": "n", "min": -5, "max": 5, "step": 1 } ],
+      "start": { "a": 2, "m": 0, "n": 0 },
+      "levels": [
+        { "id": "exponent-1", "stars": [[0, -2], [2, 1], [3, 5]], "obstacles": [], "solution": { "a": 2, "m": 0, "n": -3 } },
+        { "id": "exponent-2", "stars": [[-2, 3], [-1, 1], [0, 0]], "obstacles": [], "solution": { "a": 0.5, "m": 0, "n": -1 } },
+        { "id": "exponent-3", "stars": [[2, -3], [3, -1], [4, 5]], "obstacles": [], "solution": { "a": 3, "m": 2, "n": -4 } },
+        { "id": "exponent-4", "stars": [[-2, 3], [-1, -1], [1, -4]], "obstacles": [], "solution": { "a": 0.5, "m": 1, "n": -5 } },
+        { "id": "exponent-5", "stars": [[1, 2]], "obstacles": [[-4, -2, 1], [-4, 1, 1], [4, 1, 1]], "solution": { "a": 3, "m": 0, "n": -1 } }
+      ]
+    },
+    {
+      "id": "sine", "type": "sine", "grade": "10–11", "general": "y = A sin(kx) + c", "xUnit": "pi",
+      "name": { "kaa": "Sinus tolqını", "uz": "Sinus to‘lqini", "ru": "Волна синуса" },
+      "hint": {
+        "kaa": "c sanı orta sızıqtı, |A| onnan eń úlken awısıwdı beredi. Period 2π : k formulası menen tabıladı.",
+        "uz": "c soni o‘rta chiziqni, |A| undan eng katta og‘ishni beradi. Davr 2π : k formula bilan topiladi.",
+        "ru": "Число c задаёт среднюю линию, |A| — наибольшее отклонение от неё. Период находится по формуле 2π : k."
+      },
+      "analysis": {
+        "any": {"kaa": "Orta sızıq y = {c}, amplituda {A}, period {T}.", "uz": "O‘rta chiziq y = {c}, amplituda {A}, davr {T}.", "ru": "Средняя линия y = {c}, амплитуда {A}, период {T}."}
+      },
+      "params": [ { "id": "A", "min": -4, "max": 4, "step": 1, "nonzero": true }, { "id": "k", "values": [0.5, 1, 2, 3] }, { "id": "c", "min": -3, "max": 3, "step": 1 } ],
+      "start": { "A": 1, "k": 1, "c": 0 },
+      "levels": [
+        { "id": "sine-1", "stars": [[-0.5, -3], [0, 0], [0.5, 3]], "obstacles": [], "solution": { "A": 3, "k": 1, "c": 0 } },
+        { "id": "sine-2", "stars": [[0, 1], [0.5, 3], [1.5, -1]], "obstacles": [], "solution": { "A": 2, "k": 1, "c": 1 } },
+        { "id": "sine-3", "stars": [[-0.25, -3], [0.25, 3], [0.75, -3]], "obstacles": [[-1.25, 0, 0.7]], "solution": { "A": 3, "k": 2, "c": 0 } },
+        { "id": "sine-4", "stars": [[-1, 1], [0, -1], [1, -3]], "obstacles": [], "solution": { "A": -2, "k": 0.5, "c": -1 } },
+        { "id": "sine-5", "stars": [[-0.25, -5], [0.25, 3], [0.5, -1]], "obstacles": [[-1.25, 1, 1], [0.75, 1, 1]], "solution": { "A": 4, "k": 2, "c": -1 } }
+      ]
+    }
+  ]
+}

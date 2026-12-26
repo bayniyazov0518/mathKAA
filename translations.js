@@ -776,9 +776,8 @@ window.TRANSLATIONS = {
       },
       "games": {
         "heading": "Matematikalıq oyınlar",
-        "savedHeading": "Usı brauzerde saqlanǵan oyınlar",
+        "classHeading": "Klass temaları boyınsha oyınlar",
         "playBtn": "▶ Oyındı ashıw",
-        "fileLabel": "Fayl:",
         "gradeSuffix": "-klass"
       },
       "generator": {
@@ -2168,9 +2167,8 @@ window.TRANSLATIONS = {
       },
       "games": {
         "heading": "Matematik o‘yinlar",
-        "savedHeading": "Shu brauzerda saqlangan o‘yinlar",
+        "classHeading": "Sinf mavzulari bo‘yicha o‘yinlar",
         "playBtn": "▶ O‘yinni ochish",
-        "fileLabel": "Fayl:",
         "gradeSuffix": "-sinf"
       },
       "generator": {
@@ -3560,9 +3558,8 @@ window.TRANSLATIONS = {
       },
       "games": {
         "heading": "Математические игры",
-        "savedHeading": "Игры, сохранённые в этом браузере",
+        "classHeading": "Игры по школьным темам",
         "playBtn": "▶ Открыть игру",
-        "fileLabel": "Файл:",
         "gradeSuffix": " класс"
       },
       "generator": {
