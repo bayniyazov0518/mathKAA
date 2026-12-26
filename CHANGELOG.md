@@ -1,5 +1,12 @@
 # Changelog
 
+## KAAJarat: printable handouts and cards (2026-12-26)
+
+- KAAJarat is now an active section, built from its own repository into `modules/kaa-jarat/app/`. It makes matching cards, dominoes, exit tickets, reference cards, "find the error" cards and A/B/C levels for 40 topics of grades 5–11, without the internet.
+- A teacher can edit every card, add topics, print on A4 with the answers on a separate page, and save as Word or JSON.
+- Language and theme follow the platform. Sets and topics stay in this browser. "Meniń maǵlıwmatım" saves them to a file and deletes them only when the teacher's own work is ticked.
+- AI cards are off: the platform's AI proxy has no route for them.
+
 ## Mark journal linked to classes (2026-12-26)
 
 - A mark can name a class and a student from KAAKlass: quick marks, written work, criteria, and tests graded in KAASınaw. Once a class is chosen, a student is needed too.

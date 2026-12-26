@@ -6,19 +6,21 @@
 
   const REQUEST_KEY = "mathkaa.clear-request";
   // Other sites can share this origin's storage, so only MathKAA key prefixes are touched.
-  const OWNED = /^(vm_|mk_|mathkaa|kaa(?:qural|formula|lab|sinaw|baha|oyin|doska|sabaq)[-_.])/i;
+  const OWNED = /^(vm_|mk_|mathkaa|kaa(?:qural|formula|lab|sinaw|baha|oyin|doska|sabaq|jarat)[-_.])/i;
   // Language, theme and similar choices say nothing about a person.
   const PREFERENCES = new Set([
     "vm_lang", "vm_theme", "vm_snow", "mathkaa_theme", "mathkaa-theme", "mathkaa_lab026_theme",
     "kaaqural-lang", "kaaqural-dark", "kaaqural-favorites", "kaaformula_theme_v1",
-    "mathkaa_kaaturmis_theme_v1", "mathkaa_kaaturmis_lang_v1", "mathkaa_tapsirma_prefs_v1"
+    "mathkaa_kaaturmis_theme_v1", "mathkaa_kaaturmis_lang_v1", "mathkaa_tapsirma_prefs_v1",
+    "kaajarat.lang", "kaajarat.theme"
   ]);
   const ASSESSMENT_KEY = "mathkaa.assessment.v1";
   // A teacher's own work, deleted only when the checkbox is ticked.
   const TEACHER_WORK = new Set([
     "vm_custom_lessons", "vm_curriculum_v1", "vm_practice_games_v1", "vm_kaalab_registry_overrides_v1",
     "mathkaa.kaadoska", "mathkaa_tapsirma_saved_v1", "mathkaa.kaaklass.v1", "mathkaa.kaaklass.names.v1",
-    "mathkaa.kaaklass.sheets.v1", ASSESSMENT_KEY
+    "mathkaa.kaaklass.sheets.v1", "mathkaa.kaajarat.decks.v2", "mathkaa.kaajarat.activeDeck.v2",
+    "mathkaa.kaajarat.customTopics.v1", ASSESSMENT_KEY
   ]);
 
   const BACKUP_KIND = "mathkaa-backup";

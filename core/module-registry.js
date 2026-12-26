@@ -176,18 +176,18 @@
       id: "studio",
       brandSuffix: "Jarat",
       brandName: "KAAJarat",
-      group: "future",
-      status: "soon",
-      route: "soon:studio",
+      group: "core",
+      status: "active",
+      route: "studio",
       icon: "studio",
       color: "#2563EB",
       permissions: ["teacher", "admin"],
-      componentReference: null,
-      version: "planned",
+      componentReference: "section-studio",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "Sabaq konstruktorı", desc: "Modullıq bloklardan jańa sabaq jıynaw studiyası" },
-        uz: { label: "Dars konstruktori", desc: "Modulli bloklardan yangi dars yig‘ish studiyasi" },
-        ru: { label: "Конструктор уроков", desc: "Студия сборки уроков из модульных блоков" }
+        kaa: { label: "Tarqatpa hám kartoshkalar", desc: "40 tema boyınsha juplaw, domino, shıǵıw bileti hám basqa tarqatpalardı tayarlap, A4 betke basıp shıǵarıw" },
+        uz: { label: "Tarqatma va kartochkalar", desc: "40 mavzu bo‘yicha juftlash, domino, chiqish bileti va boshqa tarqatmalarni tayyorlab, A4 qog‘ozga chop etish" },
+        ru: { label: "Раздатка и карточки", desc: "Пары, домино, билеты выхода и другие карточки по 40 темам для печати на A4" }
       }
     },
     {

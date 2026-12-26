@@ -37,17 +37,10 @@
 
 ## 3. Module Registry (`core/module-registry.js`)
 
-Total modules: **17** (**7** `active` in `group: "core"`, **10** `soon` in `group: "future"`):
+Total modules: **17** (**12** `active`, **5** `soon`):
 
-- **Active (`status: "active"`):**
-  1. `home` (`KAAOray`) -> `#section-home`
-  2. `lessons` (`KAASabaq`) -> `#section-lessons`
-  3. `visuals` (`KAALab`) -> `#section-visuals`
-  4. `tools` (`KAAQural`) -> `#section-tools` + floating draggable `#kaaquralHostPane`
-  5. `eboard` (`KAADoska`) -> `#section-eboard`
-  6. `diagnostics` (`KAABaha`) -> `#section-diagnostics`
-  7. `constructor` (`KAASınaw`) -> `#section-constructor`
-- **Planned (`status: "soon"`, `route: "soon:<id>"`):** `task`, `play`, `studio`, `motion`, `life`, `live`, `library`, `ai`, `analytics`, `community`.
+- **Active (`status: "active"`), each in `#section-<id>`:** `home` (`KAAOray`), `lessons` (`KAASabaq`), `visuals` (`KAALab`), `constructor` (`KAASınaw`), `task` (`KAATapsırma`), `tools` (`KAAQural`), `eboard` (`KAADoska`), `studio` (`KAAJarat`), `formula` (`KAAFormula`), `life` (`KAATurmıs`), `live` (`KAAKlass`), `ai` (`KAAAqıl`).
+- **Planned (`status: "soon"`):** `sat` (`KAASat`), `play` (`KAAOyın`), `library` (`KAAKitap`), `analytics` (`KAATallaw`), `community` (`KAAJámaat`).
 
 ## 4. KAALab Catalog & Integration Contract
 

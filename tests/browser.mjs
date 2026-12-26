@@ -71,13 +71,31 @@ async function runScenarios(browser, origin, width) {
       await goToModule(page, 'play', 'soon');
       assert.ok((await page.locator('#soonModuleTitle').textContent()).includes('Oyın'));
     }],
+    ['KAAJarat follows the shell language, keeps typed text and prints the answers on their own page', async page => {
+      await goToModule(page, 'studio');
+      const studio = page.frameLocator('#kaajaratFrame');
+      const title = studio.locator('input').first();
+      await title.fill('Meniń toplamım');
+      for (const [lang, save] of [['ru', 'Сохранить'], ['uz', 'Saqlash'], ['kaa', 'Saqlaw']]) {
+        await page.locator(`[data-lang="${lang}"]`).first().click();
+        await studio.getByText(save, { exact: true }).waitFor();
+        assert.equal(await title.inputValue(), 'Meniń toplamım');
+      }
+      assert.equal(await studio.getByText('KAAAqıl').count(), 0, 'AI is offered without a server for it');
+      await studio.getByText('Saqlaw', { exact: true }).click();
+      assert.ok((await page.evaluate(() => localStorage.getItem('mathkaa.kaajarat.decks.v2'))).includes('Meniń toplamım'));
+      await page.goto(new URL('modules/kaa-jarat/app/index.html?embed=1&format=exit_ticket&topic=fractions', page.url()).href);
+      await page.locator('.a4-sheet').nth(1).waitFor();
+      const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+      assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 2);
+    }],
     ['Clearing device data removes names and results, and own work only when asked', async page => {
       const markup = '<img src="x" onerror="window.injected = true">';
       const seed = () => page.evaluate(title => {
         localStorage.clear();
         const attempt = { note: 'Aybek' };
         const values = {
-          vm_lang: 'kaa', vm_diag_history: '[]', vm_custom_lessons: '[]', 'mathkaa.qr007.v3': 'Aybek',
+          vm_lang: 'kaa', vm_diag_history: '[]', vm_custom_lessons: '[]', 'mathkaa.kaajarat.decks.v2': '[]', 'mathkaa.qr007.v3': 'Aybek',
           'MathKAA.QR-002.v3': 'Aybek', 'mathkaa.kaabaha.v1': 'Aybek', otherSite: 'keep',
           'mathkaa.assessment.v1': JSON.stringify({ kind: 'k', version: 1, data: { assessments: ['mine'], attempts: [attempt] } }),
           mk_recent_activity_v1: JSON.stringify([{ id: title, type: title, module: title, title }])
@@ -105,6 +123,8 @@ async function runScenarios(browser, origin, width) {
       assert.equal(kept.vm_custom_lessons, '[]');
       assert.deepEqual(JSON.parse(kept['mathkaa.assessment.v1']).data, { assessments: ['mine'], attempts: [] });
       const all = await clear(true);
+      assert.equal(kept['mathkaa.kaajarat.decks.v2'], '[]');
+      assert.equal('mathkaa.kaajarat.decks.v2' in all, false);
       assert.equal('vm_custom_lessons' in all, false);
       assert.equal('mathkaa.assessment.v1' in all, false);
       await page.reload();

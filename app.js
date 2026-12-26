@@ -259,6 +259,7 @@
     syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
     syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
     syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
+    syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -303,6 +304,7 @@
     syncEmbeddedModuleFrame("kaatapsirmaFrame", "modules/kaa-tapsirma/app/index.html", false);
     syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
     syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
+    syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", false);
   }
 
   function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
@@ -672,6 +674,8 @@
       sectionName = "formula";
     } else if (sectionName === "turmis" || sectionName === "kaaturmis" || sectionName === "soon:life") {
       sectionName = "life";
+    } else if (sectionName === "jarat" || sectionName === "kaajarat" || sectionName === "soon:studio") {
+      sectionName = "studio";
     } else if (sectionName === "diagnostics") {
       sectionName = "constructor"; // KAABaha is closed; tests are checked in KAASınaw.
     }
@@ -717,6 +721,8 @@
       syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", true);
     } else if (state.activeSection === "life") {
       syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", true);
+    } else if (state.activeSection === "studio") {
+      syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", true);
     }
   }
 
@@ -4380,6 +4386,7 @@
     let hashSection = (location.hash || "").replace(/^#/, "").trim();
     if (hashSection === "motion" || hashSection === "soon:motion") hashSection = "formula";
     if (hashSection === "turmis" || hashSection === "kaaturmis" || hashSection === "soon:life") hashSection = "life";
+    if (hashSection === "jarat" || hashSection === "kaajarat" || hashSection === "soon:studio") hashSection = "studio";
     if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
       switchSection(hashSection);
     }
