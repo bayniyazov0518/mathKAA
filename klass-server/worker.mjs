@@ -13,7 +13,7 @@ import { ApiError } from "./errors.mjs";
 import { googleSub, hmac, randomHex, sameText, sha256 } from "./identity.mjs";
 import { answerKey, grade, sealTest, usableTest } from "./tests-on-server.mjs";
 
-const { fileUrl, validDay, validFiles } = globalThis.window.KAAKlassCode;
+const { fileUrl, validDay, validFiles, validSheet, plainSheet, validSheetAnswers, filledIn } = globalThis.window.KAAKlassCode;
 
 const MAX_BODY = 400 * 1024;
 const MINUTE = 60000;
@@ -263,7 +263,6 @@ async function resetPassword(ctx) {
 function randomCode() {
   return Array.from(crypto.getRandomValues(new Uint8Array(6)), byte => ALPHABET[byte % 32]).join("");
 }
-// Classes and tasks share one box for typing a code, so one code never names both.
 async function freeCode(env) {
   for (let i = 0; i < 10; i++) {
     const code = randomCode();
@@ -277,12 +276,9 @@ const publicTask = row => ({
   attempts: row.attempts, files: JSON.parse(row.files), createdAt: row.created_at
 });
 
+// Only a class has a code people type or open by link. Its tasks appear to its members.
 async function openCode({ env, request, params: [code] }) {
   await hit(env, `code:${network(request)}`, 300, 10 * MINUTE);
-  const task = await env.DB.prepare(`SELECT tasks.* FROM tasks JOIN classes ON classes.id = tasks.class_id
-    WHERE tasks.code = ? AND classes.archived = 0`).bind(code).first();
-  // The sealed test goes out as stored text: parsing a test with pictures would cost time for nothing.
-  if (task) return new RawJson(`{"kind":"task","task":${JSON.stringify(publicTask(task))},"test":${task.sealed ?? "null"}}`);
   const item = await env.DB.prepare(`SELECT classes.name, classes.grade, users.name AS teacher, users.icon AS icon FROM classes
     JOIN users ON users.id = classes.teacher_id WHERE classes.code = ? AND classes.archived = 0`).bind(code).first();
   need(item, "badCode", 404);
@@ -319,6 +315,21 @@ async function ownTask(ctx) {
     WHERE tasks.code = ? AND classes.teacher_id = ?`).bind(ctx.params[0], user.id).first();
   need(task, "notFound", 404);
   return task;
+}
+
+// A task opens for the class's teacher and for students the teacher has accepted.
+async function memberTask(ctx, user) {
+  const task = await ctx.env.DB.prepare(`SELECT tasks.* FROM tasks JOIN classes ON classes.id = tasks.class_id
+    JOIN members ON members.class_id = tasks.class_id AND members.user_id = ? AND members.approved = 1
+    WHERE tasks.code = ? AND classes.archived = 0`).bind(user.id, ctx.params[0]).first();
+  need(task, "notFound", 404);
+  return task;
+}
+async function readTask(ctx) {
+  const user = await signedIn(ctx);
+  const task = await (user.role === "teacher" ? ownTask(ctx) : memberTask(ctx, user));
+  // The sealed test goes out as stored text: parsing a test with pictures would cost time for nothing.
+  return new RawJson(`{"task":${JSON.stringify(publicTask(task))},"test":${task.sealed ?? "null"}}`);
 }
 
 async function listClasses(ctx) {
@@ -395,7 +406,8 @@ async function removeMember(ctx) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM members WHERE class_id = ? AND user_id = ?").bind(item.id, params[1]),
     env.DB.prepare(`DELETE FROM results WHERE ${inClass}`).bind(params[1], item.id),
-    env.DB.prepare(`DELETE FROM marks WHERE ${inClass}`).bind(params[1], item.id)
+    env.DB.prepare(`DELETE FROM marks WHERE ${inClass}`).bind(params[1], item.id),
+    env.DB.prepare(`DELETE FROM copies WHERE ${inClass}`).bind(params[1], item.id)
   ]);
   return {};
 }
@@ -404,7 +416,7 @@ async function removeMember(ctx) {
 async function createTask(ctx) {
   const { env, body } = ctx;
   const item = await ownClass(ctx);
-  need(["lesson", "lab", "game", "test"].includes(body.type) && isTitle(body.title) && validDay(body.day) &&
+  need(["lesson", "lab", "game", "test", "sheet"].includes(body.type) && isTitle(body.title) && validDay(body.day) &&
     Number.isInteger(body.attempts) && body.attempts >= 0 && body.attempts <= 10);
   need(validFiles(body.files) && body.files.every(file => file.name.length <= 80 && fileUrl(file.url)), "badFile");
   const code = await freeCode(env);
@@ -415,6 +427,10 @@ async function createTask(ctx) {
     sealed = JSON.stringify(sealTest(body.test, ref));
     key = JSON.stringify(answerKey(body.test));
   } else need(typeof ref === "string" && /^[\w.-]{1,80}$/.test(ref) && body.attempts === 0);
+  if (body.type === "sheet") {
+    need(validSheet(body.sheet), "badSheet");
+    sealed = JSON.stringify(plainSheet(body.sheet));
+  }
   const files = body.files.map(({ name, url }) => ({ name, url }));
   const { meta } = await env.DB.prepare(`INSERT INTO tasks (code, class_id, type, ref, title, day, attempts, files, sealed, answer_key, created_at)
     SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11 WHERE (SELECT COUNT(*) FROM tasks WHERE class_id = ?2) < ?12`)
@@ -430,16 +446,18 @@ async function deleteTask(ctx) {
 async function readResults(ctx) {
   const { env } = ctx;
   const task = await ownTask(ctx);
-  const [results, marks] = await env.DB.batch([
+  const [results, marks, copies] = await env.DB.batch([
     env.DB.prepare(`SELECT id, who, user_id, name, icon, score, items, created_at FROM results WHERE task_code = ? ORDER BY created_at LIMIT ${LIMITS.results}`).bind(task.code),
-    env.DB.prepare("SELECT who, score FROM marks WHERE task_code = ?").bind(task.code)
+    env.DB.prepare("SELECT who, score FROM marks WHERE task_code = ?").bind(task.code),
+    env.DB.prepare("SELECT user_id, filled, state, updated_at FROM copies WHERE task_code = ?").bind(task.code)
   ]);
   return {
     results: results.results.map(row => ({
       id: row.id, who: row.who, userId: row.user_id, name: row.name, icon: row.icon, score: row.score,
       items: row.items === null ? null : JSON.parse(row.items), at: row.created_at
     })),
-    marks: Object.fromEntries(marks.results.map(row => [row.who, row.score]))
+    marks: Object.fromEntries(marks.results.map(row => [row.who, row.score])),
+    copies: Object.fromEntries(copies.results.map(row => [`u:${row.user_id}`, { filled: row.filled, state: row.state, at: row.updated_at }]))
   };
 }
 async function readAnswers(ctx) {
@@ -448,7 +466,7 @@ async function readAnswers(ctx) {
   need(result?.responses && task.answer_key, "notFound", 404);
   return new RawJson(`{"questions":${task.answer_key},"responses":${result.responses},"items":${result.items}}`);
 }
-const isWho = value => typeof value === "string" && /^(u:[0-9a-f]{24}|g:[0-9a-f]{32})$/.test(value);
+const isWho = value => typeof value === "string" && /^u:[0-9a-f]{24}$/.test(value);
 async function setMark(ctx) {
   const { env, body } = ctx;
   const task = await ownTask(ctx);
@@ -458,7 +476,7 @@ async function setMark(ctx) {
     return {};
   }
   // Only somebody in this class or somebody who has sent a result can get a mark.
-  const userId = body.who.startsWith("u:") ? body.who.slice(2) : null;
+  const userId = body.who.slice(2);
   const known = await env.DB.prepare(`SELECT 1 AS yes FROM results WHERE task_code = ?1 AND who = ?2
     UNION ALL SELECT 1 FROM members WHERE class_id = ?3 AND user_id = ?4 AND approved = 1`).bind(task.code, body.who, task.class_id, userId).first();
   need(known, "notFound", 404);
@@ -470,8 +488,67 @@ async function deleteResults(ctx) {
   const { env, body } = ctx;
   const task = await ownTask(ctx);
   need(isWho(body.who));
-  await env.DB.batch(["results", "marks"].map(table =>
-    env.DB.prepare(`DELETE FROM ${table} WHERE task_code = ? AND who = ?`).bind(task.code, body.who)));
+  await env.DB.batch([
+    ...["results", "marks"].map(table => env.DB.prepare(`DELETE FROM ${table} WHERE task_code = ? AND who = ?`).bind(task.code, body.who)),
+    env.DB.prepare("DELETE FROM copies WHERE task_code = ? AND user_id = ?").bind(task.code, body.who.slice(2))
+  ]);
+  return {};
+}
+
+/* ---------- Worksheets: each student's own copy ---------- */
+const copyOf = (env, code, userId) => env.DB.prepare(`SELECT copies.*,
+  (SELECT score FROM marks WHERE task_code = copies.task_code AND user_id = copies.user_id) AS mark
+  FROM copies WHERE task_code = ? AND user_id = ?`).bind(code, userId).first();
+const copyJson = (task, copy) => new RawJson(`{"sheet":${task.sealed},"answers":${copy?.answers ?? "{}"},"rest":${JSON.stringify({
+  state: copy?.state ?? "draft", comment: copy?.comment ?? "", mark: copy?.mark ?? null, at: copy?.updated_at ?? null })}}`);
+const isSheet = task => need(task.type === "sheet", "notFound", 404);
+async function studentSheet(ctx) {
+  const user = await signedIn(ctx, "student");
+  const task = await memberTask(ctx, user);
+  isSheet(task);
+  return { user, task };
+}
+async function readCopy(ctx) {
+  const { user, task } = await studentSheet(ctx);
+  return copyJson(task, await copyOf(ctx.env, task.code, user.id));
+}
+// A copy the teacher already has stays as it was sent.
+const keepCopy = (env, task, user, answers, state) => env.DB.prepare(`INSERT INTO copies (task_code, user_id, answers, filled, state, updated_at)
+  VALUES (?1, ?2, ?3, ?4, COALESCE(?5, 'draft'), ?6) ON CONFLICT (task_code, user_id) DO UPDATE
+  SET answers = ?3, filled = ?4, state = COALESCE(?5, state), updated_at = ?6 WHERE state <> 'sent'`)
+  .bind(task.code, user.id, JSON.stringify(answers), filledIn(answers), state, Date.now());
+async function saveCopy(ctx) {
+  const { user, task } = await studentSheet(ctx);
+  await hit(ctx.env, `copy:${user.id}`, 120, 10 * MINUTE);
+  const { answers } = ctx.body;
+  need(validSheetAnswers(answers, JSON.parse(task.sealed)), "badRequest");
+  const { meta } = await keepCopy(ctx.env, task, user, answers, null).run();
+  need(meta.changes === 1, "alreadySent", 409);
+  return {};
+}
+async function studentCopy(ctx) {
+  const task = await ownTask(ctx);
+  isSheet(task);
+  const copy = await copyOf(ctx.env, task.code, ctx.params[1]);
+  need(copy, "notFound", 404);
+  return { task, copy };
+}
+async function openCopy(ctx) {
+  const { task, copy } = await studentCopy(ctx);
+  return copyJson(task, copy);
+}
+async function reviewCopy(ctx) {
+  const { env, body } = ctx;
+  const { task, copy } = await studentCopy(ctx);
+  need(typeof body.comment === "string" && body.comment.length <= 1000 && typeof body.back === "boolean");
+  need(!body.back || copy.state === "sent", "notSentCopy", 409);
+  const key = [task.code, copy.user_id];
+  await env.DB.batch([
+    env.DB.prepare("UPDATE copies SET comment = ?3, state = CASE WHEN ?4 = 1 THEN 'back' ELSE state END WHERE task_code = ?1 AND user_id = ?2")
+      .bind(...key, body.comment.trim(), body.back ? 1 : 0),
+    // Work that goes back is unfinished again.
+    ...(body.back ? ["results", "marks"].map(table => env.DB.prepare(`DELETE FROM ${table} WHERE task_code = ? AND user_id = ?`).bind(...key)) : [])
+  ]);
   return {};
 }
 
@@ -511,7 +588,8 @@ async function myClasses(ctx) {
       WHERE members.user_id = ? AND classes.archived = 0 ORDER BY members.created_at DESC`).bind(user.id),
     env.DB.prepare(`SELECT tasks.code, tasks.class_id, tasks.type, tasks.ref, tasks.title, tasks.day, tasks.attempts, tasks.files, tasks.created_at,
       COUNT(results.id) AS sent, MAX(results.score) AS best, MAX(results.created_at) AS last,
-      (SELECT score FROM marks WHERE task_code = tasks.code AND user_id = ?1) AS mark
+      (SELECT score FROM marks WHERE task_code = tasks.code AND user_id = ?1) AS mark,
+      (SELECT state FROM copies WHERE task_code = tasks.code AND user_id = ?1) AS state
       FROM members JOIN tasks ON tasks.class_id = members.class_id
       LEFT JOIN results ON results.task_code = tasks.code AND results.user_id = ?1
       WHERE members.user_id = ?1 AND members.approved = 1 GROUP BY tasks.code ORDER BY tasks.created_at DESC LIMIT 1000`).bind(user.id)
@@ -520,7 +598,7 @@ async function myClasses(ctx) {
     classes: classes.results.map(item => ({
       id: item.id, name: item.name, teacher: item.teacher, icon: item.icon, approved: item.approved === 1,
       tasks: tasks.results.filter(row => row.class_id === item.id).map(row => ({
-        ...publicTask(row), sent: row.sent, score: row.mark ?? row.best, last: row.last
+        ...publicTask(row), sent: row.sent, score: row.mark ?? row.best, last: row.last, state: row.state
       }))
     }))
   };
@@ -530,34 +608,25 @@ async function myClasses(ctx) {
 async function sendResult(ctx) {
   const { env, request, body, params: [code] } = ctx;
   await hit(env, `result:${network(request)}`, 300, 10 * MINUTE);
-  const user = await sessionUser(ctx);
-  // A result written while signed in must not turn into a guest's when the session has ended.
-  need(user || !request.headers.get("Authorization"), "signIn", 401);
-  need(user?.role !== "teacher", "teacherResult", 403);
+  const user = await signedIn(ctx);
+  need(user.role === "student", "teacherResult", 403);
   need(typeof body.attemptId === "string" && /^[\w-]{8,80}$/.test(body.attemptId));
-  const task = await env.DB.prepare(`SELECT tasks.code, tasks.type, tasks.attempts, tasks.answer_key FROM tasks
-    JOIN classes ON classes.id = tasks.class_id WHERE tasks.code = ? AND classes.archived = 0`).bind(code).first();
-  need(task, "badCode", 404);
-
-  let [who, name, icon] = user ? [`u:${user.id}`, user.name, user.icon] : [];
-  if (!user) {
-    need(typeof body.guest === "string" && /^[0-9a-f]{32}$/.test(body.guest));
-    name = profileName(body.name);
-    icon = "circle";
-    // Several pupils may use one computer, so the name is part of who a guest is.
-    who = `g:${(await hmac(env, `guest:${body.guest}:${nameKey(name)}`)).slice(0, 32)}`;
-  }
+  const task = await memberTask(ctx, user);
+  const who = `u:${user.id}`;
   const isTest = task.type === "test";
+  const answers = task.type === "sheet" ? body.responses : null;
+  need(answers === null || validSheetAnswers(answers, JSON.parse(task.sealed)));
   const graded = isTest ? grade(JSON.parse(task.answer_key), body.responses) : { items: null, score: null };
   need(graded, "badRequest");
   const allowed = isTest ? task.attempts || LIMITS.attempts : 1;
   const attemptId = isTest ? body.attemptId : "done";
-  const { meta } = await env.DB.prepare(`INSERT INTO results (id, task_code, who, user_id, name, icon, attempt_id, score, items, responses, created_at)
+  const insert = env.DB.prepare(`INSERT INTO results (id, task_code, who, user_id, name, icon, attempt_id, score, items, responses, created_at)
     SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11
     WHERE (SELECT COUNT(*) FROM results WHERE task_code = ?2 AND who = ?3) < ?12
     AND (SELECT COUNT(*) FROM results WHERE task_code = ?2) < ?13 ON CONFLICT (task_code, who, attempt_id) DO NOTHING`)
-    .bind(randomHex(12), code, who, user?.id ?? null, name, icon, attemptId, graded.score,
-      graded.items && JSON.stringify(graded.items), isTest ? JSON.stringify(body.responses) : null, Date.now(), allowed, LIMITS.results).run();
+    .bind(randomHex(12), code, who, user.id, user.name, user.icon, attemptId, graded.score,
+      graded.items && JSON.stringify(graded.items), isTest ? JSON.stringify(body.responses) : null, Date.now(), allowed, LIMITS.results);
+  const { meta } = (await env.DB.batch([insert, ...(answers === null ? [] : [keepCopy(env, task, user, answers, "sent")])]))[0];
   const { results } = await env.DB.prepare("SELECT attempt_id, score, items, created_at FROM results WHERE task_code = ? AND who = ? ORDER BY created_at").bind(code, who).all();
   const saved = results.find(row => row.attempt_id === attemptId);
   need(meta.changes === 1 || saved, "noAttemptsLeft", 409);
@@ -593,12 +662,17 @@ const ROUTES = [
   ["GET", `classes/${ID}/members`, readMembers],
   ["PUT", `classes/${ID}/members/${ID}`, approveMember],
   ["DELETE", `classes/${ID}/members/${ID}`, removeMember],
+  ["GET", `tasks/${TASK}`, readTask],
   ["DELETE", `tasks/${TASK}`, deleteTask],
   ["GET", `tasks/${TASK}/results`, readResults],
   ["POST", `tasks/${TASK}/results`, sendResult],
   ["DELETE", `tasks/${TASK}/results`, deleteResults],
   ["GET", `tasks/${TASK}/results/${ID}`, readAnswers],
   ["PUT", `tasks/${TASK}/marks`, setMark],
+  ["GET", `tasks/${TASK}/copy`, readCopy],
+  ["PUT", `tasks/${TASK}/copy`, saveCopy],
+  ["GET", `tasks/${TASK}/copies/${ID}`, openCopy],
+  ["PUT", `tasks/${TASK}/copies/${ID}`, reviewCopy],
   ["GET", "my", myClasses],
   ["POST", "my/classes", joinClass],
   ["DELETE", `my/classes/${ID}`, leaveClass]
@@ -677,6 +751,7 @@ export default {
     await env.DB.batch([
       env.DB.prepare("DELETE FROM results WHERE created_at < ?").bind(from),
       env.DB.prepare("DELETE FROM marks WHERE created_at < ?").bind(from),
+      env.DB.prepare("DELETE FROM copies WHERE updated_at < ?").bind(from),
       env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(now),
       env.DB.prepare("DELETE FROM hits WHERE expires_at < ?").bind(now)
     ]);

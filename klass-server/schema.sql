@@ -80,6 +80,19 @@ CREATE TABLE IF NOT EXISTS marks (
   PRIMARY KEY (task_code, who)
 );
 CREATE INDEX IF NOT EXISTS marks_user ON marks(user_id);
+-- A worksheet's copy, one for each student. state: 'draft', 'sent', or 'back' when the teacher asks for more work.
+-- A copy in state 'sent' has a row in results, so everything that counts finished work sees it.
+CREATE TABLE IF NOT EXISTS copies (
+  task_code TEXT NOT NULL REFERENCES tasks(code) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  answers TEXT NOT NULL,
+  filled INTEGER NOT NULL,
+  state TEXT NOT NULL,
+  comment TEXT NOT NULL DEFAULT '',
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (task_code, user_id)
+);
+CREATE INDEX IF NOT EXISTS copies_user ON copies(user_id);
 CREATE TABLE IF NOT EXISTS hits (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL,

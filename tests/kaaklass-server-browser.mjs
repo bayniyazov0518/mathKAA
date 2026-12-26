@@ -1,4 +1,4 @@
-// KAAKlass with its server in a real browser: a teacher, students and a guest at the same time.
+// KAAKlass with its server in a real browser: a teacher and students at the same time.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -74,9 +74,20 @@ const run = async width => {
   await teacher.click('[data-form="create-class"] button[type="submit"]');
   const classCode = (await teacher.locator(".klass-code").textContent()).trim();
   assert.match(classCode, /^\w{3}-\w{3}$/);
+  // The code, the link and the QR code are the class's.
+  const classLink = await teacher.inputValue('[name="link"]');
+  assert.ok(classLink.endsWith(`#klass=${classCode.replace("-", "")}`), classLink);
+  await act(teacher, "board").click();
+  await teacher.waitForSelector(".klass-board .klass-qr svg");
+  assert.equal(await teacher.locator(".klass-board .klass-board-code").textContent(), classCode);
+  if (process.env.SHOTS) await teacher.screenshot({ path: `${process.env.SHOTS}/${width}-class-board.png` });
+  await teacher.click('.klass-board [data-board="close"]');
 
-  // A student follows the class link, signs up and asks to join.
-  const student = await open(width, { hash: `#klass=${classCode.replace("-", "")}` });
+  // A student types the class code once, signs up and asks to join.
+  const student = await open(width, { hash: "#kod" });
+  await student.fill('[name="code"]', classCode.toLowerCase());
+  await fits(student, "join");
+  await student.click('[data-form="enter"] button[type="submit"]');
   await act(student, "join-sign-in").click();
   const login = await studentSignUp(student, "Aybek");
   assert.match(login, /^Aybek\d+$/);
@@ -88,21 +99,32 @@ const run = async width => {
   await act(teacher, "accept").waitFor({ timeout: 25000 });
   await fits(teacher, "members");
   await act(teacher, "accept").click();
+  await student.waitForSelector("#kaaklass .klass-warning", { state: "detached", timeout: 25000 });
   await teacher.fill('[name="realName"]', "Bayniyazov A.");
   await teacher.keyboard.press("Tab");
   assert.match(await teacher.evaluate(() => localStorage.getItem("mathkaa.kaaklass.names.v1")), /Bayniyazov/);
 
-  // A test task: short code, and the student's copy has no answers.
+  // A test task: the class sees it by itself, and the student's copy has no answers.
   await act(teacher, "wizard").click();
   await act(teacher, "material-type", "test").click();
   await act(teacher, "choose", "test-1").click();
   await teacher.selectOption('[name="attempts"]', "2");
   await teacher.click('[data-form="create-task"] button[type="submit"]');
-  const code = (await teacher.locator(".klass-code").textContent()).trim();
+  await act(teacher, "try-task").waitFor();
+  assert.equal(await teacher.locator('.klass-code, [name="link"]').count(), 0);
+  await act(teacher, "board").click();
+  assert.equal(await teacher.locator(".klass-board .klass-board-code, .klass-board .klass-qr").count(), 0);
+  if (process.env.SHOTS) await teacher.screenshot({ path: `${process.env.SHOTS}/${width}-task-board.png` });
+  await teacher.click('.klass-board [data-board="close"]');
   await fits(teacher, "ready");
+  await act(teacher, "try-task").click();
+  await act(teacher, "start-task").waitFor();
   await act(teacher, "class-page").click();
+  await fits(teacher, "tasks");
 
   await act(student, "nav", "my").click();
+  await act(student, "open-mine").waitFor();
+  await fits(student, "my tasks");
   await act(student, "open-mine").click();
   const solve = async (page, option, number) => {
     await act(page, "start-task").click();
@@ -117,28 +139,31 @@ const run = async width => {
   assert.ok(!/"submittedAt":\d/.test(await student.evaluate(() => localStorage.getItem("mathkaa.assessment.v1") ?? "")), "no false result in KAASınaw");
   await fits(student, "result");
 
-  // A guest works without signing up and loses the internet at the end.
-  const guest = await open(width, { hash: "#kod" });
-  await guest.fill('[name="code"]', code.toLowerCase());
-  await guest.click('[data-form="enter"] button[type="submit"]');
-  await act(guest, "start-task").click();
-  await guest.waitForSelector("#kaaklass .klass-notice.is-error:not([hidden])");
-  await guest.fill('[name="profile"]', "Dana");
-  await act(guest, "start-task").click();
-  await guest.locator('#sinaw-professional [data-response][value="o2"]').check();
-  await guest.click('#sinaw-professional [data-action="next"]');
-  await guest.fill('#sinaw-professional input[name="response"]', "5");
-  await guest.route("**/api/**", route => route.abort());
-  await guest.click('#sinaw-professional [data-action="submit"]');
-  await act(guest, "send-again").waitFor();
-  await guest.unroute("**/api/**");
-  await act(guest, "send-again").click();
-  await guest.waitForSelector("#kaaklass .klass-marks");
-  assert.equal(await guest.locator(".klass-result b").textContent(), "100%");
-  // The next pupil on the same computer starts from nothing.
-  await guest.fill('[name="profile"]', "Erkin");
-  await guest.keyboard.press("Tab");
-  await guest.waitForSelector("#kaaklass .klass-result", { state: "detached" });
+  // The second one joins by the class link and loses the internet at the end.
+  const second = await open(width, { hash: classLink.slice(classLink.indexOf("#")) });
+  await act(second, "join-sign-in").click();
+  await studentSignUp(second, "Dana");
+  await act(second, "join").click();
+  await act(teacher, "tab", "students").click();
+  await act(teacher, "accept").click({ timeout: 25000 });
+  await act(second, "nav", "my").click();
+  await act(second, "open-mine").click();
+  await act(second, "start-task").click();
+  await second.locator('#sinaw-professional [data-response][value="o2"]').check();
+  await second.click('#sinaw-professional [data-action="next"]');
+  await second.fill('#sinaw-professional input[name="response"]', "5");
+  await second.route("**/api/**", route => route.abort());
+  await second.click('#sinaw-professional [data-action="submit"]');
+  await act(second, "send-again").waitFor();
+  await second.unroute("**/api/**");
+  await act(second, "send-again").click();
+  await second.waitForSelector("#kaaklass .klass-marks");
+  assert.equal(await second.locator(".klass-result b").textContent(), "100%");
+  // The next pupil on the same computer finds nothing of this one's.
+  await act(second, "nav", "account").click();
+  await act(second, "acc-out").click();
+  await act(second, "nav", "enter").click();
+  assert.equal(await second.locator('[data-act="open-recent"]').count(), 0);
 
   // Results arrive by themselves.
   await act(teacher, "tab", "results").click();
@@ -178,35 +203,26 @@ const run = async width => {
   await student.click('[data-form="acc-in"] button[type="submit"]');
   await student.waitForSelector("#kaaklass .klass-score");
   assert.equal(await student.locator(".klass-score").first().textContent(), "65%");
-  for (const page of [teacher, student, guest]) await page.context().close();
+  for (const page of [teacher, student, second]) await page.context().close();
 };
 
-// A lab done by a guest, a forgotten password, a temporary one from the administrator, dark theme.
+// A lab, a forgotten password, a temporary one from the administrator, dark theme.
 const runAccounts = async width => {
   const admin = await open(width, { theme: "dark", lang: "ru" });
   await devTeacher(admin, "admin", "Админ");
   await act(admin, "new-class").click();
   await admin.fill('[name="className"]', "7-Б");
   await admin.click('[data-form="create-class"] button[type="submit"]');
+  const link = await admin.inputValue('[name="link"]');
   await act(admin, "wizard").click();
   await act(admin, "material-type", "lab").click();
   await act(admin, "choose", "LAB-001").click();
   await act(admin, "add-file").click();
   await admin.fill('[name="fileUrl"]', "https://drive.google.com/file/d/abc");
   await admin.click('[data-form="create-task"] button[type="submit"]');
-  const link = await admin.inputValue('[name="link"]');
 
   const pupil = await open(width, { theme: "dark", hash: link.slice(link.indexOf("#")) });
-  assert.equal(await pupil.locator(".klass-files a").getAttribute("href"), "https://drive.google.com/file/d/abc");
-  await pupil.fill('[name="profile"]', "Dana");
-  await act(pupil, "start-task").click();
-  await pupil.click("#kaalabViewerCloseBtn");
-  await pupil.click('#klassReturnBar [data-return="open"]');
-  await act(pupil, "finish-task").click();
-  await pupil.waitForFunction(() => !document.querySelector('[data-act="send-again"]') && document.querySelector("#kaaklass .klass-result b"));
-  await fits(pupil, "dark lab");
-  await act(pupil, "nav", "account").click();
-  await act(pupil, "acc-role", "student").click();
+  await act(pupil, "join-sign-in").click();
   await act(pupil, "acc-mode", "up").click();
   // A reminder that gives the password away is refused.
   await pupil.fill('[name="acc-name"]', "Dana");
@@ -219,6 +235,19 @@ const runAccounts = async width => {
   await pupil.click('[data-form="acc-up"] button[type="submit"]');
   const login = await pupil.locator(".klass-login").textContent();
   await act(pupil, "acc-done").click();
+  await act(pupil, "join").click();
+  await act(admin, "class-page").click();
+  await act(admin, "tab", "students").click();
+  await act(admin, "accept").click({ timeout: 25000 });
+  await act(pupil, "nav", "my").click();
+  await act(pupil, "open-mine").click();
+  assert.equal(await pupil.locator(".klass-files a").getAttribute("href"), "https://drive.google.com/file/d/abc");
+  await act(pupil, "start-task").click();
+  await pupil.click("#kaalabViewerCloseBtn");
+  await pupil.click('#klassReturnBar [data-return="open"]');
+  await act(pupil, "finish-task").click();
+  await pupil.waitForFunction(() => !document.querySelector('[data-act="send-again"]') && document.querySelector("#kaaklass .klass-result b"));
+  await fits(pupil, "dark lab");
   await act(pupil, "nav", "account").click();
   await act(pupil, "acc-out").click();
   await act(pupil, "acc-role", "student").click();
@@ -254,8 +283,121 @@ const runAccounts = async width => {
   for (const page of [admin, pupil]) await page.context().close();
 };
 
+// A worksheet: written once, answered by the student in an own copy, given back, marked.
+const runSheets = async width => {
+  const teacher = await open(width);
+  await devTeacher(teacher, `jumis${width}`, "Aygúl");
+  await act(teacher, "new-class").click();
+  await teacher.fill('[name="className"]', "7-A");
+  await teacher.click('[data-form="create-class"] button[type="submit"]');
+  const link = await teacher.inputValue('[name="link"]');
+  const student = await open(width, { hash: link.slice(link.indexOf("#")), theme: "dark" });
+  await act(student, "join-sign-in").click();
+  await studentSignUp(student, "Aybek");
+  await act(student, "join").click();
+  await act(teacher, "accept").click({ timeout: 25000 });
+
+  await act(teacher, "wizard").click();
+  await act(teacher, "material-type", "sheet").click();
+  await act(teacher, "sheet-new").click();
+  await teacher.fill('[name="sheet-title"]', "Teńlemeler <i>");
+  await teacher.fill('[name="sheet-intro"]', "Hár bir teńlemeni sheshiń.");
+  await teacher.locator('[name="sheet-prompt"]').first().fill("$\\frac{x}{2} = 3$, x = ?");
+  await teacher.waitForSelector(".klass-sheet-preview .katex");
+  await act(teacher, "sheet-add-item").click();
+  await teacher.locator('[name="sheet-prompt"]').nth(1).fill("$x^2 = 9$ teńlemesin sheshiw jolın jazıń");
+  await teacher.locator('[name="sheet-long"]').nth(1).check();
+  await fits(teacher, "sheet editor");
+  await teacher.click('[data-form="sheet-save"] button[type="submit"]');
+  await teacher.click('[data-form="create-task"] button[type="submit"]');
+  await act(teacher, "try-task").click();
+  await teacher.waitForSelector('#kaaklass [name="sheet-answer"]');
+  await act(teacher, "class-page").click();
+
+  await act(student, "nav", "my").click();
+  await act(student, "open-mine").click();
+  const answer = student.locator('#kaaklass [name="sheet-answer"]');
+  // A slow connection: an earlier copy must not show, or be typed into, while the new one is on its way.
+  await student.route("**/copy", async route => {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await route.continue();
+  });
+  await answer.first().fill("6");
+  await answer.nth(1).fill("x = 3 ");
+  await act(student, "sheet-symbol", "√").click();
+  assert.equal(await answer.nth(1).inputValue(), "x = 3 √");
+  await student.evaluate(() => { document.documentElement.lang = "ru"; });
+  assert.equal(await answer.first().inputValue(), "6", "the language switch keeps the answers");
+  await fits(student, "sheet dark");
+  // Leaving the page saves the copy on the server and clears the local one.
+  await act(student, "nav", "my").click();
+  await student.waitForFunction(() => localStorage.getItem("mathkaa.kaaklass.drafts.v1") === "{}");
+
+  await act(teacher, "tab", "results").click();
+  await act(teacher, "copy-open").click();
+  assert.match(await teacher.locator("[data-copy]").innerText(), /x = 3 √/);
+  assert.equal(await teacher.locator('[name="copy-mark"]').count(), 0, "unfinished work gets no mark");
+  await act(teacher, "copy-close").click();
+
+  // Answers typed without the internet are not lost, and the work goes out later.
+  await act(student, "nav", "my").click();
+  await act(student, "open-mine").click();
+  assert.equal(await answer.count(), 0, "the copy is loading");
+  await answer.nth(1).fill("x = 4");
+  // Opened again before the last save has finished: what was typed is still there.
+  await act(student, "nav", "my").click();
+  await act(student, "open-mine").click();
+  await answer.nth(1).waitFor();
+  assert.equal(await answer.nth(1).inputValue(), "x = 4");
+  await student.route("**/api/**", route => route.abort());
+  await answer.nth(1).fill("x = 3");
+  await act(student, "sheet-hand-in").click();
+  await act(student, "send-again").waitFor();
+  assert.equal(await answer.count(), 0);
+  await student.unroute("**/api/**");
+  await act(student, "send-again").click();
+  await act(student, "send-again").waitFor({ state: "detached" });
+  await fits(student, "sheet sent");
+
+  await act(teacher, "copy-open").waitFor();
+  await act(teacher, "tab", "results").click();
+  await teacher.waitForSelector(".klass-sheet .klass-review");
+  await act(teacher, "copy-open").click();
+  await teacher.fill('[name="copy-comment"]', "Ekinshi sheshim de bar <b>");
+  await fits(teacher, "sheet review");
+  await act(teacher, "copy-back").click();
+  await teacher.waitForFunction(() => !document.querySelector('[name="copy-mark"]'));
+
+  await act(student, "nav", "my").click();
+  await act(student, "open-mine").click();
+  await student.waitForSelector("#kaaklass .klass-comment");
+  assert.match(await student.locator(".klass-comment").innerText(), /Ekinshi sheshim de bar <b>/);
+  assert.equal(await answer.nth(1).inputValue(), "x = 3");
+  await answer.nth(1).fill("x = 3, x = -3");
+  await act(student, "sheet-hand-in").click();
+  await student.waitForSelector("#kaaklass .klass-result");
+
+  await act(teacher, "tab", "results").click();
+  await teacher.waitForSelector(".klass-sheet .klass-review");
+  await act(teacher, "copy-open").click();
+  await teacher.fill('[name="copy-mark"]', "95");
+  await teacher.fill('[name="copy-comment"]', "Jaqsı!");
+  await teacher.click('[data-form="copy-save"] button[type="submit"]');
+  await teacher.waitForFunction(() => document.querySelector("[data-sheet]").value === "95");
+  for (const lang of ["uz", "ru", "kaa"]) {
+    await teacher.evaluate(value => { document.documentElement.lang = value; }, lang);
+    await teacher.waitForSelector("[data-copy]");
+    await fits(teacher, `sheet results ${lang}`);
+  }
+  await act(student, "nav", "my").click();
+  await student.waitForFunction(() => document.querySelector("#kaaklass .klass-score")?.textContent === "95%");
+  await act(student, "open-mine").click();
+  await student.waitForFunction(() => /95%[\s\S]*Jaqsı!/.test(document.querySelector("#kaaklass").innerText));
+  for (const page of [teacher, student]) await page.context().close();
+};
+
 let failed = 0;
-for (const [name, scenario] of [["classes and results", run], ["accounts and passwords", runAccounts]]) if (only.test(name)) for (const width of widths) {
+for (const [name, scenario] of [["classes and results", run], ["accounts and passwords", runAccounts], ["worksheets", runSheets]]) if (only.test(name)) for (const width of widths) {
   try {
     await scenario(width);
     assert.deepEqual(errors.splice(0), []);

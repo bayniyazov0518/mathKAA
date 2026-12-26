@@ -1,5 +1,16 @@
 # Changelog
 
+## KAAKlass: worksheets with a copy for each student (2026-12-26)
+
+- New task type "Jumıs beti" for server classes. The teacher writes exercises with formulas once and can give the sheet to several classes. Every student answers in a copy of their own, saved while typing.
+- The teacher sees who has started and who has handed in, opens each copy, gives a mark and a comment, or returns it for more work.
+- New table `copies` in `klass-server/schema.sql`; copies are removed with the results on 1 August. New browser keys: `mathkaa.kaaklass.sheets.v1`, `mathkaa.kaaklass.drafts.v1`.
+
+## KAAKlass: one code, for the class (2026-12-26)
+
+- In a server class the code, the link and the QR code are for joining the class. After the teacher accepts, tasks appear under "Meniń klasım" by themselves.
+- A task has no code or link. The server gives it only to the class's teacher and accepted students, so results come only from signed-in members. With a server, opening a class needs a teacher's account. Classes without a server work as before.
+
 ## KAAKlass, stage 2: the server (2026-12-24)
 
 - New folder `klass-server/`: a Cloudflare Worker with a D1 database for accounts, classes, tasks and results. The same file runs on one computer with `node klass-server/dev.mjs`, without Cloudflare or installed packages. Until an address is set in `core/klass-server-config.js`, the site works as in stage 1.

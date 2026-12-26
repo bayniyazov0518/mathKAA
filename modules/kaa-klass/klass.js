@@ -13,7 +13,9 @@
   const GRADES = [5, 6, 7, 8, 9, 10, 11];
   const LIMITS = { classes: 100, students: 100, tasks: 500, recent: 20, name: 60 };
   const MATERIAL_TYPES = ["lesson", "lab", "game", "test"];
-  const TYPE_ICON = { lesson: "lessons", lab: "visuals", game: "play", test: "constructor" };
+  // Every student gets a copy of a worksheet, so it needs the server.
+  const SERVER_TYPES = [...MATERIAL_TYPES, "sheet"];
+  const TYPE_ICON = { lesson: "lessons", lab: "visuals", game: "play", test: "constructor", sheet: "task" };
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -56,7 +58,7 @@
     (value.items === null || (Array.isArray(value.items) && value.items.length <= 200 && value.items.every(item => item === null || Number.isFinite(item)))));
   const isRemoteTask = item => /^[0-9A-Z]{6}$/.test(item.remote) && item.data === null && code.validFiles(item.files) &&
     isResult(item.result) && (item.by === null || (typeof item.by === "string" && item.by.length <= 80));
-  const isRecent = item => isRecord(item) && isId(item.id) && MATERIAL_TYPES.includes(item.type) && isRef(item.ref) &&
+  const isRecent = item => isRecord(item) && isId(item.id) && (item.remote === undefined ? MATERIAL_TYPES : SERVER_TYPES).includes(item.type) && isRef(item.ref) &&
     isTitle(item.title) && code.validDay(item.day) && Number.isInteger(item.attempts) && item.attempts >= 0 &&
     item.attempts <= 10 && (item.remote === undefined ? hasValidLink(item) : isRemoteTask(item)) &&
     [item.openedAt, item.doneAt].every(time => time === null || isTime(time));
@@ -153,9 +155,11 @@
   const currentClass = () => (cloud.open?.id === ui.classId ? cloud.open : teacherData().classes.find(item => item.id === ui.classId)) ?? null;
   const siteUrl = () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, "") : SITE);
   const dashed = value => `${value.slice(0, 3)}-${value.slice(3)}`;
-  const taskCode = item => (item.remote ? dashed(item.remote) : item.type === "test" ? null : code.encodeCode(item));
-  const taskLink = item => `${siteUrl()}#${item.remote ? `klass=${item.remote}` : item.type === "test" ? `klass-test=${item.data}`
+  // On the server only a class has a code and a link; its members find tasks on their own page.
+  const taskCode = item => (item.remote || item.type === "test" ? null : code.encodeCode(item));
+  const taskLink = item => `${siteUrl()}#${item.type === "test" ? `klass-test=${item.data}`
     : item.data ? `klass-task=${item.data}` : `klass=${taskCode(item)}`}`;
+  const classLink = item => `${siteUrl()}#klass=${item.code}`;
   const isActive = item => item.day === null || item.day >= today();
   const icon = id => window.MathKAAIcons?.render(id) ?? "";
   const time = value => {
@@ -178,12 +182,15 @@
     `<li><a href="${esc(file.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(file.name)}</strong>
       <span class="klass-meta">${esc(new URL(file.url).hostname)} ↗</span></a></li>`).join("")}</ul></section>` : "");
 
+  // With a server the code is for joining a class; codes and links from classes without one still open here.
+  const enterTitle = server ? "navJoin" : "navEnter";
   const NAV_OF = { class: "classes", wizard: "classes", ready: "classes", task: "enter", join: "enter" };
   function nav() {
+    const here = ui.view === "task" && task?.remote ? (isStudent() ? "my" : "classes") : NAV_OF[ui.view] ?? ui.view;
     const item = (view, label) => `<button type="button" data-act="nav" data-id="${view}"${
-      (NAV_OF[ui.view] ?? ui.view) === view ? ' aria-current="page"' : ""}>${label}</button>`;
+      here === view ? ' aria-current="page"' : ""}>${label}</button>`;
     const me = user();
-    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${item("enter", tx("navEnter"))}
+    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${item("enter", tx(enterTitle))}
       ${server ? `<span class="klass-nav-account">${item("account", me ? `${account.avatar(me.icon, 32)}<span>${esc(me.name)}</span>` : tx("signIn"))}</span>` : ""}</nav>`;
   }
 
@@ -212,12 +219,12 @@
     return `<section class="klass-hero"><div class="klass-hero-main">${heading("KAAKlass", 1)}<p>${tx("intro")}</p>
         ${button(tx("newClass"), "new-class", { kind: "klass-hero-button" })}</div>
         <dl class="klass-stats">${stats.map(([key, value]) => `<div><dt>${tx(key)}</dt><dd>${value}</dd></div>`).join("")}</dl></section>
-      ${ui.adding ? classForm("create-class", ui.className, ui.classGrade, "newClass") : ""}
+      ${ui.adding && (!server || isTeacher()) ? classForm("create-class", ui.className, ui.classGrade, "newClass") : ""}
       ${server && !user() ? `<section class="klass-card klass-offer"><h2>${tx("offerTitle")}</h2><p>${tx("offerText")}</p>${button(tx("signIn"), "teacher-sign-in", { kind: "btn-primary" })}</section>` : ""}
       <section class="klass-block"><div class="klass-head"><h2>${tx(ui.showArchived ? "archive" : "navClasses")}</h2>
         ${archived || ui.showArchived ? button(ui.showArchived ? tx("backToClasses") : tx("showArchive", { count: archived }), "toggle-archive") : ""}</div>
-        ${cards ? `<div class="klass-grid">${cards}</div>` : isTeacher() && !cloud.classes ? `<p class="klass-hint" role="status">${tx("loading")}</p>` : ui.showArchived ? empty(tx("archiveEmpty"), "") : empty(tx("noClasses"), tx("noClassesText"))}
-        ${!isTeacher() || local.length ? `<p class="klass-hint">${tx("localNote")}</p>` : ""}</section>`;
+        ${cards ? `<div class="klass-grid">${cards}</div>` : isTeacher() && !cloud.classes ? `<p class="klass-hint" role="status">${tx("loading")}</p>` : ui.showArchived ? empty(tx("archiveEmpty"), "") : empty(tx("noClasses"), tx(server && !user() ? "noClassesSignIn" : "noClassesText"))}
+        ${!server || local.length ? `<p class="klass-hint">${tx("localNote")}</p>` : ""}</section>`;
   }
 
   function classForm(name, value, grade, title) {
@@ -234,7 +241,8 @@
     const tabs = [["tasks", "tabTasks"], ["students", "tabStudents"], ["results", "tabResults"], ["settings", "tabSettings"]];
     const body = { tasks: tasksTab, students: item.remote ? membersTab : studentsTab, results: item.remote ? sheetTab : resultsTab, settings: settingsTab }[ui.tab](item);
     return `<button type="button" class="klass-back" data-act="nav" data-id="classes">← ${tx("navClasses")}</button>
-      <div class="klass-head klass-title">${heading(esc(item.name) + (item.archived ? ` <small>${tx("archived")}</small>` : ""), 1)}
+      <div class="klass-head klass-title"><div>${heading(esc(item.name) + (item.archived ? ` <small>${tx("archived")}</small>` : ""), 1)}
+        ${item.remote && !item.archived ? `<p class="klass-meta">${tx("classCode")}: <strong>${dashed(item.code)}</strong></p>` : ""}</div>
         ${item.archived ? "" : button(tx("giveTask"), "wizard", { kind: "btn-primary" })}</div>
       <nav class="klass-tabs" aria-label="${esc(item.name)}">${tabs.map(([id, label]) =>
         `<button type="button" data-act="tab" data-id="${id}"${ui.tab === id ? ' aria-current="page"' : ""}>${tx(label)}${id === "students" && item.waiting?.length ? ` <b class="klass-count">${item.waiting.length}</b>` : ""}</button>`).join("")}</nav>
@@ -250,7 +258,7 @@
           entry.files?.length ? ` · ${tx("fileCount", { count: entry.files.length })}` : ""}${
           item.students.length ? ` · ${tx("doneCount", { done, all: item.students.length })}` : ""}${
           entry.others ? ` · ${tx("othersCount", { count: entry.others })}` : ""}</span></div>
-        <div class="klass-actions">${button(tx("codeAndLink"), "task", { id: entry.id })}${button(tx("board"), "board", { id: entry.id })}
+        <div class="klass-actions">${button(tx(entry.remote ? "open" : "codeAndLink"), "task", { id: entry.id })}${button(tx("board"), "board", { id: entry.id })}
         ${button(tx("remove"), "delete-task", { id: entry.id, kind: "btn-danger-ghost", extra: ` aria-label="${tx("remove")}: ${esc(titleOf(entry))}"` })}</div></li>`;
     }).join("")}</ul>`;
   }
@@ -304,22 +312,23 @@
     return `<div class="klass-columns">${waiting ? `<section class="klass-card"><h2>${tx("waitingTitle")} (${item.waiting.length})</h2><ul class="klass-names klass-waiting">${waiting}</ul></section>` : ""}
       <section class="klass-card"><h2>${tx("tabStudents")} (${item.students.length})</h2>${members ? `<ol class="klass-names klass-members">${members}</ol><p class="klass-hint">${tx("realNameNote")}</p>` : `<p class="klass-hint">${tx("noMembers")}</p>`}</section>
       <section class="klass-card"><h2>${tx("classCode")}</h2><p class="klass-code">${dashed(item.code)}</p><p>${tx("classCodeNote")}</p>
-      <div class="klass-actions">${button(tx("copyLink"), "copy-class", { kind: "btn-primary" })}${button(tx("newCode"), "new-code")}</div></section></div>`;
+      <label class="klass-form"><span>${tx("link")}</span><input name="link" readonly value="${esc(classLink(item))}"></label>
+      <div class="klass-actions">${button(tx("copyLink"), "copy-class", { kind: "btn-primary" })}${button(tx("board"), "board")}${button(tx("newCode"), "new-code")}</div></section></div>`;
   }
 
   const percent = score => (score === null ? "" : Math.round(score));
-  // One line for each member, then for everyone else who opened the task with its code.
+  // One line for each member, then for those who sent a result and have left the class.
   function sheetRows(item, entry) {
-    const { results, marks } = cloud.sheets[entry.id];
+    const { results, marks, copies } = cloud.sheets[entry.id];
     const names = realNames();
     const line = (who, name, icon, member) => {
       const sent = results.filter(result => result.who === who);
       const scores = sent.map(result => result.score).filter(score => score !== null);
       const mark = marks[who] ?? null;
       return {
-        who, name, icon, member, sent, realName: member ? names[who.slice(2)] ?? "" : "", mark,
+        who, name, icon, member, sent, copy: copies[who] ?? null, realName: member ? names[who.slice(2)] ?? "" : "", mark,
         score: mark ?? (scores.length ? Math.max(...scores) : null), done: sent.length > 0 || mark !== null,
-        review: mark === null && sent.some(result => result.items?.includes(null)),
+        review: mark === null && sent.some(result => entry.type === "sheet" || result.items?.includes(null)),
         late: entry.day !== null && sent.length > 0 && code.dayOf(new Date(sent[0].at)) > entry.day
       };
     };
@@ -359,15 +368,16 @@
     const line = row => `<tr${row.member ? "" : ' class="is-other"'}><th scope="row"><span class="klass-person">${account.avatar(row.icon, 32)}<span>${esc(row.name)}${row.realName ? `<small>${esc(row.realName)}</small>` : ""}${
         row.member ? "" : `<small>${tx("notInClass")}</small>`}</span></span></th>
       <td>${row.done ? `✓${row.sent.length > 1 ? ` <small>${tx("attemptCount", { count: row.sent.length })}</small>` : ""}${row.late ? ` <small>${tx("late")}</small>` : ""}${
-        row.review ? ` <small class="klass-review">${tx("needsReview")}</small>` : ""}` : "–"}</td>
+        row.review ? ` <small class="klass-review">${tx("needsReview")}</small>` : ""}` : row.copy ? `<small>${tx(row.copy.state === "back" ? "sheetBack" : "sheetDraft")}</small>` : "–"}</td>
       <td><input type="number" min="0" max="100" step="1" inputmode="numeric" data-sheet="${esc(row.who)}" aria-label="${esc(row.name)}: ${tx("score")}" value="${percent(row.score)}"></td>
-      <td><span class="klass-actions">${entry.type === "test" && row.sent.length ? button(tx("answers"), "answers", { id: row.sent.at(-1).id, extra: ` aria-label="${tx("answers")}: ${esc(row.name)}"` }) : ""}
+      <td><span class="klass-actions">${entry.type === "test" && row.sent.length ? button(tx("answers"), "answers", { id: row.sent.at(-1).id, extra: ` aria-label="${tx("answers")}: ${esc(row.name)}"` }) : ""}${
+        row.copy ? button(tx("open"), "copy-open", { id: row.who.slice(2), kind: row.review ? "btn-primary" : "btn-outline", extra: ` aria-label="${tx("open")}: ${esc(row.name)}"` }) : ""}
       ${row.member ? "" : `<button type="button" class="klass-icon-button" data-act="delete-result" data-id="${esc(row.who)}" aria-label="${tx("remove")}: ${esc(row.name)}">✕</button>`}</span></td></tr>`;
     return `<section class="klass-card">${choose}<div class="klass-head"><p class="klass-summary" data-summary role="status">${esc(sheetSummary(item, rows))}</p>
       ${rows.length ? button(tx("toExcel"), "export-sheet") : ""}</div>${hardQuestions(rows)}
       ${rows.length ? `<table class="klass-table klass-sheet"><thead><tr><th scope="col">${tx("student")}</th><th scope="col">${tx("done")}</th><th scope="col">${tx("score")}</th><th scope="col"><span class="klass-sr">${tx("answers")}</span></th></tr></thead>
       <tbody>${rows.map(line).join("")}</tbody></table>` : empty(tx("noResults"), tx("noResultsText"))}
-      <p class="klass-hint">${tx("sheetNote")}</p></section>${answersCard(rows)}`;
+      <p class="klass-hint">${tx(entry.type === "sheet" ? "copiesNote" : "sheetNote")}</p></section>${answersCard(rows)}${sheets.copyCard(entry.id, rows)}`;
   }
   function answersCard(rows) {
     if (!ui.answers) return "";
@@ -392,15 +402,15 @@
 
   function wizardView() {
     const { step } = ui.wizard;
-    const steps = ["step1", "step2", "step3"].map((key, index) =>
-      `<li${index + 1 === step ? ' aria-current="step"' : ""}><b>${index + 1}</b> ${tx(key)}</li>`).join("");
+    const steps = ["step1", "step2", currentClass().remote ? "step3Server" : "step3"].map((key, index) =>
+      `<li${index + 1 === (step === "sheet" ? 1 : step) ? ' aria-current="step"' : ""}><b>${index + 1}</b> ${tx(key)}</li>`).join("");
     return `<button type="button" class="klass-back" data-act="class-page">← ${esc(currentClass().name)}</button>
-      <div class="klass-title">${heading(tx("giveTask"), 1)}</div><ol class="klass-steps">${steps}</ol>${step === 1 ? chooseStep() : termsStep()}`;
+      <div class="klass-title">${heading(tx("giveTask"), 1)}</div><ol class="klass-steps">${steps}</ol>${step === "sheet" ? sheets.editorView() : step === 1 ? chooseStep() : termsStep()}`;
   }
 
   function chooseStep() {
     const { type, query, grade } = ui.wizard;
-    return `<section class="klass-card"><div class="klass-types" role="group" aria-label="${tx("step1")}">${MATERIAL_TYPES.map(item =>
+    return `<section class="klass-card"><div class="klass-types" role="group" aria-label="${tx("step1")}">${(currentClass().remote ? SERVER_TYPES : MATERIAL_TYPES).map(item =>
       `<button type="button" class="klass-pill" data-act="material-type" data-id="${item}" aria-pressed="${item === type}">${icon(TYPE_ICON[item])}${tx(`type_${item}`)}</button>`).join("")}</div>
       <div class="klass-fields"><label><span>${tx("search")}</span><input type="search" name="query" autocomplete="off" value="${esc(query)}"></label>
       <label><span>${tx("grade")}</span><select name="materialGrade"><option value="">${tx("allGrades")}</option>${GRADES.map(item =>
@@ -413,17 +423,18 @@
     if (type === "lesson" && ["idle", "loading"].includes(lessonsState)) return `<p class="klass-hint" role="status">${tx("loading")}</p>`;
     if (type === "lesson" && lessonsState === "failed") return empty(tx("lessonsFailed"), "");
     if (type === "test" && !assessment) return ui.wizard.testsFailed ? empty(tx("testsFailed"), "") : `<p class="klass-hint" role="status">${tx("loading")}</p>`;
-    const source = { lesson: () => lessons, lab: labs, game: games, test: testList }[type]();
-    if (!source.length) return type === "test"
+    const source = { lesson: () => lessons, lab: labs, game: games, test: testList, sheet: () => sheets.list() }[type]();
+    const top = type === "sheet" ? sheets.listTop() : "";
+    if (!source.length) return type === "sheet" ? `${empty(tx("noSheets"), tx("noSheetsText"))}${top}` : type === "test"
       ? `${empty(tx("noTests"), tx("noTestsText"))}${button(tx("openSinaw"), "open-sinaw")}` : empty(tx("noMaterials"), "");
     const needle = query.trim().toLocaleLowerCase();
     const found = source.filter(item => (!grade || !item.grades.length || item.grades.includes(Number(grade))) &&
       (!needle || [item.ref, ...(typeof item.title === "string" ? [item.title] : Object.values(item.title))]
         .some(text => String(text).toLocaleLowerCase().includes(needle))));
-    if (!found.length) return empty(tx("nothingFound"), tx("nothingFoundText"));
-    return `<ul class="klass-materials">${found.map(item => `<li><button type="button" data-act="choose" data-id="${esc(item.ref)}">
+    if (!found.length) return top + empty(tx("nothingFound"), tx("nothingFoundText"));
+    return `${top}<ul class="klass-materials">${found.map(item => `<li><button type="button" data-act="choose" data-id="${esc(item.ref)}">
       <strong>${esc(localized(item.title))}</strong><span class="klass-meta">${item.grades.length ? tx("gradeShort", { grade: item.grades.join(", ") }) : ""}${
-        item.count ? ` · ${tx("questions", { count: item.count })}` : ""}</span></button></li>`).join("")}</ul>`;
+        item.count ? ` · ${tx("questions", { count: item.count })}` : ""}${item.exercises ? tx("sheetItems", { count: item.exercises }) : ""}</span></button>${type === "sheet" ? sheets.rowActions(item) : ""}</li>`).join("")}</ul>`;
   }
 
   function termsStep() {
@@ -440,7 +451,7 @@
       <fieldset class="klass-fieldset"><legend>${tx("filesOptional")}</legend>${rows}
       ${files.length < code.MAX_FILES ? button(`+ ${tx("addFile")}`, "add-file") : ""}
       <p class="klass-hint">${tx("filesHow")}</p><p class="klass-hint">${tx("filesPublic")}</p></fieldset>${chosen.type === "test" ? `<p class="klass-hint">${tx(currentClass().remote ? "testServerNote" : "testNote")}</p>` : ""}
-      <div class="klass-actions"><button type="submit" class="btn btn-primary">${tx("getCode")}</button>${button(tx("back"), "wizard-back")}</div></form>`;
+      <div class="klass-actions"><button type="submit" class="btn btn-primary">${tx(currentClass().remote ? "giveToClass" : "getCode")}</button>${button(tx("back"), "wizard-back")}</div></form>`;
   }
 
   function readyView() {
@@ -450,30 +461,27 @@
     return `<button type="button" class="klass-back" data-act="class-page">← ${esc(item.name)}</button>
       <section class="klass-card klass-ready"><div class="klass-chosen">${badge(entry.type)}<span class="klass-meta">${esc(deadline(entry.day))}</span></div>
       ${heading(esc(titleOf(entry)), 1)}
-      ${shown ? `<p class="klass-label">${tx("taskCode")}</p><p class="klass-code">${shown}</p>` : `<p>${tx("testNoCode")}</p>`}
-      <label class="klass-form"><span>${tx("link")}</span><input name="link" readonly value="${esc(taskLink(entry))}"></label>
-      <div class="klass-actions">${button(tx("copyLink"), "copy-link", { id: entry.id, kind: "btn-primary" })}
+      ${shown ? `<p class="klass-label">${tx("taskCode")}</p><p class="klass-code">${shown}</p>` : `<p>${tx(entry.remote ? "givenToClass" : "testNoCode")}</p>`}
+      ${entry.remote ? "" : `<label class="klass-form"><span>${tx("link")}</span><input name="link" readonly value="${esc(taskLink(entry))}"></label>`}
+      <div class="klass-actions">${entry.remote ? "" : button(tx("copyLink"), "copy-link", { id: entry.id, kind: "btn-primary" })}
         ${shown ? button(tx("copyCode"), "copy-code", { id: entry.id }) : ""}${button(tx("board"), "board", { id: entry.id })}${button(tx("tryTask"), "try-task", { id: entry.id })}</div>
-      ${fileList(entry)}${shown && !entry.remote && entry.files?.length ? `<p class="klass-warning">${tx("codeNoFiles")}</p>` : ""}
+      ${fileList(entry)}${shown && entry.files?.length ? `<p class="klass-warning">${tx("codeNoFiles")}</p>` : ""}
       <p class="klass-hint">${tx(entry.remote ? "readyServerNote" : shown ? "readyNote" : "readyTestNote")}</p></section>`;
   }
 
   function enterView() {
     const data = studentData();
     ui.profile ??= data.name;
-    const recent = data.recent.map(item => `<li class="klass-row"><div class="klass-row-main">${badge(item.type)}<strong>${esc(titleOf(item))}</strong>
+    // Tasks from the server are on the student's own page.
+    const recent = data.recent.filter(item => !item.remote).map(item => `<li class="klass-row"><div class="klass-row-main">${badge(item.type)}<strong>${esc(titleOf(item))}</strong>
       <span class="klass-meta">${esc(deadline(item.day))}${item.doneAt ? ` · ${tx("done")}` : ""}</span></div>
       ${button(tx("open"), "open-recent", { id: item.id, extra: ` aria-label="${tx("open")}: ${esc(titleOf(item))}"` })}</li>`).join("");
-    return `<div class="klass-columns"><form class="klass-card klass-form klass-enter" data-form="enter">${heading(tx("navEnter"), 1)}<p>${tx(server ? "enterServerText" : "enterText")}</p>
-      <label><span>${tx("taskCode")}</span><input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${server ? "ABC-123" : "ABCD-1234"}" value="${esc(ui.code)}"></label>
-      ${profileField()}<button type="submit" class="btn btn-primary">${tx("start")}</button></form>
-      <section class="klass-card"><h2>${tx("recent")}</h2>${recent ? `<ul class="klass-list">${recent}</ul>` : `<p class="klass-hint">${tx("noRecent")}</p>`}</section></div>`;
+    return `<div class="klass-columns"><form class="klass-card klass-form klass-enter" data-form="enter">${heading(tx(enterTitle), 1)}<p>${tx(server ? "enterServerText" : "enterText")}</p>
+      <label><span>${tx(server ? "classCode" : "taskCode")}</span><input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${server ? "ABC-123" : "ABCD-1234"}" value="${esc(ui.code)}"></label>
+      ${server ? "" : `<label><span>${tx("profileName")}</span><input name="profile" maxlength="${LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
+      <p class="klass-hint">${tx("profileNote")}</p>`}<button type="submit" class="btn btn-primary">${tx(server ? "continue" : "start")}</button></form>
+      ${server && !recent ? "" : `<section class="klass-card"><h2>${tx("recent")}</h2>${recent ? `<ul class="klass-list">${recent}</ul>` : `<p class="klass-hint">${tx("noRecent")}</p>`}</section>`}</div>`;
   }
-
-  // A signed-in student has a profile already.
-  const profileField = () => (isStudent() ? `<p class="klass-person">${account.avatar(user().icon)}<strong>${esc(user().name)}</strong></p>`
-    : `<label><span>${tx("profileName")}</span><input name="profile" maxlength="${server ? 30 : LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
-      <p class="klass-hint">${tx("profileNote")}</p>`);
 
   /* ---------- A student's classes on the server ---------- */
   function joinView() {
@@ -485,14 +493,14 @@
       <p class="klass-person">${account.avatar(face)}<span>${tx("role_teacher")}: <strong>${esc(teacher)}</strong></span></p>${next}</section>`;
   }
   function myView() {
-    const enter = `<form class="klass-card klass-form" data-form="enter"><h2>${tx("addClassOrTask")}</h2><label><span>${tx("codeLabel")}</span>
+    const enter = `<form class="klass-card klass-form" data-form="enter"><h2>${tx("navJoin")}</h2><label><span>${tx("classCode")}</span>
       <input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" value="${esc(ui.code)}"></label>
-      <button type="submit" class="btn btn-primary">${tx("open")}</button></form>`;
+      <button type="submit" class="btn btn-primary">${tx("continue")}</button></form>`;
     if (!cloud.mine) return `${heading(tx("navMy"), 1)}<p class="klass-hint" role="status">${tx("loading")}</p>`;
     const classes = cloud.mine.map(item => {
       const tasks = item.tasks.map(entry => `<li class="klass-row"><div class="klass-row-main">${badge(entry.type)}<strong>${esc(titleOf(entry))}</strong>
         <span class="klass-meta">${esc(deadline(entry.day))}${isActive(entry) ? "" : ` · ${tx("over")}`}</span></div>
-        <span class="klass-actions">${entry.sent || entry.score !== null ? `<b class="klass-score">${entry.score === null ? (entry.type === "test" ? tx("needsReview") : `✓ ${tx("done")}`) : `${percent(entry.score)}%`}</b>` : ""}
+        <span class="klass-actions">${["draft", "back"].includes(entry.state) ? `<b class="klass-score">${tx(entry.state === "back" ? "sheetBack" : "sheetDraft")}</b>` : entry.sent || entry.score !== null ? `<b class="klass-score">${entry.score === null ? (["test", "sheet"].includes(entry.type) ? tx("needsReview") : `✓ ${tx("done")}`) : `${percent(entry.score)}%`}</b>` : ""}
         ${button(tx("open"), "open-mine", { id: entry.code, kind: entry.sent ? "btn-outline" : "btn-primary", extra: ` aria-label="${tx("open")}: ${esc(titleOf(entry))}"` })}</span></li>`).join("");
       return `<section class="klass-card"><div class="klass-head"><h2>${esc(item.name)}</h2><span class="klass-person">${account.avatar(item.icon, 32)}<span>${esc(item.teacher)}</span></span></div>
         ${item.approved ? tasks ? `<ul class="klass-list">${tasks}</ul>` : `<p class="klass-hint">${tx("noTasks")}</p>` : `<p class="klass-warning">${tx("waitingApproval")}</p>`}
@@ -501,28 +509,23 @@
     return `<div class="klass-title">${heading(tx("navMy"), 1)}</div>${classes || empty(tx("noMyClasses"), tx("noMyClassesText"))}${enter}`;
   }
 
-  // Who is doing the task now. Several pupils may use one computer.
-  function identity() {
-    const me = user();
-    if (me) return { by: `${me.role === "teacher" ? "t" : "u"}:${me.id}`, owner: me.id, name: me.name };
-    const name = (ui.profile ?? studentData().name).trim().replace(/\s+/g, " ");
-    return { by: `g:${name}`, owner: null, name };
-  }
-  const isMine = record => Boolean(record?.by) && record.by.toLowerCase() === identity().by.toLowerCase();
+  // Whose work it is. Several pupils may use one computer.
+  const identity = () => (user() ? `${isTeacher() ? "t" : "u"}:${user().id}` : null);
+  const isMine = record => Boolean(record?.by) && record.by === identity();
 
   function remoteTaskView() {
-    return `<button type="button" class="klass-back" data-act="nav" data-id="${isStudent() ? "my" : "enter"}">← ${tx(isStudent() ? "navMy" : "navEnter")}</button>
-      <section class="klass-card klass-task"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
+    const back = isTeacher() ? (currentClass() ? ["class-page", esc(currentClass().name)] : ["nav", tx("navClasses"), "classes"]) : ["nav", tx("navMy"), "my"];
+    return `<button type="button" class="klass-back" data-act="${back[0]}"${back[2] ? ` data-id="${back[2]}"` : ""}>← ${back[1]}</button>
+      <section class="klass-card klass-task${task.type === "sheet" ? " is-sheet" : ""}"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
       ${heading(esc(titleOf(task)), 1)}${isActive(task) ? "" : `<p class="klass-warning">${tx("lateText")}</p>`}${fileList(task)}
-      ${isTeacher() ? `<p class="klass-warning">${tx("previewNote")}</p>` : `<div class="klass-form">${profileField()}</div>`}
-      <div class="klass-own" data-own>${ownWork()}</div></section>`;
+      ${isTeacher() ? `<p class="klass-warning">${tx("previewNote")}</p>` : ""}
+      <div class="klass-own">${user() ? (task.type === "sheet" ? sheets.studentView(task.remote) : ownWork()) : `<p class="klass-warning">${tx("error_signIn")}</p>${button(tx("signIn"), "join-sign-in", { kind: "btn-primary" })}`}</div></section>`;
   }
-  // The buttons and the result belong to the name in the box, so they follow it while it is typed.
   function ownWork() {
     const record = recordOf(task.id) ?? task;
     const mine = isMine(record);
     const result = mine ? record.result : null;
-    const waits = mine && server.waiting(task.remote).some(item => (item.owner ? `u:${item.owner}` : `g:${item.name}`).toLowerCase() === record.by.toLowerCase());
+    const waits = mine && server.waiting(task.remote).some(item => `u:${item.owner}` === record.by);
     const isTest = task.type === "test";
     const over = isTest && task.attempts > 0 && (result?.sent ?? 0) >= task.attempts;
     const label = isTest ? (result ? "tryAgain" : "start") : mine && record.openedAt ? "openAgain" : "start";
@@ -531,7 +534,7 @@
         ${!isTest && mine && record.openedAt && !record.doneAt ? button(tx("finish"), "finish-task", { kind: "btn-primary" }) : ""}`;
     const card = waits ? `<div class="klass-result" role="status"><span class="klass-label">${tx("result")}</span><strong>${tx("notSentYet")}</strong><p>${tx("notSentText")}</p>${button(tx("sendAgain"), "send-again")}</div>`
       : result ? resultCard(result.score === null ? t(isTest ? "needsReview" : "done") : `${percent(result.score)}%`, result.at,
-        isTest ? t("attemptNumber", { number: result.sent }) : "", { name: identity().name, note: "sentToTeacher", items: result.items }) : "";
+        isTest ? t("attemptNumber", { number: result.sent }) : "", { name: user().name, note: "sentToTeacher", items: result.items }) : "";
     return `<div class="klass-actions">${actions}</div>${card || `<p class="klass-hint">${tx(isTest ? "how_serverTest" : `how_${task.type}`)}</p>`}`;
   }
 
@@ -561,7 +564,7 @@
           t("attemptNumber", { number: finished.length }));
       }
     } else if (saved.doneAt) result = resultCard(t("done"), saved.doneAt, "");
-    return `<button type="button" class="klass-back" data-act="nav" data-id="enter">← ${tx("navEnter")}</button>
+    return `<button type="button" class="klass-back" data-act="nav" data-id="enter">← ${tx(enterTitle)}</button>
       <section class="klass-card klass-task"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
       ${heading(esc(titleOf(task)), 1)}${late ? `<p class="klass-warning">${tx("lateText")}</p>` : ""}${fileList(task)}
       <label class="klass-form"><span>${tx("profileName")}</span><input name="profile" maxlength="${LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
@@ -626,10 +629,13 @@
   const isTyping = () => root.contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
   // The free plan counts every row the database reads, so an open page asks only for what can
   // change under the teacher's eyes: new requests to join and new results.
+  let checks = 0;
   async function askNews() {
+    checks++;
     const { view, tab, classId, resultTask } = ui;
     if (!user() || user().mustChange) return;
-    if (view === "my" && cloud.mine?.some(item => !item.approved)) await ask();
+    // New tasks appear on an open page too, but a list that rarely changes is read less often.
+    if (view === "my" && (cloud.mine?.some(item => !item.approved) || checks % 4 === 0)) await ask();
     else if (view !== "class" || cloud.open?.id !== classId) return;
     else if (tab === "students") {
       const { members } = await server.request("GET", `classes/${classId}/members`);
@@ -644,6 +650,8 @@
     if (act) root.querySelector(`[data-act="${act}"]${id ? `[data-id="${CSS.escape(id)}"]` : ""}`)?.focus({ preventScroll: true });
   }
   function show(view, changes = {}) {
+    // Leaving a worksheet sends what was typed last.
+    if (ui.view === "task" && view !== "task") void sheets?.save();
     Object.assign(ui, { notice: "", noticeKind: "" }, changes, { view });
     if (view !== "task" && /^#klass/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     render(true);
@@ -716,23 +724,23 @@
     Object.assign(task, changes);
   }
 
-  // A class or a task on the server. Returns false when there is no such code.
+  // A class on the server. Returns false when there is no such code.
   async function openServerCode(serverCode) {
-    let data;
-    try { data = await server.request("GET", `codes/${serverCode}`); } catch (error) {
+    try {
+      show("join", { join: (await server.request("GET", `codes/${serverCode}`)).class });
+      return true;
+    } catch (error) {
       if (error.key === "badCode" || error.key === "notFound") return false;
       throw error;
     }
-    if (data.kind === "class") show("join", { join: data.class });
-    else setServerTask(data);
-    return true;
   }
   function setServerTask({ task: item, test }, own = null) {
     const { type, ref, title, day, attempts, files } = item;
     const next = { type, ref, title, day, attempts, files, data: null, remote: item.code, result: null, by: null };
-    if (own) Object.assign(next, { result: own, by: identity().by });
-    if (![next].every(value => MATERIAL_TYPES.includes(value.type) && isRef(value.ref) && isTitle(value.title) && code.validDay(value.day) && isRemoteTask(value))) throw new TypeError("invalid-task");
-    sealed = test ? { code: item.code, test } : null;
+    if (own) Object.assign(next, { result: own, by: identity() });
+    if (![next].every(value => SERVER_TYPES.includes(value.type) && isRef(value.ref) && isTitle(value.title) && code.validDay(value.day) && isRemoteTask(value))) throw new TypeError("invalid-task");
+    sealed = test && type !== "sheet" ? { code: item.code, test } : null;
+    if (type === "sheet" && isTeacher()) sheets.preview(item.code, test);
     setTask(next);
     if (own && !task.doneAt) markTask({ openedAt: own.at, doneAt: own.at });
   }
@@ -800,15 +808,8 @@
     }
   }
 
-  // Returns false when a guest has not written a usable profile name.
-  function nameIsReady() {
-    if (user() || /^[\p{L}\p{M}\p{N} .'’ʻʼ_-]{2,30}$/u.test(identity().name)) return true;
-    notify("error_badProfileName", "error");
-    root.querySelector('[name="profile"]')?.focus();
-    return false;
-  }
   async function startServerTest() {
-    if (sealed?.code !== task.remote) sealed = { code: task.remote, test: (await server.request("GET", `codes/${task.remote}`)).test };
+    if (sealed?.code !== task.remote) sealed = { code: task.remote, test: (await server.request("GET", `tasks/${task.remote}`)).test };
     const { test } = sealed;
     await loadAssessment();
     if (!assessment.validAssessment(test) || !assessment.usableTest(test) || test.id !== `klass-server-${task.remote}`) throw new TypeError("invalid-test");
@@ -819,28 +820,24 @@
   }
   // On a shared computer the next pupil starts from the beginning.
   function markServerTask() {
-    markTask(isMine(recordOf(task.id)) ? { openedAt: task.openedAt ?? Date.now() } : { openedAt: Date.now(), doneAt: null, result: null, by: identity().by });
+    markTask(isMine(recordOf(task.id)) ? { openedAt: task.openedAt ?? Date.now() } : { openedAt: Date.now(), doneAt: null, result: null, by: identity() });
   }
   // KAASınaw hands over a finished server test. It is kept here until the server has it.
   function submitTest(attempt) {
     const remote = attempt.assessment.id.slice("klass-server-".length);
     const record = recordOf(`server-${remote}`);
-    const by = record?.by ?? identity().by;
-    if (by.startsWith("t:")) window.MathKAAShell.toast(t("previewNote"));
-    else {
-      const owner = by.startsWith("u:") ? by.slice(2) : null;
-      const name = owner ? "" : by.slice(2);
-      void server?.send({ attemptId: attempt.id, code: remote, owner, name, responses: attempt.responses });
-    }
+    const by = record?.by ?? identity();
+    if (by?.startsWith("t:")) window.MathKAAShell.toast(t("previewNote"));
+    else if (by) void server?.send({ attemptId: attempt.id, code: remote, owner: by.slice(2), responses: attempt.responses });
     if (record) task = record;
     window.MathKAAShell.switchSection("live");
-    show(record ? "task" : "enter");
+    show(record ? "task" : "my");
   }
   function keepResult(item, result) {
+    sheets.sent(item);
     changeStudent(data => {
       const record = data.recent.find(entry => entry.id === `server-${item.code}`);
-      const by = item.owner ? `u:${item.owner}` : `g:${item.name}`;
-      if (record?.by?.toLowerCase() !== by.toLowerCase()) return;
+      if (record?.by !== `u:${item.owner}`) return;
       Object.assign(record, { doneAt: result.at, result: { score: result.score, items: result.items, at: result.at, sent: result.sent } });
       if (task?.id === record.id) task = record;
     });
@@ -849,8 +846,7 @@
   }
 
   async function startTask() {
-    if (task.remote && !nameIsReady()) return;
-    saveProfile();
+    if (!task.remote) saveProfile();
     if (task.remote && task.type === "test") return startServerTest();
     if (task.type === "test") {
       const { test } = await code.decodeTest(task.data);
@@ -922,6 +918,7 @@
 
   async function createServerTask({ type, ref, title, day, attempts, files }) {
     const body = { type, ref, title, day, attempts, files };
+    if (type === "sheet") body.sheet = code.plainSheet(sheets.template(ref));
     if (type === "test") {
       const test = savedAssessments()?.assessments.find(item => item.id === ref);
       if (!test) return notify("testsFailed", "error");
@@ -950,12 +947,15 @@
   }
 
   /* ---------- Big screen ---------- */
+  // Without an ID it shows how to join the class; with one, a task.
   function openBoard(id) {
-    const entry = currentClass()?.tasks.find(found => found.id === id);
-    if (!entry) return;
+    const room = id ? null : currentClass();
+    const entry = id ? currentClass()?.tasks.find(found => found.id === id) : null;
+    if (!entry && !room) return;
+    const link = room ? classLink(room) : entry.remote ? null : taskLink(entry);
     const dialog = document.createElement("dialog");
     dialog.className = "klass-board";
-    board = { entry, dialog, started: null, elapsed: 0, timer: 0, qr: "" };
+    board = { entry, room, link, dialog, started: null, elapsed: 0, timer: 0, qr: "" };
     dialog.addEventListener("click", event => {
       const act = event.target.closest("[data-board]")?.dataset.board;
       if (act === "close") dialog.close();
@@ -971,7 +971,7 @@
         Object.assign(board, { started: null, elapsed: 0 });
         drawBoard();
         dialog.querySelector('[data-board="toggle"]').focus();
-      } else if (act === "copy") void copy(taskLink(entry), "linkCopied");
+      } else if (act === "copy") void copy(link, "linkCopied");
     });
     dialog.addEventListener("close", () => {
       clearInterval(board.timer);
@@ -990,14 +990,13 @@
   // A phone camera reads the link, so nobody types it. Longer links make squares too small to scan.
   const MAX_QR_LINK = 900;
   async function drawQr() {
-    const { entry } = board;
-    const link = taskLink(entry);
-    if (link.length > MAX_QR_LINK) return;
+    const { link } = board;
+    if (!link || link.length > MAX_QR_LINK) return;
     const { default: qrcode } = await import("../../vendor/qrcode/qrcode.mjs");
     const qr = qrcode(0, "L");
     qr.addData(link);
     qr.make();
-    if (board?.entry !== entry) return;
+    if (board?.link !== link) return;
     board.qr = qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
     drawBoard();
   }
@@ -1010,20 +1009,21 @@
     if (clock && clock.textContent !== boardClock()) clock.textContent = boardClock();
   }
   function drawBoard() {
-    const { entry, dialog, started, elapsed, qr } = board;
-    const shown = taskCode(entry);
+    const { entry, room, link, dialog, started, elapsed, qr } = board;
+    const shown = room ? dashed(room.code) : taskCode(entry);
+    const title = room ? room.name : titleOf(entry);
     const address = `${siteUrl().replace(/^https?:\/\//, "")}#kod`;
-    dialog.setAttribute("aria-label", titleOf(entry));
-    dialog.innerHTML = `<header><span class="klass-chosen">${badge(entry.type)}<span>${esc(deadline(entry.day))}</span></span><button type="button" class="btn btn-outline" data-board="close">✕ ${tx("close")}</button></header>
-      <div class="klass-board-main"><h2>${esc(titleOf(entry))}</h2>
+    dialog.setAttribute("aria-label", title);
+    dialog.innerHTML = `<header><span class="klass-chosen">${room ? `<strong>${tx("navJoin")}</strong>` : `${badge(entry.type)}<span>${esc(deadline(entry.day))}</span>`}</span><button type="button" class="btn btn-outline" data-board="close">✕ ${tx("close")}</button></header>
+      <div class="klass-board-main"><h2>${esc(title)}</h2>
       <div class="klass-board-ways${qr ? " has-qr" : ""}">${qr ? `<div><div class="klass-qr" role="img" aria-label="${tx("link")}">${qr}</div><p>${tx("boardScan")}</p></div>` : ""}
       <div>${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b>${/[A-Z]/.test(address) ? `<br><small>${tx("boardCase")}</small>` : ""}</li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
-        : `<p>${tx("boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>`}
-      ${shown && !entry.remote && entry.files?.length ? `<p class="klass-board-note">${tx("codeNoFiles")}</p>` : ""}</div></div>
+        : link ? `<p>${tx("boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>` : `<p>${tx("boardServer")}</p>`}
+      ${shown && entry?.files?.length ? `<p class="klass-board-note">${tx("codeNoFiles")}</p>` : ""}</div></div>
       </div>
-      <footer><span class="klass-board-clock" data-clock role="timer">${boardClock()}</span>
+      ${room ? "" : `<footer><span class="klass-board-clock" data-clock role="timer">${boardClock()}</span>
       <button type="button" class="btn btn-primary" data-board="toggle">${tx(started !== null ? "stop" : elapsed ? "continue" : "begin")}</button>
-      ${started === null && elapsed ? `<button type="button" class="btn btn-outline" data-board="reset">${tx("reset")}</button>` : ""}</footer>`;
+      ${started === null && elapsed ? `<button type="button" class="btn btn-outline" data-board="reset">${tx("reset")}</button>` : ""}</footer>`}`;
   }
 
   async function copy(text, message) {
@@ -1060,6 +1060,20 @@
     // After signing in: back to the class or task that asked for it.
     done: () => (ui.join ? show("join") : task?.remote ? show("task") : show(isTeacher() ? "classes" : "my"))
   });
+  const sheets = server && window.createKAAKlassSheets({
+    server, code, store, tx, t, esc, button, heading, empty, time, show, notify, render, fail: error => fail(error), avatar: account.avatar
+  });
+  async function reviewCopy(back) {
+    const { copy } = sheets;
+    const sheet = cloud.sheets[copy.task];
+    const score = copy.mark === "" ? null : Number(copy.mark);
+    // Going back clears the mark on the server too.
+    if (copy.state === "sent" && !back && score !== (sheet.marks[`u:${copy.id}`] ?? null)) await server.request("PUT", `tasks/${copy.task}/marks`, { who: `u:${copy.id}`, score });
+    await server.request("PUT", sheets.copyPath(), { comment: copy.comment, back });
+    await Promise.all([askSheet(copy.task), sheets.openCopy(copy.task, copy.id)]);
+    render();
+    notify(back ? "sheetGivenBack" : "saved");
+  }
   // Runs one request about the open server class, then shows the class as the server now has it.
   async function onServer(method, path, body) {
     const id = ui.classId;
@@ -1068,6 +1082,23 @@
   }
   const actions = {
     ...account?.actions,
+    ...sheets?.actions,
+    "sheet-new": () => {
+      sheets.edit(null);
+      ui.wizard.step = "sheet";
+      show("wizard");
+    },
+    "sheet-edit": id => {
+      sheets.edit(id);
+      ui.wizard.step = "sheet";
+      show("wizard");
+    },
+    "copy-open": async id => {
+      await sheets.openCopy(ui.resultTask, id);
+      render();
+      root.querySelector("[data-copy] h2").focus();
+    },
+    "copy-back": () => reviewCopy(true),
     nav: id => (id === "account" ? account.open() : show(id, { adding: false, wizard: null })),
     "teacher-sign-in": () => account.open("teacher"),
     "join-sign-in": () => account.open("student"),
@@ -1084,8 +1115,10 @@
     "open-mine": async id => {
       const entry = cloud.mine.flatMap(item => item.tasks).find(item => item.code === id);
       const known = recordOf(`server-${id}`);
+      if (entry.type === "sheet") sheets.begin(id);
       setServerTask({ task: entry, test: null }, entry.sent && !(isMine(known) && known.result?.sent === entry.sent)
         ? { score: entry.score, items: null, at: entry.last, sent: entry.sent } : null);
+      if (entry.type === "sheet") await sheets.load(id);
     },
     "send-again": async () => {
       await server.flush();
@@ -1100,7 +1133,7 @@
       await onServer("DELETE", `classes/${ui.classId}/members/${id}`);
       show("class");
     },
-    "copy-class": () => copy(`${siteUrl()}#klass=${currentClass().code}`, "linkCopied"),
+    "copy-class": () => copy(classLink(currentClass()), "linkCopied"),
     "new-code": async () => {
       if (!window.confirm(t("newCodeConfirm"))) return;
       await onServer("PATCH", `classes/${ui.classId}`, { newCode: true });
@@ -1127,6 +1160,11 @@
     },
     "export-sheet": exportSheet,
     "new-class": () => {
+      // Students join a class on the server, so opening one needs a teacher's account.
+      if (server && !isTeacher()) {
+        ui.adding = true;
+        return account.open("teacher");
+      }
       show("classes", { adding: true, showArchived: false });
       root.querySelector('[name="className"]').focus();
     },
@@ -1155,7 +1193,7 @@
       if (id === "test") loadAssessment().catch(() => { if (ui.wizard) ui.wizard.testsFailed = true; }).then(refreshMaterials);
     },
     choose: id => {
-      const source = { lesson: () => lessons, lab: labs, game: games, test: testList }[ui.wizard.type]();
+      const source = { lesson: () => lessons, lab: labs, game: games, test: testList, sheet: () => sheets.list() }[ui.wizard.type]();
       const { type, ref, title } = source.find(item => item.ref === id);
       Object.assign(ui.wizard, { step: 2, chosen: { type, ref, title } });
       show("wizard");
@@ -1181,8 +1219,8 @@
     "copy-code": id => copy(taskCode(currentClass().tasks.find(item => item.id === id)), "codeCopied"),
     "try-task": async id => {
       const entry = currentClass().tasks.find(item => item.id === id);
-      if (entry.remote) return openServerCode(entry.remote);
-      const { type, ref, title, day, attempts, files = [], data } = currentClass().tasks.find(item => item.id === id);
+      if (entry.remote) return setServerTask(await server.request("GET", `tasks/${id}`));
+      const { type, ref, title, day, attempts, files = [], data } = entry;
       if (type === "test") await loadAssessment();
       setTask({ type, ref, title, day, attempts, files, data });
     },
@@ -1244,15 +1282,14 @@
       }
     },
     "finish-task": async () => {
-      saveProfile();
       if (task.remote) {
-        const { owner, name } = identity();
         markTask({ doneAt: Date.now() });
-        const sending = server.send({ attemptId: server.randomHex(8), code: task.remote, owner, name: owner ? "" : name, responses: null });
+        const sending = server.send({ attemptId: server.randomHex(8), code: task.remote, owner: user().id, responses: null });
         show("task");
         await sending;
         return render();
       }
+      saveProfile();
       markTask({ doneAt: Date.now() });
       show("task");
     }
@@ -1260,6 +1297,13 @@
 
   const forms = {
     ...account?.forms,
+    "sheet-save": () => {
+      const saved = sheets.saveEdited();
+      if (!saved) return;
+      Object.assign(ui.wizard, { step: 2, chosen: { type: "sheet", ref: saved.id, title: saved.title } });
+      show("wizard");
+    },
+    "copy-save": form => (form.reportValidity() ? reviewCopy(false) : undefined),
     "create-class": async () => {
       const name = ui.className.trim();
       if (!name) return notify("badName", "error");
@@ -1310,6 +1354,7 @@
     const { name, value, dataset } = event.target;
     if (dataset.mark) return mark(event.target);
     if (name.startsWith("acc-")) return account.onInput(event.target);
+    if (/^(sheet|copy)-/.test(name)) return sheets.onInput(event.target);
     if (name === "resultTask") {
       Object.assign(ui, { resultTask: value, answers: null });
       render();
@@ -1319,8 +1364,6 @@
     } else if (event.target.form?.dataset.form === "edit-class") return;
     else if (["className", "classGrade", "names", "code", "profile"].includes(name)) {
       ui[name] = value;
-      const own = name === "profile" && root.querySelector("[data-own]");
-      if (own) own.innerHTML = ownWork();
       const shown = root.querySelector("[data-result-name]");
       if (name === "profile" && shown) shown.textContent = value.trim() || t("noName");
     } else if (["query", "materialGrade"].includes(name)) {
@@ -1376,6 +1419,7 @@
         cloud = emptyCloud();
         // The next person on this computer does not find the last one's task open.
         if (!known) task = null;
+        sheets.reset();
         Object.assign(ui, { classId: null, answers: null, wizard: null, ...(known ? {} : { join: null, code: "" }) });
         if (!task && ui.view === "task") ui.view = "enter";
       }
