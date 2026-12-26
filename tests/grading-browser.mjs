@@ -455,6 +455,55 @@ async function classJournal() {
         assert.equal(await sheet.locator("thead th").count(),3);
       }
 
+      // The quarter mark: a task's scores are marked as BSB, the rest is entered as class work.
+      await line("Marat").locator("button").click();
+      await field(page,"part").selectOption("bsb");
+      await field(page,"term").selectOption("2");
+      await submit(page,"quarter").click();
+      await has(workspace(page).locator("[data-message]"),"Saqlandı");
+      const classMark = async (title,part,maximum,earned) => {
+        await nav(page,"class").click();
+        await field(page,"groupId").selectOption("class-b");
+        await field(page,"title").fill(title);
+        await field(page,"maximum").fill(maximum);
+        await field(page,"part").selectOption(part);
+        await field(page,"term").selectOption("2");
+        await field(page,"rows.0.earned").fill(earned);
+        await submit(page,"class").click();
+        await has(line("Marat"),"%");
+      };
+      await classMark("Homework","formative","10","8");
+      await has(sheet.locator("thead"),"BSB · 2-sherek");
+      await field(page,"journalTerm").selectOption("2");
+      await has(line("Marat"),"jetispeydi: CHSB");
+      await field(page,"journalTerm").selectOption("1");
+      await has(workspace(page),"ele baha belgilenbegen");
+      await classMark("Final","chsb","40","33");
+      await field(page,"journalTerm").selectOption("2");
+      // 8 + 46 + 33 = 87, mark 5.
+      assert.deepEqual((await line("Marat").locator("td").allTextContents()).map(value => value.trim()),["81 baha","4692 / 100","3333 / 40","87","5"]);
+      for (const lang of ["uz","ru","kaa"]) {
+        await page.locator('[data-lang="' + lang + '"]').click();
+        await has(line("Marat"),"87");
+        assert.equal(await field(page,"journalTerm").inputValue(),"2");
+        assert(await workspace(page).evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+      }
+      if (captures) await page.screenshot({ path:path.join(captures,"quarter-" + width + ".png"),fullPage:true });
+      const quarterFile = page.waitForEvent("download");
+      await action(page,"export-sheet").click();
+      const saved = await quarterFile;
+      assert.equal(saved.suggestedFilename(),"8-B 2-sherek.csv");
+      assert.match(await readFile(await saved.path(),"utf8"),/"Marat";"8";"46";"33";"87";"5"/);
+      // Moving the task's scores again keeps what they count towards.
+      await klassPage.locator('[data-act="nav"][data-id="classes"]').click();
+      await klassPage.locator('[data-act="open-class"][data-id="class-b"]').click();
+      await klassPage.locator('[data-act="tab"][data-id="results"]').click();
+      await klassPage.locator('[data-mark="score"]').fill("50");
+      await klassPage.locator('[data-act="to-journal"]').click();
+      await has(line("Marat"),"50%");
+      await field(page,"journalTerm").selectOption("2");
+      await has(line("Marat"),"66");
+
       // Marks outlive the class, and one can be removed.
       await page.evaluate(() => localStorage.setItem("mathkaa.kaaklass.v1",'{"version":1,"classes":[]}'));
       await page.reload();
@@ -466,7 +515,7 @@ async function classJournal() {
       assert.equal(await sheet.locator("thead th").count(),3);
       await nav(page,"class").click();
       await has(workspace(page),"Ele klass joq");
-      console.log("PASS " + width + "px class journal: class work, single marks, averages, table for Excel, editing, removed class");
+      console.log("PASS " + width + "px class journal: class work, single marks, averages, quarter mark, table for Excel, editing, removed class");
     } finally { await context.close(); }
   }
 }

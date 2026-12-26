@@ -1,7 +1,7 @@
 import { escapeHtml as esc, imageHtml, mathText } from "../assessment/presentation.mjs";
 import { resultFor } from "../assessment/attempt.mjs";
 import { gradeRows } from "../assessment/grading.mjs";
-import { builtInScales, fiveScaleId, scoreEntry } from "./gradebook.mjs";
+import { builtInScales, fiveScaleId, quarterParts, scoreEntry, terms } from "./gradebook.mjs";
 
 export function gradebookViews(t, local, number, date) {
   const label = (key, vars) => esc(t(key, vars));
@@ -25,9 +25,12 @@ export function gradebookViews(t, local, number, date) {
   // Whose mark it is: `people` has the classes, the students of the chosen class and the choice.
   const groupField = people => field("group", select("groupId",
     [["", t("notChosen")], ...people.groups.map(item => [item.id, item.name])], people.groupId));
+  const quarterFields = ({ part, term }) => `<div class="baha-columns">
+    ${field("counts", select("part", [["", t("countsNot")], ...Object.entries(quarterParts).map(([key, max]) => [key, `${t(key)} — ${t("upTo", { max: number(max) })}`])], part))}
+    ${field("quarter", select("term", terms.map(n => [String(n), t("term", { n })]), term))}</div>`;
   const whoFields = people => people.groups.length ? `<div class="baha-columns">${groupField(people)}
     ${people.groupId ? field("student", select("studentId", [["", t("chooseStudent")], ...people.students.map(item => [item.id, item.name])], people.studentId)) : ""}</div>
-    ${people.groupId && !people.students.length ? blank("noStudents") : ""}` : "";
+    ${people.groupId ? (people.students.length ? "" : blank("noStudents")) + quarterFields(people) : ""}` : "";
   const owner = entry => entry.group ? `<span class="baha-tag">${plain(entry.group.name)}${entry.student ? " · " + plain(entry.student.name) : ""}</span>` : "";
   const header = (key, actions = "", vars) =>
     `<div class="baha-head"><h2 data-heading tabindex="-1">${label(key, vars)}</h2>${actions}</div>`;
@@ -89,6 +92,7 @@ export function gradebookViews(t, local, number, date) {
       <div class="baha-columns">${draft.editing ? field("group", input("className", people.groups.find(item => item.id === people.groupId).name, "readonly")) : groupField(people)}
       ${field("workTitle", string("title", draft.title))}
       ${field("maximum", decimal("maximum", draft.maximum))}${scaleField(scales, scaleId)}</div>
+      ${people.groupId ? quarterFields(people) : ""}
       ${!people.groupId ? "" : draft.rows.length ? `${blank("blankHint")}<ol class="baha-people">${draft.rows.map((item, i) =>
         `<li><label><span>${esc(item.name)}</span>${decimal("rows." + i + ".earned", item.earned)}</label></li>`).join("")}</ol>` : blank("noStudents")}
       ${actions(submit("saveClass", "save", true))}</form>`}`);
@@ -255,7 +259,7 @@ export function gradebookViews(t, local, number, date) {
     if (!rows.length) return blank("noStudents");
     if (!columns.length) return blank("emptyHistory");
     return `<div class="baha-sheet" tabindex="0" role="region" aria-label="${label("history")}"><table><thead><tr><th scope="col">${label("student")}</th>
-      ${columns.map(column => `<th scope="col">${plain(column.title)}<small>${esc(date(column.savedAt, true))}</small></th>`).join("")}
+      ${columns.map(column => `<th scope="col">${plain(column.title)}<small>${esc(date(column.savedAt, true))}</small>${column.quarter ? `<small>${label(column.quarter.part)} · ${label("term", { n: column.quarter.term })}</small>` : ""}</th>`).join("")}
       <th scope="col">${label("average")}</th></tr></thead>
       <tbody>${rows.map(line => `<tr><th scope="row">${esc(line.name)}</th>${line.cells.map((cell, i) => `<td>${cell ?
         `<button type="button" data-action="view-entry" data-id="${esc(cell.entryId)}" aria-label="${esc(line.name)}, ${plain(columns[i].title)}: ${plain(cell.grade)}, ${percent(cell.percent)}">${plain(cell.grade)}<small>${percent(cell.percent)}</small></button>` : "—"}</td>`).join("")}
@@ -263,17 +267,39 @@ export function gradebookViews(t, local, number, date) {
       <tfoot><tr><th scope="row">${label("average")}</th>${columns.map(column => `<td>${percent(column.average)}</td>`).join("")}<td></td></tr></tfoot></table></div>`;
   }
 
-  function classEntry(entry) {
+  const two = value => esc(number(Math.round(value * 100) / 100));
+  function quarterSheet({ rows, year }, term, scale) {
+    if (!rows.length) return blank("noStudents");
+    if (rows.every(line => Object.values(line.parts).every(part => !part.count))) return blank("quarterEmpty");
+    const names = Object.keys(quarterParts);
+    const cell = (part, { points, count, needed, earned, maximum }) => {
+      const detail = !count ? "" : part === "formative" ? label("markCount", { n: count }) :
+        count < needed ? label("worksDone", { n: count, all: needed }) : `${two(earned)} / ${two(maximum)}`;
+      return `<td>${points === null ? "—" : two(points)}${detail ? `<small>${detail}</small>` : ""}</td>`;
+    };
+    return `<p class="baha-muted">${esc(`${year}/${year + 1}`)} · ${plain(scale.title)}</p>
+      <div class="baha-sheet" tabindex="0" role="region" aria-label="${label("term", { n: term })}"><table><thead><tr><th scope="col">${label("student")}</th>
+      ${names.map(part => `<th scope="col">${label(part)}<small>${label("upTo", { max: quarterParts[part] })}</small></th>`).join("")}
+      <th scope="col">${label("total")}<small>${label("upTo", { max: 100 })}</small></th><th scope="col">${label("grade")}</th></tr></thead>
+      <tbody>${rows.map(line => `<tr><th scope="row">${esc(line.name)}</th>${names.map(part => cell(part, line.parts[part])).join("")}
+        ${line.total === null ? `<td>—<small>${label("lacking", { parts: line.missing.map(part => t(part)).join(", ") })}</small></td><td>—</td>`
+          : `<td><strong>${two(line.total)}</strong></td><td><strong>${plain(line.grade)}</strong></td>`}</tr>`).join("")}</tbody></table></div>
+      ${blank("quarterHelp")}`;
+  }
+  const quarterForm = draft => `<form class="baha-form" data-form="quarter">${quarterFields(draft)}${actions(submit("save", "save"))}</form>`;
+
+  function classEntry(entry, draft) {
     const rows = entry.rows.map(item => ({ ...item, ...gradeRows([item], entry.scale) }));
     return panel(`${textHeader(entry.title, actions(button("back", "nav", "history"), button("reopen", "edit-class-work", entry.id, "primary"),
         button("remove", "delete-entry", entry.id, "danger")))}
       <div class="baha-meta">${owner(entry)} ${esc(date(entry.savedAt))} · ${plain(entry.scale.title)}</div>
       <ul class="baha-result-items">${rows.map(item => `<li><span>${esc(item.title)}</span>
-        <strong>${rowScore(item)} · ${percent(item.percent)} · ${plain(item.grade)}</strong></li>`).join("")}</ul>`);
+        <strong>${rowScore(item)} · ${percent(item.percent)} · ${plain(item.grade)}</strong></li>`).join("")}</ul>${quarterForm(draft)}`);
   }
 
-  function history(items, entry, groups = [], groupId = "", page = null) {
-    if (entry?.method === "class") return classEntry(entry);
+  // `quarter` has the chosen quarter, its page, the scale for it and the fields of the open record.
+  function history(items, entry, groups, groupId, page, quarter) {
+    if (entry?.method === "class") return classEntry(entry, quarter.draft);
     if (entry) {
       const result = scoreEntry(entry);
       const labels = entry.method === "rubric" ? new Map(entry.rubric.criteria.map(item => [item.id,item.title])) : null;
@@ -281,13 +307,14 @@ export function gradebookViews(t, local, number, date) {
       return panel(`${textHeader(entry.title, actions(button("back", "nav", "history"),
         entry.method === "written" ? button("reopen", "edit-written", entry.id, "primary") : "", button("remove", "delete-entry", entry.id, "danger")))}
         <div class="baha-meta">${owner(entry)} ${esc(date(entry.savedAt))} · ${plain(entry.scale.title)}</div>${totals(result)}
-        ${breakdown(rows)}${feedback(rows)}`);
+        ${breakdown(rows)}${feedback(rows)}${entry.group ? quarterForm(quarter.draft) : ""}`);
     }
     return panel(`${header("history", actions(button("export", "export"), `<label class="baha-button baha-file">
       ${label("import")}<input type="file" accept=".json,application/json" data-import aria-label="${label("import")}"></label>`))}
       ${groups.length ? `<div class="baha-head">${field("group", select("journalGroup", [["", t("allMarks")], ...groups.map(item => [item.id, item.name])], groupId))}
-        ${page?.columns.length ? button("toExcel", "export-sheet") : ""}</div>` : ""}
-      ${page ? sheet(page) : items.length ? `<div class="baha-list">${items.map(entry => {
+        ${groupId ? field("quarter", select("journalTerm", [["", t("allTerms")], ...terms.map(n => [String(n), t("term", { n })])], quarter.term)) : ""}
+        ${page?.columns.length || quarter.page?.rows.length ? button("toExcel", "export-sheet") : ""}</div>` : ""}
+      ${quarter.page ? quarterSheet(quarter.page, quarter.term, quarter.scale) : page ? sheet(page) : items.length ? `<div class="baha-list">${items.map(entry => {
         const score = scoreEntry(entry);
         const result = entry.method === "class" ? label("average") + " " + percent(score.percent) :
           label("scoreSummary", { earned: number(score.earned), max: number(score.maximum) }) + " · " + plain(score.grade);

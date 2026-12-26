@@ -7,6 +7,7 @@
 - Choosing a class in the journal shows its page: students, works, grades and averages, with a download for Excel. The class page has a button to it.
 - "Baha jurnalına ótkiziw" in a class's results moves a task's scores to the journal. Doing it again brings in newer scores.
 - The default scale is now the five-mark one from the school regulation (No. 2117, clause 187): 86–100, 66–85, 30–65, 0–29. The A–D sample stays, and marks already saved keep their scale.
+- Quarter marks out of 100 (regulation No. 2117, clause 186): 10 formative + 50 BSB + 40 CHSB. The teacher says what a mark counts towards, when giving it or later. The journal then has a page for each quarter, also for Excel. Several BSB are joined as the sum of points over the sum of maximums, which the regulation leaves open. Without a BSB or CHSB there is no total.
 - A saved mark can be deleted. Marks keep the names of the class and the student, so they stay readable after either is removed. Older marks without a class are kept as they were.
 - Real names stay in the teacher's browser. Nothing in the journal is sent to a server.
 
