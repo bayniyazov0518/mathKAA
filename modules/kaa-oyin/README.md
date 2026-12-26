@@ -10,7 +10,7 @@ Integrated into **MathKAA** (`modules/kaa-oyin/app/`) from a separate source rep
   - Active core module `id: "play"` (`section-play`) in `core/module-registry.js` and `modules/kaa-oyin/module.json`.
   - Language and theme come from the MathKAA shell through URL parameters and same-origin `postMessage`. With `embed=1` the app hides its own menu.
   - `?game=` opens one game: `sudoku`, `tez-esap`, `shashka`, `domino`, `shaxmat`, `game-2048`, `kakuro`.
-- **Class games:** `APP_DATA.games` in `data.js` (Maydan iyelew, Juldızlı grafik; source in [`games/`](games/README.md), edited here) and games a teacher saved earlier (`vm_practice_games_v1`) are listed above the frame by `app.js` and open in the full-screen viewer. KAAKlass offers the bundled ones as tasks, so do not change their ids.
+- **Games a teacher saved earlier** (`vm_practice_games_v1`) are listed below the frame by `app.js` and open in the full-screen viewer. The panel is hidden when there are none.
 
 ## Browser storage
 
@@ -19,7 +19,6 @@ Integrated into **MathKAA** (`modules/kaa-oyin/app/`) from a separate source rep
 | `kaaoyin_stats_v1` | Statistics, history and achievements |
 | `kaaoyin_leaderboard_v1`, `kaaoyin_last_player_v1` | Top 10 and the last profile name |
 | `kaaoyin_sudoku_active_v1` | The unfinished Sudoku |
-| `mathkaa_oyin_grafik_v1`, `mathkaa_oyin_maydan_v1` | Stars and the last level; the chosen mode |
 | `kaaoyin_lang_v1`, `kaaoyin_theme_v1`, `kaaoyin_sound_enabled_v1` | Language, theme and sound |
 
 ## Source build

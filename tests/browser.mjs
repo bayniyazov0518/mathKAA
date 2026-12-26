@@ -71,7 +71,7 @@ async function runScenarios(browser, origin, width) {
       const games = page.frameLocator('#kaaoyinFrame');
       await games.getByText('Oyınlar katalogı').waitFor();
       assert.equal(await games.locator('#oyinlar article').count(), 7);
-      assert.equal(await page.locator('#practiceGamesGrid [data-play-game]').count(), 2);
+      assert.equal(await page.locator('#savedGamesPanel').isVisible(), false);
       // A language change must not restart the game that is open.
       await games.getByRole('button', { name: 'Sudoku 9×9 →' }).click();
       await games.getByRole('button', { name: 'Jańa oyın baslaw' }).click();
@@ -112,29 +112,6 @@ async function runScenarios(browser, origin, width) {
       await page.locator('.a4-sheet').nth(1).waitFor();
       const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
       assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 2);
-    }],
-    ['KAAOyın class games open in the platform language and keep their state when it changes', async page => {
-      // Saved stars are untrusted: they must never reach the page as HTML.
-      await page.evaluate(() => localStorage.setItem('mathkaa_oyin_grafik_v1', JSON.stringify({ best: { 'linear-1': '"><img src=x onerror="top.injected=1">', 'linear-2': 2 } })));
-      await goToModule(page, 'play');
-      const game = page.frameLocator('#lessonIframe');
-      for (const [id, setup, ready] of [
-        ['oyin-maydan', '[data-mode="area"]', '#modes [data-mode="area"][aria-pressed="true"]'],
-        ['oyin-grafik', '[data-chapter="1"]', '#chapters [data-chapter="1"][aria-pressed="true"]']
-      ]) {
-        await page.locator(`[data-play-game="${id}"]`).click();
-        await game.locator(setup).waitFor();
-        if (id === 'oyin-grafik') assert.equal(await game.locator('#levels .on').count(), 2);
-        await game.locator(setup).click();
-        await game.locator(ready).waitFor();
-        assert.equal(await game.locator('#langs').isVisible(), false);
-        await page.evaluate(() => document.querySelector('[data-lang="ru"]').click());
-        await game.locator('html[lang="ru"]').waitFor({ state: 'attached' });
-        await game.locator(ready).waitFor();
-        await page.evaluate(() => document.querySelector('[data-lang="kaa"]').click());
-        await page.locator('#btnCloseIframeLesson').click();
-      }
-      assert.equal(await page.evaluate(() => window.injected), undefined);
     }],
     ['Clearing device data removes names and results, and own work only when asked', async page => {
       const markup = '<img src="x" onerror="window.injected = true">';
