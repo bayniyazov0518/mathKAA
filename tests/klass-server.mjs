@@ -315,6 +315,58 @@ check("Results of the past school year are removed by the daily job", async () =
   assert.deepEqual((await ok("GET", `tasks/${testCode}/results`, null, teacherA)).results.map(row => row.name), ["Jańa"]);
 });
 
+check("Every student has an own copy of a worksheet, and only the teacher sees them all", async () => {
+  const sheet = { intro: "Esapla", items: [{ id: "a", prompt: "$2+3$", long: false, extra: 1 }, { id: "b", prompt: "x^2 = 9", long: true }] };
+  const give = { ...lab, type: "sheet", ref: "sheet-1", title: "Jumıs beti", sheet };
+  const { id } = await ok("POST", "classes", { name: "8-A" }, teacherA);
+  const { class: room } = await ok("GET", `classes/${id}`, null, teacherA);
+  for (const bad of [null, { intro: "", items: [] }, { ...sheet, items: [sheet.items[0], sheet.items[0]] }, { ...sheet, items: [{ id: "a", prompt: " ", long: true }] }]) {
+    await fails(400, "badSheet", "POST", `classes/${id}/tasks`, { ...give, sheet: bad }, teacherA);
+  }
+  const { code } = await ok("POST", `classes/${id}/tasks`, give, teacherA);
+  const [one, two] = [await member("Birinshi", room), await member("Ekinshi", room)];
+  const outside = await pupil("Sırttan");
+  const mine = student => ok("GET", `tasks/${code}/copy`, null, student.token);
+  const theirs = student => `tasks/${code}/copies/${student.user.id}`;
+  assert.deepEqual(await mine(one), { sheet: { intro: "Esapla", items: sheet.items.map(({ extra, ...item }) => item) }, answers: {}, rest: { state: "draft", comment: "", mark: null, at: null } });
+
+  await ok("PUT", `tasks/${code}/copy`, { answers: { a: "5", b: " " } }, one.token);
+  assert.deepEqual([(await mine(one)).answers, (await mine(two)).answers], [{ a: "5", b: " " }, {}]);
+  for (const answers of [{ z: "1" }, { a: 5 }, { a: "x".repeat(4001) }, null, []]) await fails(400, "badRequest", "PUT", `tasks/${code}/copy`, { answers }, one.token);
+  await fails(404, "notFound", "GET", `tasks/${code}/copy`, null, outside.token);
+  await fails(404, "notFound", "PUT", `tasks/${labCode}/copy`, { answers: {} }, aybek.token);
+  await fails(403, "wrongRole", "GET", theirs(one), null, two.token);
+  await fails(404, "notFound", "GET", theirs(one), null, teacherB);
+  await fails(404, "notFound", "GET", theirs(two), null, teacherA);
+  const sheetOf = async () => ok("GET", `tasks/${code}/results`, null, teacherA);
+  assert.deepEqual(Object.values((await sheetOf()).copies).map(copy => [copy.state, copy.filled]), [["draft", 1]]);
+  assert.equal((await ok("GET", theirs(one), null, teacherA)).answers.a, "5");
+  await fails(409, "notSentCopy", "PUT", theirs(one), { comment: "", back: true }, teacherA);
+
+  // Sent work is closed until the teacher gives it back.
+  const send = answers => ok("POST", `tasks/${code}/results`, { attemptId: "attempt-ssss", responses: answers }, one.token);
+  await fails(400, "badRequest", "POST", `tasks/${code}/results`, { attemptId: "attempt-ssss", responses: { z: "1" } }, one.token);
+  assert.equal((await send({ a: "5", b: "3" })).sent, 1);
+  await send({ a: "late change" });
+  assert.deepEqual((await mine(one)).answers, { a: "5", b: "3" });
+  await fails(409, "alreadySent", "PUT", `tasks/${code}/copy`, { answers: {} }, one.token);
+  assert.equal((await ok("GET", `classes/${id}`, null, teacherA)).tasks[0].done, 1);
+
+  await ok("PUT", `tasks/${code}/marks`, { who: `u:${one.user.id}`, score: 50 }, teacherA);
+  await ok("PUT", theirs(one), { comment: " x = -3 te bar ", back: true }, teacherA);
+  assert.deepEqual({ ...(await mine(one)).rest, at: 0 }, { state: "back", comment: "x = -3 te bar", mark: null, at: 0 });
+  assert.equal((await ok("GET", "my", null, one.token)).classes[0].tasks[0].state, "back");
+  assert.equal((await sheetOf()).results.length, 0);
+  await ok("PUT", `tasks/${code}/copy`, { answers: { a: "5", b: "3; -3" } }, one.token);
+  assert.equal((await mine(one)).rest.state, "back");
+  await send({ a: "5", b: "3; -3" });
+  await ok("PUT", `tasks/${code}/marks`, { who: `u:${one.user.id}`, score: 100 }, teacherA);
+  await ok("PUT", theirs(one), { comment: "Jaqsı!", back: false }, teacherA);
+  assert.deepEqual({ ...(await mine(one)).rest, at: 0 }, { state: "sent", comment: "Jaqsı!", mark: 100, at: 0 });
+  await ok("DELETE", `classes/${id}/members/${one.user.id}`, {}, teacherA);
+  assert.deepEqual((await sheetOf()).copies, {});
+});
+
 let failed = 0;
 for (const [name, run] of checks) {
   try {

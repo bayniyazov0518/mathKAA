@@ -131,6 +131,22 @@
     file.name.length <= 80 && fileUrl(file.url) === file.url);
   const onlyFiles = files => files.map(({ name, url }) => ({ name, url }));
 
+  /* A worksheet: the teacher writes exercises, every student answers in a copy of their own.
+     The page and the server check it by the same rules. */
+  const SHEET = Object.freeze({ items: 30, prompt: 2000, answer: 4000 });
+  const isPlain = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const isText = (value, limit) => typeof value === "string" && value.length <= limit;
+  const validSheet = sheet => isPlain(sheet) && isText(sheet.intro, SHEET.prompt) &&
+    Array.isArray(sheet.items) && sheet.items.length > 0 && sheet.items.length <= SHEET.items &&
+    sheet.items.every(item => isPlain(item) && typeof item.id === "string" && /^[a-z0-9]{1,16}$/.test(item.id) &&
+      isText(item.prompt, SHEET.prompt) && item.prompt.trim() !== "" && typeof item.long === "boolean") &&
+    new Set(sheet.items.map(item => item.id)).size === sheet.items.length;
+  const plainSheet = ({ intro, items }) => ({ intro, items: items.map(({ id, prompt, long }) => ({ id, prompt, long })) });
+  // Without a sheet only the shape is checked.
+  const validSheetAnswers = (answers, sheet = null) => isPlain(answers) && Object.keys(answers).length <= SHEET.items &&
+    Object.entries(answers).every(([id, text]) => isText(text, SHEET.answer) && (!sheet || sheet.items.some(item => item.id === id)));
+  const filledIn = answers => Object.values(answers).filter(text => text.trim() !== "").length;
+
   async function pack(value) {
     const json = new TextEncoder().encode(JSON.stringify(value));
     if (json.length > MAX_TEST_JSON) throw new RangeError("too-large");
@@ -168,6 +184,7 @@
   window.KAAKlassCode = Object.freeze({
     TYPES, MAX_LINK_DATA, MAX_FILES, encodeCode, decodeCode, compactTest, encodeTest, decodeTest,
     encodeTask, decodeTask, fileUrl, validFiles,
+    SHEET, validSheet, plainSheet, validSheetAnswers, filledIn,
     validDay, dayOf, dayFromInput, dayToInput, dayLabel, materialHash
   });
 })();

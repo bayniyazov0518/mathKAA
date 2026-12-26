@@ -12,6 +12,7 @@ The teacher's workplace: classes, giving tasks, who did what. It works without a
 | `klass.js` | All views, saved data, opening a task. Server classes are given the same shape as local ones (`toClass`) and marked `remote` |
 | `server.js` | Requests, session, password key, results waiting for the internet. `window.KAAKlassServer` is `null` without a server |
 | `account.js` | Sign-in, sign-up, profile and password pages |
+| `sheets.js` | Worksheets: writing one, a student's copy with autosave, the teacher's review |
 | `avatars.js` | The 12 profile icons |
 | `klass.css` | Styles, built on `styles/tokens.css` |
 
@@ -36,6 +37,8 @@ Everything in a link is untrusted. A code can only name a material from the plat
 
 - `mathkaa.kaaklass.names.v1`: real names a teacher wrote next to profile names; never sent.
 - `mathkaa.kaaklass.outbox.v1`: results not sent yet.
+- `mathkaa.kaaklass.sheets.v1`: worksheets the teacher has written (the teacher's own work).
+- `mathkaa.kaaklass.drafts.v1`: worksheet answers the server does not have yet, by student and task.
 - `mathkaa.session.v1`: the sign-in. In `sessionStorage` unless the person asks to stay signed in; never in a backup file.
 
 All are validated when read, because a backup file can put anything there.
@@ -43,6 +46,10 @@ All are validated when read, because a backup file can put anything there.
 ## Server tests
 
 The student gets a sealed copy (`klass-server-CODE` as its ID) with placeholder answers. KAASınaw must not score it: `finish()` passes the attempt to `KAAKlass.submitTest`.
+
+## Worksheets
+
+A worksheet (type `sheet`, server classes only) is up to 30 exercises with typed answers. `task-code.js` holds the rules both the page and the server check. Each student has one row in `copies`: `draft`, `sent`, or `back`. Handing in goes through the outbox like a test, so it survives a lost connection. A `sent` copy is closed and has a row in `results`; giving it back deletes that row and the mark. Typing is saved in the browser at once and on the server every 10 seconds, because the free plan counts writes.
 
 ## Without a server
 
