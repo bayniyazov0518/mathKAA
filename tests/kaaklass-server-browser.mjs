@@ -75,8 +75,11 @@ const run = async width => {
   const classCode = (await teacher.locator(".klass-code").textContent()).trim();
   assert.match(classCode, /^\w{3}-\w{3}$/);
 
-  // A student follows the class link, signs up and asks to join.
-  const student = await open(width, { hash: `#klass=${classCode.replace("-", "")}` });
+  // A student types the class code once, signs up and asks to join.
+  const student = await open(width, { hash: "#kod" });
+  await student.fill('[name="code"]', classCode.toLowerCase());
+  await fits(student, "join");
+  await student.click('[data-form="enter"] button[type="submit"]');
   await act(student, "join-sign-in").click();
   const login = await studentSignUp(student, "Aybek");
   assert.match(login, /^Aybek\d+$/);
@@ -98,7 +101,13 @@ const run = async width => {
   await act(teacher, "choose", "test-1").click();
   await teacher.selectOption('[name="attempts"]', "2");
   await teacher.click('[data-form="create-task"] button[type="submit"]');
-  const code = (await teacher.locator(".klass-code").textContent()).trim();
+  // The class sees the task by itself, so no code is shown; the link is for everyone else.
+  assert.equal(await teacher.locator(".klass-code").count(), 0);
+  const taskLink = await teacher.inputValue('[name="link"]');
+  await act(teacher, "board").click();
+  await teacher.waitForSelector(".klass-board .klass-qr svg");
+  assert.equal(await teacher.locator(".klass-board .klass-board-code").count(), 0);
+  await teacher.click('.klass-board [data-board="close"]');
   await fits(teacher, "ready");
   await act(teacher, "class-page").click();
 
@@ -118,9 +127,7 @@ const run = async width => {
   await fits(student, "result");
 
   // A guest works without signing up and loses the internet at the end.
-  const guest = await open(width, { hash: "#kod" });
-  await guest.fill('[name="code"]', code.toLowerCase());
-  await guest.click('[data-form="enter"] button[type="submit"]');
+  const guest = await open(width, { hash: taskLink.slice(taskLink.indexOf("#")) });
   await act(guest, "start-task").click();
   await guest.waitForSelector("#kaaklass .klass-notice.is-error:not([hidden])");
   await guest.fill('[name="profile"]', "Dana");

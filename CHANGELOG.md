@@ -1,5 +1,10 @@
 # Changelog
 
+## KAAKlass: one code, for the class (2026-12-26)
+
+- In a server class a student types the class code once. After the teacher accepts, tasks appear under "Meniń klasım" and open without a code.
+- A task no longer shows a code to type. Its link and QR code stay for a student who is not in the class. Classes without a server work as before.
+
 ## KAAKlass, stage 2: the server (2026-12-24)
 
 - New folder `klass-server/`: a Cloudflare Worker with a D1 database for accounts, classes, tasks and results. The same file runs on one computer with `node klass-server/dev.mjs`, without Cloudflare or installed packages. Until an address is set in `core/klass-server-config.js`, the site works as in stage 1.

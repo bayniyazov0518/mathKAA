@@ -153,7 +153,8 @@
   const currentClass = () => (cloud.open?.id === ui.classId ? cloud.open : teacherData().classes.find(item => item.id === ui.classId)) ?? null;
   const siteUrl = () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, "") : SITE);
   const dashed = value => `${value.slice(0, 3)}-${value.slice(3)}`;
-  const taskCode = item => (item.remote ? dashed(item.remote) : item.type === "test" ? null : code.encodeCode(item));
+  // Students of a server class find the task on their own page, so it shows no code to type.
+  const taskCode = item => (item.remote || item.type === "test" ? null : code.encodeCode(item));
   const taskLink = item => `${siteUrl()}#${item.remote ? `klass=${item.remote}` : item.type === "test" ? `klass-test=${item.data}`
     : item.data ? `klass-task=${item.data}` : `klass=${taskCode(item)}`}`;
   const isActive = item => item.day === null || item.day >= today();
@@ -178,12 +179,14 @@
     `<li><a href="${esc(file.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(file.name)}</strong>
       <span class="klass-meta">${esc(new URL(file.url).hostname)} ↗</span></a></li>`).join("")}</ul></section>` : "");
 
+  // With a server the code is for joining a class; codes and links from classes without one still open here.
+  const enterTitle = server ? "navJoin" : "navEnter";
   const NAV_OF = { class: "classes", wizard: "classes", ready: "classes", task: "enter", join: "enter" };
   function nav() {
     const item = (view, label) => `<button type="button" data-act="nav" data-id="${view}"${
       (NAV_OF[ui.view] ?? ui.view) === view ? ' aria-current="page"' : ""}>${label}</button>`;
     const me = user();
-    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${item("enter", tx("navEnter"))}
+    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${item("enter", tx(enterTitle))}
       ${server ? `<span class="klass-nav-account">${item("account", me ? `${account.avatar(me.icon, 32)}<span>${esc(me.name)}</span>` : tx("signIn"))}</span>` : ""}</nav>`;
   }
 
@@ -250,7 +253,7 @@
           entry.files?.length ? ` · ${tx("fileCount", { count: entry.files.length })}` : ""}${
           item.students.length ? ` · ${tx("doneCount", { done, all: item.students.length })}` : ""}${
           entry.others ? ` · ${tx("othersCount", { count: entry.others })}` : ""}</span></div>
-        <div class="klass-actions">${button(tx("codeAndLink"), "task", { id: entry.id })}${button(tx("board"), "board", { id: entry.id })}
+        <div class="klass-actions">${button(tx(entry.remote ? "link" : "codeAndLink"), "task", { id: entry.id })}${button(tx("board"), "board", { id: entry.id })}
         ${button(tx("remove"), "delete-task", { id: entry.id, kind: "btn-danger-ghost", extra: ` aria-label="${tx("remove")}: ${esc(titleOf(entry))}"` })}</div></li>`;
     }).join("")}</ul>`;
   }
@@ -392,7 +395,7 @@
 
   function wizardView() {
     const { step } = ui.wizard;
-    const steps = ["step1", "step2", "step3"].map((key, index) =>
+    const steps = ["step1", "step2", currentClass().remote ? "step3Server" : "step3"].map((key, index) =>
       `<li${index + 1 === step ? ' aria-current="step"' : ""}><b>${index + 1}</b> ${tx(key)}</li>`).join("");
     return `<button type="button" class="klass-back" data-act="class-page">← ${esc(currentClass().name)}</button>
       <div class="klass-title">${heading(tx("giveTask"), 1)}</div><ol class="klass-steps">${steps}</ol>${step === 1 ? chooseStep() : termsStep()}`;
@@ -440,7 +443,7 @@
       <fieldset class="klass-fieldset"><legend>${tx("filesOptional")}</legend>${rows}
       ${files.length < code.MAX_FILES ? button(`+ ${tx("addFile")}`, "add-file") : ""}
       <p class="klass-hint">${tx("filesHow")}</p><p class="klass-hint">${tx("filesPublic")}</p></fieldset>${chosen.type === "test" ? `<p class="klass-hint">${tx(currentClass().remote ? "testServerNote" : "testNote")}</p>` : ""}
-      <div class="klass-actions"><button type="submit" class="btn btn-primary">${tx("getCode")}</button>${button(tx("back"), "wizard-back")}</div></form>`;
+      <div class="klass-actions"><button type="submit" class="btn btn-primary">${tx(currentClass().remote ? "giveToClass" : "getCode")}</button>${button(tx("back"), "wizard-back")}</div></form>`;
   }
 
   function readyView() {
@@ -450,8 +453,8 @@
     return `<button type="button" class="klass-back" data-act="class-page">← ${esc(item.name)}</button>
       <section class="klass-card klass-ready"><div class="klass-chosen">${badge(entry.type)}<span class="klass-meta">${esc(deadline(entry.day))}</span></div>
       ${heading(esc(titleOf(entry)), 1)}
-      ${shown ? `<p class="klass-label">${tx("taskCode")}</p><p class="klass-code">${shown}</p>` : `<p>${tx("testNoCode")}</p>`}
-      <label class="klass-form"><span>${tx("link")}</span><input name="link" readonly value="${esc(taskLink(entry))}"></label>
+      ${shown ? `<p class="klass-label">${tx("taskCode")}</p><p class="klass-code">${shown}</p>` : `<p>${tx(entry.remote ? "givenToClass" : "testNoCode")}</p>`}
+      <label class="klass-form"><span>${tx(entry.remote ? "linkOutside" : "link")}</span><input name="link" readonly value="${esc(taskLink(entry))}"></label>
       <div class="klass-actions">${button(tx("copyLink"), "copy-link", { id: entry.id, kind: "btn-primary" })}
         ${shown ? button(tx("copyCode"), "copy-code", { id: entry.id }) : ""}${button(tx("board"), "board", { id: entry.id })}${button(tx("tryTask"), "try-task", { id: entry.id })}</div>
       ${fileList(entry)}${shown && !entry.remote && entry.files?.length ? `<p class="klass-warning">${tx("codeNoFiles")}</p>` : ""}
@@ -464,9 +467,9 @@
     const recent = data.recent.map(item => `<li class="klass-row"><div class="klass-row-main">${badge(item.type)}<strong>${esc(titleOf(item))}</strong>
       <span class="klass-meta">${esc(deadline(item.day))}${item.doneAt ? ` · ${tx("done")}` : ""}</span></div>
       ${button(tx("open"), "open-recent", { id: item.id, extra: ` aria-label="${tx("open")}: ${esc(titleOf(item))}"` })}</li>`).join("");
-    return `<div class="klass-columns"><form class="klass-card klass-form klass-enter" data-form="enter">${heading(tx("navEnter"), 1)}<p>${tx(server ? "enterServerText" : "enterText")}</p>
-      <label><span>${tx("taskCode")}</span><input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${server ? "ABC-123" : "ABCD-1234"}" value="${esc(ui.code)}"></label>
-      ${profileField()}<button type="submit" class="btn btn-primary">${tx("start")}</button></form>
+    return `<div class="klass-columns"><form class="klass-card klass-form klass-enter" data-form="enter">${heading(tx(enterTitle), 1)}<p>${tx(server ? "enterServerText" : "enterText")}</p>
+      <label><span>${tx(server ? "classCode" : "taskCode")}</span><input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${server ? "ABC-123" : "ABCD-1234"}" value="${esc(ui.code)}"></label>
+      ${server ? "" : profileField()}<button type="submit" class="btn btn-primary">${tx(server ? "continue" : "start")}</button></form>
       <section class="klass-card"><h2>${tx("recent")}</h2>${recent ? `<ul class="klass-list">${recent}</ul>` : `<p class="klass-hint">${tx("noRecent")}</p>`}</section></div>`;
   }
 
@@ -485,9 +488,9 @@
       <p class="klass-person">${account.avatar(face)}<span>${tx("role_teacher")}: <strong>${esc(teacher)}</strong></span></p>${next}</section>`;
   }
   function myView() {
-    const enter = `<form class="klass-card klass-form" data-form="enter"><h2>${tx("addClassOrTask")}</h2><label><span>${tx("codeLabel")}</span>
+    const enter = `<form class="klass-card klass-form" data-form="enter"><h2>${tx("navJoin")}</h2><label><span>${tx("classCode")}</span>
       <input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" value="${esc(ui.code)}"></label>
-      <button type="submit" class="btn btn-primary">${tx("open")}</button></form>`;
+      <button type="submit" class="btn btn-primary">${tx("continue")}</button></form>`;
     if (!cloud.mine) return `${heading(tx("navMy"), 1)}<p class="klass-hint" role="status">${tx("loading")}</p>`;
     const classes = cloud.mine.map(item => {
       const tasks = item.tasks.map(entry => `<li class="klass-row"><div class="klass-row-main">${badge(entry.type)}<strong>${esc(titleOf(entry))}</strong>
@@ -511,7 +514,7 @@
   const isMine = record => Boolean(record?.by) && record.by.toLowerCase() === identity().by.toLowerCase();
 
   function remoteTaskView() {
-    return `<button type="button" class="klass-back" data-act="nav" data-id="${isStudent() ? "my" : "enter"}">← ${tx(isStudent() ? "navMy" : "navEnter")}</button>
+    return `<button type="button" class="klass-back" data-act="nav" data-id="${isStudent() ? "my" : "enter"}">← ${tx(isStudent() ? "navMy" : enterTitle)}</button>
       <section class="klass-card klass-task"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
       ${heading(esc(titleOf(task)), 1)}${isActive(task) ? "" : `<p class="klass-warning">${tx("lateText")}</p>`}${fileList(task)}
       ${isTeacher() ? `<p class="klass-warning">${tx("previewNote")}</p>` : `<div class="klass-form">${profileField()}</div>`}
@@ -561,7 +564,7 @@
           t("attemptNumber", { number: finished.length }));
       }
     } else if (saved.doneAt) result = resultCard(t("done"), saved.doneAt, "");
-    return `<button type="button" class="klass-back" data-act="nav" data-id="enter">← ${tx("navEnter")}</button>
+    return `<button type="button" class="klass-back" data-act="nav" data-id="enter">← ${tx(enterTitle)}</button>
       <section class="klass-card klass-task"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
       ${heading(esc(titleOf(task)), 1)}${late ? `<p class="klass-warning">${tx("lateText")}</p>` : ""}${fileList(task)}
       <label class="klass-form"><span>${tx("profileName")}</span><input name="profile" maxlength="${LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
@@ -1018,7 +1021,7 @@
       <div class="klass-board-main"><h2>${esc(titleOf(entry))}</h2>
       <div class="klass-board-ways${qr ? " has-qr" : ""}">${qr ? `<div><div class="klass-qr" role="img" aria-label="${tx("link")}">${qr}</div><p>${tx("boardScan")}</p></div>` : ""}
       <div>${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b>${/[A-Z]/.test(address) ? `<br><small>${tx("boardCase")}</small>` : ""}</li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
-        : `<p>${tx("boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>`}
+        : `<p>${tx(entry.remote ? "boardServer" : "boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>`}
       ${shown && !entry.remote && entry.files?.length ? `<p class="klass-board-note">${tx("codeNoFiles")}</p>` : ""}</div></div>
       </div>
       <footer><span class="klass-board-clock" data-clock role="timer">${boardClock()}</span>
