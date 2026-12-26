@@ -12,7 +12,8 @@
     "vm_lang", "vm_theme", "vm_snow", "mathkaa_theme", "mathkaa-theme", "mathkaa_lab026_theme",
     "kaaqural-lang", "kaaqural-dark", "kaaqural-favorites", "kaaformula_theme_v1",
     "mathkaa_kaaturmis_theme_v1", "mathkaa_kaaturmis_lang_v1", "mathkaa_tapsirma_prefs_v1",
-    "kaajarat.lang", "kaajarat.theme"
+    "kaajarat.lang", "kaajarat.theme",
+    "kaaoyin_lang_v1", "kaaoyin_theme_v1", "kaaoyin_sound_enabled_v1"
   ]);
   const ASSESSMENT_KEY = "mathkaa.assessment.v1";
   // A teacher's own work, deleted only when the checkbox is ticked.
