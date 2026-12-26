@@ -232,15 +232,21 @@
   journalRoot.id = "klass-journal";
   journalRoot.className = "baha-workspace";
   let journal = null;
+  let journalClass = null; // The class to open the journal at.
   const journalView = () => `<div class="klass-title">${heading(tx("navJournal"), 1)}<p class="klass-meta">${tx("journalIntro")}</p></div><div data-journal></div>`;
   async function showJournal() {
     root.querySelector("[data-journal]").replaceWith(journalRoot);
-    if (journal) return journal.refresh();
+    const open = () => {
+      if (journalClass) journal.openGroup(journalClass);
+      journalClass = null;
+    };
+    if (journal) return journalClass ? open() : journal.refresh();
     const say = key => { journalRoot.innerHTML = `<p class="baha-note">${esc(window.TRANSLATIONS[lang()].bahaMvp[key])}</p>`; };
     if (location.protocol === "file:") return say("localServer");
     try {
       const { mountGrading } = await import("../shared/grading/workspace.mjs");
-      journal ??= mountGrading(journalRoot, ["history", "quick", "written", "rubrics", "scales"]);
+      journal ??= mountGrading(journalRoot, ["history", "class", "quick", "written", "rubrics", "scales"]);
+      open();
     } catch (error) {
       console.error(error);
       say("loadError");
@@ -265,7 +271,7 @@
     return `<button type="button" class="klass-back" data-act="nav" data-id="classes">← ${tx("navClasses")}</button>
       <div class="klass-head klass-title"><div>${heading(esc(item.name) + (item.archived ? ` <small>${tx("archived")}</small>` : ""), 1)}
         ${item.remote && !item.archived ? `<p class="klass-meta">${tx("classCode")}: <strong>${dashed(item.code)}</strong></p>` : ""}</div>
-        ${item.archived ? "" : button(tx("giveTask"), "wizard", { kind: "btn-primary" })}</div>
+        <div class="klass-actions">${button(tx("navJournal"), "class-journal")}${item.archived ? "" : button(tx("giveTask"), "wizard", { kind: "btn-primary" })}</div></div>
       <nav class="klass-tabs" aria-label="${esc(item.name)}">${tabs.map(([id, label]) =>
         `<button type="button" data-act="tab" data-id="${id}"${ui.tab === id ? ' aria-current="page"' : ""}>${tx(label)}${id === "students" && item.waiting?.length ? ` <b class="klass-count">${item.waiting.length}</b>` : ""}</button>`).join("")}</nav>
       ${body}`;
@@ -1197,6 +1203,10 @@
       if (cloud.classes?.some(item => item.id === id) && cloud.open?.id !== id) await askClass(id);
       show("class", { classId: id, tab: "tasks", resultTask: null, names: "", answers: null });
     },
+    "class-journal": () => {
+      journalClass = ui.classId;
+      show("journal");
+    },
     "class-page": () => show("class", { tab: "tasks", wizard: null }),
     tab: id => {
       Object.assign(ui, { tab: id, notice: "", noticeKind: "", answers: null });
@@ -1462,7 +1472,32 @@
       refresh(askNews).catch(() => {});
     }, CHECK_EVERY);
   }
-  window.KAAKlass = Object.freeze({ submitTest });
+  // The mark journal asks for classes and students here. Names stay in this browser with the marks.
+  const roster = Object.freeze({
+    async classes() {
+      let remote = [];
+      let failed = false;
+      // Without internet the classes kept in this browser still open.
+      if (isTeacher() && !user().mustChange) {
+        try {
+          remote = (await server.request("GET", "classes")).classes;
+        } catch {
+          failed = true;
+        }
+      }
+      const list = [...remote, ...teacherData().classes].filter(item => !item.archived).map(({ id, name }) => ({ id: String(id), name }));
+      return { list, failed };
+    },
+    async students(classId) {
+      const local = teacherData().classes.find(item => item.id === classId);
+      if (local) return local.students.map(({ id, name }) => ({ id, name }));
+      if (!isTeacher()) return [];
+      const names = realNames();
+      const { members } = await server.request("GET", `classes/${classId}/members`);
+      return members.filter(member => member.approved).map(({ id, name }) => ({ id: String(id), name: names[id] || name }));
+    }
+  });
+  window.KAAKlass = Object.freeze({ submitTest, roster });
 
   document.addEventListener("DOMContentLoaded", () => {
     root = document.getElementById("kaaklass");

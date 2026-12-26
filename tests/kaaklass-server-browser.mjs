@@ -183,6 +183,25 @@ const run = async width => {
   const csv = await readFile(await download.path(), "utf8");
   assert.ok(csv.startsWith("\ufeff") && csv.includes('"Aybek";"Bayniyazov A.";"+";"65"') && csv.includes('"Dana"'), csv);
 
+  // The mark journal has this class and its members, with the real name the teacher wrote down.
+  await act(teacher, "class-journal").click();
+  await teacher.waitForSelector(".baha-nav");
+  await teacher.click('.baha-nav [data-id="class"]');
+  const classId = await teacher.locator('#klass-journal [name="groupId"] option').nth(1).getAttribute("value");
+  await teacher.selectOption('#klass-journal [name="groupId"]', classId);
+  await teacher.waitForSelector(".baha-people");
+  assert.match(await teacher.locator(".baha-people").innerText(), /Bayniyazov A\./);
+  await teacher.fill('#klass-journal [name="title"]', "Oral");
+  await teacher.fill('#klass-journal [name="maximum"]', "10");
+  await teacher.fill('#klass-journal [name="rows.0.earned"]', "9");
+  await teacher.click('#klass-journal [data-form="class"] button[type="submit"]');
+  await teacher.waitForSelector('.baha-sheet td:has-text("90%")');
+  await fits(teacher, "journal");
+  await act(teacher, "nav", "classes").click();
+  await act(teacher, "open-class").first().click();
+  await teacher.click('.klass-tabs [data-id="results"]');
+  await teacher.waitForSelector(".klass-sheet");
+
   // Every language and the dark theme, with the open page kept.
   for (const lang of ["uz", "ru", "kaa"]) {
     await teacher.evaluate(value => { document.documentElement.lang = value; }, lang);

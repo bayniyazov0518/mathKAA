@@ -3,7 +3,7 @@ import { resultFor } from "../assessment/attempt.mjs";
 import { validScale } from "../assessment/grading.mjs";
 import { assessmentStorageKey, assessmentStore } from "../assessment/storage.mjs";
 import {
-  applyReviews, attemptGradeIdentity, bahaKey, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
+  applyReviews, attemptGradeIdentity, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
   importGradebook, mergeGradebooks, rubricIsValid, sampleScaleId, scoreEntry, validEntry, validGradebook
 } from "./gradebook.mjs";
 import { gradebookViews } from "./views.mjs";
@@ -20,7 +20,14 @@ let gradebook = initial.data ?? emptyGradebook();
 let revision = initial.revision;
 let saveStatus = initial.status;
 
-// `tabs` are the parts to show: "attempts", "history", "quick", "written", "rubrics", "scales".
+// Classes come from KAAKlass: classes() gives { list, failed }, students(classId) a list,
+// and every item is { id, name }.
+let classes = [];
+const rosters = new Map();
+const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const peopleSource = () => window.KAAKlass.roster;
+
+// `tabs` are the parts to show: "attempts", "history", "class", "quick", "written", "rubrics", "scales".
 export function mountGrading(container, tabs) {
   let view = tabs[0];
   let lang = locale();
@@ -32,7 +39,9 @@ export function mountGrading(container, tabs) {
   let evaluation = null;
   let review = null;
   let historyId = null;
-  const quick = { maximum: "", earned: "", scaleId: null };
+  let journalGroup = "";
+  let classWork = newClassWork();
+  const quick = { title: "", maximum: "", earned: "", scaleId: null, groupId: "", studentId: "" };
   const defaultScale = () => gradebook.preferences.defaultScaleId ?? sampleScaleId;
   const t = (key, vars = {}) => window.TRANSLATIONS[lang].bahaMvp[key].replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
   const local = value => typeof value === "string" ? value : value?.[lang] ?? "";
@@ -40,12 +49,13 @@ export function mountGrading(container, tabs) {
   const choices = () => [sample(), ...gradebook.scales];
   const formats = Object.fromEntries(["kaa","uz","ru"].map(key => [key, {
     num: new Intl.NumberFormat(key === "kaa" ? "uz" : key, { maximumFractionDigits: 6 }),
-    date: new Intl.DateTimeFormat(key === "kaa" ? "uz" : key, { dateStyle: "short", timeStyle: "short" })
+    date: new Intl.DateTimeFormat(key === "kaa" ? "uz" : key, { dateStyle: "short", timeStyle: "short" }),
+    day: new Intl.DateTimeFormat(key === "kaa" ? "uz" : key, { dateStyle: "short" })
   }]));
   const number = value => formats[lang].num.format(value);
-  const date = value => {
+  const date = (value, dayOnly = false) => {
     const stamp = new Date(value);
-    return Number.isNaN(stamp.getTime()) ? "—" : formats[lang].date.format(stamp);
+    return Number.isNaN(stamp.getTime()) ? "—" : formats[lang][dayOnly ? "day" : "date"].format(stamp);
   };
   const views = gradebookViews(t, local, number, date);
 
@@ -73,7 +83,74 @@ export function mountGrading(container, tabs) {
   }
 
   function newWritten() {
-    return { id: id("entry"), title: "", scaleId: null, rows: [newTask()] };
+    return { id: id("entry"), title: "", scaleId: null, groupId: "", studentId: "", rows: [newTask()] };
+  }
+  function newClassWork() {
+    return { id: id("entry"), title: "", maximum: "", scaleId: null, groupId: "", rows: [], typed: {} };
+  }
+
+  /* Classes and students. A saved mark's own names stand in for what KAAKlass no longer has. */
+  const withSaved = (list, saved) => saved && !list.some(item => item.id === saved.id) ? [...list, saved] : list;
+  const people = draft => ({
+    groups: withSaved(classes, draft.savedGroup), groupId: draft.groupId, studentId: draft.studentId,
+    students: withSaved(rosters.get(draft.groupId) ?? [], draft.savedGroup?.id === draft.groupId ? draft.savedStudent : null)
+  });
+  // The part of a record that says whose mark it is; null when a class is chosen without a student.
+  function whose(draft) {
+    const { groups, students, groupId, studentId } = people(draft);
+    if (!groupId) return {};
+    const group = groups.find(item => item.id === groupId);
+    const student = students.find(item => item.id === studentId);
+    return group && student ? { group: { id: group.id, name: group.name }, student: { id: student.id, name: student.name } } : null;
+  }
+  const chosen = entry => ({ groupId: entry?.group?.id ?? "", studentId: entry?.student?.id ?? "",
+    savedGroup: entry?.group, savedStudent: entry?.student });
+  const activeDraft = () => ({ quick, written, evaluate: evaluation, review, class: classWork })[view];
+
+  function fillClassRows() {
+    const { groupId, savedRows = [], typed } = classWork;
+    const list = savedRows.reduce(withSaved, rosters.get(groupId) ?? []);
+    classWork.rows = list.map(item => typed[item.id] ??= { id: item.id, name: item.name, earned: "" });
+  }
+
+  // Draws again only when something has changed, and leaves the reader where they were.
+  function redraw() {
+    const name = container.contains(document.activeElement) ? document.activeElement.name : "";
+    render();
+    if (name) container.querySelector(`[name="${CSS.escape(name)}"]`)?.focus();
+  }
+  async function loadClasses() {
+    const { list, failed } = await peopleSource().classes();
+    if (!sameList(list, classes)) {
+      classes = list;
+      redraw();
+    }
+    if (failed) tell("classesFailed");
+  }
+  async function loadStudents(groupId) {
+    if (!groupId) return;
+    const list = await peopleSource().students(groupId);
+    if (sameList(list, rosters.get(groupId))) return;
+    rosters.set(groupId, list);
+    if (classWork.groupId === groupId) fillClassRows();
+    redraw();
+  }
+  const load = work => void work.catch(error => {
+    console.warn(error);
+    tell("classesFailed");
+  });
+  function chooseGroup(draft, groupId) {
+    Object.assign(draft, { groupId, studentId: "" });
+    if (draft === classWork) {
+      draft.typed = {};
+      fillClassRows();
+    }
+    redraw();
+    load(loadStudents(groupId));
+  }
+
+  function allGroups() {
+    return gradebook.history.reduce((list, entry) => withSaved(list, entry.group), classes);
   }
   function newTask() {
     return { id: id("task"), title: "", maximum: "", earned: "", feedback: "" };
@@ -141,8 +218,8 @@ export function mountGrading(container, tabs) {
     switch (view) {
       case "scales": content = views.scales(choices(), defaultScale(), scaleDraft); break;
       case "rubrics": content = views.rubrics(gradebook.rubrics, rubricDraft); break;
-      case "evaluate": content = views.evaluate(evaluation, choices(), selectedScale(evaluation), calculated); break;
-      case "written": content = views.written(written, scaleOptions(written), selectedScale(written), calculated); break;
+      case "evaluate": content = views.evaluate(evaluation, choices(), selectedScale(evaluation), calculated, people(evaluation)); break;
+      case "written": content = views.written(written, scaleOptions(written), selectedScale(written), calculated, people(written)); break;
       case "attempts": {
         const found = attemptsStore.read();
         const submissions = found.data?.attempts.filter(attempt => attempt.submittedAt !== null)
@@ -150,11 +227,13 @@ export function mountGrading(container, tabs) {
         content = views.attempts(submissions, currentGrades, found.data ? "" : "attemptDenied");
         break;
       }
-      case "review": content = views.review(review, choices(), selectedScale(review), currentGrades(review.attempt)); break;
+      case "review": content = views.review(review, choices(), selectedScale(review), currentGrades(review.attempt), people(review)); break;
       case "history":
       case "entry": content = views.history(gradebook.history.slice().sort((a,b) => b.savedAt - a.savedAt),
-        view === "entry" ? gradebook.history.find(entry => entry.id === historyId) : null); break;
-      default: content = views.quick(quick, choices(), choice(quick), calculated);
+        view === "entry" ? gradebook.history.find(entry => entry.id === historyId) : null, allGroups(), journalGroup,
+        journalGroup ? classSheet(gradebook.history, journalGroup, rosters.get(journalGroup)) : null); break;
+      case "class": content = views.classWork(classWork, scaleOptions(classWork), selectedScale(classWork), people(classWork)); break;
+      default: content = views.quick(quick, choices(), choice(quick), calculated, people(quick));
     }
     container.innerHTML = views.shell(view, tabs, content);
     notices();
@@ -166,6 +245,7 @@ export function mountGrading(container, tabs) {
     calculated = null;
     message = notice;
     render(true);
+    if (activeDraft()?.groupId) load(loadStudents(activeDraft().groupId));
   }
 
   function editScale(source, duplicate = false) {
@@ -240,17 +320,17 @@ export function mountGrading(container, tabs) {
     if (collection === "scales" && gradebook.preferences.defaultScaleId === key) {
       next.preferences = { defaultScaleId: null };
     }
-    show(view, saveData(next) ? "saved" : "memory");
+    show(view === "entry" ? "history" : view, saveData(next) ? "saved" : "memory");
   }
 
   function quickRows() {
-    return [{ id: "quick-task", title: t("quick"), maximum: asNumber(quick.maximum),
+    return [{ id: "quick-task", title: quick.title.trim() || t("quick"), maximum: asNumber(quick.maximum),
       earned: asNumber(quick.earned), feedback: "" }];
   }
 
   function evaluatedEntry(method) {
     const entry = { version: 1, savedAt: Date.now(), method };
-    if (method === "quick") return { ...entry, id: id("entry"), title: t("quick"), rows: quickRows(), scale: choice(quick) };
+    if (method === "quick") return { ...entry, id: id("entry"), title: quick.title.trim() || t("quick"), rows: quickRows(), scale: choice(quick) };
     if (method === "written") return {
       ...entry, id: written.id, title: written.title.trim(), scale: choice(written),
       rows: written.rows.map(item => ({
@@ -266,6 +346,9 @@ export function mountGrading(container, tabs) {
 
   function calculate(method, persist) {
     const entry = evaluatedEntry(method);
+    const who = whose({ quick, written, evaluate: evaluation }[method]);
+    if (persist && !who) return tell("studentNeeded");
+    Object.assign(entry, who);
     if (!validEntry(entry)) {
       calculated = null;
       const target = container.querySelector("[data-calculated]");
@@ -276,11 +359,57 @@ export function mountGrading(container, tabs) {
       const saved = writeRecord("history", entry);
       historyId = entry.id;
       if (method === "written") written = newWritten();
+      // The next student of the class is marked for the same work.
+      if (method === "quick") Object.assign(quick, { earned: "", studentId: "" });
       show("entry", saved ? "saved" : "memory");
     } else {
       computed(entry);
       tell("");
     }
+  }
+
+  function saveClassWork() {
+    if (!classWork.groupId) return tell("classNeeded");
+    const maximum = asNumber(classWork.maximum);
+    const group = people(classWork).groups.find(item => item.id === classWork.groupId);
+    const entry = {
+      version: 1, id: classWork.id, savedAt: classWork.savedAt ?? Date.now(), method: "class", title: classWork.title.trim(),
+      scale: choice(classWork), group: { id: group.id, name: group.name },
+      rows: classWork.rows.filter(item => item.earned.trim()).map(item => ({
+        id: item.id, title: item.name, maximum, earned: asNumber(item.earned), feedback: ""
+      }))
+    };
+    if (!validEntry(entry)) return tell("invalidClassWork");
+    const saved = writeRecord("history", entry);
+    journalGroup = group.id;
+    classWork = newClassWork();
+    show("history", saved ? "saved" : "memory");
+    load(loadStudents(group.id));
+  }
+
+  function reopenClassWork(entry) {
+    classWork = {
+      id: entry.id, editing: true, savedAt: entry.savedAt, title: local(entry.title), maximum: String(entry.rows[0].maximum),
+      scaleId: "@snapshot", snapshot: entry.scale, groupId: entry.group.id, savedGroup: entry.group,
+      savedRows: entry.rows.map(item => ({ id: item.id, name: item.title })), rows: [],
+      typed: Object.fromEntries(entry.rows.map(item => [item.id, { id: item.id, name: item.title, earned: String(item.earned) }]))
+    };
+    fillClassRows();
+    show("class");
+  }
+
+  function exportSheet() {
+    const { columns, rows } = classSheet(gradebook.history, journalGroup, rosters.get(journalGroup));
+    // A cell that starts like a formula would run in Excel, so it gets an apostrophe.
+    const cell = value => `"${String(value).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`;
+    const percent = value => value === null ? "" : Math.round(value);
+    const lines = [
+      [t("student"), ...columns.flatMap(item => [`${local(item.title)}, ${date(item.savedAt, true)}, %`, t("grade")]), `${t("average")}, %`],
+      ...rows.map(line => [line.name, ...line.cells.flatMap(item => item ? [percent(item.percent), local(item.grade)] : ["", ""]), percent(line.average)])
+    ];
+    const group = allGroups().find(item => item.id === journalGroup);
+    download(`\ufeff${lines.map(line => line.map(cell).join(";")).join("\r\n")}`, "text/csv;charset=utf-8",
+      `${group.name.replace(/[\\/:*?"<>|\p{C}\s]+/gu, " ").trim()}.csv`);
   }
 
   function computed(entry) {
@@ -293,7 +422,7 @@ export function mountGrading(container, tabs) {
   }
 
   function reopenWritten(entry) {
-    written = { id: entry.id, editing: true, title: local(entry.title), scaleId: "@snapshot", snapshot: entry.scale,
+    written = { ...chosen(entry), id: entry.id, editing: true, title: local(entry.title), scaleId: "@snapshot", snapshot: entry.scale,
       rows: entry.rows.map(item => ({ ...item, maximum: String(item.maximum), earned: String(item.earned) })) };
     show("written");
   }
@@ -303,7 +432,7 @@ export function mountGrading(container, tabs) {
     const attempt = source.data?.attempts.find(item => item.id === key && item.submittedAt !== null);
     if (!attempt) return show("attempts", source.data ? "attemptConflict" : "attemptDenied");
     const previous = currentGrades(attempt);
-    review = { attempt, scaleId: previous?.scale.id ?? attempt.assessment.gradingScale?.id ?? null,
+    review = { ...chosen(previous), attempt, scaleId: previous?.scale.id ?? attempt.assessment.gradingScale?.id ?? null,
       fields: attempt.assessment.questions.filter(item => item.type === "open-response" &&
         Object.hasOwn(attempt.responses, item.id) && attempt.responses[item.id].trim()).map(item => {
         const saved = Object.hasOwn(attempt.reviews, item.id) ? attempt.reviews[item.id] : null;
@@ -354,6 +483,8 @@ export function mountGrading(container, tabs) {
     const source = freshAttempt();
     if (!source) return;
     if (resultFor(source.attempt).status !== "final") return tell("pendingHint");
+    const who = whose(review);
+    if (!who) return tell("studentNeeded");
     const scale = choice(review);
     const result = gradeAttempt(source.attempt, scale);
     const rows = result.rows.map((item,i) => ({
@@ -362,16 +493,18 @@ export function mountGrading(container, tabs) {
     const previous = currentGrades(source.attempt);
     const entry = { version: 1, id: previous?.id ?? id("entry"), savedAt: Date.now(), method: "attempt",
       title: source.attempt.assessment.title, attemptId: source.attempt.id,
-      attemptRevision: source.attempt.updatedAt, rows, scale };
+      attemptRevision: source.attempt.updatedAt, rows, scale, ...who };
     const saved = writeRecord("history", entry);
     openAttempt(source.attempt.id, saved ? "saved" : "memory");
   }
 
-  function exportData() {
-    const url = URL.createObjectURL(new Blob([exportGradebook(gradebook)], { type: "application/json" }));
+  const exportData = () => download(exportGradebook(gradebook), "application/json", "mathkaa-baha-jurnali.json");
+
+  function download(content, type, name) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "mathkaa-baha-jurnali.json";
+    link.download = name;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -395,7 +528,7 @@ export function mountGrading(container, tabs) {
   }
 
   function draftFor(form) {
-    return { quick, written, scale: scaleDraft, "rubric-editor": rubricDraft,
+    return { quick, written, class: classWork, scale: scaleDraft, "rubric-editor": rubricDraft,
       evaluate: evaluation, review, "attempt-grade": review }[form];
   }
 
@@ -416,7 +549,12 @@ export function mountGrading(container, tabs) {
 
   container.addEventListener("change", event => {
     if (event.target.hasAttribute("data-import")) void readPackage(event.target);
-    else if (event.target.name === "scaleId" && view === "quick") {
+    else if (event.target.name === "groupId") chooseGroup(activeDraft(), event.target.value);
+    else if (event.target.name === "journalGroup") {
+      journalGroup = event.target.value;
+      redraw();
+      load(loadStudents(journalGroup));
+    } else if (event.target.name === "scaleId" && view === "quick") {
       render();
       container.querySelector('[name="scaleId"]')?.focus();
     }
@@ -431,6 +569,7 @@ export function mountGrading(container, tabs) {
         case "rubric-editor": saveRubric(); break;
         case "review": saveReview(); break;
         case "attempt-grade": recordAttemptGrade(); break;
+        case "class": saveClassWork(); break;
         case "quick":
         case "evaluate":
         case "written": calculate(form, event.submitter?.value === "save"); break;
@@ -493,10 +632,14 @@ export function mountGrading(container, tabs) {
         }
         case "evaluate-rubric": {
           const rubric = gradebook.rubrics.find(item => item.id === key);
-          evaluation = { rubric, title: local(rubric.title), scaleId: null, selections: rubric.criteria.map(() => "") };
+          evaluation = { rubric, title: local(rubric.title), scaleId: null, groupId: "", studentId: "", selections: rubric.criteria.map(() => "") };
           show("evaluate");
           break;
         }
+        case "reset-class": classWork = newClassWork(); show("class"); break;
+        case "edit-class-work": reopenClassWork(gradebook.history.find(item => item.id === key)); break;
+        case "delete-entry": remove("history", key); break;
+        case "export-sheet": exportSheet(); break;
         case "reset-written": written = newWritten(); show("written"); break;
         case "edit-written": reopenWritten(gradebook.history.find(item => item.id === key)); break;
         case "add-task": written.rows.push(newTask()); structuralChange('[name="rows.' + (written.rows.length - 1) + '.title"]'); break;
@@ -526,9 +669,19 @@ export function mountGrading(container, tabs) {
     }
   });
 
+  const loadPeople = () => load(Promise.all([loadClasses(), loadStudents(view === "history" ? journalGroup : activeDraft()?.groupId)]));
   render();
+  loadPeople();
   return {
-    refresh: () => render(),
+    refresh() {
+      render();
+      loadPeople();
+    },
+    openGroup(groupId) {
+      journalGroup = groupId;
+      show("history");
+      loadPeople();
+    },
     // The next draw starts at the first tab, not in a record that was left open.
     reset() {
       view = tabs[0];

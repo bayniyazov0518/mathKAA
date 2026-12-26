@@ -364,6 +364,91 @@ async function backups(page) {
   console.log("PASS validated backup recovery, preservation of corrupt data, default scale restoration and duplicate grades skipped");
 }
 
+async function classJournal() {
+  const people = (names,prefix) => names.map((name,i) => ({ id:prefix + (i + 1),name }));
+  const klass = (id,name,students) => ({ id,name,grade:7,archived:false,createdAt:1,students,tasks:[] });
+  for (const width of [360,1366]) {
+    const context = await browser.newContext({ viewport:{width,height:900},reducedMotion:"reduce",acceptDownloads:true });
+    try {
+      const page = await prepare(context);
+      await page.evaluate(data => localStorage.setItem("mathkaa.kaaklass.v1",JSON.stringify(data)),{ version:1,classes:[
+        klass("class-a","7-A",people(["Aybek","=Dina","<b>Ziyada</b>"],"s")),klass("class-b","8-B",people(["Marat"],"m"))
+      ]});
+      await page.reload();
+      // From the class page to its empty journal.
+      await go(page,"live");
+      await page.locator('#kaaklass [data-act="open-class"][data-id="class-a"]').click();
+      await page.locator('#kaaklass [data-act="class-journal"]').click();
+      await workspace(page).locator('[name="journalGroup"]').waitFor();
+      assert.equal(await workspace(page).locator('[name="journalGroup"]').inputValue(),"class-a");
+
+      // One work for the whole class. Changing the language keeps what was typed.
+      await nav(page,"class").click();
+      await field(page,"groupId").selectOption("class-a");
+      await field(page,"title").fill("Linear functions");
+      await field(page,"maximum").fill("20");
+      await field(page,"rows.0.earned").fill("18");
+      await field(page,"rows.1.earned").fill("21");
+      await submit(page,"class").click();
+      await has(workspace(page).locator("[data-message]"),"Keminde bir");
+      await field(page,"rows.1.earned").fill("10");
+      await page.locator('[data-lang="ru"]').click();
+      assert.equal(await field(page,"rows.0.earned").inputValue(),"18");
+      await page.locator('[data-lang="kaa"]').click();
+      await submit(page,"class").click();
+      const sheet = workspace(page).locator(".baha-sheet");
+      const line = name => sheet.locator("tbody tr").filter({ has:page.getByRole("rowheader",{ name,exact:true }) });
+      await has(line("Aybek"),"90%");
+      await has(line("=Dina"),"50%");
+      await has(line("<b>Ziyada</b>"),"—");
+
+      // A single mark needs the student once a class is chosen.
+      await nav(page,"quick").click();
+      await field(page,"groupId").selectOption("class-a");
+      await field(page,"title").fill("Oral answer");
+      await field(page,"maximum").fill("5");
+      await field(page,"earned").fill("4");
+      await submit(page,"quick").click();
+      await has(workspace(page).locator("[data-message]"),"Oqıwshını da");
+      await field(page,"studentId").selectOption("s1");
+      await submit(page,"quick").click();
+      await has(workspace(page).locator(".baha-meta"),"7-A · Aybek");
+      await nav(page,"history").click();
+      await has(line("Aybek"),"85%");
+      assert(await workspace(page).evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+      if (captures) await page.screenshot({ path:path.join(captures,"journal-" + width + ".png") });
+      const downloading = page.waitForEvent("download");
+      await action(page,"export-sheet").click();
+      const table = await readFile(await (await downloading).path(),"utf8");
+      assert.match(table,/"Aybek";"90";"A";"80";"B";"85"/);
+      assert.match(table,/"'=Dina"/);
+
+      // Editing the work changes one mark and keeps the rest; another class stays apart.
+      await line("Aybek").locator("button").first().click();
+      await action(page,"edit-class-work").click();
+      await field(page,"rows.2.earned").fill("12");
+      await submit(page,"class").click();
+      await has(line("<b>Ziyada</b>"),"60%");
+      assert.equal(await sheet.locator("thead th").count(),4);
+      await workspace(page).locator('[name="journalGroup"]').selectOption("class-b");
+      await has(workspace(page),"Ele bahalaw");
+
+      // Marks outlive the class, and one can be removed.
+      await page.evaluate(() => localStorage.setItem("mathkaa.kaaklass.v1",'{"version":1,"classes":[]}'));
+      await page.reload();
+      await open(page,"history");
+      await workspace(page).locator('[name="journalGroup"]').selectOption("class-a");
+      await line("Aybek").locator("button").nth(1).click();
+      await action(page,"delete-entry").click();
+      await has(line("Aybek"),"90%");
+      assert.equal(await sheet.locator("thead th").count(),3);
+      await nav(page,"class").click();
+      await has(workspace(page),"Ele klass joq");
+      console.log("PASS " + width + "px class journal: class work, single marks, averages, table for Excel, editing, removed class");
+    } finally { await context.close(); }
+  }
+}
+
 async function closedSection(page) {
   // The old diagnostics are gone, the visitor's old record is not touched, and old links still lead somewhere.
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")),legacyFixture);
@@ -467,7 +552,7 @@ try {
     await backups(page);
     await closedSection(page);
   } finally { await context.close(); }
-  await layouts();
+  await Promise.all([classJournal(),layouts()]);
   await denied();
   const direct = await browser.newContext();
   try {
