@@ -541,7 +541,28 @@ window.TRANSLATIONS = {
       "currentResult": "Nátiyje",
       "minMax": "0–{max} ball",
       "refresh": "Jańalaw",
-      "alreadyImported": "Jańa jazba tabılmadı. Saqlanǵan maǵlıwmat ózgermedi."
+      "alreadyImported": "Jańa jazba tabılmadı. Saqlanǵan maǵlıwmat ózgermedi.",
+      "group": "Klass",
+      "student": "Oqıwshı",
+      "notChosen": "Tańlanbaǵan",
+      "chooseStudent": "Oqıwshını tańlań",
+      "allMarks": "Barlıq bahalar",
+      "classWork": "Klassqa baha",
+      "newWork": "Jańa jumıs",
+      "workTitle": "Jumıs atı",
+      "average": "Ortasha",
+      "noStudents": "Bul klassta ele oqıwshı joq. Oqıwshılardı «Klasslarım» betinde qosıń.",
+      "noClasses": "Ele klass joq. Dáslep «Klasslarım» betinde klass ashıń.",
+      "blankHint": "Hár oqıwshınıń alǵan ballın jazıń. Jumıstı orınlamaǵan oqıwshınıń qatarın bos qaldırıń.",
+      "saveClass": "Bahalardı saqlaw",
+      "studentNeeded": "Klass tańlanǵan. Oqıwshını da tańlań yamasa klasstı alıp taslań.",
+      "classNeeded": "Klasstı tańlań.",
+      "invalidClassWork": "Jumıs atın hám maksimal balldı jazıń. Keminde bir oqıwshınıń ballı bolıwı hám hár ball 0 menen maksimum arasında bolıwı kerek.",
+      "classesFailed": "Klasslar dizimi serverden alınbadı. Internetti tekserip, betti qayta ashıń.",
+      "toExcel": "Excel ushın júklep alıw",
+      "class": "Klassqa baha",
+      "five": "5 ballıq (mektep nızamı)",
+      "fiveHelp": "Mektepte bahalaw nızamınıń (№ 2117) 187-bánti boyınsha: 86–100 — 5, 66–85 — 4, 30–65 — 3, 0–29 — 2. Bólshek payız eń jaqın pútin sanǵa dóńgeleklenedi."
     },
     "sinawMvp": {
       "title": "KAASınaw",
@@ -1366,7 +1387,10 @@ window.TRANSLATIONS = {
       "error_alreadySent": "Bul jumıs tapsırılǵan.",
       "error_notSentCopy": "Oqıwshı bul jumıstı ele tapsırmadı.",
       "navJournal": "Baha jurnalı",
-      "journalIntro": "Bahalar, jazba jumıslar hám kriteriyler. Olar tek usı brauzerde saqlanadı. KAASınaw testine qoyılǵan baha da usı jerde kórinedi."
+      "journalIntro": "Bahalar, jazba jumıslar hám kriteriyler. Olar tek usı brauzerde saqlanadı. KAASınaw testine qoyılǵan baha da usı jerde kórinedi.",
+      "toJournal": "Baha jurnalına ótkiziw",
+      "toJournalNote": "Ballar 100 ballıq jumıs bolıp jurnalǵa ótedi. Keyin ózgerse, qayta ótkiziń.",
+      "journalNoScores": "Jurnalǵa ótkiziw ushın keminde bir oqıwshınıń ballı bolıwı kerek."
     }
   },
   "uz": {
@@ -1910,7 +1934,28 @@ window.TRANSLATIONS = {
       "currentResult": "Natija",
       "minMax": "0–{max} ball",
       "refresh": "Yangilash",
-      "alreadyImported": "Yangi yozuv topilmadi. Saqlangan ma’lumot o‘zgarmadi."
+      "alreadyImported": "Yangi yozuv topilmadi. Saqlangan ma’lumot o‘zgarmadi.",
+      "group": "Sinf",
+      "student": "O‘quvchi",
+      "notChosen": "Tanlanmagan",
+      "chooseStudent": "O‘quvchini tanlang",
+      "allMarks": "Barcha baholar",
+      "classWork": "Sinfga baho",
+      "newWork": "Yangi ish",
+      "workTitle": "Ish nomi",
+      "average": "O‘rtacha",
+      "noStudents": "Bu sinfda hali o‘quvchi yo‘q. O‘quvchilarni «Sinflarim» sahifasida qo‘shing.",
+      "noClasses": "Hali sinf yo‘q. Avval «Sinflarim» sahifasida sinf oching.",
+      "blankHint": "Har bir o‘quvchi olgan ballni yozing. Ishni bajarmagan o‘quvchining qatorini bo‘sh qoldiring.",
+      "saveClass": "Baholarni saqlash",
+      "studentNeeded": "Sinf tanlangan. O‘quvchini ham tanlang yoki sinfni olib tashlang.",
+      "classNeeded": "Sinfni tanlang.",
+      "invalidClassWork": "Ish nomini va maksimal ballni yozing. Kamida bitta o‘quvchining bali bo‘lishi va har bir ball 0 bilan maksimum orasida bo‘lishi kerak.",
+      "classesFailed": "Sinflar ro‘yxati serverdan olinmadi. Internetni tekshirib, sahifani qayta oching.",
+      "toExcel": "Excel uchun yuklab olish",
+      "class": "Sinfga baho",
+      "five": "5 ballik (maktab nizomi)",
+      "fiveHelp": "Maktabda baholash nizomining (№ 2117) 187-bandi bo‘yicha: 86–100 — 5, 66–85 — 4, 30–65 — 3, 0–29 — 2. Kasrli foiz eng yaqin butun songa yaxlitlanadi."
     },
     "sinawMvp": {
       "title": "KAASınaw",
@@ -2735,7 +2780,10 @@ window.TRANSLATIONS = {
       "error_alreadySent": "Bu ish topshirilgan.",
       "error_notSentCopy": "O‘quvchi bu ishni hali topshirmagan.",
       "navJournal": "Baholar jurnali",
-      "journalIntro": "Baholar, yozma ishlar va mezonlar. Ular faqat shu brauzerda saqlanadi. KAASınaw testiga qo‘yilgan baho ham shu yerda ko‘rinadi."
+      "journalIntro": "Baholar, yozma ishlar va mezonlar. Ular faqat shu brauzerda saqlanadi. KAASınaw testiga qo‘yilgan baho ham shu yerda ko‘rinadi.",
+      "toJournal": "Baholar jurnaliga o‘tkazish",
+      "toJournalNote": "Ballar 100 ballik ish sifatida jurnalga o‘tadi. Keyin o‘zgarsa, qayta o‘tkazing.",
+      "journalNoScores": "Jurnalga o‘tkazish uchun kamida bitta o‘quvchining bali bo‘lishi kerak."
     }
   },
   "ru": {
@@ -3279,7 +3327,28 @@ window.TRANSLATIONS = {
       "currentResult": "Результат",
       "minMax": "0–{max} баллов",
       "refresh": "Обновить",
-      "alreadyImported": "Новых записей нет. Сохранённые данные не изменились."
+      "alreadyImported": "Новых записей нет. Сохранённые данные не изменились.",
+      "group": "Класс",
+      "student": "Ученик",
+      "notChosen": "Не выбран",
+      "chooseStudent": "Выберите ученика",
+      "allMarks": "Все оценки",
+      "classWork": "Оценки классу",
+      "newWork": "Новая работа",
+      "workTitle": "Название работы",
+      "average": "Среднее",
+      "noStudents": "В этом классе пока нет учеников. Добавьте их на странице «Мои классы».",
+      "noClasses": "Классов пока нет. Сначала создайте класс на странице «Мои классы».",
+      "blankHint": "Впишите балл каждого ученика. Если работа не выполнена, оставьте строку пустой.",
+      "saveClass": "Сохранить оценки",
+      "studentNeeded": "Класс выбран. Выберите и ученика или уберите класс.",
+      "classNeeded": "Выберите класс.",
+      "invalidClassWork": "Укажите название работы и максимальный балл. Нужен балл хотя бы одного ученика, и каждый балл должен быть от 0 до максимума.",
+      "classesFailed": "Не удалось получить список классов с сервера. Проверьте интернет и откройте страницу снова.",
+      "toExcel": "Скачать для Excel",
+      "class": "Оценки классу",
+      "five": "5-балльная (школьное положение)",
+      "fiveHelp": "По пункту 187 положения об оценивании в школе (№ 2117): 86–100 — 5, 66–85 — 4, 30–65 — 3, 0–29 — 2. Дробный процент округляется до ближайшего целого."
     },
     "sinawMvp": {
       "title": "KAASınaw",
@@ -4104,7 +4173,10 @@ window.TRANSLATIONS = {
       "error_alreadySent": "Эта работа уже сдана.",
       "error_notSentCopy": "Ученик ещё не сдал эту работу.",
       "navJournal": "Журнал оценок",
-      "journalIntro": "Оценки, письменные работы и критерии. Они хранятся только в этом браузере. Оценка за тест KAASınaw тоже появляется здесь."
+      "journalIntro": "Оценки, письменные работы и критерии. Они хранятся только в этом браузере. Оценка за тест KAASınaw тоже появляется здесь.",
+      "toJournal": "Перенести в журнал оценок",
+      "toJournalNote": "Баллы попадут в журнал как работа на 100 баллов. Если они изменятся, перенесите снова.",
+      "journalNoScores": "Для переноса в журнал нужен балл хотя бы одного ученика."
     }
   }
 };

@@ -232,15 +232,21 @@
   journalRoot.id = "klass-journal";
   journalRoot.className = "baha-workspace";
   let journal = null;
+  let journalStart = null; // What to do with the journal once it is open.
   const journalView = () => `<div class="klass-title">${heading(tx("navJournal"), 1)}<p class="klass-meta">${tx("journalIntro")}</p></div><div data-journal></div>`;
   async function showJournal() {
     root.querySelector("[data-journal]").replaceWith(journalRoot);
-    if (journal) return journal.refresh();
+    const open = () => {
+      journalStart?.(journal);
+      journalStart = null;
+    };
+    if (journal) return journalStart ? open() : journal.refresh();
     const say = key => { journalRoot.innerHTML = `<p class="baha-note">${esc(window.TRANSLATIONS[lang()].bahaMvp[key])}</p>`; };
     if (location.protocol === "file:") return say("localServer");
     try {
       const { mountGrading } = await import("../shared/grading/workspace.mjs");
-      journal ??= mountGrading(journalRoot, ["history", "quick", "written", "rubrics", "scales"]);
+      journal ??= mountGrading(journalRoot, ["history", "class", "quick", "written", "rubrics", "scales"]);
+      open();
     } catch (error) {
       console.error(error);
       say("loadError");
@@ -265,7 +271,7 @@
     return `<button type="button" class="klass-back" data-act="nav" data-id="classes">← ${tx("navClasses")}</button>
       <div class="klass-head klass-title"><div>${heading(esc(item.name) + (item.archived ? ` <small>${tx("archived")}</small>` : ""), 1)}
         ${item.remote && !item.archived ? `<p class="klass-meta">${tx("classCode")}: <strong>${dashed(item.code)}</strong></p>` : ""}</div>
-        ${item.archived ? "" : button(tx("giveTask"), "wizard", { kind: "btn-primary" })}</div>
+        <div class="klass-actions">${button(tx("navJournal"), "class-journal")}${item.archived ? "" : button(tx("giveTask"), "wizard", { kind: "btn-primary" })}</div></div>
       <nav class="klass-tabs" aria-label="${esc(item.name)}">${tabs.map(([id, label]) =>
         `<button type="button" data-act="tab" data-id="${id}"${ui.tab === id ? ' aria-current="page"' : ""}>${tx(label)}${id === "students" && item.waiting?.length ? ` <b class="klass-count">${item.waiting.length}</b>` : ""}</button>`).join("")}</nav>
       ${body}`;
@@ -312,7 +318,7 @@
         `<option value="${esc(found.id)}"${found.id === entry.id ? " selected" : ""}>${esc(titleOf(found))} (${esc(deadline(found.day))})</option>`).join("")}</select></label>
       <p class="klass-summary" data-summary role="status">${esc(summary(item, entry))}</p>
       <table class="klass-table"><thead><tr><th scope="col">${tx("student")}</th><th scope="col">${tx("done")}</th><th scope="col">${tx("score")}</th></tr></thead>
-      <tbody>${rows}</tbody></table><p class="klass-hint">${tx("resultsNote")}</p></section>`;
+      <tbody>${rows}</tbody></table><div class="klass-actions">${button(tx("toJournal"), "to-journal")}</div><p class="klass-hint">${tx("resultsNote")} ${tx("toJournalNote")}</p></section>`;
   }
 
   function summary(item, entry) {
@@ -396,10 +402,10 @@
         row.copy ? button(tx("open"), "copy-open", { id: row.who.slice(2), kind: row.review ? "btn-primary" : "btn-outline", extra: ` aria-label="${tx("open")}: ${esc(row.name)}"` }) : ""}
       ${row.member ? "" : `<button type="button" class="klass-icon-button" data-act="delete-result" data-id="${esc(row.who)}" aria-label="${tx("remove")}: ${esc(row.name)}">✕</button>`}</span></td></tr>`;
     return `<section class="klass-card">${choose}<div class="klass-head"><p class="klass-summary" data-summary role="status">${esc(sheetSummary(item, rows))}</p>
-      ${rows.length ? button(tx("toExcel"), "export-sheet") : ""}</div>${hardQuestions(rows)}
+      ${rows.length ? `<div class="klass-actions">${button(tx("toJournal"), "to-journal")}${button(tx("toExcel"), "export-sheet")}</div>` : ""}</div>${hardQuestions(rows)}
       ${rows.length ? `<table class="klass-table klass-sheet"><thead><tr><th scope="col">${tx("student")}</th><th scope="col">${tx("done")}</th><th scope="col">${tx("score")}</th><th scope="col"><span class="klass-sr">${tx("answers")}</span></th></tr></thead>
       <tbody>${rows.map(line).join("")}</tbody></table>` : empty(tx("noResults"), tx("noResultsText"))}
-      <p class="klass-hint">${tx(entry.type === "sheet" ? "copiesNote" : "sheetNote")}</p></section>${answersCard(rows)}${sheets.copyCard(entry.id, rows)}`;
+      <p class="klass-hint">${tx(entry.type === "sheet" ? "copiesNote" : "sheetNote")} ${rows.length ? tx("toJournalNote") : ""}</p></section>${answersCard(rows)}${sheets.copyCard(entry.id, rows)}`;
   }
   function answersCard(rows) {
     if (!ui.answers) return "";
@@ -1197,6 +1203,24 @@
       if (cloud.classes?.some(item => item.id === id) && cloud.open?.id !== id) await askClass(id);
       show("class", { classId: id, tab: "tasks", resultTask: null, names: "", answers: null });
     },
+    "class-journal": () => {
+      const id = ui.classId;
+      journalStart = page => page.openGroup(id);
+      show("journal");
+    },
+    // The scores shown for a task go to the mark journal, for the members of the class only.
+    "to-journal": () => {
+      const item = currentClass();
+      const entry = item.tasks.find(found => found.id === ui.resultTask);
+      const scored = item.remote
+        ? sheetRows(item, entry).filter(row => row.member).map(row => ({ id: row.who.slice(2), name: row.realName || row.name, score: row.score }))
+        : item.students.map(student => ({ id: student.id, name: student.name, score: entry.marks[student.id]?.score ?? null }));
+      const rows = scored.filter(row => row.score !== null).map(({ id, name, score }) => ({ id, name, percent: Math.round(score) }));
+      if (!rows.length) return notify("journalNoScores", "error");
+      const work = { id: `task-${entry.id}`, title: titleOf(entry).slice(0, 200), group: { id: String(item.id), name: item.name }, rows };
+      journalStart = page => page.addWork(work);
+      show("journal");
+    },
     "class-page": () => show("class", { tab: "tasks", wizard: null }),
     tab: id => {
       Object.assign(ui, { tab: id, notice: "", noticeKind: "", answers: null });
@@ -1462,7 +1486,32 @@
       refresh(askNews).catch(() => {});
     }, CHECK_EVERY);
   }
-  window.KAAKlass = Object.freeze({ submitTest });
+  // The mark journal asks for classes and students here. Names stay in this browser with the marks.
+  const roster = Object.freeze({
+    async classes() {
+      let remote = [];
+      let failed = false;
+      // Without internet the classes kept in this browser still open.
+      if (isTeacher() && !user().mustChange) {
+        try {
+          remote = (await server.request("GET", "classes")).classes;
+        } catch {
+          failed = true;
+        }
+      }
+      const list = [...remote, ...teacherData().classes].filter(item => !item.archived).map(({ id, name }) => ({ id: String(id), name }));
+      return { list, failed };
+    },
+    async students(classId) {
+      const local = teacherData().classes.find(item => item.id === classId);
+      if (local) return local.students.map(({ id, name }) => ({ id, name }));
+      if (!isTeacher()) return [];
+      const names = realNames();
+      const { members } = await server.request("GET", `classes/${classId}/members`);
+      return members.filter(member => member.approved).map(({ id, name }) => ({ id: String(id), name: names[id] || name }));
+    }
+  });
+  window.KAAKlass = Object.freeze({ submitTest, roster });
 
   document.addEventListener("DOMContentLoaded", () => {
     root = document.getElementById("kaaklass");

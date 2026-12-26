@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { resultFor, saveAnswer, startAttempt, submitAttempt } from "../modules/shared/assessment/attempt.mjs";
 import { assessmentStorageKey } from "../modules/shared/assessment/storage.mjs";
 import {
-  applyReviews, bahaKey, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
+  applyReviews, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, fiveScale, gradeAttempt, gradebookStore,
   importGradebook, mergeGradebooks, rubricIsValid, scoreEntry, validEntry, validGradebook
 } from "../modules/shared/grading/gradebook.mjs";
 
@@ -165,4 +165,44 @@ test("repeat gradebook imports skip identical attempt revisions and preserve dis
   });
   assert.deepEqual(firstRestore.history, [entry, later]);
   assert.deepEqual(mergeGradebooks(current, { ...repeated, history: [duplicate, later] }).history, [entry, later]);
+});
+
+const group = { id: "class-7a", name: "7-A" };
+const row = (id, title, earned, maximum = 20) => ({ id, title, maximum, earned, feedback: "" });
+const work = { version: 1, id: "work-1", title: "Linear functions", savedAt: 1000, method: "class", scale, group,
+  rows: [row("s1", "Aybek", 18), row("s2", "Dina", 10)] };
+
+test("a mark names a class and a student, class work needs one maximum, and old marks stay valid", () => {
+  assert.equal(validEntry(work), true);
+  assert.equal(validEntry({ ...work, group: undefined }), false);
+  assert.equal(validEntry({ ...work, student: { id: "s1", name: "Aybek" } }), false);
+  assert.equal(validEntry({ ...work, rows: [row("s1", "Aybek", 18), row("s2", "Dina", 10, 30)] }), false);
+  assert.equal(validEntry({ ...work, rows: [row("s1", "Aybek", 21)] }), false);
+  assert.equal(validEntry(quick(4, 5)), true);
+  assert.equal(validEntry({ ...quick(4, 5), group, student: { id: "s1", name: "Aybek" } }), true);
+  assert.equal(validEntry({ ...quick(4, 5), student: { id: "s1", name: "Aybek" } }), false);
+  assert.equal(validEntry({ ...quick(4, 5), group: { id: "<b>", name: "x" }, student: { id: "s1", name: "Aybek" } }), false);
+  const data = { ...emptyGradebook(), history: [work] };
+  assert.deepEqual(importGradebook(exportGradebook(data)), data);
+});
+
+test("the class page averages each student and each work, skips missing work and keeps students who left", () => {
+  const single = (id, student, earned) => ({ ...quick(earned, 5), id, savedAt: 2000, group, student });
+  const history = [work, quick(1, 5), single("m1", { id: "s1", name: "Old name" }, 4), single("m2", { id: "s3", name: "Left" }, 2),
+    { ...work, id: "other", group: { id: "class-8b", name: "8-B" } }];
+  const page = classSheet(history, group.id, [{ id: "s2", name: "Dina" }, { id: "s1", name: "Aybek" }, { id: "s4", name: "New" }]);
+  assert.deepEqual(page.columns.map(item => [item.title, item.average]), [["Linear functions", 70], ["Daily grade", 60]]);
+  // Aybek: 18/20 = 90% and 4/5 = 80%, so 85%.
+  assert.deepEqual(page.rows.map(item => [item.name, item.average]), [["Dina", 50], ["Aybek", 85], ["New", null], ["Left", 40]]);
+  assert.deepEqual(page.rows[1].cells.map(cell => cell.grade), ["A", "B"]);
+  assert.equal(page.rows[0].cells[1], null);
+});
+
+test("the five-mark scale follows clause 187 of the school regulation at every boundary", () => {
+  const five = fiveScale("5");
+  const marks = [[100, "5"], [86, "5"], [85.5, "5"], [85.4, "4"], [85, "4"], [66, "4"], [65, "3"], [30, "3"], [29, "2"], [0, "2"]];
+  for (const [points, mark] of marks) assert.equal(scoreEntry(quick(points, 100, five)).grade, mark, String(points));
+  // A built-in scale cannot be saved over; the sample can be the default.
+  assert.equal(validGradebook({ ...emptyGradebook(), scales: [five] }), false);
+  assert.equal(validGradebook({ ...emptyGradebook(), preferences: { defaultScaleId: "baha-sample" } }), true);
 });
