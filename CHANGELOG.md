@@ -2,8 +2,8 @@
 
 ## KAAKlass: one code, for the class (2026-12-26)
 
-- In a server class a student types the class code once. After the teacher accepts, tasks appear under "Meniń klasım" and open without a code.
-- A task no longer shows a code to type. Its link and QR code stay for a student who is not in the class. Classes without a server work as before.
+- In a server class the code, the link and the QR code are for joining the class. After the teacher accepts, tasks appear under "Meniń klasım" by themselves.
+- A task has no code or link. The server gives it only to the class's teacher and accepted students, so results come only from signed-in members. With a server, opening a class needs a teacher's account. Classes without a server work as before.
 
 ## KAAKlass, stage 2: the server (2026-12-24)
 

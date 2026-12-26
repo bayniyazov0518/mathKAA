@@ -52,8 +52,8 @@
   const listeners = [];
   const changed = () => { for (const listener of listeners) listener(); };
 
-  async function request(method, path, body, { guest = false } = {}) {
-    const token = guest ? null : session?.token;
+  async function request(method, path, body) {
+    const token = session?.token;
     let response, data;
     try {
       response = await fetch(`${API}/${path}`, {
@@ -136,11 +136,10 @@
 
   /* ---------- Results that wait for the internet ---------- */
   const isWaiting = item => isRecord(item) && /^[\w-]{8,80}$/.test(item.attemptId) && /^[0-9A-Z]{6}$/.test(item.code) &&
-    (item.owner === null || /^[0-9a-f]{24}$/.test(item.owner)) && isText(item.name, 60) && (item.responses === null || isRecord(item.responses));
-  const isOutbox = value => isRecord(value) && value.version === 1 && /^[0-9a-f]{32}$/.test(value.guest) &&
+    /^[0-9a-f]{24}$/.test(item.owner) && (item.responses === null || isRecord(item.responses));
+  const isOutbox = value => isRecord(value) && value.version === 1 &&
     Array.isArray(value.items) && value.items.length <= MAX_WAITING && value.items.every(isWaiting);
-  // The guest number tells this browser's work apart when nobody has signed in.
-  const outbox = () => store().readJSON(OUTBOX_KEY, isOutbox) ?? { version: 1, guest: randomHex(16), items: [] };
+  const outbox = () => store().readJSON(OUTBOX_KEY, isOutbox) ?? { version: 1, items: [] };
   function changeOutbox(edit) {
     const data = outbox();
     edit(data);
@@ -159,16 +158,13 @@
     return flushing;
   }
   async function sendWaiting() {
-    const { guest, items } = changeOutbox(() => {});
-    for (const item of items) {
+    for (const item of outbox().items) {
       // Work done from an account waits until the same person signs in again.
-      if (item.owner !== null && item.owner !== session?.user.id) continue;
-      const { attemptId, code, name, responses } = item;
+      if (item.owner !== session?.user.id) continue;
+      const { attemptId, code, responses } = item;
       const drop = () => changeOutbox(data => { data.items = data.items.filter(other => other.attemptId !== attemptId); });
       try {
-        const result = await request("POST", `tasks/${code}/results`, {
-          attemptId, ...(responses === null ? {} : { responses }), ...(item.owner === null ? { guest, name } : {})
-        }, { guest: item.owner === null });
+        const result = await request("POST", `tasks/${code}/results`, { attemptId, ...(responses === null ? {} : { responses }) });
         drop();
         handlers.sent(item, result);
       } catch (error) {

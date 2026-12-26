@@ -53,6 +53,13 @@ const { class: roomA } = await ok("GET", `classes/${classA}`, null, teacherA);
 const { code: labCode } = await ok("POST", `classes/${classA}/tasks`, lab, teacherA);
 const { code: testCode } = await ok("POST", `classes/${classA}/tasks`, testTask, teacherA);
 const aybek = await pupil("Aybek");
+// A student the teacher has already accepted.
+async function member(name, room = roomA, by = teacherA) {
+  const student = await pupil(name);
+  await ok("POST", "my/classes", { code: room.code }, student.token);
+  await ok("PUT", `classes/${room.id}/members/${student.user.id}`, {}, by);
+  return student;
+}
 
 check("A login is made from the name, and only the right password opens it", async () => {
   assert.match(aybek.login, /^Aybek\d{2,}$/);
@@ -65,12 +72,10 @@ check("A login is made from the name, and only the right password opens it", asy
   await fails(409, "loginTaken", "POST", "auth/signup", { login: aybek.login.toLowerCase(), name: "Basqa", icon: "pi", key: key(3), hint: "sóz" });
 });
 
-check("Neither passwords, keys, tokens nor guest numbers are stored as sent", async () => {
-  const guest = "ab".repeat(16);
-  await ok("POST", `tasks/${labCode}/results`, { guest, name: "Miyman", attemptId: "attempt-0001" });
+check("Neither passwords, keys nor tokens are stored as sent", async () => {
   const dump = [];
   for (const table of ["users", "sessions", "results", "hits"]) dump.push(JSON.stringify((await DB.prepare(`SELECT * FROM ${table}`).all()).results));
-  for (const secret of [key(1), aybek.token, teacherA, guest, "127.0.0.1"]) assert.ok(!dump.join().includes(secret), secret.slice(0, 8));
+  for (const secret of [key(1), aybek.token, teacherA, "127.0.0.1"]) assert.ok(!dump.join().includes(secret), secret.slice(0, 8));
 });
 
 check("Wrong passwords lock the login for a while, in one place only", async () => {
@@ -134,12 +139,20 @@ check("A student gets into a class only after the teacher agrees", async () => {
   assert.deepEqual(await ok("POST", "my/classes", { code: roomA.code }, aybek.token), { approved: false });
   let mine = (await ok("GET", "my", null, aybek.token)).classes[0];
   assert.deepEqual([mine.approved, mine.tasks], [false, []]);
+  // A task has no code of its own, and asking to join is not enough to open it.
+  await fails(404, "badCode", "GET", `codes/${labCode}`);
+  for (const [method, path, body] of [["GET", `tasks/${labCode}`], ["POST", `tasks/${labCode}/results`, { attemptId: "attempt-0001" }]]) {
+    await fails(401, "signIn", method, path, body);
+    await fails(404, "notFound", method, path, body, aybek.token);
+  }
+  await fails(404, "notFound", "GET", `tasks/${labCode}`, null, teacherB);
   await fails(404, "notFound", "PUT", `classes/${classA}/members/${aybek.user.id}`, {}, teacherB);
   await fails(403, "wrongRole", "PUT", `classes/${classA}/members/${aybek.user.id}`, {}, aybek.token);
   await ok("PUT", `classes/${classA}/members/${aybek.user.id}`, {}, teacherA);
   assert.deepEqual((await ok("GET", `classes/${classA}/members`, null, teacherA)).members.map(item => [item.name, item.approved]), [["Aybek", true]]);
   mine = (await ok("GET", "my", null, aybek.token)).classes[0];
   assert.deepEqual([mine.approved, mine.tasks.length], [true, 2]);
+  for (const token of [aybek.token, teacherA]) assert.equal((await ok("GET", `tasks/${labCode}`, null, token)).task.ref, "LAB-001");
 });
 
 check("Two equal profile names do not fit in one class, also after renaming", async () => {
@@ -168,7 +181,7 @@ check("A teacher cannot see or change another teacher's class", async () => {
 });
 
 check("A test goes out without its answers and is graded on the server", async () => {
-  const { task, test: sealed } = await ok("GET", `codes/${testCode}`);
+  const { task, test: sealed } = await ok("GET", `tasks/${testCode}`, null, aybek.token);
   assert.deepEqual([task.type, task.attempts, task.day], ["test", 2, 300]);
   const text = JSON.stringify(sealed);
   assert.ok(!/SIR|tolerance|explanation/.test(text) && sealed.questions[0].answer === "o1" && sealed.questions[1].answer === 0);
@@ -184,19 +197,19 @@ check("A test goes out without its answers and is graded on the server", async (
   assert.equal((await send("attempt-eeee", {}, "0".repeat(64))).status, 401);
 });
 
-check("A guest's result arrives without signing up, and names on one computer stay apart", async () => {
-  const guest = "cd".repeat(16);
-  for (const name of ["Dana", "Erkin"]) await ok("POST", `tasks/${testCode}/results`, { guest, name, attemptId: "attempt-gggg", responses: { q2: 5 } });
+check("Only the teacher sees results and answers, and can delete them", async () => {
+  const dana = await member("Dana");
+  await ok("POST", `tasks/${testCode}/results`, { attemptId: "attempt-gggg", responses: { q2: 5 } }, dana.token);
+  await ok("POST", `tasks/${labCode}/results`, { attemptId: "attempt-0001" }, dana.token);
   const { results, marks } = await ok("GET", `tasks/${testCode}/results`, null, teacherA);
   assert.deepEqual(marks, {});
-  assert.deepEqual(results.map(row => [row.name, Math.round(row.score), row.userId !== null]),
-    [["Aybek", 80, true], ["Aybek", 0, true], ["Dana", 60, false], ["Erkin", 60, false]]);
-  assert.equal(new Set(results.map(row => row.who)).size, 3);
+  assert.deepEqual(results.map(row => [row.name, Math.round(row.score)]), [["Aybek", 80], ["Aybek", 0], ["Dana", 60]]);
+  assert.equal(new Set(results.map(row => row.who)).size, 2);
   const answers = await ok("GET", `tasks/${testCode}/results/${results[0].id}`, null, teacherA);
   assert.deepEqual([answers.responses.q2, answers.questions[1].answer], ["4,9", 5]);
   await fails(404, "notFound", "GET", `tasks/${testCode}/results/${results[0].id}`, null, teacherB);
-  await ok("DELETE", `tasks/${testCode}/results`, { who: results[3].who }, teacherA);
-  assert.equal((await ok("GET", `tasks/${testCode}/results`, null, teacherA)).results.length, 3);
+  await ok("DELETE", `tasks/${testCode}/results`, { who: results[2].who }, teacherA);
+  assert.equal((await ok("GET", `tasks/${testCode}/results`, null, teacherA)).results.length, 2);
 });
 
 check("A teacher's mark counts for the student, strangers cannot get one", async () => {
@@ -205,7 +218,7 @@ check("A teacher's mark counts for the student, strangers cannot get one", async
   const entry = (await ok("GET", "my", null, aybek.token)).classes[0].tasks.find(item => item.code === labCode);
   assert.equal(entry.score, 90);
   const { tasks } = await ok("GET", `classes/${classA}`, null, teacherA);
-  assert.deepEqual(tasks.map(item => [item.done, item.others]), [[1, 1], [1, 1]]);
+  assert.deepEqual(tasks.map(item => [item.done, item.others]), [[2, 0], [1, 0]]);
   await fails(404, "notFound", "PUT", `tasks/${labCode}/marks`, { who: `u:${"0".repeat(24)}`, score: 90 }, teacherA);
   await fails(400, "badScore", "PUT", `tasks/${labCode}/marks`, { who, score: 101 }, teacherA);
   await ok("PUT", `tasks/${labCode}/marks`, { who, score: null }, teacherA);
@@ -220,9 +233,9 @@ check("Wrong tasks and files are refused", async () => {
   assert.equal((await give({ ...testTask, junk: "x".repeat(420000) })).status, 413);
   const files = [{ name: "Jumıs beti", url: "https://drive.google.com/file/d/1", extra: "x" }];
   const { code } = await ok("POST", `classes/${classA}/tasks`, { ...lab, files }, teacherA);
-  assert.deepEqual((await ok("GET", `codes/${code}`)).task.files, [{ name: "Jumıs beti", url: "https://drive.google.com/file/d/1" }]);
+  assert.deepEqual((await ok("GET", `tasks/${code}`, null, aybek.token)).task.files, [{ name: "Jumıs beti", url: "https://drive.google.com/file/d/1" }]);
   await ok("DELETE", `tasks/${code}`, {}, teacherA);
-  await fails(404, "badCode", "GET", `codes/${code}`);
+  await fails(404, "notFound", "GET", `tasks/${code}`, null, aybek.token);
 });
 
 check("An archived class and an old class code stop working", async () => {
@@ -232,9 +245,11 @@ check("An archived class and an old class code stop working", async () => {
   await fails(404, "badCode", "GET", `codes/${code}`);
   const { class: next } = await ok("GET", `classes/${id}`, null, teacherB);
   const { code: task } = await ok("POST", `classes/${id}/tasks`, lab, teacherB);
+  const { token } = await member("Gúlnar", next, teacherB);
   await ok("PATCH", `classes/${id}`, { archived: true }, teacherB);
-  for (const closed of [next.code, task]) await fails(404, "badCode", "GET", `codes/${closed}`);
-  await fails(404, "badCode", "POST", `tasks/${task}/results`, { guest: "ab".repeat(16), name: "Dana", attemptId: "attempt-0001" });
+  await fails(404, "badCode", "GET", `codes/${next.code}`);
+  await fails(404, "notFound", "GET", `tasks/${task}`, null, token);
+  await fails(404, "notFound", "POST", `tasks/${task}/results`, { attemptId: "attempt-0001" }, token);
 });
 
 check("Other websites cannot use the server from a visitor's browser", async () => {
@@ -276,11 +291,12 @@ check("A Google sign-in is accepted only with Google's signature, for this site,
 });
 
 check("Signing out, leaving and deleting the account remove what they say", async () => {
-  const { token, user } = await pupil("Ketiwshi");
-  await ok("POST", "my/classes", { code: roomA.code }, token);
+  const { token, user } = await member("Ketiwshi");
   await ok("POST", `tasks/${labCode}/results`, { attemptId: "attempt-0001" }, token);
   await ok("DELETE", `my/classes/${classA}`, {}, token);
   assert.deepEqual((await ok("GET", "my", null, token)).classes, []);
+  await fails(404, "notFound", "GET", `tasks/${labCode}`, null, token);
+  assert.equal((await ok("GET", `classes/${classA}`, null, teacherA)).tasks[0].others, 1);
   await ok("DELETE", "me", {}, token);
   for (const table of ["sessions", "members", "results"]) {
     assert.equal((await DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE user_id = ?`).bind(user.id).first()).n, 0, table);
@@ -289,12 +305,12 @@ check("Signing out, leaving and deleting the account remove what they say", asyn
   await ok("POST", "auth/logout", {}, second);
   await fails(401, "signIn", "GET", "me", null, second);
   await ok("DELETE", `classes/${classA}/members/${aybek.user.id}`, {}, teacherA);
-  assert.equal((await ok("GET", `tasks/${testCode}/results`, null, teacherA)).results.length, 1);
+  assert.equal((await ok("GET", `tasks/${testCode}/results`, null, teacherA)).results.length, 0);
 });
 
 check("Results of the past school year are removed by the daily job", async () => {
-  await DB.prepare("UPDATE results SET created_at = ? WHERE name = 'Dana'").bind(Date.now() - 400 * 86400000).run();
-  await ok("POST", `tasks/${testCode}/results`, { guest: "ef".repeat(16), name: "Jańa", attemptId: "attempt-0001", responses: {} });
+  for (const name of ["Eski", "Jańa"]) await ok("POST", `tasks/${testCode}/results`, { attemptId: "attempt-0001", responses: {} }, (await member(name)).token);
+  await DB.prepare("UPDATE results SET created_at = ? WHERE name = 'Eski'").bind(Date.now() - 400 * 86400000).run();
   await worker.scheduled(null, server.env);
   assert.deepEqual((await ok("GET", `tasks/${testCode}/results`, null, teacherA)).results.map(row => row.name), ["Jańa"]);
 });

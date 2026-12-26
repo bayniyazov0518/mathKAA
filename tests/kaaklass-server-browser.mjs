@@ -1,4 +1,4 @@
-// KAAKlass with its server in a real browser: a teacher, students and a guest at the same time.
+// KAAKlass with its server in a real browser: a teacher and students at the same time.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -74,6 +74,14 @@ const run = async width => {
   await teacher.click('[data-form="create-class"] button[type="submit"]');
   const classCode = (await teacher.locator(".klass-code").textContent()).trim();
   assert.match(classCode, /^\w{3}-\w{3}$/);
+  // The code, the link and the QR code are the class's.
+  const classLink = await teacher.inputValue('[name="link"]');
+  assert.ok(classLink.endsWith(`#klass=${classCode.replace("-", "")}`), classLink);
+  await act(teacher, "board").click();
+  await teacher.waitForSelector(".klass-board .klass-qr svg");
+  assert.equal(await teacher.locator(".klass-board .klass-board-code").textContent(), classCode);
+  if (process.env.SHOTS) await teacher.screenshot({ path: `${process.env.SHOTS}/${width}-class-board.png` });
+  await teacher.click('.klass-board [data-board="close"]');
 
   // A student types the class code once, signs up and asks to join.
   const student = await open(width, { hash: "#kod" });
@@ -91,27 +99,32 @@ const run = async width => {
   await act(teacher, "accept").waitFor({ timeout: 25000 });
   await fits(teacher, "members");
   await act(teacher, "accept").click();
+  await student.waitForSelector("#kaaklass .klass-warning", { state: "detached", timeout: 25000 });
   await teacher.fill('[name="realName"]', "Bayniyazov A.");
   await teacher.keyboard.press("Tab");
   assert.match(await teacher.evaluate(() => localStorage.getItem("mathkaa.kaaklass.names.v1")), /Bayniyazov/);
 
-  // A test task: short code, and the student's copy has no answers.
+  // A test task: the class sees it by itself, and the student's copy has no answers.
   await act(teacher, "wizard").click();
   await act(teacher, "material-type", "test").click();
   await act(teacher, "choose", "test-1").click();
   await teacher.selectOption('[name="attempts"]', "2");
   await teacher.click('[data-form="create-task"] button[type="submit"]');
-  // The class sees the task by itself, so no code is shown; the link is for everyone else.
-  assert.equal(await teacher.locator(".klass-code").count(), 0);
-  const taskLink = await teacher.inputValue('[name="link"]');
+  await act(teacher, "try-task").waitFor();
+  assert.equal(await teacher.locator('.klass-code, [name="link"]').count(), 0);
   await act(teacher, "board").click();
-  await teacher.waitForSelector(".klass-board .klass-qr svg");
-  assert.equal(await teacher.locator(".klass-board .klass-board-code").count(), 0);
+  assert.equal(await teacher.locator(".klass-board .klass-board-code, .klass-board .klass-qr").count(), 0);
+  if (process.env.SHOTS) await teacher.screenshot({ path: `${process.env.SHOTS}/${width}-task-board.png` });
   await teacher.click('.klass-board [data-board="close"]');
   await fits(teacher, "ready");
+  await act(teacher, "try-task").click();
+  await act(teacher, "start-task").waitFor();
   await act(teacher, "class-page").click();
+  await fits(teacher, "tasks");
 
   await act(student, "nav", "my").click();
+  await act(student, "open-mine").waitFor();
+  await fits(student, "my tasks");
   await act(student, "open-mine").click();
   const solve = async (page, option, number) => {
     await act(page, "start-task").click();
@@ -126,26 +139,31 @@ const run = async width => {
   assert.ok(!/"submittedAt":\d/.test(await student.evaluate(() => localStorage.getItem("mathkaa.assessment.v1") ?? "")), "no false result in KAASınaw");
   await fits(student, "result");
 
-  // A guest works without signing up and loses the internet at the end.
-  const guest = await open(width, { hash: taskLink.slice(taskLink.indexOf("#")) });
-  await act(guest, "start-task").click();
-  await guest.waitForSelector("#kaaklass .klass-notice.is-error:not([hidden])");
-  await guest.fill('[name="profile"]', "Dana");
-  await act(guest, "start-task").click();
-  await guest.locator('#sinaw-professional [data-response][value="o2"]').check();
-  await guest.click('#sinaw-professional [data-action="next"]');
-  await guest.fill('#sinaw-professional input[name="response"]', "5");
-  await guest.route("**/api/**", route => route.abort());
-  await guest.click('#sinaw-professional [data-action="submit"]');
-  await act(guest, "send-again").waitFor();
-  await guest.unroute("**/api/**");
-  await act(guest, "send-again").click();
-  await guest.waitForSelector("#kaaklass .klass-marks");
-  assert.equal(await guest.locator(".klass-result b").textContent(), "100%");
-  // The next pupil on the same computer starts from nothing.
-  await guest.fill('[name="profile"]', "Erkin");
-  await guest.keyboard.press("Tab");
-  await guest.waitForSelector("#kaaklass .klass-result", { state: "detached" });
+  // The second one joins by the class link and loses the internet at the end.
+  const second = await open(width, { hash: classLink.slice(classLink.indexOf("#")) });
+  await act(second, "join-sign-in").click();
+  await studentSignUp(second, "Dana");
+  await act(second, "join").click();
+  await act(teacher, "tab", "students").click();
+  await act(teacher, "accept").click({ timeout: 25000 });
+  await act(second, "nav", "my").click();
+  await act(second, "open-mine").click();
+  await act(second, "start-task").click();
+  await second.locator('#sinaw-professional [data-response][value="o2"]').check();
+  await second.click('#sinaw-professional [data-action="next"]');
+  await second.fill('#sinaw-professional input[name="response"]', "5");
+  await second.route("**/api/**", route => route.abort());
+  await second.click('#sinaw-professional [data-action="submit"]');
+  await act(second, "send-again").waitFor();
+  await second.unroute("**/api/**");
+  await act(second, "send-again").click();
+  await second.waitForSelector("#kaaklass .klass-marks");
+  assert.equal(await second.locator(".klass-result b").textContent(), "100%");
+  // The next pupil on the same computer finds nothing of this one's.
+  await act(second, "nav", "account").click();
+  await act(second, "acc-out").click();
+  await act(second, "nav", "enter").click();
+  assert.equal(await second.locator('[data-act="open-recent"]').count(), 0);
 
   // Results arrive by themselves.
   await act(teacher, "tab", "results").click();
@@ -185,35 +203,26 @@ const run = async width => {
   await student.click('[data-form="acc-in"] button[type="submit"]');
   await student.waitForSelector("#kaaklass .klass-score");
   assert.equal(await student.locator(".klass-score").first().textContent(), "65%");
-  for (const page of [teacher, student, guest]) await page.context().close();
+  for (const page of [teacher, student, second]) await page.context().close();
 };
 
-// A lab done by a guest, a forgotten password, a temporary one from the administrator, dark theme.
+// A lab, a forgotten password, a temporary one from the administrator, dark theme.
 const runAccounts = async width => {
   const admin = await open(width, { theme: "dark", lang: "ru" });
   await devTeacher(admin, "admin", "Админ");
   await act(admin, "new-class").click();
   await admin.fill('[name="className"]', "7-Б");
   await admin.click('[data-form="create-class"] button[type="submit"]');
+  const link = await admin.inputValue('[name="link"]');
   await act(admin, "wizard").click();
   await act(admin, "material-type", "lab").click();
   await act(admin, "choose", "LAB-001").click();
   await act(admin, "add-file").click();
   await admin.fill('[name="fileUrl"]', "https://drive.google.com/file/d/abc");
   await admin.click('[data-form="create-task"] button[type="submit"]');
-  const link = await admin.inputValue('[name="link"]');
 
   const pupil = await open(width, { theme: "dark", hash: link.slice(link.indexOf("#")) });
-  assert.equal(await pupil.locator(".klass-files a").getAttribute("href"), "https://drive.google.com/file/d/abc");
-  await pupil.fill('[name="profile"]', "Dana");
-  await act(pupil, "start-task").click();
-  await pupil.click("#kaalabViewerCloseBtn");
-  await pupil.click('#klassReturnBar [data-return="open"]');
-  await act(pupil, "finish-task").click();
-  await pupil.waitForFunction(() => !document.querySelector('[data-act="send-again"]') && document.querySelector("#kaaklass .klass-result b"));
-  await fits(pupil, "dark lab");
-  await act(pupil, "nav", "account").click();
-  await act(pupil, "acc-role", "student").click();
+  await act(pupil, "join-sign-in").click();
   await act(pupil, "acc-mode", "up").click();
   // A reminder that gives the password away is refused.
   await pupil.fill('[name="acc-name"]', "Dana");
@@ -226,6 +235,19 @@ const runAccounts = async width => {
   await pupil.click('[data-form="acc-up"] button[type="submit"]');
   const login = await pupil.locator(".klass-login").textContent();
   await act(pupil, "acc-done").click();
+  await act(pupil, "join").click();
+  await act(admin, "class-page").click();
+  await act(admin, "tab", "students").click();
+  await act(admin, "accept").click({ timeout: 25000 });
+  await act(pupil, "nav", "my").click();
+  await act(pupil, "open-mine").click();
+  assert.equal(await pupil.locator(".klass-files a").getAttribute("href"), "https://drive.google.com/file/d/abc");
+  await act(pupil, "start-task").click();
+  await pupil.click("#kaalabViewerCloseBtn");
+  await pupil.click('#klassReturnBar [data-return="open"]');
+  await act(pupil, "finish-task").click();
+  await pupil.waitForFunction(() => !document.querySelector('[data-act="send-again"]') && document.querySelector("#kaaklass .klass-result b"));
+  await fits(pupil, "dark lab");
   await act(pupil, "nav", "account").click();
   await act(pupil, "acc-out").click();
   await act(pupil, "acc-role", "student").click();

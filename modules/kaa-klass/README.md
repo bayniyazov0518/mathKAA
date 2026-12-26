@@ -22,7 +22,7 @@ Texts are in `locales/*.json` under `klass`.
 - `#klass=XXXX-XXXX`: a lesson, lab or game. The 8 characters hold a 22-bit hash of the material (`type:id`), the deadline (days from 2026-01-01) and a check for typing mistakes. **Changing a material's ID breaks codes already given out.** `tests/static.mjs` checks that no two materials share a hash.
 - `#klass-test=…`: a whole KAASınaw test, compressed. At most 3800 characters, because messengers cut longer messages. Pictures rarely fit.
 - `#klass-task=…`: a lesson, lab or game with files (`type`, `ref`, `day`, `files`), compressed.
-- `#klass=XXXXXX`: a class or task on the server. People type only class codes; a task shows its link and QR code, and members find it on their own page. Six characters, so the length tells it from the code above.
+- `#klass=XXXXXX`: a class on the server. Tasks there have no code or link: accepted members find them on their own page, and the server gives them to nobody else. Six characters, so the length tells it from the code above.
 - `#kod`: the page where a student enters a code.
 
 Files are links, at most five, and only to the hosts in `FILE_HOSTS` (`task-code.js`): anyone can write a task link, so it must not send pupils to an arbitrary site.
@@ -35,7 +35,7 @@ Everything in a link is untrusted. A code can only name a material from the plat
 - `mathkaa.kaaklass.student.v1`: profile name and the last 20 tasks opened in this browser.
 
 - `mathkaa.kaaklass.names.v1`: real names a teacher wrote next to profile names; never sent.
-- `mathkaa.kaaklass.outbox.v1`: this browser's guest number and results not sent yet.
+- `mathkaa.kaaklass.outbox.v1`: results not sent yet.
 - `mathkaa.session.v1`: the sign-in. In `sessionStorage` unless the person asks to stay signed in; never in a backup file.
 
 All are validated when read, because a backup file can put anything there.

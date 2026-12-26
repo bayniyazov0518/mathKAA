@@ -1228,8 +1228,8 @@ window.TRANSLATIONS = {
       "boardScan": "Telefon kamerası menen skanerleń.",
       "navMy": "Meniń klasım",
       "signIn": "Kiriw",
-      "offerTitle": "Nátiyjeler ózi kelsin be?",
-      "offerText": "Muǵallim bolıp kirseńiz, oqıwshılar klasqa kod penen qosıladı hám nátiyjeleri usı jerge ózi keledi. Kirmey de burınǵıday isley beresiz.",
+      "offerTitle": "Klass ashıw ushın kiriń",
+      "offerText": "Muǵallim bolıp kirgennen keyin klass ashasız. Oqıwshılar klasqa kod yamasa silteme menen bir ret qosıladı, tapsırmalar olarǵa, nátiyjeler sizge ózi keledi.",
       "onlyHere": "Tek usı brauzerde",
       "waitingCount": "{count} qosılıw sorawı bar",
       "waitingTitle": "Qosılıw sorawları",
@@ -1258,9 +1258,9 @@ window.TRANSLATIONS = {
       "noResultsText": "Oqıwshılar tapsırmanı orınlaǵanda nátiyjeler usı jerde ózi shıǵadı.",
       "sheetNote": "Bir neshe urınıwdıń eń jaqsısı kórsetiledi. Balldı ózgertiwge boladı, bos qaldırsańız esaplanǵan ball qaytadı. Nátiyjeler oqıw jılınıń aqırına shekem (1-avgust) saqlanadı.",
       "deleteResultConfirm": "Bul nátiyje óshiriledi. Óshireyik pe?",
-      "deleteServerTaskConfirm": "Tapsırma hám onıń barlıq nátiyjeleri óshiriledi, siltemesi islemey qaladı. Óshireyik pe?",
+      "deleteServerTaskConfirm": "Tapsırma hám onıń barlıq nátiyjeleri óshiriledi. Óshireyik pe?",
       "testServerNote": "Durıs juwaplar oqıwshıǵa jiberilmeydi: testti server tekseredi hám urınıwlardı sanaydı.",
-      "readyServerNote": "Nátiyjeler «Nátiyjeler» bólimine ózi keledi. Silteme arqalı kirgen oqıwshıǵa da kod hám dizim kerek emes, ol tek profil atın jazadı.",
+      "readyServerNote": "Nátiyjeler «Nátiyjeler» bólimine ózi keledi. Jańa oqıwshı klass kodı yamasa siltemesi menen qosıladı, ol «Oqıwshılar» bóliminde tur.",
       "enterServerText": "Muǵallim bergen klass kodın bir ret jazasız. Klasqa qosılǵannan keyin tapsırmalar «Meniń klasım» betinde ózi shıǵadı.",
       "badServerCode": "Bunday kod tabılmadı. Kodtı qayta tekseriń: 6 yamasa 8 belgi boladı.",
       "joinNeedsAccount": "Klasqa qosılıw ushın oqıwshı bolıp kiriń. Tek profil atı hám parol kerek.",
@@ -1352,8 +1352,8 @@ window.TRANSLATIONS = {
       "step3Server": "Tayın",
       "giveToClass": "Klasqa beriw",
       "givenToClass": "Tapsırma klasqa berildi. Oqıwshılar onı «Meniń klasım» betinde kóredi, kod jazıw kerek emes.",
-      "linkOutside": "Klasqa qosılmaǵan oqıwshı ushın silteme",
-      "boardServer": "Tapsırma «Meniń klasım» betinde tur. Klasqa qosılmaǵan oqıwshı QR kodtı skanerleydi."
+      "boardServer": "MathKAA saytında KAAKlass bólimin ashıń. Tapsırma «Meniń klasım» betinde tur.",
+      "noClassesSignIn": "Muǵallim bolıp kirseńiz, klasslarıńız usı jerde shıǵadı."
     }
   },
   "uz": {
@@ -2584,8 +2584,8 @@ window.TRANSLATIONS = {
       "boardScan": "Telefon kamerasi bilan skanerlang.",
       "navMy": "Mening sinfim",
       "signIn": "Kirish",
-      "offerTitle": "Natijalar o‘zi kelsinmi?",
-      "offerText": "O‘qituvchi sifatida kirsangiz, o‘quvchilar sinfga kod bilan qo‘shiladi va natijalari shu yerga o‘zi keladi. Kirmasdan ham avvalgidek ishlayverasiz.",
+      "offerTitle": "Sinf ochish uchun kiring",
+      "offerText": "O‘qituvchi sifatida kirgandan keyin sinf ochasiz. O‘quvchilar sinfga kod yoki havola bilan bir marta qo‘shiladi, topshiriqlar ularga, natijalar sizga o‘zi keladi.",
       "onlyHere": "Faqat shu brauzerda",
       "waitingCount": "{count} ta qo‘shilish so‘rovi bor",
       "waitingTitle": "Qo‘shilish so‘rovlari",
@@ -2614,9 +2614,9 @@ window.TRANSLATIONS = {
       "noResultsText": "O‘quvchilar topshiriqni bajarganda natijalar shu yerda o‘zi chiqadi.",
       "sheetNote": "Bir necha urinishning eng yaxshisi ko‘rsatiladi. Ballni o‘zgartirish mumkin, bo‘sh qoldirsangiz hisoblangan ball qaytadi. Natijalar o‘quv yili oxirigacha (1-avgust) saqlanadi.",
       "deleteResultConfirm": "Bu natija o‘chiriladi. O‘chiramizmi?",
-      "deleteServerTaskConfirm": "Topshiriq va uning barcha natijalari o‘chiriladi, havolasi ishlamay qoladi. O‘chiramizmi?",
+      "deleteServerTaskConfirm": "Topshiriq va uning barcha natijalari o‘chiriladi. O‘chiramizmi?",
       "testServerNote": "To‘g‘ri javoblar o‘quvchiga yuborilmaydi: testni server tekshiradi va urinishlarni sanaydi.",
-      "readyServerNote": "Natijalar «Natijalar» bo‘limiga o‘zi keladi. Havola orqali kirgan o‘quvchiga ham kod va ro‘yxat kerak emas, u faqat profil nomini yozadi.",
+      "readyServerNote": "Natijalar «Natijalar» bo‘limiga o‘zi keladi. Yangi o‘quvchi sinf kodi yoki havolasi bilan qo‘shiladi, u «O‘quvchilar» bo‘limida turibdi.",
       "enterServerText": "O‘qituvchi bergan sinf kodini bir marta yozasiz. Sinfga qo‘shilgandan keyin topshiriqlar «Mening sinfim» sahifasida o‘zi chiqadi.",
       "badServerCode": "Bunday kod topilmadi. Kodni qayta tekshiring: 6 yoki 8 belgi bo‘ladi.",
       "joinNeedsAccount": "Sinfga qo‘shilish uchun o‘quvchi sifatida kiring. Faqat profil nomi va parol kerak.",
@@ -2708,8 +2708,8 @@ window.TRANSLATIONS = {
       "step3Server": "Tayyor",
       "giveToClass": "Sinfga berish",
       "givenToClass": "Topshiriq sinfga berildi. O‘quvchilar uni «Mening sinfim» sahifasida ko‘radi, kod yozish shart emas.",
-      "linkOutside": "Sinfga qo‘shilmagan o‘quvchi uchun havola",
-      "boardServer": "Topshiriq «Mening sinfim» sahifasida turibdi. Sinfga qo‘shilmagan o‘quvchi QR kodni skanerlaydi."
+      "boardServer": "MathKAA saytida KAAKlass bo‘limini oching. Topshiriq «Mening sinfim» sahifasida turibdi.",
+      "noClassesSignIn": "O‘qituvchi sifatida kirsangiz, sinflaringiz shu yerda chiqadi."
     }
   },
   "ru": {
@@ -3940,8 +3940,8 @@ window.TRANSLATIONS = {
       "boardScan": "Наведите камеру телефона.",
       "navMy": "Мой класс",
       "signIn": "Войти",
-      "offerTitle": "Хотите, чтобы результаты приходили сами?",
-      "offerText": "Если войти как учитель, ученики присоединятся к классу по коду, а их результаты будут приходить сюда сами. Без входа всё работает как раньше.",
+      "offerTitle": "Войдите, чтобы создать класс",
+      "offerText": "После входа как учитель вы создаёте класс. Ученики один раз вступают в него по коду или ссылке, задания сами приходят к ним, а результаты к вам.",
       "onlyHere": "Только в этом браузере",
       "waitingCount": "Заявок на вступление: {count}",
       "waitingTitle": "Заявки на вступление",
@@ -3970,9 +3970,9 @@ window.TRANSLATIONS = {
       "noResultsText": "Когда ученики выполнят задание, результаты появятся здесь сами.",
       "sheetNote": "Показывается лучшая из попыток. Балл можно изменить; если очистить поле, вернётся подсчитанный балл. Результаты хранятся до конца учебного года (1 августа).",
       "deleteResultConfirm": "Этот результат будет удалён. Удалить?",
-      "deleteServerTaskConfirm": "Задание и все его результаты будут удалены, ссылка перестанет работать. Удалить?",
+      "deleteServerTaskConfirm": "Задание и все его результаты будут удалены. Удалить?",
       "testServerNote": "Правильные ответы ученику не отправляются: тест проверяет сервер, он же считает попытки.",
-      "readyServerNote": "Результаты сами придут в раздел «Результаты». Ученику, открывшему ссылку, тоже не нужны код и регистрация, он пишет только имя профиля.",
+      "readyServerNote": "Результаты сами придут в раздел «Результаты». Новый ученик вступает по коду или ссылке класса, они в разделе «Ученики».",
       "enterServerText": "Код класса от учителя вводится один раз. Когда вы вступите в класс, задания сами появятся на странице «Мой класс».",
       "badServerCode": "Такой код не найден. Проверьте код: в нём 6 или 8 знаков.",
       "joinNeedsAccount": "Чтобы вступить в класс, войдите как ученик. Нужны только имя профиля и пароль.",
@@ -4064,8 +4064,8 @@ window.TRANSLATIONS = {
       "step3Server": "Готово",
       "giveToClass": "Дать классу",
       "givenToClass": "Задание выдано классу. Ученики видят его на странице «Мой класс», вводить код не нужно.",
-      "linkOutside": "Ссылка для ученика не из класса",
-      "boardServer": "Задание находится на странице «Мой класс». Ученик не из класса сканирует QR-код."
+      "boardServer": "Откройте раздел KAAKlass на сайте MathKAA. Задание находится на странице «Мой класс».",
+      "noClassesSignIn": "Когда вы войдёте как учитель, ваши классы появятся здесь."
     }
   }
 };

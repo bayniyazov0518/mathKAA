@@ -263,7 +263,6 @@ async function resetPassword(ctx) {
 function randomCode() {
   return Array.from(crypto.getRandomValues(new Uint8Array(6)), byte => ALPHABET[byte % 32]).join("");
 }
-// Classes and tasks share one box for typing a code, so one code never names both.
 async function freeCode(env) {
   for (let i = 0; i < 10; i++) {
     const code = randomCode();
@@ -277,12 +276,9 @@ const publicTask = row => ({
   attempts: row.attempts, files: JSON.parse(row.files), createdAt: row.created_at
 });
 
+// Only a class has a code people type or open by link. Its tasks appear to its members.
 async function openCode({ env, request, params: [code] }) {
   await hit(env, `code:${network(request)}`, 300, 10 * MINUTE);
-  const task = await env.DB.prepare(`SELECT tasks.* FROM tasks JOIN classes ON classes.id = tasks.class_id
-    WHERE tasks.code = ? AND classes.archived = 0`).bind(code).first();
-  // The sealed test goes out as stored text: parsing a test with pictures would cost time for nothing.
-  if (task) return new RawJson(`{"kind":"task","task":${JSON.stringify(publicTask(task))},"test":${task.sealed ?? "null"}}`);
   const item = await env.DB.prepare(`SELECT classes.name, classes.grade, users.name AS teacher, users.icon AS icon FROM classes
     JOIN users ON users.id = classes.teacher_id WHERE classes.code = ? AND classes.archived = 0`).bind(code).first();
   need(item, "badCode", 404);
@@ -319,6 +315,21 @@ async function ownTask(ctx) {
     WHERE tasks.code = ? AND classes.teacher_id = ?`).bind(ctx.params[0], user.id).first();
   need(task, "notFound", 404);
   return task;
+}
+
+// A task opens for the class's teacher and for students the teacher has accepted.
+async function memberTask(ctx, user) {
+  const task = await ctx.env.DB.prepare(`SELECT tasks.* FROM tasks JOIN classes ON classes.id = tasks.class_id
+    JOIN members ON members.class_id = tasks.class_id AND members.user_id = ? AND members.approved = 1
+    WHERE tasks.code = ? AND classes.archived = 0`).bind(user.id, ctx.params[0]).first();
+  need(task, "notFound", 404);
+  return task;
+}
+async function readTask(ctx) {
+  const user = await signedIn(ctx);
+  const task = await (user.role === "teacher" ? ownTask(ctx) : memberTask(ctx, user));
+  // The sealed test goes out as stored text: parsing a test with pictures would cost time for nothing.
+  return new RawJson(`{"task":${JSON.stringify(publicTask(task))},"test":${task.sealed ?? "null"}}`);
 }
 
 async function listClasses(ctx) {
@@ -448,7 +459,7 @@ async function readAnswers(ctx) {
   need(result?.responses && task.answer_key, "notFound", 404);
   return new RawJson(`{"questions":${task.answer_key},"responses":${result.responses},"items":${result.items}}`);
 }
-const isWho = value => typeof value === "string" && /^(u:[0-9a-f]{24}|g:[0-9a-f]{32})$/.test(value);
+const isWho = value => typeof value === "string" && /^u:[0-9a-f]{24}$/.test(value);
 async function setMark(ctx) {
   const { env, body } = ctx;
   const task = await ownTask(ctx);
@@ -458,7 +469,7 @@ async function setMark(ctx) {
     return {};
   }
   // Only somebody in this class or somebody who has sent a result can get a mark.
-  const userId = body.who.startsWith("u:") ? body.who.slice(2) : null;
+  const userId = body.who.slice(2);
   const known = await env.DB.prepare(`SELECT 1 AS yes FROM results WHERE task_code = ?1 AND who = ?2
     UNION ALL SELECT 1 FROM members WHERE class_id = ?3 AND user_id = ?4 AND approved = 1`).bind(task.code, body.who, task.class_id, userId).first();
   need(known, "notFound", 404);
@@ -530,23 +541,11 @@ async function myClasses(ctx) {
 async function sendResult(ctx) {
   const { env, request, body, params: [code] } = ctx;
   await hit(env, `result:${network(request)}`, 300, 10 * MINUTE);
-  const user = await sessionUser(ctx);
-  // A result written while signed in must not turn into a guest's when the session has ended.
-  need(user || !request.headers.get("Authorization"), "signIn", 401);
-  need(user?.role !== "teacher", "teacherResult", 403);
+  const user = await signedIn(ctx);
+  need(user.role === "student", "teacherResult", 403);
   need(typeof body.attemptId === "string" && /^[\w-]{8,80}$/.test(body.attemptId));
-  const task = await env.DB.prepare(`SELECT tasks.code, tasks.type, tasks.attempts, tasks.answer_key FROM tasks
-    JOIN classes ON classes.id = tasks.class_id WHERE tasks.code = ? AND classes.archived = 0`).bind(code).first();
-  need(task, "badCode", 404);
-
-  let [who, name, icon] = user ? [`u:${user.id}`, user.name, user.icon] : [];
-  if (!user) {
-    need(typeof body.guest === "string" && /^[0-9a-f]{32}$/.test(body.guest));
-    name = profileName(body.name);
-    icon = "circle";
-    // Several pupils may use one computer, so the name is part of who a guest is.
-    who = `g:${(await hmac(env, `guest:${body.guest}:${nameKey(name)}`)).slice(0, 32)}`;
-  }
+  const task = await memberTask(ctx, user);
+  const who = `u:${user.id}`;
   const isTest = task.type === "test";
   const graded = isTest ? grade(JSON.parse(task.answer_key), body.responses) : { items: null, score: null };
   need(graded, "badRequest");
@@ -556,7 +555,7 @@ async function sendResult(ctx) {
     SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11
     WHERE (SELECT COUNT(*) FROM results WHERE task_code = ?2 AND who = ?3) < ?12
     AND (SELECT COUNT(*) FROM results WHERE task_code = ?2) < ?13 ON CONFLICT (task_code, who, attempt_id) DO NOTHING`)
-    .bind(randomHex(12), code, who, user?.id ?? null, name, icon, attemptId, graded.score,
+    .bind(randomHex(12), code, who, user.id, user.name, user.icon, attemptId, graded.score,
       graded.items && JSON.stringify(graded.items), isTest ? JSON.stringify(body.responses) : null, Date.now(), allowed, LIMITS.results).run();
   const { results } = await env.DB.prepare("SELECT attempt_id, score, items, created_at FROM results WHERE task_code = ? AND who = ? ORDER BY created_at").bind(code, who).all();
   const saved = results.find(row => row.attempt_id === attemptId);
@@ -593,6 +592,7 @@ const ROUTES = [
   ["GET", `classes/${ID}/members`, readMembers],
   ["PUT", `classes/${ID}/members/${ID}`, approveMember],
   ["DELETE", `classes/${ID}/members/${ID}`, removeMember],
+  ["GET", `tasks/${TASK}`, readTask],
   ["DELETE", `tasks/${TASK}`, deleteTask],
   ["GET", `tasks/${TASK}/results`, readResults],
   ["POST", `tasks/${TASK}/results`, sendResult],
