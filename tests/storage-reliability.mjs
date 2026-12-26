@@ -46,7 +46,7 @@ export async function checkStorageReliability({ browser, prepare, go, origin }) 
         assert.equal(status, mode === "quota" ? "quota" : "conflict");
       }
       if (mode === "malformed") {
-        await go(page, "play");
+        await go(page, "play", "soon");
         assert.equal(await page.locator("#section-play [data-play-game]").count(), await page.evaluate(() => APP_DATA.games.length));
         assert.deepEqual(await page.evaluate(() => {
           MathKAAStorage.setItem("vm_practice_games_v1", "[]");

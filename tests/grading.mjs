@@ -5,7 +5,7 @@ import { assessmentStorageKey } from "../modules/shared/assessment/storage.mjs";
 import {
   applyReviews, bahaKey, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
   importGradebook, mergeGradebooks, rubricIsValid, scoreEntry, validEntry, validGradebook
-} from "../modules/kaa-baha/gradebook.mjs";
+} from "../modules/shared/grading/gradebook.mjs";
 
 const scale = { ...exampleScale("Class scale"), id: "class-scale" };
 const quick = (earned, maximum, gradingScale = scale) => ({

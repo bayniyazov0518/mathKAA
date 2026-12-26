@@ -9,4 +9,5 @@
 - **RU:** Практические задания — Создание тестов, банк вопросов и результаты
 
 ## Architecture
+Submitted tests are checked and graded under "Tekseriw hám bahalaw" (`modules/shared/grading/`). The marks go to the journal in KAAKlass.
 Professional assessments open in `#section-constructor`. KAAOyın is a separate section.

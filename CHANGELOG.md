@@ -1,5 +1,13 @@
 # Changelog
 
+## KAABaha closed, KAASat planned (2026-12-26)
+
+- The KAABaha section is closed. Its grading tools moved to `modules/shared/grading/` and are shown in two places. KAASınaw has a new tab for checking and grading submitted tests. KAAKlass has "Baha jurnalı" with the saved marks, quick marks, written work, criteria and scales.
+- Saved marks are kept: the browser key `mathkaa.kaabaha.v1` and the journal file format have not changed. Old links to the section open KAASınaw.
+- The six-question diagnostics are removed. The questions stay in the KAASınaw question bank.
+- KAASat (preparation for the SAT mathematics test) takes the place of KAABaha as a planned section.
+- The home page shows the number of teacher tools instead of diagnostic tasks, and the KAASınaw card no longer shows "function Object()".
+
 ## KAAKlass: worksheets with a copy for each student (2026-12-26)
 
 - New task type "Jumıs beti" for server classes. The teacher writes exercises with formulas once and can give the sheet to several classes. Every student answers in a copy of their own, saved while typing.

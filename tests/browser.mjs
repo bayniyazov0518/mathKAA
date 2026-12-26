@@ -10,7 +10,7 @@ import { openUploadedLesson } from './uploaded-lesson.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const widths = [360, 768, 1024, 1440, 1920];
 const languages = ['kaa', 'uz', 'ru'];
-const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'diagnostics', 'constructor'];
+const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'constructor'];
 const mime = {
   '.woff2': 'font/woff2',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -63,9 +63,7 @@ async function runScenarios(browser, origin, width) {
     ['Six-module navigation', async page => {
       for (const id of [...modules.slice(1), 'home']) await goToModule(page, id);
     }],
-    ['KAABaha, KAASınaw and KAAOyın render their content', async page => {
-      await goToModule(page, 'diagnostics');
-      await page.locator('#diagSidebar').waitFor();
+    ['KAASınaw and KAAOyın render their content', async page => {
       await goToModule(page, 'constructor');
       await page.locator('#sinaw-professional [data-action="new-test"]').waitFor();
       assert.equal(await page.locator('#section-constructor #practiceGamesGrid').count(), 0);

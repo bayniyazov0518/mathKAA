@@ -39,9 +39,9 @@ const origin = "http://127.0.0.1:" + server.address().port;
 const legacyFixture = JSON.stringify([{score:"1/6",pct:17,date:"08:00"}]);
 const errors = [];
 let browser;
-const workspace = page => page.locator("#baha-professional");
+const workspace = page => page.locator(".view-section.active .baha-workspace");
 const action = (page,name) => workspace(page).locator('[data-action="' + name + '"]');
-const nav = (page,id) => workspace(page).locator('[data-action="nav"][data-id="' + id + '"]');
+const nav = (page,id) => workspace(page).locator('.baha-nav [data-id="' + id + '"]');
 const field = (page,name) => workspace(page).locator('[name="' + name + '"]');
 const form = (page,name) => workspace(page).locator('form[data-form="' + name + '"]');
 const submit = (page,name,value = "save") => form(page,name).locator('button[type="submit"][value="' + value + '"]');
@@ -75,8 +75,15 @@ async function go(page,id,target = id) {
   await page.locator("#section-" + target + ".active").waitFor();
 }
 
-async function open(page) {
-  await go(page,"diagnostics");
+// Marks and the journal are in KAAKlass; submitted tests are checked in KAASınaw.
+async function open(page,tab = "quick") {
+  await go(page,"live");
+  await page.locator('#kaaklass [data-act="nav"][data-id="journal"]').click();
+  await nav(page,tab).click();
+}
+async function openAttempts(page) {
+  await go(page,"constructor");
+  await page.locator('#sinaw-professional [data-action="grading"]').click();
   await workspace(page).waitFor({ state:"visible" });
 }
 
@@ -230,8 +237,7 @@ async function sinawToBaha(page,context) {
   await has(sinaw.locator(".sinaw-result"),"Muǵallim tekseriwi kerek");
   assert(!((await sinaw.locator("[data-result-score]").textContent()).includes("%")));
 
-  await open(page);
-  await nav(page,"attempts").click();
+  await openAttempts(page);
   const attemptRow = row(page,"Open response check");
   await has(attemptRow,"Muǵallim tekseriwi kerek");
   await has(attemptRow,"Avtomat bahalanatuǵın sorawlar: 1");
@@ -241,8 +247,7 @@ async function sinawToBaha(page,context) {
   await has(workspace(page).locator(".baha-answer"),"I added two to one.");
   const stale = await prepare(context);
   await stale.setViewportSize({ width:360,height:900 });
-  await open(stale);
-  await nav(stale,"attempts").click();
+  await openAttempts(stale);
   await row(stale,"Open response check").locator('[data-action="open-attempt"]').click();
   if (captures) {
     await stale.evaluate(() => window.scrollTo(0,0));
@@ -267,12 +272,28 @@ async function sinawToBaha(page,context) {
   const gradeCount = await page.evaluate(() => JSON.parse(localStorage.getItem("mathkaa.kaabaha.v1")).data.history
     .filter(item => item.method === "attempt").length);
   assert.equal(gradeCount,1);
-  await go(page,"constructor");
+  // The grade is in the journal at once, and both sections go on saving without a conflict.
+  await open(page,"history");
+  await has(row(page,"Open response check"),"5 / 6");
+  await nav(page,"quick").click();
+  await field(page,"maximum").fill("10");
+  await field(page,"earned").fill("9");
+  await submit(page,"quick").click();
+  await has(workspace(page).locator("[data-message]"),"Saqlandı");
+  await openAttempts(page);
+  await row(page,"Open response check").locator('[data-action="open-attempt"]').click();
+  await submit(page,"attempt-grade").click();
+  await has(workspace(page).locator("[data-message]"),"Saqlandı");
+  assert.equal(await workspace(page).locator("[data-warning]").isVisible(),false);
+  await sinaw.locator('[data-action="bank"]').click();
+  await sinaw.locator('[data-action="copy-bank"]').first().click();
+  assert.equal(await sinaw.locator("[data-storage-warning]").isVisible(),false);
+  await sinaw.locator('[data-action="history"]').click();
+  await sinaw.locator('[data-action="resume"]').click();
   await has(sinaw.locator("[data-result-score]"),"5 / 6");
   await has(sinaw.locator("[data-result-score]"),"%");
   await page.reload();
-  await open(page);
-  await nav(page,"attempts").click();
+  await openAttempts(page);
   await has(row(page,"Open response check"),"Muǵallim tekserdi");
   await has(row(page,"Open response check"),"5 / 6");
   await row(page,"Open response check").locator('[data-action="open-attempt"]').click();
@@ -343,26 +364,18 @@ async function backups(page) {
   console.log("PASS validated backup recovery, preservation of corrupt data, default scale restoration and duplicate grades skipped");
 }
 
-async function legacy(page) {
+async function closedSection(page) {
+  // The old diagnostics are gone, the visitor's old record is not touched, and old links still lead somewhere.
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")),legacyFixture);
   const entries = await page.evaluate(() => ModuleRegistry.getAll().map(({id,status}) => ({id,status})));
   assert.equal(entries.length,17);
+  assert(!entries.some(item => item.id === "diagnostics"));
   assert.equal(await page.evaluate(() => APP_DATA.questions.length),6);
   for (const {id,status} of entries) await go(page,id,status === "soon" ? "soon" : id);
-  await open(page);
-  await action(page,"legacy").click();
-  await has(page.locator("#diagSidebar"),"08:00");
-  await page.locator("#quizTopicSelect").selectOption("functions");
-  await page.locator('#quizContainer [data-opt-idx="1"]').click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  await page.locator('#quizContainer [data-opt-idx="2"]').click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  assert.equal(await page.locator("#diagSidebar .bloom-row").count(),3);
-  await has(page.locator("#diagSidebar"),"2/2");
-  await has(page.locator("#diagSidebar"),"08:00");
-  console.log("PASS all 17 navigation entries, original six-question data, and legacy diagnostic completion with Bloom breakdown and existing history");
+  await go(page,"sat","soon");
+  await has(page.locator("#soonModuleTitle"),"KAASat");
+  assert.equal(await page.locator("#section-diagnostics").count(),0);
+  console.log("PASS all 17 navigation entries, KAASat as a planned section, and no diagnostics section");
 }
 
 async function layouts() {
@@ -384,7 +397,7 @@ async function layouts() {
       await nav(page,"rubrics").click();
       await action(page,"new-rubric").click();
       assert(await workspace(page).evaluate(node => node.scrollWidth <= node.clientWidth + 1));
-      console.log("PASS " + width + "px KAABaha in KAA/UZ/RU and light/dark with rubric editor layout");
+      console.log("PASS " + width + "px mark journal in KAA/UZ/RU and light/dark with rubric editor layout");
     } finally { await context.close(); }
   }
 }
@@ -452,7 +465,7 @@ try {
     await writtenWorkflow(page);
     await sinawToBaha(page,context);
     await backups(page);
-    await legacy(page);
+    await closedSection(page);
   } finally { await context.close(); }
   await layouts();
   await denied();
@@ -460,10 +473,10 @@ try {
   try {
     const page = await prepare(direct,{load:false});
     await page.goto(pathToFileURL(path.join(root,"index.html")).href);
-    await go(page,"diagnostics");
-    await page.locator("#baha-launch-notice").waitFor({state:"visible"});
-    await page.locator("#quizContainer [data-opt-idx]").first().waitFor();
-    console.log("PASS direct-file preview retains legacy diagnostics and explains local HTTP for the professional workspace");
+    await go(page,"live");
+    await page.locator('#kaaklass [data-act="nav"][data-id="journal"]').click();
+    await has(page.locator("#klass-journal"),"HTTP server");
+    console.log("PASS direct-file preview explains that the journal needs local HTTP");
   } finally { await direct.close(); }
   assert.deepEqual(errors,[]);
 } finally {

@@ -16,7 +16,7 @@ window.TRANSLATIONS = {
       "lessons": "KAASabaq — Interaktiv sabaqlar",
       "visuals": "KAALab — Virtual laboratoriyalar",
       "eboard": "KAADoska — Elektron doska",
-      "diagnostics": "KAABaha — Diagnostika hám bahalaw",
+      "sat": "KAASat — SAT imtixanına tayarlıq",
       "constructor": "KAASınaw — Ámeliy sınawlar"
     },
     "theme": {
@@ -31,7 +31,6 @@ window.TRANSLATIONS = {
       "minutes": "min",
       "openLesson": "Scenariydi ashıw",
       "openVisual": "Vizual ortalıqta ashıw",
-      "startQuiz": "Diagnostikanı baslaw",
       "deleteBtn": "Óshiriw",
       "closeBtn": "Jawıw",
       "wordBtn": "Word (.doc) júklew",
@@ -113,7 +112,7 @@ window.TRANSLATIONS = {
       "statLessons": "Interaktiv sabaqlar",
       "statCustom": "Ámeliy sınawlar",
       "statVisuals": "Virtual laboratoriyalar",
-      "statDiag": "Diagnostikalıq tapsırmalar",
+      "statTools": "Muǵallim quralları",
       "eboardBannerTitle": "🖥️ KAADoska — Tolıq ekranlı elektron mektep doskası",
       "eboardBannerDesc": "Sabaq waqtında qálem, geometriyalıq figuralar, funkciya grafigi, transportir hám formulalar menen tuwrıdan-tuwrı ekranda sızıń.",
       "eboardBannerBtn": "KAADoskanı ashıw",
@@ -441,40 +440,14 @@ window.TRANSLATIONS = {
         "missingFileToast": "Laboratoriya HTML faylı tabılmadı."
       }
     },
-    "diagnostics": {
-      "title": "Diagnostika hám bahalaw",
-      "subtitle": "Oqıwshılardıń vizual-grafik túsiniw dárejesin tez tekseriw hám metodikalıq analiz alıw",
-      "selectTopicLabel": "Test teması",
-      "topicAll": "Barlıq temalar (Aralas)",
-      "topicLinear": "7-klass: Sızıqlı funkciya y = kx + b",
-      "topicGeneral": "Algebra hám geometriya vizual tiykarları",
-      "questionLabel": "Soraw",
-      "ofLabel": "/",
-      "checkBtn": "Juwaptı tekseriw",
-      "nextBtn": "Keyingi soraw →",
-      "finishBtn": "Nátiyjeni juwmaqlaw",
-      "restartBtn": "Testti qayta baslaw",
-      "correctMsg": "Durıs juwap!",
-      "wrongMsg": "Qáte juwap. Metodikalıq túsindirme:",
-      "completedTitle": "Diagnostika juwmaqlandı",
-      "scoreText": "Durıs juwaplar:",
-      "sidebarBloomTitle": "Kognitiv dárejeler boyınsha analiz (Blum)",
-      "sidebarHistoryTitle": "Sońǵı sınaq nátiyjeleri",
-      "noHistory": "Házirshe saqlanǵan nátiyje joq.",
-      "bloomRemember": "Biliw",
-      "bloomApply": "Qollanıw",
-      "bloomAnalyze": "Pikirlew / Analiz"
-    },
     "bahaMvp": {
-      "title": "KAABaha",
-      "subtitle": "Ballardı esaplań, jumıstı bahalań hám nátiyjelerdi saqlań.",
+      "title": "Baha jurnalı",
       "quick": "Tez bahalaw",
       "scales": "Bahalaw shkalaları",
       "rubrics": "Bahalaw kriteriyleri",
       "written": "Jazba jumıs",
-      "attempts": "KAASınaw nátiyjeleri",
-      "history": "Bahalaw tariyxı",
-      "legacy": "Diagnostika",
+      "attempts": "Tapsırılǵan testler",
+      "history": "Qoyılǵan bahalar",
       "maximum": "Maksimal ball",
       "earned": "Alınǵan ball",
       "missing": "Jetispegen ball",
@@ -553,7 +526,7 @@ window.TRANSLATIONS = {
       "import": "JSON kirgiziw",
       "confirmImport": "Jańa jazbalardı qosıwǵa razısız ba? Saqlanǵan jazbalar ózgermeydi.",
       "imported": "Jańa jazbalar qosıldı.",
-      "invalidImport": "Bul KAABaha faylı jaramsız yamasa qollanılmaydı.",
+      "invalidImport": "Bul baha jurnalı faylı jaramsız yamasa qollanılmaydı.",
       "storage": "Saqlaw ornı qoljetimsiz. Betti qayta júklegende ózgerisler joǵalıwı múmkin.",
       "conflict": "Saqlanǵan maǵlıwmat basqa bette ózgerdi. Ózgerisler házirgi seansqa ǵana tiyisli.",
       "corrupt": "Saqlanǵan jazbalar oqılmadı hám ózgertilmedi.",
@@ -705,7 +678,8 @@ window.TRANSLATIONS = {
       "practiceHint": "Shınıǵıw rejiminde juwaptı tapsırıwdan aldın tekseriwge boladı.",
       "questionFormHint": "Ashıq juwapqa ball muǵallim teksergennen keyin beriledi.",
       "unsaved": "Saqlanbaǵan ózgerislerden bas tartasız ba?",
-      "alreadyImported": "Bul test saqlanǵan. Qayta qosılmadı."
+      "alreadyImported": "Bul test saqlanǵan. Qayta qosılmadı.",
+      "grading": "Tekseriw hám bahalaw"
     },
     "constructor": {
       "title": "Ámeliy Sınaw",
@@ -1056,7 +1030,7 @@ window.TRANSLATIONS = {
     },
     "deviceData": {
       "button": "Meniń maǵlıwmatım",
-      "text": "Oqıwshı atları, juwapları, KAABaha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.",
+      "text": "Oqıwshı atları, juwapları, baha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.",
       "work": "Klasslarım (oqıwshı atları menen), sabaqlarım, testlerim, doskalarım hám tapsırmalarım da óshirilsin",
       "warning": "Óshirilgen maǵlıwmattı qaytarıp bolmaydı.",
       "cancel": "Biykarlaw",
@@ -1390,7 +1364,9 @@ window.TRANSLATIONS = {
       "copiesNote": "«Ashıw» túymesi oqıwshınıń nusqasın ashadı. Nátiyjeler oqıw jılınıń aqırına shekem (1-avgust) saqlanadı.",
       "error_badSheet": "Jumıs beti tolıq emes. Shınıǵıwlardı tekseriń.",
       "error_alreadySent": "Bul jumıs tapsırılǵan.",
-      "error_notSentCopy": "Oqıwshı bul jumıstı ele tapsırmadı."
+      "error_notSentCopy": "Oqıwshı bul jumıstı ele tapsırmadı.",
+      "navJournal": "Baha jurnalı",
+      "journalIntro": "Bahalar, jazba jumıslar hám kriteriyler. Olar tek usı brauzerde saqlanadı. KAASınaw testine qoyılǵan baha da usı jerde kórinedi."
     }
   },
   "uz": {
@@ -1409,7 +1385,7 @@ window.TRANSLATIONS = {
       "lessons": "KAASabaq — Interaktiv darslar",
       "visuals": "KAALab — Virtual laboratoriyalar",
       "eboard": "KAADoska — Elektron doska",
-      "diagnostics": "KAABaha — Diagnostika va baholash",
+      "sat": "KAASat — SAT imtihoniga tayyorgarlik",
       "constructor": "KAASınaw — Amaliy sinovlar"
     },
     "theme": {
@@ -1424,7 +1400,6 @@ window.TRANSLATIONS = {
       "minutes": "daq",
       "openLesson": "Ssenariyni ochish",
       "openVisual": "Vizual muhitda ochish",
-      "startQuiz": "Diagnostikani boshlash",
       "deleteBtn": "O‘chirish",
       "closeBtn": "Yopish",
       "wordBtn": "Word (.doc) yuklash",
@@ -1506,7 +1481,7 @@ window.TRANSLATIONS = {
       "statLessons": "Interaktiv darslar",
       "statCustom": "Amaliy sinovlar",
       "statVisuals": "Virtual laboratoriyalar",
-      "statDiag": "Diagnostik topshiriqlar",
+      "statTools": "O‘qituvchi vositalari",
       "eboardBannerTitle": "🖥️ KAADoska — To‘liq ekranli elektron maktab doskasi",
       "eboardBannerDesc": "Dars davomida qalam, geometrik shakllar, funksiya grafigi, transportir va formulalar bilan bevosita ekranda chizing.",
       "eboardBannerBtn": "KAADoskani ochish",
@@ -1834,40 +1809,14 @@ window.TRANSLATIONS = {
         "missingFileToast": "Laboratoriya HTML fayli topilmadi."
       }
     },
-    "diagnostics": {
-      "title": "Diagnostika va baholash",
-      "subtitle": "O‘quvchilarning vizual-grafik tushunish darajasini tezkor tekshirish va metodik tahlil olish",
-      "selectTopicLabel": "Test mavzusi",
-      "topicAll": "Barcha mavzular (Aralash)",
-      "topicLinear": "7-sinf: Chiziqli funksiya y = kx + b",
-      "topicGeneral": "Algebra va geometriya vizual asoslari",
-      "questionLabel": "Savol",
-      "ofLabel": "/",
-      "checkBtn": "Javobni tekshirish",
-      "nextBtn": "Keyingi savol →",
-      "finishBtn": "Natijani yakunlash",
-      "restartBtn": "Testni qayta boshlash",
-      "correctMsg": "To‘g‘ri javob!",
-      "wrongMsg": "Noto‘g‘ri javob. Metodik izoh:",
-      "completedTitle": "Diagnostika yakunlandi",
-      "scoreText": "To‘g‘ri javoblar:",
-      "sidebarBloomTitle": "Kognitiv darajalar bo‘yicha tahlil (Blum)",
-      "sidebarHistoryTitle": "So‘nggi sinov natijalari",
-      "noHistory": "Hozircha saqlangan natija yo‘q.",
-      "bloomRemember": "Bilish",
-      "bloomApply": "Qo‘llash",
-      "bloomAnalyze": "Mulohaza / Tahlil"
-    },
     "bahaMvp": {
-      "title": "KAABaha",
-      "subtitle": "Ballarni hisoblang, ishlarni baholang va natijalarni saqlang.",
+      "title": "Baholar jurnali",
       "quick": "Tez baholash",
       "scales": "Baholash shkalalari",
       "rubrics": "Baholash mezonlari",
       "written": "Yozma ish",
-      "attempts": "KAASınaw natijalari",
-      "history": "Baholash tarixi",
-      "legacy": "Diagnostika",
+      "attempts": "Topshirilgan testlar",
+      "history": "Qo‘yilgan baholar",
       "maximum": "Maksimal ball",
       "earned": "Olingan ball",
       "missing": "Yetishmagan ball",
@@ -1946,7 +1895,7 @@ window.TRANSLATIONS = {
       "import": "JSON import qilish",
       "confirmImport": "Yangi yozuvlarni qo‘shasizmi? Saqlangan yozuvlar o‘zgarmaydi.",
       "imported": "Yangi yozuvlar qo‘shildi.",
-      "invalidImport": "Bu KAABaha fayli yaroqsiz yoki qo‘llanmaydi.",
+      "invalidImport": "Bu baholar jurnali fayli yaroqsiz yoki qo‘llanmaydi.",
       "storage": "Xotira mavjud emas. Sahifa yangilansa o‘zgarishlar yo‘qolishi mumkin.",
       "conflict": "Saqlangan ma’lumot boshqa sahifada o‘zgargan. O‘zgarishlar faqat joriy seansda qoladi.",
       "corrupt": "Saqlangan yozuvlar o‘qilmadi va o‘zgartirilmadi.",
@@ -2098,7 +2047,8 @@ window.TRANSLATIONS = {
       "practiceHint": "Mashq rejimida javobni topshirishdan oldin tekshirish mumkin.",
       "questionFormHint": "Ochiq javobga ball o‘qituvchi tekshirgach beriladi.",
       "unsaved": "Saqlanmagan o‘zgarishlardan voz kechasizmi?",
-      "alreadyImported": "Bu test saqlangan. Qayta qo‘shilmadi."
+      "alreadyImported": "Bu test saqlangan. Qayta qo‘shilmadi.",
+      "grading": "Tekshirish va baholash"
     },
     "constructor": {
       "title": "Amaliy Sinov",
@@ -2449,7 +2399,7 @@ window.TRANSLATIONS = {
     },
     "deviceData": {
       "button": "Mening ma’lumotlarim",
-      "text": "O‘quvchi ismlari, javoblari, KAABaha jurnali va KAAQural asboblari saqlagan ma’lumot o‘chiriladi. Til va mavzu o‘zgarmaydi.",
+      "text": "O‘quvchi ismlari, javoblari, baholar jurnali va KAAQural asboblari saqlagan ma’lumot o‘chiriladi. Til va mavzu o‘zgarmaydi.",
       "work": "Sinflarim (o‘quvchi ismlari bilan), darslarim, testlarim, doskalarim va topshiriqlarim ham o‘chirilsin",
       "warning": "O‘chirilgan ma’lumotni qaytarib bo‘lmaydi.",
       "cancel": "Bekor qilish",
@@ -2783,7 +2733,9 @@ window.TRANSLATIONS = {
       "copiesNote": "«Ochish» tugmasi o‘quvchining nusxasini ochadi. Natijalar o‘quv yili oxirigacha (1-avgust) saqlanadi.",
       "error_badSheet": "Ish varag‘i to‘liq emas. Mashqlarni tekshiring.",
       "error_alreadySent": "Bu ish topshirilgan.",
-      "error_notSentCopy": "O‘quvchi bu ishni hali topshirmagan."
+      "error_notSentCopy": "O‘quvchi bu ishni hali topshirmagan.",
+      "navJournal": "Baholar jurnali",
+      "journalIntro": "Baholar, yozma ishlar va mezonlar. Ular faqat shu brauzerda saqlanadi. KAASınaw testiga qo‘yilgan baho ham shu yerda ko‘rinadi."
     }
   },
   "ru": {
@@ -2802,7 +2754,7 @@ window.TRANSLATIONS = {
       "lessons": "KAASabaq — Интерактивные уроки",
       "visuals": "KAALab — Виртуальные лаборатории",
       "eboard": "KAADoska — Электронная доска",
-      "diagnostics": "KAABaha — Диагностика и оценивание",
+      "sat": "KAASat — Подготовка к SAT",
       "constructor": "KAASınaw — Практические задания"
     },
     "theme": {
@@ -2817,7 +2769,6 @@ window.TRANSLATIONS = {
       "minutes": "мин",
       "openLesson": "Открыть сценарий",
       "openVisual": "Открыть в визуальной среде",
-      "startQuiz": "Начать диагностику",
       "deleteBtn": "Удалить",
       "closeBtn": "Закрыть",
       "wordBtn": "Скачать Word (.doc)",
@@ -2899,7 +2850,7 @@ window.TRANSLATIONS = {
       "statLessons": "Интерактивных уроков",
       "statCustom": "Практических заданий",
       "statVisuals": "Виртуальных лабораторий",
-      "statDiag": "Диагностических заданий",
+      "statTools": "Инструментов учителя",
       "eboardBannerTitle": "🖥️ KAADoska — Полноэкранная электронная школьная доска",
       "eboardBannerDesc": "Рисуйте пером, стройте геометрические фигуры, графики функций, используйте транспортир и формулы прямо на уроке.",
       "eboardBannerBtn": "Открыть KAADoska",
@@ -3227,40 +3178,14 @@ window.TRANSLATIONS = {
         "missingFileToast": "HTML-файл лаборатории не найден."
       }
     },
-    "diagnostics": {
-      "title": "Диагностика и оценивание",
-      "subtitle": "Экспресс-проверка визуально-графического понимания учащихся и методический разбор ошибок",
-      "selectTopicLabel": "Тема теста",
-      "topicAll": "Все темы (Смешанный)",
-      "topicLinear": "7 класс: Линейная функция y = kx + b",
-      "topicGeneral": "Визуальные основы алгебры и геометрии",
-      "questionLabel": "Вопрос",
-      "ofLabel": "из",
-      "checkBtn": "Проверить ответ",
-      "nextBtn": "Следующий вопрос →",
-      "finishBtn": "Завершить тест",
-      "restartBtn": "Пройти тест заново",
-      "correctMsg": "Верный ответ!",
-      "wrongMsg": "Неверный ответ. Методическое пояснение:",
-      "completedTitle": "Диагностика завершена",
-      "scoreText": "Верных ответов:",
-      "sidebarBloomTitle": "Анализ по когнитивным уровням (Блум)",
-      "sidebarHistoryTitle": "Последние результаты",
-      "noHistory": "Сохранённых попыток пока нет.",
-      "bloomRemember": "Знание",
-      "bloomApply": "Применение",
-      "bloomAnalyze": "Рассуждение / Анализ"
-    },
     "bahaMvp": {
-      "title": "KAABaha",
-      "subtitle": "Рассчитывайте баллы, оценивайте работы и сохраняйте результаты.",
+      "title": "Журнал оценок",
       "quick": "Быстрая оценка",
       "scales": "Шкалы оценок",
       "rubrics": "Рубрики",
       "written": "Письменная работа",
-      "attempts": "Результаты KAASınaw",
-      "history": "История оценивания",
-      "legacy": "Диагностика",
+      "attempts": "Сданные тесты",
+      "history": "Выставленные оценки",
       "maximum": "Максимум баллов",
       "earned": "Набрано баллов",
       "missing": "Недостающие баллы",
@@ -3339,7 +3264,7 @@ window.TRANSLATIONS = {
       "import": "Импортировать JSON",
       "confirmImport": "Добавить новые записи? Сохранённые записи останутся без изменений.",
       "imported": "Новые записи добавлены.",
-      "invalidImport": "Файл KAABaha недействителен или не поддерживается.",
+      "invalidImport": "Файл журнала оценок недействителен или не поддерживается.",
       "storage": "Хранилище недоступно. Изменения могут пропасть после перезагрузки.",
       "conflict": "Данные изменились в другой вкладке. Изменения останутся в текущем сеансе.",
       "corrupt": "Сохранённые записи не удалось прочитать. Они оставлены без изменений.",
@@ -3491,7 +3416,8 @@ window.TRANSLATIONS = {
       "practiceHint": "В тренировке ответ можно проверить до сдачи.",
       "questionFormHint": "Баллы за развёрнутый ответ выставляются после проверки учителем.",
       "unsaved": "Уйти без сохранения изменений?",
-      "alreadyImported": "Этот тест уже сохранён. Повторная копия не добавлена."
+      "alreadyImported": "Этот тест уже сохранён. Повторная копия не добавлена.",
+      "grading": "Проверка и оценка"
     },
     "constructor": {
       "title": "Практическое Испытание",
@@ -3842,7 +3768,7 @@ window.TRANSLATIONS = {
     },
     "deviceData": {
       "button": "Мои данные",
-      "text": "Будут удалены имена и ответы учеников, журнал KAABaha и всё, что сохранили инструменты KAAQural. Язык и тема не изменятся.",
+      "text": "Будут удалены имена и ответы учеников, журнал оценок и всё, что сохранили инструменты KAAQural. Язык и тема не изменятся.",
       "work": "Удалить также мои классы (с именами учеников), уроки, тесты, доски и задания",
       "warning": "Удалённые данные нельзя восстановить.",
       "cancel": "Отмена",
@@ -4176,7 +4102,9 @@ window.TRANSLATIONS = {
       "copiesNote": "Кнопка «Открыть» показывает копию ученика. Результаты хранятся до конца учебного года (1 августа).",
       "error_badSheet": "Рабочий лист заполнен не полностью. Проверьте упражнения.",
       "error_alreadySent": "Эта работа уже сдана.",
-      "error_notSentCopy": "Ученик ещё не сдал эту работу."
+      "error_notSentCopy": "Ученик ещё не сдал эту работу.",
+      "navJournal": "Журнал оценок",
+      "journalIntro": "Оценки, письменные работы и критерии. Они хранятся только в этом браузере. Оценка за тест KAASınaw тоже появляется здесь."
     }
   }
 };

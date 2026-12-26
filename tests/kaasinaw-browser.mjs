@@ -330,21 +330,10 @@ async function legacyRoutes(page) {
   const entries = await page.evaluate(() => ModuleRegistry.getAll().map(({ id, status }) => ({ id, status })));
   assert.equal(entries.length, 17);
   for (const entry of entries) await go(page, entry.id, entry.status === "soon" ? "soon" : entry.id);
-  await go(page, "diagnostics");
-  await page.locator("#quizTopicSelect").selectOption("functions");
-  await page.locator("#quizContainer [data-opt-idx]").first().click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  await page.locator("#quizContainer [data-opt-idx]").first().click();
-  await page.locator("#btnCheckQuiz").click();
-  await page.locator("#btnNextQuiz").click();
-  assert.equal(await page.locator("#diagSidebar .bloom-row").count(), 3);
-  await page.locator("#diagSidebar .history-item").first().waitFor();
-  const history = await page.evaluate(() => localStorage.getItem("vm_diag_history"));
   await go(page, "constructor");
   assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
   assert.equal(await action(page, "games").count(), 0);
-  await go(page, "play");
+  await go(page, "play", "soon");
   const launch = page.locator("#section-play [data-play-game]");
   for (const lang of ["uz", "ru", "kaa"]) {
     await page.locator('.lang-btn[data-lang="' + lang + '"]').click();
@@ -352,18 +341,17 @@ async function legacyRoutes(page) {
       await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.heading, lang));
     assert.equal(await launch.count(), await page.evaluate(() => APP_DATA.games.length));
   }
-  assert.equal(await page.evaluate(() => localStorage.getItem("vm_diag_history")), history);
   // A catalog saved before the old games were removed stays stored but lists none of them.
   const title = { title: "Old game", desc: "" };
   const savedCatalog = JSON.stringify([{ id: "game-life-expedition", grade: "5", i18n: { kaa: title, uz: title, ru: title },
     filePath: "games/turmisliq_matematika_ekspediciyasi.html" }]);
   await page.evaluate(value => localStorage.setItem("vm_practice_games_v1", value), savedCatalog);
   await page.reload();
-  await go(page, "play");
+  await go(page, "play", "soon");
   assert.equal(await page.locator('[data-play-game="game-life-expedition"]').count(), 0);
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), savedCatalog);
   assert.equal(await page.locator('#btnToggleAdmin, [data-del-game], [id*="admin" i]').count(), 0);
-  console.log("PASS all 17 routes, legacy diagnostics, localized KAAOyın page, removed games in a saved catalog, and no Admin controls");
+  console.log("PASS all 17 routes, localized KAAOyın page, removed games in a saved catalog, and no Admin controls");
 }
 
 async function layouts() {
@@ -422,9 +410,8 @@ async function storageDenial() {
     await field(page, "response").first().check();
     await action(page, "submit").click();
     await waitForText(workspace(page).locator("[data-result-score]"), "2 / 2");
-    await go(page, "diagnostics");
-    const gradebook = page.locator("#baha-professional");
-    await gradebook.locator('[data-action="nav"][data-id="attempts"]').click();
+    await action(page, "grading").click();
+    const gradebook = page.locator("#sinaw-grading");
     await gradebook.getByText("Session only", { exact: true }).first().waitFor();
     await page.reload();
     await open(page);
@@ -506,7 +493,7 @@ async function directFile() {
     await go(page, "constructor");
     await page.locator("#sinaw-launch-notice").waitFor({ state: "visible" });
     assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
-    await go(page, "play");
+    await go(page, "play", "soon");
     assert.equal(await page.locator("#section-play [data-play-game]").count(), await page.evaluate(() => APP_DATA.games.length));
     console.log("PASS direct file preview opens KAAOyın and KAASınaw HTTP guidance");
   } finally {
@@ -583,9 +570,8 @@ async function authorMedia() {
     await field(page, "response").fill("Two parts make one whole.");
     await action(page, "submit").click();
     await waitForText(workspace(page).locator("[data-result-score]"), "4 / 5");
-    await go(page, "diagnostics");
-    const gradebook = page.locator("#baha-professional");
-    await gradebook.locator('[data-action="nav"][data-id="attempts"]').click();
+    await action(page, "grading").click();
+    const gradebook = page.locator("#sinaw-grading");
     await gradebook.locator('[data-action="open-attempt"]').click();
     await gradebook.getByRole("img", { name: "One shaded part" }).waitFor();
     await gradebook.locator('[name="fields.0.earned"]').fill("0.5");

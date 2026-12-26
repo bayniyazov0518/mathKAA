@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="styles/responsive.css" />
   <link rel="stylesheet" href="modules/kaa-oray/hero.css" />
   <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
-  <link rel="stylesheet" href="modules/kaa-baha/professional.css" />
+  <link rel="stylesheet" href="modules/shared/grading/grading.css" />
   <link rel="stylesheet" href="modules/kaa-sabaq/sabaq-v040.css" />
   <link rel="stylesheet" href="modules/kaa-klass/klass.css" />
 </head>
@@ -714,41 +714,6 @@
       </section>
 
       <!-- SECTION 4: Diagnostika va baholash -->
-      <section id="section-diagnostics" class="view-section">
-        <div id="baha-professional" hidden></div>
-        <p id="baha-launch-notice" data-i18n="bahaMvp.localServer" hidden></p>
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <div class="section-logo-badge logo-diag" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/></svg>
-            </div>
-            <div>
-              <h1 id="baha-legacy-diagnostics" tabindex="-1" data-i18n="diagnostics.title">Diagnostika va baholash</h1>
-              <p class="section-desc" data-i18n="diagnostics.subtitle">
-                O‘quvchilarning vizual-grafik tushunish darajasini tezkor tekshirish va metodik tahlil olish
-              </p>
-            </div>
-          </div>
-          <div class="diag-topic-select">
-            <label for="quizTopicSelect" data-i18n="diagnostics.selectTopicLabel">Test mavzusi</label>
-            <select id="quizTopicSelect" class="form-control">
-              <option value="all" data-i18n="diagnostics.topicAll">Barcha mavzular (Aralash)</option>
-              <option value="linear" data-i18n="diagnostics.topicLinear">7-sinf: Chiziqli funksiya y = kx + b</option>
-              <option value="functions" data-i18n="diagnostics.topicGeneral">Algebra va geometriya vizual asoslari</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="diag-layout">
-          <div class="panel-card quiz-card" id="quizContainer">
-            <!-- Rendered by JS -->
-          </div>
-          <div class="panel-card diag-sidebar" id="diagSidebar">
-            <!-- Rendered by JS: Progress, Bloom breakdown, Recent history -->
-          </div>
-        </div>
-      </section>
-
       <!-- KAASınaw -->
       <section id="section-constructor" class="view-section">
         <div id="sinaw-professional"></div>
@@ -875,7 +840,7 @@
             <button type="submit" class="btn btn-outline" data-i18n="deviceData.close">Jawıw</button>
           </div>
           <div data-device-data="ask" hidden>
-            <p data-i18n="deviceData.text">Oqıwshı atları, juwapları, KAABaha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.</p>
+            <p data-i18n="deviceData.text">Oqıwshı atları, juwapları, baha jurnalı hám KAAQural quralları saqlaǵan maǵlıwmat óshiriledi. Til hám tema ózgermeydi.</p>
             <label><input type="checkbox" id="deviceDataWork" /> <span data-i18n="deviceData.work">Meniń sabaqlarım, testlerim, doskalarım hám tapsırmalarım da óshirilsin</span></label>
             <p><strong data-i18n="deviceData.warning">Óshirilgen maǵlıwmattı qaytarıp bolmaydı.</strong></p>
             <div class="device-data-actions">
@@ -1175,30 +1140,6 @@
           notice.dataset.i18n = "sinawMvp.loadError";
           const language = window.TRANSLATIONS[document.documentElement.lang] || window.TRANSLATIONS.kaa;
           notice.textContent = language.sinawMvp.loadError;
-          notice.hidden = false;
-          console.error(error);
-        });
-      };
-      const observer = new MutationObserver(launch);
-      observer.observe(section, { attributes: true, attributeFilter: ["class"] });
-      launch();
-    }
-  </script>
-  <script type="module">
-    const notice = document.getElementById("baha-launch-notice");
-    if (location.protocol === "file:") {
-      notice.hidden = false;
-    } else {
-      const section = document.getElementById("section-diagnostics");
-      const launch = () => {
-        if (!section.classList.contains("active")) return;
-        observer.disconnect();
-        import("./modules/kaa-baha/professional.mjs").then(() => {
-          document.getElementById("baha-professional").hidden = false;
-        }).catch(error => {
-          notice.dataset.i18n = "bahaMvp.loadError";
-          const language = window.TRANSLATIONS[document.documentElement.lang] || window.TRANSLATIONS.kaa;
-          notice.textContent = language.bahaMvp.loadError;
           notice.hidden = false;
           console.error(error);
         });

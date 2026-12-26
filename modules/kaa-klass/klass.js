@@ -190,7 +190,7 @@
     const item = (view, label) => `<button type="button" data-act="nav" data-id="${view}"${
       here === view ? ' aria-current="page"' : ""}>${label}</button>`;
     const me = user();
-    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${item("enter", tx(enterTitle))}
+    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${isStudent() ? "" : item("journal", tx("navJournal"))}${item("enter", tx(enterTitle))}
       ${server ? `<span class="klass-nav-account">${item("account", me ? `${account.avatar(me.icon, 32)}<span>${esc(me.name)}</span>` : tx("signIn"))}</span>` : ""}</nav>`;
   }
 
@@ -226,6 +226,28 @@
         ${cards ? `<div class="klass-grid">${cards}</div>` : isTeacher() && !cloud.classes ? `<p class="klass-hint" role="status">${tx("loading")}</p>` : ui.showArchived ? empty(tx("archiveEmpty"), "") : empty(tx("noClasses"), tx(server && !user() ? "noClassesSignIn" : "noClassesText"))}
         ${!server || local.length ? `<p class="klass-hint">${tx("localNote")}</p>` : ""}</section>`;
   }
+
+  // The mark journal is shared with KAASınaw. Its element is kept between draws, with its drafts.
+  const journalRoot = document.createElement("div");
+  journalRoot.id = "klass-journal";
+  journalRoot.className = "baha-workspace";
+  let journal = null;
+  const journalView = () => `<div class="klass-title">${heading(tx("navJournal"), 1)}<p class="klass-meta">${tx("journalIntro")}</p></div><div data-journal></div>`;
+  async function showJournal() {
+    root.querySelector("[data-journal]").replaceWith(journalRoot);
+    if (journal) return journal.refresh();
+    const say = key => { journalRoot.innerHTML = `<p class="baha-note">${esc(window.TRANSLATIONS[lang()].bahaMvp[key])}</p>`; };
+    if (location.protocol === "file:") return say("localServer");
+    try {
+      const { mountGrading } = await import("../shared/grading/workspace.mjs");
+      journal ??= mountGrading(journalRoot, ["history", "quick", "written", "rubrics", "scales"]);
+    } catch (error) {
+      console.error(error);
+      say("loadError");
+    }
+  }
+  // The path, because the journal may have redrawn itself by the time the event arrives here.
+  const inJournal = event => event.composedPath().includes(journalRoot);
 
   function classForm(name, value, grade, title) {
     return `<form class="klass-card klass-form" data-form="${name}"><h2>${tx(title)}</h2><div class="klass-fields">
@@ -583,7 +605,7 @@
   function render(focus = false) {
     if (!root) return;
     if (ui.view === "my" && !isStudent()) ui.view = "enter";
-    if (ui.view === "classes" && isStudent()) ui.view = "my";
+    if (["classes", "journal"].includes(ui.view) && isStudent()) ui.view = "my";
     // A temporary password must be changed before anything else opens.
     if (user()?.mustChange && ["classes", "class", "wizard", "ready", "my"].includes(ui.view)) ui.view = "account";
     if (["class", "wizard", "ready"].includes(ui.view)) {
@@ -592,12 +614,13 @@
       else if (ui.view === "ready" && !item.tasks.some(found => found.id === ui.taskId)) ui.view = "class";
     }
     const view = { classes: classesView, class: classView, wizard: wizardView, ready: readyView, enter: enterView, task: taskView,
-      my: myView, join: joinView, account: account?.view }[ui.view];
+      journal: journalView, my: myView, join: joinView, account: account?.view }[ui.view];
     root.innerHTML = `${nav()}<p class="klass-notice${ui.noticeKind ? ` is-${ui.noticeKind}` : ""}" data-notice role="status"${ui.notice ? "" : " hidden"}>${ui.notice ? tx(ui.notice) : ""}</p>${view()}`;
     if (focus) root.querySelector("[data-heading]")?.focus({ preventScroll: true });
     renderReturnBar();
     drawn = JSON.stringify(cloud);
     if (ui.view === "account") void account.mounted(root);
+    if (ui.view === "journal") void showJournal();
   }
 
   /* ---------- Keeping up with the server ---------- */
@@ -1453,11 +1476,13 @@
       Promise.resolve().then(() => actions[act](act === "start-task" ? control : id)).catch(fail);
     });
     root.addEventListener("submit", event => {
+      if (inJournal(event)) return;
       event.preventDefault();
       Promise.resolve().then(() => forms[event.target.dataset.form](event.target)).catch(fail);
     });
-    root.addEventListener("input", onInput);
+    root.addEventListener("input", event => { if (!inJournal(event)) onInput(event); });
     root.addEventListener("change", event => {
+      if (inJournal(event)) return;
       const { name, value, dataset } = event.target;
       if (name === "profile") saveProfile();
       else if (name === "realName") saveRealName(dataset.id, value);

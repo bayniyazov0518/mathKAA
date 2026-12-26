@@ -1,7 +1,8 @@
-import { amount, displayText, evaluateRubric, gradeRows, points, record, stableId, text, validRubric, validScale, versioned } from "../shared/assessment/grading.mjs";
-import { resultFor, reviewAnswer } from "../shared/assessment/attempt.mjs";
-import { decodeRecordPackage, encodeRecordPackage, localRecordStore } from "../shared/assessment/storage.mjs";
+import { amount, displayText, evaluateRubric, gradeRows, points, record, stableId, text, validRubric, validScale, versioned } from "../assessment/grading.mjs";
+import { resultFor, reviewAnswer } from "../assessment/attempt.mjs";
+import { decodeRecordPackage, encodeRecordPackage, localRecordStore } from "../assessment/storage.mjs";
 
+// The KAABaha section is closed. Its key and file format stay, so saved journals still open.
 export const bahaKey = "mathkaa.kaabaha.v1";
 export const sampleScaleId = "baha-sample";
 const kind = "mathkaa-kaabaha";

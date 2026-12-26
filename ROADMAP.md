@@ -1,7 +1,7 @@
 # MathKAA Product Roadmap
 
 ## Phase A — Core Platform (Completed v3.0)
-- `KAAOray`, `KAASabaq`, `KAALab`, `KAADoska`, `KAABaha`, `KAASınaw`
+- `KAAOray`, `KAASabaq`, `KAALab`, `KAADoska`, `KAASınaw`
 - Three-language engine (`KAA` / `UZ` / `RU`), Light & Dark Mode, Module & Lab Registries
 
 ## Phase B — Authoring & Classroom Expansion

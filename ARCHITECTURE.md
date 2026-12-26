@@ -15,7 +15,7 @@ MathKAA uses a progressive modular vanilla ES6+ client-side architecture designe
   - `dashboard.js` (`window.MathKAADashboard`) — `KAAOray` Hero, exact `y = kx + b` showcase, live KPI counters & `localStorage` Recent Activity.
 - `locales/` — Interface text (`kaa.json`, `uz.json`, `ru.json`), the source of the generated `translations.js` (`window.TRANSLATIONS`).
 - `content/` — Puzzles, lab catalog and tool catalog as JSON. `scripts/build-content.mjs` checks `locales/` and `content/` and writes them into the scripts, because a page opened from disk (`file://`) cannot fetch JSON.
-- `modules/` — Dedicated per-module folders (`kaa-oray/`, `kaa-sabaq/`, `kaa-lab/` + `labs/`, `kaa-doska/`, `kaa-baha/`, `kaa-sinaw/`, plus planned `kaa-*` expansion folders), each containing `module.json`, `README.md`, and module-specific code/assets (`modules/kaa-sabaq/{generator.js,exporter.js,lessons/}`, `modules/kaa-lab/visual_labs.js`, `modules/kaa-doska/eboard.js`, `modules/kaa-sinaw/games/`).
+- `modules/` — Dedicated per-module folders (`kaa-oray/`, `kaa-sabaq/`, `kaa-lab/` + `labs/`, `kaa-doska/`, `kaa-sat/`, `kaa-sinaw/`, plus planned `kaa-*` expansion folders), each containing `module.json`, `README.md`, and module-specific code/assets (`modules/kaa-sabaq/{generator.js,exporter.js,lessons/}`, `modules/kaa-lab/visual_labs.js`, `modules/kaa-doska/eboard.js`, `modules/kaa-sinaw/games/`).
 - `assets/` — Static assets (`logos/MathKAA-logo.svg`, `icons/`, `images/`, `audio/`).
 - Core shared data & orchestrator: `data.js`, `math.js`, `translations.js`, `app.js`, `design-reference/`.
 

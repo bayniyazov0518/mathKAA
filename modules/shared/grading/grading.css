@@ -1,49 +1,26 @@
-#baha-professional {
+.baha-workspace.baha-workspace {
   --baha-accent: var(--emerald-700);
   --baha-surface: var(--bg-surface);
   --baha-border: var(--border-color);
   display: grid;
   gap: 1rem;
-  margin-block: 0 2rem;
+  margin: 0;
   min-width: 0;
   color: var(--text-main);
 }
-#baha-professional [hidden] { display: none; }
-#baha-professional :is(h1,h2,h3,p,dl,dd,ul) { margin: 0; }
-#baha-professional :is(h1,h2,h3) { color: var(--text-heading); line-height: 1.25; overflow-wrap: anywhere; }
-#baha-professional h2 { font-size: clamp(1.2rem, 1rem + .6vw, 1.65rem); }
-#baha-professional h3 { font-size: 1rem; }
-#baha-professional :is(button,select,input,textarea) { font: inherit; }
-#baha-professional :is(button,select,input,textarea):focus-visible,
-#baha-professional .baha-file:focus-within {
+.baha-workspace.baha-workspace [hidden] { display: none; }
+.baha-workspace.baha-workspace :is(h1,h2,h3,p,dl,dd,ul) { margin: 0; }
+.baha-workspace.baha-workspace :is(h1,h2,h3) { color: var(--text-heading); line-height: 1.25; overflow-wrap: anywhere; }
+.baha-workspace.baha-workspace h2 { font-size: clamp(1.2rem, 1rem + .6vw, 1.65rem); }
+.baha-workspace.baha-workspace h3 { font-size: 1rem; }
+.baha-workspace.baha-workspace :is(button,select,input,textarea) { font: inherit; }
+.baha-workspace.baha-workspace :is(button,select,input,textarea):focus-visible,
+.baha-workspace.baha-workspace .baha-file:focus-within {
   outline: 3px solid var(--blue-600);
   outline-offset: 2px;
 }
-#baha-professional [tabindex="-1"], #baha-legacy-diagnostics { scroll-margin-top: 9rem; }
-#baha-professional [tabindex="-1"]:focus { outline: none; }
-
-.baha-banner {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  min-width: 0;
-  padding: clamp(1.15rem, 3vw, 2.5rem);
-  color: #e3f7f4;
-  background: linear-gradient(110deg,#0f172a,#13484d);
-  border: 1px solid #315a5c;
-  border-inline-start: 5px solid #0d9488;
-  border-radius: var(--radius-lg);
-}
-#baha-professional .baha-banner h1 {
-  font-size: clamp(2rem,1.5rem + 2vw,3.15rem);
-  letter-spacing: -.035em;
-  color: #f8fafc;
-}
-.baha-banner p { margin-top: .45rem !important; line-height: 1.5; overflow-wrap: anywhere; }
-.baha-banner button { background: #ecfdf5; color: #134e4a; border-color: #e0f2ef; }
-.baha-banner button:hover { background: #d1fae5; }
+.baha-workspace.baha-workspace [tabindex="-1"] { scroll-margin-top: 9rem; }
+.baha-workspace.baha-workspace [tabindex="-1"]:focus { outline: none; }
 
 .baha-nav { display: flex; flex-wrap: wrap; gap: .4rem; }
 .baha-nav button,
@@ -147,6 +124,5 @@
 }
 @media (max-width: 480px) {
   .baha-columns { grid-template-columns: 1fr; }
-  .baha-banner { align-items: start; }
   .baha-nav button { padding-inline: .55rem; }
 }

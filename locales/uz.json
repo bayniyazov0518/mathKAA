@@ -14,7 +14,7 @@
     "lessons": "KAASabaq — Interaktiv darslar",
     "visuals": "KAALab — Virtual laboratoriyalar",
     "eboard": "KAADoska — Elektron doska",
-    "diagnostics": "KAABaha — Diagnostika va baholash",
+    "sat": "KAASat — SAT imtihoniga tayyorgarlik",
     "constructor": "KAASınaw — Amaliy sinovlar"
   },
   "theme": {
@@ -29,7 +29,6 @@
     "minutes": "daq",
     "openLesson": "Ssenariyni ochish",
     "openVisual": "Vizual muhitda ochish",
-    "startQuiz": "Diagnostikani boshlash",
     "deleteBtn": "O‘chirish",
     "closeBtn": "Yopish",
     "wordBtn": "Word (.doc) yuklash",
@@ -111,7 +110,7 @@
     "statLessons": "Interaktiv darslar",
     "statCustom": "Amaliy sinovlar",
     "statVisuals": "Virtual laboratoriyalar",
-    "statDiag": "Diagnostik topshiriqlar",
+    "statTools": "O‘qituvchi vositalari",
     "eboardBannerTitle": "🖥️ KAADoska — To‘liq ekranli elektron maktab doskasi",
     "eboardBannerDesc": "Dars davomida qalam, geometrik shakllar, funksiya grafigi, transportir va formulalar bilan bevosita ekranda chizing.",
     "eboardBannerBtn": "KAADoskani ochish",
@@ -439,40 +438,14 @@
       "missingFileToast": "Laboratoriya HTML fayli topilmadi."
     }
   },
-  "diagnostics": {
-    "title": "Diagnostika va baholash",
-    "subtitle": "O‘quvchilarning vizual-grafik tushunish darajasini tezkor tekshirish va metodik tahlil olish",
-    "selectTopicLabel": "Test mavzusi",
-    "topicAll": "Barcha mavzular (Aralash)",
-    "topicLinear": "7-sinf: Chiziqli funksiya y = kx + b",
-    "topicGeneral": "Algebra va geometriya vizual asoslari",
-    "questionLabel": "Savol",
-    "ofLabel": "/",
-    "checkBtn": "Javobni tekshirish",
-    "nextBtn": "Keyingi savol →",
-    "finishBtn": "Natijani yakunlash",
-    "restartBtn": "Testni qayta boshlash",
-    "correctMsg": "To‘g‘ri javob!",
-    "wrongMsg": "Noto‘g‘ri javob. Metodik izoh:",
-    "completedTitle": "Diagnostika yakunlandi",
-    "scoreText": "To‘g‘ri javoblar:",
-    "sidebarBloomTitle": "Kognitiv darajalar bo‘yicha tahlil (Blum)",
-    "sidebarHistoryTitle": "So‘nggi sinov natijalari",
-    "noHistory": "Hozircha saqlangan natija yo‘q.",
-    "bloomRemember": "Bilish",
-    "bloomApply": "Qo‘llash",
-    "bloomAnalyze": "Mulohaza / Tahlil"
-  },
   "bahaMvp": {
-    "title": "KAABaha",
-    "subtitle": "Ballarni hisoblang, ishlarni baholang va natijalarni saqlang.",
+    "title": "Baholar jurnali",
     "quick": "Tez baholash",
     "scales": "Baholash shkalalari",
     "rubrics": "Baholash mezonlari",
     "written": "Yozma ish",
-    "attempts": "KAASınaw natijalari",
-    "history": "Baholash tarixi",
-    "legacy": "Diagnostika",
+    "attempts": "Topshirilgan testlar",
+    "history": "Qo‘yilgan baholar",
     "maximum": "Maksimal ball",
     "earned": "Olingan ball",
     "missing": "Yetishmagan ball",
@@ -551,7 +524,7 @@
     "import": "JSON import qilish",
     "confirmImport": "Yangi yozuvlarni qo‘shasizmi? Saqlangan yozuvlar o‘zgarmaydi.",
     "imported": "Yangi yozuvlar qo‘shildi.",
-    "invalidImport": "Bu KAABaha fayli yaroqsiz yoki qo‘llanmaydi.",
+    "invalidImport": "Bu baholar jurnali fayli yaroqsiz yoki qo‘llanmaydi.",
     "storage": "Xotira mavjud emas. Sahifa yangilansa o‘zgarishlar yo‘qolishi mumkin.",
     "conflict": "Saqlangan ma’lumot boshqa sahifada o‘zgargan. O‘zgarishlar faqat joriy seansda qoladi.",
     "corrupt": "Saqlangan yozuvlar o‘qilmadi va o‘zgartirilmadi.",
@@ -703,7 +676,8 @@
     "practiceHint": "Mashq rejimida javobni topshirishdan oldin tekshirish mumkin.",
     "questionFormHint": "Ochiq javobga ball o‘qituvchi tekshirgach beriladi.",
     "unsaved": "Saqlanmagan o‘zgarishlardan voz kechasizmi?",
-    "alreadyImported": "Bu test saqlangan. Qayta qo‘shilmadi."
+    "alreadyImported": "Bu test saqlangan. Qayta qo‘shilmadi.",
+    "grading": "Tekshirish va baholash"
   },
   "constructor": {
     "title": "Amaliy Sinov",
@@ -1054,7 +1028,7 @@
   },
   "deviceData": {
     "button": "Mening ma’lumotlarim",
-    "text": "O‘quvchi ismlari, javoblari, KAABaha jurnali va KAAQural asboblari saqlagan ma’lumot o‘chiriladi. Til va mavzu o‘zgarmaydi.",
+    "text": "O‘quvchi ismlari, javoblari, baholar jurnali va KAAQural asboblari saqlagan ma’lumot o‘chiriladi. Til va mavzu o‘zgarmaydi.",
     "work": "Sinflarim (o‘quvchi ismlari bilan), darslarim, testlarim, doskalarim va topshiriqlarim ham o‘chirilsin",
     "warning": "O‘chirilgan ma’lumotni qaytarib bo‘lmaydi.",
     "cancel": "Bekor qilish",
@@ -1388,6 +1362,8 @@
     "copiesNote": "«Ochish» tugmasi o‘quvchining nusxasini ochadi. Natijalar o‘quv yili oxirigacha (1-avgust) saqlanadi.",
     "error_badSheet": "Ish varag‘i to‘liq emas. Mashqlarni tekshiring.",
     "error_alreadySent": "Bu ish topshirilgan.",
-    "error_notSentCopy": "O‘quvchi bu ishni hali topshirmagan."
+    "error_notSentCopy": "O‘quvchi bu ishni hali topshirmagan.",
+    "navJournal": "Baholar jurnali",
+    "journalIntro": "Baholar, yozma ishlar va mezonlar. Ular faqat shu brauzerda saqlanadi. KAASınaw testiga qo‘yilgan baho ham shu yerda ko‘rinadi."
   }
 }

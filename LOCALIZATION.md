@@ -7,7 +7,7 @@
 
 ## Brand & Orthography Rules
 
-1. **Brand names are invariant:** `MathKAA`, `KAAOray`, `KAASabaq`, `KAALab`, `KAADoska`, `KAABaha`, `KAASınaw` keep their exact `KAA*` prefix across all 3 languages.
+1. **Brand names are invariant:** `MathKAA`, `KAAOray`, `KAASabaq`, `KAALab`, `KAADoska`, `KAASat`, `KAASınaw` keep their exact `KAA*` prefix across all 3 languages.
 2. **Karakalpak alphabet integrity:** Always use proper Unicode letters:
    - `Á` (`\u00C1`), `á` (`\u00E1`)
    - `Ó` (`\u00D3`), `ó` (`\u00F3`)

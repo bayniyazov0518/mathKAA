@@ -80,21 +80,21 @@
       }
     },
     {
-      id: "diagnostics",
-      brandSuffix: "Baha",
-      brandName: "KAABaha",
+      id: "sat",
+      brandSuffix: "Sat",
+      brandName: "KAASat",
       group: "core",
-      status: "active",
-      route: "diagnostics",
-      icon: "diagnostics",
+      status: "soon",
+      route: "soon:sat",
+      icon: "sat",
       color: "#4F46E5",
-      permissions: ["student", "teacher", "admin"],
-      componentReference: "section-diagnostics",
-      version: "3.0.0",
+      permissions: ["student", "teacher"],
+      componentReference: null,
+      version: "planned",
       translations: {
-        kaa: { label: "Diagnostika hám bahalaw", desc: "Vizual testler, Blum dárejeleri hám nátiyjeler tariyxı" },
-        uz: { label: "Diagnostika va baholash", desc: "Vizual testlar, Blum darajalari va natijalar tarixi" },
-        ru: { label: "Диагностика и оценивание", desc: "Визуальные тесты, уровни Блума и история оценок" }
+        kaa: { label: "SAT imtixanına tayarlıq", desc: "SAT matematikası: temalar, shınıǵıwlar hám sınaw testleri" },
+        uz: { label: "SAT imtihoniga tayyorgarlik", desc: "SAT matematikasi: mavzular, mashqlar va sinov testlari" },
+        ru: { label: "Подготовка к SAT", desc: "Математика SAT: темы, упражнения и пробные тесты" }
       }
     },
     {
@@ -110,9 +110,9 @@
       componentReference: "section-constructor",
       version: "3.0.0",
       translations: {
-        kaa: { label: "Ámeliy sınawlar", desc: "Test dúziw, sorawlar banki hám nátiyjeler" },
-        uz: { label: "Amaliy sinovlar", desc: "Test tuzish, savollar banki va natijalar" },
-        ru: { label: "Практические задания", desc: "Создание тестов, банк вопросов и результаты" }
+        kaa: { label: "Ámeliy sınawlar", desc: "Test dúziw, sorawlar banki hám juwaplardı bahalaw" },
+        uz: { label: "Amaliy sinovlar", desc: "Test tuzish, savollar banki va javoblarni baholash" },
+        ru: { label: "Практические задания", desc: "Создание тестов, банк вопросов и проверка ответов" }
       }
     },
 
@@ -239,9 +239,9 @@
       componentReference: "section-live",
       version: "1.0.0",
       translations: {
-        kaa: { label: "Klass hám tapsırmalar", desc: "Klass ashıw, tapsırma beriw hám nátiyjelerdi belgilew" },
-        uz: { label: "Sinf va topshiriqlar", desc: "Sinf ochish, topshiriq berish va natijalarni belgilash" },
-        ru: { label: "Класс и задания", desc: "Создание классов, выдача заданий и отметка результатов" }
+        kaa: { label: "Klass hám tapsırmalar", desc: "Klass ashıw, tapsırma beriw hám baha jurnalı" },
+        uz: { label: "Sinf va topshiriqlar", desc: "Sinf ochish, topshiriq berish va baholar jurnali" },
+        ru: { label: "Класс и задания", desc: "Создание классов, выдача заданий и журнал оценок" }
       }
     },
     {
