@@ -7,10 +7,10 @@ MathKAA includes the open source components below. Their own licenses apply to t
 | Komponent | Litsenziya | Qay jerde |
 |---|---|---|
 | React, React DOM, Scheduler | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat |
-| KaTeX (kod hám shriftler) | MIT | KAAAqıl, KAATapsırma, KAAFormula; tiykarǵı bette [0.16.11](vendor/katex/LICENSE) |
+| KaTeX (kod hám shriftler) | MIT | KAAAqıl, KAATapsırma, KAAFormula, KAAJarat; tiykarǵı bette [0.16.11](vendor/katex/LICENSE) |
 | qrcode-generator 2.0.4 | MIT | KAAKlass úlken ekranı, [tolıq tekst](vendor/qrcode/LICENSE) |
 | Lucide | ISC, MIT (Feather) | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat |
-| Tailwind CSS | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula |
+| Tailwind CSS | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat |
 | PDF.js 6.5.438 | Apache-2.0 | KAADoska, [tolıq tekst](modules/kaa-doska/vendor/pdfjs/LICENSE) |
 
 PDF.js ishindegi shriftler, belgi kesteleri hám súwret dekoderleriniń litsenziyaları `modules/kaa-doska/vendor/pdfjs/` ishinde, óz fayllarınıń janında turadı. Google Fonts shriftleri Google serverinen júklenedi, bul repozitoriyde saqlanbaydı.
