@@ -1,6 +1,6 @@
 # MathKAA Shared AI Proxy (Cloudflare Worker)
 
-Bul Cloudflare Worker **MathKAA** platformasınıń eki bólimi — **KAATapsırma** hám **KAAAqıl** ushın ortaq AI proxy bolıp isleydi. GitHub Pages sıyaqlı statik xostingte `GEMINI_API_KEY` gildi brauzerge shıǵarılmay, qáwipsiz túrde Cloudflare serverinde saqlanadı.
+Bul Cloudflare Worker **MathKAA** platformasınıń úsh bólimi — **KAATapsırma**, **KAAAqıl** hám **KAAJarat** ushın ortaq AI proxy bolıp isleydi. GitHub Pages sıyaqlı statik xostingte `GEMINI_API_KEY` gildi brauzerge shıǵarılmay, qáwipsiz túrde Cloudflare serverinde saqlanadı.
 
 ## Qorǵanıw hám sheklewler
 - **GEMINI_API_KEY** tek Cloudflare Worker Secrets ishinde saqlanadı.
@@ -51,6 +51,12 @@ VITE_AI_PROXY_URL="https://mathkaa-ai-proxy.<sizdiń-subdomenińiz>.workers.dev"
 ```
 
 Bul ózgeriwshi bos qaldırılsa, KAATapsırma lokal `/api/worksheets/...` jolın qollanadı.
+
+---
+
+## KAAJarat bólimin baylanıstırıw
+
+KAAJarat `POST /api/jarat/generate-cards` jolın qollanadı (Worker 2.8 hám onnan joqarı). Adres jıynaw waqtında beriledi, `modules/kaa-jarat/README.md` faylındaǵı `Source build` bólimin qarań.
 
 ---
 

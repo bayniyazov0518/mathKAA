@@ -6,7 +6,7 @@
 
 ## Phase B — Authoring & Classroom Expansion
 - `KAATapsırma` — Interactive task builder with GeoGebra/KaTeX auto-validation
-- `KAAJarat` — Visual modular 45-minute lesson studio
+- `KAAJarat` — Printable handouts and cards for 40 topics (active since 2026-12-26)
 - `KAAQural` — Classroom timer, random picker & quick team generator
 
 ## Phase C — Engagement, Analytics & Library

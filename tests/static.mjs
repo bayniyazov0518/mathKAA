@@ -147,7 +147,7 @@ check('Static resources', () => {
 check('Module registry and manifests', () => {
   const modules = runtime('core/module-registry.js', 'ModuleRegistry').getAll();
   const manifests = matching(/^modules\/[^/]+\/module\.json$/);
-  const activeIds = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'constructor', 'ai', 'task', 'formula', 'life', 'live'];
+  const activeIds = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'constructor', 'ai', 'task', 'formula', 'life', 'live', 'studio'];
   assert.equal(new Set(modules.map(module => module.id)).size, modules.length, 'Duplicate module ID');
   assert.equal(new Set(modules.map(module => module.route)).size, modules.length, 'Duplicate module route');
   assert.equal(modules.length, manifests.length, 'Manifest count differs from registry');

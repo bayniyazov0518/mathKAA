@@ -1,11 +1,12 @@
 /**
  * MathKAA Shared AI Proxy — Cloudflare Worker
  *
- * Shared backend proxy for BOTH static GitHub Pages modules:
+ * Shared backend proxy for the static GitHub Pages modules:
  *   1. KAATapsırma  -> POST /api/worksheets/generate-custom
  *                   -> POST /api/worksheets/ai-problems
  *   2. KAAAqıl      -> POST /api/aqil/solve
- *   3. Health check -> GET  /health
+ *   3. KAAJarat    -> POST /api/jarat/generate-cards
+ *   4. Health check -> GET  /health
  *
  * Security controls:
  *   - GEMINI_API_KEY stored exclusively in Cloudflare Worker Secrets
@@ -938,6 +939,187 @@ async function handleAqilSolve(body, apiKey) {
   };
 }
 
+/* ============================================================================
+ * Route 4 (KAAJarat): POST /api/jarat/generate-cards
+ *   One printable set: { format, topic, grade, locale, count, extraNote } -> { deckPatch }
+ * ========================================================================== */
+const textObject = (...names) => ({
+  type: 'object',
+  properties: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+  required: names,
+});
+const listOf = (items) => ({ type: 'array', items });
+
+const JARAT_LABELS = {
+  kaa: { subtitle: (grade) => `${grade}-klass · KAAAqıl járdeminde tayarlanǵan`, card: (n) => `${n}-kartoshka` },
+  uz: { subtitle: (grade) => `${grade}-sinf · KAAAqıl yordamida tayyorlangan`, card: (n) => `${n}-kartochka` },
+  ru: { subtitle: (grade) => `${grade} класс · Подготовлено с KAAAqıl`, card: (n) => `Карточка ${n}` },
+};
+
+const PAIR_SCHEMA = listOf(textObject('prompt', 'promptLatex', 'answer', 'answerLatex'));
+const PAIR_TASK = (count) =>
+  `Create ${count} question and answer pairs. Put a pure expression or equation in promptLatex and leave prompt empty; put words in prompt. ` +
+  'Put the answer in answerLatex and leave answer empty, unless the answer is a word. Every answer must be different in value, not only in form (1/2 and 2/4 are the same answer).';
+
+const JARAT_FORMATS = {
+  matching: { key: 'pairs', schema: PAIR_SCHEMA, task: PAIR_TASK },
+  domino: { key: 'pairs', schema: PAIR_SCHEMA, task: PAIR_TASK },
+  exit_ticket: {
+    key: 'exitTicket',
+    schema: textObject('prompt1', 'formula1Latex', 'answer1Latex', 'prompt2', 'formula2Latex', 'answer2Latex'),
+    task: () => 'Create a 5-minute exit ticket: two short problems, the second a little harder, each with its exact answer.',
+  },
+  reference: {
+    key: 'reference',
+    schema: {
+      type: 'object',
+      properties: {
+        ...textObject('ruleTitle', 'ruleSummary', 'mainFormulaLatex', 'examplePrompt', 'exampleLatex').properties,
+        steps: listOf({ type: 'string' }),
+      },
+      required: ['ruleTitle', 'ruleSummary', 'mainFormulaLatex', 'steps', 'examplePrompt', 'exampleLatex'],
+    },
+    task: () =>
+      'Create a small notebook reference card: a rule title, a summary of 1-2 sentences, the main formula, 3 short steps without numbers, and one fully worked example in exampleLatex.',
+  },
+  error_spot: {
+    key: 'errorSpots',
+    schema: listOf(textObject('taskPrompt', 'wrongWorkLatex', 'correctExplanation', 'correctLatex')),
+    task: () =>
+      'Create 4 "find the mistake" cards. wrongWorkLatex shows a mistake students really make on this topic, and its result must really be wrong. correctExplanation says in one sentence what is wrong. correctLatex is the corrected work.',
+  },
+  tiered: {
+    key: 'tieredCards',
+    schema: listOf({
+      type: 'object',
+      properties: {
+        tier: { type: 'string', enum: ['A', 'B', 'C'] },
+        ...textObject('prompt', 'formulaLatex', 'hint', 'answer').properties,
+      },
+      required: ['tier', 'prompt', 'formulaLatex', 'hint', 'answer'],
+    }),
+    task: () =>
+      'Create 6 cards: two of tier A (easy, with a helpful hint that does not give the answer), two of tier B (grade level, empty hint) and two of tier C (challenging, empty hint). answer is LaTeX.',
+  },
+};
+
+async function handleJaratCards(body, apiKey) {
+  const topic = typeof body.topic === 'string' ? body.topic.trim().slice(0, 180) : '';
+  const format = Object.hasOwn(JARAT_FORMATS, body.format) ? JARAT_FORMATS[body.format] : null;
+  if (topic.length < 2 || !format) {
+    throw Object.assign(new Error('Topic and card format are required.'), { httpStatus: 400 });
+  }
+  const locale = Object.hasOwn(LANGUAGE_LABELS, body.locale) ? body.locale : 'kaa';
+  const grade = parsePositiveInt(body.grade, 7, 5, 11);
+  const count = parsePositiveInt(body.count, 6, 4, 10);
+  const extraNote = typeof body.extraNote === 'string' ? body.extraNote.trim().slice(0, 240) : '';
+
+  const parsed = await callGeminiJson({
+    apiKey,
+    systemInstruction: [
+      'You are a senior school mathematics teacher preparing printed classroom cards for the MathKAA platform.',
+      `Write ALL words strictly in ${LANGUAGE_LABELS[locale]}.`,
+      languageGuide(locale),
+      'Work out every problem twice, so that every answer is 100% mathematically exact.',
+      'Fields whose names end in Latex hold only valid KaTeX without $ signs and without words.',
+      'In all other fields write mathematics as plain text (2/9, 3 · 4, x², √5) without LaTeX commands.',
+      'Students see the prompt, its formula and the hint, so these must never contain the answer.',
+      'Keep every text short: it must fit on a small paper card.',
+    ]
+      .filter(Boolean)
+      .join(' '),
+    userPrompt: [
+      `Topic: ${topic}`,
+      `Grade: ${grade}.`,
+      // Two spare pairs, because repeated answers are removed below.
+      `Task: ${format.task(count + 2)}`,
+      extraNote ? `Teacher's wish: ${extraNote}` : '',
+      'Return strictly valid JSON matching the schema.',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    schema: { type: 'object', properties: { [format.key]: format.schema }, required: [format.key] },
+    timing: WORKSHEET_TIMING,
+  });
+
+  const words = (value) => plainMath(typeof value === 'string' ? value : '', locale).slice(0, 400);
+  const latex = (value) =>
+    (typeof value === 'string' ? value : '').trim().replace(/^\$+|\$+$/g, '').trim().slice(0, 400);
+  const raw = parsed?.[format.key];
+  const items = (Array.isArray(raw) ? raw : []).filter((item) => item && typeof item === 'object');
+  const labels = JARAT_LABELS[locale];
+  let content;
+
+  if (format.key === 'pairs') {
+    const answers = new Set();
+    content = items
+      .map((item) => ({
+        prompt: words(item.prompt),
+        promptLatex: hideAnswer(latex(item.promptLatex), latex(item.answerLatex)) || '',
+        answer: words(item.answer),
+        answerLatex: latex(item.answerLatex),
+      }))
+      .filter((pair) => {
+        // Two cards with one answer would make the set unsolvable.
+        const answer = (pair.answer + pair.answerLatex).replace(/\s+/g, '').toLowerCase();
+        if (!answer || !(pair.prompt || pair.promptLatex) || answers.has(answer)) return false;
+        return answers.add(answer);
+      })
+      .slice(0, count)
+      .map((pair, idx) => ({ id: `ai-p-${idx}`, ...pair }));
+    if (content.length < 4) content = null;
+  } else if (format.key === 'errorSpots') {
+    content = items
+      .map((item) => ({
+        taskPrompt: words(item.taskPrompt),
+        wrongWorkLatex: latex(item.wrongWorkLatex),
+        correctExplanation: words(item.correctExplanation),
+        correctLatex: latex(item.correctLatex),
+      }))
+      .filter((card) => card.wrongWorkLatex && card.correctLatex && card.wrongWorkLatex !== card.correctLatex)
+      .slice(0, 6)
+      .map((card, idx) => ({ id: `ai-es-${idx}`, title: labels.card(idx + 1), ...card }));
+  } else if (format.key === 'tieredCards') {
+    content = items
+      .map((item) => ({
+        tier: ['A', 'B', 'C'].includes(item.tier) ? item.tier : 'B',
+        prompt: words(item.prompt),
+        formulaLatex: hideAnswer(latex(item.formulaLatex), latex(item.answer)) || '',
+        hint: words(item.hint),
+        answer: latex(item.answer),
+      }))
+      .filter((card) => card.answer && (card.prompt || card.formulaLatex))
+      .sort((one, two) => one.tier.localeCompare(two.tier))
+      .slice(0, 6)
+      .map((card, idx) => ({ id: `ai-tr-${idx}`, ...card }));
+  } else if (format.key === 'exitTicket') {
+    const [answer1, answer2] = [latex(raw?.answer1Latex), latex(raw?.answer2Latex)];
+    if (answer1 && answer2) {
+      content = {
+        prompt1: words(raw.prompt1),
+        formula1Latex: hideAnswer(latex(raw.formula1Latex), answer1) || '',
+        prompt2: words(raw.prompt2),
+        formula2Latex: hideAnswer(latex(raw.formula2Latex), answer2) || '',
+        answerKey: `1) $${answer1}$   |   2) $${answer2}$`,
+      };
+    }
+  } else if (latex(raw?.mainFormulaLatex)) {
+    content = {
+      ruleTitle: words(raw.ruleTitle) || topic,
+      ruleSummary: words(raw.ruleSummary),
+      mainFormulaLatex: latex(raw.mainFormulaLatex),
+      steps: (Array.isArray(raw.steps) ? raw.steps : []).map(words).filter(Boolean).slice(0, 5),
+      examplePrompt: words(raw.examplePrompt),
+      exampleLatex: latex(raw.exampleLatex),
+    };
+  }
+
+  if (!content || content.length === 0) {
+    throw Object.assign(new Error('The model returned an incomplete card set.'), { httpStatus: 502 });
+  }
+  return { ok: true, deckPatch: { title: topic, subtitle: labels.subtitle(grade), [format.key]: content } };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -961,7 +1143,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.7',
+          version: '2.8',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
@@ -971,6 +1153,7 @@ export default {
             'POST /api/worksheets/generate-custom',
             'POST /api/worksheets/ai-problems',
             'POST /api/aqil/solve',
+            'POST /api/jarat/generate-cards',
           ],
         },
         200,
@@ -983,7 +1166,8 @@ export default {
       request.method === 'POST' &&
       (url.pathname === '/api/worksheets/ai-problems' ||
         url.pathname === '/api/worksheets/generate-custom' ||
-        url.pathname === '/api/aqil/solve');
+        url.pathname === '/api/aqil/solve' ||
+        url.pathname === '/api/jarat/generate-cards');
 
     if (!isSupportedPost) {
       return jsonResponse({ error: 'Not found.' }, 404, corsHeaders);
@@ -1043,6 +1227,11 @@ export default {
 
       if (url.pathname === '/api/aqil/solve') {
         const result = await handleAqilSolve(parsedReq.body, apiKey);
+        return jsonResponse(result, 200, responseHeaders);
+      }
+
+      if (url.pathname === '/api/jarat/generate-cards') {
+        const result = await handleJaratCards(parsedReq.body, apiKey);
         return jsonResponse(result, 200, responseHeaders);
       }
 

@@ -33,7 +33,7 @@ async function withWorker(statusFor, run, solution = SOLUTION) {
       method: 'POST',
       headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
       body: JSON.stringify({ problem: '2x + 5 = 17', locale, ...extra }),
-    }), { GEMINI_API_KEY: 'test' });
+    }), { GEMINI_API_KEY: 'test', RATE_LIMIT_PER_MIN: '50' });
     return { response, body: await response.json() };
   };
   try {
@@ -188,3 +188,53 @@ await withWorker(() => 200, async () => {
   assert.equal(await remaining('::ffff:192.0.2.1'), 58);
 });
 console.log('PASS AI proxy counts one IPv6 /64 network as one visitor');
+
+const pair = (promptLatex, answerLatex) => ({ prompt: '', promptLatex, answer: '', answerLatex });
+const CARDS = {
+  pairs: [pair('2 + 3 = 5', '5'), pair('$2x = 6$', 'x = 3'), pair('1 + 4', ' 5 '), pair('4 + 4', '8'), pair('9', ''), null, pair('3 \\cdot 3', '9')],
+  exitTicket: { prompt1: "Ten'lemeni sheshiń", formula1Latex: 'x + 1 = 3', answer1Latex: 'x = 2', prompt2: 'Esaplań', formula2Latex: '6 : 2 = 3', answer2Latex: '3' },
+  reference: { ruleTitle: 'Qaǵıyda', ruleSummary: 'Bólshek \\frac{1}{2} mánisi', mainFormulaLatex: 'S = ab', steps: ['a', 5, 'b'], examplePrompt: 'Mısal', exampleLatex: 'S = 6' },
+  errorSpots: [
+    { taskPrompt: 'Esaplań', wrongWorkLatex: '2^3 = 6', correctExplanation: 'Dáreje kóbeytiw emes.', correctLatex: '2^3 = 8' },
+    { taskPrompt: 'Esaplań', wrongWorkLatex: '1 + 1 = 2', correctExplanation: '-', correctLatex: '1 + 1 = 2' },
+  ],
+  tieredCards: [
+    { tier: 'C', prompt: 'c', formulaLatex: '', hint: '', answer: '3' }, { tier: 'A', prompt: 'a', formulaLatex: '2 + 2 = 4', hint: 'h', answer: '4' },
+    { tier: 'A', prompt: 'answer is missing', formulaLatex: '', hint: '', answer: '' },
+  ],
+};
+const cards = (format, extra = {}) => ['kaa', { topic: 'Teńlemeler', format, grade: 7, ...extra }, 'jarat/generate-cards'];
+await withWorker(() => 200, async ({ solve, called, sent }) => {
+  const patch = async format => (await solve(...cards(format))).body.deckPatch;
+  for (const format of ['matching', 'domino']) {
+    const { title, subtitle, pairs } = await patch(format);
+    assert.equal(title, 'Teńlemeler');
+    assert.equal(subtitle, '7-klass · KAAAqıl járdeminde tayarlanǵan');
+    // The repeated answer, the empty answer and the null are gone; the printed question has no answer in it.
+    assert.deepEqual(pairs.map(item => [item.promptLatex, item.answerLatex]),
+      [['2 + 3', '5'], ['2x = 6', 'x = 3'], ['4 + 4', '8'], ['3 \\cdot 3', '9']]);
+  }
+  const { exitTicket } = await patch('exit_ticket');
+  assert.equal(exitTicket.prompt1, 'Teńlemeni sheshiń');
+  assert.equal(exitTicket.formula2Latex, '6 : 2');
+  assert.equal(exitTicket.answerKey, '1) $x = 2$   |   2) $3$');
+  const { reference } = await patch('reference');
+  assert.equal(reference.ruleSummary, 'Bólshek 1/2 mánisi');
+  assert.deepEqual(reference.steps, ['a', 'b']);
+  assert.deepEqual((await patch('error_spot')).errorSpots.map(item => [item.title, item.correctLatex]), [['1-kartoshka', '2^3 = 8']]);
+  assert.deepEqual((await patch('tiered')).tieredCards.map(item => [item.tier, item.formulaLatex]), [['A', '2 + 2'], ['C', '']]);
+  assert.match(sent[0].systemInstruction.parts[0].text, /KARAKALPAK LANGUAGE RULES/);
+  const before = called.length;
+  for (const bad of [cards('constructor'), cards('other'), cards('domino', { topic: ' ' })]) {
+    assert.equal((await solve(...bad)).response.status, 400);
+  }
+  assert.equal(called.length, before, 'A bad request must not reach the model');
+}, CARDS);
+for (const empty of [{}, { pairs: 'x' }, { pairs: CARDS.pairs.slice(0, 3) }, null]) {
+  await withWorker(() => 200, async ({ solve }) => {
+    for (const format of ['matching', 'exit_ticket', 'reference', 'error_spot', 'tiered']) {
+      assert.equal((await solve(...cards(format))).response.status, 502);
+    }
+  }, empty);
+}
+console.log('PASS AI cards for KAAJarat: six formats, no repeated answers, bad input refused');
