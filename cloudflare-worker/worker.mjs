@@ -986,7 +986,7 @@ const JARAT_FORMATS = {
     key: 'errorSpots',
     schema: listOf(textObject('taskPrompt', 'wrongWorkLatex', 'correctExplanation', 'correctLatex')),
     task: () =>
-      'Create 4 "find the mistake" cards. wrongWorkLatex shows a mistake students really make on this topic, and its result must really be wrong. correctExplanation says in one sentence what is wrong. correctLatex is the corrected work.',
+      'Create 4 "find the mistake" cards. taskPrompt is a concrete exercise with numbers. wrongWorkLatex is a student\'s written calculation or equation with its wrong result, never a sentence (for example 20\\% \\cdot 50 = 1000), showing a mistake students really make. correctExplanation says in one sentence what is wrong. correctLatex is the corrected work.',
   },
   tiered: {
     key: 'tieredCards',
@@ -999,7 +999,7 @@ const JARAT_FORMATS = {
       required: ['tier', 'prompt', 'formulaLatex', 'hint', 'answer'],
     }),
     task: () =>
-      'Create 6 cards: two of tier A (easy, with a helpful hint that does not give the answer), two of tier B (grade level, empty hint) and two of tier C (challenging, empty hint). answer is LaTeX.',
+      'Create 6 cards: two of tier A (easy, with a helpful hint that does not give the answer), two of tier B (grade level, empty hint) and two of tier C (challenging, empty hint). formulaLatex holds only an expression or equation the student has to work on; if the prompt says everything, leave it empty and never put the solution formula there. answer is LaTeX.',
   },
 };
 
@@ -1021,7 +1021,7 @@ async function handleJaratCards(body, apiKey) {
       `Write ALL words strictly in ${LANGUAGE_LABELS[locale]}.`,
       languageGuide(locale),
       'Work out every problem twice, so that every answer is 100% mathematically exact.',
-      'Fields whose names end in Latex hold only valid KaTeX without $ signs and without words.',
+      'Fields whose names end in Latex hold only valid KaTeX without $ signs and without words; write \\log, \\sin and \\% with a backslash.',
       'In all other fields write mathematics as plain text (2/9, 3 · 4, x², √5) without LaTeX commands.',
       'Students see the prompt, its formula and the hint, so these must never contain the answer.',
       'Keep every text short: it must fit on a small paper card.',
@@ -1143,7 +1143,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.8',
+          version: '2.9',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),

@@ -1,11 +1,16 @@
 # Changelog
 
+## KAAJarat: AI cards after the first live test (2026-12-26)
+
+- A sentence in a formula field is shown as text with its spaces, `%` no longer cuts a formula off, and `log`, `sin` and the like are upright even without a backslash.
+- Worker 2.9 asks for written calculations in "find the error" cards and keeps the solution formula off A/B/C cards.
+
 ## KAAJarat: printable handouts and cards (2026-12-26)
 
 - KAAJarat is now an active section, built from its own repository into `modules/kaa-jarat/app/`. It makes matching cards, dominoes, exit tickets, reference cards, "find the error" cards and A/B/C levels for 40 topics of grades 5–11, without the internet.
 - A teacher can edit every card, add topics, print on A4 with the answers on a separate page, and save as Word or JSON.
 - Language and theme follow the platform. Sets and topics stay in this browser. "Meniń maǵlıwmatım" saves them to a file and deletes them only when the teacher's own work is ticked.
-- AI cards for any topic go through the shared Cloudflare Worker (version 2.8, `POST /api/jarat/generate-cards`), which has to be deployed separately. It drops cards with repeated or missing answers. Only the topic, grade, language and the teacher's wish are sent.
+- AI cards for any topic go through the shared Cloudflare Worker (version 2.8 or later, `POST /api/jarat/generate-cards`), which has to be deployed separately. It drops cards with repeated or missing answers. Only the topic, grade, language and the teacher's wish are sent.
 
 ## Mark journal linked to classes (2026-12-26)
 
