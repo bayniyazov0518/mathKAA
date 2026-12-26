@@ -239,15 +239,29 @@ for (const empty of [{}, { pairs: 'x' }, { pairs: CARDS.pairs.slice(0, 3) }, nul
   }, empty);
 }
 // The first answer is too short, the second one is good. A bare list is accepted as well.
-for (const answers of [[{ pairs: CARDS.pairs.slice(0, 2) }, CARDS], [CARDS.pairs], [[CARDS]]]) {
+for (const answers of [[{ pairs: CARDS.pairs.slice(0, 2) }, CARDS], [CARDS.pairs, CARDS], [[CARDS], {}], [CARDS, { pairs: 'x' }]]) {
   await withWorker((_, call) => { Object.assign(changing, { now: answers[Math.min(call, answers.length) - 1] }); return 200; }, async ({ solve, called }) => {
-    assert.equal((await solve(...cards('domino'))).body.deckPatch.pairs.length, 4);
+    assert.equal((await solve(...cards('domino', { count: 6 }))).body.deckPatch.pairs.length, 4);
     assert.equal(called.length, answers.length);
   }, changing);
 }
 await withFastClock(() => withWorker(() => 200, async ({ solve, called }) => {
   const { body } = await solve(...cards('domino'));
-  assert.match(body.error, /incomplete card set \(pairs: 1\)/);
+  assert.match(body.error, /incomplete card set \(pairs: \d\)/);
   assert.ok(called.length <= 2);
 }, { pairs: CARDS.pairs.slice(0, 1) }));
+// The second try only fills the gaps, x = 5 and 5 count as one answer, and a stray & is removed.
+await withWorker((_, call) => { changing.now = { pairs: call === 1 ? [pair('1 + & 4', '5'), pair('6', '6'), pair('7', '7')] : [pair('x = 5', 'x = 5'), pair('8', '8'), pair('9', '9')] }; return 200; }, async ({ solve, sent }) => {
+  const { pairs } = (await solve(...cards('domino', { count: 6 }))).body.deckPatch;
+  assert.deepEqual(pairs.map(item => item.answerLatex), ['5', '6', '7', '8', '9']);
+  assert.deepEqual(pairs.map(item => item.id), ['ai-p-0', 'ai-p-1', 'ai-p-2', 'ai-p-3', 'ai-p-4']);
+  assert.equal(pairs[0].promptLatex, '1 + 4');
+  assert.match(sent[1].contents[0].parts[0].text, /already taken, use others: 5; 6; 7$/);
+  assert.deepEqual(sent[0].generationConfig.responseSchema.propertyOrdering, ['answerPlan', 'pairs']);
+}, changing);
+// A full first answer is not asked for twice.
+await withWorker(() => 200, async ({ solve, called }) => {
+  await solve(...cards('domino', { count: 5 }));
+  assert.equal(called.length, 1);
+}, CARDS);
 console.log('PASS AI cards for KAAJarat: six formats, no repeated answers, bad input refused');

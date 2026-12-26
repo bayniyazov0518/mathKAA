@@ -3,7 +3,7 @@
 ## KAAJarat: AI cards after the first live test (2026-12-26)
 
 - A sentence in a formula field is shown as text with its spaces, `%` no longer cuts a formula off, and `log`, `sin` and the like are upright even without a backslash.
-- Worker 2.10 tries once more when the model returns too few cards, asks for written calculations in "find the error" cards and keeps the solution formula off A/B/C cards.
+- Worker 2.11 has the model choose different answers first, tries once more when too few cards come back, asks for written calculations in "find the error" cards and keeps the solution formula off A/B/C cards.
 
 ## KAAJarat: printable handouts and cards (2026-12-26)
 
