@@ -65,6 +65,7 @@ const KAA_TERMS = [
   'rectangle = tuwrı tórtmúyeshlik', 'angle = múyesh', 'side = tárep', 'circle line = sheńber', 'disk = dóńgelek',
   'perimeter = perimetr', 'area = maydan', 'volume = kólem', 'hypotenuse = gipotenuza', 'leg = katet',
   'to simplify = ápiwayılastırıw', 'to reduce = qısqartıw', 'to check = tekseriw', 'step = qádem',
+  'Solve! = Sheshiń', 'Calculate! = Esaplań', 'Find! = Tabıń', 'Compare! = Salıstırıń',
 ];
 
 const KAA_MODEL_SENTENCES = [
@@ -957,13 +958,15 @@ const JARAT_LABELS = {
 };
 
 const PAIR_SCHEMA = listOf(textObject('prompt', 'promptLatex', 'answer', 'answerLatex'));
+// Without a plan the model gives several questions the same answer (x = 3 again and again).
 const PAIR_TASK = (count) =>
-  `Create ${count} question and answer pairs. Put a pure expression or equation in promptLatex and leave prompt empty; put words in prompt. ` +
+  `First fill answerPlan with ${count} answers that suit the topic and are all different in value. ` +
+  `Then write one question for each of them, in that order, varying the numbers and the kind of question. Create ${count} question and answer pairs. Put a pure expression or equation in promptLatex and leave prompt empty; put words in prompt. ` +
   'Put the answer in answerLatex and leave answer empty, unless the answer is a word. Every answer must be different in value, not only in form (1/2 and 2/4 are the same answer).';
 
 const JARAT_FORMATS = {
-  matching: { key: 'pairs', schema: PAIR_SCHEMA, task: PAIR_TASK },
-  domino: { key: 'pairs', schema: PAIR_SCHEMA, task: PAIR_TASK },
+  matching: { key: 'pairs', schema: PAIR_SCHEMA, task: PAIR_TASK, plan: true },
+  domino: { key: 'pairs', schema: PAIR_SCHEMA, task: PAIR_TASK, plan: true },
   exit_ticket: {
     key: 'exitTicket',
     schema: textObject('prompt1', 'formula1Latex', 'answer1Latex', 'prompt2', 'formula2Latex', 'answer2Latex'),
@@ -1026,6 +1029,7 @@ async function handleJaratCards(body, apiKey) {
       'Fields whose names end in Latex hold only valid KaTeX without $ signs and without words; write \\log, \\sin and \\% with a backslash.',
       'In all other fields write mathematics as plain text (2/9, 3 · 4, x², √5) without LaTeX commands.',
       'Students see the prompt, its formula and the hint, so these must never contain the answer.',
+      'Address the student with a short command, such as "solve" or "calculate".',
       'Keep every text short: it must fit on a small paper card.',
     ]
       .filter(Boolean)
@@ -1040,28 +1044,51 @@ async function handleJaratCards(body, apiKey) {
     ]
       .filter(Boolean)
       .join('\n'),
-    schema: { type: 'object', properties: { [format.key]: format.schema }, required: [format.key] },
+    schema: {
+      type: 'object',
+      properties: {
+        ...(format.plan ? { answerPlan: listOf({ type: 'string' }) } : {}),
+        [format.key]: format.schema,
+      },
+      required: [...(format.plan ? ['answerPlan'] : []), format.key],
+      ...(format.plan ? { propertyOrdering: ['answerPlan', format.key] } : {}),
+    },
   };
 
   // Now and then the model returns too few usable cards. One more try usually helps, if there is time for it.
   const startedAt = Date.now();
   let received = 0;
+  let best = null;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const totalMs = WORKSHEET_TIMING.totalMs - (Date.now() - startedAt);
     if (attempt > 0 && totalMs < JARAT_RETRY_MIN_MS) break;
-    const parsed = await callGeminiJson({ ...request, timing: { ...WORKSHEET_TIMING, totalMs } });
-    // Some models leave out the outer object or wrap it in a list.
-    const raw =
-      parsed?.[format.key] ?? (Array.isArray(parsed) ? (parsed[0]?.[format.key] ?? parsed) : parsed);
-    const content = jaratContent({ key: format.key, raw, locale, count, topic });
-    if (content) {
-      return {
-        ok: true,
-        deckPatch: { title: topic, subtitle: JARAT_LABELS[locale].subtitle(grade), [format.key]: content },
-      };
+    let parsed;
+    try {
+      const used = format.plan && best ? best.map((pair) => pair.answer || pair.answerLatex) : [];
+      const userPrompt = used.length
+        ? `${request.userPrompt}\nThese answers are already taken, use others: ${used.join('; ')}`
+        : request.userPrompt;
+      parsed = await callGeminiJson({ ...request, userPrompt, timing: { ...WORKSHEET_TIMING, totalMs } });
+    } catch (err) {
+      if (best) break;
+      throw err;
     }
+    // Some models leave out the outer object or wrap it in a list.
+    let raw =
+      parsed?.[format.key] ?? (Array.isArray(parsed) ? (parsed[0]?.[format.key] ?? parsed) : parsed);
+    // Pairs of the first try are kept, and the second one fills the gaps.
+    if (format.plan && Array.isArray(raw)) raw = [...(best || []), ...raw];
+    const content = jaratContent({ key: format.key, raw, locale, count, topic });
+    if (content) best = content;
+    if (content && !(format.plan && content.length < count * 0.75)) break;
     received = Array.isArray(raw) ? raw.length : 0;
     console.warn(`Incomplete ${format.key}: ${JSON.stringify(parsed)?.slice(0, 600)}`);
+  }
+  if (best && !(format.plan && best.length < 4)) {
+    return {
+      ok: true,
+      deckPatch: { title: topic, subtitle: JARAT_LABELS[locale].subtitle(grade), [format.key]: best },
+    };
   }
   throw Object.assign(new Error(`The model returned an incomplete card set (${format.key}: ${received}).`), {
     httpStatus: 502,
@@ -1072,8 +1099,11 @@ async function handleJaratCards(body, apiKey) {
 /** Checked cards in the shape KAAJarat uses, or null when too little of the answer is usable. */
 function jaratContent({ key, raw, locale, count, topic }) {
   const words = (value) => plainMath(typeof value === 'string' ? value : '', locale).slice(0, 400);
-  const latex = (value) =>
-    (typeof value === 'string' ? value : '').trim().replace(/^\$+|\$+$/g, '').trim().slice(0, 400);
+  const latex = (value) => {
+    const text = (typeof value === 'string' ? value : '').trim().replace(/^\$+|\$+$/g, '').trim().slice(0, 400);
+    // An alignment mark outside a table breaks the whole formula.
+    return text.includes('\\begin') ? text : text.replace(/(?<!\\)&\s*/g, '');
+  };
   const items = (Array.isArray(raw) ? raw : []).filter((item) => item && typeof item === 'object');
   const labels = JARAT_LABELS[locale];
   let content = null;
@@ -1089,13 +1119,12 @@ function jaratContent({ key, raw, locale, count, topic }) {
       }))
       .filter((pair) => {
         // Two cards with one answer would make the set unsolvable.
-        const answer = (pair.answer + pair.answerLatex).replace(/\s+/g, '').toLowerCase();
+        const answer = (pair.answer + pair.answerLatex).replace(/\s+/g, '').toLowerCase().replace(/^[a-z]=/, '');
         if (!answer || !(pair.prompt || pair.promptLatex) || answers.has(answer)) return false;
         return answers.add(answer);
       })
       .slice(0, count)
       .map((pair, idx) => ({ id: `ai-p-${idx}`, ...pair }));
-    if (content.length < 4) content = null;
   } else if (key === 'errorSpots') {
     content = items
       .map((item) => ({
@@ -1168,7 +1197,7 @@ export default {
         {
           ok: true,
           service: 'mathkaa-ai-proxy',
-          version: '2.10',
+          version: '2.11',
           storage: env?.RATE_LIMIT_KV ? 'cloudflare-kv' : 'cache-fallback',
           limits: {
             perMinute: parsePositiveInt(env?.RATE_LIMIT_PER_MIN, 8, 1, 120),
