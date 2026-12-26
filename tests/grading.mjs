@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { resultFor, saveAnswer, startAttempt, submitAttempt } from "../modules/shared/assessment/attempt.mjs";
 import { assessmentStorageKey } from "../modules/shared/assessment/storage.mjs";
 import {
-  applyReviews, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
+  applyReviews, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, fiveScale, gradeAttempt, gradebookStore,
   importGradebook, mergeGradebooks, rubricIsValid, scoreEntry, validEntry, validGradebook
 } from "../modules/shared/grading/gradebook.mjs";
 
@@ -196,4 +196,13 @@ test("the class page averages each student and each work, skips missing work and
   assert.deepEqual(page.rows.map(item => [item.name, item.average]), [["Dina", 50], ["Aybek", 85], ["New", null], ["Left", 40]]);
   assert.deepEqual(page.rows[1].cells.map(cell => cell.grade), ["A", "B"]);
   assert.equal(page.rows[0].cells[1], null);
+});
+
+test("the five-mark scale follows clause 187 of the school regulation at every boundary", () => {
+  const five = fiveScale("5");
+  const marks = [[100, "5"], [86, "5"], [85.5, "5"], [85.4, "4"], [85, "4"], [66, "4"], [65, "3"], [30, "3"], [29, "2"], [0, "2"]];
+  for (const [points, mark] of marks) assert.equal(scoreEntry(quick(points, 100, five)).grade, mark, String(points));
+  // A built-in scale cannot be saved over; the sample can be the default.
+  assert.equal(validGradebook({ ...emptyGradebook(), scales: [five] }), false);
+  assert.equal(validGradebook({ ...emptyGradebook(), preferences: { defaultScaleId: "baha-sample" } }), true);
 });

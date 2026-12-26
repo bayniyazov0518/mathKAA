@@ -232,15 +232,15 @@
   journalRoot.id = "klass-journal";
   journalRoot.className = "baha-workspace";
   let journal = null;
-  let journalClass = null; // The class to open the journal at.
+  let journalStart = null; // What to do with the journal once it is open.
   const journalView = () => `<div class="klass-title">${heading(tx("navJournal"), 1)}<p class="klass-meta">${tx("journalIntro")}</p></div><div data-journal></div>`;
   async function showJournal() {
     root.querySelector("[data-journal]").replaceWith(journalRoot);
     const open = () => {
-      if (journalClass) journal.openGroup(journalClass);
-      journalClass = null;
+      journalStart?.(journal);
+      journalStart = null;
     };
-    if (journal) return journalClass ? open() : journal.refresh();
+    if (journal) return journalStart ? open() : journal.refresh();
     const say = key => { journalRoot.innerHTML = `<p class="baha-note">${esc(window.TRANSLATIONS[lang()].bahaMvp[key])}</p>`; };
     if (location.protocol === "file:") return say("localServer");
     try {
@@ -318,7 +318,7 @@
         `<option value="${esc(found.id)}"${found.id === entry.id ? " selected" : ""}>${esc(titleOf(found))} (${esc(deadline(found.day))})</option>`).join("")}</select></label>
       <p class="klass-summary" data-summary role="status">${esc(summary(item, entry))}</p>
       <table class="klass-table"><thead><tr><th scope="col">${tx("student")}</th><th scope="col">${tx("done")}</th><th scope="col">${tx("score")}</th></tr></thead>
-      <tbody>${rows}</tbody></table><p class="klass-hint">${tx("resultsNote")}</p></section>`;
+      <tbody>${rows}</tbody></table><div class="klass-actions">${button(tx("toJournal"), "to-journal")}</div><p class="klass-hint">${tx("resultsNote")} ${tx("toJournalNote")}</p></section>`;
   }
 
   function summary(item, entry) {
@@ -402,10 +402,10 @@
         row.copy ? button(tx("open"), "copy-open", { id: row.who.slice(2), kind: row.review ? "btn-primary" : "btn-outline", extra: ` aria-label="${tx("open")}: ${esc(row.name)}"` }) : ""}
       ${row.member ? "" : `<button type="button" class="klass-icon-button" data-act="delete-result" data-id="${esc(row.who)}" aria-label="${tx("remove")}: ${esc(row.name)}">✕</button>`}</span></td></tr>`;
     return `<section class="klass-card">${choose}<div class="klass-head"><p class="klass-summary" data-summary role="status">${esc(sheetSummary(item, rows))}</p>
-      ${rows.length ? button(tx("toExcel"), "export-sheet") : ""}</div>${hardQuestions(rows)}
+      ${rows.length ? `<div class="klass-actions">${button(tx("toJournal"), "to-journal")}${button(tx("toExcel"), "export-sheet")}</div>` : ""}</div>${hardQuestions(rows)}
       ${rows.length ? `<table class="klass-table klass-sheet"><thead><tr><th scope="col">${tx("student")}</th><th scope="col">${tx("done")}</th><th scope="col">${tx("score")}</th><th scope="col"><span class="klass-sr">${tx("answers")}</span></th></tr></thead>
       <tbody>${rows.map(line).join("")}</tbody></table>` : empty(tx("noResults"), tx("noResultsText"))}
-      <p class="klass-hint">${tx(entry.type === "sheet" ? "copiesNote" : "sheetNote")}</p></section>${answersCard(rows)}${sheets.copyCard(entry.id, rows)}`;
+      <p class="klass-hint">${tx(entry.type === "sheet" ? "copiesNote" : "sheetNote")} ${rows.length ? tx("toJournalNote") : ""}</p></section>${answersCard(rows)}${sheets.copyCard(entry.id, rows)}`;
   }
   function answersCard(rows) {
     if (!ui.answers) return "";
@@ -1204,7 +1204,21 @@
       show("class", { classId: id, tab: "tasks", resultTask: null, names: "", answers: null });
     },
     "class-journal": () => {
-      journalClass = ui.classId;
+      const id = ui.classId;
+      journalStart = page => page.openGroup(id);
+      show("journal");
+    },
+    // The scores shown for a task go to the mark journal, for the members of the class only.
+    "to-journal": () => {
+      const item = currentClass();
+      const entry = item.tasks.find(found => found.id === ui.resultTask);
+      const scored = item.remote
+        ? sheetRows(item, entry).filter(row => row.member).map(row => ({ id: row.who.slice(2), name: row.realName || row.name, score: row.score }))
+        : item.students.map(student => ({ id: student.id, name: student.name, score: entry.marks[student.id]?.score ?? null }));
+      const rows = scored.filter(row => row.score !== null).map(({ id, name, score }) => ({ id, name, percent: Math.round(score) }));
+      if (!rows.length) return notify("journalNoScores", "error");
+      const work = { id: `task-${entry.id}`, title: titleOf(entry).slice(0, 200), group: { id: String(item.id), name: item.name }, rows };
+      journalStart = page => page.addWork(work);
       show("journal");
     },
     "class-page": () => show("class", { tab: "tasks", wizard: null }),

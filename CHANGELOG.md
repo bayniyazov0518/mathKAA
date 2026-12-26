@@ -5,6 +5,8 @@
 - A mark can name a class and a student from KAAKlass: quick marks, written work, criteria, and tests graded in KAASınaw. Once a class is chosen, a student is needed too.
 - New "Klassqa baha" tab: one piece of work, one maximum, and a score for each student of the class.
 - Choosing a class in the journal shows its page: students, works, grades and averages, with a download for Excel. The class page has a button to it.
+- "Baha jurnalına ótkiziw" in a class's results moves a task's scores to the journal. Doing it again brings in newer scores.
+- The default scale is now the five-mark one from the school regulation (No. 2117, clause 187): 86–100, 66–85, 30–65, 0–29. The A–D sample stays, and marks already saved keep their scale.
 - A saved mark can be deleted. Marks keep the names of the class and the student, so they stay readable after either is removed. Older marks without a class are kept as they were.
 - Real names stay in the teacher's browser. Nothing in the journal is sent to a server.
 

@@ -200,6 +200,12 @@ const run = async width => {
   await act(teacher, "nav", "classes").click();
   await act(teacher, "open-class").first().click();
   await teacher.click('.klass-tabs [data-id="results"]');
+  await act(teacher, "to-journal").click();
+  await teacher.waitForSelector('.baha-sheet td:has-text("65%")');
+  assert.match(await teacher.locator(".baha-sheet tbody").innerText(), /Bayniyazov A\./);
+  await act(teacher, "nav", "classes").click();
+  await act(teacher, "open-class").first().click();
+  await teacher.click('.klass-tabs [data-id="results"]');
   await teacher.waitForSelector(".klass-sheet");
 
   // Every language and the dark theme, with the open page kept.

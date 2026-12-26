@@ -103,7 +103,7 @@ async function quickAndScales(page) {
   await submit(page,"quick","calculate").focus();
   await page.keyboard.press("Enter");
   await has(workspace(page).locator(".baha-totals"),/89[,.]5/);
-  assert.equal(await workspace(page).locator(".baha-totals dd").last().textContent(),"B");
+  assert.equal(await workspace(page).locator(".baha-totals dt",{ hasText:/^Baha$/ }).locator("xpath=following-sibling::dd").textContent(),"5");
 
   await nav(page,"scales").click();
   await action(page,"new-scale").click();
@@ -420,7 +420,7 @@ async function classJournal() {
       const downloading = page.waitForEvent("download");
       await action(page,"export-sheet").click();
       const table = await readFile(await (await downloading).path(),"utf8");
-      assert.match(table,/"Aybek";"90";"A";"80";"B";"85"/);
+      assert.match(table,/"Aybek";"90";"5";"80";"4";"85"/);
       assert.match(table,/"'=Dina"/);
 
       // Editing the work changes one mark and keeps the rest; another class stays apart.
@@ -432,6 +432,28 @@ async function classJournal() {
       assert.equal(await sheet.locator("thead th").count(),4);
       await workspace(page).locator('[name="journalGroup"]').selectOption("class-b");
       await has(workspace(page),"Ele bahalaw");
+
+      // Scores given for a task go to the journal, and again when they change.
+      await page.evaluate(() => {
+        const data = JSON.parse(localStorage.getItem("mathkaa.kaaklass.v1"));
+        data.classes[1].tasks.push({ id:"t1",type:"lab",ref:"LAB-001",title:"Lab",day:null,attempts:0,createdAt:1,data:null,marks:{} });
+        localStorage.setItem("mathkaa.kaaklass.v1",JSON.stringify(data));
+      });
+      const klassPage = page.locator("#kaaklass");
+      for (const [score,mark] of [["70","4"],["92","5"]]) {
+        await klassPage.locator('[data-act="nav"][data-id="classes"]').click();
+        await klassPage.locator('[data-act="open-class"][data-id="class-b"]').click();
+        await klassPage.locator('[data-act="tab"][data-id="results"]').click();
+        if (score === "70") {
+          await klassPage.locator('[data-act="to-journal"]').click();
+          await has(klassPage.locator("[data-notice]"),"keminde bir");
+        }
+        await klassPage.locator('[data-mark="score"]').fill(score);
+        await klassPage.locator('[data-act="to-journal"]').click();
+        await has(line("Marat"),score + "%");
+        await has(line("Marat").locator("button"),mark);
+        assert.equal(await sheet.locator("thead th").count(),3);
+      }
 
       // Marks outlive the class, and one can be removed.
       await page.evaluate(() => localStorage.setItem("mathkaa.kaaklass.v1",'{"version":1,"classes":[]}'));

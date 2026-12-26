@@ -21,6 +21,7 @@ jobs:
       - run: node tests/lab-002.mjs
       - run: node tests/labs-003-005.mjs
       - run: node tests/klass-server.mjs
+      - run: node --test tests/assessment.mjs tests/grading.mjs
 
   browser:
     name: Browser smoke tests
@@ -65,3 +66,5 @@ jobs:
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
       - run: npx --no-install playwright install --with-deps chromium
       - run: node tests/kaaklass-server-browser.mjs
+      - run: node tests/grading-browser.mjs
+      - run: node tests/kaasinaw-browser.mjs

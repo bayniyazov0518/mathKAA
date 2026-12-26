@@ -560,7 +560,9 @@ window.TRANSLATIONS = {
       "invalidClassWork": "Jumıs atın hám maksimal balldı jazıń. Keminde bir oqıwshınıń ballı bolıwı hám hár ball 0 menen maksimum arasında bolıwı kerek.",
       "classesFailed": "Klasslar dizimi serverden alınbadı. Internetti tekserip, betti qayta ashıń.",
       "toExcel": "Excel ushın júklep alıw",
-      "class": "Klassqa baha"
+      "class": "Klassqa baha",
+      "five": "5 ballıq (mektep nızamı)",
+      "fiveHelp": "Mektepte bahalaw nızamınıń (№ 2117) 187-bánti boyınsha: 86–100 — 5, 66–85 — 4, 30–65 — 3, 0–29 — 2. Bólshek payız eń jaqın pútin sanǵa dóńgeleklenedi."
     },
     "sinawMvp": {
       "title": "KAASınaw",
@@ -1385,7 +1387,10 @@ window.TRANSLATIONS = {
       "error_alreadySent": "Bul jumıs tapsırılǵan.",
       "error_notSentCopy": "Oqıwshı bul jumıstı ele tapsırmadı.",
       "navJournal": "Baha jurnalı",
-      "journalIntro": "Bahalar, jazba jumıslar hám kriteriyler. Olar tek usı brauzerde saqlanadı. KAASınaw testine qoyılǵan baha da usı jerde kórinedi."
+      "journalIntro": "Bahalar, jazba jumıslar hám kriteriyler. Olar tek usı brauzerde saqlanadı. KAASınaw testine qoyılǵan baha da usı jerde kórinedi.",
+      "toJournal": "Baha jurnalına ótkiziw",
+      "toJournalNote": "Ballar 100 ballıq jumıs bolıp jurnalǵa ótedi. Keyin ózgerse, qayta ótkiziń.",
+      "journalNoScores": "Jurnalǵa ótkiziw ushın keminde bir oqıwshınıń ballı bolıwı kerek."
     }
   },
   "uz": {
@@ -1948,7 +1953,9 @@ window.TRANSLATIONS = {
       "invalidClassWork": "Ish nomini va maksimal ballni yozing. Kamida bitta o‘quvchining bali bo‘lishi va har bir ball 0 bilan maksimum orasida bo‘lishi kerak.",
       "classesFailed": "Sinflar ro‘yxati serverdan olinmadi. Internetni tekshirib, sahifani qayta oching.",
       "toExcel": "Excel uchun yuklab olish",
-      "class": "Sinfga baho"
+      "class": "Sinfga baho",
+      "five": "5 ballik (maktab nizomi)",
+      "fiveHelp": "Maktabda baholash nizomining (№ 2117) 187-bandi bo‘yicha: 86–100 — 5, 66–85 — 4, 30–65 — 3, 0–29 — 2. Kasrli foiz eng yaqin butun songa yaxlitlanadi."
     },
     "sinawMvp": {
       "title": "KAASınaw",
@@ -2773,7 +2780,10 @@ window.TRANSLATIONS = {
       "error_alreadySent": "Bu ish topshirilgan.",
       "error_notSentCopy": "O‘quvchi bu ishni hali topshirmagan.",
       "navJournal": "Baholar jurnali",
-      "journalIntro": "Baholar, yozma ishlar va mezonlar. Ular faqat shu brauzerda saqlanadi. KAASınaw testiga qo‘yilgan baho ham shu yerda ko‘rinadi."
+      "journalIntro": "Baholar, yozma ishlar va mezonlar. Ular faqat shu brauzerda saqlanadi. KAASınaw testiga qo‘yilgan baho ham shu yerda ko‘rinadi.",
+      "toJournal": "Baholar jurnaliga o‘tkazish",
+      "toJournalNote": "Ballar 100 ballik ish sifatida jurnalga o‘tadi. Keyin o‘zgarsa, qayta o‘tkazing.",
+      "journalNoScores": "Jurnalga o‘tkazish uchun kamida bitta o‘quvchining bali bo‘lishi kerak."
     }
   },
   "ru": {
@@ -3336,7 +3346,9 @@ window.TRANSLATIONS = {
       "invalidClassWork": "Укажите название работы и максимальный балл. Нужен балл хотя бы одного ученика, и каждый балл должен быть от 0 до максимума.",
       "classesFailed": "Не удалось получить список классов с сервера. Проверьте интернет и откройте страницу снова.",
       "toExcel": "Скачать для Excel",
-      "class": "Оценки классу"
+      "class": "Оценки классу",
+      "five": "5-балльная (школьное положение)",
+      "fiveHelp": "По пункту 187 положения об оценивании в школе (№ 2117): 86–100 — 5, 66–85 — 4, 30–65 — 3, 0–29 — 2. Дробный процент округляется до ближайшего целого."
     },
     "sinawMvp": {
       "title": "KAASınaw",
@@ -4161,7 +4173,10 @@ window.TRANSLATIONS = {
       "error_alreadySent": "Эта работа уже сдана.",
       "error_notSentCopy": "Ученик ещё не сдал эту работу.",
       "navJournal": "Журнал оценок",
-      "journalIntro": "Оценки, письменные работы и критерии. Они хранятся только в этом браузере. Оценка за тест KAASınaw тоже появляется здесь."
+      "journalIntro": "Оценки, письменные работы и критерии. Они хранятся только в этом браузере. Оценка за тест KAASınaw тоже появляется здесь.",
+      "toJournal": "Перенести в журнал оценок",
+      "toJournalNote": "Баллы попадут в журнал как работа на 100 баллов. Если они изменятся, перенесите снова.",
+      "journalNoScores": "Для переноса в журнал нужен балл хотя бы одного ученика."
     }
   }
 };

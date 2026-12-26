@@ -3,7 +3,7 @@ import { resultFor } from "../assessment/attempt.mjs";
 import { validScale } from "../assessment/grading.mjs";
 import { assessmentStorageKey, assessmentStore } from "../assessment/storage.mjs";
 import {
-  applyReviews, attemptGradeIdentity, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, gradeAttempt, gradebookStore,
+  applyReviews, attemptGradeIdentity, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, fiveScale, fiveScaleId, gradeAttempt, gradebookStore,
   importGradebook, mergeGradebooks, rubricIsValid, sampleScaleId, scoreEntry, validEntry, validGradebook
 } from "./gradebook.mjs";
 import { gradebookViews } from "./views.mjs";
@@ -42,11 +42,12 @@ export function mountGrading(container, tabs) {
   let journalGroup = "";
   let classWork = newClassWork();
   const quick = { title: "", maximum: "", earned: "", scaleId: null, groupId: "", studentId: "" };
-  const defaultScale = () => gradebook.preferences.defaultScaleId ?? sampleScaleId;
+  const defaultScale = () => gradebook.preferences.defaultScaleId ?? fiveScaleId;
   const t = (key, vars = {}) => window.TRANSLATIONS[lang].bahaMvp[key].replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
   const local = value => typeof value === "string" ? value : value?.[lang] ?? "";
-  const sample = () => exampleScale(Object.fromEntries(["kaa","uz","ru"].map(key => [key, window.TRANSLATIONS[key].bahaMvp.sample])));
-  const choices = () => [sample(), ...gradebook.scales];
+  const inAll = name => Object.fromEntries(["kaa","uz","ru"].map(key => [key, window.TRANSLATIONS[key].bahaMvp[name]]));
+  const sample = () => exampleScale(inAll("sample"));
+  const choices = () => [fiveScale(inAll("five")), sample(), ...gradebook.scales];
   const formats = Object.fromEntries(["kaa","uz","ru"].map(key => [key, {
     num: new Intl.NumberFormat(key === "kaa" ? "uz" : key, { maximumFractionDigits: 6 }),
     date: new Intl.DateTimeFormat(key === "kaa" ? "uz" : key, { dateStyle: "short", timeStyle: "short" }),
@@ -599,7 +600,7 @@ export function mountGrading(container, tabs) {
         case "cancel-scale": scaleDraft = null; show("scales"); break;
         case "default-scale":
           show("scales", saveData({ ...gradebook,
-            preferences: { defaultScaleId: key === sampleScaleId ? null : key } }) ? "saved" : "memory");
+            preferences: { defaultScaleId: key === fiveScaleId ? null : key } }) ? "saved" : "memory");
           break;
         case "delete-scale": remove("scales", key); break;
         case "add-threshold": {
@@ -675,6 +676,21 @@ export function mountGrading(container, tabs) {
   return {
     refresh() {
       render();
+      loadPeople();
+    },
+    // Results of a KAAKlass task become class work in the journal. Doing it again brings in newer
+    // scores and keeps marks the teacher wrote for students without a result.
+    addWork({ id: workId, title, group, rows }) {
+      const old = gradebook.history.find(item => item.id === workId);
+      const fresh = rows.map(({ id, name, percent }) => ({ id, title: name, maximum: 100, earned: percent, feedback: "" }));
+      const entry = {
+        version: 1, id: workId, savedAt: old?.savedAt ?? Date.now(), method: "class", title, group,
+        scale: old?.scale ?? choices().find(scale => scale.id === defaultScale()),
+        rows: [...fresh, ...(old?.rows ?? []).filter(row => row.maximum === 100 && !fresh.some(item => item.id === row.id))]
+      };
+      const status = !validEntry(entry) ? "invalidClassWork" : writeRecord("history", entry) ? "saved" : "memory";
+      journalGroup = group.id;
+      show("history", status);
       loadPeople();
     },
     openGroup(groupId) {

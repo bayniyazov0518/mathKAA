@@ -5,6 +5,8 @@ import { decodeRecordPackage, encodeRecordPackage, localRecordStore } from "../a
 // The KAABaha section is closed. Its key and file format stay, so saved journals still open.
 export const bahaKey = "mathkaa.kaabaha.v1";
 export const sampleScaleId = "baha-sample";
+export const fiveScaleId = "baha-five";
+export const builtInScales = [fiveScaleId, sampleScaleId];
 const kind = "mathkaa-kaabaha";
 const note = value => typeof value === "string" && value.length <= 4000;
 const timestamp = value => Number.isSafeInteger(value) && value >= 0 && value <= 8640000000000000;
@@ -21,6 +23,15 @@ const owned = entry => (entry.group === undefined || person(entry.group)) &&
 function collection(items, check, max = 1000) {
   return Array.isArray(items) && items.length <= max && Array.from(items).every(check) &&
     new Set(items.map(item => item.id)).size === items.length;
+}
+
+// How Uzbek schools turn 100 points into a mark: regulation No. 2117, clause 187
+// (https://lex.uz/docs/1650580, read 2026-12-26). It gives whole points and says nothing of
+// rounding, so "nearest" is our choice.
+export function fiveScale(title) {
+  return { version: 1, id: fiveScaleId, title, rounding: "nearest", thresholds: [
+    { min: 86, grade: "5" }, { min: 66, grade: "4" }, { min: 30, grade: "3" }, { min: 0, grade: "2" }
+  ] };
 }
 
 export function exampleScale(title) {
@@ -59,9 +70,9 @@ export function validEntry(entry) {
 }
 
 export function validGradebook(data) {
-  return record(data) && data.version === 1 && collection(data.scales, scale => validScale(scale) && scale.id !== sampleScaleId) &&
+  return record(data) && data.version === 1 && collection(data.scales, scale => validScale(scale) && !builtInScales.includes(scale.id)) &&
     collection(data.rubrics, rubricTemplate) && collection(data.history, validEntry) && record(data.preferences) &&
-    (data.preferences.defaultScaleId === null ||
+    (data.preferences.defaultScaleId === null || data.preferences.defaultScaleId === sampleScaleId ||
       data.scales.some(scale => scale.id === data.preferences.defaultScaleId));
 }
 

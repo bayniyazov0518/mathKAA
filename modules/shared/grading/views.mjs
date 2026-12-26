@@ -1,7 +1,7 @@
 import { escapeHtml as esc, imageHtml, mathText } from "../assessment/presentation.mjs";
 import { resultFor } from "../assessment/attempt.mjs";
 import { gradeRows } from "../assessment/grading.mjs";
-import { sampleScaleId, scoreEntry } from "./gradebook.mjs";
+import { builtInScales, fiveScaleId, scoreEntry } from "./gradebook.mjs";
 
 export function gradebookViews(t, local, number, date) {
   const label = (key, vars) => esc(t(key, vars));
@@ -64,9 +64,10 @@ export function gradebookViews(t, local, number, date) {
       `<li><strong>${plain(item.title)}</strong> ${plain(item.feedback)}</li>`).join("")}</ul></div>`;
   }
 
+  const helpOf = scale => scale.id === fiveScaleId ? "fiveHelp" : "sampleHelp";
   function scaleDetails(scale) {
     return `<aside class="baha-scale-details"><h3>${plain(scale.title)}</h3>
-      ${scale.id === sampleScaleId ? blank("sampleHelp") : ""}
+      ${builtInScales.includes(scale.id) ? blank(helpOf(scale)) : ""}
       <dl>${scale.thresholds.map(row => `<div><dt>≥ ${esc(number(row.min))}%</dt><dd>${plain(row.grade)}</dd></div>`).join("")}</dl>
       <p class="baha-muted">${label("rounding")} · ${label(scale.rounding)}</p></aside>`;
   }
@@ -112,12 +113,12 @@ export function gradebookViews(t, local, number, date) {
       <div class="baha-list">${items.map(scale => {
         const current = scale.id === defaultScale;
         const info = `<p class="baha-muted">${esc(scale.thresholds.map(item => local(item.grade) + " ≥ " + number(item.min) + "%").join(" · "))}</p>
-          ${scale.id === sampleScaleId ? note(t("sampleHelp")) : ""}${current ? `<span class="baha-tag">${label("default")}</span>` : ""}`;
+          ${builtInScales.includes(scale.id) ? note(t(helpOf(scale))) : ""}${current ? `<span class="baha-tag">${label("default")}</span>` : ""}`;
         return row(plain(scale.title), info, actions(
-          scale.id === sampleScaleId ? "" : button("edit", "edit-scale", scale.id),
+          builtInScales.includes(scale.id) ? "" : button("edit", "edit-scale", scale.id),
           button("duplicate", "duplicate-scale", scale.id),
           current ? "" : button("makeDefault", "default-scale", scale.id),
-          scale.id === sampleScaleId ? "" : button("remove", "delete-scale", scale.id, "danger")
+          builtInScales.includes(scale.id) ? "" : button("remove", "delete-scale", scale.id, "danger")
         ));
       }).join("")}</div>`);
   }
