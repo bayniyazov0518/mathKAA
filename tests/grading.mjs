@@ -4,7 +4,7 @@ import { resultFor, saveAnswer, startAttempt, submitAttempt } from "../modules/s
 import { assessmentStorageKey } from "../modules/shared/assessment/storage.mjs";
 import {
   applyReviews, bahaKey, classSheet, emptyGradebook, exampleScale, exportGradebook, fiveScale, gradeAttempt, gradebookStore,
-  importGradebook, mergeGradebooks, quarterSheet, rubricIsValid, scoreEntry, termAt, validEntry, validGradebook
+  importGradebook, mergeGradebooks, rubricIsValid, scoreEntry, validEntry, validGradebook
 } from "../modules/shared/grading/gradebook.mjs";
 
 const scale = { ...exampleScale("Class scale"), id: "class-scale" };
@@ -205,46 +205,4 @@ test("the five-mark scale follows clause 187 of the school regulation at every b
   // A built-in scale cannot be saved over; the sample can be the default.
   assert.equal(validGradebook({ ...emptyGradebook(), scales: [five] }), false);
   assert.equal(validGradebook({ ...emptyGradebook(), preferences: { defaultScaleId: "baha-sample" } }), true);
-});
-
-test("a quarter mark is 10 formative + 50 BSB + 40 CHSB points and needs all of them", () => {
-  const at = (month, day = 10, year = 2026) => new Date(year, month - 1, day).getTime();
-  const five = fiveScale("5");
-  const done = (id, part, maximum, scores, more = {}) => ({ ...work, id, savedAt: at(11), quarter: { term: 2, part },
-    rows: Object.entries(scores).map(([student, earned]) => row(student, student, earned, maximum)), ...more });
-  const history = [
-    done("f1", "formative", 10, { s1: 8, s2: 10, s3: 6 }), done("f2", "formative", 5, { s1: 5, s2: 5 }),
-    done("b1", "bsb", 20, { s1: 16, s2: 20, s3: 10 }), done("b2", "bsb", 30, { s1: 24, s2: 30 }),
-    done("c1", "chsb", 40, { s1: 33, s2: 40, s3: 20 }),
-    // None of these count: no part, another quarter, another class, another school year.
-    done("x1", "bsb", 20, { s1: 0 }, { quarter: undefined }), done("x2", "bsb", 20, { s1: 0 }, { quarter: { term: 1, part: "bsb" } }),
-    done("x3", "bsb", 20, { s1: 0 }, { group: { id: "class-8b", name: "8-B" } }), done("x4", "bsb", 20, { s1: 0 }, { savedAt: at(11, 10, 2025) })
-  ];
-  assert.equal(history.filter(entry => entry.quarter).every(validEntry), true);
-  const { year, rows } = quarterSheet(history, group.id, 2, [{ id: "s1", name: "Aybek" }, { id: "s4", name: "New" }], five);
-  const [aybek, fresh, best, third] = rows;
-  assert.equal(year, 2026);
-  // Aybek: (80% + 100%) / 2 of 10 = 9; (16 + 24) / 50 of 50 = 40; 33 / 40 of 40 = 33.
-  assert.deepEqual([aybek.name, aybek.parts.formative.points, aybek.parts.bsb.points, aybek.parts.chsb.points, aybek.total, aybek.grade], ["Aybek", 9, 40, 33, 82, "4"]);
-  assert.deepEqual([best.total, best.grade], [100, "5"]);
-  assert.deepEqual([third.total, third.grade, third.missing, third.parts.bsb.count, third.parts.bsb.needed], [null, null, ["bsb"], 1, 2]);
-  assert.deepEqual(fresh.missing, ["formative", "bsb", "chsb"]);
-  // January to July belongs to the school year that began in September.
-  const spring = quarterSheet([...history, done("s", "chsb", 40, { s1: 40 }, { savedAt: at(2, 1, 2027), quarter: { term: 3, part: "chsb" } })], group.id, 2, [], five);
-  assert.equal(spring.rows.find(item => item.id === "s1").total, 82);
-  // 7.5 + 50 + 28 = 85.5, which the scale rounds to 86.
-  const edge = quarterSheet([done("f", "formative", 4, { s1: 3 }), done("b", "bsb", 3, { s1: 3 }), done("c", "chsb", 10, { s1: 7 })], group.id, 2, [], five).rows[0];
-  assert.deepEqual([edge.total, edge.grade], [85.5, "5"]);
-  assert.deepEqual([9, 10, 11, 12, 1, 3, 4, 5].map(month => termAt(at(month))), [1, 1, 2, 2, 3, 3, 4, 4]);
-});
-
-test("only a class mark can count towards a quarter, and only with a known part", () => {
-  const quarter = { term: 2, part: "bsb" };
-  assert.equal(validEntry({ ...work, quarter }), true);
-  for (const wrong of [null, {}, { term: 5, part: "bsb" }, { term: "2", part: "bsb" }, { term: 2, part: "constructor" }, { term: 2 }]) {
-    assert.equal(validEntry({ ...work, quarter: wrong }), false);
-  }
-  assert.equal(validEntry({ ...quick(4, 5), quarter }), false);
-  const data = { ...emptyGradebook(), history: [{ ...work, quarter }] };
-  assert.deepEqual(importGradebook(exportGradebook(data)), data);
 });

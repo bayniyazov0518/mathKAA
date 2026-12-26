@@ -20,14 +20,6 @@ const person = value => record(value) && stableId(value.id) && text(value.name);
 const owned = entry => (entry.group === undefined || person(entry.group)) &&
   (entry.student === undefined || person(entry.student) && entry.group !== undefined);
 
-// How a quarter's 100 points are made up: regulation No. 2117, clause 186
-// (https://lex.uz/docs/7362905, read 2026-12-26).
-export const quarterParts = { formative: 10, bsb: 50, chsb: 40 };
-export const terms = [1, 2, 3, 4];
-// What a class mark counts towards. Marks without it are left out of the quarter mark.
-const counted = entry => entry.quarter === undefined || record(entry.quarter) && entry.group !== undefined &&
-  terms.includes(entry.quarter.term) && Object.hasOwn(quarterParts, entry.quarter.part);
-
 function collection(items, check, max = 1000) {
   return Array.isArray(items) && items.length <= max && Array.from(items).every(check) &&
     new Set(items.map(item => item.id)).size === items.length;
@@ -58,7 +50,7 @@ export function scoreEntry(entry) {
 }
 
 export function validEntry(entry) {
-  if (!versioned(entry) || !timestamp(entry.savedAt) || !displayText(entry.title) || !validScale(entry.scale) || !owned(entry) || !counted(entry)) return false;
+  if (!versioned(entry) || !timestamp(entry.savedAt) || !displayText(entry.title) || !validScale(entry.scale) || !owned(entry)) return false;
   if (entry.method === "rubric") {
     if (!rubricTemplate(entry.rubric) || !record(entry.selections)) return false;
   } else if (["quick", "written", "attempt", "class"].includes(entry.method)) {
@@ -92,23 +84,17 @@ export const gradebookStore = getter => localRecordStore(getter, bahaKey, {
 
 const dayOf = time => new Date(time).toDateString();
 
-// The marks of one record: whose they are and the score.
-function marksOf(entry) {
-  if (entry.method === "class") return entry.rows.map(row => [{ id: row.id, name: row.title }, gradeRows([row], entry.scale)]);
-  return entry.student ? [[entry.student, scoreEntry(entry)]] : [];
-}
-
 // The journal page of one class: a line for each student, a column for each piece of work.
 // Marks given one by one on the same day for work with the same title share a column.
 export function classSheet(history, groupId, roster = []) {
   const people = new Map(roster.map(item => [item.id, item.name]));
   const columns = new Map();
   for (const entry of history.filter(item => item.group?.id === groupId).sort((a, b) => a.savedAt - b.savedAt)) {
-    const marks = marksOf(entry);
-    const { term, part } = entry.quarter ?? {};
-    const key = entry.method === "class" ? entry.id : JSON.stringify([dayOf(entry.savedAt), entry.title, term, part]);
+    const marks = entry.method === "class" ? entry.rows.map(row => [{ id: row.id, name: row.title }, gradeRows([row], entry.scale)])
+      : entry.student ? [[entry.student, scoreEntry(entry)]] : [];
+    const key = entry.method === "class" ? entry.id : JSON.stringify([dayOf(entry.savedAt), entry.title]);
     if (!marks.length) continue;
-    if (!columns.has(key)) columns.set(key, { title: entry.title, savedAt: entry.savedAt, quarter: entry.quarter, cells: new Map() });
+    if (!columns.has(key)) columns.set(key, { title: entry.title, savedAt: entry.savedAt, cells: new Map() });
     for (const [student, { percent, grade }] of marks) {
       if (!people.has(student.id)) people.set(student.id, student.name);
       columns.get(key).cells.set(student.id, { entryId: entry.id, percent, grade });
@@ -123,48 +109,6 @@ export function classSheet(history, groupId, roster = []) {
       return { id, name, cells, average: mean(cells.filter(Boolean).map(cell => cell.percent)) };
     })
   };
-}
-
-// The quarter that is most likely meant on a given day. The teacher can choose another one.
-export function termAt(time) {
-  const month = new Date(time).getMonth() + 1;
-  return month >= 9 ? (month <= 10 ? 1 : 2) : month <= 3 ? 3 : 4;
-}
-const schoolYear = time => new Date(time).getFullYear() - (new Date(time).getMonth() < 7 ? 1 : 0);
-
-// The quarter marks of one class. Formative: the mean of all marks (clause 181). The regulation does
-// not say how several BSB are joined, so their points are added up and divided by the sum of the
-// maximums. A student who lacks a BSB or CHSB that classmates have gets no total: a guess would be wrong.
-export function quarterSheet(history, groupId, term, roster, scale) {
-  const marked = history.filter(entry => entry.group?.id === groupId && entry.quarter);
-  // The same class can go on for years; only the latest school year is shown.
-  const year = marked.length ? Math.max(...marked.map(entry => schoolYear(entry.savedAt))) : null;
-  const people = new Map(roster.map(item => [item.id, { ...item, formative: [], bsb: [], chsb: [] }]));
-  for (const entry of marked) {
-    if (entry.quarter.term !== term || schoolYear(entry.savedAt) !== year) continue;
-    for (const [{ id, name }, score] of marksOf(entry)) {
-      if (!people.has(id)) people.set(id, { id, name, formative: [], bsb: [], chsb: [] });
-      people.get(id)[entry.quarter.part].push(score);
-    }
-  }
-  const sum = (list, key) => list.reduce((total, item) => total + item[key], 0);
-  const clean = value => Number(value.toFixed(6)); // 85.49999999999999 is 85.5
-  const names = Object.keys(quarterParts);
-  const needed = Object.fromEntries(names.map(part => [part, Math.max(0, ...[...people.values()].map(item => item[part].length))]));
-  const rows = [...people.values()].map(({ id, name, ...marks }) => {
-    const parts = Object.fromEntries(names.map(part => {
-      const list = marks[part];
-      const missing = part === "formative" ? !list.length : !list.length || list.length < needed[part];
-      const share = part === "formative" ? sum(list, "percent") / list.length / 100 : sum(list, "earned") / sum(list, "maximum");
-      return [part, { count: list.length, needed: needed[part], earned: sum(list, "earned"), maximum: sum(list, "maximum"),
-        points: missing ? null : clean(quarterParts[part] * share) }];
-    }));
-    const missing = names.filter(part => parts[part].points === null);
-    const total = missing.length ? null : clean(sum(Object.values(parts), "points"));
-    return { id, name, parts, missing, total,
-      grade: total === null ? null : gradeRows([{ earned: Math.min(total, 100), maximum: 100 }], scale).grade };
-  });
-  return { year, rows };
 }
 
 export const attemptGradeIdentity = entry =>
