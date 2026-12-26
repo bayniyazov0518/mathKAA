@@ -35,14 +35,14 @@ function serve(req, res) {
   send().catch(error => res.writeHead(error.code === 'ENOENT' ? 404 : 500).end());
 }
 
-async function goToModule(page, id) {
+async function goToModule(page, id, view = id) {
   const nav = page.locator('[data-mod-nav="' + id + '"]');
   if (await page.locator('#btnMobileMenu').isVisible()
       && !(await page.locator('body').evaluate(body => body.classList.contains('drawer-open')))) {
     await page.locator('#btnMobileMenu').click();
   }
   await nav.click();
-  await page.locator('#section-' + id + '.active').waitFor();
+  await page.locator('#section-' + view + '.active').waitFor();
 }
 
 async function runScenarios(browser, origin, width) {
@@ -69,10 +69,9 @@ async function runScenarios(browser, origin, width) {
       await goToModule(page, 'constructor');
       await page.locator('#sinaw-professional [data-action="new-test"]').waitFor();
       assert.equal(await page.locator('#section-constructor #practiceGamesGrid').count(), 0);
-      await goToModule(page, 'play');
-      const text = await page.evaluate(() => [window.APP_DATA.games.length, TRANSLATIONS.kaa.constructor.games.emptyText]);
-      assert.equal(await page.locator('#practiceGamesGrid [data-play-game]').count(), text[0]);
-      if (!text[0]) assert.equal((await page.locator('#practiceGamesGrid').innerText()).trim(), text[1]);
+      // KAAOyın is "soon": without saved games it shows the placeholder.
+      await goToModule(page, 'play', 'soon');
+      assert.ok((await page.locator('#soonModuleTitle').textContent()).includes('Oyın'));
     }],
     ['Clearing device data removes names and results, and own work only when asked', async page => {
       const markup = '<img src="x" onerror="window.injected = true">';

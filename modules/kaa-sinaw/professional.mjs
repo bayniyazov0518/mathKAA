@@ -309,7 +309,22 @@ function mount(container) {
     show(attempt.submittedAt === null ? "attempt" : "result");
   }
 
+  // A test from a KAAKlass server code has no real answers here, so a score counted in this
+  // browser would be wrong. The attempt goes to KAAKlass, and the server grades it.
+  const isServerTest = attempt => attempt.assessment.id.startsWith("klass-server-");
+  function removeAttempt(attempt) {
+    data = { ...data, attempts: data.attempts.filter(item => item.id !== attempt.id) };
+    write();
+  }
+
   function finish(attempt, timedOut = false) {
+    if (isServerTest(attempt)) {
+      const submitted = submitAttempt(attempt, clock(attempt));
+      window.KAAKlass.submitTest(submitted);
+      removeAttempt(attempt);
+      show("overview");
+      return;
+    }
     persist("attempts", submitAttempt(attempt, clock(attempt)));
     show("result", timedOut ? "timeUp" : "");
   }
@@ -668,9 +683,14 @@ function mount(container) {
 
   return {
     // KAAKlass opens a test that came in a task link. The attempt keeps its own copy of the test.
-    startShared(test) {
+    // `fresh` drops unfinished work that somebody else left on this computer.
+    startShared(test, { fresh = false } = {}) {
       if (!exitEditor("overview")) return false;
-      const running = data.attempts.find(item => item.assessment.id === test.id && item.submittedAt === null);
+      let running = data.attempts.find(item => item.assessment.id === test.id && item.submittedAt === null);
+      if (running && fresh) {
+        removeAttempt(running);
+        running = null;
+      }
       if (running) openAttempt(running);
       else begin(test);
       return view === "attempt" || view === "result";

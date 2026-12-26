@@ -1,5 +1,16 @@
 # Changelog
 
+## KAAKlass, stage 2: the server (2026-12-24)
+
+- New folder `klass-server/`: a Cloudflare Worker with a D1 database for accounts, classes, tasks and results. The same file runs on one computer with `node klass-server/dev.mjs`, without Cloudflare or installed packages. Until an address is set in `core/klass-server-config.js`, the site works as in stage 1.
+- A teacher signs in with Google. A student signs up with a profile name, an icon, a password and a reminder word, or uses Google. Nothing needs an account except opening a class, joining one, or seeing results on another device.
+- Students join a class by code or link after the teacher accepts them. Two equal profile names do not fit in one class. Real names stay in the teacher's browser.
+- Every task, tests included, gets a 6-character code; files and tests no longer have to fit in a link. Anyone with the code starts at once, with or without an account.
+- Results arrive by themselves. Tests are graded on the server, and the student's copy has no answers. Without internet, answers wait in the browser and are sent later.
+- The teacher sees each answer, the questions most often missed, can change a score, and downloads a table for Excel. Results are kept until 1 August.
+- KAASınaw hands a finished server test to KAAKlass instead of scoring it, because the copy has no real answers.
+- A saved work file never contains the sign-in. Short messages are readable in the dark theme.
+
 ## Files in KAAKlass tasks (2026-12-23)
 
 - A teacher can add up to five files to a task by link: Google Drive, Telegram, Yandex Disk, OneDrive, Dropbox or YouTube. Other addresses are refused, both when giving a task and when opening one. Files themselves are not stored, because there is no server.

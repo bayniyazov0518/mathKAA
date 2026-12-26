@@ -1,0 +1,22 @@
+name = "mathkaa-klass"
+main = "worker.mjs"
+compatibility_date = "2025-05-01"
+
+[vars]
+# Exact addresses of the site, comma-separated. Never use *.
+ALLOWED_ORIGINS = "https://bayniyazov0518.github.io"
+# The OAuth client ID is public by design; it is not a secret.
+GOOGLE_CLIENT_ID = ""
+
+# Secrets, set with `npx wrangler secret put NAME` and never written here:
+#   PEPPER      random text, at least 32 characters
+#   ADMIN_SUBS  Google account numbers of the administrators, comma-separated
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mathkaa-klass"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Every day at 03:00 in Tashkent: old results and ended sessions are removed.
+[triggers]
+crons = ["0 22 * * *"]
