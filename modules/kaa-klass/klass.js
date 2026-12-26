@@ -1,9 +1,12 @@
-// KAAKlass, stage 1: classes and tasks without a server. The teacher's classes, names and marks
-// stay in the teacher's browser; a student opens a task by code or link and shows the result.
+// KAAKlass: classes, tasks and results. Without a server the teacher's classes, names and marks
+// stay in the teacher's browser, and a student shows the result. With a server (server.js) a
+// signed-in teacher's classes live there and results arrive by themselves; both kinds look alike.
 (() => {
   "use strict";
 
   const code = window.KAAKlassCode;
+  const server = window.KAAKlassServer;
+  const NAMES_KEY = "mathkaa.kaaklass.names.v1";
   const TEACHER_KEY = "mathkaa.kaaklass.v1";
   const STUDENT_KEY = "mathkaa.kaaklass.student.v1";
   const SITE = "https://bayniyazov0518.github.io/mathKAA/";
@@ -47,9 +50,15 @@
     listOf(item.students, LIMITS.students, student => isRecord(student) && isId(student.id) && isName(student.name)) &&
     listOf(item.tasks, LIMITS.tasks, isTask);
   const isTeacherData = value => isRecord(value) && value.version === 1 && listOf(value.classes, LIMITS.classes, isClass);
+  // A task from the server has its code in `remote`, and the last answer from the server in `result`.
+  const isResult = value => value === null || (isRecord(value) && isTime(value.at) && Number.isInteger(value.sent) &&
+    (value.score === null || Number.isFinite(value.score)) &&
+    (value.items === null || (Array.isArray(value.items) && value.items.length <= 200 && value.items.every(item => item === null || Number.isFinite(item)))));
+  const isRemoteTask = item => /^[0-9A-Z]{6}$/.test(item.remote) && item.data === null && code.validFiles(item.files) &&
+    isResult(item.result) && (item.by === null || (typeof item.by === "string" && item.by.length <= 80));
   const isRecent = item => isRecord(item) && isId(item.id) && MATERIAL_TYPES.includes(item.type) && isRef(item.ref) &&
     isTitle(item.title) && code.validDay(item.day) && Number.isInteger(item.attempts) && item.attempts >= 0 &&
-    item.attempts <= 10 && hasValidLink(item) &&
+    item.attempts <= 10 && (item.remote === undefined ? hasValidLink(item) : isRemoteTask(item)) &&
     [item.openedAt, item.doneAt].every(time => time === null || isTime(time));
   const isStudentData = value => isRecord(value) && value.version === 1 && typeof value.name === "string" &&
     value.name.length <= LIMITS.name && listOf(value.recent, LIMITS.recent, isRecent);
@@ -66,6 +75,10 @@
   }
   const changeTeacher = edit => change(TEACHER_KEY, teacherData, edit);
   const changeStudent = edit => change(STUDENT_KEY, studentData, edit);
+  // Real names stay in this browser: the server knows only profile names.
+  const isNames = value => isRecord(value) && Object.keys(value).length <= 10000 &&
+    Object.values(value).every(name => typeof name === "string" && name.length <= LIMITS.name);
+  const realNames = () => store().readJSON(NAMES_KEY, isNames) ?? {};
   const changeClass = edit => changeTeacher(data => {
     const item = data.classes.find(entry => entry.id === ui.classId);
     return item && edit(item, data);
@@ -123,16 +136,25 @@
   /* ---------- State ---------- */
   const ui = {
     view: "classes", classId: null, tab: "tasks", showArchived: false, className: "", classGrade: "", adding: false,
-    names: "", wizard: null, taskId: null, resultTask: null, code: "", profile: null, notice: "", noticeKind: ""
+    names: "", wizard: null, taskId: null, resultTask: null, code: "", profile: null, notice: "", noticeKind: "",
+    join: null, answers: null
   };
+  // What the server last said. It is only shown, never saved in the browser.
+  const emptyCloud = () => ({ classes: null, open: null, sheets: {}, mine: null });
+  let cloud = emptyCloud();
+  let sealed = null; // The server test a student has open: { code, test }, without answers.
   let task = null; // The task a student has open.
   let board = null;
   let root = null;
 
-  const currentClass = () => teacherData().classes.find(item => item.id === ui.classId) ?? null;
+  const user = () => server?.user() ?? null;
+  const isTeacher = () => user()?.role === "teacher";
+  const isStudent = () => user()?.role === "student";
+  const currentClass = () => (cloud.open?.id === ui.classId ? cloud.open : teacherData().classes.find(item => item.id === ui.classId)) ?? null;
   const siteUrl = () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, "") : SITE);
-  const taskCode = item => (item.type === "test" ? null : code.encodeCode(item));
-  const taskLink = item => `${siteUrl()}#${item.type === "test" ? `klass-test=${item.data}`
+  const dashed = value => `${value.slice(0, 3)}-${value.slice(3)}`;
+  const taskCode = item => (item.remote ? dashed(item.remote) : item.type === "test" ? null : code.encodeCode(item));
+  const taskLink = item => `${siteUrl()}#${item.remote ? `klass=${item.remote}` : item.type === "test" ? `klass-test=${item.data}`
     : item.data ? `klass-task=${item.data}` : `klass=${taskCode(item)}`}`;
   const isActive = item => item.day === null || item.day >= today();
   const icon = id => window.MathKAAIcons?.render(id) ?? "";
@@ -156,25 +178,34 @@
     `<li><a href="${esc(file.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(file.name)}</strong>
       <span class="klass-meta">${esc(new URL(file.url).hostname)} ↗</span></a></li>`).join("")}</ul></section>` : "");
 
+  const NAV_OF = { class: "classes", wizard: "classes", ready: "classes", task: "enter", join: "enter" };
   function nav() {
     const item = (view, label) => `<button type="button" data-act="nav" data-id="${view}"${
-      (view === "enter") === ["enter", "task"].includes(ui.view) ? ' aria-current="page"' : ""}>${tx(label)}</button>`;
-    return `<nav class="klass-nav" aria-label="KAAKlass">${item("classes", "navClasses")}${item("enter", "navEnter")}</nav>`;
+      (NAV_OF[ui.view] ?? ui.view) === view ? ' aria-current="page"' : ""}>${label}</button>`;
+    const me = user();
+    return `<nav class="klass-nav" aria-label="KAAKlass">${isStudent() ? item("my", tx("navMy")) : item("classes", tx("navClasses"))}${item("enter", tx("navEnter"))}
+      ${server ? `<span class="klass-nav-account">${item("account", me ? `${account.avatar(me.icon, 32)}<span>${esc(me.name)}</span>` : tx("signIn"))}</span>` : ""}</nav>`;
   }
 
+  // The server sends the list of classes with counts only.
+  const countOf = item => (item.members === undefined ? { students: item.students.length, tasks: item.tasks.filter(isActive).length, waiting: 0 }
+    : { students: item.members, tasks: item.activeTasks, waiting: item.waiting });
+
   function classesView() {
-    const all = teacherData().classes;
+    const local = teacherData().classes;
+    const all = [...(isTeacher() ? cloud.classes ?? [] : []), ...local];
     const shown = all.filter(item => item.archived === ui.showArchived);
     const active = all.filter(item => !item.archived);
     const stats = [
       ["statClasses", active.length],
-      ["statStudents", active.reduce((sum, item) => sum + item.students.length, 0)],
-      ["statTasks", active.reduce((sum, item) => sum + item.tasks.filter(isActive).length, 0)]
+      ["statStudents", active.reduce((sum, item) => sum + countOf(item).students, 0)],
+      ["statTasks", active.reduce((sum, item) => sum + countOf(item).tasks, 0)]
     ];
     const cards = shown.map(item => `<article class="klass-card klass-class">
-      <h3>${esc(item.name)}</h3>
-      <dl class="klass-facts"><div><dt>${tx("statStudents")}</dt><dd>${item.students.length}</dd></div>
-        <div><dt>${tx("statTasks")}</dt><dd>${item.tasks.filter(isActive).length}</dd></div></dl>
+      <h3>${esc(item.name)}</h3>${isTeacher() && item.members === undefined ? `<p class="klass-meta">${tx("onlyHere")}</p>` : ""}
+      <dl class="klass-facts"><div><dt>${tx("statStudents")}</dt><dd>${countOf(item).students}</dd></div>
+        <div><dt>${tx("statTasks")}</dt><dd>${countOf(item).tasks}</dd></div></dl>
+      ${countOf(item).waiting ? `<p class="klass-warning">${tx("waitingCount", { count: countOf(item).waiting })}</p>` : ""}
       ${button(tx("open"), "open-class", { id: item.id, kind: "btn-primary", extra: ` aria-label="${tx("open")}: ${esc(item.name)}"` })}
     </article>`).join("");
     const archived = all.length - active.length;
@@ -182,10 +213,11 @@
         ${button(tx("newClass"), "new-class", { kind: "klass-hero-button" })}</div>
         <dl class="klass-stats">${stats.map(([key, value]) => `<div><dt>${tx(key)}</dt><dd>${value}</dd></div>`).join("")}</dl></section>
       ${ui.adding ? classForm("create-class", ui.className, ui.classGrade, "newClass") : ""}
+      ${server && !user() ? `<section class="klass-card klass-offer"><h2>${tx("offerTitle")}</h2><p>${tx("offerText")}</p>${button(tx("signIn"), "teacher-sign-in", { kind: "btn-primary" })}</section>` : ""}
       <section class="klass-block"><div class="klass-head"><h2>${tx(ui.showArchived ? "archive" : "navClasses")}</h2>
         ${archived || ui.showArchived ? button(ui.showArchived ? tx("backToClasses") : tx("showArchive", { count: archived }), "toggle-archive") : ""}</div>
-        ${cards ? `<div class="klass-grid">${cards}</div>` : ui.showArchived ? empty(tx("archiveEmpty"), "") : empty(tx("noClasses"), tx("noClassesText"))}
-        <p class="klass-hint">${tx("localNote")}</p></section>`;
+        ${cards ? `<div class="klass-grid">${cards}</div>` : isTeacher() && !cloud.classes ? `<p class="klass-hint" role="status">${tx("loading")}</p>` : ui.showArchived ? empty(tx("archiveEmpty"), "") : empty(tx("noClasses"), tx("noClassesText"))}
+        ${!isTeacher() || local.length ? `<p class="klass-hint">${tx("localNote")}</p>` : ""}</section>`;
   }
 
   function classForm(name, value, grade, title) {
@@ -200,23 +232,24 @@
   function classView() {
     const item = currentClass();
     const tabs = [["tasks", "tabTasks"], ["students", "tabStudents"], ["results", "tabResults"], ["settings", "tabSettings"]];
-    const body = { tasks: tasksTab, students: studentsTab, results: resultsTab, settings: settingsTab }[ui.tab](item);
+    const body = { tasks: tasksTab, students: item.remote ? membersTab : studentsTab, results: item.remote ? sheetTab : resultsTab, settings: settingsTab }[ui.tab](item);
     return `<button type="button" class="klass-back" data-act="nav" data-id="classes">← ${tx("navClasses")}</button>
       <div class="klass-head klass-title">${heading(esc(item.name) + (item.archived ? ` <small>${tx("archived")}</small>` : ""), 1)}
         ${item.archived ? "" : button(tx("giveTask"), "wizard", { kind: "btn-primary" })}</div>
       <nav class="klass-tabs" aria-label="${esc(item.name)}">${tabs.map(([id, label]) =>
-        `<button type="button" data-act="tab" data-id="${id}"${ui.tab === id ? ' aria-current="page"' : ""}>${tx(label)}</button>`).join("")}</nav>
+        `<button type="button" data-act="tab" data-id="${id}"${ui.tab === id ? ' aria-current="page"' : ""}>${tx(label)}${id === "students" && item.waiting?.length ? ` <b class="klass-count">${item.waiting.length}</b>` : ""}</button>`).join("")}</nav>
       ${body}`;
   }
 
   function tasksTab(item) {
     if (!item.tasks.length) return empty(tx("noTasks"), tx("noTasksText"));
     return `<ul class="klass-list">${[...item.tasks].reverse().map(entry => {
-      const done = item.students.filter(student => entry.marks[student.id]?.done).length;
+      const done = item.remote ? entry.done : item.students.filter(student => entry.marks[student.id]?.done).length;
       return `<li class="klass-row"><div class="klass-row-main">${badge(entry.type)}<strong>${esc(titleOf(entry))}</strong>
         <span class="klass-meta">${esc(deadline(entry.day))}${isActive(entry) ? "" : ` · ${tx("over")}`}${
           entry.files?.length ? ` · ${tx("fileCount", { count: entry.files.length })}` : ""}${
-          item.students.length ? ` · ${tx("doneCount", { done, all: item.students.length })}` : ""}</span></div>
+          item.students.length ? ` · ${tx("doneCount", { done, all: item.students.length })}` : ""}${
+          entry.others ? ` · ${tx("othersCount", { count: entry.others })}` : ""}</span></div>
         <div class="klass-actions">${button(tx("codeAndLink"), "task", { id: entry.id })}${button(tx("board"), "board", { id: entry.id })}
         ${button(tx("remove"), "delete-task", { id: entry.id, kind: "btn-danger-ghost", extra: ` aria-label="${tx("remove")}: ${esc(titleOf(entry))}"` })}</div></li>`;
     }).join("")}</ul>`;
@@ -257,6 +290,100 @@
     const scores = marks.map(mark => mark.score).filter(score => score !== null);
     const done = t("doneCount", { done: marks.filter(mark => mark.done).length, all: item.students.length });
     return scores.length ? `${done} · ${t("average", { value: Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) })}` : done;
+  }
+
+  /* ---------- A class on the server ---------- */
+  function membersTab(item) {
+    const names = realNames();
+    const waiting = item.waiting.map(member => `<li><span class="klass-person">${account.avatar(member.icon)}<span>${esc(member.name)}</span></span>
+      <span class="klass-actions">${button(tx("accept"), "accept", { id: member.id, kind: "btn-primary", extra: ` aria-label="${tx("accept")}: ${esc(member.name)}"` })}
+      ${button(tx("decline"), "decline", { id: member.id, extra: ` aria-label="${tx("decline")}: ${esc(member.name)}"` })}</span></li>`).join("");
+    const members = item.students.map(member => `<li><span class="klass-person">${account.avatar(member.icon)}<span>${esc(member.name)}</span></span>
+      <input name="realName" data-id="${esc(member.id)}" maxlength="${LIMITS.name}" autocomplete="off" placeholder="${tx("realName")}" aria-label="${tx("realName")}: ${esc(member.name)}" value="${esc(names[member.id] ?? "")}">
+      <button type="button" class="klass-icon-button" data-act="delete-student" data-id="${esc(member.id)}" aria-label="${tx("remove")}: ${esc(member.name)}">✕</button></li>`).join("");
+    return `<div class="klass-columns">${waiting ? `<section class="klass-card"><h2>${tx("waitingTitle")} (${item.waiting.length})</h2><ul class="klass-names klass-waiting">${waiting}</ul></section>` : ""}
+      <section class="klass-card"><h2>${tx("tabStudents")} (${item.students.length})</h2>${members ? `<ol class="klass-names klass-members">${members}</ol><p class="klass-hint">${tx("realNameNote")}</p>` : `<p class="klass-hint">${tx("noMembers")}</p>`}</section>
+      <section class="klass-card"><h2>${tx("classCode")}</h2><p class="klass-code">${dashed(item.code)}</p><p>${tx("classCodeNote")}</p>
+      <div class="klass-actions">${button(tx("copyLink"), "copy-class", { kind: "btn-primary" })}${button(tx("newCode"), "new-code")}</div></section></div>`;
+  }
+
+  const percent = score => (score === null ? "" : Math.round(score));
+  // One line for each member, then for everyone else who opened the task with its code.
+  function sheetRows(item, entry) {
+    const { results, marks } = cloud.sheets[entry.id];
+    const names = realNames();
+    const line = (who, name, icon, member) => {
+      const sent = results.filter(result => result.who === who);
+      const scores = sent.map(result => result.score).filter(score => score !== null);
+      const mark = marks[who] ?? null;
+      return {
+        who, name, icon, member, sent, realName: member ? names[who.slice(2)] ?? "" : "", mark,
+        score: mark ?? (scores.length ? Math.max(...scores) : null), done: sent.length > 0 || mark !== null,
+        review: mark === null && sent.some(result => result.items?.includes(null)),
+        late: entry.day !== null && sent.length > 0 && code.dayOf(new Date(sent[0].at)) > entry.day
+      };
+    };
+    const members = item.students.map(student => line(`u:${student.id}`, student.name, student.icon, true));
+    const known = new Set(members.map(row => row.who));
+    const others = [...new Set(results.map(result => result.who))].filter(who => !known.has(who)).map(who => {
+      const last = results.findLast(result => result.who === who);
+      return line(who, last.name, last.icon, false);
+    });
+    return [...members, ...others];
+  }
+  function sheetSummary(item, rows) {
+    const members = rows.filter(row => row.member);
+    const scores = rows.map(row => row.score).filter(score => score !== null);
+    return [members.length ? t("doneCount", { done: members.filter(row => row.done).length, all: members.length }) : "",
+      rows.length > members.length ? t("othersCount", { count: rows.length - members.length }) : "",
+      scores.length ? t("average", { value: Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) }) : ""].filter(Boolean).join(" · ");
+  }
+  // Which questions the class got wrong most often, counted from everybody's last attempt.
+  function hardQuestions(rows) {
+    const attempts = rows.map(row => row.sent.at(-1)?.items).filter(Boolean);
+    if (attempts.length < 2) return "";
+    const hard = attempts[0].map((_, index) => {
+      const known = attempts.map(items => items[index]).filter(value => value !== null);
+      return { number: index + 1, wrong: known.length ? known.filter(value => value < 1).length / known.length : 0 };
+    }).filter(item => item.wrong >= .3).sort((a, b) => b.wrong - a.wrong).slice(0, 5);
+    return hard.length ? `<p><strong>${tx("hardQuestions")}</strong> ${hard.map(item => esc(t("hardQuestion", { number: item.number, value: Math.round(item.wrong * 100) }))).join(", ")}</p>` : "";
+  }
+  function sheetTab(item) {
+    if (!item.tasks.length) return empty(tx("noTasks"), tx("noTasksText"));
+    const entry = item.tasks.find(found => found.id === ui.resultTask) ?? item.tasks[item.tasks.length - 1];
+    ui.resultTask = entry.id;
+    const choose = `<label class="klass-form"><span>${tx("task")}</span><select name="resultTask">${[...item.tasks].reverse().map(found =>
+      `<option value="${esc(found.id)}"${found.id === entry.id ? " selected" : ""}>${esc(titleOf(found))} (${esc(deadline(found.day))})</option>`).join("")}</select></label>`;
+    if (!cloud.sheets[entry.id]) return `<section class="klass-card">${choose}<p class="klass-hint" role="status">${tx("loading")}</p></section>`;
+    const rows = sheetRows(item, entry);
+    const line = row => `<tr${row.member ? "" : ' class="is-other"'}><th scope="row"><span class="klass-person">${account.avatar(row.icon, 32)}<span>${esc(row.name)}${row.realName ? `<small>${esc(row.realName)}</small>` : ""}${
+        row.member ? "" : `<small>${tx("notInClass")}</small>`}</span></span></th>
+      <td>${row.done ? `✓${row.sent.length > 1 ? ` <small>${tx("attemptCount", { count: row.sent.length })}</small>` : ""}${row.late ? ` <small>${tx("late")}</small>` : ""}${
+        row.review ? ` <small class="klass-review">${tx("needsReview")}</small>` : ""}` : "–"}</td>
+      <td><input type="number" min="0" max="100" step="1" inputmode="numeric" data-sheet="${esc(row.who)}" aria-label="${esc(row.name)}: ${tx("score")}" value="${percent(row.score)}"></td>
+      <td><span class="klass-actions">${entry.type === "test" && row.sent.length ? button(tx("answers"), "answers", { id: row.sent.at(-1).id, extra: ` aria-label="${tx("answers")}: ${esc(row.name)}"` }) : ""}
+      ${row.member ? "" : `<button type="button" class="klass-icon-button" data-act="delete-result" data-id="${esc(row.who)}" aria-label="${tx("remove")}: ${esc(row.name)}">✕</button>`}</span></td></tr>`;
+    return `<section class="klass-card">${choose}<div class="klass-head"><p class="klass-summary" data-summary role="status">${esc(sheetSummary(item, rows))}</p>
+      ${rows.length ? button(tx("toExcel"), "export-sheet") : ""}</div>${hardQuestions(rows)}
+      ${rows.length ? `<table class="klass-table klass-sheet"><thead><tr><th scope="col">${tx("student")}</th><th scope="col">${tx("done")}</th><th scope="col">${tx("score")}</th><th scope="col"><span class="klass-sr">${tx("answers")}</span></th></tr></thead>
+      <tbody>${rows.map(line).join("")}</tbody></table>` : empty(tx("noResults"), tx("noResultsText"))}
+      <p class="klass-hint">${tx("sheetNote")}</p></section>${answersCard(rows)}`;
+  }
+  function answersCard(rows) {
+    if (!ui.answers) return "";
+    const { id, questions, responses, items, math } = ui.answers;
+    const row = rows.find(found => found.sent.some(result => result.id === id));
+    if (!row) return "";
+    const value = (question, answer) => {
+      if (answer === null || answer === undefined) return tx("noAnswer");
+      if (Array.isArray(answer)) return answer.map(part => value(question, part)).join(question.type === "coordinate" ? "; " : ", ");
+      if (question.labels) return math(localized(question.labels[answer]));
+      return typeof answer === "boolean" ? tx(answer ? "yes" : "no") : esc(answer);
+    };
+    return `<section class="klass-card" data-answers><div class="klass-head">${`<h2 tabindex="-1">${esc(row.name)}: ${tx("answers")}</h2>`}${button(tx("close"), "close-answers")}</div>
+      <ol class="klass-answers">${questions.map((question, index) => `<li><p>${math(localized(question.prompt))}</p>
+        <p>${items[index] === null ? "?" : items[index] === 1 ? "✓" : items[index] > 0 ? "◐" : "✗"} ${value(question, responses[question.id])}</p>
+        ${items[index] === 1 || question.answer === undefined ? "" : `<p class="klass-hint">${tx("rightAnswer")} ${value(question, question.answer)}</p>`}</li>`).join("")}</ol></section>`;
   }
 
   const settingsTab = item => `<div class="klass-columns">${classForm("edit-class", item.name, item.grade ?? "", "tabSettings")}
@@ -312,7 +439,7 @@
       <p class="klass-hint">${tx("deadlineNote")}</p>
       <fieldset class="klass-fieldset"><legend>${tx("filesOptional")}</legend>${rows}
       ${files.length < code.MAX_FILES ? button(`+ ${tx("addFile")}`, "add-file") : ""}
-      <p class="klass-hint">${tx("filesHow")}</p><p class="klass-hint">${tx("filesPublic")}</p></fieldset>${chosen.type === "test" ? `<p class="klass-hint">${tx("testNote")}</p>` : ""}
+      <p class="klass-hint">${tx("filesHow")}</p><p class="klass-hint">${tx("filesPublic")}</p></fieldset>${chosen.type === "test" ? `<p class="klass-hint">${tx(currentClass().remote ? "testServerNote" : "testNote")}</p>` : ""}
       <div class="klass-actions"><button type="submit" class="btn btn-primary">${tx("getCode")}</button>${button(tx("back"), "wizard-back")}</div></form>`;
   }
 
@@ -327,8 +454,8 @@
       <label class="klass-form"><span>${tx("link")}</span><input name="link" readonly value="${esc(taskLink(entry))}"></label>
       <div class="klass-actions">${button(tx("copyLink"), "copy-link", { id: entry.id, kind: "btn-primary" })}
         ${shown ? button(tx("copyCode"), "copy-code", { id: entry.id }) : ""}${button(tx("board"), "board", { id: entry.id })}${button(tx("tryTask"), "try-task", { id: entry.id })}</div>
-      ${fileList(entry)}${shown && entry.files?.length ? `<p class="klass-warning">${tx("codeNoFiles")}</p>` : ""}
-      <p class="klass-hint">${tx(shown ? "readyNote" : "readyTestNote")}</p></section>`;
+      ${fileList(entry)}${shown && !entry.remote && entry.files?.length ? `<p class="klass-warning">${tx("codeNoFiles")}</p>` : ""}
+      <p class="klass-hint">${tx(entry.remote ? "readyServerNote" : shown ? "readyNote" : "readyTestNote")}</p></section>`;
   }
 
   function enterView() {
@@ -337,11 +464,75 @@
     const recent = data.recent.map(item => `<li class="klass-row"><div class="klass-row-main">${badge(item.type)}<strong>${esc(titleOf(item))}</strong>
       <span class="klass-meta">${esc(deadline(item.day))}${item.doneAt ? ` · ${tx("done")}` : ""}</span></div>
       ${button(tx("open"), "open-recent", { id: item.id, extra: ` aria-label="${tx("open")}: ${esc(titleOf(item))}"` })}</li>`).join("");
-    return `<div class="klass-columns"><form class="klass-card klass-form klass-enter" data-form="enter">${heading(tx("navEnter"), 1)}<p>${tx("enterText")}</p>
-      <label><span>${tx("taskCode")}</span><input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" value="${esc(ui.code)}"></label>
-      <label><span>${tx("profileName")}</span><input name="profile" maxlength="${LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
-      <p class="klass-hint">${tx("profileNote")}</p><button type="submit" class="btn btn-primary">${tx("start")}</button></form>
+    return `<div class="klass-columns"><form class="klass-card klass-form klass-enter" data-form="enter">${heading(tx("navEnter"), 1)}<p>${tx(server ? "enterServerText" : "enterText")}</p>
+      <label><span>${tx("taskCode")}</span><input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${server ? "ABC-123" : "ABCD-1234"}" value="${esc(ui.code)}"></label>
+      ${profileField()}<button type="submit" class="btn btn-primary">${tx("start")}</button></form>
       <section class="klass-card"><h2>${tx("recent")}</h2>${recent ? `<ul class="klass-list">${recent}</ul>` : `<p class="klass-hint">${tx("noRecent")}</p>`}</section></div>`;
+  }
+
+  // A signed-in student has a profile already.
+  const profileField = () => (isStudent() ? `<p class="klass-person">${account.avatar(user().icon)}<strong>${esc(user().name)}</strong></p>`
+    : `<label><span>${tx("profileName")}</span><input name="profile" maxlength="${server ? 30 : LIMITS.name}" autocomplete="off" value="${esc(ui.profile)}"></label>
+      <p class="klass-hint">${tx("profileNote")}</p>`);
+
+  /* ---------- A student's classes on the server ---------- */
+  function joinView() {
+    const { name, teacher, icon: face, code: classCode } = ui.join;
+    const next = !user() ? `<p>${tx("joinNeedsAccount")}</p><div class="klass-actions">${button(tx("signIn"), "join-sign-in", { kind: "btn-primary" })}</div>`
+      : isTeacher() ? `<p class="klass-warning">${tx("joinTeacher")}</p>`
+        : `<p>${tx("joinText")}</p><div class="klass-actions">${button(tx("askToJoin"), "join", { id: classCode, kind: "btn-primary" })}</div>`;
+    return `<section class="klass-card klass-task"><p class="klass-label">${tx("className")}</p>${heading(esc(name), 1)}
+      <p class="klass-person">${account.avatar(face)}<span>${tx("role_teacher")}: <strong>${esc(teacher)}</strong></span></p>${next}</section>`;
+  }
+  function myView() {
+    const enter = `<form class="klass-card klass-form" data-form="enter"><h2>${tx("addClassOrTask")}</h2><label><span>${tx("codeLabel")}</span>
+      <input name="code" class="klass-code-input" maxlength="12" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" value="${esc(ui.code)}"></label>
+      <button type="submit" class="btn btn-primary">${tx("open")}</button></form>`;
+    if (!cloud.mine) return `${heading(tx("navMy"), 1)}<p class="klass-hint" role="status">${tx("loading")}</p>`;
+    const classes = cloud.mine.map(item => {
+      const tasks = item.tasks.map(entry => `<li class="klass-row"><div class="klass-row-main">${badge(entry.type)}<strong>${esc(titleOf(entry))}</strong>
+        <span class="klass-meta">${esc(deadline(entry.day))}${isActive(entry) ? "" : ` · ${tx("over")}`}</span></div>
+        <span class="klass-actions">${entry.sent || entry.score !== null ? `<b class="klass-score">${entry.score === null ? (entry.type === "test" ? tx("needsReview") : `✓ ${tx("done")}`) : `${percent(entry.score)}%`}</b>` : ""}
+        ${button(tx("open"), "open-mine", { id: entry.code, kind: entry.sent ? "btn-outline" : "btn-primary", extra: ` aria-label="${tx("open")}: ${esc(titleOf(entry))}"` })}</span></li>`).join("");
+      return `<section class="klass-card"><div class="klass-head"><h2>${esc(item.name)}</h2><span class="klass-person">${account.avatar(item.icon, 32)}<span>${esc(item.teacher)}</span></span></div>
+        ${item.approved ? tasks ? `<ul class="klass-list">${tasks}</ul>` : `<p class="klass-hint">${tx("noTasks")}</p>` : `<p class="klass-warning">${tx("waitingApproval")}</p>`}
+        <div class="klass-actions"><button type="button" class="klass-link" data-act="leave" data-id="${esc(item.id)}">${tx("leave")}</button></div></section>`;
+    }).join("");
+    return `<div class="klass-title">${heading(tx("navMy"), 1)}</div>${classes || empty(tx("noMyClasses"), tx("noMyClassesText"))}${enter}`;
+  }
+
+  // Who is doing the task now. Several pupils may use one computer.
+  function identity() {
+    const me = user();
+    if (me) return { by: `${me.role === "teacher" ? "t" : "u"}:${me.id}`, owner: me.id, name: me.name };
+    const name = (ui.profile ?? studentData().name).trim().replace(/\s+/g, " ");
+    return { by: `g:${name}`, owner: null, name };
+  }
+  const isMine = record => Boolean(record?.by) && record.by.toLowerCase() === identity().by.toLowerCase();
+
+  function remoteTaskView() {
+    return `<button type="button" class="klass-back" data-act="nav" data-id="${isStudent() ? "my" : "enter"}">← ${tx(isStudent() ? "navMy" : "navEnter")}</button>
+      <section class="klass-card klass-task"><div class="klass-chosen">${badge(task.type)}<span class="klass-meta">${esc(deadline(task.day))}</span></div>
+      ${heading(esc(titleOf(task)), 1)}${isActive(task) ? "" : `<p class="klass-warning">${tx("lateText")}</p>`}${fileList(task)}
+      ${isTeacher() ? `<p class="klass-warning">${tx("previewNote")}</p>` : `<div class="klass-form">${profileField()}</div>`}
+      <div class="klass-own" data-own>${ownWork()}</div></section>`;
+  }
+  // The buttons and the result belong to the name in the box, so they follow it while it is typed.
+  function ownWork() {
+    const record = recordOf(task.id) ?? task;
+    const mine = isMine(record);
+    const result = mine ? record.result : null;
+    const waits = mine && server.waiting(task.remote).some(item => (item.owner ? `u:${item.owner}` : `g:${item.name}`).toLowerCase() === record.by.toLowerCase());
+    const isTest = task.type === "test";
+    const over = isTest && task.attempts > 0 && (result?.sent ?? 0) >= task.attempts;
+    const label = isTest ? (result ? "tryAgain" : "start") : mine && record.openedAt ? "openAgain" : "start";
+    const actions = isTeacher() ? button(tx("start"), "start-task", { kind: "btn-primary" })
+      : `${over ? `<p class="klass-warning">${tx("noAttemptsLeft")}</p>` : waits && isTest ? "" : button(tx(label), "start-task", { kind: result ? "btn-outline" : "btn-primary" })}
+        ${!isTest && mine && record.openedAt && !record.doneAt ? button(tx("finish"), "finish-task", { kind: "btn-primary" }) : ""}`;
+    const card = waits ? `<div class="klass-result" role="status"><span class="klass-label">${tx("result")}</span><strong>${tx("notSentYet")}</strong><p>${tx("notSentText")}</p>${button(tx("sendAgain"), "send-again")}</div>`
+      : result ? resultCard(result.score === null ? t(isTest ? "needsReview" : "done") : `${percent(result.score)}%`, result.at,
+        isTest ? t("attemptNumber", { number: result.sent }) : "", { name: identity().name, note: "sentToTeacher", items: result.items }) : "";
+    return `<div class="klass-actions">${actions}</div>${card || `<p class="klass-hint">${tx(isTest ? "how_serverTest" : `how_${task.type}`)}</p>`}`;
   }
 
   const recordOf = id => studentData().recent.find(item => item.id === id) ?? null;
@@ -350,6 +541,7 @@
   }
 
   function taskView() {
+    if (task.remote) return remoteTaskView();
     const saved = recordOf(task.id) ?? task;
     ui.profile ??= studentData().name;
     const late = task.day !== null && task.day < today();
@@ -378,31 +570,87 @@
       ${result || `<p class="klass-hint">${tx(`how_${task.type}`)}</p>`}</section>`;
   }
 
-  function resultCard(value, at, extra) {
+  function resultCard(value, at, extra, { name = ui.profile, note = "showTeacher", items = null } = {}) {
     const late = task.day !== null && code.dayOf(new Date(at)) > task.day;
     return `<div class="klass-result" role="status"><span class="klass-label">${tx("result")}</span>
-      <strong data-result-name>${esc(ui.profile || t("noName"))}</strong><b>${esc(value)}</b>
-      <span>${esc(time(at))}${extra ? ` · ${esc(extra)}` : ""}${late ? ` · ${tx("late")}` : ""}</span><p>${tx("showTeacher")}</p></div>`;
+      <strong data-result-name>${esc(name || t("noName"))}</strong><b>${esc(value)}</b>
+      <span>${esc(time(at))}${extra ? ` · ${esc(extra)}` : ""}${late ? ` · ${tx("late")}` : ""}</span>${items ? `<ol class="klass-marks">${items.map(item => `<li>${item === null ? "?" : item === 1 ? "✓" : item > 0 ? "◐" : "✗"}</li>`).join("")}</ol>` : ""}<p>${tx(note)}</p></div>`;
   }
 
   function render(focus = false) {
     if (!root) return;
+    if (ui.view === "my" && !isStudent()) ui.view = "enter";
+    if (ui.view === "classes" && isStudent()) ui.view = "my";
+    // A temporary password must be changed before anything else opens.
+    if (user()?.mustChange && ["classes", "class", "wizard", "ready", "my"].includes(ui.view)) ui.view = "account";
     if (["class", "wizard", "ready"].includes(ui.view)) {
       const item = currentClass();
       if (!item) ui.view = "classes";
       else if (ui.view === "ready" && !item.tasks.some(found => found.id === ui.taskId)) ui.view = "class";
     }
-    const view = { classes: classesView, class: classView, wizard: wizardView, ready: readyView, enter: enterView, task: taskView }[ui.view];
+    const view = { classes: classesView, class: classView, wizard: wizardView, ready: readyView, enter: enterView, task: taskView,
+      my: myView, join: joinView, account: account?.view }[ui.view];
     root.innerHTML = `${nav()}<p class="klass-notice${ui.noticeKind ? ` is-${ui.noticeKind}` : ""}" data-notice role="status"${ui.notice ? "" : " hidden"}>${ui.notice ? tx(ui.notice) : ""}</p>${view()}`;
     if (focus) root.querySelector("[data-heading]")?.focus({ preventScroll: true });
     renderReturnBar();
+    drawn = JSON.stringify(cloud);
+    if (ui.view === "account") void account.mounted(root);
+  }
+
+  /* ---------- Keeping up with the server ---------- */
+  let drawn = "";
+  const CHECK_EVERY = 15000;
+  const splitMembers = members => ({ students: members.filter(member => member.approved), waiting: members.filter(member => !member.approved) });
+  function toClass({ class: item, members, tasks }) {
+    return {
+      ...item, remote: true, ...splitMembers(members),
+      tasks: tasks.map(entry => ({ ...entry, id: entry.code, remote: entry.code, data: null, marks: {} }))
+    };
+  }
+  const askClass = async id => { cloud.open = toClass(await server.request("GET", `classes/${id}`)); };
+  const askSheet = async id => { cloud.sheets[id] = await server.request("GET", `tasks/${id}/results`); };
+  async function ask() {
+    const me = user();
+    if (!me || me.mustChange) return;
+    const { view, tab, classId } = ui;
+    if (me.role === "student") {
+      if (view === "my") cloud.mine = (await server.request("GET", "my")).classes;
+    } else if (view === "classes") cloud.classes = (await server.request("GET", "classes")).classes;
+    else if (view === "class" && cloud.open?.id === classId) {
+      const last = cloud.open.tasks.at(-1)?.id;
+      const wanted = cloud.open.tasks.some(entry => entry.id === ui.resultTask) ? ui.resultTask : last;
+      await Promise.all([askClass(classId), ...(tab === "results" && wanted ? [askSheet(wanted)] : [])]);
+    }
+  }
+  // Somebody who is typing is not interrupted; the news appears at the next check.
+  const isTyping = () => root.contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+  // The free plan counts every row the database reads, so an open page asks only for what can
+  // change under the teacher's eyes: new requests to join and new results.
+  async function askNews() {
+    const { view, tab, classId, resultTask } = ui;
+    if (!user() || user().mustChange) return;
+    if (view === "my" && cloud.mine?.some(item => !item.approved)) await ask();
+    else if (view !== "class" || cloud.open?.id !== classId) return;
+    else if (tab === "students") {
+      const { members } = await server.request("GET", `classes/${classId}/members`);
+      if (cloud.open?.id === classId) Object.assign(cloud.open, splitMembers(members));
+    } else if (tab === "results" && cloud.sheets[resultTask]) await askSheet(resultTask);
+  }
+  async function refresh(load = ask) {
+    await load();
+    if (drawn === JSON.stringify(cloud) || isTyping()) return;
+    const { act, id } = document.activeElement?.dataset ?? {};
+    render();
+    if (act) root.querySelector(`[data-act="${act}"]${id ? `[data-id="${CSS.escape(id)}"]` : ""}`)?.focus({ preventScroll: true });
   }
   function show(view, changes = {}) {
     Object.assign(ui, { notice: "", noticeKind: "" }, changes, { view });
     if (view !== "task" && /^#klass/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     render(true);
+    if (user()) refresh().catch(fail);
   }
   function notify(key, kind = "") {
+    if (!Object.hasOwn(window.TRANSLATIONS[lang()].klass, key)) key = "error_failed";
     Object.assign(ui, { notice: key, noticeKind: kind });
     const line = root.querySelector("[data-notice]");
     line.className = `klass-notice${kind ? ` is-${kind}` : ""}`;
@@ -446,14 +694,15 @@
 
   /* ---------- Opening a task ---------- */
   function setTask(item) {
-    const id = item.type === "test" ? `test-${item.ref}`.slice(0, 40) : `${item.type}-${taskCode(item)}`;
+    const id = item.remote ? `server-${item.remote}` : item.type === "test" ? `test-${item.ref}`.slice(0, 40) : `${item.type}-${taskCode(item)}`;
     task = { id, ...item, openedAt: null, doneAt: null };
     changeStudent(data => {
       const known = data.recent.find(entry => entry.id === id);
       if (known) {
         Object.assign(task, { openedAt: known.openedAt, doneAt: known.doneAt });
+        if (item.remote && !item.by) Object.assign(task, { result: known.result, by: known.by });
         // The same task opened by its code keeps the files its link brought earlier.
-        if (!item.files.length && known.files?.length) Object.assign(task, { files: known.files, data: known.data });
+        if (!item.remote && !item.files.length && known.files?.length) Object.assign(task, { files: known.files, data: known.data });
       }
       data.recent = [task, ...data.recent.filter(entry => entry.id !== id)].slice(0, LIMITS.recent);
     });
@@ -467,7 +716,31 @@
     Object.assign(task, changes);
   }
 
+  // A class or a task on the server. Returns false when there is no such code.
+  async function openServerCode(serverCode) {
+    let data;
+    try { data = await server.request("GET", `codes/${serverCode}`); } catch (error) {
+      if (error.key === "badCode" || error.key === "notFound") return false;
+      throw error;
+    }
+    if (data.kind === "class") show("join", { join: data.class });
+    else setServerTask(data);
+    return true;
+  }
+  function setServerTask({ task: item, test }, own = null) {
+    const { type, ref, title, day, attempts, files } = item;
+    const next = { type, ref, title, day, attempts, files, data: null, remote: item.code, result: null, by: null };
+    if (own) Object.assign(next, { result: own, by: identity().by });
+    if (![next].every(value => MATERIAL_TYPES.includes(value.type) && isRef(value.ref) && isTitle(value.title) && code.validDay(value.day) && isRemoteTask(value))) throw new TypeError("invalid-task");
+    sealed = test ? { code: item.code, test } : null;
+    setTask(next);
+    if (own && !task.doneAt) markTask({ openedAt: own.at, doneAt: own.at });
+  }
+  const plainCode = text => String(text).toUpperCase().replace(/[\s-]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+
   async function openCode(text) {
+    // A code from the server is shorter than one that carries the task itself.
+    if (server && plainCode(text).length === 6) return /^[0-9A-HJKMNP-TV-Z]{6}$/.test(plainCode(text)) && openServerCode(plainCode(text));
     // Labs and games are known at once; only an unknown code waits for the lesson list.
     let found = code.decodeCode(text, materials());
     if (!found && lessonsState !== "ready") {
@@ -494,8 +767,14 @@
     setTask({ type: "test", ref: test.id, title: test.title, day, attempts, files, data });
   }
 
+  const wrongCode = () => (server ? "badServerCode" : "badCode");
   async function openHash() {
     const hash = location.hash;
+    if (hash === "#klass") {
+      window.MathKAAShell.switchSection("live");
+      show("classes");
+      return;
+    }
     if (hash === "#kod") {
       window.MathKAAShell.switchSection("live");
       show("enter");
@@ -514,14 +793,65 @@
     } catch (error) {
       if (location.hash !== hash) return;
       show("enter");
+      if (server && error instanceof server.ServerError) return fail(error);
       const problem = match[1] !== "klass" && !window.DecompressionStream ? "oldBrowser"
-        : match[1] !== "klass-test" && lessonsState === "failed" ? "lessonsFailed" : match[1] === "klass" ? "badCode" : "badLink";
+        : match[1] !== "klass-test" && lessonsState === "failed" ? "lessonsFailed" : match[1] === "klass" ? wrongCode() : "badLink";
       notify(problem, "error");
     }
   }
 
+  // Returns false when a guest has not written a usable profile name.
+  function nameIsReady() {
+    if (user() || /^[\p{L}\p{M}\p{N} .'’ʻʼ_-]{2,30}$/u.test(identity().name)) return true;
+    notify("error_badProfileName", "error");
+    root.querySelector('[name="profile"]')?.focus();
+    return false;
+  }
+  async function startServerTest() {
+    if (sealed?.code !== task.remote) sealed = { code: task.remote, test: (await server.request("GET", `codes/${task.remote}`)).test };
+    const { test } = sealed;
+    await loadAssessment();
+    if (!assessment.validAssessment(test) || !assessment.usableTest(test) || test.id !== `klass-server-${task.remote}`) throw new TypeError("invalid-test");
+    const { sinaw } = await import("../kaa-sinaw/professional.mjs");
+    if (!sinaw.startShared(test, { fresh: !isMine(recordOf(task.id)) })) return;
+    markServerTask();
+    window.MathKAAShell.switchSection("constructor");
+  }
+  // On a shared computer the next pupil starts from the beginning.
+  function markServerTask() {
+    markTask(isMine(recordOf(task.id)) ? { openedAt: task.openedAt ?? Date.now() } : { openedAt: Date.now(), doneAt: null, result: null, by: identity().by });
+  }
+  // KAASınaw hands over a finished server test. It is kept here until the server has it.
+  function submitTest(attempt) {
+    const remote = attempt.assessment.id.slice("klass-server-".length);
+    const record = recordOf(`server-${remote}`);
+    const by = record?.by ?? identity().by;
+    if (by.startsWith("t:")) window.MathKAAShell.toast(t("previewNote"));
+    else {
+      const owner = by.startsWith("u:") ? by.slice(2) : null;
+      const name = owner ? "" : by.slice(2);
+      void server?.send({ attemptId: attempt.id, code: remote, owner, name, responses: attempt.responses });
+    }
+    if (record) task = record;
+    window.MathKAAShell.switchSection("live");
+    show(record ? "task" : "enter");
+  }
+  function keepResult(item, result) {
+    changeStudent(data => {
+      const record = data.recent.find(entry => entry.id === `server-${item.code}`);
+      const by = item.owner ? `u:${item.owner}` : `g:${item.name}`;
+      if (record?.by?.toLowerCase() !== by.toLowerCase()) return;
+      Object.assign(record, { doneAt: result.at, result: { score: result.score, items: result.items, at: result.at, sent: result.sent } });
+      if (task?.id === record.id) task = record;
+    });
+    window.MathKAAShell.toast(t("sentToTeacher"));
+    if (ui.view === "task") render();
+  }
+
   async function startTask() {
+    if (task.remote && !nameIsReady()) return;
     saveProfile();
+    if (task.remote && task.type === "test") return startServerTest();
     if (task.type === "test") {
       const { test } = await code.decodeTest(task.data);
       await loadAssessment();
@@ -537,7 +867,8 @@
       for (let i = 0; i < 100 && !window.KAASabaqV040; i++) await new Promise(resolve => setTimeout(resolve, 100));
       if (!window.KAASabaqV040?.hasLesson(task.ref)) throw new Error("lesson-unavailable");
     }
-    markTask({ openedAt: task.openedAt ?? Date.now() });
+    if (task.remote) markServerTask();
+    else markTask({ openedAt: task.openedAt ?? Date.now() });
     window.MathKAAShell[{ lesson: "openLessonById", lab: "openLabById", game: "openGameById" }[task.type]](task.ref);
   }
 
@@ -566,6 +897,7 @@
       id: newId(), type: chosen.type, ref: chosen.ref, title: chosen.title, day,
       attempts: chosen.type === "test" ? attempts : 0, files, data: null, createdAt: Date.now(), marks: {}
     };
+    if (currentClass().remote) return createServerTask(entry);
     if ((chosen.type === "test" || files.length) && !window.CompressionStream) return notify("oldBrowser", "error");
     if (chosen.type === "test") {
       const test = savedAssessments()?.assessments.find(item => item.id === chosen.ref);
@@ -586,6 +918,35 @@
     });
     if (!added) return notify("limitReached", "error");
     show("ready", { taskId: entry.id, wizard: null });
+  }
+
+  async function createServerTask({ type, ref, title, day, attempts, files }) {
+    const body = { type, ref, title, day, attempts, files };
+    if (type === "test") {
+      const test = savedAssessments()?.assessments.find(item => item.id === ref);
+      if (!test) return notify("testsFailed", "error");
+      body.test = code.compactTest(test, `klass-${newId()}`);
+    }
+    const id = ui.classId;
+    const created = await server.request("POST", `classes/${id}/tasks`, body);
+    await askClass(id);
+    show("ready", { taskId: created.code, wizard: null });
+  }
+
+  // Excel opens a semicolon-separated file in Karakalpak, Uzbek and Russian Windows.
+  function exportSheet() {
+    const item = currentClass();
+    const entry = item.tasks.find(found => found.id === ui.resultTask);
+    // A cell that starts like a formula would run in Excel, so it gets an apostrophe.
+    const cell = value => `"${String(value).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`;
+    const rows = sheetRows(item, entry).map(row => [row.name, row.realName, row.done ? "+" : "", percent(row.score), row.sent.length || "",
+      row.sent.length ? time(row.sent.at(-1).at) : "", [row.member ? "" : t("notInClass"), row.late ? t("late") : ""].filter(Boolean).join(", ")]);
+    const text = [[t("profileName"), t("realName"), t("done"), t("score"), t("attempts"), t("date"), ""], ...rows].map(row => row.map(value => (value === "+" ? '"+"' : cell(value))).join(";")).join("\r\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([`\ufeff${text}`], { type: "text/csv;charset=utf-8" }));
+    link.download = `${`${item.name} ${titleOf(entry)}`.replace(/[\\/:*?"<>|\p{C}\s]+/gu, " ").trim().slice(0, 80)}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 
   /* ---------- Big screen ---------- */
@@ -658,7 +1019,7 @@
       <div class="klass-board-ways${qr ? " has-qr" : ""}">${qr ? `<div><div class="klass-qr" role="img" aria-label="${tx("link")}">${qr}</div><p>${tx("boardScan")}</p></div>` : ""}
       <div>${shown ? `<ol><li>${tx("boardStep1")} <b>${esc(address)}</b>${/[A-Z]/.test(address) ? `<br><small>${tx("boardCase")}</small>` : ""}</li><li>${tx("boardStep2")}</li></ol><p class="klass-board-code">${shown}</p>`
         : `<p>${tx("boardTest")}</p><button type="button" class="btn btn-outline" data-board="copy">${tx("copyLink")}</button>`}
-      ${shown && entry.files?.length ? `<p class="klass-board-note">${tx("codeNoFiles")}</p>` : ""}</div></div>
+      ${shown && !entry.remote && entry.files?.length ? `<p class="klass-board-note">${tx("codeNoFiles")}</p>` : ""}</div></div>
       </div>
       <footer><span class="klass-board-clock" data-clock role="timer">${boardClock()}</span>
       <button type="button" class="btn btn-primary" data-board="toggle">${tx(started !== null ? "stop" : elapsed ? "continue" : "begin")}</button>
@@ -694,19 +1055,92 @@
     if (outcome) notify(outcome);
   }
 
+  const account = server && window.createKAAKlassAccount({
+    server, tx, t, esc, lang, button, heading, show, notify, render,
+    // After signing in: back to the class or task that asked for it.
+    done: () => (ui.join ? show("join") : task?.remote ? show("task") : show(isTeacher() ? "classes" : "my"))
+  });
+  // Runs one request about the open server class, then shows the class as the server now has it.
+  async function onServer(method, path, body) {
+    const id = ui.classId;
+    await server.request(method, path, body);
+    await askClass(id);
+  }
   const actions = {
-    nav: id => show(id, { adding: false, wizard: null }),
+    ...account?.actions,
+    nav: id => (id === "account" ? account.open() : show(id, { adding: false, wizard: null })),
+    "teacher-sign-in": () => account.open("teacher"),
+    "join-sign-in": () => account.open("student"),
+    join: async id => {
+      const { approved } = await server.request("POST", "my/classes", { code: id });
+      show("my", { join: null });
+      if (!approved) notify("joinSent");
+    },
+    leave: async id => {
+      if (!window.confirm(t("leaveConfirm"))) return;
+      await server.request("DELETE", `my/classes/${id}`);
+      show("my");
+    },
+    "open-mine": async id => {
+      const entry = cloud.mine.flatMap(item => item.tasks).find(item => item.code === id);
+      const known = recordOf(`server-${id}`);
+      setServerTask({ task: entry, test: null }, entry.sent && !(isMine(known) && known.result?.sent === entry.sent)
+        ? { score: entry.score, items: null, at: entry.last, sent: entry.sent } : null);
+    },
+    "send-again": async () => {
+      await server.flush();
+      render();
+      if (server.waiting(task.remote).length) notify("error_offline", "error");
+    },
+    accept: async id => {
+      await onServer("PUT", `classes/${ui.classId}/members/${id}`);
+      show("class");
+    },
+    decline: async id => {
+      await onServer("DELETE", `classes/${ui.classId}/members/${id}`);
+      show("class");
+    },
+    "copy-class": () => copy(`${siteUrl()}#klass=${currentClass().code}`, "linkCopied"),
+    "new-code": async () => {
+      if (!window.confirm(t("newCodeConfirm"))) return;
+      await onServer("PATCH", `classes/${ui.classId}`, { newCode: true });
+      show("class");
+    },
+    answers: async id => {
+      const [data, { mathText }] = await Promise.all([
+        server.request("GET", `tasks/${ui.resultTask}/results/${id}`), import("../shared/assessment/presentation.mjs")]);
+      ui.answers = { id, ...data, math: mathText };
+      render();
+      root.querySelector("[data-answers] h2").focus();
+    },
+    "close-answers": () => {
+      const { id } = ui.answers;
+      ui.answers = null;
+      render();
+      root.querySelector(`[data-act="answers"][data-id="${id}"]`)?.focus();
+    },
+    "delete-result": async who => {
+      if (!window.confirm(t("deleteResultConfirm"))) return;
+      await server.request("DELETE", `tasks/${ui.resultTask}/results`, { who });
+      await askSheet(ui.resultTask);
+      render();
+    },
+    "export-sheet": exportSheet,
     "new-class": () => {
       show("classes", { adding: true, showArchived: false });
       root.querySelector('[name="className"]').focus();
     },
     "cancel-class": () => show("classes", { adding: false, className: "", classGrade: "" }),
     "toggle-archive": () => show("classes", { showArchived: !ui.showArchived, adding: false }),
-    "open-class": id => show("class", { classId: id, tab: "tasks", resultTask: null, names: "" }),
+    "open-class": async id => {
+      if (cloud.classes?.some(item => item.id === id) && cloud.open?.id !== id) await askClass(id);
+      show("class", { classId: id, tab: "tasks", resultTask: null, names: "", answers: null });
+    },
     "class-page": () => show("class", { tab: "tasks", wizard: null }),
     tab: id => {
-      Object.assign(ui, { tab: id, notice: "", noticeKind: "" });
+      Object.assign(ui, { tab: id, notice: "", noticeKind: "", answers: null });
       render();
+      if (currentClass().remote) refresh().catch(fail);
       root.querySelector(`.klass-tabs [data-id="${id}"]`).focus({ preventScroll: true });
     },
     wizard: () => {
@@ -746,36 +1180,58 @@
     "copy-link": id => copy(taskLink(currentClass().tasks.find(item => item.id === id)), "linkCopied"),
     "copy-code": id => copy(taskCode(currentClass().tasks.find(item => item.id === id)), "codeCopied"),
     "try-task": async id => {
+      const entry = currentClass().tasks.find(item => item.id === id);
+      if (entry.remote) return openServerCode(entry.remote);
       const { type, ref, title, day, attempts, files = [], data } = currentClass().tasks.find(item => item.id === id);
       if (type === "test") await loadAssessment();
       setTask({ type, ref, title, day, attempts, files, data });
     },
-    "delete-task": id => {
+    "delete-task": async id => {
+      if (currentClass().remote) {
+        if (!window.confirm(t("deleteServerTaskConfirm"))) return;
+        await onServer("DELETE", `tasks/${id}`);
+        return show("class");
+      }
       if (!window.confirm(t("deleteTaskConfirm"))) return;
       changeClass(item => { item.tasks = item.tasks.filter(entry => entry.id !== id); });
       show("class");
     },
-    "delete-student": id => {
+    "delete-student": async id => {
       if (!window.confirm(t("deleteStudentConfirm"))) return;
+      if (currentClass().remote) {
+        await onServer("DELETE", `classes/${ui.classId}/members/${id}`);
+        cloud.sheets = {};
+        saveRealName(id, "");
+        return show("class");
+      }
       changeClass(item => {
         item.students = item.students.filter(student => student.id !== id);
         for (const entry of item.tasks) delete entry.marks[id];
       });
       show("class");
     },
-    "archive-class": () => {
+    "archive-class": async () => {
+      if (currentClass().remote) {
+        await onServer("PATCH", `classes/${ui.classId}`, { archived: !currentClass().archived });
+        return show("classes", { showArchived: false });
+      }
       changeClass(item => { item.archived = !item.archived; });
       show("classes", { showArchived: false });
     },
-    "delete-class": () => {
+    "delete-class": async () => {
       if (!window.confirm(t("deleteClassConfirm", { name: currentClass().name }))) return;
+      if (currentClass().remote) {
+        await server.request("DELETE", `classes/${ui.classId}`);
+        cloud.classes = cloud.classes?.filter(item => item.id !== ui.classId) ?? null;
+        return show("classes", { classId: null, showArchived: false });
+      }
       changeTeacher(data => { data.classes = data.classes.filter(item => item.id !== ui.classId); });
       show("classes", { classId: null, showArchived: false });
     },
     "open-recent": async id => {
       const item = recordOf(id);
       if (!item) return;
-      if (item.type === "test") await loadAssessment();
+      if (item.type === "test" && !item.remote) await loadAssessment();
       task = item;
       show("task");
     },
@@ -787,17 +1243,31 @@
         control.disabled = false;
       }
     },
-    "finish-task": () => {
+    "finish-task": async () => {
       saveProfile();
+      if (task.remote) {
+        const { owner, name } = identity();
+        markTask({ doneAt: Date.now() });
+        const sending = server.send({ attemptId: server.randomHex(8), code: task.remote, owner, name: owner ? "" : name, responses: null });
+        show("task");
+        await sending;
+        return render();
+      }
       markTask({ doneAt: Date.now() });
       show("task");
     }
   };
 
   const forms = {
-    "create-class": () => {
+    ...account?.forms,
+    "create-class": async () => {
       const name = ui.className.trim();
       if (!name) return notify("badName", "error");
+      if (isTeacher()) {
+        const { id: created } = await server.request("POST", "classes", { name, grade: Number(ui.classGrade) || null });
+        await askClass(created);
+        return show("class", { classId: created, tab: "students", adding: false, className: "", classGrade: "", resultTask: null, answers: null });
+      }
       const id = newId();
       const added = changeTeacher(data => {
         if (data.classes.length >= LIMITS.classes) return false;
@@ -807,10 +1277,11 @@
       if (!added) return notify("limitReached", "error");
       show("class", { classId: id, tab: "tasks", adding: false, className: "", classGrade: "", names: "", resultTask: null });
     },
-    "edit-class": form => {
+    "edit-class": async form => {
       const name = form.elements.className.value.trim();
       if (!name) return notify("badName", "error");
-      changeClass(item => Object.assign(item, { name, grade: Number(form.elements.classGrade.value) || null }));
+      if (currentClass().remote) await onServer("PATCH", `classes/${ui.classId}`, { name, grade: Number(form.elements.classGrade.value) || null });
+      else changeClass(item => Object.assign(item, { name, grade: Number(form.elements.classGrade.value) || null }));
       show("class");
       notify("saved");
     },
@@ -820,11 +1291,17 @@
       saveProfile();
       const text = ui.code;
       if (await openCode(text)) ui.code = "";
-      else notify(lessonsState === "failed" ? "lessonsFailed" : "badCode", "error");
+      else notify(lessonsState === "failed" ? "lessonsFailed" : wrongCode(), "error");
     }
   };
 
   const fail = error => {
+    if (server && error instanceof server.ServerError) {
+      // The class or task is gone, or belongs to somebody else.
+      if (error.status === 404 && cloud.open?.id === ui.classId && ["class", "wizard", "ready"].includes(ui.view)) cloud.open = null;
+      render();
+      return notify(`error_${error.key}`, "error");
+    }
     console.error(error);
     notify("openFailed", "error");
   };
@@ -832,13 +1309,18 @@
   function onInput(event) {
     const { name, value, dataset } = event.target;
     if (dataset.mark) return mark(event.target);
+    if (name.startsWith("acc-")) return account.onInput(event.target);
     if (name === "resultTask") {
-      ui.resultTask = value;
+      Object.assign(ui, { resultTask: value, answers: null });
       render();
-      root.querySelector('[name="resultTask"]').focus();
+      const list = root.querySelector('[name="resultTask"]');
+      if (currentClass().remote) askSheet(value).then(render).then(() => root.querySelector('[name="resultTask"]')?.focus()).catch(fail);
+      list.focus();
     } else if (event.target.form?.dataset.form === "edit-class") return;
     else if (["className", "classGrade", "names", "code", "profile"].includes(name)) {
       ui[name] = value;
+      const own = name === "profile" && root.querySelector("[data-own]");
+      if (own) own.innerHTML = ownWork();
       const shown = root.querySelector("[data-result-name]");
       if (name === "profile" && shown) shown.textContent = value.trim() || t("noName");
     } else if (["query", "materialGrade"].includes(name)) {
@@ -868,6 +1350,53 @@
     });
   }
 
+  async function saveMark(field) {
+    const { validity, value } = field;
+    field.setCustomValidity(validity.badInput || validity.rangeOverflow || validity.rangeUnderflow || validity.stepMismatch ? t("badScore") : "");
+    if (!field.checkValidity()) return field.reportValidity();
+    const [item, id, who, score] = [currentClass(), ui.resultTask, field.dataset.sheet, value === "" ? null : Number(value)];
+    await server.request("PUT", `tasks/${id}/marks`, { who, score });
+    await askSheet(id);
+    const summaryLine = root.querySelector("[data-summary]");
+    // The next field already has the focus, so only the summary changes now.
+    if (summaryLine && ui.resultTask === id) summaryLine.textContent = sheetSummary(item, sheetRows(item, item.tasks.find(entry => entry.id === id)));
+  }
+  function saveRealName(id, name) {
+    const names = realNames();
+    if (name.trim()) names[id] = name.trim();
+    else delete names[id];
+    store().setItem(NAMES_KEY, JSON.stringify(names));
+  }
+
+  function watchServer() {
+    let known = user()?.id;
+    server.onChange(() => {
+      if (user()?.id !== known) {
+        known = user()?.id;
+        cloud = emptyCloud();
+        // The next person on this computer does not find the last one's task open.
+        if (!known) task = null;
+        Object.assign(ui, { classId: null, answers: null, wizard: null, ...(known ? {} : { join: null, code: "" }) });
+        if (!task && ui.view === "task") ui.view = "enter";
+      }
+      render();
+    });
+    server.onResult({
+      sent: keepResult,
+      refused: (_item, key) => {
+        render();
+        notify(`error_${key}`, "error");
+      }
+    });
+    // A test can end while this section is closed, so its result does not wait for the page to open.
+    void server.refresh().catch(() => {}).then(() => server.flush());
+    setInterval(() => {
+      if (document.visibilityState !== "visible" || !document.getElementById("section-live").classList.contains("active")) return;
+      refresh(askNews).catch(() => {});
+    }, CHECK_EVERY);
+  }
+  window.KAAKlass = Object.freeze({ submitTest });
+
   document.addEventListener("DOMContentLoaded", () => {
     root = document.getElementById("kaaklass");
     root.addEventListener("click", event => {
@@ -885,7 +1414,10 @@
     });
     root.addEventListener("input", onInput);
     root.addEventListener("change", event => {
-      if (event.target.name === "profile") saveProfile();
+      const { name, value, dataset } = event.target;
+      if (name === "profile") saveProfile();
+      else if (name === "realName") saveRealName(dataset.id, value);
+      else if (dataset.sheet) saveMark(event.target).catch(fail);
     });
     new MutationObserver(() => {
       render();
@@ -898,10 +1430,13 @@
       if (active === wasActive) return;
       wasActive = active;
       // Coming back from a test, lab or lesson: show what has changed.
-      if (active) render();
-      else renderReturnBar();
+      if (active) {
+        render();
+        if (user()) refresh().catch(() => {});
+      } else renderReturnBar();
     }).observe(section, { attributes: true, attributeFilter: ["class"] });
     render();
+    if (server) watchServer();
     window.addEventListener("hashchange", () => void openHash());
     void openHash();
   });

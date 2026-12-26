@@ -20,6 +20,7 @@ jobs:
       - run: node tests/lab-001.mjs
       - run: node tests/lab-002.mjs
       - run: node tests/labs-003-005.mjs
+      - run: node tests/klass-server.mjs
 
   browser:
     name: Browser smoke tests
@@ -36,3 +37,16 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: node tests/browser.mjs
       - run: node tests/kaaqural-browser.mjs
+
+  klass-server:
+    name: KAAKlass server in a browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node tests/kaaklass-server-browser.mjs

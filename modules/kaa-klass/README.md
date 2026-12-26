@@ -4,12 +4,15 @@
 - **Status:** `active`
 - **Component:** `section-live`
 
-The teacher's workplace: classes, giving tasks, who did what. Stage 1 works without a server.
+The teacher's workplace: classes, giving tasks, who did what. It works without a server (stage 1). When `core/klass-server-config.js` has an address, a signed-in teacher's classes live on the server (stage 2, `klass-server/`).
 
 | File | What it does |
 |---|---|
 | `task-code.js` | Task codes, test links and deadlines. No page access |
-| `klass.js` | All views, saved data, opening a task |
+| `klass.js` | All views, saved data, opening a task. Server classes are given the same shape as local ones (`toClass`) and marked `remote` |
+| `server.js` | Requests, session, password key, results waiting for the internet. `window.KAAKlassServer` is `null` without a server |
+| `account.js` | Sign-in, sign-up, profile and password pages |
+| `avatars.js` | The 12 profile icons |
 | `klass.css` | Styles, built on `styles/tokens.css` |
 
 Texts are in `locales/*.json` under `klass`.
@@ -19,6 +22,7 @@ Texts are in `locales/*.json` under `klass`.
 - `#klass=XXXX-XXXX`: a lesson, lab or game. The 8 characters hold a 22-bit hash of the material (`type:id`), the deadline (days from 2026-01-01) and a check for typing mistakes. **Changing a material's ID breaks codes already given out.** `tests/static.mjs` checks that no two materials share a hash.
 - `#klass-test=…`: a whole KAASınaw test, compressed. At most 3800 characters, because messengers cut longer messages. Pictures rarely fit.
 - `#klass-task=…`: a lesson, lab or game with files (`type`, `ref`, `day`, `files`), compressed.
+- `#klass=XXXXXX`: a class or task on the server. Six characters, so the length tells it from the code above.
 - `#kod`: the page where a student enters a code.
 
 Files are links, at most five, and only to the hosts in `FILE_HOSTS` (`task-code.js`): anyone can write a task link, so it must not send pupils to an arbitrary site.
@@ -30,8 +34,16 @@ Everything in a link is untrusted. A code can only name a material from the plat
 - `mathkaa.kaaklass.v1`: classes, student names, tasks, marks (the teacher's own work).
 - `mathkaa.kaaklass.student.v1`: profile name and the last 20 tasks opened in this browser.
 
-Both are validated when read, because a backup file can put anything there.
+- `mathkaa.kaaklass.names.v1`: real names a teacher wrote next to profile names; never sent.
+- `mathkaa.kaaklass.outbox.v1`: this browser's guest number and results not sent yet.
+- `mathkaa.session.v1`: the sign-in. In `sessionStorage` unless the person asks to stay signed in; never in a backup file.
 
-## Limits of stage 1
+All are validated when read, because a backup file can put anything there.
 
-Results do not arrive by themselves, attempts are counted in one browser only, and answers can be decoded from a test link. A server (stage 2) is needed for all three.
+## Server tests
+
+The student gets a sealed copy (`klass-server-CODE` as its ID) with placeholder answers. KAASınaw must not score it: `finish()` passes the attempt to `KAAKlass.submitTest`.
+
+## Without a server
+
+Results do not arrive by themselves, attempts are counted in one browser only, and answers can be decoded from a test link. The server solves all three.
