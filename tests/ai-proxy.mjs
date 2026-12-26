@@ -203,6 +203,7 @@ const CARDS = {
     { tier: 'A', prompt: 'answer is missing', formulaLatex: '', hint: '', answer: '' },
   ],
 };
+const changing = { now: null, toJSON() { return this.now; } };
 const cards = (format, extra = {}) => ['kaa', { topic: 'Teńlemeler', format, grade: 7, ...extra }, 'jarat/generate-cards'];
 await withWorker(() => 200, async ({ solve, called, sent }) => {
   const patch = async format => (await solve(...cards(format))).body.deckPatch;
@@ -237,4 +238,16 @@ for (const empty of [{}, { pairs: 'x' }, { pairs: CARDS.pairs.slice(0, 3) }, nul
     }
   }, empty);
 }
+// The first answer is too short, the second one is good. A bare list is accepted as well.
+for (const answers of [[{ pairs: CARDS.pairs.slice(0, 2) }, CARDS], [CARDS.pairs], [[CARDS]]]) {
+  await withWorker((_, call) => { Object.assign(changing, { now: answers[Math.min(call, answers.length) - 1] }); return 200; }, async ({ solve, called }) => {
+    assert.equal((await solve(...cards('domino'))).body.deckPatch.pairs.length, 4);
+    assert.equal(called.length, answers.length);
+  }, changing);
+}
+await withFastClock(() => withWorker(() => 200, async ({ solve, called }) => {
+  const { body } = await solve(...cards('domino'));
+  assert.match(body.error, /incomplete card set \(pairs: 1\)/);
+  assert.ok(called.length <= 2);
+}, { pairs: CARDS.pairs.slice(0, 1) }));
 console.log('PASS AI cards for KAAJarat: six formats, no repeated answers, bad input refused');
