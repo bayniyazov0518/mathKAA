@@ -25,7 +25,7 @@ Integrated into **MathKAA** (`modules/kaa-jarat/app/`) from a separate source re
 | Field | Value |
 |---|---|
 | Source repository | https://github.com/bayniyazov0518/KAAJarat |
-| Source commit | `4248131970379f26322243e16f30bcafc0cd6a72` (2026-12-26) |
+| Source commit | `cc74cbf3c2ba578602a40ce44a7b4b91a7cca56d` (2026-12-26) |
 | Verification | Built from that commit on 2026-12-26 |
 
 `app/` is build output. Do not edit it here. To update it, run in the source repository:
