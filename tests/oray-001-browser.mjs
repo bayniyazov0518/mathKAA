@@ -65,6 +65,9 @@ async function runSuite(browser, origin, screenshotDir) {
     });
     await page.goto(origin, { waitUntil: 'domcontentloaded' });
     await page.locator('#mkShowcaseSvg > *').first().waitFor({ state: 'attached' });
+    // The card is at the bottom of the home page and changes models only on screen
+    await page.locator('#mkShowcaseCard').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
     return { context, page, errors };
   }
 
@@ -75,7 +78,7 @@ async function runSuite(browser, origin, screenshotDir) {
       const { context, page, errors } = await openPage(w);
       try {
         const expMeasure = await page.evaluate(() => {
-          const hero = document.querySelector('.mk-hero').getBoundingClientRect();
+          const hero = document.querySelector('#orayDaily').getBoundingClientRect();
           const card = document.querySelector('#mkShowcaseCard').getBoundingClientRect();
           const overflow = document.documentElement.scrollWidth - window.innerWidth;
           return {
@@ -97,7 +100,7 @@ async function runSuite(browser, origin, screenshotDir) {
         await page.locator('#orayTabChallenge').click();
         await page.locator('#orayPanelChallenge').waitFor({ state: 'visible' });
         const chMeasure = await page.evaluate(() => {
-          const hero = document.querySelector('.mk-hero').getBoundingClientRect();
+          const hero = document.querySelector('#orayDaily').getBoundingClientRect();
           const card = document.querySelector('#mkShowcaseCard').getBoundingClientRect();
           const overflow = document.documentElement.scrollWidth - window.innerWidth;
           return {
@@ -122,6 +125,58 @@ async function runSuite(browser, origin, screenshotDir) {
         assert.equal(errors.length, 0, errors.join('\n'));
         metricsByWidth[w] = { exp: expMeasure, ch: chMeasure };
         return `heroH=${expMeasure.heroH}px cardH=${expMeasure.cardH}px->${chMeasure.cardH}px overflow=${expMeasure.overflow}px`;
+      } finally {
+        await context.close();
+      }
+    });
+  }
+
+  // The Circle Board at the top: draw, measure, fullscreen, languages
+  for (const w of [360, 1440]) {
+    await check(`Circle Board drawing, languages and fullscreen (${w}px)`, async () => {
+      const { context, page, errors } = await openPage(w);
+      try {
+        const state = () => page.evaluate(() => window.KAAOrayHero.getDebugState().circle);
+        assert.equal((await state()).isSample, true);
+        const svg = page.locator('#orayCircleSvg');
+        async function draw(part) {
+          await svg.scrollIntoViewIfNeeded();
+          const box = await svg.boundingBox();
+          const r = Math.min(box.width, box.height) * 0.35;
+          const at = (a) => [box.x + box.width / 2 + r * Math.cos(a), box.y + box.height / 2 + r * Math.sin(a)];
+          await page.mouse.move(...at(0));
+          await page.mouse.down();
+          for (let i = 1; i <= 60; i++) await page.mouse.move(...at(2 * Math.PI * part * i / 60));
+          await page.mouse.up();
+        }
+        await draw(1);
+        const drawn = await state();
+        assert.equal(drawn.isSample, false);
+        assert.ok(drawn.result.closed && drawn.best >= 97, `best ${drawn.best}`);
+        assert.equal(await page.locator('#orayCircleBest').innerText(), `${drawn.best}%`);
+        assert.match(await page.locator('#orayCircleRatio').innerText(), /^3,1[345]$/);
+
+        await draw(0.5);
+        assert.equal((await state()).result.closed, false);
+        assert.equal(await page.locator('#orayCircleRatio').innerText(), '–');
+        assert.equal((await state()).best, drawn.best, 'an open line must not change the best result');
+
+        const messages = new Set();
+        for (const lang of ['kaa', 'uz', 'ru']) {
+          await page.locator(`[data-lang="${lang}"]`).click();
+          messages.add(await page.locator('#orayCircleMessage').innerText());
+        }
+        assert.equal(messages.size, 3);
+        assert.equal((await state()).best, drawn.best, 'a language change must keep the drawing');
+
+        await page.locator('#orayCircleFsBtn').click();
+        assert.equal((await state()).isFullscreen, true);
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !window.KAAOrayHero.getDebugState().circle.isFullscreen);
+        await page.locator('#orayCircleSampleBtn').click();
+        assert.equal((await state()).isSample, true);
+        assert.equal(errors.length, 0, errors.join('\n'));
+        return `best ${drawn.best}%`;
       } finally {
         await context.close();
       }

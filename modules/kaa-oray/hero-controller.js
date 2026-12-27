@@ -1,5 +1,6 @@
 /**
  * MathKAA KAAOray — Compact Interactive Hero Controller (ORAY-001)
+ * Starts the Circle Board at the top of the home page.
  * Coordinates the two compact tabs inside #mkShowcaseCard (Math Explorer
  * default + Math Challenge user-selected), keyboard tab accessibility,
  * fullscreen lifecycle, theme/locale sync, and pause/cleanup rules.
@@ -10,6 +11,9 @@
   let initialized = false;
   let activeTab = "explorer";
   let isFullscreen = false;
+  let circle = null;
+  let cardOnScreen = false;
+  let homeOpen = false;
   let explorer = null;
   let challenge = null;
   let themeObserver = null;
@@ -66,6 +70,44 @@
     } else if (meta.sourceType === "tool" && typeof currentCtx.openToolById === "function") {
       currentCtx.openToolById(meta.id);
     }
+  }
+
+  function ensureCircle() {
+    if (circle || !window.KAAOrayCircle) return;
+    const el = (id) => document.getElementById(id);
+    circle = window.KAAOrayCircle.createCircleBoard({
+      t: currentCtx.t,
+      dom: {
+        card: el("orayCircleCard"),
+        svg: el("orayCircleSvg"),
+        line: el("orayCircleLine"),
+        result: el("orayCircleResult"),
+        ideal: el("orayCircleIdeal"),
+        diameter: el("orayCircleDiameter"),
+        center: el("orayCircleCenter"),
+        score: el("orayCircleScore"),
+        message: el("orayCircleMessage"),
+        length: el("orayCircleLength"),
+        diameterValue: el("orayCircleDiameterValue"),
+        ratio: el("orayCircleRatio"),
+        best: el("orayCircleBest"),
+        sampleBtn: el("orayCircleSampleBtn"),
+        fsBtn: el("orayCircleFsBtn")
+      }
+    });
+  }
+
+  // The card is at the bottom of the page. The model of the day must still be
+  // there when the visitor scrolls down, so models change only on screen.
+  function watchCard() {
+    if (typeof IntersectionObserver !== "function") {
+      cardOnScreen = true;
+      return;
+    }
+    new IntersectionObserver((entries) => {
+      cardOnScreen = entries[entries.length - 1].isIntersecting;
+      if (explorer) explorer.setHomeVisible(homeOpen && cardOnScreen);
+    }, { threshold: 0.3 }).observe(getCard());
   }
 
   function ensureExplorer() {
@@ -220,11 +262,15 @@
     if (!initialized) {
       initialized = true;
       bindGlobalEvents();
+      watchCard();
+      ensureCircle();
       ensureExplorer();
       selectTab("explorer", false);
     }
+    homeOpen = true;
+    if (circle) circle.setContext({ t: currentCtx.t });
     if (explorer) {
-      explorer.setHomeVisible(true);
+      explorer.setHomeVisible(cardOnScreen);
       explorer.setContext({ lang: currentCtx.lang, t: currentCtx.t });
     }
     if (challenge) {
@@ -234,6 +280,7 @@
   }
 
   function stopAnimation() {
+    homeOpen = false;
     if (explorer) {
       explorer.setHomeVisible(false);
       explorer.stopAnimation();
@@ -249,6 +296,7 @@
       initialized,
       activeTab,
       isFullscreen,
+      circle: circle ? circle.getState() : null,
       explorer: explorer ? explorer.getState() : null,
       challenge: challenge ? challenge.getState() : null
     };
