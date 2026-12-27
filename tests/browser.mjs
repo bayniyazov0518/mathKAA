@@ -499,6 +499,52 @@ async function runScenarios(browser, origin, width) {
         await root.locator('.klass-notice.is-error').waitFor();
       }
     }],
+    ['KAAKlass gives a lesson, a lab and every game, and each opens for the student', async page => {
+      const root = page.locator('#kaaklass');
+      const act = (name, id) => root.locator('[data-act="' + name + '"]' + (id ? '[data-id="' + id + '"]' : '')).first().click();
+      await goToModule(page, 'live');
+      await act('new-class');
+      await root.locator('[name="className"]').fill('9-A');
+      await root.locator('form button[type="submit"]').click();
+      const links = {};
+      const games = await page.evaluate(() => ModuleRegistry.getById('play').games.map(game => game.id));
+      assert.equal(games.length, 7);
+      await act('wizard');
+      assert.deepEqual((await root.locator('[data-act="material-type"]').allInnerTexts()).map(text => text.trim()),
+        ['KAASabaq', 'KAALab', 'KAAOyın', 'KAASınaw', 'KAASat']);
+      for (const [type, ref] of [['lesson'], ['lab', 'LAB-001'], ...games.map(id => ['game', id])]) {
+        await act('material-type', type);
+        await act('choose', ref);
+        await root.locator('form button[type="submit"]').click();
+        links[ref ?? type] = await root.locator('[name="link"]').inputValue();
+        await act('class-page');
+        await act('wizard');
+      }
+      const open = async key => {
+        await page.goto('about:blank');
+        await page.goto(links[key]);
+        await act('start-task');
+      };
+      await open('lesson');
+      await page.locator('#section-live.active').waitFor({ state: 'detached' });
+      assert.equal(await page.locator('#section-lessons.active').count(), 1);
+      await open('LAB-001');
+      await page.locator('#section-visuals.active').waitFor();
+      const names = { 'tez-esap': 'Tez Esap', kakuro: 'Matematikalıq Krossvord', 'game-2048': '2048 Sanlar', sudoku: 'Sudoku 9×9',
+        shaxmat: 'Shaxmat', shashka: 'Shashka 8×8', domino: 'Domino Klassik' };
+      for (const id of games) {
+        await open(id);
+        await page.locator('#section-play.active').waitFor();
+        await page.frameLocator('#kaaoyinFrame').getByRole('heading', { name: names[id] }).first().waitFor();
+        assert.equal(await page.frameLocator('#kaaoyinFrame').locator('#oyinlar article').count(), 0, id + ' opened the catalog');
+      }
+      // A second game replaces the one that is open.
+      await page.evaluate(() => MathKAAShell.openGameById('sudoku'));
+      await page.frameLocator('#kaaoyinFrame').getByRole('heading', { name: 'Sudoku 9×9' }).first().waitFor();
+      await page.locator('[data-return="open"]').click();
+      await act('finish-task');
+      await root.locator('.klass-result').waitFor();
+    }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();
       for (const lang of languages) {

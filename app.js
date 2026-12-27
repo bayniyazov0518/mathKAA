@@ -311,19 +311,23 @@
     syncEmbeddedModuleFrame("kaasatFrame", "modules/kaa-sat/app/index.html", false);
   }
 
+  function loadEmbeddedModuleFrame(frameId, baseSrc, extra = {}) {
+    const params = new URLSearchParams({
+      lang: state.lang || "kaa",
+      theme: state.theme || "light",
+      embed: "1",
+      ...extra
+    });
+    const proxyUrl = typeof window.MATHKAA_AI_PROXY_URL === "string" ? window.MATHKAA_AI_PROXY_URL.trim() : "";
+    if (proxyUrl) params.set("aiProxy", proxyUrl);
+    document.getElementById(frameId).setAttribute("src", `${baseSrc}?${params.toString()}`);
+  }
+
   function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
     const frame = document.getElementById(frameId);
     if (!frame) return;
     if (!frame.getAttribute("src")) {
-      if (!ensureLoaded) return;
-      const params = new URLSearchParams({
-        lang: state.lang || "kaa",
-        theme: state.theme || "light",
-        embed: "1"
-      });
-      const proxyUrl = typeof window.MATHKAA_AI_PROXY_URL === "string" ? window.MATHKAA_AI_PROXY_URL.trim() : "";
-      if (proxyUrl) params.set("aiProxy", proxyUrl);
-      frame.setAttribute("src", `${baseSrc}?${params.toString()}`);
+      if (ensureLoaded) loadEmbeddedModuleFrame(frameId, baseSrc);
       return;
     }
     try {
@@ -760,8 +764,11 @@
       }
     },
     openGameById: (id) => {
-      if (state.practiceGames.some((game) => game.id === id)) openIframeGameById(id);
-      else switchSection("play");
+      if (state.practiceGames.some((game) => game.id === id)) return openIframeGameById(id);
+      if (window.ModuleRegistry.getById("play").games.some((game) => game.id === id)) {
+        loadEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", { game: id });
+      }
+      switchSection("play");
     }
   };
 
@@ -775,7 +782,7 @@
           lessons: (window.KAASabaqV040 && window.KAASabaqV040.getTopicCount()) || allLessons.length,
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
-          games: window.ModuleRegistry.getById("play").gameCount + state.practiceGames.length
+          games: window.ModuleRegistry.getById("play").games.length + state.practiceGames.length
         },
         openSection: switchSection,
         ...materialOpeners

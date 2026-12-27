@@ -19,6 +19,10 @@
   const pickTypes = remote => (remote ? [...MATERIAL_TYPES, "sat", "sheet"] : [...MATERIAL_TYPES, "sat"]);
   const TYPE_ICON = { lesson: "lessons", lab: "visuals", game: "play", test: "constructor", sheet: "task", sat: "sat" };
 
+  // The section each kind of task comes from. A worksheet is made in KAAKlass itself.
+  const TYPE_SECTION = { lesson: "lessons", lab: "visuals", game: "play", test: "constructor", sat: "sat" };
+  const sectionOf = type => window.ModuleRegistry.getById(TYPE_SECTION[type])?.brandName;
+
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const html = document.documentElement;
@@ -118,10 +122,7 @@
   // Packaged labs and games only: something saved in one browser does not exist in another.
   const labs = () => (window.KAALabCatalog150?.LABS_150 ?? []).filter(lab => lab.status === "active")
     .map(lab => ({ type: "lab", ref: lab.id, title: lab.title, grades: lab.gradeLevels ?? [] }));
-  const games = () => (window.APP_DATA?.games ?? []).map(game => ({
-    type: "game", ref: game.id, grades: [],
-    title: Object.fromEntries(["kaa", "uz", "ru"].map(key => [key, game.i18n?.[key]?.title ?? game.i18n?.kaa?.title ?? game.id]))
-  }));
+  const games = () => window.ModuleRegistry.getById("play").games.map(({ id, title }) => ({ type: "game", ref: id, title, grades: [] }));
   const materials = () => [...lessons, ...labs(), ...games()];
 
   let assessment = null;
@@ -491,7 +492,7 @@
   function chooseStep() {
     const { type, query, grade } = ui.wizard;
     return `<section class="klass-card"><div class="klass-types" role="group" aria-label="${tx("step1")}">${pickTypes(currentClass().remote).map(item =>
-      `<button type="button" class="klass-pill" data-act="material-type" data-id="${item}" aria-pressed="${item === type}">${icon(TYPE_ICON[item])}${tx(`type_${item}`)}</button>`).join("")}</div>
+      `<button type="button" class="klass-pill" data-act="material-type" data-id="${item}" aria-pressed="${item === type}">${icon(TYPE_ICON[item])}${esc(sectionOf(item) ?? t(`type_${item}`))}</button>`).join("")}</div>
       <div class="klass-fields"><label><span>${tx("search")}</span><input type="search" name="query" autocomplete="off" value="${esc(query)}"></label>
       ${type === "sat" ? "" : `<label><span>${tx("grade")}</span><select name="materialGrade"><option value="">${tx("allGrades")}</option>${GRADES.map(item =>
         `<option value="${item}"${String(item) === grade ? " selected" : ""}>${item}</option>`).join("")}</select></label>`}</div>
