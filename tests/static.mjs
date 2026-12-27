@@ -215,7 +215,7 @@ check('KAAKlass codes name exactly one material', () => {
   const materials = [
     ...Object.keys(JSON.parse(read('modules/kaa-sabaq/data/manifest.json')).lessons).map(ref => ({ type: 'lesson', ref })),
     ...catalog().LABS_150.map(lab => ({ type: 'lab', ref: lab.id })),
-    ...context.window.APP_DATA.games.map(game => ({ type: 'game', ref: game.id }))
+    ...context.window.ModuleRegistry.getById('play').games.map(game => ({ type: 'game', ref: game.id }))
   ];
   assert.equal(new Set(materials.map(item => code.materialHash(item.type, item.ref))).size, materials.length, 'Two materials share a hash');
   for (const item of materials) {

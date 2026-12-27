@@ -190,8 +190,8 @@
     const raw = String(text || "");
     if (!raw) return "";
 
-    // Split by $$...$$ or $...$
-    const tokenRegex = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+    // Split by $$...$$ or $...$. Inside a formula `\$` is a dollar sign, not its end.
+    const tokenRegex = /(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\\n])+?\$)/g;
     let result = "";
     let lastIndex = 0;
     let match;

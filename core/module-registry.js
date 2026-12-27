@@ -128,7 +128,16 @@
       permissions: ["student", "teacher", "admin"],
       componentReference: "section-play",
       version: "4.0.0",
-      gameCount: 7,
+      // The IDs are the ones `?game=` of modules/kaa-oyin/app opens. KAAKlass codes hold them, so they must not change.
+      games: [
+        { id: "tez-esap", title: { kaa: "Tez Esap", uz: "Tez Hisob", ru: "Быстрый счёт" } },
+        { id: "kakuro", title: { kaa: "Matematikalıq Krossvord (Kakuro)", uz: "Matematik Krossvord (Kakuro)", ru: "Математический кроссворд (Какуро)" } },
+        { id: "game-2048", title: { kaa: "2048 Sanlar", uz: "2048 Sonlar", ru: "2048 Числа" } },
+        { id: "sudoku", title: { kaa: "Sudoku 9×9", uz: "Sudoku 9×9", ru: "Судоку 9×9" } },
+        { id: "shaxmat", title: { kaa: "Shaxmat", uz: "Shaxmat", ru: "Шахматы" } },
+        { id: "shashka", title: { kaa: "Shashka 8×8", uz: "Shashka 8×8", ru: "Шашки 8×8" } },
+        { id: "domino", title: { kaa: "Domino Klassik", uz: "Domino Klassik", ru: "Домино Классик" } }
+      ],
       translations: {
         kaa: { label: "Matematikalıq oyınlar", desc: "Jeti oyın: Tez Esap, Kakuro, Sudoku, 2048, shaxmat, shashka hám domino" },
         uz: { label: "Matematik o‘yinlar", desc: "Yetti o‘yin: Tez Hisob, Kakuro, Sudoku, 2048, shaxmat, shashka va domino" },

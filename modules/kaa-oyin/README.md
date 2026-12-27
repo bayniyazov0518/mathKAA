@@ -10,6 +10,7 @@ Integrated into **MathKAA** (`modules/kaa-oyin/app/`) from a separate source rep
   - Active core module `id: "play"` (`section-play`) in `core/module-registry.js` and `modules/kaa-oyin/module.json`.
   - Language and theme come from the MathKAA shell through URL parameters and same-origin `postMessage`. With `embed=1` the app hides its own menu.
   - `?game=` opens one game: `sudoku`, `tez-esap`, `shashka`, `domino`, `shaxmat`, `game-2048`, `kakuro`.
+- **Tasks in KAAKlass.** `games` of the `play` entry in `core/module-registry.js` lists the seven IDs and names; a teacher gives a game as a task and it opens through `?game=`. Keep the list equal to the app's.
 - **Games a teacher saved earlier** (`vm_practice_games_v1`) are listed below the frame by `app.js` and open in the full-screen viewer. The panel is hidden when there are none.
 
 ## Browser storage

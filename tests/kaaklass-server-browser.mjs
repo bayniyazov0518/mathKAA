@@ -228,6 +228,29 @@ const run = async width => {
   await student.click('[data-form="acc-in"] button[type="submit"]');
   await student.waitForSelector("#kaaklass .klass-score");
   assert.equal(await student.locator(".klass-score").first().textContent(), "65%");
+
+  // KAASat questions go out as a test too, and their result arrives by itself.
+  await act(teacher, "wizard").click();
+  await act(teacher, "material-type", "sat").click();
+  await act(teacher, "choose", "kaasat_practice_1-module1").click();
+  await act(teacher, "sat-none").click();
+  for (const id of ["t1_m1_q1", "t1_m1_q4"]) await teacher.check(`[name="satQuestion"][value="${id}"]`);
+  await fits(teacher, "kaasat questions");
+  await teacher.click('[data-form="sat-pick"] button[type="submit"]');
+  await teacher.click('[data-form="create-task"] button[type="submit"]');
+  await act(teacher, "try-task").waitFor();
+  await act(student, "nav", "my").click();
+  await student.locator("#kaaklass .klass-row", { hasText: "KAASat" }).locator('[data-act="open-mine"]').click();
+  await solve(student, "o2", "121");
+  assert.equal(await student.locator(".klass-result b").textContent(), "50%");
+  await act(teacher, "class-page").click();
+  await act(teacher, "tab", "results").click();
+  // The page still shows the task looked at last; the newest one is first in the list.
+  await teacher.selectOption('[name="resultTask"]', { index: 0 });
+  await teacher.waitForFunction(() => document.querySelector("#kaaklass [data-sheet]")?.value === "50");
+  await act(teacher, "answers").click();
+  assert.match(await teacher.locator("[data-answers] li:nth-child(2)").innerText(), /✗ 121[\s\S]*122/);
+  await fits(teacher, "kaasat answers");
   for (const page of [teacher, student, second]) await page.context().close();
 };
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## KAAKlass: KAASat questions as tasks, results by link (2026-12-27)
+
+- A teacher can give KAASat questions as a task: a set by area and level, a module of a test, or the diagnostic. Questions that are not needed can be left out.
+- KAAOyın's seven games can be given as tasks again: the list had been empty since the new games came. The task wizard now names each choice by its section: KAASabaq, KAALab, KAAOyın, KAASınaw, KAASat.
+- The student answers in KAASınaw and gets a score. In a class on the server the result reaches the teacher by itself.
+- In a class without a server the student copies a result link after any test and sends it to the teacher. The teacher opens it, or pastes it on the results page, and saves the mark. The score is counted on the teacher's page from the answers.
+- A dollar sign inside a formula (`\$`) no longer breaks the formula in tests and worksheets.
+
 ## KAASat: a personal study plan (2026-12-27)
 
 - A diagnostic of 16 new questions shows in which of the four SAT areas a student makes the most mistakes.
