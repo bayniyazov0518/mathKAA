@@ -26,7 +26,7 @@ Write original questions only. SAT is a trademark of the College Board, whose ow
 | Field | Value |
 |---|---|
 | Source repository | https://github.com/bayniyazov0518/KAASat |
-| Source commit | `c4a9c856c620bcd76bc7a278432c723564dc741d` (2026-12-27) |
+| Source commit | `7eafaf47fc8c50019fe9e645a59b3b948c5d6a51` (2026-12-27) |
 | Verification | Built from that commit on 2026-12-27 |
 
 `app/` is build output. Do not edit it here. To update it, run in the source repository:

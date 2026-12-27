@@ -1,5 +1,9 @@
 # Changelog
 
+## KAASat: six new questions (2026-12-27)
+
+- Six questions that followed published SAT questions with other numbers are replaced by our own on the same skills and of the same difficulty.
+
 ## KAASat: preparation for SAT Math (2026-12-27)
 
 - KAASat is now an active section, built from its own repository into `modules/kaa-sat/app/`: three adaptive tests in the Digital SAT format, 106 questions with explained answers in three languages, a glossary of 50 terms, an error log and an AI tutor.
