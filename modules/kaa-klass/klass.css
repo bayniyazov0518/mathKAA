@@ -343,3 +343,13 @@
 #kaaklass .klass-symbols button:hover { border-color: var(--mk-blue); }
 #kaaklass .klass-score-field { max-width: 12rem; }
 @media (max-width: 480px) { .klass-symbols { flex-wrap: nowrap; overflow-x: auto; } #kaaklass .klass-symbols button { flex: none; min-width: 44px; min-height: 44px; } }
+
+/* KAASat questions a teacher chooses from */
+.klass-questions { display: grid; gap: .6rem; }
+.klass-questions label { display: grid !important; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .75rem; padding: .85rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-weight: 400 !important; cursor: pointer; }
+.klass-questions label:has(:checked) { border-color: var(--mk-blue); }
+#kaaklass .klass-questions input { width: 1.4rem; height: 1.4rem; min-height: 0; accent-color: var(--blue-600); }
+.klass-question { display: grid; gap: .5rem; min-width: 0; overflow-x: auto; overflow-wrap: anywhere; color: var(--text-main); font-size: 1rem; }
+.klass-question img { max-width: 100%; height: auto; border-radius: var(--radius-sm); background: #fff; }
+.klass-choices { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
+.klass-choices .is-right { color: var(--mk-teal); font-weight: 700; }

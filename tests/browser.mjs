@@ -416,6 +416,89 @@ async function runScenarios(browser, origin, width) {
       assert.equal(await page.evaluate(() => window.injected), undefined);
       assert.equal(await page.locator('img[src="x"]').count(), 0);
     }],
+    ['KAAKlass gives KAASat questions and takes the result by link', async page => {
+      const root = page.locator('#kaaklass');
+      const act = name => root.locator('[data-act="' + name + '"]').first().click();
+      const fits = async label => {
+        const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert.ok(extra <= 1, label + ' overflows by ' + extra + 'px');
+      };
+      await page.evaluate(() => { navigator.clipboard.writeText = async text => { window.copied = text; }; });
+      await goToModule(page, 'live');
+      await act('new-class');
+      await root.locator('[name="className"]').fill('11-A');
+      await root.locator('form button[type="submit"]').click();
+      await act('wizard');
+      await root.locator('[data-act="material-type"][data-id="sat"]').click();
+      await root.locator('[data-act="choose"][data-id="kaasat_practice_1-module1"]').click();
+      assert.equal(await root.locator('[name="satQuestion"]:checked').count(), 12);
+      await fits('Question list');
+      await act('sat-none');
+      await root.locator('[data-form="sat-pick"] button[type="submit"]').click();
+      await root.locator('.klass-notice.is-error').waitFor();
+      // A choice, a picture with a whole number, and a decimal answer.
+      for (const id of ['t1_m1_q1', 't1_m1_q4', 't1_m1_q11']) await root.locator('[name="satQuestion"][value="' + id + '"]').check();
+      await root.locator('[data-form="sat-pick"] button[type="submit"]').click();
+      await root.locator('[name="attempts"]').selectOption('1');
+      await root.locator('form button[type="submit"]').click();
+      const link = await root.locator('[name="link"]').inputValue();
+      assert.ok(link.length < 900, 'The link is too long for a QR code: ' + link.length);
+      const teacher = await page.evaluate(() => localStorage.getItem('mathkaa.kaaklass.v1'));
+      // The student has none of the teacher's data.
+      await page.evaluate(() => localStorage.clear());
+      await page.goto('about:blank');
+      page.on('dialog', dialog => dialog.accept());
+      await page.goto(link);
+      await page.evaluate(() => { navigator.clipboard.writeText = async text => { window.copied = text; }; });
+      await act('start-task');
+      const sinaw = page.locator('#sinaw-professional');
+      await sinaw.locator('[data-response][value="o2"]').check();
+      await sinaw.locator('[data-action="next"]').click();
+      assert.ok(await sinaw.locator('.assessment-image').evaluate(image => image.naturalWidth) > 0, 'The figure is missing');
+      await fits('Question with a figure');
+      await sinaw.locator('input[name="response"]').fill('121');
+      await sinaw.locator('[data-action="next"]').click();
+      await sinaw.locator('input[name="response"]').fill('15/2');
+      await sinaw.locator('[data-action="submit"]').first().click();
+      await page.locator('[data-return="open"]').click();
+      assert.equal(await root.locator('.klass-result b').innerText(), '67%');
+      await act('copy-result');
+      await root.locator('.klass-notice.is-error').waitFor();
+      await root.locator('[name="profile"]').fill('Aybek <b>');
+      await act('copy-result');
+      await page.waitForFunction(() => window.copied);
+      const result = await page.evaluate(() => window.copied);
+      // Without the class the result has nowhere to go.
+      await page.evaluate(() => localStorage.clear());
+      await page.goto('about:blank');
+      await page.goto(result);
+      await root.locator('.klass-notice.is-error').waitFor();
+      // The teacher's page counts the score from the answers and writes it down.
+      await page.evaluate(data => localStorage.setItem('mathkaa.kaaklass.v1', data), teacher);
+      await page.goto('about:blank');
+      await page.goto(result);
+      await root.locator('[data-form="save-result"]').waitFor();
+      assert.equal(await root.locator('.klass-result b').innerText(), '67%');
+      assert.equal(await root.locator('.klass-marks').innerText().then(text => text.replace(/\s/g, '')), '✓✗✓');
+      await fits('Result from a student');
+      await root.locator('[data-form="save-result"] button[type="submit"]').click();
+      assert.equal(await root.locator('[data-mark="score"]').inputValue(), '67');
+      assert.equal(await root.locator('.klass-table tbody th').innerText(), 'Aybek <b>');
+      // The same link pasted into the results page finds the student it already has.
+      await root.locator('[name="resultLink"]').fill(' ' + result);
+      await root.locator('[data-form="open-result"] button').click();
+      await root.locator('[data-form="save-result"] .klass-warning').waitFor();
+      assert.equal(await root.locator('[name="incomingStudent"] option').count(), 2);
+      const forged = await page.evaluate(async data => {
+        const good = await KAAKlassCode.decodeResult(data);
+        return KAAKlassCode.encodeResult({ ...good, responses: { q99: 'o1' } });
+      }, result.split('klass-result=')[1]);
+      for (const bad of ['klass-result=' + forged, 'klass-result=AAAA']) {
+        await page.goto('about:blank');
+        await page.goto(link.split('#')[0] + '#' + bad);
+        await root.locator('.klass-notice.is-error').waitFor();
+      }
+    }],
     ['Language switching and Light/Dark themes', async page => {
       const headings = new Set();
       for (const lang of languages) {

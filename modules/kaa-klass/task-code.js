@@ -165,12 +165,26 @@
     return { ...value, files: onlyFiles(value.files ?? []) };
   }
 
-  const encodeTest = ({ test, day = null, attempts = 0, files = [] }) => pack({ day, attempts, files, test });
-  // The caller still has to validate `test` with the assessment model.
+  // A link holds either a whole test or, for KAASat questions, only their IDs: `sat` is { id, set, ids }.
+  const encodeTest = ({ test, sat, day = null, attempts = 0, files = [] }) => pack({ day, attempts, files, ...(sat ? { sat } : { test }) });
+  // The caller still has to validate `test` with the assessment model, and to find the questions of `sat`.
   async function decodeTest(data) {
-    const { day, attempts, files, test } = await unpack(data);
+    const { day, attempts, files, test, sat } = await unpack(data);
     if (!Number.isInteger(attempts) || attempts < 0 || attempts > 10) throw new TypeError("invalid-link");
-    return { day, attempts, files, test };
+    if (sat !== undefined && !(isPlain(sat) && isText(sat.id, 40) && isText(sat.set, 80) && Array.isArray(sat.ids))) throw new TypeError("invalid-link");
+    return { day, attempts, files, test, sat };
+  }
+
+  // What a student sends back from a class without a server: the answers, not a score. The teacher's
+  // page scores them with its own copy of the test. The caller checks the answers against that test.
+  const encodeResult = ({ ref, name, at, number, responses }) => pack({ day: null, result: { ref, name, at, number, responses } });
+  async function decodeResult(data) {
+    const { result } = await unpack(data);
+    if (!isPlain(result) || typeof result.ref !== "string" || !/^klass-[0-9a-f]{16}$/.test(result.ref) || !isText(result.name, 60) ||
+      !Number.isSafeInteger(result.at) || result.at < 0 || result.at > 8.64e15 ||
+      !Number.isInteger(result.number) || result.number < 1 || result.number > 999 || !isPlain(result.responses)) throw new TypeError("invalid-link");
+    const { ref, name, at, number, responses } = result;
+    return { ref, name: name.trim(), at, number, responses };
   }
 
   // A lesson, lab or game with files. The caller still has to find the material in its own lists.
@@ -182,7 +196,7 @@
   }
 
   window.KAAKlassCode = Object.freeze({
-    TYPES, MAX_LINK_DATA, MAX_FILES, encodeCode, decodeCode, compactTest, encodeTest, decodeTest,
+    TYPES, MAX_LINK_DATA, MAX_FILES, encodeCode, decodeCode, compactTest, encodeTest, decodeTest, encodeResult, decodeResult,
     encodeTask, decodeTask, fileUrl, validFiles,
     SHEET, validSheet, plainSheet, validSheetAnswers, filledIn,
     validDay, dayOf, dayFromInput, dayToInput, dayLabel, materialHash

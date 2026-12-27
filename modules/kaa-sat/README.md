@@ -9,6 +9,7 @@ Integrated into **MathKAA** (`modules/kaa-sat/app/`) from a separate source repo
 - **Graphing calculator** of our own (`src/lib/graphMath.ts` in the source repository): functions, inequalities, circles, sliders, points and regression. It parses formulas and never runs them as code. No script from another site is loaded.
 - **Glossary** of 50 terms with cards and a quiz, and an **error log** with causes and notes.
 - **AI tutor** through the shared AI proxy (`POST /api/aqil/solve`). The checked answer is sent with the question. `src/lib/platformTutor.ts` holds the address; it cannot come from a link.
+- **Tasks in KAAKlass.** The build also writes the question bank to `app/questions.json`. `tasks.mjs` (written here, not built) groups it into sets by area and level, by test module, and the diagnostic, and turns the chosen questions into a KAASınaw test. A teacher gives them in KAAKlass.
 - **Platform integration:**
   - Active core module `id: "sat"` (`section-sat`) in `core/module-registry.js` and `modules/kaa-sat/module.json`.
   - Language and theme come from the MathKAA shell through URL parameters and same-origin `postMessage`.
@@ -28,7 +29,7 @@ Write original questions only. SAT is a trademark of the College Board, whose ow
 | Field | Value |
 |---|---|
 | Source repository | https://github.com/bayniyazov0518/KAASat |
-| Source commit | `ffde676f4df3070cf8631fb83cd349f490cea8f2` (2026-12-27) |
+| Source commit | `9c265a30424fb9984b45918eba6abf61868ece09` (2026-12-27) |
 | Verification | Built from that commit on 2026-12-27 |
 
 `app/` is build output. Do not edit it here. To update it, run in the source repository:
