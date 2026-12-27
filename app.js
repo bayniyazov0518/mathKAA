@@ -261,6 +261,7 @@
     syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
     syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", false);
     syncEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", false);
+    syncEmbeddedModuleFrame("kaasatFrame", "modules/kaa-sat/app/index.html", false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -307,6 +308,7 @@
     syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
     syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", false);
     syncEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", false);
+    syncEmbeddedModuleFrame("kaasatFrame", "modules/kaa-sat/app/index.html", false);
   }
 
   function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
@@ -679,6 +681,8 @@
       sectionName = "studio";
     } else if (sectionName === "oyin" || sectionName === "kaaoyin") {
       sectionName = "play";
+    } else if (sectionName === "kaasat" || sectionName === "soon:sat") {
+      sectionName = "sat";
     } else if (sectionName === "diagnostics") {
       sectionName = "constructor"; // KAABaha is closed; tests are checked in KAASınaw.
     }
@@ -727,6 +731,8 @@
       syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", true);
     } else if (state.activeSection === "play") {
       syncEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", true);
+    } else if (state.activeSection === "sat") {
+      syncEmbeddedModuleFrame("kaasatFrame", "modules/kaa-sat/app/index.html", true);
     }
   }
 
@@ -4390,6 +4396,7 @@
     if (hashSection === "turmis" || hashSection === "kaaturmis" || hashSection === "soon:life") hashSection = "life";
     if (hashSection === "jarat" || hashSection === "kaajarat" || hashSection === "soon:studio") hashSection = "studio";
     if (hashSection === "oyin" || hashSection === "kaaoyin") hashSection = "play";
+    if (hashSection === "kaasat" || hashSection === "soon:sat") hashSection = "sat";
     if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
       switchSection(hashSection);
     }

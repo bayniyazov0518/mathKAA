@@ -23,6 +23,7 @@
 | KAAQural (Tools) | `modules/kaa-qural/{tool-registry.js,catalog-host.js,index.html}`, `modules/kaa-qural/shared/{engine,upgrade,catalog,catalog-search,host-bridge}.js`, `modules/kaa-qural/01..06/QR-*.html` | `window.KAA_TOOLS` (40 entries, all active), draggable/resizable `KAAQuralHost` |
 | KAADoska (Board) | `modules/kaa-doska/` | Multipage canvas, classroom tools, KAASabaq/KAALab/KAAQural library, recording and project files |
 | KAAOyın (Games) | `modules/kaa-oyin/app/`, `#section-play` | Seven games from a separate source repository; games saved by a teacher (`vm_practice_games_v1`) are listed below them |
+| KAASat (SAT Math) | `modules/kaa-sat/app/`, `#section-sat` | Built from a separate source repository; results and the error log stay in `mathkaa.kaasat.v1` |
 | QA & AI Workspace | `AGENTS.md`, `HANDOVER.md`, `TASKS.md`, `docs/ai/*`, `prompts/*`, `scripts/*`, `tests/*`, `imports/` | Shared Codex/Antigravity/Gemini workflow, CI tests, batch import & validation scripts |
 
 > KAAQural Bridge v1 accepts QR-009–025 and QR-030–033 over same-origin HTTP(S) and inserts one undoable image on the active board page. PED-001 preserves tool IDs across registry gaps and retains historical storage keys. See [PED-001 review notes](PEDAGOGICAL_PACK_01.md), [GEO-002 release and QA](GEOMETRY_PACK_02.md), and [KAADoska integration](../../modules/kaa-doska/INTEGRATION.md).
@@ -37,10 +38,10 @@
 
 ## 3. Module Registry (`core/module-registry.js`)
 
-Total modules: **17** (**13** `active`, **4** `soon`):
+Total modules: **17** (**14** `active`, **3** `soon`):
 
-- **Active (`status: "active"`), each in `#section-<id>`:** `home` (`KAAOray`), `lessons` (`KAASabaq`), `visuals` (`KAALab`), `constructor` (`KAASınaw`), `play` (`KAAOyın`), `task` (`KAATapsırma`), `tools` (`KAAQural`), `eboard` (`KAADoska`), `studio` (`KAAJarat`), `formula` (`KAAFormula`), `life` (`KAATurmıs`), `live` (`KAAKlass`), `ai` (`KAAAqıl`).
-- **Planned (`status: "soon"`):** `sat` (`KAASat`), `library` (`KAAKitap`), `analytics` (`KAATallaw`), `community` (`KAAJámaat`).
+- **Active (`status: "active"`), each in `#section-<id>`:** `home` (`KAAOray`), `lessons` (`KAASabaq`), `visuals` (`KAALab`), `constructor` (`KAASınaw`), `sat` (`KAASat`), `play` (`KAAOyın`), `task` (`KAATapsırma`), `tools` (`KAAQural`), `eboard` (`KAADoska`), `studio` (`KAAJarat`), `formula` (`KAAFormula`), `life` (`KAATurmıs`), `live` (`KAAKlass`), `ai` (`KAAAqıl`).
+- **Planned (`status: "soon"`):** `library` (`KAAKitap`), `analytics` (`KAATallaw`), `community` (`KAAJámaat`).
 
 ## 4. KAALab Catalog & Integration Contract
 

@@ -96,6 +96,37 @@ async function runScenarios(browser, origin, width) {
       await goToModule(page, 'play');
       await games.getByText('Oyınlar katalogı').waitFor();
     }],
+    ['KAASat keeps an open test on a language change, scores it and saves the result', async page => {
+      await goToModule(page, 'sat');
+      const sat = page.frameLocator('#kaasatFrame');
+      const button = name => sat.getByRole('button', { name, exact: true });
+      await button('Mock test').click();
+      await button('Testti baslaw').first().click();
+      await sat.locator('button:has-text("19")').first().click();
+      for (const lang of ['ru', 'uz', 'kaa']) {
+        await page.locator(`[data-lang="${lang}"]`).first().click();
+        await sat.getByText('Question 1 of 12').waitFor();
+      }
+      await button('Calculator').click();
+      await sat.locator('canvas').waitFor();
+      await button('Close calculator').click();
+      for (const next of ['Continue to Module 2', 'Finish & Score Exam']) {
+        await sat.getByRole('button', { name: /^Question \d+ of/ }).click();
+        await button('Go to Review Page').click();
+        await button(next).first().click();
+        if (next === 'Continue to Module 2') await button('Start Module 2').click();
+      }
+      await sat.getByText('Mock test nátiyjesi').waitFor();
+      await sat.getByRole('button', { name: /^Qátelerdi dápterge saqlaw/ }).click();
+      const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathkaa.kaasat.v1')));
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('mathkaa.kaasat.v1')).errors.length === 23);
+      assert.equal((await saved()).attempts[0].module1Score, 1);
+      // Saved data of the wrong shape must not break the section.
+      await page.evaluate(() => localStorage.setItem('mathkaa.kaasat.v1', '{"attempts":[{"id":1},null],"errors":7}'));
+      await page.reload();
+      await goToModule(page, 'sat');
+      await button('Mock testti baslaw').waitFor();
+    }],
     ['KAAJarat follows the shell language, keeps typed text and prints the answers on their own page', async page => {
       await goToModule(page, 'studio');
       const studio = page.frameLocator('#kaajaratFrame');
