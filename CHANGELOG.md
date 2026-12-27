@@ -1,8 +1,8 @@
 # Changelog
 
-## KAAOray: a circle drawn by hand opens the home page (2026-12-27)
+## KAAOray: a circle drawn by hand on the home page (2026-12-27)
 
-- The top of the home page is now a blackboard. The visitor draws a circle by hand, sees how round it is in percent, and compares its length with its diameter, which gives about π. It works with a mouse, a pen and a finger, in fullscreen, and in three languages.
+- The card at the top of the home page is now a small blackboard. The visitor draws a circle by hand, sees how round it is in percent, and compares its length with its diameter, which gives about π. It works with a mouse, a pen and a finger, in fullscreen, and in three languages.
 - The model of the day and the puzzles moved to the bottom of the home page. Nothing in them changed, except that the models take turns only while the card is on screen.
 
 ## KAAOray: a light entrance animation (2026-12-27)

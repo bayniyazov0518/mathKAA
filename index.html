@@ -71,9 +71,26 @@
       <main class="main-content">
         <!-- SECTION 1: KAAOray — Interactive MathKAA Dashboard -->
         <section id="section-home" class="view-section active is-entering">
-          <!-- Always dark, like a blackboard, in both themes -->
-          <div class="mk-hero mk-hero-board" data-theme="dark">
+          <div class="mk-hero">
+            <div>
+              <div class="mk-hero-eyebrow" data-i18n="home.heroBadge">MATHKAA • KÓR. ANALIZLE. ANÍQLA.</div>
+              <h1 class="mk-hero-title" data-i18n="home.heroTitle">Matematikanı vizual úyreniw hám modellestiriw platforması</h1>
+              <p class="mk-hero-desc" data-i18n="home.heroDesc">
+                5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.
+              </p>
+              <div class="mk-hero-cta">
+                <button type="button" class="btn btn-primary" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
+                <button type="button" class="btn mk-btn-teal" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
+                <button type="button" class="btn mk-btn-amber" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+              </div>
+            </div>
+
+            <!-- Circle Board: draw a circle by hand -->
             <div class="mk-showcase mk-circle-card" id="orayCircleCard">
+              <div class="mk-circle-head">
+                <h2 data-i18n="home.circle.title">Sheńberdi qoldan sızıp kóriń</h2>
+                <span class="mk-circle-best"><span data-i18n="home.circle.best">Eń jaqsı nátiyje</span>: <b id="orayCircleBest">–</b></span>
+              </div>
               <svg id="orayCircleSvg" class="mk-circle-svg" viewBox="0 0 740 440" role="img">
                 <defs>
                   <pattern id="orayCircleGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity="0.09" /></pattern>
@@ -87,30 +104,18 @@
                   <text id="orayCircleScore" text-anchor="middle" font-size="58" font-weight="800" fill="#ffffff"></text>
                 </g>
               </svg>
-              <p class="mk-circle-summary" id="orayCircleSummary"></p>
-              <div class="mk-circle-actions">
-                <button type="button" class="mk-oray-icon-btn" id="orayCircleSampleBtn" data-i18n="home.circle.sampleBtn">Úlgini kórsetiw</button>
-                <button type="button" class="mk-oray-icon-btn" id="orayCircleFsBtn" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>
-              </div>
-            </div>
-
-            <div class="mk-hero-text">
-              <h1 class="mk-hero-title" data-i18n="home.circle.title">Sheńberdi qoldan sızıp kóriń</h1>
               <p class="mk-circle-message" id="orayCircleMessage" aria-live="polite"></p>
-              <dl class="mk-circle-values">
-                <div><dt data-i18n="home.circle.length">Sheńber uzınlıǵı, C</dt><dd id="orayCircleLength">–</dd></div>
-                <div><dt data-i18n="home.circle.diameter">Diametr, d</dt><dd id="orayCircleDiameterValue">–</dd></div>
-                <div><dt>C : d</dt><dd id="orayCircleRatio">–</dd></div>
-                <div><dt data-i18n="home.circle.best">Eń jaqsı nátiyje</dt><dd id="orayCircleBest">–</dd></div>
-              </dl>
-              <div class="mk-hero-cta">
-                <button type="button" class="btn mk-hero-btn is-main" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
-                <button type="button" class="btn mk-hero-btn" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
-                <button type="button" class="btn mk-hero-btn" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+              <div class="mk-circle-foot">
+                <dl class="mk-circle-values">
+                  <div><dt>C</dt><dd id="orayCircleLength">–</dd></div>
+                  <div><dt>d</dt><dd id="orayCircleDiameterValue">–</dd></div>
+                  <div><dt>C : d</dt><dd id="orayCircleRatio">–</dd></div>
+                </dl>
+                <div class="mk-circle-actions">
+                  <button type="button" class="mk-oray-icon-btn" id="orayCircleSampleBtn" data-i18n="home.circle.sampleBtn">Úlgini kórsetiw</button>
+                  <button type="button" class="mk-oray-icon-btn" id="orayCircleFsBtn" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+                </div>
               </div>
-              <p class="mk-hero-desc" data-i18n="home.heroDesc">
-                5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.
-              </p>
             </div>
           </div>
 

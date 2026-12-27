@@ -57,6 +57,8 @@ window.TRANSLATIONS = {
       "visualActionLabel": "Visual háreket:"
     },
     "home": {
+      "heroBadge": "MATHKAA • KÓR. ANALIZLE. ANÍQLA.",
+      "heroTitle": "Matematikanı vizual úyreniw hám modellestiriw platforması",
       "heroDesc": "5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.",
       "ctaSabaq": "KAASabaq →",
       "ctaLab": "KAALab →",
@@ -77,9 +79,7 @@ window.TRANSLATIONS = {
         "open": "Sızıq tutaspadı. Baslaǵan noqatıńızǵa qaytıp keliń.",
         "small": "Úlkenirek sheńber sızıń.",
         "good": "Júdá anıq! C : d qatnası π ≈ 3,14 sanına jaqın.",
-        "again": "C : d qatnasın π ≈ 3,14 sanı menen salıstırıń. Jáne sızıp kóriń.",
-        "length": "Sheńber uzınlıǵı, C",
-        "diameter": "Diametr, d",
+        "again": "C — sheńber uzınlıǵı, d — diametr. C : d nı π ≈ 3,14 penen salıstırıń.",
         "best": "Eń jaqsı nátiyje",
         "sampleBtn": "Úlgini kórsetiw"
       },
@@ -1497,6 +1497,8 @@ window.TRANSLATIONS = {
       "visualActionLabel": "Vizual harakat:"
     },
     "home": {
+      "heroBadge": "MATHKAA • KÓR. ANALIZLE. ANÍQLA.",
+      "heroTitle": "Matematikani vizual o‘rganish va modellashtirish platformasi",
       "heroDesc": "5–11-sinf o‘quvchilari va o‘qituvchilari uchun interaktiv darslar, virtual laboratoriyalar, elektron doska va amaliy sinovlar — yagona ekotizimda.",
       "ctaSabaq": "KAASabaq →",
       "ctaLab": "KAALab →",
@@ -1517,9 +1519,7 @@ window.TRANSLATIONS = {
         "open": "Chiziq tutashmadi. Boshlagan nuqtangizga qaytib keling.",
         "small": "Kattaroq aylana chizing.",
         "good": "Juda aniq! C : d nisbati π ≈ 3,14 soniga yaqin.",
-        "again": "C : d nisbatini π ≈ 3,14 soni bilan solishtiring. Yana chizib ko‘ring.",
-        "length": "Aylana uzunligi, C",
-        "diameter": "Diametr, d",
+        "again": "C — aylana uzunligi, d — diametr. C : d ni π ≈ 3,14 bilan solishtiring.",
         "best": "Eng yaxshi natija",
         "sampleBtn": "Namunani ko‘rsatish"
       },
@@ -2937,6 +2937,8 @@ window.TRANSLATIONS = {
       "visualActionLabel": "Визуальное действие:"
     },
     "home": {
+      "heroBadge": "MATHKAA • KÓR. ANALIZLE. ANÍQLA.",
+      "heroTitle": "Платформа для визуального изучения и моделирования математики",
       "heroDesc": "Интерактивные уроки для 5–11 классов, виртуальные лаборатории, электронная доска, диагностика и практические квесты в единой экосистеме.",
       "ctaSabaq": "KAASabaq →",
       "ctaLab": "KAALab →",
@@ -2957,9 +2959,7 @@ window.TRANSLATIONS = {
         "open": "Линия не замкнулась. Вернитесь в начальную точку.",
         "small": "Нарисуйте окружность побольше.",
         "good": "Очень точно! Отношение C : d близко к π ≈ 3,14.",
-        "again": "Сравните отношение C : d с числом π ≈ 3,14. Попробуйте ещё раз.",
-        "length": "Длина окружности, C",
-        "diameter": "Диаметр, d",
+        "again": "C — длина окружности, d — диаметр. Сравните C : d с π ≈ 3,14.",
         "best": "Лучший результат",
         "sampleBtn": "Показать образец"
       },

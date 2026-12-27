@@ -123,9 +123,6 @@
       dom.diameterValue.textContent = done ? number(result.diameter) : "–";
       dom.ratio.textContent = done ? number(result.ratio) : "–";
       dom.best.textContent = best ? `${best}%` : "–";
-      dom.summary.textContent = done
-        ? `C = ${number(result.length)}   d = ${number(result.diameter)}   C : d = ${number(result.ratio)}`
-        : "";
       dom.message.textContent = translate(`home.circle.${messageKey(result)}`);
       dom.svg.setAttribute("aria-label", translate("home.circle.boardLabel") + (done ? `: ${result.score}%` : ""));
     }

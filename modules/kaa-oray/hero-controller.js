@@ -86,7 +86,6 @@
         diameter: el("orayCircleDiameter"),
         center: el("orayCircleCenter"),
         score: el("orayCircleScore"),
-        summary: el("orayCircleSummary"),
         message: el("orayCircleMessage"),
         length: el("orayCircleLength"),
         diameterValue: el("orayCircleDiameterValue"),
