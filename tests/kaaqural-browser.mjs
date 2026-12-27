@@ -279,7 +279,8 @@ async function run(browser, origin) {
       await id('eboardFullscreenBtn').click();
       await page.waitForFunction(native => EBoard.getState().isFullscreen && Boolean(document.fullscreenElement) === native, attempt < 2);
       assert.equal(await dock(1).locator('#mins').inputValue(), '137');
-      if (attempt === 1) assert(await id('kaaquralHostPane').evaluate(pane => pane.matches(':popover-open')));
+      // The pane opens on fullscreenchange, which can come a frame after fullscreenElement is set.
+      if (attempt === 1) await page.waitForFunction(() => document.getElementById('kaaquralHostPane').matches(':popover-open'));
       if (attempt === 0) await screenshot(page, 'QR-001-native-board-fullscreen');
       for (const [tool, selector] of [[2, '#entries'], [3, '#names'], [4, '#score0'], [5, '#demo'], [6, '#answer'], [7, '#desks'], [8, '#clock'], [9, '#expr'], [10, '#source']]) {
         await open(tool);
