@@ -57,8 +57,6 @@ window.TRANSLATIONS = {
       "visualActionLabel": "Visual háreket:"
     },
     "home": {
-      "heroBadge": "MATHKAA • KÓR. ANALIZLE. ANÍQLA.",
-      "heroTitle": "Matematikanı vizual úyreniw hám modellestiriw platforması",
       "heroDesc": "5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.",
       "ctaSabaq": "KAASabaq →",
       "ctaLab": "KAALab →",
@@ -71,7 +69,23 @@ window.TRANSLATIONS = {
       "showcasePause": "⏸ Toqtatıw",
       "showcaseReset": "↻ Qayta baslaw",
       "showcaseFullscreen": "⛶ Tolıq ekran",
+      "circle": {
+        "title": "Sheńberdi qoldan sızıp kóriń",
+        "boardLabel": "Sheńber sızıw doskası",
+        "sampleHint": "Bul úlgi. Doskaǵa óz sheńberińizdi sızıń, dálligin esaplaymız.",
+        "drawing": "Sızıqtı baslaǵan noqatıńızǵa jetkeriń.",
+        "open": "Sızıq tutaspadı. Baslaǵan noqatıńızǵa qaytıp keliń.",
+        "small": "Úlkenirek sheńber sızıń.",
+        "good": "Júdá anıq! C : d qatnası π ≈ 3,14 sanına jaqın.",
+        "again": "C : d qatnasın π ≈ 3,14 sanı menen salıstırıń. Jáne sızıp kóriń.",
+        "length": "Sheńber uzınlıǵı, C",
+        "diameter": "Diametr, d",
+        "best": "Eń jaqsı nátiyje",
+        "sampleBtn": "Úlgini kórsetiw"
+      },
       "oray": {
+        "dailyTitle": "Kún modeli hám kún sorawı",
+        "dailyDesc": "Hár kúni basqa model hám basqa soraw. Modeldiń sanların ózgertip kóriń yamasa «Basqatırma» bólimin ashıp, kún sorawına juwap beriń.",
         "tabExplorer": "Izertlewshi",
         "tabChallenge": "Basqatırma",
         "dailyBadge": "Kún modeli",
@@ -1483,8 +1497,6 @@ window.TRANSLATIONS = {
       "visualActionLabel": "Vizual harakat:"
     },
     "home": {
-      "heroBadge": "MATHKAA • KÓR. ANALIZLE. ANÍQLA.",
-      "heroTitle": "Matematikani vizual o‘rganish va modellashtirish platformasi",
       "heroDesc": "5–11-sinf o‘quvchilari va o‘qituvchilari uchun interaktiv darslar, virtual laboratoriyalar, elektron doska va amaliy sinovlar — yagona ekotizimda.",
       "ctaSabaq": "KAASabaq →",
       "ctaLab": "KAALab →",
@@ -1497,7 +1509,23 @@ window.TRANSLATIONS = {
       "showcasePause": "⏸ To‘xtatish",
       "showcaseReset": "↻ Qayta boshlash",
       "showcaseFullscreen": "⛶ To‘liq ekran",
+      "circle": {
+        "title": "Aylanani qo‘lda chizib ko‘ring",
+        "boardLabel": "Aylana chizish doskasi",
+        "sampleHint": "Bu namuna. Doskaga o‘z aylanangizni chizing, aniqligini hisoblaymiz.",
+        "drawing": "Chiziqni boshlagan nuqtangizgacha yetkazing.",
+        "open": "Chiziq tutashmadi. Boshlagan nuqtangizga qaytib keling.",
+        "small": "Kattaroq aylana chizing.",
+        "good": "Juda aniq! C : d nisbati π ≈ 3,14 soniga yaqin.",
+        "again": "C : d nisbatini π ≈ 3,14 soni bilan solishtiring. Yana chizib ko‘ring.",
+        "length": "Aylana uzunligi, C",
+        "diameter": "Diametr, d",
+        "best": "Eng yaxshi natija",
+        "sampleBtn": "Namunani ko‘rsatish"
+      },
       "oray": {
+        "dailyTitle": "Kun modeli va kun savoli",
+        "dailyDesc": "Har kuni boshqa model va boshqa savol. Modelning sonlarini o‘zgartirib ko‘ring yoki «Boshqotirma» bo‘limini ochib, kun savoliga javob bering.",
         "tabExplorer": "Tadqiqotchi",
         "tabChallenge": "Boshqotirma",
         "dailyBadge": "Kun modeli",
@@ -2909,8 +2937,6 @@ window.TRANSLATIONS = {
       "visualActionLabel": "Визуальное действие:"
     },
     "home": {
-      "heroBadge": "MATHKAA • KÓR. ANALIZLE. ANÍQLA.",
-      "heroTitle": "Платформа для визуального изучения и моделирования математики",
       "heroDesc": "Интерактивные уроки для 5–11 классов, виртуальные лаборатории, электронная доска, диагностика и практические квесты в единой экосистеме.",
       "ctaSabaq": "KAASabaq →",
       "ctaLab": "KAALab →",
@@ -2923,7 +2949,23 @@ window.TRANSLATIONS = {
       "showcasePause": "⏸ Пауза",
       "showcaseReset": "↻ Сбросить",
       "showcaseFullscreen": "⛶ На весь экран",
+      "circle": {
+        "title": "Нарисуйте окружность от руки",
+        "boardLabel": "Доска для рисования окружности",
+        "sampleHint": "Это образец. Нарисуйте на доске свою окружность, и мы посчитаем её точность.",
+        "drawing": "Доведите линию до начальной точки.",
+        "open": "Линия не замкнулась. Вернитесь в начальную точку.",
+        "small": "Нарисуйте окружность побольше.",
+        "good": "Очень точно! Отношение C : d близко к π ≈ 3,14.",
+        "again": "Сравните отношение C : d с числом π ≈ 3,14. Попробуйте ещё раз.",
+        "length": "Длина окружности, C",
+        "diameter": "Диаметр, d",
+        "best": "Лучший результат",
+        "sampleBtn": "Показать образец"
+      },
       "oray": {
+        "dailyTitle": "Модель дня и вопрос дня",
+        "dailyDesc": "Каждый день другая модель и другой вопрос. Меняйте числа в модели или откройте вкладку «Головоломка» и ответьте на вопрос дня.",
         "tabExplorer": "Исследователь",
         "tabChallenge": "Головоломка",
         "dailyBadge": "Модель дня",

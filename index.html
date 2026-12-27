@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="styles/animations.css" />
   <link rel="stylesheet" href="styles/responsive.css" />
   <link rel="stylesheet" href="modules/kaa-oray/hero.css" />
+  <link rel="stylesheet" href="modules/kaa-oray/circle-board.css" />
   <link rel="stylesheet" href="modules/kaa-sinaw/professional.css" />
   <link rel="stylesheet" href="modules/shared/grading/grading.css" />
   <link rel="stylesheet" href="modules/kaa-sabaq/sabaq-v040.css" />
@@ -70,21 +71,95 @@
       <main class="main-content">
         <!-- SECTION 1: KAAOray — Interactive MathKAA Dashboard -->
         <section id="section-home" class="view-section active is-entering">
-          <div class="mk-hero">
-            <div>
-              <div class="mk-hero-eyebrow" data-i18n="home.heroBadge">MATHKAA • KÓR. ANALIZLE. ANÍQLA.</div>
-              <h1 class="mk-hero-title" data-i18n="home.heroTitle">Matematikanı vizual úyreniw hám modellestiriw platforması</h1>
-              <p class="mk-hero-desc" data-i18n="home.heroDesc">
-                5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.
-              </p>
-              <div class="mk-hero-cta">
-                <button type="button" class="btn btn-primary" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
-                <button type="button" class="btn mk-btn-teal" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
-                <button type="button" class="btn mk-btn-amber" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+          <!-- Always dark, like a blackboard, in both themes -->
+          <div class="mk-hero mk-hero-board" data-theme="dark">
+            <div class="mk-showcase mk-circle-card" id="orayCircleCard">
+              <svg id="orayCircleSvg" class="mk-circle-svg" viewBox="0 0 740 440" role="img">
+                <defs>
+                  <pattern id="orayCircleGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity="0.09" /></pattern>
+                </defs>
+                <rect x="-1000" y="-1000" width="3000" height="3000" fill="url(#orayCircleGrid)" />
+                <path id="orayCircleLine" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <g id="orayCircleResult" visibility="hidden">
+                  <circle id="orayCircleIdeal" fill="none" stroke="#fcd34d" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" />
+                  <path id="orayCircleDiameter" fill="none" stroke="#5eead4" stroke-width="4" />
+                  <circle id="orayCircleCenter" r="7" fill="#fcd34d" />
+                  <text id="orayCircleScore" text-anchor="middle" font-size="58" font-weight="800" fill="#ffffff"></text>
+                </g>
+              </svg>
+              <p class="mk-circle-summary" id="orayCircleSummary"></p>
+              <div class="mk-circle-actions">
+                <button type="button" class="mk-oray-icon-btn" id="orayCircleSampleBtn" data-i18n="home.circle.sampleBtn">Úlgini kórsetiw</button>
+                <button type="button" class="mk-oray-icon-btn" id="orayCircleFsBtn" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>
               </div>
             </div>
 
-            <!-- Compact Interactive Hero Card (ORAY-001: Math Explorer & Math Challenge) -->
+            <div class="mk-hero-text">
+              <h1 class="mk-hero-title" data-i18n="home.circle.title">Sheńberdi qoldan sızıp kóriń</h1>
+              <p class="mk-circle-message" id="orayCircleMessage" aria-live="polite"></p>
+              <dl class="mk-circle-values">
+                <div><dt data-i18n="home.circle.length">Sheńber uzınlıǵı, C</dt><dd id="orayCircleLength">–</dd></div>
+                <div><dt data-i18n="home.circle.diameter">Diametr, d</dt><dd id="orayCircleDiameterValue">–</dd></div>
+                <div><dt>C : d</dt><dd id="orayCircleRatio">–</dd></div>
+                <div><dt data-i18n="home.circle.best">Eń jaqsı nátiyje</dt><dd id="orayCircleBest">–</dd></div>
+              </dl>
+              <div class="mk-hero-cta">
+                <button type="button" class="btn mk-hero-btn is-main" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
+                <button type="button" class="btn mk-hero-btn" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
+                <button type="button" class="btn mk-hero-btn" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+              </div>
+              <p class="mk-hero-desc" data-i18n="home.heroDesc">
+                5–11-klass oqıwshıları hám muǵallimleri ushın interaktiv sabaqlar, virtual laboratoriyalar, elektron doska hám ámeliy sınawlar — bir ekosistemada.
+              </p>
+            </div>
+          </div>
+
+          <!-- Real Dynamic Platform Statistics -->
+          <div class="mk-stats-grid" id="homeStatsGrid"></div>
+
+          <!-- Unified Registry Modules Grid -->
+          <div class="mk-section-bar">
+            <h2 data-i18n="home.modulesHeading">Platforma modulları</h2>
+            <span class="section-desc" id="dashboardModulesCount" style="margin:0;"></span>
+          </div>
+          <div class="mk-tiles-grid" id="dashboardModuleTiles"></div>
+
+          <!-- Bottom Row: Real Recent Activity & Quick Actions -->
+          <div class="mk-bottom-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="home.recentTitle">Sońǵı iskerlik</h2>
+                  <p class="panel-subtitle" data-i18n="home.recentSubtitle">Sońǵı ashılǵan sabaqlar, laboratoriyalar hám oyınlar</p>
+                </div>
+              </div>
+              <div class="mk-recent-list" id="recentActivityList"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="home.quickTitle">Tez kiriw</h2>
+                  <p class="panel-subtitle" data-i18n="home.quickSubtitle">Sabaq barısında tiykarǵı qurallardı tez ashıw</p>
+                </div>
+              </div>
+              <div class="mk-quick-grid">
+                <button type="button" class="btn btn-sm btn-outline" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
+                <button type="button" class="btn btn-sm btn-outline" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
+                <button type="button" class="btn btn-sm btn-outline" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
+                <button type="button" class="btn btn-sm btn-outline" data-goto="constructor" data-i18n="home.ctaConstructor">KAASınaw →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model and question of the day -->
+          <div class="mk-hero mk-daily" id="orayDaily">
+            <div>
+              <h2 class="mk-hero-title" data-i18n="home.oray.dailyTitle">Kún modeli hám kún sorawı</h2>
+              <p class="mk-hero-desc" data-i18n="home.oray.dailyDesc">Hár kúni basqa model hám basqa soraw. Modeldiń sanların ózgertip kóriń yamasa «Basqatırma» bólimin ashıp, kún sorawına juwap beriń.</p>
+            </div>
+
+            <!-- Compact Interactive Card (ORAY-001: Math Explorer & Math Challenge) -->
             <div class="mk-showcase mk-oray-card" id="mkShowcaseCard">
               <div class="mk-oray-topbar">
                 <div class="mk-oray-tabs" id="orayHeroTabs" role="tablist" aria-label="KAAOray Interactive Modes">
@@ -181,44 +256,6 @@
                     <button type="button" class="mk-oray-icon-btn" id="orayChFsBtn" data-oray-fs="1" aria-label="Fullscreen">⛶</button>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Real Dynamic Platform Statistics -->
-          <div class="mk-stats-grid" id="homeStatsGrid"></div>
-
-          <!-- Unified Registry Modules Grid -->
-          <div class="mk-section-bar">
-            <h2 data-i18n="home.modulesHeading">Platforma modulları</h2>
-            <span class="section-desc" id="dashboardModulesCount" style="margin:0;"></span>
-          </div>
-          <div class="mk-tiles-grid" id="dashboardModuleTiles"></div>
-
-          <!-- Bottom Row: Real Recent Activity & Quick Actions -->
-          <div class="mk-bottom-grid">
-            <div class="panel-card">
-              <div class="panel-header">
-                <div>
-                  <h2 data-i18n="home.recentTitle">Sońǵı iskerlik</h2>
-                  <p class="panel-subtitle" data-i18n="home.recentSubtitle">Sońǵı ashılǵan sabaqlar, laboratoriyalar hám oyınlar</p>
-                </div>
-              </div>
-              <div class="mk-recent-list" id="recentActivityList"></div>
-            </div>
-
-            <div class="panel-card">
-              <div class="panel-header">
-                <div>
-                  <h2 data-i18n="home.quickTitle">Tez kiriw</h2>
-                  <p class="panel-subtitle" data-i18n="home.quickSubtitle">Sabaq barısında tiykarǵı qurallardı tez ashıw</p>
-                </div>
-              </div>
-              <div class="mk-quick-grid">
-                <button type="button" class="btn btn-sm btn-outline" data-goto="lessons" data-i18n="home.ctaSabaq">KAASabaq →</button>
-                <button type="button" class="btn btn-sm btn-outline" data-goto="visuals" data-i18n="home.ctaLab">KAALab →</button>
-                <button type="button" class="btn btn-sm btn-outline" data-goto="eboard" data-i18n="home.ctaDoska">KAADoska →</button>
-                <button type="button" class="btn btn-sm btn-outline" data-goto="constructor" data-i18n="home.ctaConstructor">KAASınaw →</button>
               </div>
             </div>
           </div>
@@ -1135,6 +1172,7 @@
   <script defer src="modules/kaa-oray/hero-explorer.js"></script>
   <script defer src="modules/kaa-oray/challenge-bank.js"></script>
   <script defer src="modules/kaa-oray/challenge-engine.js"></script>
+  <script defer src="modules/kaa-oray/circle-board.js"></script>
   <script defer src="modules/kaa-oray/hero-controller.js"></script>
   <script defer src="core/ai-proxy-config.js"></script>
   <script defer src="core/dashboard.js"></script>
