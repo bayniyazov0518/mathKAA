@@ -1,5 +1,11 @@
 # Changelog
 
+## KAASat: a personal study plan (2026-12-27)
+
+- A diagnostic of 16 new questions shows in which of the four SAT areas a student makes the most mistakes.
+- The plan gives 4 weeks of 4 short days. Weaker areas get more questions, and the answers of each week shape the next one. It ends with the full-length test 4.
+- The plan is saved in this browser under `mathkaa.kaasat.plan.v1` and is part of "Meniń maǵlıwmatım".
+
 ## KAASat: a full-length test (2026-12-27)
 
 - Test 4 has 22 questions and 35 minutes in each module, as in the exam. All 66 questions are our own, with explanations in three languages.
