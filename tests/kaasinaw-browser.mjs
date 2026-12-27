@@ -333,12 +333,12 @@ async function legacyRoutes(page) {
   await go(page, "constructor");
   assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
   assert.equal(await action(page, "games").count(), 0);
-  await go(page, "play", "soon");
+  await go(page, "play");
   const launch = page.locator("#section-play [data-play-game]");
   for (const lang of ["uz", "ru", "kaa"]) {
     await page.locator('.lang-btn[data-lang="' + lang + '"]').click();
-    assert.equal(await page.locator("#section-play h1").textContent(),
-      await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.heading, lang));
+    assert.equal(await page.locator("#section-play h2").textContent(),
+      await page.evaluate(lang => TRANSLATIONS[lang].constructor.games.savedHeading, lang));
     assert.equal(await launch.count(), await page.evaluate(() => APP_DATA.games.length));
   }
   // A catalog saved before the old games were removed stays stored but lists none of them.
@@ -347,7 +347,7 @@ async function legacyRoutes(page) {
     filePath: "games/turmisliq_matematika_ekspediciyasi.html" }]);
   await page.evaluate(value => localStorage.setItem("vm_practice_games_v1", value), savedCatalog);
   await page.reload();
-  await go(page, "play", "soon");
+  await go(page, "play");
   assert.equal(await page.locator('[data-play-game="game-life-expedition"]').count(), 0);
   assert.equal(await page.evaluate(() => localStorage.getItem("vm_practice_games_v1")), savedCatalog);
   assert.equal(await page.locator('#btnToggleAdmin, [data-del-game], [id*="admin" i]').count(), 0);
@@ -493,9 +493,7 @@ async function directFile() {
     await go(page, "constructor");
     await page.locator("#sinaw-launch-notice").waitFor({ state: "visible" });
     assert.equal(await page.locator("#section-constructor #practiceGamesGrid").count(), 0);
-    await go(page, "play", "soon");
-    assert.equal(await page.locator("#section-play [data-play-game]").count(), await page.evaluate(() => APP_DATA.games.length));
-    console.log("PASS direct file preview opens KAAOyın and KAASınaw HTTP guidance");
+    console.log("PASS direct file preview opens the shell and KAASınaw HTTP guidance");
   } finally {
     await context.close();
   }

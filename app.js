@@ -260,6 +260,7 @@
     syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
     syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
     syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", false);
+    syncEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", false);
     if (state.iframeOpen) {
       const frame = document.getElementById("lessonIframe");
       const langBadge = document.getElementById("iframeLessonLangBadge");
@@ -305,6 +306,7 @@
     syncEmbeddedModuleFrame("kaaformulaFrame", "modules/kaa-formula/app/index.html", false);
     syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", false);
     syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", false);
+    syncEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", false);
   }
 
   function syncEmbeddedModuleFrame(frameId, baseSrc, ensureLoaded) {
@@ -443,7 +445,6 @@
       ["#section-lessons .section-logo-badge", "lessons"],
       ["#section-visuals .section-logo-badge", "visuals"],
       ["#section-eboard .section-logo-badge", "eboard"],
-      ["#section-play .section-logo-badge", "play"]
     ];
     map.forEach(([sel, iconId]) => {
       const el = document.querySelector(sel);
@@ -676,12 +677,13 @@
       sectionName = "life";
     } else if (sectionName === "jarat" || sectionName === "kaajarat" || sectionName === "soon:studio") {
       sectionName = "studio";
+    } else if (sectionName === "oyin" || sectionName === "kaaoyin") {
+      sectionName = "play";
     } else if (sectionName === "diagnostics") {
       sectionName = "constructor"; // KAABaha is closed; tests are checked in KAASınaw.
     }
     const mod = window.ModuleRegistry ? window.ModuleRegistry.getById(sectionName) : null;
-    // Games a teacher saved in this browser stay reachable while KAAOyın is "soon".
-    if (mod && mod.status === "soon" && !(mod.id === "play" && state.practiceGames.length)) {
+    if (mod && mod.status === "soon") {
       state.activeSection = "soon";
       state.activeSoonModuleId = mod.id;
       renderSoonModule(mod.id);
@@ -723,6 +725,8 @@
       syncEmbeddedModuleFrame("kaaturmisFrame", "modules/kaa-turmis/app/index.html", true);
     } else if (state.activeSection === "studio") {
       syncEmbeddedModuleFrame("kaajaratFrame", "modules/kaa-jarat/app/index.html", true);
+    } else if (state.activeSection === "play") {
+      syncEmbeddedModuleFrame("kaaoyinFrame", "modules/kaa-oyin/app/index.html", true);
     }
   }
 
@@ -765,7 +769,7 @@
           lessons: (window.KAASabaqV040 && window.KAASabaqV040.getTopicCount()) || allLessons.length,
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
-          games: state.practiceGames.length
+          games: window.ModuleRegistry.getById("play").gameCount + state.practiceGames.length
         },
         openSection: switchSection,
         ...materialOpeners
@@ -3475,10 +3479,8 @@
     if (!grid) return;
 
     const games = state.practiceGames || [];
-    if (!games.length) {
-      grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1;"><p class="section-desc">${escapeHtml(t("constructor.games.emptyText"))}</p></div>`;
-      return;
-    }
+    // Games a teacher saved in this browser stay reachable below the section's own games.
+    document.getElementById("savedGamesPanel").hidden = !games.length;
 
     grid.innerHTML = games
       .map((game) => {
@@ -4387,6 +4389,7 @@
     if (hashSection === "motion" || hashSection === "soon:motion") hashSection = "formula";
     if (hashSection === "turmis" || hashSection === "kaaturmis" || hashSection === "soon:life") hashSection = "life";
     if (hashSection === "jarat" || hashSection === "kaajarat" || hashSection === "soon:studio") hashSection = "studio";
+    if (hashSection === "oyin" || hashSection === "kaaoyin") hashSection = "play";
     if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
       switchSection(hashSection);
     }

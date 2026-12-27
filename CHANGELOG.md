@@ -1,5 +1,12 @@
 # Changelog
 
+## KAAOyın: seven games (2026-12-27)
+
+- KAAOyın is now an active section, built from its own repository into `modules/kaa-oyin/app/`: Tez Esap (mental arithmetic), Kakuro, Sudoku, 2048, chess, checkers and dominoes, in three languages.
+- Every Kakuro and Sudoku puzzle has exactly one solution. Chess and checkers can be played against the computer or by two people on one screen.
+- Results, the top 10 and achievements stay in this browser. The top 10 asks for a profile name. "Meniń maǵlıwmatım" saves them to a file and deletes them.
+- Games a teacher saved in this browser earlier are listed below the section's games.
+
 ## KAAJarat: AI cards after the first live test (2026-12-26)
 
 - A sentence in a formula field is shown as text with its spaces, `%` no longer cuts a formula off, and `log`, `sin` and the like are upright even without a backslash.

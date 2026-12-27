@@ -121,17 +121,18 @@
       brandSuffix: "Oyın",
       brandName: "KAAOyın",
       group: "core",
-      status: "soon",
+      status: "active",
       route: "play",
       icon: "play",
       color: "#8B5CF6",
       permissions: ["student", "teacher", "admin"],
       componentReference: "section-play",
-      version: "3.0.0",
+      version: "4.0.0",
+      gameCount: 7,
       translations: {
-        kaa: { label: "Matematikalıq oyınlar", desc: "Interaktiv matematikalıq oyınlar hám ekspediciyalar" },
-        uz: { label: "Matematik o‘yinlar", desc: "Interaktiv matematik o‘yinlar va ekspeditsiyalar" },
-        ru: { label: "Математические игры", desc: "Интерактивные математические игры и экспедиции" }
+        kaa: { label: "Matematikalıq oyınlar", desc: "Jeti oyın: Tez Esap, Kakuro, Sudoku, 2048, shaxmat, shashka hám domino" },
+        uz: { label: "Matematik o‘yinlar", desc: "Yetti o‘yin: Tez Hisob, Kakuro, Sudoku, 2048, shaxmat, shashka va domino" },
+        ru: { label: "Математические игры", desc: "Семь игр: Быстрый счёт, Какуро, Судоку, 2048, шахматы, шашки и домино" }
       }
     },
 

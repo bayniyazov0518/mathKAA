@@ -10,7 +10,7 @@ Interactive multilingual mathematics education platform for Grades 5–11 (**Qar
 - **KAADoska** — Fullscreen HTML5 Canvas electronic board with drawing pens, geometric shapes, `f(x)` plotter, rotatable protractor, Undo/Redo, and PNG export.
 - **KAASat** — SAT mathematics preparation (planned).
 - **KAASınaw** — Test authoring, question bank and results.
-- **KAAOyın** — Math games. The old games were removed on 2026-12-23; new ones will be listed in `APP_DATA.games` (`data.js`).
+- **KAAOyın** — Seven maths and classic games: Tez Esap, Kakuro, Sudoku, 2048, chess, checkers and dominoes.
 
 ## Quick Local Preview
 

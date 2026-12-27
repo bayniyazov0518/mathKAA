@@ -24,11 +24,17 @@ jobs:
       - run: node --test tests/assessment.mjs tests/grading.mjs
 
   browser:
-    name: Browser smoke tests
+    # All five widths in one job no longer fit in ten minutes.
+    name: Browser smoke tests (${{ matrix.widths }})
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        widths: ['360,768', '1024,1440,1920']
     env:
       QA_REQUIRE_BROWSER: '1'
+      QA_WIDTHS: ${{ matrix.widths }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

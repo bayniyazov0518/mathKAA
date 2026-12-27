@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { openUploadedLesson } from './uploaded-lesson.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const widths = [360, 768, 1024, 1440, 1920];
+// CI splits the widths between two jobs with QA_WIDTHS; without it every width runs.
+const widths = (process.env.QA_WIDTHS || '360,768,1024,1440,1920').split(',').map(Number);
 const languages = ['kaa', 'uz', 'ru'];
 const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'constructor'];
 const mime = {
@@ -67,9 +68,33 @@ async function runScenarios(browser, origin, width) {
       await goToModule(page, 'constructor');
       await page.locator('#sinaw-professional [data-action="new-test"]').waitFor();
       assert.equal(await page.locator('#section-constructor #practiceGamesGrid').count(), 0);
-      // KAAOyın is "soon": without saved games it shows the placeholder.
-      await goToModule(page, 'play', 'soon');
-      assert.ok((await page.locator('#soonModuleTitle').textContent()).includes('Oyın'));
+      await goToModule(page, 'play');
+      const games = page.frameLocator('#kaaoyinFrame');
+      await games.getByText('Oyınlar katalogı').waitFor();
+      assert.equal(await games.locator('#oyinlar article').count(), 7);
+      assert.equal(await page.locator('#savedGamesPanel').isVisible(), false);
+      // A language change must not restart the game that is open.
+      await games.getByRole('button', { name: 'Sudoku 9×9 →' }).click();
+      await games.getByRole('button', { name: 'Jańa oyın baslaw' }).click();
+      const cells = () => games.locator('button[aria-label*="1"]').count();
+      const board = () => page.evaluate(() => JSON.parse(localStorage.getItem('kaaoyin_sudoku_active_v1')).puzzle.join(''));
+      await games.getByText('Jańa taxta baslaw').waitFor();
+      const before = await board();
+      assert.ok(await cells() > 0);
+      for (const [lang, label] of [['ru', 'Новая доска'], ['uz', 'Yangi taxta boshlash'], ['kaa', 'Jańa taxta baslaw']]) {
+        await page.locator(`[data-lang="${lang}"]`).first().click();
+        await games.getByText(label).waitFor();
+        assert.equal(await board(), before);
+      }
+      // Saved data of the wrong shape must not break the section.
+      await page.evaluate(() => {
+        localStorage.setItem('kaaoyin_stats_v1', '{"history":[{"gameId":"sudoku"},null],"chess":7}');
+        localStorage.setItem('kaaoyin_leaderboard_v1', '[]');
+        localStorage.setItem('kaaoyin_sudoku_active_v1', '{"board":[]}');
+      });
+      await page.reload();
+      await goToModule(page, 'play');
+      await games.getByText('Oyınlar katalogı').waitFor();
     }],
     ['KAAJarat follows the shell language, keeps typed text and prints the answers on their own page', async page => {
       await goToModule(page, 'studio');
