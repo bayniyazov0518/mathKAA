@@ -93,6 +93,13 @@ CREATE TABLE IF NOT EXISTS copies (
   PRIMARY KEY (task_code, user_id)
 );
 CREATE INDEX IF NOT EXISTS copies_user ON copies(user_id);
+-- Records of the Circle Board on the home page. Older ones stay, so deleting a bad name brings back the one before.
+CREATE TABLE IF NOT EXISTS circle_records (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  score REAL NOT NULL UNIQUE,
+  created_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS hits (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL,

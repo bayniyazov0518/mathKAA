@@ -9,6 +9,7 @@
  */
 import "./window.mjs";
 import "../modules/kaa-klass/task-code.js";
+import "../modules/kaa-oray/circle-board.js";
 import { ApiError } from "./errors.mjs";
 import { googleSub, hmac, randomHex, sameText, sha256 } from "./identity.mjs";
 import { answerKey, grade, sealTest, usableTest } from "./tests-on-server.mjs";
@@ -633,6 +634,32 @@ async function sendResult(ctx) {
   return { score: saved.score, items: saved.items && JSON.parse(saved.items), at: saved.created_at, sent: results.length };
 }
 
+/* ---------- The Circle Board on the home page: open to everyone, without an account ---------- */
+const { measure } = globalThis.window.KAAOrayCircle;
+const bestCircle = env => env.DB.prepare("SELECT id, name, score FROM circle_records ORDER BY score DESC LIMIT 1").first();
+const isPoint = value => Array.isArray(value) && value.length === 2 && value.every(part => Number.isFinite(part) && Math.abs(part) <= 5000);
+
+const readCircleRecord = async ({ env }) => ({ record: await bestCircle(env) });
+// The page sends the line, never the score: the score is measured here.
+async function setCircleRecord({ env, request, body }) {
+  await hit(env, `circle:${network(request)}`, 60, 10 * MINUTE);
+  const name = profileName(body.name);
+  need(name.length <= 20, "badProfileName");
+  need(Array.isArray(body.points) && body.points.length <= 2000 && body.points.every(isPoint));
+  const result = measure(body.points);
+  need(result?.closed);
+  const { meta } = await env.DB.prepare(`INSERT INTO circle_records (id, name, score, created_at) SELECT ?1, ?2, ?3, ?4
+    WHERE NOT EXISTS (SELECT 1 FROM circle_records WHERE score >= ?3)`).bind(randomHex(12), name, result.precise, Date.now()).run();
+  need(meta.changes === 1, "notRecord", 409);
+  return { record: await bestCircle(env) };
+}
+// The record before it comes back.
+async function deleteCircleRecord(ctx) {
+  need(isAdmin(ctx.env, await signedIn(ctx)), "notFound", 404);
+  await ctx.env.DB.prepare("DELETE FROM circle_records WHERE id = ?").bind(ctx.params[0]).run();
+  return {};
+}
+
 /* ---------- Routing ---------- */
 class RawJson { constructor(text) { this.text = text; } }
 
@@ -652,6 +679,9 @@ const ROUTES = [
   ["DELETE", "me", deleteAccount],
   ["POST", "me/password", changePassword],
   ["POST", "admin/reset", resetPassword],
+  ["GET", "records/circle", readCircleRecord],
+  ["POST", "records/circle", setCircleRecord],
+  ["DELETE", `records/circle/${ID}`, deleteCircleRecord],
   ["GET", `codes/${TASK}`, openCode],
   ["GET", "classes", listClasses],
   ["POST", "classes", createClass],

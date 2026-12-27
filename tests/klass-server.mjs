@@ -367,6 +367,43 @@ check("Every student has an own copy of a worksheet, and only the teacher sees t
   assert.deepEqual((await sheetOf()).copies, {});
 });
 
+check("Anyone can set the circle record, and the server measures the line itself", async () => {
+  // rough: how far the radius goes from a true circle
+  const line = (rough, part = 1) => Array.from({ length: 120 }, (_, i) => {
+    const angle = 2 * Math.PI * part * i / 120;
+    const radius = 150 + rough * Math.sin(3 * angle);
+    return [370 + radius * Math.cos(angle), 220 + radius * Math.sin(angle)];
+  });
+  const post = (name, points, extra) => ["POST", "records/circle", { name, points, ...extra }];
+  assert.deepEqual(await ok("GET", "records/circle"), { record: null });
+  const { record: first } = await ok(...post(" Aybek ", line(10), { score: 100 }));
+  assert.equal(first.name, "Aybek");
+  assert.ok(first.score > 70 && first.score < 90, `the score comes from the line: ${first.score}`);
+  await fails(409, "notRecord", ...post("Berdaq", line(10)));
+  await fails(409, "notRecord", ...post("Berdaq", line(20)));
+  const { record: second } = await ok(...post("Berdaq", line(3)));
+  assert.ok(second.score > first.score);
+  assert.deepEqual(await ok("GET", "records/circle"), { record: second });
+
+  for (const name of ["", "A", "<b>x</b>", "x".repeat(21), null]) await fails(400, "badProfileName", ...post(name, line(0)));
+  for (const points of [null, [], line(0, 0.6), line(0, 2), Array(2001).fill([1, 1]), [["1", 2]], [[1, 2, 3]], [[1e9, 0]], [[null, 0]]]) {
+    await fails(400, "badRequest", ...post("Aygúl", points));
+  }
+
+  // Only an administrator deletes a record, and the one before comes back.
+  const admin = await dev("admin", "teacher", "Admin");
+  await fails(401, "signIn", "DELETE", `records/circle/${second.id}`);
+  await fails(404, "notFound", "DELETE", `records/circle/${second.id}`, {}, teacherA);
+  await ok("DELETE", `records/circle/${second.id}`, {}, admin);
+  assert.deepEqual(await ok("GET", "records/circle"), { record: first });
+
+  const send = () => worker.fetch(new Request("https://example.test/api/records/circle", {
+    method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.9" }, body: JSON.stringify({ name: "Kóp", points: [] })
+  }), server.env);
+  for (let i = 0; i < 60; i++) assert.equal((await send()).status, 400);
+  assert.equal((await send()).status, 429);
+});
+
 let failed = 0;
 for (const [name, run] of checks) {
   try {

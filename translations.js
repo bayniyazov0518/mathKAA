@@ -81,7 +81,18 @@ window.TRANSLATIONS = {
         "good": "Júdá anıq! C : d qatnası π ≈ 3,14 sanına jaqın.",
         "again": "C — sheńber uzınlıǵı, d — diametr. C : d nı π ≈ 3,14 penen salıstırıń.",
         "best": "Eń jaqsı nátiyje",
-        "sampleBtn": "Úlgini kórsetiw"
+        "sampleBtn": "Úlgini kórsetiw",
+        "record": "Rekord",
+        "newRecord": "Jańa rekord!",
+        "nameLabel": "Atıńızdı kiritiń",
+        "nameNote": "Atıńız barlıq kiriwshilerge kórinedi. Familiyańızdı jazbań.",
+        "save": "Saqlaw",
+        "skip": "Jazbayman",
+        "badName": "At 2–20 belgiden, tek háripler hám sanlardan ibarat bolsın.",
+        "notRecord": "Basqa adam sizden aldın jańa rekord qoydı.",
+        "tooMany": "Júdá kóp urınıs boldı. Birazdan keyin qaytalań.",
+        "notSaved": "Saqlanbadı. Internetti tekserip, qaytalań.",
+        "deleteRecord": "Rekordtı óshiriw"
       },
       "oray": {
         "dailyTitle": "Kún modeli hám kún sorawı",
@@ -1521,7 +1532,18 @@ window.TRANSLATIONS = {
         "good": "Juda aniq! C : d nisbati π ≈ 3,14 soniga yaqin.",
         "again": "C — aylana uzunligi, d — diametr. C : d ni π ≈ 3,14 bilan solishtiring.",
         "best": "Eng yaxshi natija",
-        "sampleBtn": "Namunani ko‘rsatish"
+        "sampleBtn": "Namunani ko‘rsatish",
+        "record": "Rekord",
+        "newRecord": "Yangi rekord!",
+        "nameLabel": "Ismingizni kiriting",
+        "nameNote": "Ismingiz barcha tashrif buyuruvchilarga ko‘rinadi. Familiyangizni yozmang.",
+        "save": "Saqlash",
+        "skip": "Yozmayman",
+        "badName": "Ism 2–20 belgidan, faqat harf va raqamlardan iborat bo‘lsin.",
+        "notRecord": "Boshqa odam sizdan oldin yangi rekord o‘rnatdi.",
+        "tooMany": "Juda ko‘p urinish bo‘ldi. Birozdan keyin qaytaring.",
+        "notSaved": "Saqlanmadi. Internetni tekshirib, qaytaring.",
+        "deleteRecord": "Rekordni o‘chirish"
       },
       "oray": {
         "dailyTitle": "Kun modeli va kun savoli",
@@ -2961,7 +2983,18 @@ window.TRANSLATIONS = {
         "good": "Очень точно! Отношение C : d близко к π ≈ 3,14.",
         "again": "C — длина окружности, d — диаметр. Сравните C : d с π ≈ 3,14.",
         "best": "Лучший результат",
-        "sampleBtn": "Показать образец"
+        "sampleBtn": "Показать образец",
+        "record": "Рекорд",
+        "newRecord": "Новый рекорд!",
+        "nameLabel": "Введите своё имя",
+        "nameNote": "Имя увидят все посетители. Фамилию не пишите.",
+        "save": "Сохранить",
+        "skip": "Не писать",
+        "badName": "Имя: от 2 до 20 символов, только буквы и цифры.",
+        "notRecord": "Кто-то уже поставил новый рекорд раньше вас.",
+        "tooMany": "Слишком много попыток. Повторите чуть позже.",
+        "notSaved": "Не сохранилось. Проверьте интернет и повторите.",
+        "deleteRecord": "Удалить рекорд"
       },
       "oray": {
         "dailyTitle": "Модель дня и вопрос дня",
