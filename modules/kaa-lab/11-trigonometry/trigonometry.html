@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trigonometriya</title>
+  <link rel="stylesheet" href="trig-lab.css" />
+</head>
+<body>
+  <main class="lab" id="lab">
+    <header class="bar">
+      <div class="group modes" id="modes" role="group">
+        <button type="button" data-mode="function"></button>
+        <button type="button" data-mode="equation"></button>
+        <button type="button" data-mode="inequality"></button>
+      </div>
+      <div class="group functions" id="functions" role="group">
+        <button type="button" data-fn="sin">sin</button>
+        <button type="button" data-fn="cos">cos</button>
+        <button type="button" data-fn="tg">tg</button>
+        <button type="button" data-fn="ctg">ctg</button>
+      </div>
+      <div class="group small">
+        <button type="button" id="unit" aria-pressed="false">°</button>
+        <button type="button" id="full">⛶</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <svg id="board" role="img"></svg>
+      <output class="task" id="task"></output>
+      <output class="answer" id="answer"></output>
+    </div>
+
+    <footer class="dock">
+      <button type="button" class="play" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg></button>
+      <div class="group signs" id="signs" role="group">
+        <button type="button" data-sign="&gt;">&gt;</button>
+        <button type="button" data-sign="&lt;">&lt;</button>
+        <button type="button" data-sign="≥">≥</button>
+        <button type="button" data-sign="≤">≤</button>
+      </div>
+      <div class="sliders" id="sliders"></div>
+      <button type="button" class="reset" id="reset">↺</button>
+    </footer>
+  </main>
+  <script src="../shared/lab-common.js"></script>
+  <script src="trig-math.js"></script>
+  <script src="trig-lab.js"></script>
+</body>
+</html>
