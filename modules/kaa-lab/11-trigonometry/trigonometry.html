@@ -7,45 +7,80 @@
   <link rel="stylesheet" href="trig-lab.css" />
 </head>
 <body>
-  <main class="lab" id="lab">
+  <main class="lab" id="lab" data-view="scene">
     <header class="bar">
-      <div class="group modes" id="modes" role="group">
-        <button type="button" data-mode="function"></button>
-        <button type="button" data-mode="equation"></button>
-        <button type="button" data-mode="inequality"></button>
-      </div>
-      <div class="group functions" id="functions" role="group">
-        <button type="button" data-fn="sin">sin</button>
-        <button type="button" data-fn="cos">cos</button>
-        <button type="button" data-fn="tg">tg</button>
-        <button type="button" data-fn="ctg">ctg</button>
-      </div>
-      <div class="group small">
-        <button type="button" id="unit" aria-pressed="false">°</button>
+      <h1 class="brand"><span class="k">K</span><span class="a1">A</span><span class="a2">A</span>Lab <span id="name"></span></h1>
+      <nav class="views" id="views">
+        <button type="button" data-view="shanaraq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6Q12 10 18.4 18.4M18.4 5.6Q12 10 5.6 18.4M3 12h18" /></svg><span></span></button>
+        <button type="button" data-view="qala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M13 20V7h1.8v1.8h1.7V7h1.6v1.8h1.7V20M3 20 13 8" /></svg><span></span></button>
+        <button type="button" data-view="tolqin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c2.5-6 5-6 7.5 0s5 6 7.5 0q1.8-4.5 5-4.5" /></svg><span></span></button>
+        <button type="button" data-view="function"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M4 15c4 0 4-9 8-9s4 9 8 9" /></svg><span></span></button>
+        <button type="button" data-view="equation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14" /></svg><span></span></button>
+        <button type="button" data-view="inequality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5 11 7-11 7" /></svg><span></span></button>
+      </nav>
+      <div class="small">
+        <button type="button" id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" /><path class="waves" d="M15.5 9q2.2 3 0 6M18 6.5q4.2 5.5 0 11" /></svg></button>
+        <button type="button" id="unit">π</button>
         <button type="button" id="full">⛶</button>
       </div>
     </header>
 
-    <div class="stage" id="stage">
-      <svg id="board" role="img"></svg>
-      <output class="task" id="task"></output>
-      <output class="answer" id="answer"></output>
-    </div>
-
-    <footer class="dock">
-      <button type="button" class="play" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg></button>
-      <div class="group signs" id="signs" role="group">
-        <button type="button" data-sign="&gt;">&gt;</button>
-        <button type="button" data-sign="&lt;">&lt;</button>
-        <button type="button" data-sign="≥">≥</button>
-        <button type="button" data-sign="≤">≤</button>
+    <section class="scene" id="scene">
+      <svg id="world" role="img"></svg>
+      <div class="mission" id="mission">
+        <p id="goal" aria-live="polite"></p>
+        <div class="stars" id="stars" role="img"></div>
       </div>
-      <div class="sliders" id="sliders"></div>
-      <button type="button" class="reset" id="reset">↺</button>
-    </footer>
+      <dl class="facts" id="facts"></dl>
+      <div class="play-bar" id="playbar"></div>
+    </section>
+
+    <section class="tool" id="tool">
+      <div class="line" id="line">
+        <div class="functions" id="functions" role="group">
+          <button type="button" data-fn="sin">sin</button>
+          <button type="button" data-fn="cos">cos</button>
+          <button type="button" data-fn="tg">tg</button>
+          <button type="button" data-fn="ctg">ctg</button>
+          <button type="button" data-fn="own" id="own">ƒ(x)</button>
+        </div>
+        <div class="formula">
+          <span id="lead">y =</span>
+          <input id="formula" type="text" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" />
+          <span id="equals">=</span>
+          <div class="signs" id="signs" role="group">
+            <button type="button" data-sign="&gt;">&gt;</button>
+            <button type="button" data-sign="&lt;">&lt;</button>
+            <button type="button" data-sign="≥">≥</button>
+            <button type="button" data-sign="≤">≤</button>
+          </div>
+          <input id="level" type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" />
+          <p class="hint" id="hint" role="alert" hidden></p>
+          <div class="keys" id="keys">
+            <div>
+              <button type="button" tabindex="-1" data-key="sin ">sin</button><button type="button" tabindex="-1" data-key="cos ">cos</button><button type="button" tabindex="-1" data-key="tg ">tg</button><button type="button" tabindex="-1" data-key="ctg ">ctg</button><button type="button" tabindex="-1" data-key="x">x</button><button type="button" tabindex="-1" data-key="π">π</button><button type="button" tabindex="-1" data-key="√">√</button><button type="button" tabindex="-1" data-key="²">x²</button><button type="button" tabindex="-1" data-key="|">|</button><button type="button" tabindex="-1" data-key="(">(</button><button type="button" tabindex="-1" data-key=")">)</button><button type="button" tabindex="-1" data-key=" + ">+</button><button type="button" tabindex="-1" data-key=" − ">−</button><button type="button" tabindex="-1" data-key="/">/</button>
+            </div>
+            <div class="ready">
+              <button type="button" tabindex="-1" data-whole="sin x + cos x">sin x + cos x</button><button type="button" tabindex="-1" data-whole="sin x + (sin 3x)/3 + (sin 5x)/5">sin x + (sin 3x)/3 + (sin 5x)/5</button><button type="button" tabindex="-1" data-whole="2sin²x − 1">2sin²x − 1</button><button type="button" tabindex="-1" data-whole="|sin x|">|sin x|</button><button type="button" tabindex="-1" data-whole="a sin(bx) + c">a sin(bx) + c</button><button type="button" tabindex="-1" data-whole="sin 2x = cos x">sin 2x = cos x</button><button type="button" tabindex="-1" data-whole="√3 sin x − cos x &gt; 1">√3 sin x − cos x &gt; 1</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <svg id="board" role="img"></svg>
+        <output class="answer" id="answer"></output>
+      </div>
+      <footer class="dock">
+        <button type="button" class="play" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12.5-7.5z" /><path class="stop" d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg></button>
+        <div class="sliders" id="sliders"></div>
+        <button type="button" class="reset" id="reset">↺</button>
+      </footer>
+    </section>
   </main>
   <script src="../shared/lab-common.js"></script>
   <script src="trig-math.js"></script>
+  <script src="trig-formula.js"></script>
+  <script src="trig-scenes.js"></script>
   <script src="trig-lab.js"></script>
 </body>
 </html>

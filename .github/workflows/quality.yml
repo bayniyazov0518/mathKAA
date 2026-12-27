@@ -73,7 +73,7 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: node tests/kaaklass-server-browser.mjs
       - run: node tests/circle-record-browser.mjs
-      - run: node --test tests/trig-lab.mjs
+      - run: node --test tests/trig-lab.mjs tests/trig-formula.mjs
       - run: node tests/trig-lab-browser.mjs
       - run: node tests/grading-browser.mjs
       - run: node tests/kaasinaw-browser.mjs

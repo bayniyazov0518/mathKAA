@@ -25,7 +25,16 @@
     const text = Math.abs(x).toFixed(digits).replace(/\.?0+$/, "").replace(".", ",");
     return (x < 0 && text !== "0" ? "−" : "") + text;
   };
-  const exactText = (fn, m) => (exactValues(fn).find(([v]) => near(v, m)) ?? [0, number(m)])[1];
+  // 0,25 stays a decimal, 1/3 and √3 keep their exact form.
+  const SPECIAL = mirrored([...ROUND, ...LINE.filter(([v]) => v % 1), [Math.SQRT2, "√2"], [1.5, "3/2"]]);
+  function plain(m) {
+    const known = SPECIAL.find(([v]) => near(v, m));
+    if (known) return known[1];
+    if (near(m * 100, Math.round(m * 100))) return number(m);
+    for (let d = 3; d <= 12; d++) if (near(m * d, Math.round(m * d))) return `${m < 0 ? "−" : ""}${Math.abs(Math.round(m * d))}/${d}`;
+    return number(m, 4);
+  }
+  const exactText = (fn, m) => (exactValues(fn).find(([v]) => near(v, m)) ?? [0, plain(m)])[1];
 
   /* ---------- Fractions of π ---------- */
   const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
@@ -49,9 +58,10 @@
       if (near((n / d) * PI, angle)) return { angle, part: fraction(n, d) };
     }
     const name = { sin: "arcsin", cos: "arccos", tg: "arctg", ctg: "arcctg" }[fn];
+    const [text, positive] = [plain(m), plain(-m)];
     // arcsin and arctg are odd; the other two are not.
-    if (m < 0 && (fn === "sin" || fn === "tg")) return { angle, name: `${name} ${number(-m)}`, sign: -1 };
-    return { angle, name: m < 0 ? `${name}(${number(m)})` : `${name} ${number(m)}`, sign: 1 };
+    if (m < 0 && (fn === "sin" || fn === "tg")) return { angle, name: positive.includes("/") ? `${name}(${positive})` : `${name} ${positive}`, sign: -1 };
+    return { angle, name: m < 0 || text.includes("/") ? `${name}(${text})` : `${name} ${text}`, sign: 1 };
   }
   // (s·α + shift·π) / k, where k is a fraction
   function term(alpha, s, shift, k) {
@@ -128,5 +138,5 @@
     return greater ? between(term(a, -1, 0, k), term(a, 1, 0, k)) : between(term(a, 1, 0, k), term(a, -1, 2, k));
   }
 
-  root.KAALabTrig = { FUNCTIONS, value, period, exactValues, exactText, number, fraction, piText, solveEquation, solveInequality };
+  root.KAALabTrig = { FUNCTIONS, value, period, exactValues, exactText, plain, number, fraction, piText, solveEquation, solveInequality };
 })(typeof window === "undefined" ? globalThis : window);
