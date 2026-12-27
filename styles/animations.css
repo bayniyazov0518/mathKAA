@@ -122,6 +122,42 @@
   100% { transform: scale(1); }
 }
 
+/* Home page entrance: opacity and transform only, played once per visit to the page.
+   app.js removes .is-entering, so a re-render (language change) does not replay it. */
+#section-home {
+  animation: none; /* its blocks enter one by one instead of the whole page */
+}
+
+#section-home.is-entering > *,
+#section-home.is-entering .mk-tile-card {
+  animation: mkHomeEnter 250ms ease-out backwards;
+}
+
+#section-home.is-entering > .mk-stats-grid { animation-delay: 40ms; }
+#section-home.is-entering > .mk-section-bar { animation-delay: 80ms; }
+#section-home.is-entering > .mk-tiles-grid { animation: none; }
+#section-home.is-entering > .mk-bottom-grid { animation-delay: 120ms; }
+
+/* --enter-elapsed keeps the cards in step when they are drawn again mid-entrance. */
+#section-home.is-entering .mk-tile-card {
+  animation-delay: calc(80ms + var(--enter-step, 8) * 25ms - var(--enter-elapsed, 0ms));
+}
+.mk-tile-card:nth-child(1) { --enter-step: 0; }
+.mk-tile-card:nth-child(2) { --enter-step: 1; }
+.mk-tile-card:nth-child(3) { --enter-step: 2; }
+.mk-tile-card:nth-child(4) { --enter-step: 3; }
+.mk-tile-card:nth-child(5) { --enter-step: 4; }
+.mk-tile-card:nth-child(6) { --enter-step: 5; }
+.mk-tile-card:nth-child(7) { --enter-step: 6; }
+.mk-tile-card:nth-child(8) { --enter-step: 7; }
+
+@keyframes mkHomeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;

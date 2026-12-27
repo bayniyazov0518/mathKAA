@@ -675,6 +675,18 @@
   }
 
   /* ================= NAVIGATION ================= */
+  // The entrance animation is in styles/animations.css; its last card ends at 530 ms.
+  let homeEntranceStart = 0;
+  let homeEntranceTimer = 0;
+  function playHomeEntrance() {
+    const home = document.getElementById("section-home");
+    if (!home) return;
+    clearTimeout(homeEntranceTimer);
+    homeEntranceStart = performance.now();
+    home.classList.add("is-entering");
+    homeEntranceTimer = setTimeout(() => home.classList.remove("is-entering"), 700);
+  }
+
   function switchSection(sectionName) {
     setModuleFullscreen(null, false);
     if (sectionName === "motion" || sectionName === "soon:motion") {
@@ -702,6 +714,8 @@
       updateHeaderCrumb(sectionName);
     }
 
+    const home = document.getElementById("section-home");
+    if (state.activeSection === "home" && home && !home.classList.contains("active")) playHomeEntrance();
     document.querySelectorAll(".view-section").forEach((sec) => {
       sec.classList.toggle("active", sec.id === `section-${state.activeSection}`);
     });
@@ -773,6 +787,8 @@
   };
 
   function renderHome() {
+    document.getElementById("dashboardModuleTiles")
+      ?.style.setProperty("--enter-elapsed", `${Math.round(performance.now() - homeEntranceStart)}ms`);
     const allLessons = getAllLessons();
     if (window.MathKAADashboard) {
       window.MathKAADashboard.render({
@@ -4395,6 +4411,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initEvents();
+    playHomeEntrance();
     applyLanguage();
     const gLang = document.getElementById("gLang");
     if (gLang) gLang.value = state.lang;
