@@ -686,6 +686,11 @@
     render(true);
     if (user()) refresh().catch(fail);
   }
+  // The answer can come after the teacher has already opened another page, which must stay open.
+  function stayOrShowClass() {
+    if (ui.view === "class") show("class");
+    else refresh().catch(fail);
+  }
   function notify(key, kind = "") {
     if (!Object.hasOwn(window.TRANSLATIONS[lang()].klass, key)) key = "error_failed";
     Object.assign(ui, { notice: key, noticeKind: kind });
@@ -1156,11 +1161,11 @@
     },
     accept: async id => {
       await onServer("PUT", `classes/${ui.classId}/members/${id}`);
-      show("class");
+      stayOrShowClass();
     },
     decline: async id => {
       await onServer("DELETE", `classes/${ui.classId}/members/${id}`);
-      show("class");
+      stayOrShowClass();
     },
     "copy-class": () => copy(classLink(currentClass()), "linkCopied"),
     "new-code": async () => {

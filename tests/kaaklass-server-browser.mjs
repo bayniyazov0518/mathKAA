@@ -320,9 +320,18 @@ const runSheets = async width => {
   await act(student, "join-sign-in").click();
   await studentSignUp(student, "Aybek");
   await act(student, "join").click();
+  // On a slow connection the teacher moves on before the answer comes, and must stay on the new page.
+  let accepted;
+  const slow = new Promise(resolve => { accepted = resolve; });
+  await teacher.route(/\/members\//, async route => { await slow; await route.continue(); });
   await act(teacher, "accept").click({ timeout: 25000 });
 
   await act(teacher, "wizard").click();
+  const answered = teacher.waitForResponse(/\/members\//);
+  accepted();
+  await (await answered).finished();
+  await teacher.waitForTimeout(300);
+  await teacher.unroute(/\/members\//);
   await act(teacher, "material-type", "sheet").click();
   await act(teacher, "sheet-new").click();
   await teacher.fill('[name="sheet-title"]', "Teńlemeler <i>");

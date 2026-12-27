@@ -4,6 +4,10 @@
 
 - Six questions that followed published SAT questions with other numbers are replaced by our own on the same skills and of the same difficulty.
 
+## KAAKlass: accepting a student no longer closes the next page (2026-12-27)
+
+- On a slow connection, a teacher who accepted a student and at once pressed "Give a task" was thrown back to the class page when the server answered. The page they opened now stays.
+
 ## KAASat: preparation for SAT Math (2026-12-27)
 
 - KAASat is now an active section, built from its own repository into `modules/kaa-sat/app/`: three adaptive tests in the Digital SAT format, 106 questions with explained answers in three languages, a glossary of 50 terms, an error log and an AI tutor.
