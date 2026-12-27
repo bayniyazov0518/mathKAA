@@ -1,5 +1,13 @@
 # Changelog
 
+## KAASat: preparation for SAT Math (2026-12-27)
+
+- KAASat is now an active section, built from its own repository into `modules/kaa-sat/app/`: three adaptive tests in the Digital SAT format, 106 questions with explained answers in three languages, a glossary of 50 terms, an error log and an AI tutor.
+- The section has its own graphing calculator. It reads formulas with a parser, so typed text is never run as code, and no script from another site is loaded.
+- It works without an account. Results stay in this browser and are part of "Meniń maǵlıwmatım".
+- The AI tutor uses the existing `POST /api/aqil/solve` route, so the Worker does not need a new version.
+- SAT is a trademark of the College Board, which is not involved in this section. The score it shows is an estimate.
+
 ## KAAOyın: seven games (2026-12-27)
 
 - KAAOyın is now an active section, built from its own repository into `modules/kaa-oyin/app/`: Tez Esap (mental arithmetic), Kakuro, Sudoku, 2048, chess, checkers and dominoes, in three languages.

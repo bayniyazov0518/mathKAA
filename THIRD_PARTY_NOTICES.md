@@ -6,11 +6,13 @@ MathKAA includes the open source components below. Their own licenses apply to t
 
 | Komponent | Litsenziya | Qay jerde |
 |---|---|---|
-| React, React DOM, Scheduler | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat, KAAOyın |
-| KaTeX (kod hám shriftler) | MIT | KAAAqıl, KAATapsırma, KAAFormula, KAAJarat; tiykarǵı bette [0.16.11](vendor/katex/LICENSE) |
+| React, React DOM, Scheduler | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat, KAAOyın, KAASat |
+| KaTeX (kod hám shriftler) | MIT | KAAAqıl, KAATapsırma, KAAFormula, KAAJarat, KAASat; tiykarǵı bette [0.16.11](vendor/katex/LICENSE) |
 | qrcode-generator 2.0.4 | MIT | KAAKlass úlken ekranı, [tolıq tekst](vendor/qrcode/LICENSE) |
-| Lucide | ISC, MIT (Feather) | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat, KAAOyın |
-| Tailwind CSS | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat, KAAOyın |
+| Lucide | ISC, MIT (Feather) | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat, KAAOyın, KAASat |
+| Tailwind CSS | MIT | KAAAqıl, KAATapsırma, KAATurmıs, KAAFormula, KAAJarat, KAAOyın, KAASat |
+| Recharts, Redux Toolkit, React Redux, Immer, Reselect, es-toolkit, clsx, decimal.js-light, EventEmitter3, tiny-invariant | MIT | KAASat |
+| D3 modulleri (victory-vendor arqalı) | ISC, BSD-3-Clause, MIT | KAASat |
 | PDF.js 6.5.438 | Apache-2.0 | KAADoska, [tolıq tekst](modules/kaa-doska/vendor/pdfjs/LICENSE) |
 
 PDF.js ishindegi shriftler, belgi kesteleri hám súwret dekoderleriniń litsenziyaları `modules/kaa-doska/vendor/pdfjs/` ishinde, óz fayllarınıń janında turadı. Google Fonts shriftleri Google serverinen júklenedi, bul repozitoriyde saqlanbaydı.

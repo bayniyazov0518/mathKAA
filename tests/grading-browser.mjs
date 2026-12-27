@@ -479,10 +479,8 @@ async function closedSection(page) {
   assert(!entries.some(item => item.id === "diagnostics"));
   assert.equal(await page.evaluate(() => APP_DATA.questions.length),6);
   for (const {id,status} of entries) await go(page,id,status === "soon" ? "soon" : id);
-  await go(page,"sat","soon");
-  await has(page.locator("#soonModuleTitle"),"KAASat");
   assert.equal(await page.locator("#section-diagnostics").count(),0);
-  console.log("PASS all 17 navigation entries, KAASat as a planned section, and no diagnostics section");
+  console.log("PASS all 17 navigation entries, no diagnostics section");
 }
 
 async function layouts() {

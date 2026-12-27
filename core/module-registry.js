@@ -84,17 +84,17 @@
       brandSuffix: "Sat",
       brandName: "KAASat",
       group: "core",
-      status: "soon",
-      route: "soon:sat",
+      status: "active",
+      route: "sat",
       icon: "sat",
       color: "#4F46E5",
       permissions: ["student", "teacher"],
-      componentReference: null,
-      version: "planned",
+      componentReference: "section-sat",
+      version: "1.0.0",
       translations: {
-        kaa: { label: "SAT imtixanına tayarlıq", desc: "SAT matematikası: temalar, shınıǵıwlar hám sınaw testleri" },
-        uz: { label: "SAT imtihoniga tayyorgarlik", desc: "SAT matematikasi: mavzular, mashqlar va sinov testlari" },
-        ru: { label: "Подготовка к SAT", desc: "Математика SAT: темы, упражнения и пробные тесты" }
+        kaa: { label: "SAT imtixanına tayarlıq", desc: "Digital SAT Math: adaptiv testler, 106 soraw, grafik kalkulyator, terminler hám AI ustaz" },
+        uz: { label: "SAT imtihoniga tayyorgarlik", desc: "Digital SAT Math: adaptiv testlar, 106 savol, grafik kalkulyator, atamalar va AI ustoz" },
+        ru: { label: "Подготовка к SAT", desc: "Digital SAT Math: адаптивные тесты, 106 вопросов, графический калькулятор, термины и AI-репетитор" }
       }
     },
     {
