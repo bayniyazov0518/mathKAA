@@ -1,5 +1,10 @@
 # Changelog
 
+## KAASat: a full-length test (2026-12-27)
+
+- Test 4 has 22 questions and 35 minutes in each module, as in the exam. All 66 questions are our own, with explanations in three languages.
+- Four questions that repeated another one in the bank are replaced. The section now has 172 questions.
+
 ## KAASat: six new questions (2026-12-27)
 
 - Six questions that followed published SAT questions with other numbers are replaced by our own on the same skills and of the same difficulty.

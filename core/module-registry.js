@@ -92,9 +92,9 @@
       componentReference: "section-sat",
       version: "1.0.0",
       translations: {
-        kaa: { label: "SAT imtixanına tayarlıq", desc: "Digital SAT Math: adaptiv testler, 106 soraw, grafik kalkulyator, terminler hám AI ustaz" },
-        uz: { label: "SAT imtihoniga tayyorgarlik", desc: "Digital SAT Math: adaptiv testlar, 106 savol, grafik kalkulyator, atamalar va AI ustoz" },
-        ru: { label: "Подготовка к SAT", desc: "Digital SAT Math: адаптивные тесты, 106 вопросов, графический калькулятор, термины и AI-репетитор" }
+        kaa: { label: "SAT imtixanına tayarlıq", desc: "Digital SAT Math: adaptiv testler, 172 soraw, grafik kalkulyator, terminler hám AI ustaz" },
+        uz: { label: "SAT imtihoniga tayyorgarlik", desc: "Digital SAT Math: adaptiv testlar, 172 savol, grafik kalkulyator, atamalar va AI ustoz" },
+        ru: { label: "Подготовка к SAT", desc: "Digital SAT Math: адаптивные тесты, 172 вопроса, графический калькулятор, термины и AI-репетитор" }
       }
     },
     {
