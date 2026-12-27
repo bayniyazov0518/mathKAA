@@ -51,7 +51,10 @@
     const target = !isFullscreen;
     applyFullscreenState(target);
     if (target && typeof card.requestFullscreen === "function") {
-      card.requestFullscreen().catch(() => {
+      card.requestFullscreen().then(() => {
+        // Escape was pressed before the browser had finished opening fullscreen
+        if (!isFullscreen && document.fullscreenElement === card) return document.exitFullscreen();
+      }).catch(() => {
         // Keep CSS fullscreen fallback active if native fullscreen is blocked
       });
     } else if (!target && document.fullscreenElement) {

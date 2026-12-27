@@ -173,6 +173,8 @@ async function runSuite(browser, origin, screenshotDir) {
         assert.equal((await state()).isFullscreen, true);
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => !window.KAAOrayHero.getDebugState().circle.isFullscreen);
+        await page.waitForTimeout(500);
+        assert.equal(await page.evaluate(() => document.fullscreenElement), null, 'Circle Board must leave native fullscreen');
         await page.locator('#orayCircleSampleBtn').click();
         assert.equal((await state()).isSample, true);
         assert.equal(errors.length, 0, errors.join('\n'));
@@ -225,6 +227,9 @@ async function runSuite(browser, origin, screenshotDir) {
       await page.keyboard.press('Escape');
       st = await page.evaluate(() => window.KAAOrayHero.getDebugState());
       assert.equal(st.isFullscreen, false);
+      // Escape right after opening must also close the browser's own fullscreen
+      await page.waitForTimeout(500);
+      assert.equal(await page.evaluate(() => document.fullscreenElement), null, 'Explorer must leave native fullscreen');
 
       // Find QR-023 3D Canvas model and capture Dark desktop screenshot
       await page.evaluate(() => {
@@ -375,7 +380,7 @@ async function runSuite(browser, origin, screenshotDir) {
       assert.equal(tileCount, 16, `Expected 16 dashboard module tiles, found ${tileCount}`);
 
       // Verify a coming-soon route opens #section-soon and returns cleanly to home
-      await page.locator('#mkSidebarNav [data-mod-nav="task"]').click();
+      await page.locator('#mkSidebarNav [data-mod-nav="library"]').click();
       await page.locator('#section-soon.active').waitFor();
       await page.locator('#section-soon [data-goto="home"]').click();
       await page.locator('#section-home.active').waitFor();
