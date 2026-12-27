@@ -8,7 +8,7 @@ Interactive multilingual mathematics education platform for Grades 5–11 (**Qar
 - **KAASabaq** — Hierarchical curriculum catalog (Grades 5–9, sections, chapters, 28 lessons, 20 interactive HTML slide decks), 45-minute classroom mode, and Word (`.doc`) export.
 - **KAALab** — Searchable catalog of 150 planned laboratories in 15 categories. The default catalog currently has 0 active simulations.
 - **KAADoska** — Fullscreen HTML5 Canvas electronic board with drawing pens, geometric shapes, `f(x)` plotter, rotatable protractor, Undo/Redo, and PNG export.
-- **KAASat** — SAT mathematics preparation: adaptive tests, 106 questions, a graphing calculator, a glossary and an AI tutor.
+- **KAASat** — SAT mathematics preparation: adaptive tests, 172 questions, a graphing calculator, a glossary and an AI tutor.
 - **KAASınaw** — Test authoring, question bank and results.
 - **KAAOyın** — Seven maths and classic games: Tez Esap, Kakuro, Sudoku, 2048, chess, checkers and dominoes.
 
