@@ -179,8 +179,12 @@
     }
     dom.fsBtn.addEventListener("click", () => {
       setFullscreen(!isFullscreen);
-      if (isFullscreen && dom.card.requestFullscreen) dom.card.requestFullscreen().catch(() => {});
-      else if (document.fullscreenElement === dom.card) document.exitFullscreen().catch(() => {});
+      if (isFullscreen && dom.card.requestFullscreen) {
+        dom.card.requestFullscreen().then(() => {
+          // Escape was pressed before the browser had finished opening fullscreen
+          if (!isFullscreen && document.fullscreenElement === dom.card) return document.exitFullscreen();
+        }).catch(() => {});
+      } else if (document.fullscreenElement === dom.card) document.exitFullscreen().catch(() => {});
     });
     document.addEventListener("fullscreenchange", () => {
       if (isFullscreen && document.fullscreenElement !== dom.card) setFullscreen(false);
