@@ -1,5 +1,10 @@
 # Changelog
 
+## KAAOray: a light entrance animation (2026-12-27)
+
+- The blocks and section cards of the home page fade in over 0.25 s each, and the whole page is in place after about half a second. It is plain CSS (opacity and transform), with no new library and no change to scrolling.
+- It plays on opening the home page only, not on a language change, and is off when the device asks for reduced motion.
+
 ## KAAKlass: KAASat questions as tasks, results by link (2026-12-27)
 
 - A teacher can give KAASat questions as a task: a set by area and level, a module of a test, or the diagnostic. Questions that are not needed can be left out.

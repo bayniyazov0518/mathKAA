@@ -61,6 +61,30 @@ async function runScenarios(browser, origin, width) {
       await page.locator('#section-home h1').waitFor();
       await page.locator('#mkShowcaseSvg > *').first().waitFor({ state: 'attached' });
     }],
+    ['Home entrance plays once, and not with reduced motion', async page => {
+      const entering = () => page.evaluate(() => document.getAnimations().filter(a => a.animationName === 'mkHomeEnter').length);
+      const settled = () => page.locator('#section-home:not(.is-entering)').waitFor();
+      await settled();
+      await goToModule(page, 'lessons');
+      await goToModule(page, 'home');
+      assert.equal(await entering(), 0);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      try {
+        await settled();
+        await goToModule(page, 'lessons');
+        const played = await page.evaluate(() => {
+          document.querySelector('[data-mod-nav="home"]').click();
+          return document.getAnimations().filter(a => a.animationName === 'mkHomeEnter').length;
+        });
+        assert.ok(played > 10, `only ${played} blocks animated`);
+        await settled();
+        await page.evaluate(() => document.querySelector('[data-lang="uz"]').click());
+        assert.equal(await entering(), 0);
+        await page.evaluate(() => document.querySelector('[data-lang="kaa"]').click());
+      } finally {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+      }
+    }],
     ['Six-module navigation', async page => {
       for (const id of [...modules.slice(1), 'home']) await goToModule(page, id);
     }],
