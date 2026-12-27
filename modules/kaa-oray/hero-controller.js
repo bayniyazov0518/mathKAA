@@ -12,6 +12,7 @@
   let activeTab = "explorer";
   let isFullscreen = false;
   let circle = null;
+  let circleRecord = null;
   let cardOnScreen = false;
   let homeOpen = false;
   let explorer = null;
@@ -80,6 +81,11 @@
     const el = (id) => document.getElementById(id);
     circle = window.KAAOrayCircle.createCircleBoard({
       t: currentCtx.t,
+      onFinish(points, result) {
+        if (!circleRecord) return;
+        if (result && result.closed) circleRecord.drawn(points, result.precise);
+        circleRecord.finished();
+      },
       dom: {
         card: el("orayCircleCard"),
         svg: el("orayCircleSvg"),
@@ -96,6 +102,26 @@
         best: el("orayCircleBest"),
         sampleBtn: el("orayCircleSampleBtn"),
         fsBtn: el("orayCircleFsBtn")
+      }
+    });
+    // Without a server nothing changes: the card keeps the visitor's own best.
+    if (!window.KAAKlassServer || !window.KAAOrayCircleRecord) return;
+    circleRecord = window.KAAOrayCircleRecord.createCircleRecord({
+      t: currentCtx.t,
+      server: window.KAAKlassServer,
+      board: circle,
+      dom: {
+        own: el("orayCircleOwn"),
+        record: el("orayCircleRecord"),
+        recordValue: el("orayCircleRecordValue"),
+        recordName: el("orayCircleRecordName"),
+        deleteBtn: el("orayCircleRecordDelete"),
+        form: el("orayCircleForm"),
+        formTitle: el("orayCircleFormTitle"),
+        name: el("orayCircleName"),
+        error: el("orayCircleFormError"),
+        saveBtn: el("orayCircleSave"),
+        closeBtn: el("orayCircleFormClose")
       }
     });
   }
@@ -272,6 +298,7 @@
     }
     homeOpen = true;
     if (circle) circle.setContext({ t: currentCtx.t });
+    if (circleRecord) circleRecord.setContext({ t: currentCtx.t });
     if (explorer) {
       explorer.setHomeVisible(cardOnScreen);
       explorer.setContext({ lang: currentCtx.lang, t: currentCtx.t });

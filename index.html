@@ -89,7 +89,8 @@
             <div class="mk-showcase mk-circle-card" id="orayCircleCard">
               <div class="mk-circle-head">
                 <h2 data-i18n="home.circle.title">Sheńberdi qoldan sızıp kóriń</h2>
-                <span class="mk-circle-best"><span data-i18n="home.circle.best">Eń jaqsı nátiyje</span>: <b id="orayCircleBest">–</b></span>
+                <span class="mk-circle-best" id="orayCircleOwn"><span data-i18n="home.circle.best">Eń jaqsı nátiyje</span>: <b id="orayCircleBest">–</b></span>
+                <span class="mk-circle-best mk-circle-record" id="orayCircleRecord" hidden><span data-i18n="home.circle.record">Rekord</span>: <b id="orayCircleRecordValue">–</b> <b class="mk-circle-record-name" id="orayCircleRecordName"></b><button type="button" class="mk-oray-icon-btn" id="orayCircleRecordDelete" hidden>✕</button></span>
               </div>
               <svg id="orayCircleSvg" class="mk-circle-svg" viewBox="0 0 740 440" role="img">
                 <defs>
@@ -116,6 +117,17 @@
                   <button type="button" class="mk-oray-icon-btn" id="orayCircleFsBtn" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>
                 </div>
               </div>
+              <form class="mk-circle-form" id="orayCircleForm" role="dialog" aria-labelledby="orayCircleFormTitle" autocomplete="off" hidden>
+                <h3 id="orayCircleFormTitle"></h3>
+                <label for="orayCircleName" data-i18n="home.circle.nameLabel">Atıńızdı kiritiń</label>
+                <input id="orayCircleName" type="text" maxlength="20" required aria-describedby="orayCircleNameNote" />
+                <p id="orayCircleNameNote" data-i18n="home.circle.nameNote">Atıńız barlıq kiriwshilerge kórinedi. Familiyańızdı jazbań.</p>
+                <p class="mk-circle-form-error" id="orayCircleFormError" role="alert"></p>
+                <div class="mk-circle-form-actions">
+                  <button type="submit" class="btn btn-primary" id="orayCircleSave" data-i18n="home.circle.save">Saqlaw</button>
+                  <button type="button" class="btn btn-outline" id="orayCircleFormClose" data-i18n="home.circle.skip">Jazbayman</button>
+                </div>
+              </form>
             </div>
           </div>
 
@@ -1178,6 +1190,7 @@
   <script defer src="modules/kaa-oray/challenge-bank.js"></script>
   <script defer src="modules/kaa-oray/challenge-engine.js"></script>
   <script defer src="modules/kaa-oray/circle-board.js"></script>
+  <script defer src="modules/kaa-oray/circle-record.js"></script>
   <script defer src="modules/kaa-oray/hero-controller.js"></script>
   <script defer src="core/ai-proxy-config.js"></script>
   <script defer src="core/dashboard.js"></script>

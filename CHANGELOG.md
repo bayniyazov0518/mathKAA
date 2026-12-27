@@ -1,5 +1,10 @@
 # Changelog
 
+## KAAOray: the record of the Circle Board (2026-12-27)
+
+- With the server, the card shows the best circle of all visitors and the name of whoever drew it. Whoever beats it is asked for a name, without an account. The server measures the drawn line itself, and an administrator can delete a record.
+- Until a server address is set, nothing changes: the card shows the visitor's own best.
+
 ## KAAOray: a circle drawn by hand on the home page (2026-12-27)
 
 - The card at the top of the home page is now a small blackboard. The visitor draws a circle by hand, sees how round it is in percent, and compares its length with its diameter, which gives about π. It works with a mouse, a pen and a finger, in fullscreen, and in three languages.

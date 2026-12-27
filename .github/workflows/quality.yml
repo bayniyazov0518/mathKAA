@@ -72,5 +72,6 @@ jobs:
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
       - run: npx --no-install playwright install --with-deps chromium
       - run: node tests/kaaklass-server-browser.mjs
+      - run: node tests/circle-record-browser.mjs
       - run: node tests/grading-browser.mjs
       - run: node tests/kaasinaw-browser.mjs

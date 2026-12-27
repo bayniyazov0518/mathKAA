@@ -2,7 +2,8 @@
  * MathKAA KAAOray — Circle Board
  * The visitor draws a circle by hand on #orayCircleSvg. The board says how
  * round it is and compares its length with its diameter, which gives about π.
- * Nothing is stored: the best result lasts until the page is reloaded.
+ * The visitor's own best lasts until the page is reloaded. The record of all
+ * visitors is in circle-record.js; the server measures it with measure() too.
  */
 (function (root) {
   "use strict";
@@ -18,6 +19,7 @@
    * Measures a closed line. Points are spread evenly along it first, because
    * a slow hand leaves more of them than a fast one.
    * score: 100 % minus four times the relative deviation of the radius.
+   * precise: the same with one decimal, for the record.
    */
   function measure(points) {
     const n = points.length;
@@ -61,6 +63,7 @@
     const small = r <= MIN_RADIUS;
     const wentRoundOnce = Math.abs(Math.abs(turn) - 2 * Math.PI) < 0.1;
     const gap = lengths[n - 1];
+    const exact = Math.max(0, 100 * (1 - (4 * deviation) / r));
     return {
       closed: !small && wentRoundOnce && gap < r * 0.5,
       small,
@@ -70,7 +73,8 @@
       length: length / CELL,
       diameter: (2 * r) / CELL,
       ratio: length / (2 * r),
-      score: Math.max(0, Math.round(100 * (1 - (4 * deviation) / r)))
+      score: Math.round(exact),
+      precise: Math.round(exact * 10) / 10
     };
   }
 
@@ -84,12 +88,13 @@
     return points;
   }
 
-  function createCircleBoard({ dom, t }) {
+  function createCircleBoard({ dom, t, onFinish = () => {} }) {
     let translate = t;
     let points = samplePoints(0.4);
     let isSample = true;
     let pointerId = null;
     let best = 0;
+    let precise = false;
 
     const number = (x) => x.toFixed(2).replace(".", ",");
     const path = (closed) =>
@@ -117,7 +122,7 @@
         dom.diameter.setAttribute("d", `M${result.cx - result.r} ${result.cy}H${result.cx + result.r}`);
         dom.score.setAttribute("x", result.cx);
         dom.score.setAttribute("y", result.cy - 20);
-        dom.score.textContent = `${result.score}%`;
+        dom.score.textContent = `${precise ? String(result.precise).replace(".", ",") : result.score}%`;
       }
       dom.length.textContent = done ? number(result.length) : "–";
       dom.diameterValue.textContent = done ? number(result.diameter) : "–";
@@ -132,7 +137,8 @@
       p.x = event.clientX;
       p.y = event.clientY;
       const q = p.matrixTransform(dom.svg.getScreenCTM().inverse());
-      return [q.x, q.y];
+      // One decimal is enough, and the server then measures the very same points.
+      return [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10];
     }
 
     dom.svg.addEventListener("pointerdown", (event) => {
@@ -160,6 +166,7 @@
       const result = measure(points);
       if (result && result.closed) best = Math.max(best, result.score);
       render();
+      onFinish(points, result);
     }
     dom.svg.addEventListener("pointerup", finish);
     dom.svg.addEventListener("pointercancel", finish);
@@ -199,6 +206,12 @@
         translate = ctx.t;
         render();
       },
+      setPrecise(next) {
+        if (next === precise) return;
+        precise = next;
+        if (pointerId === null) render();
+      },
+      isDrawing: () => pointerId !== null,
       getState: () => ({ isSample, best, isFullscreen, result: measure(points) })
     };
   }

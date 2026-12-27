@@ -60,6 +60,7 @@ Kod ózgermeydi. `klass-server` papkasında terminal ashıń.
 | Profil atı, iconka, ról, login | Email, familiya, telefon, mektep, súwret |
 | Paroldiń izi (qayta oqılmaydı), eske salıw sózi | Paroldiń ózi |
 | Google akkauntınıń nomeri | Haqıyqıy at (tek muǵallim brauzerinde) |
+| Bas bettegi sheńber rekordı: jazılǵan at, procent hám waqıt | Kim sızǵanı, sızıqtıń ózi |
 | Klass, tapsırma, test, juwaplar hám ball | Video hám úlken fayllar (bir test 400 KB tan aspaydı) |
 
 Nátiyjeler 1-avgustqa shekem saqlanadı, keyin hár kúngi avtomat tazalaw óshiredi.
@@ -74,5 +75,9 @@ Nátiyjeler 1-avgustqa shekem saqlanadı, keyin hár kúngi avtomat tazalaw ósh
 | `schema.sql` | Baza kesteleri |
 | `dev.mjs`, `local-db.mjs` | Lokal iske túsiriw, Cloudflare'ge ketpeydi |
 | `window.mjs`, `errors.mjs` | Járdemshi fayllar |
+
+## Sheńber rekordı
+
+Bas bette sheńberdi eń anıq sızǵan adamnıń atı kórinedi, akkaunt kerek emes. Procentti server sızıqtıń noqatlarınan ózi esaplaydı. Orınsız attı administrator óshiredi: akkauntına kirip, bas bettegi rekord qasındaǵı ✕ túymesin basadı, sonda aldınǵı rekord qaytadı.
 
 Tekseriw: `node tests/klass-server.mjs` hám `node tests/kaaklass-server-browser.mjs` (Playwright kerek).
