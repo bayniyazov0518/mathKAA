@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { openUploadedLesson } from './uploaded-lesson.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const widths = [360, 768, 1024, 1440, 1920];
+// CI splits the widths between two jobs with QA_WIDTHS; without it every width runs.
+const widths = (process.env.QA_WIDTHS || '360,768,1024,1440,1920').split(',').map(Number);
 const languages = ['kaa', 'uz', 'ru'];
 const modules = ['home', 'lessons', 'visuals', 'tools', 'eboard', 'constructor'];
 const mime = {
