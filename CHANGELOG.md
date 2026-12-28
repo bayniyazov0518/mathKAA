@@ -1,5 +1,9 @@
 # Changelog
 
+## The lesson count no longer starts at 0 (2026-12-28)
+
+- Until the lesson library has loaded, the home page shows a dash in place of the number of lessons, and the KAASabaq card says "Ashıw". It used to show 0 for two or three seconds.
+
 ## One set of design tokens for the whole platform (2026-12-28)
 
 - Shared colours, radii, spacing and shadows now live only in `styles/tokens.css`, for the light and the dark theme. The second copy in `styles.css` is gone, and KAASabaq, KAASınaw and KAAKlass use the same tokens and the same dark banner.
