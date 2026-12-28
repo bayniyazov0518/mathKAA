@@ -295,7 +295,7 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("btnToggleTheme");
     if (btn) {
-      btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+      btn.innerHTML = window.MathKAAIcons.render(state.theme === "dark" ? "board-sun" : "board-moon");
       btn.setAttribute("data-tooltip", state.theme === "dark" ? t("theme.lightLabel") : t("theme.darkLabel"));
     }
     if (window.KAALabCatalogUI) window.KAALabCatalogUI.syncViewerContext();

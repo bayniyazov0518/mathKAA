@@ -228,7 +228,7 @@
               : t("home.openAction") || "Ashıw";
           return `
             <button type="button" class="mk-tile-card${m.status === "soon" ? " is-soon" : ""}" data-mod-open="${m.id}">
-              <span class="mk-tile-arrow">↗</span>
+              <svg class="mk-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
               <span class="mk-tile-symbol" style="--tile-accent:${m.color};">
                 ${window.MathKAAIcons ? window.MathKAAIcons.render(m.icon) : ""}
               </span>

@@ -12,8 +12,10 @@
 | `--mk-teal` | `#0D9488` | Secondary accent, first **`A`** letter, KAALab actions |
 | `--mk-amber` | `#F59E0B` | Accent highlight, second **`A`** letter, KAADoska / KAASabaq highlights |
 | `--mk-navy` | `#0F172A` | Primary headings & dark mode base background |
-| `--mk-bg-light` | `#F4F7FB` | Light mode page canvas |
-| `--mk-surface-light` | `#FFFFFF` | Card and panel surfaces |
+| `--bg-page` | `#F8FAFC` | Light mode page canvas |
+| `--bg-surface` | `#FFFFFF` | Card and panel surfaces |
+| `--accent-fill`, `--teal-fill`, `--amber-fill` | `#2563EB`, `#0F766E`, `#B45309` | Button fills that carry white text (contrast 4.5:1 or more) |
+| `--accent-ink`, `--teal-ink`, `--amber-ink` | see `styles/tokens.css` | Coloured text on a surface, light and dark |
 | `--mk-success` | `#16A34A` | Correct answers, completion states |
 | `--mk-error` | `#DC2626` | Validation errors, destructive confirmations |
 

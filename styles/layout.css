@@ -61,7 +61,7 @@ body {
   font-weight: 600;
   color: var(--text-muted);
   margin: 0.1rem 0 1rem 3.1rem;
-  white-space: nowrap;
+  line-height: 1.3;
 }
 
 /* KAA Brand Prefix Tri-color */
@@ -90,7 +90,7 @@ body {
   padding: 0.56rem 0.72rem;
   margin: 0.12rem 0;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-main);
   font-size: 0.9rem;
@@ -101,21 +101,16 @@ body {
 }
 
 .mk-nav-item:hover {
-  background: var(--mk-blue-soft);
+  background: var(--bg-subtle);
 }
 
 .mk-nav-item.active {
-  background: linear-gradient(115deg, #2563eb, #1d4ed8);
-  color: #ffffff;
-  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25);
+  background: var(--mk-blue-soft);
+  box-shadow: inset 3px 0 0 var(--accent-fill);
 }
 
-.mk-nav-item.active .kaa-k,
-.mk-nav-item.active .kaa-a1,
-.mk-nav-item.active .kaa-a2,
-.mk-nav-item.active .mk-nav-sub,
-.mk-nav-item.active .mk-nav-ico {
-  color: #ffffff !important;
+.mk-nav-item.active .mk-nav-sub {
+  color: var(--accent-ink);
 }
 
 .mk-nav-item.is-soon {
@@ -135,6 +130,11 @@ body {
   height: var(--ico-nav);
 }
 
+/* Module colours are set for light surfaces, so dark mode lightens them */
+[data-theme="dark"] .mk-nav-ico svg {
+  color: color-mix(in srgb, currentColor 62%, #ffffff);
+}
+
 .mk-nav-text {
   display: flex;
   flex-direction: column;
@@ -150,19 +150,18 @@ body {
 }
 
 .mk-nav-sub {
-  font-size: 0.71rem;
+  font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1.3;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
 }
 
 .mk-soon-pill {
   font-size: 0.62rem;
   font-weight: 750;
   padding: 0.12rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--bg-subtle);
   color: var(--text-muted);
   border: 1px solid var(--border-color);
@@ -228,8 +227,9 @@ body.sidebar-collapsed .mk-main-area {
   justify-content: center;
   min-width: 36px;
   height: 36px;
-  padding: 0 0.65rem;
-  border-radius: 9px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-main);
@@ -239,8 +239,13 @@ body.sidebar-collapsed .mk-main-area {
 }
 
 .mk-icon-btn:hover {
-  border-color: var(--mk-blue);
+  border-color: var(--border-strong);
   background: var(--bg-subtle);
+}
+
+:is(.mk-icon-btn, .theme-toggle-btn, #ks-player-theme) svg {
+  width: 18px;
+  height: 18px;
 }
 
 .mk-header-crumb {
@@ -261,7 +266,7 @@ body.sidebar-collapsed .mk-main-area {
   width: 100%;
   height: 38px;
   padding: 0 3.7rem 0 2.25rem;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   background: var(--bg-page);
   color: var(--text-main);
@@ -296,7 +301,7 @@ body.sidebar-collapsed .mk-main-area {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   padding: 0.12rem 0.38rem;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   pointer-events: none;
 }
 
@@ -309,7 +314,7 @@ body.sidebar-collapsed .mk-main-area {
   overflow-y: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   padding: 0.45rem;
   display: none;
@@ -328,7 +333,7 @@ body.sidebar-collapsed .mk-main-area {
   width: 100%;
   padding: 0.55rem 0.72rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-main);
   text-align: left;

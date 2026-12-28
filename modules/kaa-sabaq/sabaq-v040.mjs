@@ -428,7 +428,7 @@ function updateChrome() {
   if ($("ks-player-theme")) {
     $("ks-player-theme").title = a.theme;
     $("ks-player-theme").setAttribute("aria-label", a.theme);
-    $("ks-player-theme").textContent = theme === "dark" ? "☀️" : "🌙";
+    $("ks-player-theme").innerHTML = window.MathKAAIcons.render(theme === "dark" ? "board-sun" : "board-moon");
   }
   if ($("ks-modal-close")) {
     $("ks-modal-close").setAttribute("aria-label", a.close);

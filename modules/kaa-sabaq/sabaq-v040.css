@@ -4,32 +4,26 @@
  */
 
 .ks-v040-scope {
-  --page: var(--bg-app, #f3f6fb);
-  --panel: var(--bg-surface, #ffffff);
-  --muted: var(--text-muted, #52637b);
-  --line: var(--border-subtle, #dbe4ef);
-  --soft: var(--bg-elevated, #f2f6fc);
+  --page: var(--bg-page);
+  --panel: var(--bg-surface);
+  --muted: var(--text-muted);
+  --line: var(--border-color);
+  --soft: var(--bg-subtle);
   --accent: #2563eb;
   --teal: #0d9488;
   --mk-blue: #2563eb;
   --mk-teal: #0d9488;
   --mk-amber: #f59e0b;
   --navy: #0f172a;
-  --fg: var(--text-primary, #0f172a);
-  --radius: 16px;
+  --fg: var(--text-main);
+  --radius: var(--radius-lg);
   color: var(--fg);
   box-sizing: border-box;
 }
 
 html[data-theme="dark"] .ks-v040-scope {
-  --page: #0e1727;
-  --panel: #182438;
-  --muted: #a7bbd3;
-  --line: #34455d;
-  --soft: #22334c;
   --accent: #7aa7ff;
   --teal: #5eead4;
-  --fg: #e2e8f0;
 }
 
 .ks-v040-scope *,
@@ -50,7 +44,7 @@ html[data-theme="dark"] .ks-v040-scope {
   font: inherit;
   min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   padding: 8px 12px;
   background: var(--panel);
   color: var(--fg);
@@ -106,9 +100,9 @@ html[data-theme="dark"] .ks-v040-scope {
   justify-content: space-between;
   gap: 22px;
   padding: 26px 32px;
-  background: linear-gradient(115deg, #0f172a, #174d87 78%, #0d9488);
+  background: var(--bg-hero);
   color: #ffffff;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -144,7 +138,7 @@ html[data-theme="dark"] .ks-v040-scope {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.22);
   padding: 7px 12px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
 }
 
 #kaasabaqV040Catalog .hero-art {
@@ -158,7 +152,7 @@ html[data-theme="dark"] .ks-v040-scope {
   border: 1px solid var(--line);
   border-left: 4px solid var(--teal);
   background: var(--panel);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -264,7 +258,7 @@ html[data-theme="dark"] .ks-v040-scope {
   text-align: left;
   padding: 12px;
   background: var(--panel);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 #kaasabaqV040Catalog .chapter[aria-pressed="true"] {
@@ -279,7 +273,7 @@ html[data-theme="dark"] .ks-v040-scope {
   width: 39px;
   height: 39px;
   background: var(--soft);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   color: var(--accent);
   font-weight: 800;
 }
@@ -306,14 +300,14 @@ html[data-theme="dark"] .ks-v040-scope {
   padding: 18px;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   margin-bottom: 12px;
 }
 
 #kaasabaqV040Catalog .topic-icon {
   height: 48px;
   width: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--soft);
   display: grid;
   place-items: center;
@@ -354,7 +348,7 @@ html[data-theme="dark"] .ks-v040-scope {
 #kaasabaqV040Catalog .empty {
   padding: 40px 20px;
   border: 1px dashed var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   color: var(--muted);
   text-align: center;
 }
@@ -365,7 +359,7 @@ html[data-theme="dark"] .ks-v040-scope {
   background: var(--panel);
   padding: 12px 16px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 
 /* Dedicated #kaasabaqPlayerOverlay */
