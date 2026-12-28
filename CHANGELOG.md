@@ -1,5 +1,11 @@
 # Changelog
 
+## One set of design tokens for the whole platform (2026-12-28)
+
+- Shared colours, radii, spacing and shadows now live only in `styles/tokens.css`, for the light and the dark theme. The second copy in `styles.css` is gone, and KAASabaq, KAASınaw and KAAKlass use the same tokens and the same dark banner.
+- Buttons, badges and small labels are easier to read: text in the checked sections has a contrast of at least 4.5:1 (3:1 for large text), apart from the KAA brand letters. Dark mode had white text on light blue buttons.
+- The section cards on the home page are aligned left, four in a row. The names in the side menu are no longer cut off in any language. The menu, snow and theme buttons use line icons instead of emoji.
+
 ## KAAOray: the record of the Circle Board (2026-12-27)
 
 - With the server, the card shows the best circle of all visitors and the name of whoever drew it. Whoever beats it is asked for a name, without an account. The server measures the drawn line itself, and an administrator can delete a record.

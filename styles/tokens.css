@@ -1,12 +1,12 @@
 /* ============================================================
-   MathKAA Design Tokens — Light & Dark Theme Foundations
-   Brand Colors: Primary Blue #2563EB, Teal #0D9488, Amber #F59E0B
+   MathKAA design tokens: the only place for shared colours, radii,
+   spacing and shadows. Change a value here and every section follows.
    ============================================================ */
 :root {
-  /* Core Brand Palette */
+  /* Brand */
   --mk-blue: #2563eb;
   --mk-blue-dark: #1d4ed8;
-  --mk-blue-soft: rgba(37, 99, 235, 0.12);
+  --mk-blue-soft: rgba(37, 99, 235, 0.1);
   --mk-teal: #0d9488;
   --mk-teal-soft: rgba(13, 148, 136, 0.12);
   --mk-amber: #f59e0b;
@@ -14,22 +14,45 @@
   --mk-amber-soft: rgba(245, 158, 11, 0.14);
   --mk-navy: #0f172a;
   --mk-success: #16a34a;
+  --mk-green: var(--mk-success);
   --mk-error: #dc2626;
 
-  /* Surfaces & Text (Light Mode) */
-  --bg-page: #f4f7fb;
+  /* Surfaces */
+  --bg-page: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #edf2f9;
-  --bg-ice: #e0f0ff;
+  --bg-subtle: #f1f5f9;
+  --bg-ice: #e8f1fe;
   --bg-mint: #ecfdf5;
+  --surface-elevated: var(--bg-surface);
+  --bg-hero: linear-gradient(120deg, #0f172a 10%, #172a55 64%, #104748 100%);
+
+  /* Text */
   --text-main: #0f172a;
   --text-heading: #10213e;
   --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-color: #dce6f3;
-  --border-strong: #c5d4e8;
+  --text-muted: #566479;
 
-  /* Compatibility mappings for existing components */
+  /* Borders and focus */
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ring: #2563eb;
+
+  /* Accents. Fills carry white text (4.5:1 or more); inks are for text on a surface. */
+  --accent-fill: #2563eb;
+  --accent-fill-hover: #1d4ed8;
+  --teal-fill: #0f766e;
+  --teal-fill-hover: #115e59;
+  --amber-fill: #b45309;
+  --amber-fill-hover: #92400e;
+  --on-fill: #ffffff;
+  --accent-ink: #1d4ed8;
+  --teal-ink: #0f766e;
+  --amber-ink: #b45309;
+
+  /* Board: dark like a blackboard in both themes, so drawings on it are white */
+  --board-surface: #10213e;
+
+  /* Older names still used across the sections */
   --blue-900: #10213e;
   --blue-700: #1d4ed8;
   --blue-600: #2563eb;
@@ -44,53 +67,71 @@
   --teal-600: #0d9488;
   --danger: #dc2626;
   --danger-bg: #fef2f2;
-  --amber: #f59e0b;
+  --amber: #b45309;
   --amber-bg: #fffbeb;
 
   /* Typography */
   --font-sans: "Inter", "Manrope", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 
-  /* Layout Dimensions & Spacing */
+  /* Layout */
   --sidebar-w: 244px;
   --sidebar-collapsed-w: 72px;
   --header-h: 66px;
-  --space-xs: 0.35rem;
-  --space-sm: 0.65rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
 
-  /* Radii & Elevations */
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 26px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 22px 46px -12px rgba(15, 23, 42, 0.16);
+  /* Spacing: 4px steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
 
-  /* Animation Timing */
+  /* Radii: small for controls, medium for cards, large for page panels */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.18);
+
+  /* Animation timing */
   --dur-fast: 180ms;
   --dur-mid: 240ms;
   --dur-click: 320ms;
 
-  /* Icon Sizes */
+  /* Icon sizes */
   --ico-nav: 21px;
-  --ico-tile: 30px;
-  --ico-badge: 52px;
+  --ico-tile: 26px;
+  --ico-badge: 46px;
 }
 
 [data-theme="dark"] {
+  --mk-blue-soft: rgba(96, 165, 250, 0.16);
+  --mk-teal-soft: rgba(45, 212, 191, 0.14);
+
   --bg-page: #0b1220;
   --bg-surface: #131e33;
   --bg-subtle: #1b2842;
   --bg-ice: #162a48;
   --bg-mint: #0d2e28;
+
   --text-main: #edf4ff;
   --text-heading: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-muted: #9fb0c7;
+
   --border-color: #263653;
   --border-strong: #374b70;
+  --ring: #93c5fd;
+
+  --accent-ink: #93c5fd;
+  --teal-ink: #5eead4;
+  --amber-ink: #fbbf24;
 
   --blue-900: #e2e8f0;
   --blue-700: #60a5fa;
@@ -105,5 +146,10 @@
   --indigo-100: #1e1b4b;
   --danger: #f87171;
   --danger-bg: #3b1219;
+  --amber: #fbbf24;
   --amber-bg: #332509;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.6);
 }

@@ -75,7 +75,7 @@
 
 .mk-oray-tab.is-active {
   background: var(--bg-surface);
-  color: var(--mk-blue);
+  color: var(--accent-ink);
   box-shadow: var(--shadow-sm);
 }
 
@@ -132,7 +132,7 @@
 .mk-exp-source {
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--mk-blue);
+  color: var(--accent-ink);
   background: var(--mk-blue-soft);
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
@@ -145,7 +145,7 @@
   flex: 1 1 174px;
   min-height: 152px;
   max-height: 178px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--bg-page);
   border: 1px solid var(--border-color);
   overflow: hidden;
@@ -255,7 +255,7 @@
   color: var(--text-main);
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   white-space: nowrap;
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
@@ -263,13 +263,13 @@
 
 .mk-oray-icon-btn:hover {
   border-color: var(--mk-blue);
-  color: var(--mk-blue);
+  color: var(--accent-ink);
 }
 
 .mk-oray-icon-btn.is-active {
   background: var(--mk-blue-soft);
   border-color: var(--mk-blue);
-  color: var(--mk-blue);
+  color: var(--accent-ink);
 }
 
 .mk-oray-counter {
@@ -339,7 +339,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 800;
-  color: var(--mk-teal);
+  color: var(--teal-ink);
   white-space: nowrap;
 }
 
@@ -354,7 +354,7 @@
 .mk-ch-meta {
   font-size: 0.69rem;
   font-weight: 700;
-  color: var(--mk-teal);
+  color: var(--teal-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -364,7 +364,7 @@
   position: relative;
   height: 82px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--bg-page);
   border: 1px solid var(--border-color);
   overflow: hidden;
@@ -423,7 +423,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.35rem 0.5rem;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
 }
@@ -449,7 +449,7 @@
   font-size: 0.74rem;
   font-weight: 700;
   padding: 0.25rem 0.45rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   text-align: center;
   white-space: nowrap;
@@ -479,7 +479,7 @@
   font-size: 0.71rem;
   line-height: 1.28;
   padding: 0.28rem 0.48rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--bg-subtle);
   color: var(--text-main);
   overflow: hidden;

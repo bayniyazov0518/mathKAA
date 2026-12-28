@@ -423,7 +423,7 @@
         return `
           <div class="kq-cat-group">
             <div class="kq-cat-header">
-              <span class="kq-cat-num" style="background:${COLORS[cat.id]}20;color:${COLORS[cat.id]}">${String(cat.id + 1).padStart(2, "0")}</span>
+              <span class="kq-cat-num" style="--kq-accent:${COLORS[cat.id]}">${String(cat.id + 1).padStart(2, "0")}</span>
               <h3>${esc(cat.labels[lang] || cat.labels.kaa)}</h3>
               <span class="kq-cat-count">${items.length}</span>
             </div>
