@@ -795,7 +795,8 @@
         lang: state.lang,
         t,
         counts: {
-          lessons: (window.KAASabaqV040 && window.KAASabaqV040.getTopicCount()) || allLessons.length,
+          // Unknown until the lesson library has loaded; it then draws the dashboard again.
+          lessons: (window.KAASabaqV040 && window.KAASabaqV040.getTopicCount()) || allLessons.length || undefined,
           labs: window.CentralLabRegistry ? window.CentralLabRegistry.getActiveLabs().length : 0,
           tools: Array.isArray(window.KAA_TOOLS) ? window.KAA_TOOLS.filter((x) => x.status === "active").length : 0,
           games: window.ModuleRegistry.getById("play").games.length + state.practiceGames.length

@@ -193,7 +193,7 @@
               ${window.MathKAAIcons ? window.MathKAAIcons.render(s.icon) : ""}
             </div>
             <div>
-              <div class="mk-stat-val">${s.val}</div>
+              <div class="mk-stat-val">${s.val ?? "–"}</div>
               <div class="mk-stat-lbl">${s.lbl}</div>
             </div>
           </div>`
