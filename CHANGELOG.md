@@ -1,5 +1,9 @@
 # Changelog
 
+## KAAAtest planned in place of KAATallaw (2026-12-29)
+
+- KAAAtest, preparation of mathematics teachers for attestation, takes the place of KAATallaw as a planned section. It is marked "Tez arada" and has its own icon. Old links to `#analytics` open it.
+
 ## The lesson count no longer starts at 0 (2026-12-28)
 
 - Until the lesson library has loaded, the home page shows a dash in place of the number of lessons, and the KAASabaq card says "Ashıw". It used to show 0 for two or three seconds.
