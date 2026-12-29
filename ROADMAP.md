@@ -14,7 +14,7 @@
 - `KAAFormula` — School & Olympiad formula encyclopedia, proofs & interactive calculator
 - `KAATurmıs` — PISA & real-life math scenario collection
 - `KAAKitap` — Digital textbooks, formula sheets & study guides
-- `KAATallaw` — Student mastery analytics & topic heatmaps
+- `KAAAtest` — Preparing mathematics teachers for attestation (takes the place of KAATallaw)
 
 ## Phase D — Live Classroom, AI & Community
 - `KAAKlass` — Stage 1 (no server) is live. Stage 2 (server: accounts, joining, results) is built and runs locally; it waits for a Cloudflare deploy (`klass-server/README.md`). Next: live lessons

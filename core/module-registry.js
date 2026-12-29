@@ -291,21 +291,21 @@
       }
     },
     {
-      id: "analytics",
-      brandSuffix: "Tallaw",
-      brandName: "KAATallaw",
+      id: "atest",
+      brandSuffix: "Atest",
+      brandName: "KAAAtest",
       group: "future",
       status: "soon",
-      route: "soon:analytics",
-      icon: "analytics",
+      route: "soon:atest",
+      icon: "atest",
       color: "#0284C7",
       permissions: ["teacher", "admin"],
       componentReference: null,
       version: "planned",
       translations: {
-        kaa: { label: "Nátiyjeler analitikası", desc: "Klass hám oqıwshı jetiskenlikleriniń dinamikası" },
-        uz: { label: "Natijalar tahlili", desc: "Sinf va o‘quvchi yutuqlari dinamikasi" },
-        ru: { label: "Аналитика результатов", desc: "Динамика успеваемости классов и учеников" }
+        kaa: { label: "Attestaciyaǵa tayarlıq", desc: "Matematika muǵallimlerin attestaciyaǵa tayarlaw" },
+        uz: { label: "Attestatsiyaga tayyorgarlik", desc: "Matematika o‘qituvchilarini attestatsiyaga tayyorlash" },
+        ru: { label: "Подготовка к аттестации", desc: "Подготовка учителей математики к аттестации" }
       }
     },
     {

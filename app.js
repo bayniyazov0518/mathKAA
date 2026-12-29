@@ -699,6 +699,8 @@
       sectionName = "play";
     } else if (sectionName === "kaasat" || sectionName === "soon:sat") {
       sectionName = "sat";
+    } else if (sectionName === "kaaatest" || sectionName === "soon:atest" || sectionName === "analytics" || sectionName === "soon:analytics") {
+      sectionName = "atest"; // KAAAtest took the place of KAATallaw ("analytics").
     } else if (sectionName === "diagnostics") {
       sectionName = "constructor"; // KAABaha is closed; tests are checked in KAASınaw.
     }
@@ -4422,6 +4424,7 @@
     if (hashSection === "jarat" || hashSection === "kaajarat" || hashSection === "soon:studio") hashSection = "studio";
     if (hashSection === "oyin" || hashSection === "kaaoyin") hashSection = "play";
     if (hashSection === "kaasat" || hashSection === "soon:sat") hashSection = "sat";
+    if (hashSection === "kaaatest" || hashSection === "soon:atest" || hashSection === "analytics" || hashSection === "soon:analytics") hashSection = "atest";
     if (hashSection && window.ModuleRegistry && window.ModuleRegistry.getById(hashSection)) {
       switchSection(hashSection);
     }

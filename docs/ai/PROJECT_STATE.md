@@ -41,7 +41,7 @@
 Total modules: **17** (**14** `active`, **3** `soon`):
 
 - **Active (`status: "active"`), each in `#section-<id>`:** `home` (`KAAOray`), `lessons` (`KAASabaq`), `visuals` (`KAALab`), `constructor` (`KAASınaw`), `sat` (`KAASat`), `play` (`KAAOyın`), `task` (`KAATapsırma`), `tools` (`KAAQural`), `eboard` (`KAADoska`), `studio` (`KAAJarat`), `formula` (`KAAFormula`), `life` (`KAATurmıs`), `live` (`KAAKlass`), `ai` (`KAAAqıl`).
-- **Planned (`status: "soon"`):** `library` (`KAAKitap`), `analytics` (`KAATallaw`), `community` (`KAAJámaat`).
+- **Planned (`status: "soon"`):** `library` (`KAAKitap`), `atest` (`KAAAtest`), `community` (`KAAJámaat`).
 
 ## 4. KAALab Catalog & Integration Contract
 
